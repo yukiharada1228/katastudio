@@ -67,6 +67,7 @@
 | §3.1「studio add python」等の旧仮称 | §30の規範と不一致 | 計画・Issueは `kata` に統一。E03-01でCI検査 |
 | §11.2の固有Skill候補名と §24.3・§28.3の `studio-`／`astryx-ui` | 命名不揃い | E12-04で命名規約を決定 |
 | 旧計画: `kata init`／`doctor`／`search`／`list`／`inspect`／`check` の担当Issueが不明確。`kata check` の担当がR2でR1の受入が依存 | 担当漏れ・段階逆転 | E32-05〜08、E32-11を新設。`planning/cli-coverage.json` でvalidatorが担当漏れを拒否 |
+| §5「packages/graph-ui/ # React Flow、ELK.js」 | 2026-12-09にELK.js（EPL-2.0 OR GPL-3.0-or-later）を採用しないと決定し、`@dagrejs/dagre`（MIT）に変更 | 設計書は受領した原文のまま残し、計画（E20-01）と台帳に反映 |
 | 旧計画: AN-08の辺を作る抽出器のIssueが無い | 担当漏れ | E16-03を新設 |
 | 旧計画: 認証の互換性Spikeが無く、認証はR3が最初 | 遅すぎる検証 | E05-S01（R0）、E04-03（Principal契約をR1から） |
 | 旧計画: E23-01が全P0へ直接依存（94辺） | 不要な依存 | 段階ゲートIssue（E44-03〜06）経由に整理し、推移的に冗長な辺を除去 |
