@@ -85,6 +85,9 @@ for k, x in i.items():
     check(x['requirements'] and x['acceptance'] and x['acceptance_tests'], 'issue without requirement/acceptance', k)
     check(len(x['depends_on']) == len(set(x['depends_on'])), 'duplicate dependency', k)
     check(x.get('summary') and x.get('title'), 'issue without summary/title', k)
+    check(x['status'] in ('planned', 'done'), 'unknown issue status', k)
+    if x['type'] in ('spike', 'adr') and x['status'] == 'done':
+        check(x.get('outcome_final') in ('go', 'conditional', 'no-go'), 'closed spike/adr needs outcome_final', k)
     for f in LIST_FIELDS:
         check(x.get(f), f'issue template section empty: {f}', k)
     for c in ('normal', 'edge', 'failure', 'security', 'regression'):
@@ -114,7 +117,7 @@ for k, x in i.items():
     # labels
     L = x['labels']
     check(set(L) <= label_names, 'issue uses undefined label', k, sorted(set(L) - label_names))
-    for grp, lo, hi in (('priority:', 1, 1), ('type:', 1, 1), ('risk:', 1, 1), ('status:', 1, 1), ('area:', 1, 4), ('outcome:', 0, 1)):
+    for grp, lo, hi in (('priority:', 1, 1), ('type:', 1, 1), ('risk:', 1, 1), ('status:', 0 if x['status'] == 'done' else 1, 0 if x['status'] == 'done' else 1), ('area:', 1, 4), ('outcome:', 0, 1)):
         n = sum(1 for l in L if l.startswith(grp))
         check(lo <= n <= hi, f'label group {grp} count {n}', k)
     check(sum(1 for l in L if l in ('execution:parallelizable', 'execution:exclusive')) == 1, 'execution mode label', k)
@@ -180,7 +183,7 @@ check(not redundant, 'transitively redundant (unnecessary) edges', redundant[:10
 # a closed spike/ADR with outcome no-go (or without an outcome) does not unblock its successors
 # (decision/handling issues, i.e. type adr/documentation, may start on a no-go result because they process it)
 closed = {k for k, x in i.items() if x['status'] == 'done'}
-done = {k for k in closed if i[k].get('outcome', 'go') in ('go', 'conditional')}
+done = {k for k in closed if i[k].get('outcome_final', 'go') in ('go', 'conditional')}
 for k, x in i.items():
     if x['status'] == 'done':
         continue

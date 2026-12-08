@@ -207,10 +207,14 @@ def main():
         if (cur.get('body') or '').replace('\r\n', '\n').strip() != body.strip(): diff.append('body')
         if sorted(l['name'] for l in cur['labels']) != want: diff.append('labels')
         if (cur.get('milestone') or {}).get('number') != msnum(mid): diff.append('milestone')
+        want_state = 'closed' if plan['I'].get(key, {}).get('status') == 'done' else None
+        if want_state and cur['state'] != want_state: diff.append('state')
         if diff:
             actions['issues_update'].append({'id': key, 'number': cur['number'], 'fields': diff})
             if apply:
-                x = gh('PATCH', f"repos/{repo}/issues/{cur['number']}", {'title': title, 'body': body, 'labels': want, 'milestone': msnum(mid)})
+                payload = {'title': title, 'body': body, 'labels': want, 'milestone': msnum(mid)}
+                if 'state' in diff: payload.update(state='closed', state_reason='completed')
+                x = gh('PATCH', f"repos/{repo}/issues/{cur['number']}", payload)
                 by_marker[key] = x
 
     # 3. parents (first pass: child numbers may be unknown; fixed in the final body pass)
@@ -291,7 +295,7 @@ def main():
             problems.append({'sub_issue_mismatch': {'missing': [x for x in want_sub if x not in got_sub][:20], 'extra': [x for x in got_sub if x not in want_sub][:20]}})
         if got_dep != want_dep:
             problems.append({'dependency_mismatch': {'missing': [x for x in want_dep if x not in got_dep][:20], 'extra': [x for x in got_dep if x not in want_dep][:20]}})
-        closed = [k for k, x in by_marker.items() if x['state'] != 'open']
+        closed = [k for k, x in by_marker.items() if (x['state'] != 'open') != (plan['I'].get(k, {}).get('status') == 'done')]
         report['verified'] = {'labels_present': sum(1 for l in plan['labels'] if l['name'] in labels), 'milestones_present': len(m['milestones']),
                               'epics_registered': len(m['epics']), 'issues_registered': len(m['issues']),
                               'native_sub_issue_links': len(got_sub), 'native_dependency_links': len(got_dep),

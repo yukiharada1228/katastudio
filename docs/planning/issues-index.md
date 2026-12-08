@@ -9,13 +9,13 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E01-01 (#45) | R0 | P0 | documentation | critical | para+human | ready | Claude Code利用条件・本人認証・年齢条件の一次資料台帳 | — |
-| E01-02 (#46) | R0 | P0 | documentation | critical | para+human | ready | VideoQ・engineering-video-skills・code-server・Astryx等のライセンス台帳 | — |
-| E01-03 (#57) | R0 | P0 | adr | high | para+human | blocked | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）の確定記録（ADR-049） | E01-02 |
+| E01-02 (#46) | R0 | P0 | documentation | critical | para+human | done | VideoQ・engineering-video-skills・code-server・Astryx等のライセンス台帳 | — |
+| E01-03 (#57) | R0 | P0 | adr | high | para+human | ready | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）の確定記録（ADR-049） | E01-02 |
 | E01-04 (#53) | R0 | P0 | adr | critical | para+human | blocked | Anthropicへの提供形態照会と回答に基づくホスティング条件判断（ADR-001） | E01-01 |
 | E01-05 (#47) | R0 | P0 | documentation | high | para+human | ready | 正式名称・配布識別子（bin名kata、npm scope、GitHub owner、商標）の利用可能性確認 | — |
 | E01-06 (#238) | R3 | P0 | documentation | high | para+human | blocked | 利用規約・プライバシーポリシー・保持期間告知・年齢確認方針の作成と承認 | E41-04 |
 | E01-07 (#48) | R0 | P0 | documentation | critical | para+human | ready | Cloudflare利用条件の台帳（beta条項・第三者コード実行・abuse対応） | — |
-| E01-08 (#58) | R0 | P0 | adr | high | para+human | blocked | engineering-video-skillsの再配布条件とDRAFT全件既定配置の承認 | E01-02 |
+| E01-08 (#58) | R0 | P0 | adr | high | para+human | needs-decision | engineering-video-skillsの再配布条件とDRAFT全件既定配置の承認 | E01-02 |
 | E01-09 (#54) | R0 | P0 | documentation | high | para+human | blocked | 個人情報・未成年・年齢確認・保持期間方針の論点整理と初期方針の承認 | E01-01 |
 
 ## E02 (#2) Sandbox SDK実地Spikeと実行基盤の決定

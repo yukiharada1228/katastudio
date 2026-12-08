@@ -297,7 +297,8 @@
    "ST-01-AT",
    "AG-04-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#271",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -316,7 +317,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -326,7 +327,6 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -491,7 +491,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -500,7 +500,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -32443,7 +32443,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "needs-decision",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -32452,7 +32452,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:needs-decision",
    "plan:managed"
   ]
  },

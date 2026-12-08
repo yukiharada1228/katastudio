@@ -87,6 +87,8 @@ def render_issue(x, plan, nums):
     L = []
     L.append(f"<!-- {MARKER}: {x['id']} -->")
     L.append(f"> 内部ID `{x['id']}` ／ Epic {_ref(x['epic'], nums)} ／ Milestone `{x['milestone']}` ／ Priority `{x['priority']}` ／ Type `{x['type']}` ／ Risk `{x['risk']}`")
+    if x.get('status') == 'done':
+        L.append(f"> **完了**{('（' + x['delivered_by'] + '）') if x.get('delivered_by') else ''}{('、結論: ' + x['outcome_final']) if x.get('outcome_final') else ''}")
     L.append('> この本文は `planning/issues.json` から生成される。編集は計画JSONを更新して `planning/tools/github_sync.py` で反映する。')
     L.append('')
     L.append('## Summary\n\n' + x['summary'])
