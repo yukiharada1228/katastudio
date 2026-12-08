@@ -30403,7 +30403,7 @@
   ],
   "scope": [
    "GraphEnvelope→描画モデルの変換（読み取り専用）",
-   "ELKレイアウト（Web Worker、決定的な設定）",
+   "dagreによる階層レイアウト（Web Worker、決定的な設定）。設計タブの同心円表示はレイヤー分類から座標を直接計算する",
    "ノード選択、詳細パネル枠、凡例、stale／partial表示",
    "ノード数上限と縮退表示"
   ],
@@ -30412,7 +30412,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "レイアウトはELKをWeb Workerで実行し、入力ノード・辺をID昇順に並べ、乱数を使わない設定に固定する。結果座標はrevisionとviewをキーにメモリ上でのみ保持する",
+   "レイアウトはdagreをWeb Workerで実行し、入力ノード・辺をID昇順に並べ、乱数を使わない設定に固定する。結果座標はrevisionとviewをキーにメモリ上でのみ保持する",
    "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-042）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
@@ -30435,10 +30435,10 @@
    "§10, §5"
   ],
   "research_notes": [
-   "`elkjs` のnpm上のライセンスは EPL-2.0 OR GPL-3.0-or-later であり、採用には人間の承認が必要（E01-02の台帳で確認）"
+   "2026-12-09: ELK.js（EPL-2.0 OR GPL-3.0-or-later。ブラウザに配るバンドルでもソース入手方法の提示義務がある）に代えて、MITの `@dagrejs/dagre@3.1.4` を採用した（所有者が選定を委任し、ライセンスの負担が小さい方を採用）。dagreは辺の経路計算と入れ子（sub-flow）が弱いため、入れ子が必要な表示はグループノードの座標を自前で計算する"
   ],
-  "title": "graph-ui基盤（React Flow・ELKレイアウト・決定的配置・キーボード操作）",
-  "summary": "GraphEnvelopeを描画する共通のグラフUI基盤を、`@xyflow/react` とELKによるレイアウトで実装し、同じ入力で同じ配置になること、キーボード操作、ノード選択と詳細パネルの枠を提供する。",
+  "title": "graph-ui基盤（React Flow・dagreレイアウト・決定的配置・キーボード操作）",
+  "summary": "GraphEnvelopeを描画する共通のグラフUI基盤を、`@xyflow/react` と `@dagrejs/dagre`（MIT）によるレイアウトで実装し、同じ入力で同じ配置になること、キーボード操作、ノード選択と詳細パネルの枠を提供する。",
   "adr_related": [],
   "decides_adrs": [],
   "acceptance": [

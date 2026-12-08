@@ -25,7 +25,8 @@
 | xterm.js | `xtermjs/xterm.js@196f7bca6f8c60137c8ee7dbfdbb7859c5b2fe7b`、npm `@xterm/xterm@6.0.0` | MIT | The xterm.js authors、SourceLair Private Company、Christopher Jeffrey。addonによっては追加の著作権者（addon-ligatures: Jeffrey Principe、addon-program-status: Miguel de Icaza） | 依存 → Studio UI（PolyForm対象） | 可（MIT） | バンドルに含める場合は本体と使用するaddonそれぞれのLICENSEを残す | — | 確認済み |
 | Cloudflare Sandbox SDK | `cloudflare/sandbox-sdk@61cac81b53334b314e4a4daf04486b9cee9b65c2`、npm `@cloudflare/sandbox@1.0.3` | Apache-2.0 | （LICENSE本文に著作権行なし。NOTICEファイルなし） | 依存 → 管理プレーン（PolyForm対象） | 可（Apache-2.0） | ライセンス全文。NOTICEファイルはリポジトリにもnpm tarball（1.0.3、LICENSEのみ）にも無い | — | 確認済み |
 | React Flow | npm `@xyflow/react@13.0.3` | MIT | （npmメタデータのみ） | 依存 → Studio UI（graph-ui、PolyForm対象） | 保留（原文未確認） | バンドルに含める場合はMIT表示 | — | 未確認（原文はE38-01） |
-| ELK.js | npm `elkjs@0.12.2` | EPL-2.0 OR GPL-3.0-or-later | （npmメタデータのみ） | 依存 → Studio UI（graph-ui、PolyForm対象）のブラウザバンドル | 要判断。EPL-2.0を選択した場合でも、オブジェクトコード（ブラウザに配るバンドル）を配布する際は、改変の有無にかかわらずソースコードの入手方法を示す義務がある（EPL-2.0 第3.2条）。PolyForm対象のStudio UIと同じバンドルで配布してよいかの解釈は未確定 | EPL-2.0の表示とソースの入手方法 | — | 要判断（第4節） |
+| ELK.js | npm `elkjs@0.12.2` | EPL-2.0 OR GPL-3.0-or-later | （npmメタデータのみ） | **採用しない**（2026-12-09決定。代替は下記dagre） | — | — | — | 不採用 |
+| dagre | npm `@dagrejs/dagre@3.1.4` | MIT | （npmメタデータのみ） | 依存 → Studio UI（graph-ui、PolyForm対象） | 保留（原文未確認） | バンドルに含める場合はMIT表示 | — | 未確認（原文はE38-01） |
 | Drizzle ORM / Drizzle Kit | npm `drizzle-orm@0.45.4`（Apache-2.0）、`drizzle-kit@0.31.11`（MIT） | Apache-2.0 / MIT | （npmメタデータのみ） | 依存 → 生成アプリ（MIT対象）と管理プレーン | 保留（原文未確認）。一般に、MIT対象のコードがApache-2.0のパッケージに依存しても、KataStudio側のコードのライセンス（MIT）は変わらない | パッケージ側。`drizzle-orm@0.45.4` のnpm tarballにはLICENSE・NOTICEファイルが見当たらない（`npm pack --dry-run` の一覧で確認）。リポジトリ側のNOTICEの有無は未確認 | — | 未確認（原文はE38-01。版はADR-016で決定） |
 | その他の生成アプリ依存（主要） | npm: `better-auth@1.7.30`、`@better-auth/drizzle-adapter@1.7.30`、`hono@5.0.0`、`@trpc/server`・`client`・`tanstack-react-query@11.36.8`、`zod@4.6.7`、`react`・`react-dom@19.3.1`、`react-router@8.5.3`、`@tanstack/react-query@5.108.7`、`vite@8.4.2`、`tailwindcss@4.3.5`、`i18next@27.2.11`、`react-i18next@18.0.3` | MIT | — | 依存 → 生成アプリ（MIT対象） | 保留（原文未確認） | パッケージ側 | — | 未確認（npmメタデータの値のみ。版は latest で、VideoQ固定版との差はE38-01で照合） |
 | その他（ISC・二重ライセンス等） | npm `lucide-react@1.89.0`（ISC）、`wrangler@4.172.0`（MIT OR Apache-2.0） | ISC / MIT OR Apache-2.0 | — | 依存 → 生成アプリ（MIT対象） | 保留（原文未確認） | パッケージ側 | — | 未確認（同上） |
@@ -41,7 +42,7 @@
   - `apps/worker/security/cpython-hashlib/LICENSE`: Python Software Foundation License系（CPythonのライセンス履歴を含む277行）。`apps/worker` ごと除外対象であり、抽出しない。
   - `apps/web/NOTICE` と `apps/web/THIRD_PARTY_LICENSES.md`: デジタル庁デザインシステムを参照した非公式レジストリ（shadcn-digital-agency-jp）由来の部品に関する告知。参照元 `digital-go-jp/design-system-example-components-react` はMIT（Copyright (c) 2025 デジタル庁）。設計上の決定（デジタル庁デザインシステムを継承しない）により、これらの部品と告知はすべて抽出しない。
 - **VideoQ内で、PolyForm以外のライセンス表示や第三者の著作権表示があるファイル**（`git grep` でライセンス表示を検索して確認。第5節）:
-  - `apps/api/src/features/lti/course-history-client.ts`: 埋め込みスクリプトに `@copyright 2026 VideoQ contributors` と `@license ... GNU GPL v3 or later` の表示がある（LMS連携用のスクリプトとみられる）。作者の許諾だけではMITにできない可能性があるため、**抽出しない**。LTI連携は業務固有機能として除外対象でもある。
+  - `apps/api/src/features/lti/course-history-client.ts`: 埋め込みスクリプトに `@copyright 2026 VideoQ contributors` と `@license ... GNU GPL v3 or later` の表示がある（LMS連携用のスクリプト）。所有者によれば一時的なファイルで、コントリビュータの許可も得ている（2026-12-09、所有者の申告。書面の記録は本台帳では確認していない）。LTI連携は業務固有機能として除外対象であるため、いずれにしても**抽出しない**。
   - `apps/web/public/licenses/mediabunny.txt`: 動画処理ライブラリ mediabunny（MPL-2.0、Copyright (c) Vanilagy）の告知。mediabunnyは除外対象であり、抽出しない。
   - `apps/api/worker-configuration.d.ts`: `wrangler types` が生成した型定義で、Cloudflare／Microsoft のApache-2.0のヘッダーを含む。作者の著作物ではないため、**抽出せず、生成アプリ側で `wrangler types` により再生成する**。
   - `apps/worker/security/ffmpeg-lambda/package.py`、`apps/inference/vllm/security/kernel-20261203-review.json`: ライセンス表示を含むが、いずれも除外対象（Python worker、推論）であり抽出しない。
@@ -76,17 +77,17 @@
 | Astryx・StyleX・Figtree | 生成アプリの依存（Figtreeはtheme-neutralに同梱） | Astryx（MIT）とFigtree（OFL-1.1）は原文を確認済みで、生成アプリの商用利用を妨げない。StyleXは保留（E38-01で原文確認後） |
 | Drizzle ORM（Apache-2.0）ほか生成アプリの依存 | 依存（package.jsonで参照） | 保留（E38-01で原文確認後）。npmメタデータ上はコピーレフトのライセンスは見当たらず、一般にMIT対象のコードは自身のライセンスのまま許容的ライセンスのパッケージに依存できる |
 | Claude Code | 生成アプリには含めない（Sandboxイメージ側） | 対象外 |
-| ELK.js（EPL-2.0 OR GPL-3.0-or-later） | 生成アプリには含めない（Studio UI側） | MIT対象との両立の問題は無い。Studio UIでの扱いは第4節 |
+| ELK.js（EPL-2.0 OR GPL-3.0-or-later） | 採用しない（dagre（MIT）に変更） | 対象外 |
 
 注意: 生成アプリのテンプレートが依存として参照するだけのパッケージは、KataStudioがそのソースを再配布するものではない。ただし、`kata` CLIやテンプレートを配布物（tarball等。ADR-053）として同梱する場合は、同梱した依存のライセンス表示を配布物に含める必要がある（E32-13）。
 
 ## 4. 人間の判断が必要な事項（E01-03・E01-08・E12-02 等へ引き渡す）
 
-1. **VideoQの作者以外の寄与と第三者由来コード**（E01-03、E09-01）: 抽出対象に別の人のアカウント・匿名のコミットが含まれる場合の扱い。botやAIエージェント用アカウントによるコミットを作者の著作物として扱うかの判断。GPL表示のある `course-history-client.ts` の由来（「VideoQ contributors」の範囲と、GPLを表示した理由）の確認。
+1. **VideoQの作者以外の寄与と第三者由来コード**（E01-03、E09-01）: 抽出対象に別の人のアカウント・匿名のコミットが含まれる場合の扱い。botやAIエージェント用アカウントによるコミットを作者の著作物として扱うかの判断。（`course-history-client.ts` は所有者の申告により解決済み: 一時的なファイルで、コントリビュータの許可を取得済み。除外対象のため抽出しない）
 2. **Sandboxイメージに入るツールの告知**（E06-01）: GPL系のツールを含む場合の告知文とソース入手方法の提示方法。
 3. **engineering-video-skillsの講演要約・登壇者名の再配布**（E01-08）: LICENSEの追記により第三者資料はMITの対象外。references 191件を生成アプリへ同梱してよいか。
 4. **DRAFT全118件の既定配置**（E01-08、E12-02）。
-5. **ELK.jsのライセンス選択**: EPL-2.0を選択してStudio UIのブラウザバンドルに含めるか、別のレイアウトエンジン（dagre等）に替えるか。
+5. ~~ELK.js~~ **解決済み**（2026-12-09）: 所有者が選定を委任し、ライセンスの負担が小さいMITの `@dagrejs/dagre` を採用、ELK.jsは採用しない（E20-01）。
 6. **Claude Codeのイメージ同梱**（E01-01、E01-04）: Commercial Termsへの同意主体と条件の確定。
 7. **Open VSXの利用規約**: 拡張機能を後で有効にする場合に確認する（ADR-011）。
 

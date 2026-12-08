@@ -224,7 +224,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E20-01 (#142) | R2 | P0 | feature | medium | para | blocked | graph-ui基盤（React Flow・ELKレイアウト・決定的配置・キーボード操作） | E39-02 |
+| E20-01 (#142) | R2 | P0 | feature | medium | para | blocked | graph-ui基盤（React Flow・dagreレイアウト・決定的配置・キーボード操作） | E39-02 |
 | E20-02 (#183) | R2 | P0 | feature | medium | para | blocked | データタブ（ER図・列詳細・開発DBレコード閲覧） | E20-01, E18-04 |
 | E20-03 (#184) | R2 | P0 | feature | medium | para | blocked | ビジネスタブ（業務型・操作・エラー・状態契約） | E20-01, E18-04 |
 | E20-04 (#185) | R2 | P0 | feature | medium | para | blocked | 設計タブ（レイヤー別全体図・モジュールグラフ・ファイルグラフ） | E20-01, E18-04 |
