@@ -470,7 +470,9 @@
    "LEG-01-AT",
    "ST-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "go",
+  "delivered_by": "(E01-03 PR)",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -491,7 +493,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -500,8 +502,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:go"
   ]
  },
  {

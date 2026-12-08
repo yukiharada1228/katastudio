@@ -1,15 +1,53 @@
 # ライセンス構成
 
-2026-12-09、リポジトリ所有者の決定による。詳細な経緯は `docs/adr/ADR-049.md`。
+2026-12-09、リポジトリ所有者の決定による。経緯と判断基準は `docs/adr/ADR-049.md`、第三者資産の条件は `docs/legal/third-party-licenses.md`。
 
-| 対象 | ライセンス | 該当する（予定の）パス |
+## 要点
+
+- **Studio本体**（管理プレーン、Studio UI、Sandboxイメージ）は [PolyForm Noncommercial License 1.0.0](LICENSE)（非商用目的に限る）。
+- **生成アプリに入るもの、および生成アプリが依存するもの**（テンプレート、`kata` CLI、公式モジュール、検査ツール、Analyzer等）は [MIT License](LICENSE-MIT)。**KataStudioで生成したアプリは商用利用できる。**
+- 下表に無いパスは、ルートの `LICENSE`（PolyForm Noncommercial）に従う。
+- パスは計画時点の予定であり、現時点で実装は存在しない。各パッケージの作成時に、パッケージごとの `LICENSE` と `package.json` の `license` を下表に合わせる（Issue E03-01でCI検査を追加する）。
+
+## パス別の区分
+
+| 区分 | ライセンス | パス |
 |---|---|---|
-| **Studio本体**（管理プレーン、Studio UI、Sandboxイメージ） | [PolyForm Noncommercial License 1.0.0](LICENSE)（非商用目的に限る） | `apps/studio-web`、`apps/control-api`、`packages/control-*`、`packages/studio-ui`、`packages/graph-ui`、`sandbox/` |
-| **生成アプリに入るもの、および生成アプリが依存するもの** | [MIT License](LICENSE-MIT)（商用利用可） | `packages/starter`、`packages/starter-python`、`packages/starter-ui`、`packages/design-tokens`、`packages/module-registry`、`packages/module-engine`、`packages/cli`（`kata`）、`packages/eslint-plugin-kata`、`packages/analyzer-*`、`packages/graph-contract`、`packages/skills/studio`、`kata generate` が生成するコード |
-| 上記以外（設計書、計画、調査、ツール等、このリポジトリの現在の内容） | PolyForm Noncommercial License 1.0.0 | `docs/`、`planning/` ほか |
+| Studio本体 | PolyForm Noncommercial 1.0.0 | `apps/studio-web`、`apps/control-api`、`packages/control-domain`、`packages/control-application`、`packages/control-adapters`、`packages/control-contracts`、`packages/studio-ui`、`packages/graph-ui`、`sandbox/`（supervisor、verifier、runner、イメージ定義を含む） |
+| 生成アプリに入るもの | MIT | `packages/starter`（生成アプリのテンプレート一式。`CLAUDE.md`、`.claude/` 設定を含む）、`packages/starter-python`、`packages/starter-ui`、`packages/design-tokens`、`packages/module-registry`（公式モジュールの配置物）、`packages/skills/studio`（Studio固有Skill）、`packages/skills/manifest.json`、`kata generate` が生成するコード |
+| 生成アプリが依存するもの | MIT | `packages/cli`（`kata`）、`packages/module-engine`、`packages/eslint-plugin-kata`、`packages/analyzer-core`、`packages/analyzer-ts`、`packages/analyzer-db`、`packages/analyzer-python`、`packages/graph-contract` |
+| 上流Skill（第三者資産の同梱） | 上流のMIT（著作権表示は上流のまま。再ライセンスしない） | `packages/skills/upstream`（engineering-video-skills の固定commitの全件。上流の `LICENSE` を同梱） |
+| 開発・計画・検証用 | PolyForm Noncommercial 1.0.0 | `docs/`、`planning/`、`spikes/`、`tests/`（ルート）、`scripts/`（ルート）、`infra/`、`.github/`（ルート）、`packages/skills/scripts`、`packages/skills/tests` |
 
-- KataStudioで生成したアプリは、商用利用できる。
-- VideoQ（PolyForm Noncommercial）から抽出して上表のMIT対象へ含める部分は、VideoQの作者（本リポジトリの所有者本人）がMITでの提供を許諾している。対象は作者が著作権を持つ部分に限り、作者以外の寄与・第三者由来のコードが含まれないことを抽出時に確認する（Issue E09-01）。VideoQリポジトリ自体のライセンスは変更しない。
-- 第三者の資産（engineering-video-skills、Astryx、code-server等）は、それぞれのライセンスに従う（Issue E01-02の台帳）。
-- パスは計画時点の予定であり、現時点で実装は存在しない。各パッケージの作成時に、パッケージごとの `LICENSE` と `package.json` の `license` を上表に合わせる（Issue E03-01）。MIT対象のパッケージは、PolyForm対象のパッケージに依存しない。
-- 上表に無いパスは、ルートの `LICENSE`（PolyForm Noncommercial）に従う。
+## 依存方向の規則
+
+- MIT対象のパッケージは、PolyForm Noncommercial対象のパッケージに依存しない（生成アプリの商用利用を妨げないため）。
+- PolyForm Noncommercial対象のパッケージは、MIT対象のパッケージに依存してよい（例: `apps/control-api` が Analyzer を、`packages/graph-ui` が `packages/graph-contract` を使う）。
+- `packages/starter-ui` は `packages/studio-ui` に依存しない（設計書§29.11、要求DS-05）。
+
+2026-12-09時点の計画（`planning/issues.json`）で、MIT対象のパッケージを成果物とするIssueのScope・Technical Designを走査し、PolyForm対象への依存を前提とする記述が無いことを確認した（studio-uiへの言及は、いずれも「依存しない」ことの検査か、別成果物の記述）。
+
+## VideoQ由来コード
+
+VideoQ（PolyForm Noncommercial 1.0.0）から抽出してMIT対象へ含める部分は、VideoQの作者（本リポジトリの所有者本人）がMITでの提供を許諾している（2026-12-09）。許諾が及ぶのは作者が著作権を持つ部分に限り、作者以外の寄与・第三者由来のコードが含まれないことを抽出時に確認する（Issue E09-01）。VideoQリポジトリ自体のライセンスは変更しない。
+
+## 第三者資産
+
+第三者の資産は、それぞれのライセンスに従う（`docs/legal/third-party-licenses.md`）。MIT対象との関係の要点:
+
+| 資産 | MIT対象との関係 |
+|---|---|
+| engineering-video-skills | 上流自体がMIT。生成アプリへ全件を無改変で同梱し、上流の `LICENSE`（第三者資料はMITの対象外とする追記を含む）を同梱する。講演要約の再配布条件はIssue E01-08 |
+| Astryx（MIT）、Figtree（OFL-1.1） | 生成アプリの依存として利用できる。同梱する場合はAstryxのLICENSEと配色の第三者表示、FigtreeのOFLを保持 |
+| npm・PyPIの依存（Drizzle、Better Auth、Hono、tRPC、Zod、React、FastAPI等） | 生成アプリの依存。原文の照合までは再配布を保留（Issue E38-01）。メタデータ上はいずれも許容的ライセンス |
+| ELK.js（EPL-2.0 OR GPL-3.0-or-later） | 採用しない（`@dagrejs/dagre`、MITに変更） |
+| Claude Code | 生成アプリには含めない（Sandboxイメージ側。Anthropicの条件に従う） |
+
+## 著作権表示
+
+- `LICENSE`: `Required Notice: Copyright (c) 2026 Yuki Harada`
+- `LICENSE-MIT`: `Copyright (c) 2026 Yuki Harada`
+
+## 対外的な表記
+
+PolyForm NoncommercialはOSI定義のオープンソースではないため、KataStudioの対外的な表記は **source-available** とする（GitHubリポジトリの説明文は修正済み）。設計書 `docs/architecture/katastudio-design-v0.10.md` §30 の説明文案にある "open-source" は、受領した設計書の原文として残し、新たな文書・UIでは使わない。
