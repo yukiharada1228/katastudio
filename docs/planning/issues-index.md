@@ -145,7 +145,7 @@
 | E12-02 (#55) | R0 | P0 | spike | high | para+human | blocked | Skill発見件数・一覧予算・自動選択の実測Spike | E01-01 |
 | E12-03 (#69) | R1 | P0 | feature | low | para | blocked | Skill集合のCI検査（ID集合一致・hash・必須参照・重複・秘密・symlink） | E12-01 |
 | E12-04 (#128) | R1 | P0 | feature | medium | para | blocked | Studio固有Skillの命名規約・基盤Skill群・CLAUDE.mdテンプレート | E12-02, E32-01, E09-04 |
-| E12-05 (#140) | R3 | P0 | feature | medium | para | blocked | 上流Skills更新フロー（差分検知・検証・既存プロジェクトへの承認つき更新・復元） | E12-03, E12-04 |
+| E12-05 (#140) | R3 | P0 | feature | medium | para | blocked | 上流Skills更新フロー（差分検知・検証・既存プロジェクトへの承認つき更新・復元） | E12-03, E32-05, E12-04 |
 
 ## E13 (#13) 解析共通グラフ契約と決定性
 

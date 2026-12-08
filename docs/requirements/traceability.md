@@ -132,3 +132,4 @@
 | `kata doctor --json` | E32-07 |
 | `kata add --dry-run` | E32-02 |
 | `kata diff / update / remove (P1)` | E34-04 |
+| `kata skills update（仮称、既存プロジェクトのSkills更新）` | E12-05 |
