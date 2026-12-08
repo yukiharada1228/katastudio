@@ -11,15 +11,15 @@ def w(path, text):
     f = root / path; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(pl.safe(text.rstrip() + '\n'))
 ul = lambda xs: '\n'.join(f'- {x}' for x in xs) if xs else '- （なし）'
 # ADRs
-idx = ['# ADR索引', '', GEN, '全ADRは**候補（proposed）**であり、承認済みではない。決定は担当Issueで行い、人間の承認者・承認日を記録して accepted にする。', '',
+idx = ['# ADR索引', '', GEN, '状態が proposed のADRは候補であり、承認済みではない。決定は担当Issueで行い、人間の承認者・承認日を記録して accepted にする。', '',
        '| ADR | タイトル | 状態 | 決定を担当するIssue | 関連要求 |', '|---|---|---|---|---|']
 for a in P['adr-index']:
     idx.append(f"| [{a['id']}]({a['id']}.md) | {a['title']} | {a['status']} | {', '.join(a['owner_issues'])} | {', '.join(a['requirements'])} |")
-    w(f"docs/adr/{a['id']}.md", '\n\n'.join([f"# {a['id']} {a['title']}", GEN, f"- 状態: **{a['status']}**（未承認の候補）\n- 決定を担当するIssue: {', '.join(a['owner_issues'])}\n- 関連要求: {', '.join(a['requirements']) or '—'}\n- 関連ADR: {', '.join(a['related_adrs']) or '—'}\n- 参照しているIssue: {', '.join(a['referenced_by_issues']) or '—'}",
+    w(f"docs/adr/{a['id']}.md", '\n\n'.join([f"# {a['id']} {a['title']}", GEN, f"- 状態: **{a['status']}**{'（未承認の候補）' if a['status']=='proposed' else ''}\n- 決定を担当するIssue: {', '.join(a['owner_issues'])}\n- 関連要求: {', '.join(a['requirements']) or '—'}\n- 関連ADR: {', '.join(a['related_adrs']) or '—'}\n- 参照しているIssue: {', '.join(a['referenced_by_issues']) or '—'}",
         '## 背景\n\n' + a['context'], '## 選択肢\n\n' + ul(a['options']), '## 判断基準\n\n' + ul(a['criteria']),
-        '## 推奨案（未決定）\n\n' + a['recommendation'], '## リスク\n\n' + ul(a['risks']), '## 検証方法\n\n' + ul(a['verification']),
+        ('## 推奨案（未決定）' if a['status']=='proposed' else '## 推奨案') + '\n\n' + a['recommendation'], '## リスク\n\n' + ul(a['risks']), '## 検証方法\n\n' + ul(a['verification']),
         '## 調査で確認した事実\n\n' + ul(a['research_findings']), '## 人間の承認が必要な事項\n\n' + (a['human_approval'] or '担当Issueのレビュー承認'),
-        '## 決定\n\n未決定。担当Issueの完了時に、決定内容・承認者・承認日をここへ追記する。']))
+        '## 決定\n\n' + (a.get('decision') or '未決定。担当Issueの完了時に、決定内容・承認者・承認日をここへ追記する。')]))
 w('docs/adr/README.md', '\n'.join(idx))
 # traceability
 t = ['# 要求トレーサビリティ', '', GEN, f"要求 {len(P['requirements'])} 件。受入試験は全て not_run（未実施）。", '', '| 要求ID | 優先 | 要求 | 受入条件 | 担当Sub-issue |', '|---|---|---|---|---|']

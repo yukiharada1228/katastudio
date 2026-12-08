@@ -89,12 +89,15 @@
  },
  {
   "id": "RISK-006",
-  "severity": "critical",
-  "title": "ライセンス（PolyForm Noncommercial）の非商用制限が生成アプリ・商用デプロイ要求に及ぶ範囲が未決定",
-  "description": "KataStudioのライセンスは2026-12-09にPolyForm Noncommercial 1.0.0と決定済み。VideoQ由来コードの同一ライセンスでの利用条件の確認と、生成アプリへ配布するテンプレート等への非商用制限の扱い（DP-01・billingとの整合）が未決定。決定まで抽出に着手できない。",
+  "severity": "medium",
+  "title": "MIT対象へ含めるコードに作者以外の寄与・非互換ライセンスの第三者資産が混入する",
+  "description": "ライセンス構成は2026-12-09に決定済み（Studio本体=PolyForm Noncommercial、生成アプリと依存ツール=MIT、VideoQ抽出部分は作者がMITで許諾）。残るリスクは、抽出対象に作者以外の寄与が含まれる場合と、MIT対象がPolyForm対象に依存する・非互換の第三者資産を含む場合。",
   "mitigation_issues": [
    "E01-02",
-   "E01-03"
+   "E01-03",
+   "E09-01",
+   "E03-01",
+   "E32-13"
   ],
   "milestones": [
    "R0",

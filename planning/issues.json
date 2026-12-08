@@ -221,7 +221,7 @@
     "id": "E01-02-AT02",
     "given": "VideoQのライセンスが商用利用・sublicenseを許さない",
     "when": "台帳の再配布可否を判定する",
-    "then": "VideoQ由来コードの複製が「権利者の判断が必要（E01-03）」として記録され、判断前に複製を行うIssueがblockedである",
+    "then": "VideoQ由来コードは、作者（所有者本人）が2026-12-09にMITでの提供を許諾した範囲に限り複製できる旨と、作者以外の寄与を含む部分の扱いが記録されている",
     "status": "not_run"
    },
    {
@@ -237,6 +237,7 @@
    "VideoQがPolyForm Noncommercial 1.0.0であること、デジタル庁デザインシステム由来物（NOTICE、THIRD_PARTY_LICENSES.md）の除外範囲の記録",
    "engineering-video-skillsのMIT＋第三者資料に関する追記、全118 SkillがDRAFT自己申告であること、講演要約（references）の再配布に関する論点の記録",
    "code-serverの再配布表示（リリース同梱のLICENSEとThirdPartyNotices.txtを正とする）、拡張マーケットプレースの利用条件",
+   "MIT対象（LICENSING.md）へ含める第三者資産が、MITでの配布と両立するかの確認",
    "人間の判断が必要な項目の一覧（E01-03、E12-02へ引き渡す）"
   ],
   "out_of_scope": [
@@ -283,7 +284,7 @@
   "decides_adrs": [],
   "acceptance": [
    "対象全資産に固定commit／版・ライセンス・再配布条件・必要表示・除外物が記録されている",
-   "VideoQ由来コードの複製が「権利者の判断が必要（E01-03）」として記録され、判断前に複製を行うIssueがblockedである",
+   "VideoQ由来コードは、作者（所有者本人）が2026-12-09にMITでの提供を許諾した範囲に限り複製できる旨と、作者以外の寄与を含む部分の扱いが記録されている",
    "LICENSEの同梱が必須である旨が記録されている"
   ],
   "acceptance_requirement_ids": [
@@ -339,14 +340,14 @@
    "legal",
    "framework"
   ],
-  "risk": "critical",
+  "risk": "high",
   "execution": {
    "mode": "parallelizable",
    "human_required": true,
    "conflict_groups": [],
    "shared_files": [],
    "review_focus": [
-    "許諾の根拠が第三者にも検証可能な形で記録されているか",
+    "第三者資産のライセンス両立性が推測で確定されていないか",
     "選択肢の比較が判断基準に対して公平で、根拠（Spike結果・一次資料）が示されているか",
     "人間の承認者・承認日の記録があるか"
    ]
@@ -385,55 +386,46 @@
    {
     "id": "E01-03-AT01",
     "given": "E01-02のライセンス台帳が完了している",
-    "when": "人間がVideoQ由来コードの利用条件と生成物へのライセンス適用範囲を決定する",
-    "then": "ADR-049がacceptedとなり、承認者・承認日・許諾根拠、およびKataStudioのライセンス（PolyForm Noncommercial 1.0.0、2026-12-09決定）が記録されている",
+    "when": "決定済みのライセンス構成と照合する",
+    "then": "MIT対象に含める各第三者資産についてMITでの配布との両立可否が記録され、両立しないものが除外または別扱いとして列挙されている",
     "status": "not_run"
    },
    {
     "id": "E01-03-AT02",
-    "given": "配布物（テンプレート・CLI・モジュール）",
-    "when": "ライセンス表示を確認する",
-    "then": "LICENSEまたはそのURLとRequired Notice行が同梱される方針が記録されている",
+    "given": "LICENSING.mdの境界表",
+    "when": "設計書§5のパッケージ構成と照合する",
+    "then": "全パッケージがPolyForm対象・MIT対象のいずれかに分類され、MIT対象からPolyForm対象への依存が計画上存在しない",
     "status": "not_run"
    },
    {
     "id": "E01-03-AT03",
-    "given": "ADR-049が「構造のみ参照」である",
-    "when": "E09-02のScopeを確認する",
-    "then": "VideoQソースの複製を行わず新規実装する旨に更新されている",
-    "status": "not_run"
-   },
-   {
-    "id": "E01-03-AT04",
-    "given": "ADR-049が未承認である",
-    "when": "E09-02・E38-02の状態を確認する",
-    "then": "両Issueがblockedのままである",
+    "given": "ADR-049",
+    "when": "人間が内容を確認する",
+    "then": "決定内容・VideoQ由来コードの許諾・承認者・承認日が記録されている",
     "status": "not_run"
    }
   ],
   "scope": [
-   "選択肢ごとの適法性の前提、作業量、ST-01受入条件（動画/RAG固有コードを除き独立ビルド可能）への影響の比較",
-   "権利者（VideoQの著作権者）による許諾の有無と範囲の記録（書面またはリポジトリ上のライセンス変更・デュアルライセンス）",
-   "リポジトリ直下のLICENSE（PolyForm Noncommercial 1.0.0、配置済み）のRequired Notice行（著作権者・年）の確認",
-   "生成アプリへ配布されるテンプレート・CLI・公式モジュールのライセンス表示方針と、非商用制限が利用者の生成アプリに及ぶ範囲の決定（利用者が生成アプリを商用利用できるようにする場合の許諾方法を含む）",
-   "対外的な表記は \"source-available\" とする（GitHubリポジトリの説明文は2026-12-09に修正済み）。設計書§30の説明文案にある \"open-source\" を今後の文書・UIで使わないことの確認",
-   "決定に応じたE09-02・E38-02・E38-03の作業方式（複製可／新規実装）の確定"
+   "決定内容の記録: Studio本体（apps/studio-web、apps/control-api、packages/control-*、packages/studio-ui、packages/graph-ui、sandbox/）はPolyForm Noncommercial 1.0.0。生成アプリに入るもの・依存するもの（packages/starter、starter-python、starter-ui、design-tokens、module-registry、module-engine、cli、eslint-plugin-kata、analyzer-*、graph-contract、skills/studio、生成コード）はMIT",
+   "VideoQ由来コードの許諾の記録: 作者（所有者本人）が、抽出してMIT対象へ含める部分をMITで提供することを許諾（VideoQリポジトリ自体のライセンスは変更しない）。対象は作者が著作権を持つ部分に限る",
+   "E01-02の台帳との照合: MIT対象に含める第三者資産（engineering-video-skills、Astryx等）のライセンスがMITでの配布と両立すること、PolyForm対象とMIT対象の間の依存方向（MIT対象がPolyForm対象に依存しない）",
+   "ルートのLICENSE・LICENSE-MIT・LICENSING.md（配置済み）の記載と、著作権表示（Required Notice行、MITのCopyright行）の確認",
+   "対外的な表記は \"source-available\" とする（GitHubリポジトリの説明文は修正済み）。設計書§30の説明文案にある \"open-source\" を文書・UIで使わない"
   ],
   "out_of_scope": [
-   "抽出作業そのもの（E09-02以降）",
-   "VideoQ本体のライセンス変更作業（VideoQリポジトリは読み取り専用として扱う）",
+   "抽出作業そのもの（E09-02以降）、抽出対象ファイルの寄与者確認（E09-01）",
+   "VideoQ本体のライセンス変更（VideoQリポジトリは読み取り専用として扱う）",
    "同じEpicの他Sub-issueの成果物（E01-01, E01-02, E01-04, E01-05, E01-06, E01-07, E01-08, E01-09）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "決定は docs/adr/ADR-049.md に記録し、許諾の根拠（文書の所在・日付）を残す",
-   "「構造のみ参照」を選ぶ場合は、参照してよい範囲（ディレクトリ構成・依存一覧・設定の考え方）と複製してはならない範囲（ソースコード・テスト・文言）を定義する",
+   "決定は docs/adr/ADR-049.md に記録する。境界の一覧は LICENSING.md を正とし、パッケージ作成時の反映はE03-01、配布物の表示はE32-13で行う",
    "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-049）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
    "docs/adr/ADR-049.md",
-   "LICENSE"
+   "LICENSING.md"
   ],
   "architecture_constraints": [
    "規約・ライセンスの結論を推測で確定しない。一次資料と人間の承認記録を根拠とし、未確認の場合は外部提供を停止する（§8, LEG-01）",
@@ -447,17 +439,17 @@
    "ADRは追記式とする。決定を覆す場合は新しいADRでsupersedeし、影響する計画JSONとIssueを同じPRで更新する"
   ],
   "pre_start_decisions": [
-   "VideoQ由来コードを同一ライセンス（PolyForm Noncommercial 1.0.0）の条件で複製・配布することについてのVideoQ権利者の確認（追加の許諾が必要な場合はその決定）",
-   "生成アプリへ配布するテンプレート・CLI・モジュールに対する非商用制限の扱い（利用者による商用利用の可否と許諾方法）の決定"
+   "完了時に人間（所有者）がADR-049の記載内容と著作権表示を確認して承認する"
   ],
   "design_refs": [
    "§5, §26.1, §30"
   ],
   "research_notes": [
-   "2026-12-09: ユーザー決定によりKataStudioのライセンスをPolyForm Noncommercial License 1.0.0とし、LICENSEを配置した（VideoQのLICENSEと同文）。PolyForm Noncommercialは非商用目的に限る許諾であり、OSI定義のオープンソースライセンスではない"
+   "2026-12-09のユーザー決定: (1) KataStudioのライセンスはVideoQに合わせPolyForm Noncommercial 1.0.0、(2) 生成アプリは商用利用可能、(3) 生成アプリ部分のライセンスはMIT、(4) 生成アプリに入るもの・依存するものはMIT、Studio本体のみPolyForm Noncommercial、(5) VideoQから抽出した部分もMITで可（ユーザーはVideoQの作者）",
+   "VideoQのcontributors一覧（2026-12-09取得）には、作者のアカウントのほか、bot、AIエージェント用とみられるアカウント、別の人のアカウントによる1コミット、匿名の1コミットがある。抽出対象に作者以外の寄与が含まれないことはE09-01で確認する"
   ],
-  "title": "VideoQ由来コードの利用条件の確定と、生成物へ適用するライセンス範囲の決定（ADR-049）",
-  "summary": "KataStudioのライセンスは、2026-12-09のユーザー決定によりVideoQと同じPolyForm Noncommercial License 1.0.0とした（リポジトリ直下のLICENSE）。これを前提に、VideoQ由来コードを同一ライセンスの下で複製・改変・配布する際の条件（Required Noticeの同梱等）を確定し、生成アプリへ配布するテンプレート・CLI・モジュールに同ライセンスの非商用制限が及ぶ範囲と、要求（DP-01の商用デプロイ、billingモジュール等）との整合を人間が決定する。",
+  "title": "ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）の確定記録（ADR-049）",
+  "summary": "2026-12-09のリポジトリ所有者の決定（Studio本体はPolyForm Noncommercial License 1.0.0、生成アプリに入るものと生成アプリが依存するものはMIT License、VideoQから抽出する部分は作者である所有者本人がMITで許諾）を、E01-02のライセンス台帳と照合してADR-049として確定し、ライセンス境界に矛盾や漏れが無いことを確認する。",
   "adr_related": [
    "ADR-005"
   ],
@@ -466,10 +458,9 @@
   ],
   "outcome": "pending",
   "acceptance": [
-   "ADR-049がacceptedとなり、承認者・承認日・許諾根拠、およびKataStudioのライセンス（PolyForm Noncommercial 1.0.0、2026-12-09決定）が記録されている",
-   "LICENSEまたはそのURLとRequired Notice行が同梱される方針が記録されている",
-   "VideoQソースの複製を行わず新規実装する旨に更新されている",
-   "両Issueがblockedのままである"
+   "MIT対象に含める各第三者資産についてMITでの配布との両立可否が記録され、両立しないものが除外または別扱いとして列挙されている",
+   "全パッケージがPolyForm対象・MIT対象のいずれかに分類され、MIT対象からPolyForm対象への依存が計画上存在しない",
+   "決定内容・VideoQ由来コードの許諾・承認者・承認日が記録されている"
   ],
   "acceptance_requirement_ids": [
    "LEG-01",
@@ -508,7 +499,7 @@
    "area:framework",
    "execution:parallelizable",
    "execution:human-required",
-   "risk:critical",
+   "risk:high",
    "status:blocked",
    "plan:managed"
   ]
@@ -2068,6 +2059,13 @@
     "when": "CIの命名検査を実行する",
     "then": "検査が失敗し該当箇所を報告する",
     "status": "not_run"
+   },
+   {
+    "id": "E03-01-AT04",
+    "given": "MIT対象のパッケージがPolyForm Noncommercial対象のパッケージに依存する変更、または境界表と異なる `license` を持つパッケージ",
+    "when": "CIのライセンス境界検査を実行する",
+    "then": "検査が失敗し該当パッケージを報告する",
+    "status": "not_run"
    }
   ],
   "scope": [
@@ -2075,7 +2073,8 @@
    "CI: clean installからtypecheck/lint/test/buildと `python3 planning/validate-plan.py` を実行するworkflow",
    "tests/fixtures/ の配置規約とgolden比較ヘルパの最小実装",
    "空のapps/・packages/ディレクトリ規約（§5の構成）とREADME",
-   "旧仮称（公開コマンドとしての `studio`）を検出するCI検査（§30）"
+   "旧仮称（公開コマンドとしての `studio`）を検出するCI検査（§30）",
+   "ライセンス境界の反映（LICENSING.md）: パッケージ作成時に `package.json` の `license` とパッケージごとのLICENSEを境界表に合わせる規約と、(a) 境界表に無いパッケージ、(b) `license` の不一致、(c) MIT対象のパッケージからPolyForm Noncommercial対象のパッケージへの依存、を検出するCI検査"
   ],
   "out_of_scope": [
    "個別パッケージの実装",
@@ -2118,7 +2117,8 @@
   "acceptance": [
    "全コマンドが終了コード0で完了する",
    "typecheckジョブが失敗しmergeがブロックされる",
-   "検査が失敗し該当箇所を報告する"
+   "検査が失敗し該当箇所を報告する",
+   "検査が失敗し該当パッケージを報告する"
   ],
   "acceptance_requirement_ids": [
    "QA-01"
@@ -4698,6 +4698,13 @@
     "when": "lockfileと照合する",
     "then": "差異が全件列挙されている",
     "status": "not_run"
+   },
+   {
+    "id": "E09-01-AT04",
+    "given": "抽出対象のファイル",
+    "when": "Git履歴で作者以外の人によるコミットを調べる",
+    "then": "該当ファイルが列挙されている、または0件であることが記録されている",
+    "status": "not_run"
    }
   ],
   "scope": [
@@ -4705,7 +4712,8 @@
    "動画・RAG・LangChain・OpenAI・MCP・mediabunny・Python worker／whisper等の除外対象の列挙",
    "デジタル庁デザインシステム由来物（components/ui、lib/digital-agency、styles/digital-*、components.json、同期スクリプト、NOTICE等）と、それにのみ使われる依存（Radix、cva、tailwind-merge）の除外範囲",
    "D1経路（SQLite用Drizzle schema、drizzle-d1 migration、D1 Repository、workerd契約テスト）とPostgreSQL経路の区別",
-   "設計書§26.2/26.4/26.5の宣言版とlockfile解決版の差分表"
+   "設計書§26.2/26.4/26.5の宣言版とlockfile解決版の差分表",
+   "抽出対象（core／optional）の各ファイルについて、VideoQの作者以外の人によるコミットと第三者由来コードの有無（E01-03の許諾範囲の確認に使う）"
   ],
   "out_of_scope": [
    "コードの複製・抽出（E09-02。E01-03の決定後）",
@@ -4749,7 +4757,8 @@
   "acceptance": [
    "未分類のパッケージ・依存が0件で、各行に分類と理由がある",
    "LangChain系・OpenAI・mediabunny・pg等がcoreに含まれていない",
-   "差異が全件列挙されている"
+   "差異が全件列挙されている",
+   "該当ファイルが列挙されている、または0件であることが記録されている"
   ],
   "acceptance_requirement_ids": [
    "ST-01"
@@ -4904,7 +4913,7 @@
    "VideoQの apps/api/src には `sql` タグが1,910箇所/144ファイル（うちD1 adapter 1,243箇所）あり、DB-09（sqlタグ原則禁止）と不適合。persistence/db層に閉じておりfeatures/domain/applicationは0件。D1側は `.transaction(` を使わず `db.batch` 40箇所等で代替している"
   ],
   "title": "D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1）",
-  "summary": "E01-03で決定した方式（複製または構造参照による新規実装）で、VideoQのD1経路から1コンテキスト分の型付きCRUDを独立リポジトリとして成立させ、`sql` タグ多用箇所をDrizzle Query Builderで書き直すコストと、D1でのトランザクション代替（batch・冪等性レコード）の移植可能性を実測する。",
+  "summary": "VideoQの作者（所有者本人）がMITでの提供を許諾した範囲（作者が著作権を持つ部分。E09-01で作者以外の寄与が無いと確認したファイル）の複製により、VideoQのD1経路から1コンテキスト分の型付きCRUDを独立リポジトリとして成立させ、`sql` タグ多用箇所をDrizzle Query Builderで書き直すコストと、D1でのトランザクション代替（batch・冪等性レコード）の移植可能性を実測する。",
   "adr_related": [
    "ADR-019"
   ],
@@ -5040,12 +5049,19 @@
     "when": "workerd上で呼び出す",
     "then": "成功し、入力不正は400相当のエラーになる",
     "status": "not_run"
+   },
+   {
+    "id": "E09-02-AT04",
+    "given": "抽出対応表の各抽出元ファイル",
+    "when": "E09-01の寄与者確認結果と照合する",
+    "then": "作者以外の寄与・第三者由来コードを含むファイルが複製されていない",
+    "status": "not_run"
    }
   ],
   "scope": [
    "packages/starter（またはADR-041で決めた配置）へのAPI基盤の配置と、VideoQ内部パッケージ名（`@videoq/*`）の生成物用名称への変更",
    "Hono＋tRPCのエントリ、エラー契約、入力検証、composition root（binding注入のみ）",
-   "抽出元commitと対応表（抽出元パス→抽出先パス）の記録"
+   "抽出元commitと対応表（抽出元パス→抽出先パス）の記録。抽出物はMIT対象（LICENSING.md）であり、E09-01で作者以外の寄与・第三者由来コードが無いと確認したファイルのみを複製する（それ以外は除外または新規実装）"
   ],
   "out_of_scope": [
    "D1永続化とCRUD fixture（E09-05）、フロントエンド（E38-02）、品質基盤（E38-03）、認証（E33-01）",
@@ -5088,7 +5104,8 @@
   "acceptance": [
    "全て成功する",
    "0件である",
-   "成功し、入力不正は400相当のエラーになる"
+   "成功し、入力不正は400相当のエラーになる",
+   "作者以外の寄与・第三者由来コードを含むファイルが複製されていない"
   ],
   "acceptance_requirement_ids": [
    "ST-01",
@@ -33490,10 +33507,17 @@
     "when": "starterのscriptsから `kata` を実行する",
     "then": "ローカルbinの固定版が実行され、第三者パッケージが取得されない",
     "status": "not_run"
+   },
+   {
+    "id": "E32-13-AT03",
+    "given": "配布物",
+    "when": "ライセンス表示を検査する",
+    "then": "各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない",
+    "status": "not_run"
    }
   ],
   "scope": [
-   "配布方式の比較（npm公開／tarball同梱／Git依存）と決定。npm公開は名称（E01-05）の決定と、配布物へのライセンス適用範囲（E01-03）の決定後のみ。配布物にはLICENSE（PolyForm Noncommercial 1.0.0）とRequired Notice行を同梱する",
+   "配布方式の比較（npm公開／tarball同梱／Git依存）と決定。npm公開は名称（E01-05）の決定と、配布物へのライセンス適用範囲（E01-03）の決定後のみ。配布物（MIT対象）にはMIT Licenseの全文と著作権表示を同梱する",
    "配布物のビルド（依存の同梱範囲、同梱registryを含むCLIパッケージ）",
    "モノレポ外のディレクトリで、配布物だけを使ってstarterを `npm ci`・typecheck・`kata list --json` する検証",
    "`kata` の実行はプロジェクトのローカルbin（固定パス）を使い、同名の第三者パッケージが解決されないこと"
@@ -33536,7 +33560,8 @@
   ],
   "acceptance": [
    "workspaceリンクなしで成功し、`kata list --json` が動作する",
-   "ローカルbinの固定版が実行され、第三者パッケージが取得されない"
+   "ローカルbinの固定版が実行され、第三者パッケージが取得されない",
+   "各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない"
   ],
   "acceptance_requirement_ids": [
    "MOD-01",

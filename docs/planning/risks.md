@@ -9,7 +9,7 @@
 | RISK-003 | critical | egress原則denyとTLS非復号が両立しない可能性 | HTTPSの許可にプラットフォームのTLS終端が伴う。 | E40-02, E40-06, E07-02, E40-10 | R0, R2 |
 | RISK-004 | high | Sandbox SDK 1.xで自作範囲が大きくbeta依存がある | preview中継・プロセス管理・idle判定・停止時保存を自作。public beta機能に依存。 | E02-01, E02-04, E02-05, E06-02, E06-04 | R0, R2 |
 | RISK-005 | critical | 年齢条件によりイベント参加者へ提供できない可能性 | Claudeの利用は18歳以上。 | E01-01, E24-01, E01-06 | R0, R4 |
-| RISK-006 | critical | ライセンス（PolyForm Noncommercial）の非商用制限が生成アプリ・商用デプロイ要求に及ぶ範囲が未決定 | KataStudioのライセンスは2026-12-09にPolyForm Noncommercial 1.0.0と決定済み。VideoQ由来コードの同一ライセンスでの利用条件の確認と、生成アプリへ配布するテンプレート等への非商用制限の扱い（DP-01・billingとの整合）が未決定。決定まで抽出に着手できない。 | E01-02, E01-03 | R0, R1 |
+| RISK-006 | medium | MIT対象へ含めるコードに作者以外の寄与・非互換ライセンスの第三者資産が混入する | ライセンス構成は2026-12-09に決定済み（Studio本体=PolyForm Noncommercial、生成アプリと依存ツール=MIT、VideoQ抽出部分は作者がMITで許諾）。残るリスクは、抽出対象に作者以外の寄与が含まれる場合と、MIT対象がPolyForm対象に依存する・非互換の第三者資産を含む場合。 | E01-02, E01-03, E09-01, E03-01, E32-13 | R0, R1 |
 | RISK-007 | high | DB-09（sqlタグ禁止）とVideoQ実装・Drizzle通常利用の不適合 | D1 adapterにsqlタグ1,243箇所。書換えコストと許容範囲の決定が必要。 | E09-03, E29-07, E29-02 | R0, R1 |
 | RISK-008 | high | Drizzle版選定（0.45系／1.0 RC）による生成物形式の差と再移行 |  | E26-03 | R0, R1 |
 | RISK-009 | critical | D1のテーブル再構築でCASCADEによりデータを失う可能性 |  | E26-04, E27-01 | R0, R1 |

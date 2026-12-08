@@ -47,7 +47,7 @@
 - RISK-003 egress原則denyとTLS非復号が両立しない可能性
 - RISK-004 Sandbox SDK 1.xで自作範囲が大きくbeta依存がある
 - RISK-005 年齢条件によりイベント参加者へ提供できない可能性
-- RISK-006 ライセンス（PolyForm Noncommercial）の非商用制限が生成アプリ・商用デプロイ要求に及ぶ範囲が未決定
+- RISK-006 MIT対象へ含めるコードに作者以外の寄与・非互換ライセンスの第三者資産が混入する
 - RISK-007 DB-09（sqlタグ禁止）とVideoQ実装・Drizzle通常利用の不適合
 - RISK-008 Drizzle版選定（0.45系／1.0 RC）による生成物形式の差と再移行
 - RISK-009 D1のテーブル再構築でCASCADEによりデータを失う可能性
@@ -112,7 +112,7 @@ Studio SaaSなしで単独利用できる生成アプリのFramework（VideoQ由
 
 **リスク**
 
-- RISK-006 ライセンス（PolyForm Noncommercial）の非商用制限が生成アプリ・商用デプロイ要求に及ぶ範囲が未決定
+- RISK-006 MIT対象へ含めるコードに作者以外の寄与・非互換ライセンスの第三者資産が混入する
 - RISK-007 DB-09（sqlタグ禁止）とVideoQ実装・Drizzle通常利用の不適合
 - RISK-008 Drizzle版選定（0.45系／1.0 RC）による生成物形式の差と再移行
 - RISK-009 D1のテーブル再構築でCASCADEによりデータを失う可能性

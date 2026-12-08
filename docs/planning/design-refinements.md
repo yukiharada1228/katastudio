@@ -29,7 +29,7 @@
 | 1 | Critical | Claude Codeの公式資料に hosted sandboxes での提供条件の明文がある。一方で「Claude.aiの資格情報・セッショントークンを collect／store／intermediate してはならない」とも明記 | §8の前提と整合するが、PTY中継を通るログインコード、Studio運用ディスク上の資格情報ファイル、egress中継が該当し得るかは未確定 | E01-01（台帳）、E01-04（Anthropic照会とADR-001）。未解決の間はG-R4がNo-Go |
 | 2 | Critical | 未改変CLIのBash等を別環境で実行させる公式機能は確認できない。資格情報ファイルのread拒否は既定に無い。Hooks・MCP・statusLine等はサンドボックス外で実行される | §29.1のAgent／Execution分離は公式機構だけではそのまま成立しない | E40-01（Spike）、E40-06（ADR-033、人間による残余リスク受容）、E06-03、E07-01。不成立時はADR-050 |
 | 3 | Critical | Sandboxのegressは、インターネット無効時にinterceptしたHTTP／HTTPSのみ通り、HTTPSのinterceptはプラットフォームCAによるTLS終端 | §29.2の「原則deny」と「TLSの復号を行わない」が同時に満たせない可能性 | E40-02（Spike）、E40-06（ADR-034、人間判断）、E07-02 |
-| 4 | Critical | VideoQのライセンスはPolyForm Noncommercial 1.0.0 | §5・§26の「抽出」と§30のOSS公開案が衝突 | E01-02、E01-03（ADR-049）。**2026-12-09にユーザー決定でKataStudioもPolyForm Noncommercial 1.0.0とした（LICENSE配置済み）**。生成アプリへの非商用制限の扱いとVideoQ由来コードの利用条件の確認が残り、決定までE09-03以降がblocked |
+| 4 | Critical | VideoQのライセンスはPolyForm Noncommercial 1.0.0 | §5・§26の「抽出」と§30のOSS公開案が衝突 | **2026-12-09に所有者が決定（ADR-049、LICENSING.md）**: Studio本体はPolyForm Noncommercial 1.0.0、生成アプリに入るもの・依存するものはMIT、VideoQ抽出部分は作者（所有者本人）がMITで許諾。残るのは台帳との照合（E01-02、E01-03）と、抽出対象に作者以外の寄与が無いことの確認（E09-01） |
 | 5 | Critical | Claudeの利用は18歳以上（Consumer Terms） | §16のイベント参加者（学生）に本人アカウント方式を提供できない場合がある | E01-01、E24-01、E01-06 |
 | 6 | High | Sandbox SDKは1.0で全面書換え。`getSandbox()`・`exposePort()`・session・`sleepAfter` は無く、自前DO＋ctx.containerで中継・プロセス管理・idle判定を自作する | §4・§7・§18はSDK 0.x相当の機能を想定 | E02を6件に分割（E02-01〜06）、ADR-002、E06-02（supervisor）、E06-04（lifecycle） |
 | 7 | High | デプロイ環境では全プロセスがroot相当のcapabilityを持ち、非rootは隔離境界にならない（プラットフォーム公式の明記）。境界はコンテナ単位のみ | §7・E06の受入「非root」は隔離の根拠にならない | E06-01の受入から隔離根拠としての非rootを外し、衛生として維持。境界はE40-01で検証 |
@@ -92,7 +92,7 @@
 
 `docs/planning/human-decisions.md`（生成物）に全件を列挙。R0で先行して必要なもの:
 
-1. VideoQ由来コードの利用条件の確認と、生成アプリへ配布するテンプレート等への非商用制限の扱い（E01-03）。KataStudio本体のライセンスは2026-12-09にPolyForm Noncommercial 1.0.0と決定済み
+1. （決定済み、2026-12-09）ライセンス構成: Studio本体はPolyForm Noncommercial、生成アプリと依存ツールはMIT、VideoQ抽出部分は作者がMITで許諾。E01-03は台帳との照合と記録の確定のみ
 2. Anthropicへの照会と提供可否の判断（E01-04）
 3. Workers Paid契約・Spike用課金リソース・運営者Claudeアカウントの検証利用（E02-01ほか）
 4. 3つの別registrable domainの取得（E02-06）

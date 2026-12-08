@@ -1252,7 +1252,7 @@
   "id": "E01-02-AT02",
   "given": "VideoQのライセンスが商用利用・sublicenseを許さない",
   "when": "台帳の再配布可否を判定する",
-  "then": "VideoQ由来コードの複製が「権利者の判断が必要（E01-03）」として記録され、判断前に複製を行うIssueがblockedである",
+  "then": "VideoQ由来コードは、作者（所有者本人）が2026-12-09にMITでの提供を許諾した範囲に限り複製できる旨と、作者以外の寄与を含む部分の扱いが記録されている",
   "status": "not_run",
   "issue_id": "E01-02"
  },
@@ -1267,32 +1267,24 @@
  {
   "id": "E01-03-AT01",
   "given": "E01-02のライセンス台帳が完了している",
-  "when": "人間がVideoQ由来コードの利用条件と生成物へのライセンス適用範囲を決定する",
-  "then": "ADR-049がacceptedとなり、承認者・承認日・許諾根拠、およびKataStudioのライセンス（PolyForm Noncommercial 1.0.0、2026-12-09決定）が記録されている",
+  "when": "決定済みのライセンス構成と照合する",
+  "then": "MIT対象に含める各第三者資産についてMITでの配布との両立可否が記録され、両立しないものが除外または別扱いとして列挙されている",
   "status": "not_run",
   "issue_id": "E01-03"
  },
  {
   "id": "E01-03-AT02",
-  "given": "配布物（テンプレート・CLI・モジュール）",
-  "when": "ライセンス表示を確認する",
-  "then": "LICENSEまたはそのURLとRequired Notice行が同梱される方針が記録されている",
+  "given": "LICENSING.mdの境界表",
+  "when": "設計書§5のパッケージ構成と照合する",
+  "then": "全パッケージがPolyForm対象・MIT対象のいずれかに分類され、MIT対象からPolyForm対象への依存が計画上存在しない",
   "status": "not_run",
   "issue_id": "E01-03"
  },
  {
   "id": "E01-03-AT03",
-  "given": "ADR-049が「構造のみ参照」である",
-  "when": "E09-02のScopeを確認する",
-  "then": "VideoQソースの複製を行わず新規実装する旨に更新されている",
-  "status": "not_run",
-  "issue_id": "E01-03"
- },
- {
-  "id": "E01-03-AT04",
-  "given": "ADR-049が未承認である",
-  "when": "E09-02・E38-02の状態を確認する",
-  "then": "両Issueがblockedのままである",
+  "given": "ADR-049",
+  "when": "人間が内容を確認する",
+  "then": "決定内容・VideoQ由来コードの許諾・承認者・承認日が記録されている",
   "status": "not_run",
   "issue_id": "E01-03"
  },
@@ -1509,6 +1501,14 @@
   "given": "利用者向け文字列に公開コマンドとしての `studio add` を含むファイル",
   "when": "CIの命名検査を実行する",
   "then": "検査が失敗し該当箇所を報告する",
+  "status": "not_run",
+  "issue_id": "E03-01"
+ },
+ {
+  "id": "E03-01-AT04",
+  "given": "MIT対象のパッケージがPolyForm Noncommercial対象のパッケージに依存する変更、または境界表と異なる `license` を持つパッケージ",
+  "when": "CIのライセンス境界検査を実行する",
+  "then": "検査が失敗し該当パッケージを報告する",
   "status": "not_run",
   "issue_id": "E03-01"
  },
@@ -1865,6 +1865,14 @@
   "issue_id": "E09-01"
  },
  {
+  "id": "E09-01-AT04",
+  "given": "抽出対象のファイル",
+  "when": "Git履歴で作者以外の人によるコミットを調べる",
+  "then": "該当ファイルが列挙されている、または0件であることが記録されている",
+  "status": "not_run",
+  "issue_id": "E09-01"
+ },
+ {
   "id": "E09-03-AT01",
   "given": "抽出した最小コンテキスト",
   "when": "clean installしてtypecheck・testを実行する",
@@ -1909,6 +1917,14 @@
   "given": "healthと最小の型付きprocedure",
   "when": "workerd上で呼び出す",
   "then": "成功し、入力不正は400相当のエラーになる",
+  "status": "not_run",
+  "issue_id": "E09-02"
+ },
+ {
+  "id": "E09-02-AT04",
+  "given": "抽出対応表の各抽出元ファイル",
+  "when": "E09-01の寄与者確認結果と照合する",
+  "then": "作者以外の寄与・第三者由来コードを含むファイルが複製されていない",
   "status": "not_run",
   "issue_id": "E09-02"
  },
@@ -6253,6 +6269,14 @@
   "given": "npm上の同名の第三者パッケージが存在する状況",
   "when": "starterのscriptsから `kata` を実行する",
   "then": "ローカルbinの固定版が実行され、第三者パッケージが取得されない",
+  "status": "not_run",
+  "issue_id": "E32-13"
+ },
+ {
+  "id": "E32-13-AT03",
+  "given": "配布物",
+  "when": "ライセンス表示を検査する",
+  "then": "各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない",
   "status": "not_run",
   "issue_id": "E32-13"
  },

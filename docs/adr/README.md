@@ -2,7 +2,7 @@
 
 > `python3 planning/tools/gen_docs.py` により planning/*.json から生成。手編集しない。
 
-全ADRは**候補（proposed）**であり、承認済みではない。決定は担当Issueで行い、人間の承認者・承認日を記録して accepted にする。
+状態が proposed のADRは候補であり、承認済みではない。決定は担当Issueで行い、人間の承認者・承認日を記録して accepted にする。
 
 | ADR | タイトル | 状態 | 決定を担当するIssue | 関連要求 |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@
 | [ADR-046](ADR-046.md) | quota／retention | proposed | E01-09, E41-04 | OPS-03, OPS-04 |
 | [ADR-047](ADR-047.md) | Python時間境界 | proposed | E11-03 | PY-01 |
 | [ADR-048](ADR-048.md) | 依存更新 | proposed | E03-04, E38-07 | FE-05 |
-| [ADR-049](ADR-049.md) | VideoQ由来コードの利用条件とKataStudioのライセンス適用範囲 | proposed | E01-03 | LEG-01, ST-01 |
+| [ADR-049](ADR-049.md) | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）とVideoQ由来コードの許諾 | accepted | E01-03 | LEG-01, ST-01 |
 | [ADR-050](ADR-050.md) | ローカル実行フォールバック | proposed | E01-04, E40-06, E44-07 | AG-02, SEC-01 |
 | [ADR-051](ADR-051.md) | 配布識別子の衝突対応 | proposed | E01-05 | LEG-01 |
 | [ADR-052](ADR-052.md) | Analyzerの型エンジン | proposed | E13-03 | AN-01 |
