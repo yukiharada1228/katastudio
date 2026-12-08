@@ -1,0 +1,278 @@
+[
+ {
+  "name": "priority:P0",
+  "color": "b60205",
+  "group": "priority",
+  "description": "外部提供前に必須（R4公開ゲートの前提）"
+ },
+ {
+  "name": "priority:P1",
+  "color": "d93f0b",
+  "group": "priority",
+  "description": "拡張。外部提供の必須条件ではない（R5で機能別承認）"
+ },
+ {
+  "name": "priority:P2",
+  "color": "fbca04",
+  "group": "priority",
+  "description": "将来。P0/P1をブロックしない"
+ },
+ {
+  "name": "type:epic",
+  "color": "3e4b9e",
+  "group": "type",
+  "description": "Parent Issue。Sub-issueを束ねる論理的な開発単位（実装依存ではない）"
+ },
+ {
+  "name": "type:feature",
+  "color": "0e8a16",
+  "group": "type",
+  "description": "1 PRで実装・レビュー・検証できる機能実装"
+ },
+ {
+  "name": "type:spike",
+  "color": "5319e7",
+  "group": "type",
+  "description": "技術検証。結論と実測証跡を残し後続の設計判断を解除する"
+ },
+ {
+  "name": "type:adr",
+  "color": "6f42c1",
+  "group": "type",
+  "description": "設計判断の記録と人間の承認が成果物"
+ },
+ {
+  "name": "type:test",
+  "color": "1d76db",
+  "group": "type",
+  "description": "統合・回帰・負荷・受入試験が成果物"
+ },
+ {
+  "name": "type:security",
+  "color": "b60205",
+  "group": "type",
+  "description": "セキュリティ境界の実装・負例試験・独立レビュー"
+ },
+ {
+  "name": "type:documentation",
+  "color": "0075ca",
+  "group": "type",
+  "description": "文書・調査記録・runbookが成果物"
+ },
+ {
+  "name": "type:refactor",
+  "color": "c5def5",
+  "group": "type",
+  "description": "外部挙動を変えない構造変更・抽出"
+ },
+ {
+  "name": "area:framework",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "生成アプリの標準フレームワーク（starter/template、VideoQ抽出）"
+ },
+ {
+  "name": "area:cli",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "kata CLI（init/inspect/search/list/add/generate/check/graph/doctor）"
+ },
+ {
+  "name": "area:registry",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "公式モジュールレジストリ・manifest・lock・公式モジュール"
+ },
+ {
+  "name": "area:analyzer",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "コード由来の静的解析・グラフ契約"
+ },
+ {
+  "name": "area:frontend",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "Studio SPA・生成アプリのフロントエンド"
+ },
+ {
+  "name": "area:backend",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "control-api・管理ドメイン・生成アプリAPI"
+ },
+ {
+  "name": "area:database",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "Drizzle・D1・migration・DB規約・復元"
+ },
+ {
+  "name": "area:python",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "Python計算専用サービス（uv/FastAPI）"
+ },
+ {
+  "name": "area:auth",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "Google認証・Better Auth・所有権・認可"
+ },
+ {
+  "name": "area:sandbox",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "Cloudflare Sandbox・image・ライフサイクル・snapshot"
+ },
+ {
+  "name": "area:agent",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "Claude Code統合・PTY・Hooks・自律操作"
+ },
+ {
+  "name": "area:ide",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "code-server統合"
+ },
+ {
+  "name": "area:security",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "信頼境界・egress・origin分離・脅威対策"
+ },
+ {
+  "name": "area:verification",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "独立Verification Plane・証跡・品質ゲート"
+ },
+ {
+  "name": "area:skills",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "engineering-video-skills全件・Studio固有Skills・CLAUDE.md"
+ },
+ {
+  "name": "area:design-system",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "Astryx・テーマ・studio-ui/starter-ui"
+ },
+ {
+  "name": "area:infrastructure",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "モノレポ・CI・Cloudflare構成・リリース"
+ },
+ {
+  "name": "area:observability",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "メトリクス・ログ・費用・quota・runbook"
+ },
+ {
+  "name": "area:legal",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "規約・ライセンス・年齢条件・承認（追加分類）"
+ },
+ {
+  "name": "area:ux",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "初心者向けUX・オンボーディング・ユーザー試験（追加分類）"
+ },
+ {
+  "name": "area:planning",
+  "color": "bfdadc",
+  "group": "area",
+  "description": "機械可読計画・リリースゲート・トレーサビリティ（追加分類）"
+ },
+ {
+  "name": "execution:parallelizable",
+  "color": "c2e0c6",
+  "group": "execution",
+  "description": "専用worktreeで他Issueと並列に実装可能"
+ },
+ {
+  "name": "execution:exclusive",
+  "color": "f9d0c4",
+  "group": "execution",
+  "description": "共有ファイルを広く変更。同種Issueと同時実行しない・直列merge"
+ },
+ {
+  "name": "execution:human-required",
+  "color": "e99695",
+  "group": "execution",
+  "description": "人間の作業・承認・実アカウント操作が必要（AI単独で完了不可）"
+ },
+ {
+  "name": "risk:critical",
+  "color": "b60205",
+  "group": "risk",
+  "description": "不成立なら外部提供No-Goまたは設計の根幹変更"
+ },
+ {
+  "name": "risk:high",
+  "color": "d93f0b",
+  "group": "risk",
+  "description": "未検証の外部仕様・セキュリティ境界・データ損失の可能性"
+ },
+ {
+  "name": "risk:medium",
+  "color": "fbca04",
+  "group": "risk",
+  "description": "既知の手法だが統合・互換性の不確実性あり"
+ },
+ {
+  "name": "risk:low",
+  "color": "0e8a16",
+  "group": "risk",
+  "description": "確立した手法で不確実性が小さい"
+ },
+ {
+  "name": "status:ready",
+  "color": "0e8a16",
+  "group": "status",
+  "description": "未完了のblocked-by依存なし・着手前の人間判断なし。直ちに着手可能"
+ },
+ {
+  "name": "status:blocked",
+  "color": "d73a4a",
+  "group": "status",
+  "description": "未完了のblocked-by依存Issueがある（GitHubネイティブ依存が正本）"
+ },
+ {
+  "name": "status:needs-decision",
+  "color": "fbca04",
+  "group": "status",
+  "description": "依存は解消済みだが着手前に人間の判断・承認が必要"
+ },
+ {
+  "name": "outcome:go",
+  "color": "0e8a16",
+  "group": "outcome",
+  "description": "Spike・ADRの結論: 成立。後続を着手可能にしてよい"
+ },
+ {
+  "name": "outcome:conditional",
+  "color": "fbca04",
+  "group": "outcome",
+  "description": "Spike・ADRの結論: 条件付き成立。条件を後続Issueへ反映済みであること"
+ },
+ {
+  "name": "outcome:no-go",
+  "color": "b60205",
+  "group": "outcome",
+  "description": "Spike・ADRの結論: 不成立。後続Issueはblockedのまま（計画改訂が必要）"
+ },
+ {
+  "name": "plan:managed",
+  "color": "ededed",
+  "group": "plan",
+  "description": "planning/*.json から github_sync.py が管理するIssue（本文の手編集は上書きされる）"
+ }
+]

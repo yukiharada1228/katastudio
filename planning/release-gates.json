@@ -1,0 +1,221 @@
+[
+ {
+  "id": "G-R0",
+  "milestone": "R0",
+  "gate_issue": "E44-03",
+  "title": "技術成立性の判定",
+  "external_release": false,
+  "conditions": [
+   "R0の全Sub-issueがClose",
+   "全Spikeに成立／条件付き／不成立の結論と実測証跡がある",
+   "ADR-001・033・034・036・041・016・019・049がaccepted、または不成立として代替が記録されている",
+   "不成立の前提に依存する後続Issueがblockedのままである",
+   "Spike・ADRのIssueは結論ラベル（outcome:go／conditional／no-go）つきでCloseされている"
+  ],
+  "no_go": [
+   "SEC-01またはSEC-02が不成立の場合、第三者のClaude資格情報を扱う作業を開始しない",
+   "ADR-001（Claude Codeホスティング条件）が未確定の間、第三者のClaude資格情報をホスト環境で扱わない",
+   "Cloudflare利用条件（E01-07）にNo-Go条件が残る間、第三者への提供を前提とする作業に進まない"
+  ],
+  "required_issues": [
+   "E01-03",
+   "E40-06",
+   "E40-03",
+   "E40-05",
+   "E10-01",
+   "E26-04",
+   "E29-07",
+   "E13-03",
+   "E37-01",
+   "E12-02",
+   "E05-S01",
+   "E26-03",
+   "E26-05",
+   "E08-04",
+   "E40-09",
+   "E40-10",
+   "E01-07",
+   "E01-08",
+   "E01-09",
+   "E44-07",
+   "E40-11"
+  ]
+ },
+ {
+  "id": "G-R1",
+  "milestone": "R1",
+  "gate_issue": "E44-04",
+  "title": "個人開発基盤の判定",
+  "external_release": false,
+  "conditions": [
+   "R1の全P0 Sub-issueがClose",
+   "Studioなしの新規cloneで全品質コマンドとkata checkが成功",
+   "3モジュールの6順列導入回帰が成功"
+  ],
+  "no_go": [],
+  "required_issues": [
+   "E33-04",
+   "E34-00",
+   "E32-04",
+   "E35-04"
+  ]
+ },
+ {
+  "id": "G-R2",
+  "milestone": "R2",
+  "gate_issue": "E44-05",
+  "title": "内部アルファの判定",
+  "external_release": false,
+  "conditions": [
+   "R2の全P0 Sub-issueがClose",
+   "内部E2Eが運営者アカウントで完走",
+   "実行境界・egress・独立検証の負例が全て拒否",
+   "中間セキュリティレビュー（E23-04）のCritical／Highが解消または修正Issueとして起票されている"
+  ],
+  "no_go": [
+   "負例に1件でも防御失敗がある"
+  ],
+  "required_issues": [
+   "E07-01",
+   "E07-02",
+   "E36-03",
+   "E37-05",
+   "E41-02",
+   "E23-04",
+   "E20-07"
+  ]
+ },
+ {
+  "id": "G-R3",
+  "milestone": "R3",
+  "gate_issue": "E44-06",
+  "title": "マルチテナント内部検証の判定",
+  "external_release": false,
+  "conditions": [
+   "R3の全P0 Sub-issueがClose",
+   "AUTH／INIT／TENANT／OPSの受入試験が実機証跡つきで合格",
+   "到達した同時利用段階が記録されている"
+  ],
+  "no_go": [
+   "越境が1件でも成功",
+   "第三者のClaude資格情報をR3の環境で扱った（R3の試験は運営者管理のアカウントに限定する）"
+  ],
+  "required_issues": [
+   "E31-05",
+   "E19-04",
+   "E22-03",
+   "E42-05",
+   "E01-06",
+   "E05-G06",
+   "E26-08"
+  ]
+ },
+ {
+  "id": "G-R4",
+  "milestone": "R4",
+  "gate_issue": "E44-02",
+  "title": "外部提供の公開判定",
+  "external_release": true,
+  "conditions": [
+   "全P0要求の担当IssueがCloseし受入試験がpass（not_run／unknown／failはNo-Go）",
+   "独立セキュリティレビューの未解決Critical／Highが0件",
+   "規約・ライセンス・年齢条件の人間承認記録がある（公開判定時点で再確認）",
+   "固定release digestと提供人数上限（負荷試験の到達段階以下）が承認されている",
+   "停止runbookと監査手順がある",
+   "ADR-001が「提供可」でAnthropicへの照会記録があり、docs/legal/no-go-conditions.md の全項目が解消している",
+   "実利用者による総括ユーザー試験（E42-04）が合格基準を満たす",
+   "サインアップの許可リストにより提供人数が強制されている",
+   "Google OAuthの本番準備（E05-G06）が完了している",
+   "未検証の公式認証方式が残る場合、その扱いが人間により承認されている",
+   "（R4のP0のうちE24-01はイベント固有であり、本ゲートの後に実施する）"
+  ],
+  "no_go": [
+   "いずれかの条件が未達",
+   "イベント日程を理由とする条件の免除"
+  ],
+  "required_issues": [
+   "E23-03",
+   "E44-06",
+   "E42-04",
+   "E01-03",
+   "E01-05",
+   "E01-06"
+  ],
+  "post_gate_p0_issues": [
+   "E24-01"
+  ],
+  "required_requirements": []
+ },
+ {
+  "id": "G-EVENT",
+  "milestone": "R4",
+  "gate_issue": "E24-01",
+  "title": "イベント試用",
+  "external_release": true,
+  "conditions": [
+   "G-R4がGo",
+   "事務局の承認",
+   "年齢・利用条件・任意参加・代替ツール・終了後消去の確認"
+  ],
+  "no_go": [
+   "G-R4がNo-Go"
+  ],
+  "required_issues": [
+   "E44-02"
+  ]
+ },
+ {
+  "id": "G-SHARE",
+  "milestone": "R5",
+  "gate_issue": "E43-03",
+  "title": "期限付きMVP共有",
+  "external_release": true,
+  "conditions": [
+   "G-R4がGo",
+   "SHARE-01の負例が全て拒否",
+   "機能別の人間承認"
+  ],
+  "no_go": [
+   "未達の場合は本人PCでのデモ"
+  ],
+  "required_issues": [
+   "E43-02",
+   "E44-02"
+  ]
+ },
+ {
+  "id": "G-DEPLOY",
+  "milestone": "R5",
+  "gate_issue": null,
+  "title": "独立商用デプロイ・本番migration",
+  "external_release": true,
+  "conditions": [
+   "G-R4がGo",
+   "E25-01・E25-02がClose",
+   "機能別の人間承認"
+  ],
+  "no_go": [],
+  "required_issues": [
+   "E25-01",
+   "E25-02"
+  ]
+ },
+ {
+  "id": "G-MOD-P1",
+  "milestone": "R5",
+  "gate_issue": null,
+  "title": "P1モジュール（ai／billing／queue／update）",
+  "external_release": true,
+  "conditions": [
+   "各モジュールのローカルfixture受入",
+   "実サービス有効化は別承認"
+  ],
+  "no_go": [],
+  "required_issues": [
+   "E33-05",
+   "E33-06",
+   "E33-07",
+   "E34-04"
+  ]
+ }
+]

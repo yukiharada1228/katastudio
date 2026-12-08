@@ -1,0 +1,32 @@
+# リスク台帳
+
+> `python3 planning/tools/gen_docs.py` により planning/*.json から生成。手編集しない。
+
+| ID | 重大度 | リスク | 説明 | 対応Issue | Milestone |
+|---|---|---|---|---|---|
+| RISK-001 | critical | Claude Code第三者ホスティングの規約適合が未確定 | 資格情報の collect/store/intermediate 禁止に、PTY中継・資格情報ファイルの配置・egress中継が該当し得る。不成立なら外部提供No-Go。 | E01-01, E01-04, E40-06, E42-04 | R0, R4 |
+| RISK-002 | critical | Claude資格情報を任意コードから保護できない可能性 | 未改変CLIのツールを別環境で実行させる公式機能が無く、サンドボックス外の経路（Hooks、MCP等）が残る。 | E40-01, E40-06, E06-03, E07-01, E40-09, E07-04, E40-11 | R0, R2 |
+| RISK-003 | critical | egress原則denyとTLS非復号が両立しない可能性 | HTTPSの許可にプラットフォームのTLS終端が伴う。 | E40-02, E40-06, E07-02, E40-10 | R0, R2 |
+| RISK-004 | high | Sandbox SDK 1.xで自作範囲が大きくbeta依存がある | preview中継・プロセス管理・idle判定・停止時保存を自作。public beta機能に依存。 | E02-01, E02-04, E02-05, E06-02, E06-04 | R0, R2 |
+| RISK-005 | critical | 年齢条件によりイベント参加者へ提供できない可能性 | Claudeの利用は18歳以上。 | E01-01, E24-01, E01-06 | R0, R4 |
+| RISK-006 | critical | ライセンス（PolyForm Noncommercial）の非商用制限が生成アプリ・商用デプロイ要求に及ぶ範囲が未決定 | KataStudioのライセンスは2026-12-09にPolyForm Noncommercial 1.0.0と決定済み。VideoQ由来コードの同一ライセンスでの利用条件の確認と、生成アプリへ配布するテンプレート等への非商用制限の扱い（DP-01・billingとの整合）が未決定。決定まで抽出に着手できない。 | E01-02, E01-03 | R0, R1 |
+| RISK-007 | high | DB-09（sqlタグ禁止）とVideoQ実装・Drizzle通常利用の不適合 | D1 adapterにsqlタグ1,243箇所。書換えコストと許容範囲の決定が必要。 | E09-03, E29-07, E29-02 | R0, R1 |
+| RISK-008 | high | Drizzle版選定（0.45系／1.0 RC）による生成物形式の差と再移行 |  | E26-03 | R0, R1 |
+| RISK-009 | critical | D1のテーブル再構築でCASCADEによりデータを失う可能性 |  | E26-04, E27-01 | R0, R1 |
+| RISK-010 | high | 別siteのiframeでのIDE・Preview認証がブラウザにより成立しない可能性 | 第三者Cookie制限。Partitioned Cookieの挙動差。 | E40-03, E05-G05, E19-04 | R0, R3, R5 |
+| RISK-011 | high | 同一コンテナ内でPreviewのコードからIDE・PTYへlocalhost到達できる | ブラウザ／gateway経路の分離だけでは防げない。 | E02-03, E40-06, E07-01 | R0, R2 |
+| RISK-012 | high | Skill一覧予算の超過で全件が自動発見されない | 118件のdescriptionが既定予算を超える見込み。 | E12-02, E12-04 | R0, R1 |
+| RISK-013 | high | TypeScript 7でCompiler APIが利用できずAnalyzerの基盤が不安定 |  | E13-03 | R0 |
+| RISK-014 | medium | AstryxがBetaで破壊的変更が多い／CSSレイヤ順の誤りが無警告 |  | E39-01, E39-06, E39-08 | R0, R2 |
+| RISK-015 | high | Hooksの失敗・timeoutが既定で素通りし検証ループが強制されない |  | E37-01, E37-03, E36-03 | R0, R2 |
+| RISK-016 | high | プラットフォームに費用のハード上限が無い |  | E22-04, E22-01, E22-03 | R2, R3, R5 |
+| RISK-017 | medium | Better AuthがGoogleトークンを保存し非保持構成が未検証 |  | E05-S01, E05-G01 | R0, R3 |
+| RISK-018 | high | 独立セキュリティレビューの担当確保 | 実装に関与しないレビュー担当が必要。 | E23-02 | R4 |
+| RISK-019 | medium | bin名kata・GitHub orgの先行利用 |  | E01-05 | R0 |
+| RISK-020 | medium | 保持期間の告知とバックアップ層の実消去時期の乖離 |  | E41-04, E01-06 | R3 |
+| RISK-021 | high | 実Google OAuthと30独立アカウントを自動E2Eの合否基準にできない | 人間の作業と読み替えの承認が必要。 | E05-G01, E31-04 | R3 |
+| RISK-022 | medium | elkjsのライセンス（EPL-2.0 OR GPL-3.0-or-later） |  | E01-02, E20-01 | R0, R2 |
+| RISK-023 | critical | Cloudflareの利用条件（beta条項・第三者コード実行）が未確認 | beta機能に利用目的の制限があり得る。 | E01-07, E02-05 | R0, R4 |
+| RISK-024 | high | 技術設計の詳細が未決定のADRに依存するIssueが多い | 独立レビューの指摘（ARCH-R09／DAG-R04）。ADRの決定Issueを祖先に持つIssueのみADRを拘束的に参照し、着手時に設計を具体化する運用とした。 | E03-02, E44-03 | R0, R1 |
+| RISK-025 | medium | 同一パッケージを並列に変更するIssueのmerge競合 | conflict groupごとの直列mergeで運用する。 | E03-02 | R1, R2 |
+| RISK-026 | high | 起動p95 90秒・解析p95 2秒の目標が未実測 |  | E06-05, E13-03, E17-01 | R0, R1, R2 |

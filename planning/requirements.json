@@ -1,0 +1,1219 @@
+[
+ {
+  "id": "UX-01",
+  "priority": "P0",
+  "title": "アイデアから開始する簡潔なホーム",
+  "acceptance": "技術選定を必須にせず新規作成できる",
+  "issue_ids": [
+   "E18-01",
+   "E30-04"
+  ]
+ },
+ {
+  "id": "UX-02",
+  "priority": "P0",
+  "title": "左に未改変Claude Code、右にワークスペース",
+  "acceptance": "両者を同時表示し幅変更・全画面化できる",
+  "issue_ids": [
+   "E18-02"
+  ]
+ },
+ {
+  "id": "UX-03",
+  "priority": "P0",
+  "title": "アプリ・データ・ビジネス・設計・コードの5タブ",
+  "acceptance": "同じプロジェクトを参照しタブ移動で作業を失わない",
+  "issue_ids": [
+   "E18-03"
+  ]
+ },
+ {
+  "id": "UX-04",
+  "priority": "P0",
+  "title": "段階的開示",
+  "acceptance": "初期表示は平易な日本語、詳細から型・ファイルへ到達できる",
+  "issue_ids": [
+   "E20-01",
+   "E20-06",
+   "E42-02",
+   "E42-03"
+  ]
+ },
+ {
+  "id": "UX-05",
+  "priority": "P0",
+  "title": "エラー、起動待ち、空状態、未解析状態",
+  "acceptance": "復旧操作と状態が表示され、成功を偽装しない",
+  "issue_ids": [
+   "E18-01",
+   "E18-04",
+   "E04-04",
+   "E18-05"
+  ]
+ },
+ {
+  "id": "AG-01",
+  "priority": "P0",
+  "title": "公式Claude Codeを未改変で実行",
+  "acceptance": "正規のバイナリとバージョンを確認できる",
+  "issue_ids": [
+   "E02-01",
+   "E06-01",
+   "E06-03",
+   "E19-03",
+   "E19-00"
+  ]
+ },
+ {
+  "id": "AG-02",
+  "priority": "P0",
+  "title": "利用者本人の正規認証",
+  "acceptance": "Claudeの全認証方法を制限せず、Studioが資格情報を収集・仲介しない",
+  "issue_ids": [
+   "E01-01",
+   "E01-04",
+   "E40-02",
+   "E40-06",
+   "E06-03",
+   "E40-10"
+  ]
+ },
+ {
+  "id": "AG-03",
+  "priority": "P0",
+  "title": "スキルとプロジェクト規約を配布",
+  "acceptance": "CLAUDE.mdと固定commitに含まれる全Skill・必要な同梱ファイルが生成プロジェクトに存在しmanifestと一致する",
+  "issue_ids": [
+   "E12-01",
+   "E12-02",
+   "E12-04"
+  ]
+ },
+ {
+  "id": "SB-01",
+  "priority": "P0",
+  "title": "利用者・プロジェクト単位の隔離",
+  "acceptance": "他者のファイル・プロセス・ポート・管理APIへアクセス不可",
+  "issue_ids": [
+   "E02-05",
+   "E06-01",
+   "E07-01",
+   "E07-03",
+   "E31-01",
+   "E07-04"
+  ]
+ },
+ {
+  "id": "SB-02",
+  "priority": "P0",
+  "title": "起動、停止、再開、削除",
+  "acceptance": "冪等で競合時にも一意な世代が有効",
+  "issue_ids": [
+   "E02-04",
+   "E02-05",
+   "E04-01",
+   "E04-02",
+   "E04-03",
+   "E06-02",
+   "E06-04",
+   "E06-05",
+   "E30-06"
+  ]
+ },
+ {
+  "id": "SB-03",
+  "priority": "P0",
+  "title": "リソース・時間・通信の制限",
+  "acceptance": "上限到達時に停止または拒否される",
+  "issue_ids": [
+   "E02-04",
+   "E06-04",
+   "E07-02",
+   "E07-03",
+   "E22-04",
+   "E22-01"
+  ]
+ },
+ {
+  "id": "SB-04",
+  "priority": "P0",
+  "title": "永続化・復元・エクスポート",
+  "acceptance": "停止後もコードを復元でき、秘密情報は保存対象外",
+  "issue_ids": [
+   "E08-01",
+   "E08-02",
+   "E41-02",
+   "E08-04"
+  ]
+ },
+ {
+  "id": "SB-05",
+  "priority": "P0",
+  "title": "PTYとプレビューの認証付き中継",
+  "acceptance": "別利用者からのHTTP/WS接続は拒否",
+  "issue_ids": [
+   "E02-01",
+   "E02-03",
+   "E05-G05",
+   "E05-G03",
+   "E06-02",
+   "E19-03",
+   "E19-02",
+   "E19-00",
+   "E19-01",
+   "E19-05"
+  ]
+ },
+ {
+  "id": "ST-01",
+  "priority": "P0",
+  "title": "VideoQから汎用基盤を抽出",
+  "acceptance": "動画/RAG固有コードを除き独立ビルド可能",
+  "issue_ids": [
+   "E01-02",
+   "E01-03",
+   "E09-01",
+   "E09-03",
+   "E09-02",
+   "E09-05"
+  ]
+ },
+ {
+  "id": "ST-02",
+  "priority": "P0",
+  "title": "React/Vite、Hono/tRPC、Zod、Drizzle、D1",
+  "acceptance": "サンプルCRUDが型検査・テストを通過",
+  "issue_ids": [
+   "E09-03",
+   "E09-02",
+   "E09-04",
+   "E09-05"
+  ]
+ },
+ {
+  "id": "ST-03",
+  "priority": "P0",
+  "title": "クリーンアーキテクチャと依存性逆転",
+  "acceptance": "内側から外側への禁止importを検出できる",
+  "issue_ids": [
+   "E10-01",
+   "E10-02",
+   "E10-03"
+  ]
+ },
+ {
+  "id": "ST-04",
+  "priority": "P0",
+  "title": "オプションPython/FastAPI/uv（計算専用・DB非依存）",
+  "acceptance": "Pythonあり・なし両方のテンプレートが動作し、PythonにDB binding・資格情報・ORMを渡さない",
+  "issue_ids": [
+   "E11-01",
+   "E11-02"
+  ]
+ },
+ {
+  "id": "ST-05",
+  "priority": "P0",
+  "title": "認証・ストレージ・Pythonの追加機能（初期導入はしない）",
+  "acceptance": "検証済みモジュールを必要時に追加でき、未設定時も基本機能が起動。ai/billing/queueはMOD-07（P1）",
+  "issue_ids": [
+   "E33-01",
+   "E33-02",
+   "E33-03",
+   "E32-13"
+  ]
+ },
+ {
+  "id": "ED-01",
+  "priority": "P0",
+  "title": "code-serverを同一workspaceに接続",
+  "acceptance": "AIと人の変更が双方に反映される",
+  "issue_ids": [
+   "E02-02",
+   "E06-01",
+   "E19-02",
+   "E19-00"
+  ]
+ },
+ {
+  "id": "PR-01",
+  "priority": "P0",
+  "title": "Vite/Honoのライブプレビュー",
+  "acceptance": "HMRとAPIアクセスが動作、Studio認証と分離",
+  "issue_ids": [
+   "E02-03",
+   "E19-02",
+   "E19-00"
+  ]
+ },
+ {
+  "id": "AN-01",
+  "priority": "P0",
+  "title": "コードに基づく解析共通基盤",
+  "acceptance": "リビジョン付きのグラフを決定的に生成",
+  "issue_ids": [
+   "E13-03",
+   "E13-01",
+   "E13-02",
+   "E17-01"
+  ]
+ },
+ {
+  "id": "AN-02",
+  "priority": "P0",
+  "title": "ER図",
+  "acceptance": "スキーマからテーブル・列・制約・外部キーを抽出",
+  "issue_ids": [
+   "E14-01",
+   "E14-02",
+   "E20-02"
+  ]
+ },
+ {
+  "id": "AN-03",
+  "priority": "P0",
+  "title": "設計図",
+  "acceptance": "レイヤー別モジュール・実import・違反を可視化",
+  "issue_ids": [
+   "E16-01",
+   "E20-04"
+  ]
+ },
+ {
+  "id": "AN-04",
+  "priority": "P0",
+  "title": "ビジネス画面",
+  "acceptance": "明示的な型・操作・エラー・状態契約のみ表示",
+  "issue_ids": [
+   "E10-04",
+   "E15-01",
+   "E20-03"
+  ]
+ },
+ {
+  "id": "AN-05",
+  "priority": "P1",
+  "title": "PythonとTS間の構造解析",
+  "acceptance": "Python ASTと明示的なOpenAPI契約から関係を表示",
+  "issue_ids": [
+   "E16-02"
+  ]
+ },
+ {
+  "id": "AN-06",
+  "priority": "P0",
+  "title": "根拠コードへの移動",
+  "acceptance": "ノードからファイル・行・解析リビジョンを確認可能",
+  "issue_ids": [
+   "E20-01",
+   "E20-05"
+  ]
+ },
+ {
+  "id": "AN-07",
+  "priority": "P0",
+  "title": "解析失敗の扱い",
+  "acceptance": "不明・部分解析・古い結果を区別し推測で補わない",
+  "issue_ids": [
+   "E13-01",
+   "E17-01",
+   "E17-02",
+   "E20-07"
+  ]
+ },
+ {
+  "id": "QA-01",
+  "priority": "P0",
+  "title": "型検査・テスト・設計違反の表示",
+  "acceptance": "実行結果と対象リビジョンを表示する",
+  "issue_ids": [
+   "E03-01",
+   "E03-02",
+   "E03-03",
+   "E03-04",
+   "E32-11",
+   "E21-01",
+   "E21-03",
+   "E21-04"
+  ]
+ },
+ {
+  "id": "QA-02",
+  "priority": "P0",
+  "title": "Gitチェックポイントと復元",
+  "acceptance": "変更前のソースを復元できる（DB復元とは別）",
+  "issue_ids": [
+   "E08-01",
+   "E08-03",
+   "E21-02"
+  ]
+ },
+ {
+  "id": "DP-01",
+  "priority": "P1",
+  "title": "独立した本番デプロイ",
+  "acceptance": "明示承認後に利用者所有の環境へ公開",
+  "issue_ids": [
+   "E25-01"
+  ]
+ },
+ {
+  "id": "OPS-01",
+  "priority": "P0",
+  "title": "利用量と予算管理",
+  "acceptance": "個別・全体上限、緊急停止が機能する",
+  "issue_ids": [
+   "E02-04",
+   "E03-03",
+   "E04-01",
+   "E22-04",
+   "E22-01",
+   "E22-03",
+   "E31-02",
+   "E03-05",
+   "E22-05"
+  ]
+ },
+ {
+  "id": "OPS-02",
+  "priority": "P0",
+  "title": "運用可観測性",
+  "acceptance": "秘密を含まない稼働・失敗・課金推定メトリクス",
+  "issue_ids": [
+   "E22-02",
+   "E22-03",
+   "E21-03",
+   "E06-05",
+   "E22-05"
+  ]
+ },
+ {
+  "id": "AG-04",
+  "priority": "P0",
+  "title": "engineering-video-skills全件の再現可能な搭載",
+  "acceptance": "上流の全Skill ID集合と配布集合が一致し、欠落・改変・出典欠落をCIで検出する",
+  "issue_ids": [
+   "E01-02",
+   "E12-01",
+   "E12-02",
+   "E12-03",
+   "E12-05",
+   "E01-08"
+  ]
+ },
+ {
+  "id": "DB-01",
+  "priority": "P0",
+  "title": "Studio管理DBのバージョン付きmigration",
+  "acceptance": "空DBと旧版DBに適用でき、同一migrationを再実行しても二重適用されない",
+  "issue_ids": [
+   "E26-01",
+   "E26-08"
+  ]
+ },
+ {
+  "id": "DB-02",
+  "priority": "P0",
+  "title": "生成アプリのコードファーストmigration",
+  "acceptance": "Drizzle schema変更からSQLを生成し、開発D1へ適用し、履歴と差分を表示する",
+  "issue_ids": [
+   "E26-03",
+   "E26-02",
+   "E26-06",
+   "E28-01"
+  ]
+ },
+ {
+  "id": "DB-03",
+  "priority": "P0",
+  "title": "破壊的変更の保護",
+  "acceptance": "管理された適用経路で危険・不明なSQLを停止し、対象DB・差分・復元点を提示する",
+  "issue_ids": [
+   "E26-04",
+   "E27-01",
+   "E27-03",
+   "E28-02"
+  ]
+ },
+ {
+  "id": "DB-04",
+  "priority": "P0",
+  "title": "DB保存・復元・schema drift検出",
+  "acceptance": "コードとDBの復元点を関連付け、復元後のschemaと履歴を検証する",
+  "issue_ids": [
+   "E26-05",
+   "E27-02",
+   "E27-03",
+   "E28-01",
+   "E41-01",
+   "E14-02"
+  ]
+ },
+ {
+  "id": "DB-05",
+  "priority": "P1",
+  "title": "本番DBの承認付きmigration",
+  "acceptance": "CI・staging・バックアップ・明示承認・直列化・適用後検査を通過する",
+  "issue_ids": [
+   "E25-02"
+  ]
+ },
+ {
+  "id": "DB-06",
+  "priority": "P0",
+  "title": "migration品質検証",
+  "acceptance": "空DB再構築、旧版upgrade、失敗時の履歴整合性、競合、データ保持を試験する",
+  "issue_ids": [
+   "E26-03",
+   "E26-04",
+   "E26-01",
+   "E26-02",
+   "E26-06",
+   "E26-07",
+   "E27-01",
+   "E27-03",
+   "E26-08"
+  ]
+ },
+ {
+  "id": "DB-08",
+  "priority": "P0",
+  "title": "通常の永続化はTypeScriptのDrizzle ORM必須",
+  "acceptance": "CRUD、JOIN、集計、認証の永続化がDrizzleまたはその正式アダプタを経由する",
+  "issue_ids": [
+   "E29-07",
+   "E29-01",
+   "E29-06"
+  ]
+ },
+ {
+  "id": "DB-09",
+  "priority": "P0",
+  "title": "生SQL・直接DBドライバ利用を原則禁止",
+  "acceptance": "D1 prepare/batch/execの直接呼出、SQL文字列・sqlタグによる回避を負例fixtureで検出しCIが失敗する",
+  "issue_ids": [
+   "E29-07",
+   "E29-02",
+   "E29-06"
+  ]
+ },
+ {
+  "id": "DB-10",
+  "priority": "P0",
+  "title": "Drizzle依存を永続化境界に限定",
+  "acceptance": "Domain/Application/PresentationからORM・DB bindingへの直接・間接依存を検出し拒否する",
+  "issue_ids": [
+   "E29-01",
+   "E29-02",
+   "E29-06"
+  ]
+ },
+ {
+  "id": "DB-11",
+  "priority": "P0",
+  "title": "DBアクセス規約の機械的検証",
+  "acceptance": "Studio管理APIと生成テンプレートのCI、ローカル検査、エクスポート先CIで同一規約を適用する",
+  "issue_ids": [
+   "E29-05",
+   "E29-08",
+   "E29-06"
+  ]
+ },
+ {
+  "id": "DB-12",
+  "priority": "P0",
+  "title": "Pythonは計算専用、業務DBの所有者はTypeScriptのみ",
+  "acceptance": "PythonにDB依存・接続情報・bindingがなく、HTTP契約経由の計算結果をTS側が検証・保存するE2Eが通る",
+  "issue_ids": [
+   "E11-01",
+   "E11-02",
+   "E29-03",
+   "E29-06"
+  ]
+ },
+ {
+  "id": "DB-13",
+  "priority": "P0",
+  "title": "例外的SQLは明示管理",
+  "acceptance": "承認済み限定ファイル・用途・理由・期限・テスト・レビュー証跡を要求し、未承認の例外をCIで拒否する",
+  "issue_ids": [
+   "E29-07",
+   "E29-04",
+   "E29-06"
+  ]
+ },
+ {
+  "id": "AUTH-01",
+  "priority": "P0",
+  "title": "StudioはBetter AuthによるGoogleログインを必須とする",
+  "acceptance": "実Google OAuthで初回登録・再ログイン・ログアウトが成功し同一provider subjectが同一内部IDに対応する",
+  "issue_ids": [
+   "E05-S01",
+   "E05-G01",
+   "E05-G06"
+  ]
+ },
+ {
+  "id": "AUTH-02",
+  "priority": "P0",
+  "title": "ユーザー別プロジェクト所有権",
+  "acceptance": "初回は空一覧、作成後は本人のプロジェクトのみ一覧・取得できる",
+  "issue_ids": [
+   "E05-G02",
+   "E04-04"
+  ]
+ },
+ {
+  "id": "AUTH-03",
+  "priority": "P0",
+  "title": "全アクセス経路のサーバ側認可",
+  "acceptance": "他人のID・旧世代・失効セッションによるAPI/WS/IDE/preview/graph/export/snapshot/DBアクセスを拒否する",
+  "issue_ids": [
+   "E04-03",
+   "E05-G03",
+   "E31-01",
+   "E19-05"
+  ]
+ },
+ {
+  "id": "AUTH-04",
+  "priority": "P0",
+  "title": "KataStudio・Claude・生成アプリの認証分離",
+  "acceptance": "StudioのGoogleセッションや資格情報をSandbox・生成アプリへ渡さず、Claude認証は公式CLI本人操作のみ",
+  "issue_ids": [
+   "E05-G04"
+  ]
+ },
+ {
+  "id": "INIT-01",
+  "priority": "P0",
+  "title": "バージョン固定済み標準テンプレートの自動配置",
+  "acceptance": "新規workspaceがVideoQ固有機能を含まない最小アプリを起動し、テンプレート版・hashを記録する",
+  "issue_ids": [
+   "E09-04",
+   "E32-06",
+   "E30-01",
+   "E30-04",
+   "E30-05",
+   "E30-06"
+  ]
+ },
+ {
+  "id": "INIT-02",
+  "priority": "P0",
+  "title": "依存・開発DB・初期migrationの自動準備",
+  "acceptance": "lockfile固定の依存、独立Local D1、初期migration・health checkが成功し再試行で二重適用しない",
+  "issue_ids": [
+   "E30-02",
+   "E30-05"
+  ]
+ },
+ {
+  "id": "INIT-03",
+  "priority": "P0",
+  "title": "全Skillsの初期配置",
+  "acceptance": "engineering-video-skills全件とStudio固有Skillがmanifestと一致する",
+  "issue_ids": [
+   "E12-01",
+   "E34-00",
+   "E34-01",
+   "E30-01",
+   "E30-05"
+  ]
+ },
+ {
+  "id": "INIT-04",
+  "priority": "P0",
+  "title": "初期Gitコミットと開発環境起動",
+  "acceptance": "初期commit・Vite/Hono・PTY・IDE・解析の準備を個別検証し未完了を成功表示しない",
+  "issue_ids": [
+   "E30-03",
+   "E30-05"
+  ]
+ },
+ {
+  "id": "TENANT-01",
+  "priority": "P0",
+  "title": "ユーザー・プロジェクト単位の隔離",
+  "acceptance": "二人以上かつ各複数projectでFS・DB・port・認証・snapshotの越境がない",
+  "issue_ids": [
+   "E31-01",
+   "E31-05"
+  ]
+ },
+ {
+  "id": "TENANT-02",
+  "priority": "P0",
+  "title": "本人のプロジェクト永続化・復元",
+  "acceptance": "ログアウト・別ブラウザ・停止後も本人がコード・Git・開発DBを整合した復元点から再開できる",
+  "issue_ids": [
+   "E31-03",
+   "E31-05"
+  ]
+ },
+ {
+  "id": "TENANT-03",
+  "priority": "P0",
+  "title": "30人同時利用の段階負荷試験",
+  "acceptance": "1→3→10→30の独立アカウントで起動・編集・保存・停止・復元を測定し隔離・quota・予算を検証する",
+  "issue_ids": [
+   "E31-04",
+   "E31-05"
+  ]
+ },
+ {
+  "id": "LEG-01",
+  "priority": "P0",
+  "title": "規約・ライセンス・年齢条件",
+  "acceptance": "根拠と承認を記録し未確認なら外部提供を停止",
+  "issue_ids": [
+   "E01-01",
+   "E01-02",
+   "E01-03",
+   "E01-04",
+   "E01-05",
+   "E01-06",
+   "E24-01",
+   "E03-05",
+   "E01-07",
+   "E01-08",
+   "E01-09",
+   "E05-G06"
+  ]
+ },
+ {
+  "id": "MOD-01",
+  "priority": "P0",
+  "title": "KataStudio CLIと固定版公式レジストリ",
+  "acceptance": "Studio外のローカル環境でもinit/list/search/doctor/check/add --dry-run/addが動作し、未認識モジュールを拒否",
+  "issue_ids": [
+   "E32-01",
+   "E32-05",
+   "E32-06",
+   "E32-07",
+   "E32-11",
+   "E32-04",
+   "E34-00",
+   "E34-03",
+   "E32-13"
+  ]
+ },
+ {
+  "id": "MOD-02",
+  "priority": "P0",
+  "title": "決定的な追加計画・依存解決",
+  "acceptance": "manifestとlockから同一入力で同一計画を生成し、循環・非互換・競合を変更前に拒否",
+  "issue_ids": [
+   "E32-01",
+   "E32-02",
+   "E32-10",
+   "E34-03"
+  ]
+ },
+ {
+  "id": "MOD-03",
+  "priority": "P0",
+  "title": "ソース配置・安全な冪等導入",
+  "acceptance": "追加2回で差分なし、同時追加を排他し、失敗時は既存コード・DBを失わず回復できる",
+  "issue_ids": [
+   "E32-12",
+   "E32-10",
+   "E32-03",
+   "E32-09",
+   "E34-03",
+   "E35-04",
+   "E32-14"
+  ]
+ },
+ {
+  "id": "MOD-04",
+  "priority": "P0",
+  "title": "auth/storage/pythonの公式モジュール",
+  "acceptance": "各単独および組合せをクリーン環境で導入し、未設定の外部サービスなしで基本アプリとテストが起動",
+  "issue_ids": [
+   "E33-01",
+   "E33-02",
+   "E33-03",
+   "E33-04",
+   "E34-03"
+  ]
+ },
+ {
+  "id": "MOD-05",
+  "priority": "P0",
+  "title": "権限・外部契約・秘密の分離",
+  "acceptance": "addだけでは外部リソース作成・課金・本番DB変更を行わず、秘密をmanifest/Git/logに含めない",
+  "issue_ids": [
+   "E32-04",
+   "E34-03"
+  ]
+ },
+ {
+  "id": "MOD-06",
+  "priority": "P0",
+  "title": "Drizzle・migration・設計規約の統合",
+  "acceptance": "schema変更はDrizzle Kit経由で検証し、PythonにDB権限を付与せず、導入後の型・テスト・依存規則を検査",
+  "issue_ids": [
+   "E33-01",
+   "E33-04",
+   "E34-03",
+   "E32-14"
+  ]
+ },
+ {
+  "id": "MOD-07",
+  "priority": "P1",
+  "title": "ai/billing/queueの公式モジュール",
+  "acceptance": "ローカルfixtureで契約を検証し、実サービス有効化は別承認とする",
+  "issue_ids": [
+   "E33-05",
+   "E33-06",
+   "E33-07"
+  ]
+ },
+ {
+  "id": "MOD-08",
+  "priority": "P1",
+  "title": "モジュール差分・更新・削除",
+  "acceptance": "3-way比較で利用者の編集を保護し、依存やデータを壊す削除を拒否、履歴を残す",
+  "issue_ids": [
+   "E34-04"
+  ]
+ },
+ {
+  "id": "MOD-09",
+  "priority": "P0",
+  "title": "コード由来の構造更新・AI操作契約",
+  "acceptance": "Claude CodeがCLIを利用でき、解析は実ソースのrevisionに基づき、導入台帳だけから実装済みと表示しない",
+  "issue_ids": [
+   "E34-01",
+   "E34-02",
+   "E34-03"
+  ]
+ },
+ {
+  "id": "MOD-10",
+  "priority": "P2",
+  "title": "Community/Privateレジストリ",
+  "acceptance": "信頼境界・署名・権限・審査・失効のADRと負例試験完了まで外部モジュール実行を禁止",
+  "issue_ids": [
+   "E34-05"
+  ]
+ },
+ {
+  "id": "ARC-01",
+  "priority": "P0",
+  "title": "機能生成CLIによる内向き依存の構造生成",
+  "acceptance": "domain/use-case/repository/routerの生成が型検査・依存規則を通過し、既存ファイルを上書きしない",
+  "issue_ids": [
+   "E35-01",
+   "E35-02",
+   "E35-05",
+   "E35-03",
+   "E35-06",
+   "E35-04",
+   "E37-05"
+  ]
+ },
+ {
+  "id": "ARC-02",
+  "priority": "P0",
+  "title": "レイヤー・モジュール境界の決定的検査",
+  "acceptance": "alias/re-export/type-only/import cycle/禁止SDK/未分類をfixtureで検査し、未解決を合格扱いしない",
+  "issue_ids": [
+   "E10-03",
+   "E36-01",
+   "E37-05",
+   "E16-01"
+  ]
+ },
+ {
+  "id": "ARC-03",
+  "priority": "P0",
+  "title": "純粋なDomainと明示的なPort・composition root",
+  "acceptance": "DBなしの業務ルールテストとAdapter差替え試験が通り、ORM型やHTTP型が内側に漏れない",
+  "issue_ids": [
+   "E10-02",
+   "E10-04",
+   "E35-02",
+   "E35-05",
+   "E37-05"
+  ]
+ },
+ {
+  "id": "ARC-04",
+  "priority": "P0",
+  "title": "コード由来の設計可視化と診断",
+  "acceptance": "実ソースrevision、依存辺、規約ID、根拠位置を表示し、違反と未解析を区別する",
+  "issue_ids": [
+   "E36-02",
+   "E36-04",
+   "E37-05"
+  ]
+ },
+ {
+  "id": "AG-05",
+  "priority": "P0",
+  "title": "Claude Codeが公式CLIを自律的に優先利用",
+  "acceptance": "自然言語の要求からsearch/list、dry-run、add/generate、checkを実CLIで実行した証跡を取得する",
+  "issue_ids": [
+   "E37-06",
+   "E37-02",
+   "E37-04"
+  ]
+ },
+ {
+  "id": "AG-06",
+  "priority": "P0",
+  "title": "Hooksによる検査フィードバックと修正ループ",
+  "acceptance": "対応する公式Hookで診断を返し、失敗・タイムアウト時は未検証表示、修正後に再検査できる",
+  "issue_ids": [
+   "E37-01",
+   "E37-03"
+  ]
+ },
+ {
+  "id": "AG-07",
+  "priority": "P0",
+  "title": "検証ゲートの独立性",
+  "acceptance": "利用者編集可能な検査設定の改変で管理された検証済み表示や公開承認を偽装できない",
+  "issue_ids": [
+   "E36-03",
+   "E40-04",
+   "E37-03"
+  ]
+ },
+ {
+  "id": "AG-08",
+  "priority": "P0",
+  "title": "AI自律操作の実受入試験",
+  "acceptance": "固定版Claude Codeで自然言語のみの代表タスクを複数試行しCLI使用・違反修正・承認境界の結果を記録する",
+  "issue_ids": [
+   "E37-06",
+   "E37-04",
+   "E37-05"
+  ]
+ },
+ {
+  "id": "FE-01",
+  "priority": "P0",
+  "title": "VideoQ由来のフロントエンド標準スタック",
+  "acceptance": "固定commitのmanifest・lockfileと採用一覧を照合し、React Router・TanStack Query・tRPC統合を再現する",
+  "issue_ids": [
+   "E38-01",
+   "E38-02",
+   "E38-05"
+  ]
+ },
+ {
+  "id": "FE-02",
+  "priority": "P0",
+  "title": "Astryx UIとVideoQ由来の状態管理・ルーティング規約",
+  "acceptance": "CRUD fixtureで型付きquery/mutation、エラー、キャッシュ更新、ルート遷移が通り、禁止依存を検出する",
+  "issue_ids": [
+   "E38-02",
+   "E38-05"
+  ]
+ },
+ {
+  "id": "FE-03",
+  "priority": "P0",
+  "title": "VideoQ由来の品質基盤",
+  "acceptance": "型検査、Lint、Vitest、Testing Library、MSW、Storybook、Playwrightを固定依存で実行し証跡を取得する",
+  "issue_ids": [
+   "E38-03",
+   "E38-06",
+   "E38-05"
+  ]
+ },
+ {
+  "id": "FE-04",
+  "priority": "P0",
+  "title": "依存関係の継承と追加統制",
+  "acceptance": "汎用依存を分類し、業務固有依存を除外、必要時モジュールと例外を管理し、無断の代替ライブラリ追加をCIで検出する",
+  "issue_ids": [
+   "E38-01",
+   "E38-04",
+   "E38-05"
+  ]
+ },
+ {
+  "id": "DS-01",
+  "priority": "P0",
+  "title": "AstryxをStudioと生成アプリの唯一の標準デザインシステムとする",
+  "acceptance": "初期テンプレート・公式モジュール・Studio画面でAstryxを使用し、旧デザインシステム由来のCSS・部品・直接依存がない",
+  "issue_ids": [
+   "E39-01",
+   "E39-02",
+   "E39-03"
+  ]
+ },
+ {
+  "id": "DS-02",
+  "priority": "P0",
+  "title": "テーマ・Vite・Tailwind・アクセシビリティの統合",
+  "acceptance": "固定版でclean install、HMR、build、Storybook、light/dark、キーボード・フォーカス・コントラスト検査を通過",
+  "issue_ids": [
+   "E39-01",
+   "E39-06",
+   "E39-02",
+   "E39-07",
+   "E39-05",
+   "E39-08"
+  ]
+ },
+ {
+  "id": "DS-03",
+  "priority": "P0",
+  "title": "Claude CodeによるAstryx優先利用",
+  "acceptance": "公式CLIのコンポーネント情報を利用する実タスク証跡と、旧UI再導入を検出する負例試験",
+  "issue_ids": [
+   "E39-04",
+   "E37-04"
+  ]
+ },
+ {
+  "id": "DS-04",
+  "priority": "P0",
+  "title": "独立した生成物とテーマ変更",
+  "acceptance": "Studio外でbuildし、テーマ変更が業務ロジックに影響せず、モジュール追加後も設計規約を維持",
+  "issue_ids": [
+   "E39-03",
+   "E39-05"
+  ]
+ },
+ {
+  "id": "SEC-01",
+  "priority": "P0",
+  "title": "Agent資格情報と任意コードの実行境界",
+  "acceptance": "模擬秘密を用いた読取・持出し・プロセス探索の負例が拒否され、未成立なら外部提供不可",
+  "issue_ids": [
+   "E40-01",
+   "E40-06",
+   "E40-08",
+   "E06-03",
+   "E07-01",
+   "E23-02",
+   "E40-09",
+   "E23-04",
+   "E07-04",
+   "E40-11"
+  ]
+ },
+ {
+  "id": "SEC-02",
+  "priority": "P0",
+  "title": "公式認証とegressポリシー",
+  "acceptance": "全公式認証方式の互換性と許可・拒否通信を実環境で証明し、資格情報を仲介しない",
+  "issue_ids": [
+   "E40-02",
+   "E40-06",
+   "E07-02",
+   "E23-02",
+   "E40-10",
+   "E23-04"
+  ]
+ },
+ {
+  "id": "SEC-03",
+  "priority": "P0",
+  "title": "独立検証Sandboxと証跡",
+  "acceptance": "同一ソースhashと固定検査器による結果を管理側で確定し、改変・再送・古い結果を拒否",
+  "issue_ids": [
+   "E40-05",
+   "E36-03",
+   "E40-04",
+   "E40-07",
+   "E23-02",
+   "E23-04"
+  ]
+ },
+ {
+  "id": "SEC-04",
+  "priority": "P0",
+  "title": "KataStudio・Preview・IDEのオリジン分離",
+  "acceptance": "Cookie、CSRF、WebSocket、ポート横取り、別テナントの負例を拒否",
+  "issue_ids": [
+   "E02-06",
+   "E40-03",
+   "E40-08",
+   "E05-G05",
+   "E19-01",
+   "E19-04",
+   "E23-02",
+   "E20-07"
+  ]
+ },
+ {
+  "id": "PER-01",
+  "priority": "P0",
+  "title": "モジュール別の整合した保存と復元",
+  "acceptance": "ソース・DB・ローカルR2・許可成果物を同一manifestで復元し、秘密を除外",
+  "issue_ids": [
+   "E26-05",
+   "E41-01",
+   "E41-02",
+   "E31-03",
+   "E08-04"
+  ]
+ },
+ {
+  "id": "REL-01",
+  "priority": "P0",
+  "title": "段階的リリースと公開ゲート",
+  "acceptance": "未達の必須要件がある状態で外部ユーザーへ公開できない",
+  "issue_ids": [
+   "E44-03",
+   "E44-04",
+   "E44-05",
+   "E44-06",
+   "E44-02",
+   "E23-01",
+   "E23-02",
+   "E23-03",
+   "E44-07"
+  ]
+ },
+ {
+  "id": "PLAN-01",
+  "priority": "P0",
+  "title": "機械可読な計画・トレーサビリティ",
+  "acceptance": "全要求の割当、DAG、優先度・段階、受入条件を検査し不正計画を拒否",
+  "issue_ids": [
+   "E03-02",
+   "E44-01",
+   "E44-07"
+  ]
+ },
+ {
+  "id": "CLI-01",
+  "priority": "P0",
+  "title": "inspectと並行編集・クラッシュ復旧",
+  "acceptance": "read-only inspect、revision照合、dirty保護、障害注入後の整合復旧を検証",
+  "issue_ids": [
+   "E32-12",
+   "E32-03",
+   "E32-08",
+   "E32-09",
+   "E34-03"
+  ]
+ },
+ {
+  "id": "ARC-05",
+  "priority": "P0",
+  "title": "ドメイン単位構成のADR",
+  "acceptance": "固定VideoQの調査と2構成の比較fixtureで採否を決定しCLI・解析・検査に同じ規則を適用",
+  "issue_ids": [
+   "E10-01"
+  ]
+ },
+ {
+  "id": "AN-08",
+  "priority": "P0",
+  "title": "コード根拠付き画面間関連探索",
+  "acceptance": "同revisionの実import・契約・参照から関連を辿り、曖昧な関係を表示しない",
+  "issue_ids": [
+   "E16-03",
+   "E42-01"
+  ]
+ },
+ {
+  "id": "AN-09",
+  "priority": "P0",
+  "title": "編集中・部分解析・検証済みの区別",
+  "acceptance": "解析失敗、古い結果、変更中の競合で合格を偽装しない",
+  "issue_ids": [
+   "E17-01",
+   "E17-02",
+   "E42-01"
+  ]
+ },
+ {
+  "id": "DS-05",
+  "priority": "P0",
+  "title": "Studioと生成アプリのUI分離",
+  "acceptance": "生成アプリ単独build、管理API依存なし、テーマとCSS分離を検査",
+  "issue_ids": [
+   "E39-02",
+   "E39-03"
+  ]
+ },
+ {
+  "id": "UX-06",
+  "priority": "P0",
+  "title": "初心者向け認証・権限・復旧案内",
+  "acceptance": "初見利用者がGoogle/Claude認証、許可内容、再試行を理解できるユーザー試験",
+  "issue_ids": [
+   "E42-02",
+   "E18-05",
+   "E42-03",
+   "E42-04",
+   "E42-05"
+  ]
+ },
+ {
+  "id": "SHARE-01",
+  "priority": "P1",
+  "title": "期限付きMVP共有（本番公開と別）",
+  "acceptance": "期限切れ・失効・別project・管理経路へのアクセス拒否、共有先でアプリのみ動作",
+  "issue_ids": [
+   "E43-01",
+   "E43-02",
+   "E43-03"
+  ]
+ },
+ {
+  "id": "OPS-03",
+  "priority": "P0",
+  "title": "資源・費用・保存期間の強制",
+  "acceptance": "個別/global予約、実測上限、停止・削除・失効・孤児清掃の負例試験",
+  "issue_ids": [
+   "E41-04",
+   "E22-01",
+   "E22-02"
+  ]
+ },
+ {
+  "id": "OPS-04",
+  "priority": "P0",
+  "title": "アカウント停止・削除と保存期間",
+  "acceptance": "セッション失効、削除job、保持例外と監査、再作成時の旧データ非公開",
+  "issue_ids": [
+   "E01-06",
+   "E41-03",
+   "E41-04",
+   "E01-09"
+  ]
+ },
+ {
+  "id": "PY-01",
+  "priority": "P0",
+  "title": "Python計算の時間・取消契約",
+  "acceptance": "同期上限と非同期jobの契約を検証、Pythonに業務DB権限を付与しない",
+  "issue_ids": [
+   "E11-03"
+  ]
+ },
+ {
+  "id": "FE-05",
+  "priority": "P0",
+  "title": "固定依存の更新・脆弱性対応",
+  "acceptance": "互換fixtureとlockfile、更新時の明示承認、脆弱版の停止手順を検証",
+  "issue_ids": [
+   "E03-04",
+   "E38-07",
+   "E39-08"
+  ]
+ },
+ {
+  "id": "DB-14",
+  "priority": "P0",
+  "title": "DB変更承認の初心者向けUX",
+  "acceptance": "危険・不明な変更では差分・対象・復元点を示し承認なしに管理経路で適用しない",
+  "issue_ids": [
+   "E28-02",
+   "E42-02",
+   "E42-05"
+  ]
+ }
+]

@@ -1,0 +1,2135 @@
+[
+ {
+  "id": "ADR-001",
+  "title": "Claude Codeホスティング条件と本人認証",
+  "status": "proposed",
+  "context": "未改変の公式Claude Codeを第三者ホストのSandboxで動かし、利用者本人が自分の契約で認証する提供形態の可否。公式資料には hosted sandboxes の条件と、資格情報の collect／store／intermediate 禁止が併記されている。",
+  "options": [
+   "A: 公式条件の範囲で提供（Anthropicへの照会でグレー項目を解消）",
+   "B: 利用者のローカル環境でClaude Codeを動かし、StudioはCLI・可視化のみ提供（ADR-050）",
+   "C: 提供しない（外部提供No-Go）"
+  ],
+  "criteria": [
+   "公式条件への適合が一次資料または回答で確認できること",
+   "資格情報をStudioが収集・保存・仲介しないこと"
+  ],
+  "recommendation": "Aを目標とし、照会でグレー項目が解消しない場合はBまたはCとする。独自OAuth・認証仲介は選択肢にしない。",
+  "risks": [
+   "照会への回答が得られない、または条件が改訂される",
+   "PTY中継・egress中継が仲介に該当すると判断される"
+  ],
+  "verification": [
+   "E01-01の台帳、E01-04の照会記録、R4公開判定時の再確認"
+  ],
+  "owner_issues": [
+   "E01-04",
+   "E01-01"
+  ],
+  "requirements": [
+   "AG-02",
+   "LEG-01"
+  ],
+  "related_adrs": [
+   "ADR-033",
+   "ADR-034",
+   "ADR-050"
+  ],
+  "human_approval": "提供可否の最終判断は人間（必要に応じ法務）",
+  "research_findings": [
+   "18歳以上が条件。認証方式を remove／disable／restrict しないことが条件に含まれる"
+  ],
+  "decision_issue": "E01-04",
+  "referenced_by_issues": [
+   "E01-04",
+   "E40-10",
+   "E42-04",
+   "E40-11"
+  ]
+ },
+ {
+  "id": "ADR-002",
+  "title": "Sandbox SDK現行版・実行基盤の構成",
+  "status": "proposed",
+  "context": "Sandbox SDKは1.0で全面書換えされ、preview URL発行・session・sleepAfter等が無い。自前DO＋ctx.containerで、中継・プロセス管理・idle判定・停止時保存を自作する必要がある。",
+  "options": [
+   "A: Sandbox SDK 1.x（自作コンポーネントを追加）",
+   "B: Cloudflare Containersを直接利用",
+   "C: 別の実行基盤"
+  ],
+  "criteria": [
+   "PTY・IDE・Previewの成立、隔離単位、egress制御、費用、beta依存の度合い"
+  ],
+  "recommendation": "Spike（E02-01〜04）の実測後に決定。現時点の候補はA。",
+  "risks": [
+   "public beta機能への依存、非rootが隔離境界にならない、ディスク揮発"
+  ],
+  "verification": [
+   "E02-01〜04のSpike報告"
+  ],
+  "owner_issues": [
+   "E02-05"
+  ],
+  "requirements": [
+   "SB-01",
+   "SB-02"
+  ],
+  "related_adrs": [
+   "ADR-010",
+   "ADR-033"
+  ],
+  "human_approval": "beta依存の受容",
+  "research_findings": [
+   "npm @cloudflare/sandbox 1.0.3。境界はコンテナ（microVM）単位のみ"
+  ],
+  "decision_issue": "E02-05",
+  "referenced_by_issues": [
+   "E02-05",
+   "E04-01",
+   "E04-02",
+   "E06-01",
+   "E06-02",
+   "E06-04",
+   "E44-07",
+   "E06-05"
+  ]
+ },
+ {
+  "id": "ADR-003",
+  "title": "PTY・IDE・Previewの中継と認証方式",
+  "status": "proposed",
+  "context": "PTY・IDE・Previewを管理プレーンのgateway経由で認証付きに中継する方式。code-serverのCookie認証は別site iframeで使えない。",
+  "options": [
+   "A: gatewayが認証を全面的に担い、code-serverは --auth none",
+   "B: code-server内蔵認証を併用"
+  ],
+  "criteria": [
+   "別site iframeでの成立、チケットをURLに残さないこと、Origin検査"
+  ],
+  "recommendation": "A。固定サービス種別のみ中継し内蔵port proxyを無効化する。",
+  "risks": [
+   "同一コンテナ内からIDEへ無認証で到達できる"
+  ],
+  "verification": [
+   "E02-02、E40-03、E19-04"
+  ],
+  "owner_issues": [
+   "E40-03",
+   "E19-02"
+  ],
+  "requirements": [
+   "SB-05",
+   "ED-01",
+   "PR-01"
+  ],
+  "related_adrs": [
+   "ADR-036"
+  ],
+  "human_approval": "",
+  "research_findings": [
+   "PTY中継はWebSocket Hibernationを使えずDOが常駐する"
+  ],
+  "decision_issue": "E40-03",
+  "referenced_by_issues": [
+   "E40-03",
+   "E05-G05",
+   "E19-03",
+   "E19-02",
+   "E19-00"
+  ]
+ },
+ {
+  "id": "ADR-004",
+  "title": "ソース永続化と秘密除外",
+  "status": "proposed",
+  "context": "snapshotに秘密を含めず、本人のみが復元・exportできる保存方式。",
+  "options": [
+   "A: 明示allowlist＋内容検査＋秘密をそもそも渡さない設計",
+   "B: ディスク全体snapshot"
+  ],
+  "criteria": [
+   "秘密の非保存、復元の検証可能性、サイズ制約"
+  ],
+  "recommendation": "A。ディスク全体snapshotは禁止を既定とする。",
+  "risks": [
+   "任意コードが秘密を通常ファイルへコピーした場合の検出漏れ"
+  ],
+  "verification": [
+   "E08-01の負例、E05-G04"
+  ],
+  "owner_issues": [
+   "E08-04",
+   "E08-01"
+  ],
+  "requirements": [
+   "SB-04",
+   "QA-02"
+  ],
+  "related_adrs": [
+   "ADR-037"
+  ],
+  "human_approval": "",
+  "research_findings": [
+   "100MiB級のボディ上限によりmultipartが必要。R2 bindingはpresigned URLを発行できない"
+  ],
+  "decision_issue": "E08-04",
+  "referenced_by_issues": [
+   "E08-01",
+   "E08-02",
+   "E08-03",
+   "E21-02",
+   "E08-04"
+  ]
+ },
+ {
+  "id": "ADR-005",
+  "title": "VideoQ抽出範囲とD1経路",
+  "status": "proposed",
+  "context": "VideoQは既にD1実装（SQLite用schema、D1 Repository）を持つ。設計書の「D1は別途移植」は古い。",
+  "options": [
+   "A: D1経路のみを抽出",
+   "B: PostgreSQL経路から移植"
+  ],
+  "criteria": [
+   "作業量、DB-08〜13との適合、ライセンス（ADR-049）"
+  ],
+  "recommendation": "A。sqlタグ多用箇所はADR-019の決定に従い書き直す。",
+  "risks": [
+   "Repositoryの書換えコスト"
+  ],
+  "verification": [
+   "E09-03、E09-02"
+  ],
+  "owner_issues": [
+   "E09-03",
+   "E09-01"
+  ],
+  "requirements": [
+   "ST-01",
+   "ST-02"
+  ],
+  "related_adrs": [
+   "ADR-049",
+   "ADR-019",
+   "ADR-031"
+  ],
+  "human_approval": "",
+  "research_findings": [
+   "videoq@65e242ef。D1 adapterにsqlタグ1,243箇所"
+  ],
+  "decision_issue": "E09-03",
+  "referenced_by_issues": [
+   "E09-03",
+   "E09-02",
+   "E09-05"
+  ]
+ },
+ {
+  "id": "ADR-006",
+  "title": "レイヤー分類・type-only依存ルール",
+  "status": "proposed",
+  "context": "依存規則の許可表、type-onlyと実行時依存の区別、例外allowlistの扱い。",
+  "options": [
+   "A: module×layerの2軸規則、unknownは不合格、例外は期限つき",
+   "B: レイヤー1軸のみ"
+  ],
+  "criteria": [
+   "ADR-041の構成との整合、機械検査の決定性"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "規則が複雑になり初心者に説明しにくい"
+  ],
+  "verification": [
+   "E36-01のfixture"
+  ],
+  "owner_issues": [
+   "E10-03"
+  ],
+  "requirements": [
+   "ST-03",
+   "ARC-02"
+  ],
+  "related_adrs": [
+   "ADR-041"
+  ],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E10-03",
+  "referenced_by_issues": [
+   "E10-02",
+   "E10-03",
+   "E36-01",
+   "E16-01"
+  ]
+ },
+ {
+  "id": "ADR-007",
+  "title": "Domain解析規約とKoyuki採否",
+  "status": "proposed",
+  "context": "ビジネスタブに表示する要素を明示宣言のみから抽出する規約と、関数型DDDライブラリKoyukiの採否。",
+  "options": [
+   "A: ディレクトリ規約＋型の書き方の規約（ライブラリ非依存）",
+   "B: Koyukiを標準採用",
+   "C: 明示登録ファイル"
+  ],
+  "criteria": [
+   "誤検出の少なさ、学習コスト、依存の安定性"
+  ],
+  "recommendation": "Aを基本とし、Koyukiは比較後に人間が判断。",
+  "risks": [
+   "規約に沿わないコードが未分類として表示されない"
+  ],
+  "verification": [
+   "E10-04の比較、E15-01のfixture"
+  ],
+  "owner_issues": [
+   "E10-04"
+  ],
+  "requirements": [
+   "AN-04",
+   "ARC-03"
+  ],
+  "related_adrs": [],
+  "human_approval": "規約とKoyuki採否の承認",
+  "research_findings": [
+   "koyuki@1.1.0は実在。VideoQは未採用"
+  ],
+  "decision_issue": "E10-04",
+  "referenced_by_issues": [
+   "E10-04",
+   "E15-01",
+   "E20-03"
+  ]
+ },
+ {
+  "id": "ADR-008",
+  "title": "Drizzle解析対象範囲",
+  "status": "proposed",
+  "context": "Drizzle schemaを実行せずに解析する範囲と、動的構成の扱い。",
+  "options": [
+   "A: 静的宣言のみ対象、動的構成はunsupported",
+   "B: schemaを隔離実行して取得"
+  ],
+  "criteria": [
+   "対象コードを実行しないこと、決定性"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "Drizzleの版により宣言形式が変わる"
+  ],
+  "verification": [
+   "E14-01のfixture"
+  ],
+  "owner_issues": [
+   "E14-01"
+  ],
+  "requirements": [
+   "AN-02"
+  ],
+  "related_adrs": [
+   "ADR-016"
+  ],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E14-01",
+  "referenced_by_issues": [
+   "E14-01",
+   "E14-02"
+  ]
+ },
+ {
+  "id": "ADR-009",
+  "title": "Python計算専用サービス契約・DB非所有",
+  "status": "proposed",
+  "context": "Pythonを計算専用とし、業務DBをTypeScriptのみが所有する契約。",
+  "options": [
+   "A: HTTP＋OpenAPI契約、コミット済みopenapi.json、TS側で検証と保存",
+   "B: PythonにもDBアクセスを許す"
+  ],
+  "criteria": [
+   "DB-12、契約の静的検証可能性"
+  ],
+  "recommendation": "A。Bは採用しない。",
+  "risks": [
+   "openapi.jsonとコードの乖離"
+  ],
+  "verification": [
+   "E11-01、E11-02、E29-03"
+  ],
+  "owner_issues": [
+   "E11-01"
+  ],
+  "requirements": [
+   "ST-04",
+   "DB-12"
+  ],
+  "related_adrs": [
+   "ADR-047"
+  ],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E11-01",
+  "referenced_by_issues": [
+   "E11-01",
+   "E11-02",
+   "E29-03",
+   "E33-03",
+   "E16-02"
+  ]
+ },
+ {
+  "id": "ADR-010",
+  "title": "費用とquota",
+  "status": "proposed",
+  "context": "利用量・予算の上限と緊急停止。プラットフォームのspending limitはContainers等を対象としない。",
+  "options": [
+   "A: 管理側で予約・確定・補償のquotaと自前kill switch",
+   "B: プラットフォームの上限に依存"
+  ],
+  "criteria": [
+   "上限超過を防げること、fail-closed"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "推定費用と実請求の誤差"
+  ],
+  "verification": [
+   "E22-04、E22-01、E31-02"
+  ],
+  "owner_issues": [
+   "E02-05",
+   "E22-01",
+   "E22-04"
+  ],
+  "requirements": [
+   "OPS-01",
+   "OPS-03"
+  ],
+  "related_adrs": [
+   "ADR-046"
+  ],
+  "human_approval": "",
+  "research_findings": [
+   "料金表2026-12-09時点の概算はE02-04で実測に置換"
+  ],
+  "decision_issue": "E02-05",
+  "referenced_by_issues": [
+   "E02-05",
+   "E03-03",
+   "E06-04",
+   "E07-03",
+   "E22-04",
+   "E22-01",
+   "E22-02",
+   "E22-03",
+   "E31-04",
+   "E06-05",
+   "E22-05"
+  ]
+ },
+ {
+  "id": "ADR-011",
+  "title": "code-server配布・拡張機能の条件",
+  "status": "proposed",
+  "context": "code-serverの固定版、再配布表示、拡張マーケットプレースの扱い。",
+  "options": [
+   "A: 自前インストール、マーケットプレース無効で開始",
+   "B: Open VSXを有効化"
+  ],
+  "criteria": [
+   "ライセンス条件、供給網リスク"
+  ],
+  "recommendation": "A。拡張の有効化は別途判断。",
+  "risks": [
+   "拡張なしでの利便性低下"
+  ],
+  "verification": [
+   "E02-02、E06-01"
+  ],
+  "owner_issues": [
+   "E02-05",
+   "E02-02",
+   "E06-01"
+  ],
+  "requirements": [
+   "ED-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [
+   "code-server 4.149.0（MIT）。公式Dockerイメージはsudo付きで不適"
+  ],
+  "decision_issue": "E02-05",
+  "referenced_by_issues": [
+   "E02-05",
+   "E06-01"
+  ]
+ },
+ {
+  "id": "ADR-012",
+  "title": "未成年者とイベント試用",
+  "status": "proposed",
+  "context": "Claudeの年齢条件（18歳以上）と、未成年を含むイベントでの扱い。",
+  "options": [
+   "A: 条件を満たす希望者のみ、他は既存ツール",
+   "B: イベントで提供しない"
+  ],
+  "criteria": [
+   "規約適合、事務局の承認"
+  ],
+  "recommendation": "A（公開判定後のみ）。",
+  "risks": [
+   "条件確認の運用負荷"
+  ],
+  "verification": [
+   "E01-01、E24-01"
+  ],
+  "owner_issues": [
+   "E01-09",
+   "E24-01",
+   "E01-06"
+  ],
+  "requirements": [
+   "LEG-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "事務局の承認",
+  "research_findings": [],
+  "decision_issue": "E01-09",
+  "referenced_by_issues": [
+   "E01-06",
+   "E24-01",
+   "E01-09"
+  ]
+ },
+ {
+  "id": "ADR-013",
+  "title": "デプロイと資格情報",
+  "status": "proposed",
+  "context": "生成アプリの本番デプロイにおける利用者所有資格情報の扱い。",
+  "options": [
+   "A: 利用者所有環境へ、Studioは資格情報を保存しない",
+   "B: Studioが代行保管"
+  ],
+  "criteria": [
+   "資格情報の非保持、本人の明示承認"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "手順が初心者に難しい"
+  ],
+  "verification": [
+   "E25-01"
+  ],
+  "owner_issues": [
+   "E25-01"
+  ],
+  "requirements": [
+   "DP-01",
+   "DB-05"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E25-01",
+  "referenced_by_issues": [
+   "E25-01",
+   "E25-02"
+  ]
+ },
+ {
+  "id": "ADR-014",
+  "title": "グラフrevisionとID",
+  "status": "proposed",
+  "context": "解析結果のrevision表現とノード・edgeの安定ID。",
+  "options": [
+   "A: 作業ツリーのコンテンツhashをrevision、パス・qualified name・種別からID",
+   "B: Git commitをrevision"
+  ],
+  "criteria": [
+   "未コミット変更の表現、決定性"
+  ],
+  "recommendation": "A。レイアウト座標は契約に含めない。analyzerVersionを契約に持ち、実行場所（Sandbox内・CLI・Verification）で版が異なる結果を混在させない。",
+  "risks": [
+   "改名でIDが変わる"
+  ],
+  "verification": [
+   "E13-02"
+  ],
+  "owner_issues": [
+   "E13-01"
+  ],
+  "requirements": [
+   "AN-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E13-01",
+  "referenced_by_issues": [
+   "E36-02",
+   "E13-01",
+   "E13-02",
+   "E17-01",
+   "E17-02"
+  ]
+ },
+ {
+  "id": "ADR-015",
+  "title": "権限スキップ採否",
+  "status": "proposed",
+  "context": "Claude Codeの権限スキップ（dangerously skip）の扱い。",
+  "options": [
+   "A: 既定OFFかつ有効化不可",
+   "B: 隔離検証後に許可"
+  ],
+  "criteria": [
+   "資格情報保護、利用者への明示"
+  ],
+  "recommendation": "A。Bは別ADRなしに採用しない。",
+  "risks": [
+   "権限確認が多く初心者の負担になる"
+  ],
+  "verification": [
+   "E06-03"
+  ],
+  "owner_issues": [
+   "E06-03"
+  ],
+  "requirements": [
+   "SEC-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E06-03",
+  "referenced_by_issues": [
+   "E06-03"
+  ]
+ },
+ {
+  "id": "ADR-016",
+  "title": "Drizzle／Wranglerの固定版・生成物配置・適用履歴",
+  "status": "proposed",
+  "context": "Drizzleの版により生成物形式が異なる。Wranglerの適用履歴はhashを持たない。",
+  "options": [
+   "A: 現行安定版（0.45系、VideoQと同じ）",
+   "B: 1.0 RC系"
+  ],
+  "criteria": [
+   "安定性、Wranglerとの適合、VideoQとの差、移行コスト"
+  ],
+  "recommendation": "Spike（E26-03）後に人間が決定。migrations_patternで適合させ、自前manifestでhashを保証する。",
+  "risks": [
+   "1.0安定版での再移行"
+  ],
+  "verification": [
+   "E26-03、E26-06"
+  ],
+  "owner_issues": [
+   "E26-03"
+  ],
+  "requirements": [
+   "DB-01",
+   "DB-02",
+   "DB-06"
+  ],
+  "related_adrs": [],
+  "human_approval": "採用版の承認",
+  "research_findings": [
+   "wrangler 4.98.0で migrations_pattern 追加。d1_migrationsは id／name／applied_at のみ"
+  ],
+  "decision_issue": "E26-03",
+  "referenced_by_issues": [
+   "E26-03",
+   "E26-04",
+   "E26-01",
+   "E26-02",
+   "E26-06",
+   "E26-07",
+   "E28-01",
+   "E26-08"
+  ]
+ },
+ {
+  "id": "ADR-017",
+  "title": "DBバックアップ・復元・本番expand／contract",
+  "status": "proposed",
+  "context": "ローカルD1の整合バックアップ方式と、破壊的変更時の保護、本番の変更手順。",
+  "options": [
+   "A: wrangler d1 export --local によるSQLダンプ",
+   "B: SQLite backup API／VACUUM INTO",
+   "C: 書込停止後のファイルコピー"
+  ],
+  "criteria": [
+   "稼働中の整合性、決定的なdigest、復元検証"
+  ],
+  "recommendation": "Spike（E26-05）後に決定。本番はexpand／contractを基本とする。",
+  "risks": [
+   "テーブル再構築時のCASCADEによるデータ損失"
+  ],
+  "verification": [
+   "E26-04、E26-05、E27-02"
+  ],
+  "owner_issues": [
+   "E26-05",
+   "E27-02"
+  ],
+  "requirements": [
+   "DB-03",
+   "DB-04"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [
+   "D1ではmigration中に foreign_keys を変更できない"
+  ],
+  "decision_issue": "E26-05",
+  "referenced_by_issues": [
+   "E26-05",
+   "E27-01",
+   "E27-02",
+   "E27-03",
+   "E41-01",
+   "E41-02",
+   "E25-02",
+   "E26-08",
+   "E32-14"
+  ]
+ },
+ {
+  "id": "ADR-018",
+  "title": "全Skill同期・ライセンス・発見制限と更新方式",
+  "status": "proposed",
+  "context": "上流118件を無改変で全件搭載する方式、講演要約を含む内容の再配布とDRAFT全件既定配置の承認、一覧予算の超過への対処。",
+  "options": [
+   "A: .claude/skills/ へ全件コピー＋予算設定の引き上げ",
+   "B: 全件コピー＋一部をname-only指定",
+   "C: plugin／marketplace方式"
+  ],
+  "criteria": [
+   "全件搭載の維持、Studio外での独立利用、再現性"
+  ],
+  "recommendation": "配置はコピー方式。予算対処（AかB）はE12-02の実測後に人間が決定。",
+  "risks": [
+   "一覧予算超過でdescriptionが落ち自動選択されにくい"
+  ],
+  "verification": [
+   "E12-02、E12-03"
+  ],
+  "owner_issues": [
+   "E01-08",
+   "E12-02",
+   "E12-01"
+  ],
+  "requirements": [
+   "AG-03",
+   "AG-04",
+   "INIT-03"
+  ],
+  "related_adrs": [],
+  "human_approval": "DRAFT自己申告Skillの既定配置と予算対処方式",
+  "research_findings": [
+   "skills@454e0d9f。MIT＋第三者資料の追記。LICENSE同梱が必要"
+  ],
+  "decision_issue": "E01-08",
+  "referenced_by_issues": [
+   "E12-01",
+   "E12-03",
+   "E12-05",
+   "E34-00",
+   "E01-08"
+  ]
+ },
+ {
+  "id": "ADR-019",
+  "title": "Drizzle必須・生SQL例外・永続化依存境界・静的検査の限界",
+  "status": "proposed",
+  "context": "DB-08〜13の検査対象。sqlタグは式として正当に必要な場面があり、設計書の全面禁止の文言と通常利用が衝突する。",
+  "options": [
+   "A: sqlタグ全面禁止（例外レジストリのみ）",
+   "B: 機械的に判定可能な式用途のみ限定許容"
+  ],
+  "criteria": [
+   "DB-09の受入条件を弱めないこと、検出可能性、書換えコスト"
+  ],
+  "recommendation": "E09-03・E26-03の実測後に人間が決定。db.transaction・db.$client・db.run等を禁止APIに加える。",
+  "risks": [
+   "許容形が回避に悪用される"
+  ],
+  "verification": [
+   "E29-02の負例fixture、E29-06"
+  ],
+  "owner_issues": [
+   "E29-07"
+  ],
+  "requirements": [
+   "DB-08",
+   "DB-09",
+   "DB-10",
+   "DB-13"
+  ],
+  "related_adrs": [],
+  "human_approval": "sqlタグ許容範囲の決定",
+  "research_findings": [
+   "eslint-plugin-drizzleはDB-09に使えない"
+  ],
+  "decision_issue": "E29-07",
+  "referenced_by_issues": [
+   "E29-07",
+   "E29-01",
+   "E29-02",
+   "E29-03",
+   "E29-04",
+   "E29-05",
+   "E29-08",
+   "E29-06",
+   "E09-05"
+  ]
+ },
+ {
+  "id": "ADR-020",
+  "title": "Better Auth Google OAuth・session・三認証境界",
+  "status": "proposed",
+  "context": "Better AuthをWorkers＋D1＋Drizzleで使う構成と、Googleトークン非保持、失効の即時性。",
+  "options": [
+   "A: Better Auth＋Drizzle adapter（トークン除去、連結無効、D1セッション）",
+   "B: 自前のOAuth実装"
+  ],
+  "criteria": [
+   "AUTH-01〜04、トークン非保持、失効遅延"
+  ],
+  "recommendation": "A（Spikeで成立確認後）。",
+  "risks": [
+   "トークン非保存の設定が無く除去の成立が未検証"
+  ],
+  "verification": [
+   "E05-S01"
+  ],
+  "owner_issues": [
+   "E05-S01"
+  ],
+  "requirements": [
+   "AUTH-01",
+   "AUTH-04"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [
+   "KVはsecondaryStorageに使えない。cookieCacheで失効が最大5分遅延"
+  ],
+  "decision_issue": "E05-S01",
+  "referenced_by_issues": [
+   "E04-03",
+   "E05-S01",
+   "E05-G01",
+   "E05-G02",
+   "E05-G03",
+   "E05-G04",
+   "E05-G06"
+  ]
+ },
+ {
+  "id": "ADR-021",
+  "title": "初期テンプレート版・初期化冪等性・readiness",
+  "status": "proposed",
+  "context": "新規プロジェクトのテンプレート版管理と初期化段階の冪等性。",
+  "options": [
+   "A: 版つきmanifest＋段階別状態機械",
+   "B: 都度生成"
+  ],
+  "criteria": [
+   "再現性、二重適用の防止"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "テンプレート更新時の既存プロジェクトとの差"
+  ],
+  "verification": [
+   "E30-01、E30-05"
+  ],
+  "owner_issues": [
+   "E09-04",
+   "E30-01",
+   "E30-02"
+  ],
+  "requirements": [
+   "INIT-01",
+   "INIT-02",
+   "INIT-04"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E09-04",
+  "referenced_by_issues": [
+   "E09-04",
+   "E32-06",
+   "E34-00",
+   "E34-01",
+   "E30-01",
+   "E30-02",
+   "E30-03",
+   "E30-05",
+   "E30-06"
+  ]
+ },
+ {
+  "id": "ADR-022",
+  "title": "owner／project隔離・user／global quota・別端末復元",
+  "status": "proposed",
+  "context": "所有権に基づく隔離と、複数DOをまたぐ枠の調停。",
+  "options": [
+   "A: Principal契約＋owner scope、枠は予約TTL→確定→補償",
+   "B: 単一のglobal DOで直列化"
+  ],
+  "criteria": [
+   "越境拒否、枠の二重取得・永久占有の防止"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "補償処理の抜け"
+  ],
+  "verification": [
+   "E31-01、E31-02"
+  ],
+  "owner_issues": [
+   "E04-03",
+   "E22-01"
+  ],
+  "requirements": [
+   "AUTH-02",
+   "AUTH-03",
+   "TENANT-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E04-03",
+  "referenced_by_issues": [
+   "E04-03",
+   "E05-G02",
+   "E05-G03",
+   "E22-01",
+   "E31-01",
+   "E31-02",
+   "E31-03",
+   "E31-05",
+   "E22-05"
+  ]
+ },
+ {
+  "id": "ADR-023",
+  "title": "公式モジュール配布・manifest／lock・ソース配置",
+  "status": "proposed",
+  "context": "モジュールの配布方式とmanifest／lock／CLI JSON契約。",
+  "options": [
+   "A: registryをCLIに同梱しsha256で自己検証",
+   "B: リモートregistryから取得"
+  ],
+  "criteria": [
+   "決定性、オフライン動作、完全性"
+  ],
+  "recommendation": "A。任意URL・外部manifest・任意shell hookを受け付けない。",
+  "risks": [
+   "registry更新にCLIのリリースが必要"
+  ],
+  "verification": [
+   "E32-01、E32-05"
+  ],
+  "owner_issues": [
+   "E32-01"
+  ],
+  "requirements": [
+   "MOD-01",
+   "MOD-02"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [
+   "shadcnのregistryはversion・hash・lockを持たない"
+  ],
+  "decision_issue": "E32-01",
+  "referenced_by_issues": [
+   "E32-01",
+   "E32-05",
+   "E32-06",
+   "E32-07",
+   "E32-02",
+   "E32-10",
+   "E32-11",
+   "E33-01",
+   "E33-02",
+   "E33-03",
+   "E33-04",
+   "E33-05",
+   "E33-06",
+   "E33-07",
+   "E34-02",
+   "E34-03"
+  ]
+ },
+ {
+  "id": "ADR-024",
+  "title": "追加の排他・journal・復旧とDBの整合",
+  "status": "proposed",
+  "context": "kata addの適用を安全に行うための排他・journal・復元。",
+  "options": [
+   "A: Plan／Stage／Commitの三層＋journal",
+   "B: 直接書込み＋Gitでの復元"
+  ],
+  "criteria": [
+   "dry-run無変更、利用者編集の保護、クラッシュ復旧"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "FSとDBの完全な原子性は得られない"
+  ],
+  "verification": [
+   "E32-12、E32-09"
+  ],
+  "owner_issues": [
+   "E32-12",
+   "E32-03"
+  ],
+  "requirements": [
+   "MOD-03"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E32-12",
+  "referenced_by_issues": [
+   "E32-12",
+   "E32-03",
+   "E32-09",
+   "E34-03",
+   "E32-14"
+  ]
+ },
+ {
+  "id": "ADR-025",
+  "title": "CLI独立実行と外部権限・秘密境界",
+  "status": "proposed",
+  "context": "CLIがStudioなしで動作し、外部リソース操作と秘密の扱いを制限する。",
+  "options": [
+   "A: ローカル構成変更のみ、秘密は名前だけ扱う",
+   "B: CLIから外部リソースを作成"
+  ],
+  "criteria": [
+   "MOD-05"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "利用者が手動で外部設定を行う負担"
+  ],
+  "verification": [
+   "E32-04"
+  ],
+  "owner_issues": [
+   "E32-01",
+   "E32-04"
+  ],
+  "requirements": [
+   "MOD-01",
+   "MOD-05"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E32-01",
+  "referenced_by_issues": [
+   "E32-01",
+   "E32-05",
+   "E32-04",
+   "E34-03"
+  ]
+ },
+ {
+  "id": "ADR-026",
+  "title": "モジュール更新・削除・第三者registryの信頼モデル",
+  "status": "proposed",
+  "context": "P1の3-way更新・削除と、P2の第三者モジュール受入。",
+  "options": [
+   "A: 来歴からbaseを再生成する3-way更新、第三者は署名・審査つき",
+   "B: 上書き更新"
+  ],
+  "criteria": [
+   "利用者編集の保護、供給網の安全性"
+  ],
+  "recommendation": "A。第三者registryはADR承認まで禁止。",
+  "risks": [
+   "lockにbase再生成情報が不足すると後付けできない"
+  ],
+  "verification": [
+   "E34-04"
+  ],
+  "owner_issues": [
+   "E34-04",
+   "E34-05"
+  ],
+  "requirements": [
+   "MOD-08",
+   "MOD-10"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E34-04",
+  "referenced_by_issues": [
+   "E34-04",
+   "E34-05"
+  ]
+ },
+ {
+  "id": "ADR-027",
+  "title": "機能生成CLI・構造契約・粒度",
+  "status": "proposed",
+  "context": "kata generateのkind別責務と生成物。",
+  "options": [
+   "A: 4 kind（domain／use-case／repository／router）の最小骨格",
+   "B: 機能一式を一括生成"
+  ],
+  "criteria": [
+   "過剰な抽象化を強制しないこと、再実行no-op"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "骨格が完成と誤認される"
+  ],
+  "verification": [
+   "E35-04"
+  ],
+  "owner_issues": [
+   "E35-01"
+  ],
+  "requirements": [
+   "ARC-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E35-01",
+  "referenced_by_issues": [
+   "E35-01",
+   "E35-02",
+   "E35-05",
+   "E35-03",
+   "E35-06",
+   "E35-04"
+  ]
+ },
+ {
+  "id": "ADR-028",
+  "title": "Claude Code Hooksの対応版・診断返却・停止条件",
+  "status": "proposed",
+  "context": "Hooksで検査結果を返し有限の修正ループを作る方式。既定ではHookの失敗・timeoutは素通りする。",
+  "options": [
+   "A: Hookはコードや検査を実行しない。編集後Hookは検査結果が古くなった印を付け、終了時Hookは結果スタンプを確認して検査の実行を促す（exit 2）。回数上限は自前カウンタ",
+   "B: Hookを使わずCLAUDE.mdの指示のみ"
+  ],
+  "criteria": [
+   "公式仕様への適合、再帰防止、未検証を合格としないこと"
+  ],
+  "recommendation": "A（E37-01の実証後）。Hookはセキュリティ境界として扱わない。",
+  "risks": [
+   "Claude Codeの版でHook仕様が変わる"
+  ],
+  "verification": [
+   "E37-01、E37-03"
+  ],
+  "owner_issues": [
+   "E37-01"
+  ],
+  "requirements": [
+   "AG-06"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [
+   "exit 2のみblocking。Stop継続は8連続で終了"
+  ],
+  "decision_issue": "E37-01",
+  "referenced_by_issues": [
+   "E37-01",
+   "E37-03"
+  ]
+ },
+ {
+  "id": "ADR-029",
+  "title": "独立した品質ゲートと信頼境界",
+  "status": "proposed",
+  "context": "検証済み表示と公開承認の根拠を、利用者が編集可能な設定から独立させる。",
+  "options": [
+   "A: 管理プレーンが証跡を確定、ローカル結果は別表示",
+   "B: ローカル検査結果を信頼"
+  ],
+  "criteria": [
+   "AG-07、SEC-03"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "検証の費用と待ち時間"
+  ],
+  "verification": [
+   "E36-03"
+  ],
+  "owner_issues": [
+   "E36-03"
+  ],
+  "requirements": [
+   "AG-07"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E36-03",
+  "referenced_by_issues": [
+   "E36-03",
+   "E37-03"
+  ]
+ },
+ {
+  "id": "ADR-030",
+  "title": "AI自律操作の受入評価・非決定性",
+  "status": "proposed",
+  "context": "実Claude Codeによる自然言語タスクの評価方法と証跡の取り方。",
+  "options": [
+   "A: CLI操作ログと最終コードで評価、PTYは録画しない",
+   "B: PTY出力を録画して評価"
+  ],
+  "criteria": [
+   "資格情報を保存しないこと、評価の再現性"
+  ],
+  "recommendation": "A。試行数は統計的保証ではないと明記する。",
+  "risks": [
+   "モデル更新で結果が変わる"
+  ],
+  "verification": [
+   "E37-04"
+  ],
+  "owner_issues": [
+   "E37-06",
+   "E37-04"
+  ],
+  "requirements": [
+   "AG-05",
+   "AG-08"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E37-06",
+  "referenced_by_issues": [
+   "E37-06",
+   "E37-02",
+   "E37-04",
+   "E37-05"
+  ]
+ },
+ {
+  "id": "ADR-031",
+  "title": "VideoQ由来の依存選定・固定commit・追加依存の承認",
+  "status": "proposed",
+  "context": "継承する依存の分類と固定版契約、未承認依存の統制。",
+  "options": [
+   "A: 固定commitのlockfile解決版を契約とし許可リストで統制",
+   "B: 最新版へ更新して採用"
+  ],
+  "criteria": [
+   "再現性、VideoQとの整合"
+  ],
+  "recommendation": "A。VideoQに無いPlaywright E2E・unit MSWは新設扱い。",
+  "risks": [
+   "TypeScript二本立ての将来の解消"
+  ],
+  "verification": [
+   "E38-01、E38-05"
+  ],
+  "owner_issues": [
+   "E38-01"
+  ],
+  "requirements": [
+   "FE-01",
+   "FE-04"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E38-01",
+  "referenced_by_issues": [
+   "E38-01",
+   "E38-02",
+   "E38-03",
+   "E38-06",
+   "E38-04",
+   "E38-05"
+  ]
+ },
+ {
+  "id": "ADR-032",
+  "title": "Astryx採用・固定版・テーマとCSS統合・旧UI除外",
+  "status": "proposed",
+  "context": "Betaのデザインシステムを版固定で採用する契約。",
+  "options": [
+   "A: core・theme・cliを同一版で固定、pre-built部品＋classNameのみ配布",
+   "B: StyleXソースを含めて配布"
+  ],
+  "criteria": [
+   "生成アプリが追加ビルドプラグインなしでbuildできること"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "Betaの破壊的変更、CSSレイヤ順の誤りが無警告で描画を壊す"
+  ],
+  "verification": [
+   "E39-06、E39-05"
+  ],
+  "owner_issues": [
+   "E39-01"
+  ],
+  "requirements": [
+   "DS-01",
+   "DS-02"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [
+   "0.7.20。themeはcoreを完全一致で要求"
+  ],
+  "decision_issue": "E39-01",
+  "referenced_by_issues": [
+   "E39-01",
+   "E39-06",
+   "E39-02",
+   "E39-04",
+   "E39-07",
+   "E39-05",
+   "E39-08"
+  ]
+ },
+ {
+  "id": "ADR-033",
+  "title": "Agent／Execution資格情報境界",
+  "status": "proposed",
+  "context": "Claude資格情報を、Claude Codeが実行する任意コードから保護する構成。未改変CLIのツールを別環境で実行させる公式機能は確認できていない。",
+  "options": [
+   "A: 単一コンテナ＋公式Bashサンドボックス＋managed settings",
+   "B: Agent用とExecution用の別コンテナ",
+   "C: 不成立として第三者のClaude契約を扱わない（ADR-050へ）"
+  ],
+  "criteria": [
+   "模擬資格情報の負例が全経路で拒否されること、公式条件への適合"
+  ],
+  "recommendation": "Spike（E40-01）の結果で人間が決定。保護を証明できない場合はC。",
+  "risks": [
+   "サンドボックス外で動く経路（Hooks、MCP等）からの読取"
+  ],
+  "verification": [
+   "E40-01、E07-01"
+  ],
+  "owner_issues": [
+   "E40-06",
+   "E40-01",
+   "E40-09",
+   "E40-11"
+  ],
+  "requirements": [
+   "SEC-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "残余リスクの受容",
+  "research_findings": [
+   "資格情報ファイルのread拒否は既定に無く自分で設定する必要がある"
+  ],
+  "decision_issue": "E40-06",
+  "referenced_by_issues": [
+   "E40-06",
+   "E05-G04",
+   "E06-01",
+   "E06-03",
+   "E07-01",
+   "E23-04",
+   "E07-04"
+  ]
+ },
+ {
+  "id": "ADR-034",
+  "title": "正規認証とegress",
+  "status": "proposed",
+  "context": "全公式認証方式を制限せず、egressを原則denyとする両立。HTTPS許可にTLS終端が伴う制約がある。",
+  "options": [
+   "A: intercept方式（TLS終端あり）で許可先のみ通す",
+   "B: インターネット有効＋外側フィルタ",
+   "C: 両立不能として提供停止"
+  ],
+  "criteria": [
+   "TLS復号・認証ヘッダ記録をしないこと、負例の拒否、規約適合"
+  ],
+  "recommendation": "Spike（E40-02）と照会（E01-04）の結果で人間が決定。",
+  "risks": [
+   "許可通信経由の持出し、認証方式の暗黙の制限"
+  ],
+  "verification": [
+   "E40-02、E07-02"
+  ],
+  "owner_issues": [
+   "E40-06",
+   "E40-02",
+   "E40-10"
+  ],
+  "requirements": [
+   "SEC-02",
+   "AG-02"
+  ],
+  "related_adrs": [],
+  "human_approval": "egress方針の決定",
+  "research_findings": [],
+  "decision_issue": "E40-06",
+  "referenced_by_issues": [
+   "E40-06",
+   "E07-02"
+  ]
+ },
+ {
+  "id": "ADR-035",
+  "title": "独立検証証跡",
+  "status": "proposed",
+  "context": "管理プレーンが確定する検証証跡の契約と、静的検査器・未信頼runnerの分離。",
+  "options": [
+   "A: 不変snapshot＋固定digestの検査器＋管理側での証跡確定",
+   "B: 開発Sandbox内で検証"
+  ],
+  "criteria": [
+   "改変・再送・古い結果の拒否"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "検証環境の費用"
+  ],
+  "verification": [
+   "E40-05、E40-04、E36-03"
+  ],
+  "owner_issues": [
+   "E40-05",
+   "E40-04"
+  ],
+  "requirements": [
+   "SEC-03"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E40-05",
+  "referenced_by_issues": [
+   "E40-05",
+   "E36-03",
+   "E40-04",
+   "E40-07"
+  ]
+ },
+ {
+  "id": "ADR-036",
+  "title": "originと接続権限",
+  "status": "proposed",
+  "context": "Studio・Preview・IDEの別site分離、Cookie、接続チケット。",
+  "options": [
+   "A: 3つの別registrable domain、Partitioned Cookie、一回使用チケット",
+   "B: 同一siteのサブドメイン分離"
+  ],
+  "criteria": [
+   "管理CookieがPreview／IDEへ送られないこと、第三者Cookie制限下での成立"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "ブラウザごとの挙動差、ドメイン費用"
+  ],
+  "verification": [
+   "E40-03、E19-04"
+  ],
+  "owner_issues": [
+   "E40-03",
+   "E05-G05"
+  ],
+  "requirements": [
+   "SEC-04"
+  ],
+  "related_adrs": [],
+  "human_approval": "ドメイン取得",
+  "research_findings": [
+   "2階層ワイルドカードは有料証明書が必要"
+  ],
+  "decision_issue": "E40-03",
+  "referenced_by_issues": [
+   "E40-03",
+   "E05-G05",
+   "E19-02",
+   "E19-00",
+   "E19-01",
+   "E19-04",
+   "E19-05",
+   "E20-07"
+  ]
+ },
+ {
+  "id": "ADR-037",
+  "title": "module保存manifest",
+  "status": "proposed",
+  "context": "モジュールごとの保存対象の宣言と整合保存。",
+  "options": [
+   "A: モジュールmanifestで保存対象を宣言し単一の保存manifestで整合",
+   "B: 固定パスのみ保存"
+  ],
+  "criteria": [
+   "PER-01、秘密の除外"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "モジュール宣言の漏れ"
+  ],
+  "verification": [
+   "E41-01、E41-02"
+  ],
+  "owner_issues": [
+   "E32-01",
+   "E41-01"
+  ],
+  "requirements": [
+   "PER-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E32-01",
+  "referenced_by_issues": [
+   "E33-01",
+   "E33-02",
+   "E33-03",
+   "E41-01",
+   "E41-02",
+   "E31-03"
+  ]
+ },
+ {
+  "id": "ADR-038",
+  "title": "リリース段階",
+  "status": "proposed",
+  "context": "R0〜R5の段階と公開ゲート。",
+  "options": [
+   "A: 段階ごとの終了判定Issueと機械可読なゲート",
+   "B: 期日ベースのリリース"
+  ],
+  "criteria": [
+   "未達のP0がある状態で外部提供しないこと"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "判定の形骸化"
+  ],
+  "verification": [
+   "planning/release-gates.json、validator"
+  ],
+  "owner_issues": [
+   "E44-03",
+   "E44-02"
+  ],
+  "requirements": [
+   "REL-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E44-03",
+  "referenced_by_issues": [
+   "E44-03",
+   "E44-04",
+   "E44-05",
+   "E44-06",
+   "E44-02",
+   "E23-01",
+   "E23-02",
+   "E23-03",
+   "E23-04"
+  ]
+ },
+ {
+  "id": "ADR-039",
+  "title": "計画schema",
+  "status": "proposed",
+  "context": "機械可読な計画の形式と検証。",
+  "options": [
+   "A: planning/*.jsonを正本としvalidatorとGitHub同期で管理",
+   "B: GitHub Issueのみを正本"
+  ],
+  "criteria": [
+   "トレーサビリティ、再現性"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "JSONとGitHubの乖離"
+  ],
+  "verification": [
+   "validate-plan.py、github_sync.py --verify"
+  ],
+  "owner_issues": [
+   "E44-01"
+  ],
+  "requirements": [
+   "PLAN-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E44-01",
+  "referenced_by_issues": [
+   "E44-01"
+  ]
+ },
+ {
+  "id": "ADR-040",
+  "title": "inspectと競合復旧",
+  "status": "proposed",
+  "context": "read-onlyのinspectと、CLI操作とIDE編集の競合時の扱い。",
+  "options": [
+   "A: preimage hash照合＋staging後の短時間排他＋journal",
+   "B: 作業ツリー全体のロック"
+  ],
+  "criteria": [
+   "利用者編集を消さないこと"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "IDE保存を完全にはロックできない"
+  ],
+  "verification": [
+   "E32-09"
+  ],
+  "owner_issues": [
+   "E32-12",
+   "E32-08",
+   "E32-09"
+  ],
+  "requirements": [
+   "CLI-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E32-12",
+  "referenced_by_issues": [
+   "E32-12",
+   "E32-03",
+   "E32-08",
+   "E32-09",
+   "E35-04"
+  ]
+ },
+ {
+  "id": "ADR-041",
+  "title": "ドメイン単位構成",
+  "status": "proposed",
+  "context": "生成アプリの構成。VideoQの実形は設計書のどちらの案とも異なる。",
+  "options": [
+   "A: レイヤー単位",
+   "B: modules/<domain>/{domain,application,adapters}",
+   "C: VideoQ実形（レイヤー先行＋内部コンテキスト分割）"
+  ],
+  "criteria": [
+   "変更局所性、可視化の根拠、生成CLIの単純さ、抽出コスト"
+  ],
+  "recommendation": "比較fixture（E10-01）後に人間が決定。",
+  "risks": [
+   "採択後の変更コストが大きい"
+  ],
+  "verification": [
+   "E10-01"
+  ],
+  "owner_issues": [
+   "E10-01"
+  ],
+  "requirements": [
+   "ARC-05"
+  ],
+  "related_adrs": [],
+  "human_approval": "採択構成の承認",
+  "research_findings": [],
+  "decision_issue": "E10-01",
+  "referenced_by_issues": [
+   "E09-02",
+   "E10-01",
+   "E10-02",
+   "E10-03",
+   "E35-01",
+   "E36-01",
+   "E16-01",
+   "E20-04"
+  ]
+ },
+ {
+  "id": "ADR-042",
+  "title": "evidence graph",
+  "status": "proposed",
+  "context": "関連探索のための根拠つきグラフと解析状態の表現。",
+  "options": [
+   "A: 全edgeにevidenceとresolutionStatusを持たせる",
+   "B: edgeのみ"
+  ],
+  "criteria": [
+   "曖昧な関係を表示しないこと"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "規約外コードで関連が取れない"
+  ],
+  "verification": [
+   "E16-03、E42-01"
+  ],
+  "owner_issues": [
+   "E13-01",
+   "E16-03"
+  ],
+  "requirements": [
+   "AN-08",
+   "AN-09"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E13-01",
+  "referenced_by_issues": [
+   "E34-02",
+   "E36-02",
+   "E36-04",
+   "E13-01",
+   "E16-03",
+   "E17-02",
+   "E20-01",
+   "E20-02",
+   "E20-03",
+   "E20-04",
+   "E20-05",
+   "E42-01",
+   "E20-07"
+  ]
+ },
+ {
+  "id": "ADR-043",
+  "title": "UI責務分離",
+  "status": "proposed",
+  "context": "Studio用UIと生成アプリ用UIの分離。",
+  "options": [
+   "A: studio-ui／starter-ui／design-tokensの3パッケージ",
+   "B: 単一UIパッケージ"
+  ],
+  "criteria": [
+   "生成アプリが管理依存を持たないこと"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "重複実装"
+  ],
+  "verification": [
+   "E39-02"
+  ],
+  "owner_issues": [
+   "E39-01",
+   "E39-02"
+  ],
+  "requirements": [
+   "DS-05"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E39-01",
+  "referenced_by_issues": [
+   "E39-01",
+   "E39-02",
+   "E39-03",
+   "E18-01",
+   "E18-02",
+   "E18-03",
+   "E18-04"
+  ]
+ },
+ {
+  "id": "ADR-044",
+  "title": "onboarding／承認",
+  "status": "proposed",
+  "context": "初心者向けの認証・権限・DB変更承認の提示。",
+  "options": [
+   "A: 未改変TUIの周囲に補助UIと固定文言",
+   "B: TUIを改変して案内を埋め込む"
+  ],
+  "criteria": [
+   "未改変、誤認の防止"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "案内が読まれない"
+  ],
+  "verification": [
+   "E42-02"
+  ],
+  "owner_issues": [
+   "E42-03",
+   "E42-02",
+   "E28-02"
+  ],
+  "requirements": [
+   "UX-06",
+   "DB-14"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E42-03",
+  "referenced_by_issues": [
+   "E28-02",
+   "E30-04",
+   "E20-06",
+   "E42-02",
+   "E18-05",
+   "E42-03",
+   "E42-04",
+   "E42-05"
+  ]
+ },
+ {
+  "id": "ADR-045",
+  "title": "期限付き共有",
+  "status": "proposed",
+  "context": "MVP共有の方式。",
+  "options": [
+   "A: 固定revisionからの共有専用環境",
+   "B: 開発Sandboxの公開"
+  ],
+  "criteria": [
+   "管理経路への非到達"
+  ],
+  "recommendation": "A。Bは採用しない。",
+  "risks": [
+   "共有環境の費用"
+  ],
+  "verification": [
+   "E43-03"
+  ],
+  "owner_issues": [
+   "E43-01"
+  ],
+  "requirements": [
+   "SHARE-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E43-01",
+  "referenced_by_issues": [
+   "E43-01",
+   "E43-02",
+   "E43-03"
+  ]
+ },
+ {
+  "id": "ADR-046",
+  "title": "quota／retention",
+  "status": "proposed",
+  "context": "資源上限と保持期間の強制。バックアップ層に最大30日残る。",
+  "options": [
+   "A: 管理側で強制、保持期間はバックアップ層を含めて告知",
+   "B: プラットフォーム既定に依存"
+  ],
+  "criteria": [
+   "OPS-03、OPS-04、告知との一致"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "告知した期間と実際の消去時期の乖離"
+  ],
+  "verification": [
+   "E41-04、E22-01"
+  ],
+  "owner_issues": [
+   "E01-09",
+   "E41-04"
+  ],
+  "requirements": [
+   "OPS-03",
+   "OPS-04"
+  ],
+  "related_adrs": [],
+  "human_approval": "保持期間の値",
+  "research_findings": [],
+  "decision_issue": "E01-09",
+  "referenced_by_issues": [
+   "E01-06",
+   "E07-03",
+   "E41-03",
+   "E41-04",
+   "E22-04",
+   "E22-01",
+   "E22-03",
+   "E31-02",
+   "E31-04",
+   "E01-09"
+  ]
+ },
+ {
+  "id": "ADR-047",
+  "title": "Python時間境界",
+  "status": "proposed",
+  "context": "Python計算の同期上限と非同期契約。",
+  "options": [
+   "A: 同期30秒上限、超過は明示拒否、非同期はTS側job管理",
+   "B: 長時間同期を許容"
+  ],
+  "criteria": [
+   "PY-01"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "上限値が用途に合わない"
+  ],
+  "verification": [
+   "E11-03"
+  ],
+  "owner_issues": [
+   "E11-03"
+  ],
+  "requirements": [
+   "PY-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E11-03",
+  "referenced_by_issues": [
+   "E11-03",
+   "E33-07"
+  ]
+ },
+ {
+  "id": "ADR-048",
+  "title": "依存更新",
+  "status": "proposed",
+  "context": "固定依存の更新と脆弱性対応。",
+  "options": [
+   "A: 互換fixture＋明示承認＋新規配布版の切替",
+   "B: 自動更新"
+  ],
+  "criteria": [
+   "FE-05"
+  ],
+  "recommendation": "A。",
+  "risks": [
+   "更新の滞留"
+  ],
+  "verification": [
+   "E38-07、E39-08"
+  ],
+  "owner_issues": [
+   "E03-04",
+   "E38-07"
+  ],
+  "requirements": [
+   "FE-05"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E03-04",
+  "referenced_by_issues": [
+   "E03-04",
+   "E38-07",
+   "E39-08"
+  ]
+ },
+ {
+  "id": "ADR-049",
+  "title": "VideoQ由来コードの利用条件とKataStudioのライセンス適用範囲",
+  "status": "proposed",
+  "context": "VideoQはPolyForm Noncommercial 1.0.0。2026-12-09のユーザー決定により、KataStudioも同じPolyForm Noncommercial License 1.0.0とした（決定済み）。残る論点は、VideoQ由来コードを同一ライセンスで複製・配布する条件の確認と、生成アプリへ配布するテンプレート・CLI・モジュールに非商用制限が及ぶ範囲（DP-01の商用デプロイやbillingモジュールとの整合）。",
+  "options": [
+   "A: 全体をPolyForm Noncommercialのまま配布（生成アプリも非商用に限る）",
+   "B: 生成アプリへ配布するテンプレート等に、利用者の商用利用を認める別の許諾を権利者が与える",
+   "C: VideoQ由来部分は構造のみ参照して新規実装し、配布物のライセンスを別に定める"
+  ],
+  "criteria": [
+   "適法性、要求（DP-01・MOD-07等）との整合、作業量、ST-01の達成"
+  ],
+  "recommendation": "人間（権利者）が決定。決定までVideoQ由来コードの複製を行わない。",
+  "risks": [
+   "許諾範囲の解釈違い"
+  ],
+  "verification": [
+   "E01-03の記録"
+  ],
+  "owner_issues": [
+   "E01-03"
+  ],
+  "requirements": [
+   "LEG-01",
+   "ST-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "生成物へのライセンス適用範囲とVideoQ由来コードの利用条件の決定（KataStudio本体のライセンスは決定済み）",
+  "research_findings": [
+   "2026-12-09 ユーザー決定: KataStudioのライセンスはPolyForm Noncommercial License 1.0.0（LICENSE配置済み）。OSI定義のオープンソースではない"
+  ],
+  "decision_issue": "E01-03",
+  "referenced_by_issues": [
+   "E01-03",
+   "E09-02",
+   "E38-02",
+   "E09-05"
+  ]
+ },
+ {
+  "id": "ADR-050",
+  "title": "ローカル実行フォールバック",
+  "status": "proposed",
+  "context": "Claude Codeのホスト提供が成立しない場合の代替。",
+  "options": [
+   "A: 利用者のローカル環境でClaude Codeを動かし、StudioはCLI・可視化を提供",
+   "B: 外部提供を行わない"
+  ],
+  "criteria": [
+   "規約適合、初心者の導入負担"
+  ],
+  "recommendation": "ADR-001／033／034が不成立の場合にAを検討。",
+  "risks": [
+   "クラウドIDEの体験が失われる"
+  ],
+  "verification": [
+   "E01-04、E40-06"
+  ],
+  "owner_issues": [
+   "E01-04",
+   "E40-06",
+   "E44-07"
+  ],
+  "requirements": [
+   "AG-02",
+   "SEC-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E01-04",
+  "referenced_by_issues": [
+   "E01-04",
+   "E40-06",
+   "E44-07"
+  ]
+ },
+ {
+  "id": "ADR-051",
+  "title": "配布識別子の衝突対応",
+  "status": "proposed",
+  "context": "bin名kataに先行利用があり、GitHub org katastudioは第三者が保有する。",
+  "options": [
+   "A: bin名を維持し共存を案内",
+   "B: 別のbin名",
+   "C: scoped実行のみ"
+  ],
+  "criteria": [
+   "利用者の混乱、設計書§30の規範（無断変更禁止）"
+  ],
+  "recommendation": "人間が決定。決定まで設計書の名称を維持する。",
+  "risks": [
+   "既存ツールとのPATH衝突"
+  ],
+  "verification": [
+   "E01-05"
+  ],
+  "owner_issues": [
+   "E01-05"
+  ],
+  "requirements": [
+   "LEG-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "名称の決定",
+  "research_findings": [],
+  "decision_issue": "E01-05",
+  "referenced_by_issues": [
+   "E01-05",
+   "E32-05",
+   "E32-13"
+  ]
+ },
+ {
+  "id": "ADR-052",
+  "title": "Analyzerの型エンジン",
+  "status": "proposed",
+  "context": "TypeScript 7系は従来のCompiler APIを公開しておらず、新APIは未安定。",
+  "options": [
+   "A: 構文層はoxc、型層はTypeScript 6系のclassic APIを狭いポート越しに利用",
+   "B: TypeScript 7の新API",
+   "C: 構文層のみ"
+  ],
+  "criteria": [
+   "安定性、決定性、型解決の必要範囲"
+  ],
+  "recommendation": "Spike（E13-03）後に決定。現時点の候補はA。",
+  "risks": [
+   "TS6系のサポート終了、TS7との解決結果の差"
+  ],
+  "verification": [
+   "E13-03"
+  ],
+  "owner_issues": [
+   "E13-03"
+  ],
+  "requirements": [
+   "AN-01"
+  ],
+  "related_adrs": [],
+  "human_approval": "",
+  "research_findings": [],
+  "decision_issue": "E13-03",
+  "referenced_by_issues": [
+   "E13-03",
+   "E16-01"
+  ]
+ },
+ {
+  "id": "ADR-053",
+  "title": "KataStudio由来パッケージの配布方式",
+  "status": "proposed",
+  "context": "生成アプリが依存するkata CLI・検査プラグイン・Analyzer等を、モノレポのworkspaceリンクなしで取得できる必要がある。名称とライセンスが未確定の間はnpm公開できない。",
+  "options": [
+   "A: npm公開（名称・ライセンス確定後）",
+   "B: tarballをテンプレートに同梱",
+   "C: Git依存"
+  ],
+  "criteria": [
+   "Studioなしで `npm ci` できること、再現性、供給網の安全性、名称・ライセンスの決定状況"
+  ],
+  "recommendation": "人間が決定。名称・ライセンス確定前はBを暫定とする。",
+  "risks": [
+   "同名の第三者パッケージが解決される、配布物の更新手順が煩雑になる"
+  ],
+  "verification": [
+   "E32-13のモノレポ外install検証"
+  ],
+  "owner_issues": [
+   "E32-13"
+  ],
+  "requirements": [
+   "MOD-01",
+   "ST-05"
+  ],
+  "related_adrs": [
+   "ADR-051",
+   "ADR-049",
+   "ADR-023"
+  ],
+  "human_approval": "配布方式とnpm公開の可否",
+  "research_findings": [],
+  "decision_issue": "E32-13",
+  "referenced_by_issues": [
+   "E32-13"
+  ]
+ }
+]

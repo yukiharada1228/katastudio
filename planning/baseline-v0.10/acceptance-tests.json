@@ -1,0 +1,1796 @@
+[
+  {
+    "id": "UX-01-AT",
+    "requirement_id": "UX-01",
+    "then": "技術選定を必須にせず新規作成できる",
+    "issue_ids": [
+      "E18-01",
+      "E30-04"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "UX-02-AT",
+    "requirement_id": "UX-02",
+    "then": "両者を同時表示し幅変更・全画面化できる",
+    "issue_ids": [
+      "E18-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "UX-03-AT",
+    "requirement_id": "UX-03",
+    "then": "同じプロジェクトを参照しタブ移動で作業を失わない",
+    "issue_ids": [
+      "E18-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "UX-04-AT",
+    "requirement_id": "UX-04",
+    "then": "初期表示は平易な日本語、詳細から型・ファイルへ到達できる",
+    "issue_ids": [
+      "E20-01",
+      "E42-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "UX-05-AT",
+    "requirement_id": "UX-05",
+    "then": "復旧操作と状態が表示され、成功を偽装しない",
+    "issue_ids": [
+      "E18-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AG-01-AT",
+    "requirement_id": "AG-01",
+    "then": "正規のバイナリとバージョンを確認できる",
+    "issue_ids": [
+      "E02-01",
+      "E06-01",
+      "E19-00"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AG-02-AT",
+    "requirement_id": "AG-02",
+    "then": "Claudeの全認証方法を制限せず、Studioが資格情報を収集・仲介しない",
+    "issue_ids": [
+      "E01-01",
+      "E40-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AG-03-AT",
+    "requirement_id": "AG-03",
+    "then": "CLAUDE.mdと固定commitに含まれる全Skill・必要な同梱ファイルが生成プロジェクトに存在しmanifestと一致する",
+    "issue_ids": [
+      "E12-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SB-01-AT",
+    "requirement_id": "SB-01",
+    "then": "他者のファイル・プロセス・ポート・管理APIへアクセス不可",
+    "issue_ids": [
+      "E06-01",
+      "E07-01",
+      "E31-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SB-02-AT",
+    "requirement_id": "SB-02",
+    "then": "冪等で競合時にも一意な世代が有効",
+    "issue_ids": [
+      "E04-01",
+      "E06-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SB-03-AT",
+    "requirement_id": "SB-03",
+    "then": "上限到達時に停止または拒否される",
+    "issue_ids": [
+      "E07-01",
+      "E22-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SB-04-AT",
+    "requirement_id": "SB-04",
+    "then": "停止後もコードを復元でき、秘密情報は保存対象外",
+    "issue_ids": [
+      "E08-01",
+      "E41-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SB-05-AT",
+    "requirement_id": "SB-05",
+    "then": "別利用者からのHTTP/WS接続は拒否",
+    "issue_ids": [
+      "E02-01",
+      "E19-00",
+      "E05-G03",
+      "E19-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ST-01-AT",
+    "requirement_id": "ST-01",
+    "then": "動画/RAG固有コードを除き独立ビルド可能",
+    "issue_ids": [
+      "E01-02",
+      "E09-01",
+      "E09-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ST-02-AT",
+    "requirement_id": "ST-02",
+    "then": "サンプルCRUDが型検査・テストを通過",
+    "issue_ids": [
+      "E09-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ST-03-AT",
+    "requirement_id": "ST-03",
+    "then": "内側から外側への禁止importを検出できる",
+    "issue_ids": [
+      "E10-01",
+      "E10-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ST-04-AT",
+    "requirement_id": "ST-04",
+    "then": "Pythonあり・なし両方のテンプレートが動作し、PythonにDB binding・資格情報・ORMを渡さない",
+    "issue_ids": [
+      "E11-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ST-05-AT",
+    "requirement_id": "ST-05",
+    "then": "検証済みモジュールを必要時に追加でき、未設定時も基本機能が起動。ai/billing/queueはMOD-07（P1）",
+    "issue_ids": [
+      "E33-01",
+      "E33-02",
+      "E33-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ED-01-AT",
+    "requirement_id": "ED-01",
+    "then": "AIと人の変更が双方に反映される",
+    "issue_ids": [
+      "E02-01",
+      "E06-01",
+      "E19-00"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "PR-01-AT",
+    "requirement_id": "PR-01",
+    "then": "HMRとAPIアクセスが動作、Studio認証と分離",
+    "issue_ids": [
+      "E02-01",
+      "E19-00"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-01-AT",
+    "requirement_id": "AN-01",
+    "then": "リビジョン付きのグラフを決定的に生成",
+    "issue_ids": [
+      "E13-01",
+      "E17-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-02-AT",
+    "requirement_id": "AN-02",
+    "then": "スキーマからテーブル・列・制約・外部キーを抽出",
+    "issue_ids": [
+      "E14-01",
+      "E20-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-03-AT",
+    "requirement_id": "AN-03",
+    "then": "レイヤー別モジュール・実import・違反を可視化",
+    "issue_ids": [
+      "E16-01",
+      "E20-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-04-AT",
+    "requirement_id": "AN-04",
+    "then": "明示的な型・操作・エラー・状態契約のみ表示",
+    "issue_ids": [
+      "E15-01",
+      "E20-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-05-AT",
+    "requirement_id": "AN-05",
+    "then": "Python ASTと明示的なOpenAPI契約から関係を表示",
+    "issue_ids": [
+      "E16-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-06-AT",
+    "requirement_id": "AN-06",
+    "then": "ノードからファイル・行・解析リビジョンを確認可能",
+    "issue_ids": [
+      "E20-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-07-AT",
+    "requirement_id": "AN-07",
+    "then": "不明・部分解析・古い結果を区別し推測で補わない",
+    "issue_ids": [
+      "E13-01",
+      "E17-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "QA-01-AT",
+    "requirement_id": "QA-01",
+    "then": "実行結果と対象リビジョンを表示する",
+    "issue_ids": [
+      "E03-01",
+      "E21-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "QA-02-AT",
+    "requirement_id": "QA-02",
+    "then": "変更前のソースを復元できる（DB復元とは別）",
+    "issue_ids": [
+      "E08-01",
+      "E21-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DP-01-AT",
+    "requirement_id": "DP-01",
+    "then": "明示承認後に利用者所有の環境へ公開",
+    "issue_ids": [
+      "E25-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "OPS-01-AT",
+    "requirement_id": "OPS-01",
+    "then": "個別・全体上限、緊急停止が機能する",
+    "issue_ids": [
+      "E04-01",
+      "E22-01",
+      "E31-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "OPS-02-AT",
+    "requirement_id": "OPS-02",
+    "then": "秘密を含まない稼働・失敗・課金推定メトリクス",
+    "issue_ids": [
+      "E22-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AG-04-AT",
+    "requirement_id": "AG-04",
+    "then": "上流の全Skill ID集合と配布集合が一致し、欠落・改変・出典欠落をCIで検出する",
+    "issue_ids": [
+      "E01-02",
+      "E12-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-01-AT",
+    "requirement_id": "DB-01",
+    "then": "空DBと旧版DBに適用でき、同一migrationを再実行しても二重適用されない",
+    "issue_ids": [
+      "E26-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-02-AT",
+    "requirement_id": "DB-02",
+    "then": "Drizzle schema変更からSQLを生成し、開発D1へ適用し、履歴と差分を表示する",
+    "issue_ids": [
+      "E26-02",
+      "E28-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-03-AT",
+    "requirement_id": "DB-03",
+    "then": "管理された適用経路で危険・不明なSQLを停止し、対象DB・差分・復元点を提示する",
+    "issue_ids": [
+      "E27-01",
+      "E28-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-04-AT",
+    "requirement_id": "DB-04",
+    "then": "コードとDBの復元点を関連付け、復元後のschemaと履歴を検証する",
+    "issue_ids": [
+      "E27-01",
+      "E41-01",
+      "E28-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-05-AT",
+    "requirement_id": "DB-05",
+    "then": "CI・staging・バックアップ・明示承認・直列化・適用後検査を通過する",
+    "issue_ids": [
+      "E25-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-06-AT",
+    "requirement_id": "DB-06",
+    "then": "空DB再構築、旧版upgrade、失敗時の履歴整合性、競合、データ保持を試験する",
+    "issue_ids": [
+      "E26-01",
+      "E26-02",
+      "E27-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-08-AT",
+    "requirement_id": "DB-08",
+    "then": "CRUD、JOIN、集計、認証の永続化がDrizzleまたはその正式アダプタを経由する",
+    "issue_ids": [
+      "E29-01",
+      "E29-06"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-09-AT",
+    "requirement_id": "DB-09",
+    "then": "D1 prepare/batch/execの直接呼出、SQL文字列・sqlタグによる回避を負例fixtureで検出しCIが失敗する",
+    "issue_ids": [
+      "E29-02",
+      "E29-06"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-10-AT",
+    "requirement_id": "DB-10",
+    "then": "Domain/Application/PresentationからORM・DB bindingへの直接・間接依存を検出し拒否する",
+    "issue_ids": [
+      "E29-01",
+      "E29-02",
+      "E29-06"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-11-AT",
+    "requirement_id": "DB-11",
+    "then": "Studio管理APIと生成テンプレートのCI、ローカル検査、エクスポート先CIで同一規約を適用する",
+    "issue_ids": [
+      "E29-05",
+      "E29-06"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-12-AT",
+    "requirement_id": "DB-12",
+    "then": "PythonにDB依存・接続情報・bindingがなく、HTTP契約経由の計算結果をTS側が検証・保存するE2Eが通る",
+    "issue_ids": [
+      "E11-01",
+      "E29-03",
+      "E29-06"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-13-AT",
+    "requirement_id": "DB-13",
+    "then": "承認済み限定ファイル・用途・理由・期限・テスト・レビュー証跡を要求し、未承認の例外をCIで拒否する",
+    "issue_ids": [
+      "E29-04",
+      "E29-06"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AUTH-01-AT",
+    "requirement_id": "AUTH-01",
+    "then": "実Google OAuthで初回登録・再ログイン・ログアウトが成功し同一provider subjectが同一内部IDに対応する",
+    "issue_ids": [
+      "E05-G01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AUTH-02-AT",
+    "requirement_id": "AUTH-02",
+    "then": "初回は空一覧、作成後は本人のプロジェクトのみ一覧・取得できる",
+    "issue_ids": [
+      "E05-G02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AUTH-03-AT",
+    "requirement_id": "AUTH-03",
+    "then": "他人のID・旧世代・失効セッションによるAPI/WS/IDE/preview/graph/export/snapshot/DBアクセスを拒否する",
+    "issue_ids": [
+      "E05-G03",
+      "E31-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AUTH-04-AT",
+    "requirement_id": "AUTH-04",
+    "then": "StudioのGoogleセッションや資格情報をSandbox・生成アプリへ渡さず、Claude認証は公式CLI本人操作のみ",
+    "issue_ids": [
+      "E05-G04"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "INIT-01-AT",
+    "requirement_id": "INIT-01",
+    "then": "新規workspaceがVideoQ固有機能を含まない最小アプリを起動し、テンプレート版・hashを記録する",
+    "issue_ids": [
+      "E30-01",
+      "E30-04",
+      "E30-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "INIT-02-AT",
+    "requirement_id": "INIT-02",
+    "then": "lockfile固定の依存、独立Local D1、初期migration・health checkが成功し再試行で二重適用しない",
+    "issue_ids": [
+      "E30-02",
+      "E30-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "INIT-03-AT",
+    "requirement_id": "INIT-03",
+    "then": "engineering-video-skills全件とStudio固有Skillがmanifestと一致する",
+    "issue_ids": [
+      "E12-01",
+      "E34-00",
+      "E34-01",
+      "E30-01",
+      "E30-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "INIT-04-AT",
+    "requirement_id": "INIT-04",
+    "then": "初期commit・Vite/Hono・PTY・IDE・解析の準備を個別検証し未完了を成功表示しない",
+    "issue_ids": [
+      "E30-03",
+      "E30-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "TENANT-01-AT",
+    "requirement_id": "TENANT-01",
+    "then": "二人以上かつ各複数projectでFS・DB・port・認証・snapshotの越境がない",
+    "issue_ids": [
+      "E31-01",
+      "E31-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "TENANT-02-AT",
+    "requirement_id": "TENANT-02",
+    "then": "ログアウト・別ブラウザ・停止後も本人がコード・Git・開発DBを整合した復元点から再開できる",
+    "issue_ids": [
+      "E31-03",
+      "E31-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "TENANT-03-AT",
+    "requirement_id": "TENANT-03",
+    "then": "1→3→10→30の独立アカウントで起動・編集・保存・停止・復元を測定し隔離・quota・予算を検証する",
+    "issue_ids": [
+      "E31-04",
+      "E31-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "LEG-01-AT",
+    "requirement_id": "LEG-01",
+    "then": "根拠と承認を記録し未確認なら外部提供を停止",
+    "issue_ids": [
+      "E01-01",
+      "E01-02",
+      "E24-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-01-AT",
+    "requirement_id": "MOD-01",
+    "then": "Studio外のローカル環境でもinit/list/search/doctor/check/add --dry-run/addが動作し、未認識モジュールを拒否",
+    "issue_ids": [
+      "E32-01",
+      "E32-04",
+      "E34-00",
+      "E34-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-02-AT",
+    "requirement_id": "MOD-02",
+    "then": "manifestとlockから同一入力で同一計画を生成し、循環・非互換・競合を変更前に拒否",
+    "issue_ids": [
+      "E32-01",
+      "E32-02",
+      "E34-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-03-AT",
+    "requirement_id": "MOD-03",
+    "then": "追加2回で差分なし、同時追加を排他し、失敗時は既存コード・DBを失わず回復できる",
+    "issue_ids": [
+      "E32-03",
+      "E35-04",
+      "E34-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-04-AT",
+    "requirement_id": "MOD-04",
+    "then": "各単独および組合せをクリーン環境で導入し、未設定の外部サービスなしで基本アプリとテストが起動",
+    "issue_ids": [
+      "E33-01",
+      "E33-02",
+      "E33-03",
+      "E33-04",
+      "E34-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-05-AT",
+    "requirement_id": "MOD-05",
+    "then": "addだけでは外部リソース作成・課金・本番DB変更を行わず、秘密をmanifest/Git/logに含めない",
+    "issue_ids": [
+      "E32-04",
+      "E34-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-06-AT",
+    "requirement_id": "MOD-06",
+    "then": "schema変更はDrizzle Kit経由で検証し、PythonにDB権限を付与せず、導入後の型・テスト・依存規則を検査",
+    "issue_ids": [
+      "E33-01",
+      "E33-04",
+      "E34-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-07-AT",
+    "requirement_id": "MOD-07",
+    "then": "ローカルfixtureで契約を検証し、実サービス有効化は別承認とする",
+    "issue_ids": [
+      "E33-05",
+      "E33-06",
+      "E33-07"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-08-AT",
+    "requirement_id": "MOD-08",
+    "then": "3-way比較で利用者の編集を保護し、依存やデータを壊す削除を拒否、履歴を残す",
+    "issue_ids": [
+      "E34-04"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-09-AT",
+    "requirement_id": "MOD-09",
+    "then": "Claude CodeがCLIを利用でき、解析は実ソースのrevisionに基づき、導入台帳だけから実装済みと表示しない",
+    "issue_ids": [
+      "E34-01",
+      "E34-02",
+      "E34-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "MOD-10-AT",
+    "requirement_id": "MOD-10",
+    "then": "信頼境界・署名・権限・審査・失効のADRと負例試験完了まで外部モジュール実行を禁止",
+    "issue_ids": [
+      "E34-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ARC-01-AT",
+    "requirement_id": "ARC-01",
+    "then": "domain/use-case/repository/routerの生成が型検査・依存規則を通過し、既存ファイルを上書きしない",
+    "issue_ids": [
+      "E35-01",
+      "E35-02",
+      "E35-03",
+      "E35-04",
+      "E37-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ARC-02-AT",
+    "requirement_id": "ARC-02",
+    "then": "alias/re-export/type-only/import cycle/禁止SDK/未分類をfixtureで検査し、未解決を合格扱いしない",
+    "issue_ids": [
+      "E16-01",
+      "E36-01",
+      "E37-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ARC-03-AT",
+    "requirement_id": "ARC-03",
+    "then": "DBなしの業務ルールテストとAdapter差替え試験が通り、ORM型やHTTP型が内側に漏れない",
+    "issue_ids": [
+      "E10-02",
+      "E35-02",
+      "E37-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ARC-04-AT",
+    "requirement_id": "ARC-04",
+    "then": "実ソースrevision、依存辺、規約ID、根拠位置を表示し、違反と未解析を区別する",
+    "issue_ids": [
+      "E36-02",
+      "E36-04",
+      "E37-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AG-05-AT",
+    "requirement_id": "AG-05",
+    "then": "自然言語の要求からsearch/list、dry-run、add/generate、checkを実CLIで実行した証跡を取得する",
+    "issue_ids": [
+      "E37-02",
+      "E37-04"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AG-06-AT",
+    "requirement_id": "AG-06",
+    "then": "対応する公式Hookで診断を返し、失敗・タイムアウト時は未検証表示、修正後に再検査できる",
+    "issue_ids": [
+      "E37-01",
+      "E37-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AG-07-AT",
+    "requirement_id": "AG-07",
+    "then": "利用者編集可能な検査設定の改変で管理された検証済み表示や公開承認を偽装できない",
+    "issue_ids": [
+      "E40-04",
+      "E36-03",
+      "E37-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AG-08-AT",
+    "requirement_id": "AG-08",
+    "then": "固定版Claude Codeで自然言語のみの代表タスクを複数試行しCLI使用・違反修正・承認境界の結果を記録する",
+    "issue_ids": [
+      "E37-04",
+      "E37-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "FE-01-AT",
+    "requirement_id": "FE-01",
+    "then": "固定commitのmanifest・lockfileと採用一覧を照合し、React Router・TanStack Query・tRPC統合を再現する",
+    "issue_ids": [
+      "E38-01",
+      "E38-02",
+      "E38-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "FE-02-AT",
+    "requirement_id": "FE-02",
+    "then": "CRUD fixtureで型付きquery/mutation、エラー、キャッシュ更新、ルート遷移が通り、禁止依存を検出する",
+    "issue_ids": [
+      "E38-02",
+      "E38-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "FE-03-AT",
+    "requirement_id": "FE-03",
+    "then": "型検査、Lint、Vitest、Testing Library、MSW、Storybook、Playwrightを固定依存で実行し証跡を取得する",
+    "issue_ids": [
+      "E38-03",
+      "E38-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "FE-04-AT",
+    "requirement_id": "FE-04",
+    "then": "汎用依存を分類し、業務固有依存を除外、必要時モジュールと例外を管理し、無断の代替ライブラリ追加をCIで検出する",
+    "issue_ids": [
+      "E38-01",
+      "E38-04",
+      "E38-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DS-01-AT",
+    "requirement_id": "DS-01",
+    "then": "初期テンプレート・公式モジュール・Studio画面でAstryxを使用し、旧デザインシステム由来のCSS・部品・直接依存がない",
+    "issue_ids": [
+      "E39-01",
+      "E39-02",
+      "E39-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DS-02-AT",
+    "requirement_id": "DS-02",
+    "then": "固定版でclean install、HMR、build、Storybook、light/dark、キーボード・フォーカス・コントラスト検査を通過",
+    "issue_ids": [
+      "E39-01",
+      "E39-02",
+      "E39-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DS-03-AT",
+    "requirement_id": "DS-03",
+    "then": "公式CLIのコンポーネント情報を利用する実タスク証跡と、旧UI再導入を検出する負例試験",
+    "issue_ids": [
+      "E39-04",
+      "E37-04"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DS-04-AT",
+    "requirement_id": "DS-04",
+    "then": "Studio外でbuildし、テーマ変更が業務ロジックに影響せず、モジュール追加後も設計規約を維持",
+    "issue_ids": [
+      "E39-03",
+      "E39-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SEC-01-AT",
+    "requirement_id": "SEC-01",
+    "then": "模擬秘密を用いた読取・持出し・プロセス探索の負例が拒否され、未成立なら外部提供不可",
+    "issue_ids": [
+      "E40-01",
+      "E07-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SEC-02-AT",
+    "requirement_id": "SEC-02",
+    "then": "全公式認証方式の互換性と許可・拒否通信を実環境で証明し、資格情報を仲介しない",
+    "issue_ids": [
+      "E40-02",
+      "E07-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SEC-03-AT",
+    "requirement_id": "SEC-03",
+    "then": "同一ソースhashと固定検査器による結果を管理側で確定し、改変・再送・古い結果を拒否",
+    "issue_ids": [
+      "E40-04",
+      "E36-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SEC-04-AT",
+    "requirement_id": "SEC-04",
+    "then": "Cookie、CSRF、WebSocket、ポート横取り、別テナントの負例を拒否",
+    "issue_ids": [
+      "E40-03",
+      "E19-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "PER-01-AT",
+    "requirement_id": "PER-01",
+    "then": "ソース・DB・ローカルR2・許可成果物を同一manifestで復元し、秘密を除外",
+    "issue_ids": [
+      "E41-01",
+      "E41-02",
+      "E31-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "REL-01-AT",
+    "requirement_id": "REL-01",
+    "then": "未達の必須要件がある状態で外部ユーザーへ公開できない",
+    "issue_ids": [
+      "E23-01",
+      "E44-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "PLAN-01-AT",
+    "requirement_id": "PLAN-01",
+    "then": "全要求の割当、DAG、優先度・段階、受入条件を検査し不正計画を拒否",
+    "issue_ids": [
+      "E44-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "CLI-01-AT",
+    "requirement_id": "CLI-01",
+    "then": "read-only inspect、revision照合、dirty保護、障害注入後の整合復旧を検証",
+    "issue_ids": [
+      "E32-03",
+      "E34-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "ARC-05-AT",
+    "requirement_id": "ARC-05",
+    "then": "固定VideoQの調査と2構成の比較fixtureで採否を決定しCLI・解析・検査に同じ規則を適用",
+    "issue_ids": [
+      "E10-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-08-AT",
+    "requirement_id": "AN-08",
+    "then": "同revisionの実import・契約・参照から関連を辿り、曖昧な関係を表示しない",
+    "issue_ids": [
+      "E42-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "AN-09-AT",
+    "requirement_id": "AN-09",
+    "then": "解析失敗、古い結果、変更中の競合で合格を偽装しない",
+    "issue_ids": [
+      "E17-01",
+      "E42-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DS-05-AT",
+    "requirement_id": "DS-05",
+    "then": "生成アプリ単独build、管理API依存なし、テーマとCSS分離を検査",
+    "issue_ids": [
+      "E39-02",
+      "E39-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "UX-06-AT",
+    "requirement_id": "UX-06",
+    "then": "初見利用者がGoogle/Claude認証、許可内容、再試行を理解できるユーザー試験",
+    "issue_ids": [
+      "E42-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "SHARE-01-AT",
+    "requirement_id": "SHARE-01",
+    "then": "期限切れ・失効・別project・管理経路へのアクセス拒否、共有先でアプリのみ動作",
+    "issue_ids": [
+      "E43-01",
+      "E43-02",
+      "E43-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "OPS-03-AT",
+    "requirement_id": "OPS-03",
+    "then": "個別/global予約、実測上限、停止・削除・失効・孤児清掃の負例試験",
+    "issue_ids": [
+      "E22-01",
+      "E22-02",
+      "E41-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "OPS-04-AT",
+    "requirement_id": "OPS-04",
+    "then": "セッション失効、削除job、保持例外と監査、再作成時の旧データ非公開",
+    "issue_ids": [
+      "E41-03"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "PY-01-AT",
+    "requirement_id": "PY-01",
+    "then": "同期上限と非同期jobの契約を検証、Pythonに業務DB権限を付与しない",
+    "issue_ids": [
+      "E11-01"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "FE-05-AT",
+    "requirement_id": "FE-05",
+    "then": "互換fixtureとlockfile、更新時の明示承認、脆弱版の停止手順を検証",
+    "issue_ids": [
+      "E38-04",
+      "E38-05"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "DB-14-AT",
+    "requirement_id": "DB-14",
+    "then": "危険・不明な変更では差分・対象・復元点を示し承認なしに管理経路で適用しない",
+    "issue_ids": [
+      "E28-01",
+      "E42-02"
+    ],
+    "status": "not_run"
+  },
+  {
+    "id": "E01-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "規約・Claude本人認証・年齢条件の対象操作を実行",
+    "then": "現行一次資料と適用条件を記録し、未承認の外部提供を禁止",
+    "status": "not_run"
+  },
+  {
+    "id": "E01-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "VideoQ・全Skills・IDE等のライセンス調査の対象操作を実行",
+    "then": "固定commit、再配布条件、出典・除外物を記録",
+    "status": "not_run"
+  },
+  {
+    "id": "E03-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "モノレポ・CI・fixture基盤の対象操作を実行",
+    "then": "clean cloneでinstall/typecheck/lint/test/buildが再現",
+    "status": "not_run"
+  },
+  {
+    "id": "E09-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "VideoQ固定commit・抽出inventoryの対象操作を実行",
+    "then": "業務固有と汎用をファイル・依存単位で分類",
+    "status": "not_run"
+  },
+  {
+    "id": "E02-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Sandbox SDK固定版・PTY/WS/IDE/Preview Spikeの対象操作を実行",
+    "then": "公式CLI、実PTY、IME、HMR、IDE認証付き接続の証跡",
+    "status": "not_run"
+  },
+  {
+    "id": "E40-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Agent/Execution分離と資格情報境界 Spikeの対象操作を実行",
+    "then": "模擬秘密のread/proc/env/依存script/逃避を検証し未成立を記録",
+    "status": "not_run"
+  },
+  {
+    "id": "E40-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公式認証とegressの両立 Spikeの対象操作を実行",
+    "then": "公式認証方式別の通信と拒否経路を実測、不可ならNo-Go",
+    "status": "not_run"
+  },
+  {
+    "id": "E40-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Origin・接続権限・ポート横取り Spikeの対象操作を実行",
+    "then": "別site cookie/WS/HMR/redirect/port負例を確認",
+    "status": "not_run"
+  },
+  {
+    "id": "E38-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "VideoQ依存inventory・固定版契約の対象操作を実行",
+    "then": "manifest/lock/importを照合しcore/optional/excludedを確定",
+    "status": "not_run"
+  },
+  {
+    "id": "E39-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Astryx固定版・テーマ・UI除外契約の対象操作を実行",
+    "then": "公式版・peer・license・CLI・CSS・Vite互換を実証",
+    "status": "not_run"
+  },
+  {
+    "id": "E10-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "レイヤー別とドメイン別構成の比較ADRの対象操作を実行",
+    "then": "予約＋決済fixtureで比較し公開境界と採択理由を承認",
+    "status": "not_run"
+  },
+  {
+    "id": "E44-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "機械可読計画の検証と登録dry-runの対象操作を実行",
+    "then": "validatorが重複・循環・未割当・優先度逆転を拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E04-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "管理状態機械・Port・DO調停の対象操作を実行",
+    "then": "idempotency・generation・lease・古い完了通知を試験",
+    "status": "not_run"
+  },
+  {
+    "id": "E09-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "VideoQ汎用API・D1移植と独立CRUDの対象操作を実行",
+    "then": "独立build、動画/RAG除外、型付きCRUDが成功",
+    "status": "not_run"
+  },
+  {
+    "id": "E10-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Domain/Application/Adapter境界と組立の対象操作を実行",
+    "then": "DBなしの純粋テスト、Port差替え、禁止import負例",
+    "status": "not_run"
+  },
+  {
+    "id": "E06-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "固定Sandbox image・supervisor・SBOMの対象操作を実行",
+    "then": "固定digest、非root、health、停止・再起動試験",
+    "status": "not_run"
+  },
+  {
+    "id": "E11-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Python/uv/FastAPI計算サービスとOpenAPI契約の対象操作を実行",
+    "then": "DB資格情報なし、TS保存E2E、timeout/取消契約fixture",
+    "status": "not_run"
+  },
+  {
+    "id": "E12-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "全Skills同期・manifest・CLAUDE.mdの対象操作を実行",
+    "then": "固定上流commitの全Skill ID一致、出典・発見制限試験",
+    "status": "not_run"
+  },
+  {
+    "id": "E26-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "管理DB migration・空DB/upgradeの対象操作を実行",
+    "then": "Drizzle/Wrangler固定版、二重適用・失敗・競合を試験",
+    "status": "not_run"
+  },
+  {
+    "id": "E26-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "生成アプリ migrationコマンド・hash検証の対象操作を実行",
+    "then": "空DB/旧DB、生成SQL・適用履歴・データ保持のfixture",
+    "status": "not_run"
+  },
+  {
+    "id": "E29-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Drizzle Repositoryと永続化境界の対象操作を実行",
+    "then": "CRUD/JOIN/集計/認証のDrizzle経路、ORM型漏れなし",
+    "status": "not_run"
+  },
+  {
+    "id": "E29-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "禁止SQL・driver・import解析の対象操作を実行",
+    "then": "alias/re-export/直接prepare/sqlタグの負例と正例",
+    "status": "not_run"
+  },
+  {
+    "id": "E29-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Python DB非依存検査の対象操作を実行",
+    "then": "接続情報・binding・禁止依存の負例と計算結果保存",
+    "status": "not_run"
+  },
+  {
+    "id": "E29-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "SQL例外・migration境界の対象操作を実行",
+    "then": "承認済み限定例外と生成SQLのみ許容、改変拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E27-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "危険migration判定・開発DB復元fixtureの対象操作を実行",
+    "then": "不明・破壊SQL停止、適用前backup、復元とdriftを検証",
+    "status": "not_run"
+  },
+  {
+    "id": "E32-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "manifest/lock/CLI JSON契約の対象操作を実行",
+    "then": "固定registryとgolden plan、未知schema拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E32-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "resolver/dry-run/競合検出の対象操作を実行",
+    "then": "循環・非互換拒否、dry-run無変更",
+    "status": "not_run"
+  },
+  {
+    "id": "E32-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "staged apply・journal・inspect・復旧の対象操作を実行",
+    "then": "read-only inspect、dirty保護、競合・kill各段階の復旧",
+    "status": "not_run"
+  },
+  {
+    "id": "E32-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "standalone CLI・外部権限制限の対象操作を実行",
+    "then": "Studio外実行、秘密・課金・悪意あるpathの拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E38-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Router・Query・tRPC統合抽出の対象操作を実行",
+    "then": "型付きCRUD、route、cache、session分離、HMR",
+    "status": "not_run"
+  },
+  {
+    "id": "E38-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "VideoQ品質基盤移植の対象操作を実行",
+    "then": "native TS/ESLint/Vitest/MSW/Storybook/Playwright証跡",
+    "status": "not_run"
+  },
+  {
+    "id": "E39-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Astryx starter-ui・studio-ui・テーマ契約の対象操作を実行",
+    "then": "別clone build、テーマ/CSS隔離、管理API・旧UI依存なし",
+    "status": "not_run"
+  },
+  {
+    "id": "E38-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "依存検査と更新・脆弱性対応の対象操作を実行",
+    "then": "無断代替依存負例、版固定、互換更新・停止手順",
+    "status": "not_run"
+  },
+  {
+    "id": "E33-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公式authモジュールの対象操作を実行",
+    "then": "Drizzle schema、session、認可、ローカルUI試験",
+    "status": "not_run"
+  },
+  {
+    "id": "E33-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公式storageモジュールの対象操作を実行",
+    "then": "R2 adapter、owner、容量、ローカルfixture",
+    "status": "not_run"
+  },
+  {
+    "id": "E33-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公式pythonモジュールの対象操作を実行",
+    "then": "uv lock、OpenAPI、DB非依存",
+    "status": "not_run"
+  },
+  {
+    "id": "E33-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "3モジュール組合せ回帰の対象操作を実行",
+    "then": "6順列、再追加、既存データ保持",
+    "status": "not_run"
+  },
+  {
+    "id": "E35-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "生成規約・テンプレート契約の対象操作を実行",
+    "then": "kind別責務、命名、JSON契約",
+    "status": "not_run"
+  },
+  {
+    "id": "E35-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "domain/use-case generatorの対象操作を実行",
+    "then": "純粋型・Port・テスト骨格、再実行no-op",
+    "status": "not_run"
+  },
+  {
+    "id": "E35-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "repository/router generatorの対象操作を実行",
+    "then": "Drizzle境界とtRPC組立、schema不足診断",
+    "status": "not_run"
+  },
+  {
+    "id": "E35-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "生成CLI復旧・standalone試験の対象操作を実行",
+    "then": "dirty/競合/kill/dry-run/export検証",
+    "status": "not_run"
+  },
+  {
+    "id": "E34-00-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "初期starterへCLI・全Skills固定版同梱の対象操作を実行",
+    "then": "全Skill保持、CLI利用可能、初期モジュール未導入",
+    "status": "not_run"
+  },
+  {
+    "id": "E13-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "解析共通schema・revision・IDの対象操作を実行",
+    "then": "決定的golden graph、unknown/stale表現",
+    "status": "not_run"
+  },
+  {
+    "id": "E14-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Drizzle ER図・introspection差分の対象操作を実行",
+    "then": "PK/FK/制約・schema driftの正負例",
+    "status": "not_run"
+  },
+  {
+    "id": "E15-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Domain型・操作・状態契約解析の対象操作を実行",
+    "then": "型情報のみ、推測禁止、未解決fixture",
+    "status": "not_run"
+  },
+  {
+    "id": "E16-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "実importとレイヤー分類解析の対象操作を実行",
+    "then": "alias・cycle・不明分類の負例",
+    "status": "not_run"
+  },
+  {
+    "id": "E17-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "watch/debounce/revision・部分解析の対象操作を実行",
+    "then": "編集中/失敗/古い結果と最新を区別、競合試験",
+    "status": "not_run"
+  },
+  {
+    "id": "E18-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Studioホーム・split・5タブ・空状態の対象操作を実行",
+    "then": "未認証/空/起動/障害、キーボード、タブ保持",
+    "status": "not_run"
+  },
+  {
+    "id": "E07-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "選定された実行境界とegress実装の対象操作を実行",
+    "then": "模擬秘密・プロセス・ネットワークの負例、未成立で提供停止",
+    "status": "not_run"
+  },
+  {
+    "id": "E08-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "private snapshot/exportと秘密除外の対象操作を実行",
+    "then": "hash、symlink、zip bomb、秘密、owner scope、export復元",
+    "status": "not_run"
+  },
+  {
+    "id": "E41-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "module保存manifestと整合backupの対象操作を実行",
+    "then": "source/Git/DB/R2/成果物の整合、部分失敗で旧復元点保持",
+    "status": "not_run"
+  },
+  {
+    "id": "E41-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "復元・世代切替・障害注入の対象操作を実行",
+    "then": "破損・容量超過・kill・参照切れ、復元hashとDB履歴一致",
+    "status": "not_run"
+  },
+  {
+    "id": "E19-00-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "内部PTY・IDE・Preview実統合の対象操作を実行",
+    "then": "同workspace変更、HMR、resize/reconnect、別origin fixture",
+    "status": "not_run"
+  },
+  {
+    "id": "E20-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "ER/Domain/Architecture・ソース移動の対象操作を実行",
+    "then": "5タブ、根拠行、段階開示、unknown/stale",
+    "status": "not_run"
+  },
+  {
+    "id": "E21-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "品質・履歴・ログUI契約の対象操作を実行",
+    "then": "revision・保存・失敗表示、秘密をログに含めない",
+    "status": "not_run"
+  },
+  {
+    "id": "E28-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Data migration履歴・変更承認UIの対象操作を実行",
+    "then": "対象DB/差分/復元点/plan hash、承認なし管理適用停止",
+    "status": "not_run"
+  },
+  {
+    "id": "E29-05-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "ORM規約CI・品質UI統合の対象操作を実行",
+    "then": "Studioとexport先で同じ違反を拒否し根拠を表示",
+    "status": "not_run"
+  },
+  {
+    "id": "E29-06-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "ORM境界独立レビュー・回帰の対象操作を実行",
+    "then": "DB規約の証跡と静的解析限界を記録",
+    "status": "not_run"
+  },
+  {
+    "id": "E36-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "依存規則のgolden/negative fixtureの対象操作を実行",
+    "then": "alias/re-export/type-only/cycle/unknown検証",
+    "status": "not_run"
+  },
+  {
+    "id": "E36-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "kata check/graph診断契約の対象操作を実行",
+    "then": "CLI/CI/graphのrevision診断一致",
+    "status": "not_run"
+  },
+  {
+    "id": "E40-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Verification Sandbox・静的検査器とrunner分離の対象操作を実行",
+    "then": "不変入力、固定policy/digest、未信頼runner・stdoutから証跡分離",
+    "status": "not_run"
+  },
+  {
+    "id": "E36-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "独立証跡・公開ゲート接続の対象操作を実行",
+    "then": "改変・再送・古い結果・偽job・timeoutを拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E36-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Architecture Inspectorと品質画面の対象操作を実行",
+    "then": "根拠、違反、未解析、未検証を区別",
+    "status": "not_run"
+  },
+  {
+    "id": "E42-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "根拠付き画面間探索の対象操作を実行",
+    "then": "route/tRPC/use-case/port/schemaの実根拠、動的関係はunknown",
+    "status": "not_run"
+  },
+  {
+    "id": "E39-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Studioと公式モジュールUI統合の対象操作を実行",
+    "then": "login/tabs/forms、埋め込み非改変、生成物独立",
+    "status": "not_run"
+  },
+  {
+    "id": "E39-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Astryx CLI・Skill・禁止旧UI検査の対象操作を実行",
+    "then": "固定版CLI実利用、旧UI再導入負例、全Skills保持",
+    "status": "not_run"
+  },
+  {
+    "id": "E39-05-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Storybook/a11y/視覚回帰・独立レビューの対象操作を実行",
+    "then": "CSS/portal/keyboard/light-dark、export fixture",
+    "status": "not_run"
+  },
+  {
+    "id": "E38-05-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "フロント独立再現試験の対象操作を実行",
+    "then": "新規とexport先で固定依存再現",
+    "status": "not_run"
+  },
+  {
+    "id": "E34-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "CLI Skills・初期同梱の最終受入の対象操作を実行",
+    "then": "公式CLI利用規則、全Skillsと初期starter版整合",
+    "status": "not_run"
+  },
+  {
+    "id": "E34-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "CLI・手編集・解析統合の対象操作を実行",
+    "then": "revision一致、導入台帳だけで実装済み扱いしない",
+    "status": "not_run"
+  },
+  {
+    "id": "E34-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "CLI独立レビュー・export回帰の対象操作を実行",
+    "then": "ローカル再現、競合復旧、モジュールfixture",
+    "status": "not_run"
+  },
+  {
+    "id": "E37-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公式Hooks固定版Spikeの対象操作を実行",
+    "then": "診断イベント、停止、timeout、非対応の明示",
+    "status": "not_run"
+  },
+  {
+    "id": "E37-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "CLAUDE.md自律CLI規則と全Skillsの対象操作を実行",
+    "then": "公式優先規則とCLI実行経路",
+    "status": "not_run"
+  },
+  {
+    "id": "E37-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Hook診断・有限修正ループの対象操作を実行",
+    "then": "再帰防止、上限、未検証表示、再検査",
+    "status": "not_run"
+  },
+  {
+    "id": "E37-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "実Claude自然言語タスク受入の対象操作を実行",
+    "then": "複数試行でCLI使用・修正・承認境界の証跡",
+    "status": "not_run"
+  },
+  {
+    "id": "E37-05-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "独立レビュー・修正・再検証の対象操作を実行",
+    "then": "全自律開発要求の証跡・非決定性・限界",
+    "status": "not_run"
+  },
+  {
+    "id": "E05-G01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "実Google OAuthとBetter Auth設定の対象操作を実行",
+    "then": "callback、初回、再ログイン、ログアウト、秘密保護",
+    "status": "not_run"
+  },
+  {
+    "id": "E05-G02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Drizzle認証schema・owner scopeの対象操作を実行",
+    "then": "provider subject一意、空一覧、他者取得拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E05-G03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "全アクセス経路認可・session失効の対象操作を実行",
+    "then": "HTTP/WS/接続ticketの越境・期限・失効拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E05-G04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "三認証の分離の対象操作を実行",
+    "then": "KataStudio credentialがSandbox/生成アプリに渡らずClaude独立",
+    "status": "not_run"
+  },
+  {
+    "id": "E19-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "認可proxy・originと接続の本統合の対象操作を実行",
+    "then": "実ブラウザでport横取り・CSRF/WS/Preview→IDEを拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E30-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "versioned starter manifest・初期状態の対象操作を実行",
+    "then": "template hash、全Skills、lock、初期schema固定",
+    "status": "not_run"
+  },
+  {
+    "id": "E30-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "初期化状態機械・冪等処理の対象操作を実行",
+    "then": "二重作成・migrationなし、失敗再試行",
+    "status": "not_run"
+  },
+  {
+    "id": "E30-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "初期Git・起動・readinessの対象操作を実行",
+    "then": "Vite/Hono、PTY/IDE、解析の個別health",
+    "status": "not_run"
+  },
+  {
+    "id": "E30-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "初回UI・空状態・再開導線の対象操作を実行",
+    "then": "Google→最小アプリ、未認証を正しく表示",
+    "status": "not_run"
+  },
+  {
+    "id": "E30-05-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "初期化・再開回帰の対象操作を実行",
+    "then": "途中停止、並行作成、既存上書き防止",
+    "status": "not_run"
+  },
+  {
+    "id": "E42-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "初心者向け認証・権限・復旧UXの対象操作を実行",
+    "then": "初見者試験、認証分離と拒否・復旧・承認の理解",
+    "status": "not_run"
+  },
+  {
+    "id": "E22-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "user/global quota・利用量予約・停止の対象操作を実行",
+    "then": "全実行面計上、予算予約、lease、hard stop、idle試験",
+    "status": "not_run"
+  },
+  {
+    "id": "E22-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "メトリクス・費用・runbookの対象操作を実行",
+    "then": "料金根拠、誤差、警告、緊急停止、秘密なし",
+    "status": "not_run"
+  },
+  {
+    "id": "E41-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "アカウント削除・retention・孤児清掃の対象操作を実行",
+    "then": "session失効・停止・削除・例外期限・再露出防止",
+    "status": "not_run"
+  },
+  {
+    "id": "E31-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "2人×2project隔離の統合試験の対象操作を実行",
+    "then": "API/WS/FS/DB/IDE/preview/graph越境拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E31-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "user/global稼働枠競合試験の対象操作を実行",
+    "then": "同時起動・lease・停止競合の上限維持",
+    "status": "not_run"
+  },
+  {
+    "id": "E31-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "本人別・別端末の整合復元の対象操作を実行",
+    "then": "source/Git/DB/R2一致、秘密除外",
+    "status": "not_run"
+  },
+  {
+    "id": "E31-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "1/3/10/30人段階負荷試験の対象操作を実行",
+    "then": "起動・保存・停止・費用・隔離の実測、未達以上禁止",
+    "status": "not_run"
+  },
+  {
+    "id": "E31-05-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "テナント独立レビュー・修正の対象操作を実行",
+    "then": "証跡と重大未達事項を記録",
+    "status": "not_run"
+  },
+  {
+    "id": "E23-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "全P0統合・独立security review・修正再検証の対象操作を実行",
+    "then": "全P0実機証跡、規約、独立レビュー、重大未達ゼロ。未達はNo-Go",
+    "status": "not_run"
+  },
+  {
+    "id": "E44-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公開判定と提供人数の承認の対象操作を実行",
+    "then": "固定release digest、承認、負荷上限、停止runbook、監査",
+    "status": "not_run"
+  },
+  {
+    "id": "E24-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "イベント事務局承認・希望者試用の対象操作を実行",
+    "then": "年齢・利用条件・任意参加・代替ツール・終了後消去を確認",
+    "status": "not_run"
+  },
+  {
+    "id": "E16-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "Python AST/OpenAPI横断構造解析の対象操作を実行",
+    "then": "明示契約の辺のみ、unknown表示",
+    "status": "not_run"
+  },
+  {
+    "id": "E33-05-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公式aiモジュールの対象操作を実行",
+    "then": "port/mock/予算/有効化承認",
+    "status": "not_run"
+  },
+  {
+    "id": "E33-06-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公式billingモジュールの対象操作を実行",
+    "then": "Stripe test fixture、署名・冪等性、実課金なし",
+    "status": "not_run"
+  },
+  {
+    "id": "E33-07-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "公式queueモジュールの対象操作を実行",
+    "then": "job/retry/cancel/DLQ/冪等性、DB非依存Python",
+    "status": "not_run"
+  },
+  {
+    "id": "E34-04-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "diff/update/removeの対象操作を実行",
+    "then": "3-way差分・利用者変更保持・破壊DB禁止",
+    "status": "not_run"
+  },
+  {
+    "id": "E34-05-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "第三者registry ADRの対象操作を実行",
+    "then": "署名・権限・隔離・失効審査",
+    "status": "not_run"
+  },
+  {
+    "id": "E43-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "共有専用実行面と固定revisionの対象操作を実行",
+    "then": "アプリだけ公開、HMR/IDE/PTY/管理経路を拒否",
+    "status": "not_run"
+  },
+  {
+    "id": "E43-02-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "期限・失効・quota・QR・共有データの対象操作を実行",
+    "then": "期限切れ、失効、別project、秘密混入の負例",
+    "status": "not_run"
+  },
+  {
+    "id": "E43-03-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "共有独立レビュー・機能別Go/No-Goの対象操作を実行",
+    "then": "共有専用ゲートの証跡、未達なら本人PCデモ",
+    "status": "not_run"
+  },
+  {
+    "id": "E25-01-AT01",
+    "given": "固定版の実装または対象fixture・権限・テストデータ",
+    "when": "独立商用デプロイ・本番migrationの対象操作を実行",
+    "then": "本人所有環境、明示承認、staging/backup/直列化/expand-contract",
+    "status": "not_run"
+  }
+]

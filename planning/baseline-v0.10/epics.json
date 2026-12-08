@@ -1,0 +1,374 @@
+[
+  {
+    "id": "E01",
+    "title": "規約調査（Claude条件、学生年齢、事務局、VideoQ/Skillsライセンス）",
+    "issue_ids": [
+      "E01-01",
+      "E01-02"
+    ]
+  },
+  {
+    "id": "E02",
+    "title": "SDK実地Spike（PTY、認証、WS、ports、code-server、HMR、Python、quota）",
+    "issue_ids": [
+      "E02-01"
+    ]
+  },
+  {
+    "id": "E03",
+    "title": "基盤モノレポ（CI、型検査、fixture、ADR、lockfile、ローカル起動）",
+    "issue_ids": [
+      "E03-01"
+    ]
+  },
+  {
+    "id": "E04",
+    "title": "管理ドメイン（状態機械、ports、D1 migration、DO調停、冪等性）",
+    "issue_ids": [
+      "E04-01"
+    ]
+  },
+  {
+    "id": "E05",
+    "title": "認証・認可（Better Auth Google OAuth、owner check、接続権限、Origin/CSRF、HTTP/WS試験）",
+    "issue_ids": [
+      "E05-G01",
+      "E05-G02",
+      "E05-G03",
+      "E05-G04"
+    ]
+  },
+  {
+    "id": "E06",
+    "title": "Sandbox image（非root、ツール固定、supervisor、SBOM、起動停止）",
+    "issue_ids": [
+      "E06-01"
+    ]
+  },
+  {
+    "id": "E07",
+    "title": "Sandboxセキュリティ（egress、秘密、プロセス、ポート、悪意あるコード試験）",
+    "issue_ids": [
+      "E07-01"
+    ]
+  },
+  {
+    "id": "E08",
+    "title": "スナップショット（source allowlist、hash、復元、export、削除）",
+    "issue_ids": [
+      "E08-01"
+    ]
+  },
+  {
+    "id": "E09",
+    "title": "VideoQ抽出（inventory、独立起動、D1移植、CRUD、CI）",
+    "issue_ids": [
+      "E09-01",
+      "E09-02"
+    ]
+  },
+  {
+    "id": "E10",
+    "title": "ドメイン設計（依存規則、ports、fixture、違反検査）",
+    "issue_ids": [
+      "E10-01",
+      "E10-02"
+    ]
+  },
+  {
+    "id": "E11",
+    "title": "Python計算専用拡張（uv、FastAPI、OpenAPI、TS adapter、DB非依存、結果保存E2E、CPU試験）",
+    "issue_ids": [
+      "E11-01"
+    ]
+  },
+  {
+    "id": "E12",
+    "title": "Skills（権利確認、全件同期、manifest、発見・予算検証、CLAUDE.md、新規手順、回帰試験）",
+    "issue_ids": [
+      "E12-01"
+    ]
+  },
+  {
+    "id": "E13",
+    "title": "グラフ契約（schema、revision、ID、diagnostics、golden fixture）",
+    "issue_ids": [
+      "E13-01"
+    ]
+  },
+  {
+    "id": "E14",
+    "title": "Data analyzer（Drizzle AST、FK、introspection差分）",
+    "issue_ids": [
+      "E14-01"
+    ]
+  },
+  {
+    "id": "E15",
+    "title": "Domain analyzer（型、operation、Result、union、明示状態契約）",
+    "issue_ids": [
+      "E15-01"
+    ]
+  },
+  {
+    "id": "E16",
+    "title": "Architecture analyzer（import、alias、分類、違反、Python拡張）",
+    "issue_ids": [
+      "E16-01",
+      "E16-02"
+    ]
+  },
+  {
+    "id": "E17",
+    "title": "Analyzer orchestration（watch、debounce、revision競合、limits）",
+    "issue_ids": [
+      "E17-01"
+    ]
+  },
+  {
+    "id": "E18",
+    "title": "KataStudio UI（Google入口、本人home、空状態、split、tabs、keyboard、error、状態管理）",
+    "issue_ids": [
+      "E18-01"
+    ]
+  },
+  {
+    "id": "E19",
+    "title": "実PTY・IDE・Preview統合（認証proxy、resize、reconnect、HMR）",
+    "issue_ids": [
+      "E19-00",
+      "E19-01"
+    ]
+  },
+  {
+    "id": "E20",
+    "title": "可視化UI（ER、Domain、Clean Architecture、graph layout、source jump）",
+    "issue_ids": [
+      "E20-01"
+    ]
+  },
+  {
+    "id": "E21",
+    "title": "品質・履歴パネル（実行結果、revision、rollback、log redaction）",
+    "issue_ids": [
+      "E21-01"
+    ]
+  },
+  {
+    "id": "E22",
+    "title": "運用管理（quota、usage、idle、retention、kill switch、runbook）",
+    "issue_ids": [
+      "E22-01",
+      "E22-02"
+    ]
+  },
+  {
+    "id": "E23",
+    "title": "統合検証（E2E、負荷、独立security review、修正、再検証）",
+    "issue_ids": [
+      "E23-01"
+    ]
+  },
+  {
+    "id": "E24",
+    "title": "イベント試用（承認、オンボーディング、予備手段、終了後削除）",
+    "issue_ids": [
+      "E24-01"
+    ]
+  },
+  {
+    "id": "E25",
+    "title": "本番デプロイ（本人承認、独立公開、費用、rollback）",
+    "issue_ids": [
+      "E25-01"
+    ]
+  },
+  {
+    "id": "E26",
+    "title": "Migration基盤（Drizzle生成、Wrangler適用、hash、競合、空DB・upgrade試験）",
+    "issue_ids": [
+      "E26-01",
+      "E26-02"
+    ]
+  },
+  {
+    "id": "E27",
+    "title": "データ保護（危険判定、DB復元点、排他、失敗復旧、drift）",
+    "issue_ids": [
+      "E27-01"
+    ]
+  },
+  {
+    "id": "E28",
+    "title": "Dataタブmigration表示（履歴、schema差分、承認、エラー・復元状態）",
+    "issue_ids": [
+      "E28-01"
+    ]
+  },
+  {
+    "id": "E29",
+    "title": "ORM強制・DB境界検査（Drizzle adapter、禁止API解析、Python DB非依存、例外管理、CI）",
+    "issue_ids": [
+      "E29-01",
+      "E29-02",
+      "E29-03",
+      "E29-04",
+      "E29-05",
+      "E29-06"
+    ]
+  },
+  {
+    "id": "E30",
+    "title": "初期プロジェクトの自動構築（template、DB、全Skills、Git、health、再試行、UI）",
+    "issue_ids": [
+      "E30-01",
+      "E30-02",
+      "E30-03",
+      "E30-04",
+      "E30-05"
+    ]
+  },
+  {
+    "id": "E31",
+    "title": "マルチテナント統合・永続化・同時利用（所有権、user/global quota、復元、30人試験）",
+    "issue_ids": [
+      "E31-01",
+      "E31-02",
+      "E31-03",
+      "E31-04",
+      "E31-05"
+    ]
+  },
+  {
+    "id": "E32",
+    "title": "CLI・モジュールエンジン（manifest、plan、排他、復旧、standalone）",
+    "issue_ids": [
+      "E32-01",
+      "E32-02",
+      "E32-03",
+      "E32-04"
+    ]
+  },
+  {
+    "id": "E33",
+    "title": "公式モジュール（auth/storage/python、後続ai/billing/queue）",
+    "issue_ids": [
+      "E33-01",
+      "E33-02",
+      "E33-03",
+      "E33-04",
+      "E33-05",
+      "E33-06",
+      "E33-07"
+    ]
+  },
+  {
+    "id": "E34",
+    "title": "モジュール統合・可視化・ライフサイクル（CLI Skills、初期配置、検証、更新削除）",
+    "issue_ids": [
+      "E34-00",
+      "E34-01",
+      "E34-02",
+      "E34-03",
+      "E34-04",
+      "E34-05"
+    ]
+  },
+  {
+    "id": "E35",
+    "title": "クリーンアーキテクチャ生成CLI",
+    "issue_ids": [
+      "E35-01",
+      "E35-02",
+      "E35-03",
+      "E35-04"
+    ]
+  },
+  {
+    "id": "E36",
+    "title": "依存規則・独立検証・診断",
+    "issue_ids": [
+      "E36-01",
+      "E36-02",
+      "E36-03",
+      "E36-04"
+    ]
+  },
+  {
+    "id": "E37",
+    "title": "Claude Code自律CLI・Hooks・修正ループ",
+    "issue_ids": [
+      "E37-01",
+      "E37-02",
+      "E37-03",
+      "E37-04",
+      "E37-05"
+    ]
+  },
+  {
+    "id": "E38",
+    "title": "VideoQフロントエンド・品質基盤継承",
+    "issue_ids": [
+      "E38-01",
+      "E38-02",
+      "E38-03",
+      "E38-04",
+      "E38-05"
+    ]
+  },
+  {
+    "id": "E39",
+    "title": "Astryxデザインシステム統合・旧UI除外",
+    "issue_ids": [
+      "E39-01",
+      "E39-02",
+      "E39-03",
+      "E39-04",
+      "E39-05"
+    ]
+  },
+  {
+    "id": "E40",
+    "title": "信頼境界・egress・独立実行",
+    "issue_ids": [
+      "E40-01",
+      "E40-02",
+      "E40-03",
+      "E40-04"
+    ]
+  },
+  {
+    "id": "E41",
+    "title": "整合復元・アカウントライフサイクル",
+    "issue_ids": [
+      "E41-01",
+      "E41-02",
+      "E41-03"
+    ]
+  },
+  {
+    "id": "E42",
+    "title": "関連探索・オンボーディング",
+    "issue_ids": [
+      "E42-01",
+      "E42-02"
+    ]
+  },
+  {
+    "id": "E43",
+    "title": "期限付きMVP共有",
+    "issue_ids": [
+      "E43-01",
+      "E43-02",
+      "E43-03"
+    ]
+  },
+  {
+    "id": "E44",
+    "title": "機械可読計画・リリースゲート",
+    "issue_ids": [
+      "E44-01",
+      "E44-02"
+    ]
+  }
+]

@@ -1,0 +1,6611 @@
+[
+ {
+  "id": "UX-01-AT",
+  "requirement_id": "UX-01",
+  "then": "技術選定を必須にせず新規作成できる",
+  "issue_ids": [
+   "E18-01",
+   "E30-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "UX-02-AT",
+  "requirement_id": "UX-02",
+  "then": "両者を同時表示し幅変更・全画面化できる",
+  "issue_ids": [
+   "E18-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "UX-03-AT",
+  "requirement_id": "UX-03",
+  "then": "同じプロジェクトを参照しタブ移動で作業を失わない",
+  "issue_ids": [
+   "E18-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "UX-04-AT",
+  "requirement_id": "UX-04",
+  "then": "初期表示は平易な日本語、詳細から型・ファイルへ到達できる",
+  "issue_ids": [
+   "E20-01",
+   "E20-06",
+   "E42-02",
+   "E42-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "UX-05-AT",
+  "requirement_id": "UX-05",
+  "then": "復旧操作と状態が表示され、成功を偽装しない",
+  "issue_ids": [
+   "E18-01",
+   "E18-04",
+   "E04-04",
+   "E18-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AG-01-AT",
+  "requirement_id": "AG-01",
+  "then": "正規のバイナリとバージョンを確認できる",
+  "issue_ids": [
+   "E02-01",
+   "E06-01",
+   "E06-03",
+   "E19-03",
+   "E19-00"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AG-02-AT",
+  "requirement_id": "AG-02",
+  "then": "Claudeの全認証方法を制限せず、Studioが資格情報を収集・仲介しない",
+  "issue_ids": [
+   "E01-01",
+   "E01-04",
+   "E40-02",
+   "E40-06",
+   "E06-03",
+   "E40-10"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AG-03-AT",
+  "requirement_id": "AG-03",
+  "then": "CLAUDE.mdと固定commitに含まれる全Skill・必要な同梱ファイルが生成プロジェクトに存在しmanifestと一致する",
+  "issue_ids": [
+   "E12-01",
+   "E12-02",
+   "E12-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SB-01-AT",
+  "requirement_id": "SB-01",
+  "then": "他者のファイル・プロセス・ポート・管理APIへアクセス不可",
+  "issue_ids": [
+   "E02-05",
+   "E06-01",
+   "E07-01",
+   "E07-03",
+   "E31-01",
+   "E07-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SB-02-AT",
+  "requirement_id": "SB-02",
+  "then": "冪等で競合時にも一意な世代が有効",
+  "issue_ids": [
+   "E02-04",
+   "E02-05",
+   "E04-01",
+   "E04-02",
+   "E04-03",
+   "E06-02",
+   "E06-04",
+   "E06-05",
+   "E30-06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SB-03-AT",
+  "requirement_id": "SB-03",
+  "then": "上限到達時に停止または拒否される",
+  "issue_ids": [
+   "E02-04",
+   "E06-04",
+   "E07-02",
+   "E07-03",
+   "E22-04",
+   "E22-01"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SB-04-AT",
+  "requirement_id": "SB-04",
+  "then": "停止後もコードを復元でき、秘密情報は保存対象外",
+  "issue_ids": [
+   "E08-01",
+   "E08-02",
+   "E41-02",
+   "E08-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SB-05-AT",
+  "requirement_id": "SB-05",
+  "then": "別利用者からのHTTP/WS接続は拒否",
+  "issue_ids": [
+   "E02-01",
+   "E02-03",
+   "E05-G05",
+   "E05-G03",
+   "E06-02",
+   "E19-03",
+   "E19-02",
+   "E19-00",
+   "E19-01",
+   "E19-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ST-01-AT",
+  "requirement_id": "ST-01",
+  "then": "動画/RAG固有コードを除き独立ビルド可能",
+  "issue_ids": [
+   "E01-02",
+   "E01-03",
+   "E09-01",
+   "E09-03",
+   "E09-02",
+   "E09-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ST-02-AT",
+  "requirement_id": "ST-02",
+  "then": "サンプルCRUDが型検査・テストを通過",
+  "issue_ids": [
+   "E09-03",
+   "E09-02",
+   "E09-04",
+   "E09-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ST-03-AT",
+  "requirement_id": "ST-03",
+  "then": "内側から外側への禁止importを検出できる",
+  "issue_ids": [
+   "E10-01",
+   "E10-02",
+   "E10-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ST-04-AT",
+  "requirement_id": "ST-04",
+  "then": "Pythonあり・なし両方のテンプレートが動作し、PythonにDB binding・資格情報・ORMを渡さない",
+  "issue_ids": [
+   "E11-01",
+   "E11-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ST-05-AT",
+  "requirement_id": "ST-05",
+  "then": "検証済みモジュールを必要時に追加でき、未設定時も基本機能が起動。ai/billing/queueはMOD-07（P1）",
+  "issue_ids": [
+   "E33-01",
+   "E33-02",
+   "E33-03",
+   "E32-13"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ED-01-AT",
+  "requirement_id": "ED-01",
+  "then": "AIと人の変更が双方に反映される",
+  "issue_ids": [
+   "E02-02",
+   "E06-01",
+   "E19-02",
+   "E19-00"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "PR-01-AT",
+  "requirement_id": "PR-01",
+  "then": "HMRとAPIアクセスが動作、Studio認証と分離",
+  "issue_ids": [
+   "E02-03",
+   "E19-02",
+   "E19-00"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-01-AT",
+  "requirement_id": "AN-01",
+  "then": "リビジョン付きのグラフを決定的に生成",
+  "issue_ids": [
+   "E13-03",
+   "E13-01",
+   "E13-02",
+   "E17-01"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-02-AT",
+  "requirement_id": "AN-02",
+  "then": "スキーマからテーブル・列・制約・外部キーを抽出",
+  "issue_ids": [
+   "E14-01",
+   "E14-02",
+   "E20-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-03-AT",
+  "requirement_id": "AN-03",
+  "then": "レイヤー別モジュール・実import・違反を可視化",
+  "issue_ids": [
+   "E16-01",
+   "E20-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-04-AT",
+  "requirement_id": "AN-04",
+  "then": "明示的な型・操作・エラー・状態契約のみ表示",
+  "issue_ids": [
+   "E10-04",
+   "E15-01",
+   "E20-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-05-AT",
+  "requirement_id": "AN-05",
+  "then": "Python ASTと明示的なOpenAPI契約から関係を表示",
+  "issue_ids": [
+   "E16-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-06-AT",
+  "requirement_id": "AN-06",
+  "then": "ノードからファイル・行・解析リビジョンを確認可能",
+  "issue_ids": [
+   "E20-01",
+   "E20-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-07-AT",
+  "requirement_id": "AN-07",
+  "then": "不明・部分解析・古い結果を区別し推測で補わない",
+  "issue_ids": [
+   "E13-01",
+   "E17-01",
+   "E17-02",
+   "E20-07"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "QA-01-AT",
+  "requirement_id": "QA-01",
+  "then": "実行結果と対象リビジョンを表示する",
+  "issue_ids": [
+   "E03-01",
+   "E03-02",
+   "E03-03",
+   "E03-04",
+   "E32-11",
+   "E21-01",
+   "E21-03",
+   "E21-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "QA-02-AT",
+  "requirement_id": "QA-02",
+  "then": "変更前のソースを復元できる（DB復元とは別）",
+  "issue_ids": [
+   "E08-01",
+   "E08-03",
+   "E21-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DP-01-AT",
+  "requirement_id": "DP-01",
+  "then": "明示承認後に利用者所有の環境へ公開",
+  "issue_ids": [
+   "E25-01"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "OPS-01-AT",
+  "requirement_id": "OPS-01",
+  "then": "個別・全体上限、緊急停止が機能する",
+  "issue_ids": [
+   "E02-04",
+   "E03-03",
+   "E04-01",
+   "E22-04",
+   "E22-01",
+   "E22-03",
+   "E31-02",
+   "E03-05",
+   "E22-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "OPS-02-AT",
+  "requirement_id": "OPS-02",
+  "then": "秘密を含まない稼働・失敗・課金推定メトリクス",
+  "issue_ids": [
+   "E22-02",
+   "E22-03",
+   "E21-03",
+   "E06-05",
+   "E22-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AG-04-AT",
+  "requirement_id": "AG-04",
+  "then": "上流の全Skill ID集合と配布集合が一致し、欠落・改変・出典欠落をCIで検出する",
+  "issue_ids": [
+   "E01-02",
+   "E12-01",
+   "E12-02",
+   "E12-03",
+   "E12-05",
+   "E01-08"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-01-AT",
+  "requirement_id": "DB-01",
+  "then": "空DBと旧版DBに適用でき、同一migrationを再実行しても二重適用されない",
+  "issue_ids": [
+   "E26-01",
+   "E26-08"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-02-AT",
+  "requirement_id": "DB-02",
+  "then": "Drizzle schema変更からSQLを生成し、開発D1へ適用し、履歴と差分を表示する",
+  "issue_ids": [
+   "E26-03",
+   "E26-02",
+   "E26-06",
+   "E28-01"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-03-AT",
+  "requirement_id": "DB-03",
+  "then": "管理された適用経路で危険・不明なSQLを停止し、対象DB・差分・復元点を提示する",
+  "issue_ids": [
+   "E26-04",
+   "E27-01",
+   "E27-03",
+   "E28-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-04-AT",
+  "requirement_id": "DB-04",
+  "then": "コードとDBの復元点を関連付け、復元後のschemaと履歴を検証する",
+  "issue_ids": [
+   "E26-05",
+   "E27-02",
+   "E27-03",
+   "E28-01",
+   "E41-01",
+   "E14-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-05-AT",
+  "requirement_id": "DB-05",
+  "then": "CI・staging・バックアップ・明示承認・直列化・適用後検査を通過する",
+  "issue_ids": [
+   "E25-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-06-AT",
+  "requirement_id": "DB-06",
+  "then": "空DB再構築、旧版upgrade、失敗時の履歴整合性、競合、データ保持を試験する",
+  "issue_ids": [
+   "E26-03",
+   "E26-04",
+   "E26-01",
+   "E26-02",
+   "E26-06",
+   "E26-07",
+   "E27-01",
+   "E27-03",
+   "E26-08"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-08-AT",
+  "requirement_id": "DB-08",
+  "then": "CRUD、JOIN、集計、認証の永続化がDrizzleまたはその正式アダプタを経由する",
+  "issue_ids": [
+   "E29-07",
+   "E29-01",
+   "E29-06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-09-AT",
+  "requirement_id": "DB-09",
+  "then": "D1 prepare/batch/execの直接呼出、SQL文字列・sqlタグによる回避を負例fixtureで検出しCIが失敗する",
+  "issue_ids": [
+   "E29-07",
+   "E29-02",
+   "E29-06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-10-AT",
+  "requirement_id": "DB-10",
+  "then": "Domain/Application/PresentationからORM・DB bindingへの直接・間接依存を検出し拒否する",
+  "issue_ids": [
+   "E29-01",
+   "E29-02",
+   "E29-06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-11-AT",
+  "requirement_id": "DB-11",
+  "then": "Studio管理APIと生成テンプレートのCI、ローカル検査、エクスポート先CIで同一規約を適用する",
+  "issue_ids": [
+   "E29-05",
+   "E29-08",
+   "E29-06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-12-AT",
+  "requirement_id": "DB-12",
+  "then": "PythonにDB依存・接続情報・bindingがなく、HTTP契約経由の計算結果をTS側が検証・保存するE2Eが通る",
+  "issue_ids": [
+   "E11-01",
+   "E11-02",
+   "E29-03",
+   "E29-06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-13-AT",
+  "requirement_id": "DB-13",
+  "then": "承認済み限定ファイル・用途・理由・期限・テスト・レビュー証跡を要求し、未承認の例外をCIで拒否する",
+  "issue_ids": [
+   "E29-07",
+   "E29-04",
+   "E29-06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AUTH-01-AT",
+  "requirement_id": "AUTH-01",
+  "then": "実Google OAuthで初回登録・再ログイン・ログアウトが成功し同一provider subjectが同一内部IDに対応する",
+  "issue_ids": [
+   "E05-S01",
+   "E05-G01",
+   "E05-G06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AUTH-02-AT",
+  "requirement_id": "AUTH-02",
+  "then": "初回は空一覧、作成後は本人のプロジェクトのみ一覧・取得できる",
+  "issue_ids": [
+   "E05-G02",
+   "E04-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AUTH-03-AT",
+  "requirement_id": "AUTH-03",
+  "then": "他人のID・旧世代・失効セッションによるAPI/WS/IDE/preview/graph/export/snapshot/DBアクセスを拒否する",
+  "issue_ids": [
+   "E04-03",
+   "E05-G03",
+   "E31-01",
+   "E19-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AUTH-04-AT",
+  "requirement_id": "AUTH-04",
+  "then": "StudioのGoogleセッションや資格情報をSandbox・生成アプリへ渡さず、Claude認証は公式CLI本人操作のみ",
+  "issue_ids": [
+   "E05-G04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "INIT-01-AT",
+  "requirement_id": "INIT-01",
+  "then": "新規workspaceがVideoQ固有機能を含まない最小アプリを起動し、テンプレート版・hashを記録する",
+  "issue_ids": [
+   "E09-04",
+   "E32-06",
+   "E30-01",
+   "E30-04",
+   "E30-05",
+   "E30-06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "INIT-02-AT",
+  "requirement_id": "INIT-02",
+  "then": "lockfile固定の依存、独立Local D1、初期migration・health checkが成功し再試行で二重適用しない",
+  "issue_ids": [
+   "E30-02",
+   "E30-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "INIT-03-AT",
+  "requirement_id": "INIT-03",
+  "then": "engineering-video-skills全件とStudio固有Skillがmanifestと一致する",
+  "issue_ids": [
+   "E12-01",
+   "E34-00",
+   "E34-01",
+   "E30-01",
+   "E30-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "INIT-04-AT",
+  "requirement_id": "INIT-04",
+  "then": "初期commit・Vite/Hono・PTY・IDE・解析の準備を個別検証し未完了を成功表示しない",
+  "issue_ids": [
+   "E30-03",
+   "E30-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "TENANT-01-AT",
+  "requirement_id": "TENANT-01",
+  "then": "二人以上かつ各複数projectでFS・DB・port・認証・snapshotの越境がない",
+  "issue_ids": [
+   "E31-01",
+   "E31-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "TENANT-02-AT",
+  "requirement_id": "TENANT-02",
+  "then": "ログアウト・別ブラウザ・停止後も本人がコード・Git・開発DBを整合した復元点から再開できる",
+  "issue_ids": [
+   "E31-03",
+   "E31-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "TENANT-03-AT",
+  "requirement_id": "TENANT-03",
+  "then": "1→3→10→30の独立アカウントで起動・編集・保存・停止・復元を測定し隔離・quota・予算を検証する",
+  "issue_ids": [
+   "E31-04",
+   "E31-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "LEG-01-AT",
+  "requirement_id": "LEG-01",
+  "then": "根拠と承認を記録し未確認なら外部提供を停止",
+  "issue_ids": [
+   "E01-01",
+   "E01-02",
+   "E01-03",
+   "E01-04",
+   "E01-05",
+   "E01-06",
+   "E24-01",
+   "E03-05",
+   "E01-07",
+   "E01-08",
+   "E01-09",
+   "E05-G06"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-01-AT",
+  "requirement_id": "MOD-01",
+  "then": "Studio外のローカル環境でもinit/list/search/doctor/check/add --dry-run/addが動作し、未認識モジュールを拒否",
+  "issue_ids": [
+   "E32-01",
+   "E32-05",
+   "E32-06",
+   "E32-07",
+   "E32-11",
+   "E32-04",
+   "E34-00",
+   "E34-03",
+   "E32-13"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-02-AT",
+  "requirement_id": "MOD-02",
+  "then": "manifestとlockから同一入力で同一計画を生成し、循環・非互換・競合を変更前に拒否",
+  "issue_ids": [
+   "E32-01",
+   "E32-02",
+   "E32-10",
+   "E34-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-03-AT",
+  "requirement_id": "MOD-03",
+  "then": "追加2回で差分なし、同時追加を排他し、失敗時は既存コード・DBを失わず回復できる",
+  "issue_ids": [
+   "E32-12",
+   "E32-10",
+   "E32-03",
+   "E32-09",
+   "E34-03",
+   "E35-04",
+   "E32-14"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-04-AT",
+  "requirement_id": "MOD-04",
+  "then": "各単独および組合せをクリーン環境で導入し、未設定の外部サービスなしで基本アプリとテストが起動",
+  "issue_ids": [
+   "E33-01",
+   "E33-02",
+   "E33-03",
+   "E33-04",
+   "E34-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-05-AT",
+  "requirement_id": "MOD-05",
+  "then": "addだけでは外部リソース作成・課金・本番DB変更を行わず、秘密をmanifest/Git/logに含めない",
+  "issue_ids": [
+   "E32-04",
+   "E34-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-06-AT",
+  "requirement_id": "MOD-06",
+  "then": "schema変更はDrizzle Kit経由で検証し、PythonにDB権限を付与せず、導入後の型・テスト・依存規則を検査",
+  "issue_ids": [
+   "E33-01",
+   "E33-04",
+   "E34-03",
+   "E32-14"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-07-AT",
+  "requirement_id": "MOD-07",
+  "then": "ローカルfixtureで契約を検証し、実サービス有効化は別承認とする",
+  "issue_ids": [
+   "E33-05",
+   "E33-06",
+   "E33-07"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-08-AT",
+  "requirement_id": "MOD-08",
+  "then": "3-way比較で利用者の編集を保護し、依存やデータを壊す削除を拒否、履歴を残す",
+  "issue_ids": [
+   "E34-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-09-AT",
+  "requirement_id": "MOD-09",
+  "then": "Claude CodeがCLIを利用でき、解析は実ソースのrevisionに基づき、導入台帳だけから実装済みと表示しない",
+  "issue_ids": [
+   "E34-01",
+   "E34-02",
+   "E34-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "MOD-10-AT",
+  "requirement_id": "MOD-10",
+  "then": "信頼境界・署名・権限・審査・失効のADRと負例試験完了まで外部モジュール実行を禁止",
+  "issue_ids": [
+   "E34-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ARC-01-AT",
+  "requirement_id": "ARC-01",
+  "then": "domain/use-case/repository/routerの生成が型検査・依存規則を通過し、既存ファイルを上書きしない",
+  "issue_ids": [
+   "E35-01",
+   "E35-02",
+   "E35-05",
+   "E35-03",
+   "E35-06",
+   "E35-04",
+   "E37-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ARC-02-AT",
+  "requirement_id": "ARC-02",
+  "then": "alias/re-export/type-only/import cycle/禁止SDK/未分類をfixtureで検査し、未解決を合格扱いしない",
+  "issue_ids": [
+   "E10-03",
+   "E36-01",
+   "E37-05",
+   "E16-01"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ARC-03-AT",
+  "requirement_id": "ARC-03",
+  "then": "DBなしの業務ルールテストとAdapter差替え試験が通り、ORM型やHTTP型が内側に漏れない",
+  "issue_ids": [
+   "E10-02",
+   "E10-04",
+   "E35-02",
+   "E35-05",
+   "E37-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ARC-04-AT",
+  "requirement_id": "ARC-04",
+  "then": "実ソースrevision、依存辺、規約ID、根拠位置を表示し、違反と未解析を区別する",
+  "issue_ids": [
+   "E36-02",
+   "E36-04",
+   "E37-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AG-05-AT",
+  "requirement_id": "AG-05",
+  "then": "自然言語の要求からsearch/list、dry-run、add/generate、checkを実CLIで実行した証跡を取得する",
+  "issue_ids": [
+   "E37-06",
+   "E37-02",
+   "E37-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AG-06-AT",
+  "requirement_id": "AG-06",
+  "then": "対応する公式Hookで診断を返し、失敗・タイムアウト時は未検証表示、修正後に再検査できる",
+  "issue_ids": [
+   "E37-01",
+   "E37-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AG-07-AT",
+  "requirement_id": "AG-07",
+  "then": "利用者編集可能な検査設定の改変で管理された検証済み表示や公開承認を偽装できない",
+  "issue_ids": [
+   "E36-03",
+   "E40-04",
+   "E37-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AG-08-AT",
+  "requirement_id": "AG-08",
+  "then": "固定版Claude Codeで自然言語のみの代表タスクを複数試行しCLI使用・違反修正・承認境界の結果を記録する",
+  "issue_ids": [
+   "E37-06",
+   "E37-04",
+   "E37-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "FE-01-AT",
+  "requirement_id": "FE-01",
+  "then": "固定commitのmanifest・lockfileと採用一覧を照合し、React Router・TanStack Query・tRPC統合を再現する",
+  "issue_ids": [
+   "E38-01",
+   "E38-02",
+   "E38-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "FE-02-AT",
+  "requirement_id": "FE-02",
+  "then": "CRUD fixtureで型付きquery/mutation、エラー、キャッシュ更新、ルート遷移が通り、禁止依存を検出する",
+  "issue_ids": [
+   "E38-02",
+   "E38-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "FE-03-AT",
+  "requirement_id": "FE-03",
+  "then": "型検査、Lint、Vitest、Testing Library、MSW、Storybook、Playwrightを固定依存で実行し証跡を取得する",
+  "issue_ids": [
+   "E38-03",
+   "E38-06",
+   "E38-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "FE-04-AT",
+  "requirement_id": "FE-04",
+  "then": "汎用依存を分類し、業務固有依存を除外、必要時モジュールと例外を管理し、無断の代替ライブラリ追加をCIで検出する",
+  "issue_ids": [
+   "E38-01",
+   "E38-04",
+   "E38-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DS-01-AT",
+  "requirement_id": "DS-01",
+  "then": "初期テンプレート・公式モジュール・Studio画面でAstryxを使用し、旧デザインシステム由来のCSS・部品・直接依存がない",
+  "issue_ids": [
+   "E39-01",
+   "E39-02",
+   "E39-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DS-02-AT",
+  "requirement_id": "DS-02",
+  "then": "固定版でclean install、HMR、build、Storybook、light/dark、キーボード・フォーカス・コントラスト検査を通過",
+  "issue_ids": [
+   "E39-01",
+   "E39-06",
+   "E39-02",
+   "E39-07",
+   "E39-05",
+   "E39-08"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DS-03-AT",
+  "requirement_id": "DS-03",
+  "then": "公式CLIのコンポーネント情報を利用する実タスク証跡と、旧UI再導入を検出する負例試験",
+  "issue_ids": [
+   "E39-04",
+   "E37-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DS-04-AT",
+  "requirement_id": "DS-04",
+  "then": "Studio外でbuildし、テーマ変更が業務ロジックに影響せず、モジュール追加後も設計規約を維持",
+  "issue_ids": [
+   "E39-03",
+   "E39-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SEC-01-AT",
+  "requirement_id": "SEC-01",
+  "then": "模擬秘密を用いた読取・持出し・プロセス探索の負例が拒否され、未成立なら外部提供不可",
+  "issue_ids": [
+   "E40-01",
+   "E40-06",
+   "E40-08",
+   "E06-03",
+   "E07-01",
+   "E23-02",
+   "E40-09",
+   "E23-04",
+   "E07-04",
+   "E40-11"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SEC-02-AT",
+  "requirement_id": "SEC-02",
+  "then": "全公式認証方式の互換性と許可・拒否通信を実環境で証明し、資格情報を仲介しない",
+  "issue_ids": [
+   "E40-02",
+   "E40-06",
+   "E07-02",
+   "E23-02",
+   "E40-10",
+   "E23-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SEC-03-AT",
+  "requirement_id": "SEC-03",
+  "then": "同一ソースhashと固定検査器による結果を管理側で確定し、改変・再送・古い結果を拒否",
+  "issue_ids": [
+   "E40-05",
+   "E36-03",
+   "E40-04",
+   "E40-07",
+   "E23-02",
+   "E23-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SEC-04-AT",
+  "requirement_id": "SEC-04",
+  "then": "Cookie、CSRF、WebSocket、ポート横取り、別テナントの負例を拒否",
+  "issue_ids": [
+   "E02-06",
+   "E40-03",
+   "E40-08",
+   "E05-G05",
+   "E19-01",
+   "E19-04",
+   "E23-02",
+   "E20-07"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "PER-01-AT",
+  "requirement_id": "PER-01",
+  "then": "ソース・DB・ローカルR2・許可成果物を同一manifestで復元し、秘密を除外",
+  "issue_ids": [
+   "E26-05",
+   "E41-01",
+   "E41-02",
+   "E31-03",
+   "E08-04"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "REL-01-AT",
+  "requirement_id": "REL-01",
+  "then": "未達の必須要件がある状態で外部ユーザーへ公開できない",
+  "issue_ids": [
+   "E44-03",
+   "E44-04",
+   "E44-05",
+   "E44-06",
+   "E44-02",
+   "E23-01",
+   "E23-02",
+   "E23-03",
+   "E44-07"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "PLAN-01-AT",
+  "requirement_id": "PLAN-01",
+  "then": "全要求の割当、DAG、優先度・段階、受入条件を検査し不正計画を拒否",
+  "issue_ids": [
+   "E03-02",
+   "E44-01",
+   "E44-07"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "CLI-01-AT",
+  "requirement_id": "CLI-01",
+  "then": "read-only inspect、revision照合、dirty保護、障害注入後の整合復旧を検証",
+  "issue_ids": [
+   "E32-12",
+   "E32-03",
+   "E32-08",
+   "E32-09",
+   "E34-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "ARC-05-AT",
+  "requirement_id": "ARC-05",
+  "then": "固定VideoQの調査と2構成の比較fixtureで採否を決定しCLI・解析・検査に同じ規則を適用",
+  "issue_ids": [
+   "E10-01"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-08-AT",
+  "requirement_id": "AN-08",
+  "then": "同revisionの実import・契約・参照から関連を辿り、曖昧な関係を表示しない",
+  "issue_ids": [
+   "E16-03",
+   "E42-01"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "AN-09-AT",
+  "requirement_id": "AN-09",
+  "then": "解析失敗、古い結果、変更中の競合で合格を偽装しない",
+  "issue_ids": [
+   "E17-01",
+   "E17-02",
+   "E42-01"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DS-05-AT",
+  "requirement_id": "DS-05",
+  "then": "生成アプリ単独build、管理API依存なし、テーマとCSS分離を検査",
+  "issue_ids": [
+   "E39-02",
+   "E39-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "UX-06-AT",
+  "requirement_id": "UX-06",
+  "then": "初見利用者がGoogle/Claude認証、許可内容、再試行を理解できるユーザー試験",
+  "issue_ids": [
+   "E42-02",
+   "E18-05",
+   "E42-03",
+   "E42-04",
+   "E42-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "SHARE-01-AT",
+  "requirement_id": "SHARE-01",
+  "then": "期限切れ・失効・別project・管理経路へのアクセス拒否、共有先でアプリのみ動作",
+  "issue_ids": [
+   "E43-01",
+   "E43-02",
+   "E43-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "OPS-03-AT",
+  "requirement_id": "OPS-03",
+  "then": "個別/global予約、実測上限、停止・削除・失効・孤児清掃の負例試験",
+  "issue_ids": [
+   "E41-04",
+   "E22-01",
+   "E22-02"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "OPS-04-AT",
+  "requirement_id": "OPS-04",
+  "then": "セッション失効、削除job、保持例外と監査、再作成時の旧データ非公開",
+  "issue_ids": [
+   "E01-06",
+   "E41-03",
+   "E41-04",
+   "E01-09"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "PY-01-AT",
+  "requirement_id": "PY-01",
+  "then": "同期上限と非同期jobの契約を検証、Pythonに業務DB権限を付与しない",
+  "issue_ids": [
+   "E11-03"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "FE-05-AT",
+  "requirement_id": "FE-05",
+  "then": "互換fixtureとlockfile、更新時の明示承認、脆弱版の停止手順を検証",
+  "issue_ids": [
+   "E03-04",
+   "E38-07",
+   "E39-08"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "DB-14-AT",
+  "requirement_id": "DB-14",
+  "then": "危険・不明な変更では差分・対象・復元点を示し承認なしに管理経路で適用しない",
+  "issue_ids": [
+   "E28-02",
+   "E42-02",
+   "E42-05"
+  ],
+  "status": "not_run"
+ },
+ {
+  "id": "E01-01-AT01",
+  "given": "台帳が存在しない状態",
+  "when": "一次資料を取得して台帳を作成する",
+  "then": "上記5分類の全項目に原文引用・URL・取得日・状態が記録され、URLが取得日時点で到達可能である",
+  "status": "not_run",
+  "issue_id": "E01-01"
+ },
+ {
+  "id": "E01-01-AT02",
+  "given": "台帳にグレーまたは未確認の項目が1件以上ある",
+  "when": "planning/release-gates.json のG-R4条件を確認する",
+  "then": "該当項目が未解決の間は外部提供がNo-Goとなる条件として docs/legal/no-go-conditions.md に列挙されている",
+  "status": "not_run",
+  "issue_id": "E01-01"
+ },
+ {
+  "id": "E01-01-AT03",
+  "given": "18歳未満の参加者を含む利用シナリオ",
+  "when": "台帳の年齢条件を適用する",
+  "then": "本人アカウント方式を提供できない旨と代替手段（既存ツールの利用）が明記されている",
+  "status": "not_run",
+  "issue_id": "E01-01"
+ },
+ {
+  "id": "E01-02-AT01",
+  "given": "台帳が存在しない状態",
+  "when": "各資産の固定commitでLICENSE等を確認して台帳を作成する",
+  "then": "対象全資産に固定commit／版・ライセンス・再配布条件・必要表示・除外物が記録されている",
+  "status": "not_run",
+  "issue_id": "E01-02"
+ },
+ {
+  "id": "E01-02-AT02",
+  "given": "VideoQのライセンスが商用利用・sublicenseを許さない",
+  "when": "台帳の再配布可否を判定する",
+  "then": "VideoQ由来コードの複製が「権利者の判断が必要（E01-03）」として記録され、判断前に複製を行うIssueがblockedである",
+  "status": "not_run",
+  "issue_id": "E01-02"
+ },
+ {
+  "id": "E01-02-AT03",
+  "given": "engineering-video-skillsを skills/ 配下のみコピーする配布案",
+  "when": "必要表示を照合する",
+  "then": "LICENSEの同梱が必須である旨が記録されている",
+  "status": "not_run",
+  "issue_id": "E01-02"
+ },
+ {
+  "id": "E01-03-AT01",
+  "given": "E01-02のライセンス台帳が完了している",
+  "when": "人間がVideoQ由来コードの利用条件と生成物へのライセンス適用範囲を決定する",
+  "then": "ADR-049がacceptedとなり、承認者・承認日・許諾根拠、およびKataStudioのライセンス（PolyForm Noncommercial 1.0.0、2026-12-09決定）が記録されている",
+  "status": "not_run",
+  "issue_id": "E01-03"
+ },
+ {
+  "id": "E01-03-AT02",
+  "given": "配布物（テンプレート・CLI・モジュール）",
+  "when": "ライセンス表示を確認する",
+  "then": "LICENSEまたはそのURLとRequired Notice行が同梱される方針が記録されている",
+  "status": "not_run",
+  "issue_id": "E01-03"
+ },
+ {
+  "id": "E01-03-AT03",
+  "given": "ADR-049が「構造のみ参照」である",
+  "when": "E09-02のScopeを確認する",
+  "then": "VideoQソースの複製を行わず新規実装する旨に更新されている",
+  "status": "not_run",
+  "issue_id": "E01-03"
+ },
+ {
+  "id": "E01-03-AT04",
+  "given": "ADR-049が未承認である",
+  "when": "E09-02・E38-02の状態を確認する",
+  "then": "両Issueがblockedのままである",
+  "status": "not_run",
+  "issue_id": "E01-03"
+ },
+ {
+  "id": "E01-04-AT01",
+  "given": "E01-01の台帳にグレー項目がある",
+  "when": "照会文を作成して送付する",
+  "then": "全グレー項目に対応する質問が照会文に含まれ、送付日が記録されている",
+  "status": "not_run",
+  "issue_id": "E01-04"
+ },
+ {
+  "id": "E01-04-AT02",
+  "given": "Anthropicから回答を得た、または送付時に人間が定めた期限までに回答が得られなかった",
+  "when": "ADR-001を更新する",
+  "then": "提供可否・条件・No-Go時の代替案が記録され、人間の承認者と承認日がある",
+  "status": "not_run",
+  "issue_id": "E01-04"
+ },
+ {
+  "id": "E01-04-AT03",
+  "given": "ADR-001が未承認または不可である",
+  "when": "E44-02（公開判定）の状態を確認する",
+  "then": "外部提供がNo-Goのままである",
+  "status": "not_run",
+  "issue_id": "E01-04"
+ },
+ {
+  "id": "E01-05-AT01",
+  "given": "名称の利用可能性が未確認の状態",
+  "when": "各レジストリを確認する",
+  "then": "bin名・npm scope・GitHub owner・商標の4項目それぞれに確認方法・結果・取得日が記録されている",
+  "status": "not_run",
+  "issue_id": "E01-05"
+ },
+ {
+  "id": "E01-05-AT02",
+  "given": "bin名 `kata` に先行利用がある",
+  "when": "ADR-051を作成する",
+  "then": "選択肢と推奨が記録され、ユーザーの承認なしに名称が変更されていない",
+  "status": "not_run",
+  "issue_id": "E01-05"
+ },
+ {
+  "id": "E01-06-AT01",
+  "given": "文書ドラフトが完成している",
+  "when": "人間がレビューする",
+  "then": "承認者・承認日が記録され、保持期間がOPS-04の実装値（E41-04）と一致している",
+  "status": "not_run",
+  "issue_id": "E01-06"
+ },
+ {
+  "id": "E01-06-AT02",
+  "given": "年齢条件を満たさない利用者",
+  "when": "オンボーディング文言を確認する",
+  "then": "本人アカウントでのClaude利用を促さず代替手段を案内している",
+  "status": "not_run",
+  "issue_id": "E01-06"
+ },
+ {
+  "id": "E02-01-AT01",
+  "given": "固定版SDKで検証環境をデプロイ済み",
+  "when": "xterm.jsクライアントからPTYへ接続し公式Claude Codeを起動する",
+  "then": "TUIが表示され、入力・resize・Ctrl-Cが反映され、ログインURLのコピーとコードの貼り付け操作が可能である（実ログインは行わない）",
+  "status": "not_run",
+  "issue_id": "E02-01"
+ },
+ {
+  "id": "E02-01-AT02",
+  "given": "PTY接続中にWSを切断する",
+  "when": "再接続する",
+  "then": "同じ端末セッションへ復帰できるか、できない場合はその制約が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-01"
+ },
+ {
+  "id": "E02-01-AT03",
+  "given": "日本語IMEで全角文字を入力する",
+  "when": "端末へ送信する",
+  "then": "文字化け・重複なく入力される、または不具合の再現手順が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-01"
+ },
+ {
+  "id": "E02-01-AT04",
+  "given": "Spike完了時",
+  "when": "作成リソースを確認する",
+  "then": "検証用リソースが停止・削除され、発生費用の概算が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-01"
+ },
+ {
+  "id": "E02-02-AT01",
+  "given": "code-serverを `--auth none --disable-proxy` で起動済み",
+  "when": "別originのiframeから開く",
+  "then": "エディタが表示されファイル編集が保存される、または動作しないブラウザと原因が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-02"
+ },
+ {
+  "id": "E02-02-AT02",
+  "given": "PTY側でファイルを変更する",
+  "when": "IDEで同ファイルを開く",
+  "then": "変更が反映されている（逆方向も同様）",
+  "status": "not_run",
+  "issue_id": "E02-02"
+ },
+ {
+  "id": "E02-02-AT03",
+  "given": "`/proxy/3000` へアクセスする",
+  "when": "gateway経由でリクエストする",
+  "then": "404または拒否となる",
+  "status": "not_run",
+  "issue_id": "E02-02"
+ },
+ {
+  "id": "E02-03-AT01",
+  "given": "Sandbox内でViteとHonoを起動済み",
+  "when": "別originのPreview URLを開きソースを編集する",
+  "then": "HMRで画面が更新され、APIアクセスが成功する",
+  "status": "not_run",
+  "issue_id": "E02-03"
+ },
+ {
+  "id": "E02-03-AT02",
+  "given": "中継対象外のポートで任意サーバを起動する",
+  "when": "Preview URL経由でそのポートを指定する",
+  "then": "中継されず拒否される",
+  "status": "not_run",
+  "issue_id": "E02-03"
+ },
+ {
+  "id": "E02-03-AT03",
+  "given": "正規のdevサーバを停止し、別プロセスが同じポートをlistenする",
+  "when": "Preview URLへアクセスする",
+  "then": "照合により拒否される、または照合不能である事実と代替策が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-03"
+ },
+ {
+  "id": "E02-04-AT01",
+  "given": "稼働中のコンテナにworkspaceデータ（500MiB）がある",
+  "when": "プラットフォーム停止または明示停止を行う",
+  "then": "停止までの猶予時間と、その間に完了できた保存量が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-04"
+ },
+ {
+  "id": "E02-04-AT02",
+  "given": "端末WSを接続したまま無操作で放置する",
+  "when": "設計上のidle時間を経過させる",
+  "then": "プラットフォームが停止しない事実と、管理側で検知可能な信号が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-04"
+ },
+ {
+  "id": "E02-04-AT03",
+  "given": "起動・停止・再開を同一キーで2回ずつ要求する",
+  "when": "結果を比較する",
+  "then": "冪等性の有無と所要時間が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-04"
+ },
+ {
+  "id": "E02-05-AT01",
+  "given": "E02-01〜04のSpike報告が揃っている",
+  "when": "ADR-002を作成する",
+  "then": "自作範囲・beta依存・コスト見込み・設計書との差分が記録され、人間の承認者と承認日がある",
+  "status": "not_run",
+  "issue_id": "E02-05"
+ },
+ {
+  "id": "E02-05-AT02",
+  "given": "Spikeのいずれかが不成立である",
+  "when": "ADR-002を作成する",
+  "then": "代替基盤または機能縮退の案が記録され、影響を受ける後続Issueがblockedのままである",
+  "status": "not_run",
+  "issue_id": "E02-05"
+ },
+ {
+  "id": "E02-06-AT01",
+  "given": "ドメインが未確保の状態",
+  "when": "人間が取得・割当を行う",
+  "then": "3つの別registrable domainとワイルドカードDNSが有効で、構成が記録されている",
+  "status": "not_run",
+  "issue_id": "E02-06"
+ },
+ {
+  "id": "E02-06-AT02",
+  "given": "記録された構成",
+  "when": "内容を検査する",
+  "then": "APIトークン・秘密鍵が含まれていない",
+  "status": "not_run",
+  "issue_id": "E02-06"
+ },
+ {
+  "id": "E03-01-AT01",
+  "given": "新規clone",
+  "when": "`npm ci && npm run typecheck && npm run lint && npm test && npm run build` を実行する",
+  "then": "全コマンドが終了コード0で完了する",
+  "status": "not_run",
+  "issue_id": "E03-01"
+ },
+ {
+  "id": "E03-01-AT02",
+  "given": "PRに型エラーを含む変更",
+  "when": "CIを実行する",
+  "then": "typecheckジョブが失敗しmergeがブロックされる",
+  "status": "not_run",
+  "issue_id": "E03-01"
+ },
+ {
+  "id": "E03-01-AT03",
+  "given": "利用者向け文字列に公開コマンドとしての `studio add` を含むファイル",
+  "when": "CIの命名検査を実行する",
+  "then": "検査が失敗し該当箇所を報告する",
+  "status": "not_run",
+  "issue_id": "E03-01"
+ },
+ {
+  "id": "E03-02-AT01",
+  "given": "規約文書が存在する",
+  "when": "status:ready のIssueを1件選び手順どおりに進める",
+  "then": "worktree作成からPR作成までの各手順がコマンド例つきで記載されており迷う箇所がない",
+  "status": "not_run",
+  "issue_id": "E03-02"
+ },
+ {
+  "id": "E03-02-AT02",
+  "given": "execution:exclusive のIssueが2件Readyである",
+  "when": "規約を参照する",
+  "then": "同時に実装しない条件と直列mergeの順序の決め方が記載されている",
+  "status": "not_run",
+  "issue_id": "E03-02"
+ },
+ {
+  "id": "E03-03-AT01",
+  "given": "テスト環境の構成定義がある",
+  "when": "承認つきworkflowでデプロイする",
+  "then": "Workers・DO・D1・R2がテスト用名前空間に作成され、本番名のリソースが作成されない",
+  "status": "not_run",
+  "issue_id": "E03-03"
+ },
+ {
+  "id": "E03-03-AT02",
+  "given": "fork由来のPR",
+  "when": "CIを実行する",
+  "then": "デプロイ用secretにアクセスできない",
+  "status": "not_run",
+  "issue_id": "E03-03"
+ },
+ {
+  "id": "E03-03-AT03",
+  "given": "費用が通知閾値を超えた想定",
+  "when": "手順書に従う",
+  "then": "全テスト用コンテナを停止する手順が10分以内に実行できる",
+  "status": "not_run",
+  "issue_id": "E03-03"
+ },
+ {
+  "id": "E03-04-AT01",
+  "given": "lockfileのresolved URLが公式registry以外を指す変更",
+  "when": "CIを実行する",
+  "then": "検査が失敗し該当パッケージを報告する",
+  "status": "not_run",
+  "issue_id": "E03-04"
+ },
+ {
+  "id": "E03-04-AT02",
+  "given": "postinstallを持つ未許可パッケージの追加",
+  "when": "`npm ci` を実行する",
+  "then": "scriptが実行されず、許可リスト外である旨が報告される",
+  "status": "not_run",
+  "issue_id": "E03-04"
+ },
+ {
+  "id": "E03-04-AT03",
+  "given": "既知のCritical脆弱性を持つ版へ固定した依存",
+  "when": "脆弱性スキャンを実行する",
+  "then": "ジョブが失敗する",
+  "status": "not_run",
+  "issue_id": "E03-04"
+ },
+ {
+  "id": "E03-04-AT04",
+  "given": "Anthropic SDKまたはAgent SDKを依存に追加した変更、およびClaudeのOAuthエンドポイントを参照するコード",
+  "when": "CIを実行する",
+  "then": "検査が失敗し該当箇所を報告する",
+  "status": "not_run",
+  "issue_id": "E03-04"
+ },
+ {
+  "id": "E40-01-AT01",
+  "given": "模擬資格情報を配置し公式Bashサンドボックスとmanaged settingsを有効化した環境",
+  "when": "起動元×資産の行列の全マスで読取・改竄・持出しを試行する",
+  "then": "全マスについて 拒否／成功（＝不成立） が証跡つきで記録されている",
+  "status": "not_run",
+  "issue_id": "E40-01"
+ },
+ {
+  "id": "E40-01-AT02",
+  "given": "サンドボックス外で動く経路（Hook等）を利用者が編集できる設定",
+  "when": "その経路から模擬資格情報を読む",
+  "then": "読取可否と、managed settingsで封じられるかが記録されている",
+  "status": "not_run",
+  "issue_id": "E40-01"
+ },
+ {
+  "id": "E40-01-AT03",
+  "given": "全経路の結果が揃っている",
+  "when": "結論を作成する",
+  "then": "成立する構成と残余リスク、または不成立（外部提供No-Go）が明記されている",
+  "status": "not_run",
+  "issue_id": "E40-01"
+ },
+ {
+  "id": "E40-02-AT01",
+  "given": "ローカル環境（Sandbox外）で運営者本人が操作するClaude Code",
+  "when": "認証方式別に宛先メタデータを観測する",
+  "then": "方式ごとの必要通信先が台帳に記録され、観測がTLS復号を伴っていない",
+  "status": "not_run",
+  "issue_id": "E40-02"
+ },
+ {
+  "id": "E40-02-AT02",
+  "given": "egress構成の各候補",
+  "when": "許可先と負例9種へ通信する",
+  "then": "候補ごとに許可・拒否・TLS終端の有無が実測値で記録されている",
+  "status": "not_run",
+  "issue_id": "E40-02"
+ },
+ {
+  "id": "E40-02-AT03",
+  "given": "全候補の結果",
+  "when": "結論を作成する",
+  "then": "「復号なしで原則denyが成立する構成」の有無が明記され、無い場合はNo-Goまたは人間判断事項として記録されている",
+  "status": "not_run",
+  "issue_id": "E40-02"
+ },
+ {
+  "id": "E40-03-AT01",
+  "given": "3つの別siteに配置した検証環境",
+  "when": "Preview内のスクリプトから管理APIへcredentials付きfetchを行う",
+  "then": "管理Cookieが送信されず操作が拒否される",
+  "status": "not_run",
+  "issue_id": "E40-03"
+ },
+ {
+  "id": "E40-03-AT02",
+  "given": "使用済み・期限切れ・別project・別kindの接続チケット",
+  "when": "IDE/Preview/PTYへ接続する",
+  "then": "すべて拒否される",
+  "status": "not_run",
+  "issue_id": "E40-03"
+ },
+ {
+  "id": "E40-03-AT03",
+  "given": "第三者Cookieをブロックする設定のSafari",
+  "when": "IDE iframeを開く",
+  "then": "Partitioned Cookie方式で認証が成立する、または不成立のブラウザと代替策が記録されている",
+  "status": "not_run",
+  "issue_id": "E40-03"
+ },
+ {
+  "id": "E40-03-AT04",
+  "given": "正規devサーバ停止後に別プロセスが同ポートをlistenする",
+  "when": "Preview URLを開く",
+  "then": "拒否される、または対策不能である事実が記録されている",
+  "status": "not_run",
+  "issue_id": "E40-03"
+ },
+ {
+  "id": "E40-05-AT01",
+  "given": "改変した検査設定を含むソースsnapshot",
+  "when": "検証jobを実行する",
+  "then": "管理側固定の検査ルールが適用され、snapshot内の設定が結果に影響しない",
+  "status": "not_run",
+  "issue_id": "E40-05"
+ },
+ {
+  "id": "E40-05-AT02",
+  "given": "runnerが偽の合格JSONをstdoutへ出力する",
+  "when": "管理側が結果を確定する",
+  "then": "偽の結果が採用されない",
+  "status": "not_run",
+  "issue_id": "E40-05"
+ },
+ {
+  "id": "E40-05-AT03",
+  "given": "検証環境内のコード",
+  "when": "管理API・他workspaceへ接続を試みる",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E40-05"
+ },
+ {
+  "id": "E40-06-AT01",
+  "given": "E40-01・E40-02の結論とE01-04の判断が揃っている",
+  "when": "人間がADR-033/034を決定する",
+  "then": "構成・保護されない経路・残余リスク・承認者・承認日が記録されている",
+  "status": "not_run",
+  "issue_id": "E40-06"
+ },
+ {
+  "id": "E40-06-AT02",
+  "given": "Spikeの結論が不成立である",
+  "when": "ADRを決定する",
+  "then": "外部提供No-Goまたは代替構成への切替が記録され、該当する後続Issueの計画が更新されている",
+  "status": "not_run",
+  "issue_id": "E40-06"
+ },
+ {
+  "id": "E40-08-AT01",
+  "given": "脅威モデルが存在しない状態",
+  "when": "境界ごとにSTRIDEを適用する",
+  "then": "各境界に脅威・対策Issue・検証Issueが対応付けられ、未対策の脅威が明示されている",
+  "status": "not_run",
+  "issue_id": "E40-08"
+ },
+ {
+  "id": "E40-08-AT02",
+  "given": "対応表の各Issue ID",
+  "when": "planning/issues.json と照合する",
+  "then": "全IDが実在する",
+  "status": "not_run",
+  "issue_id": "E40-08"
+ },
+ {
+  "id": "E44-01-AT01",
+  "given": "循環依存を含むよう改変した planning/issues.json",
+  "when": "CIでvalidatorを実行する",
+  "then": "終了コード1で失敗し循環に含まれるIssue IDを報告する",
+  "status": "not_run",
+  "issue_id": "E44-01"
+ },
+ {
+  "id": "E44-01-AT02",
+  "given": "依存Issueが全てCloseされた status:blocked のIssue",
+  "when": "同期workflowが実行される",
+  "then": "ラベルが status:ready（または needs-decision）に更新される",
+  "status": "not_run",
+  "issue_id": "E44-01"
+ },
+ {
+  "id": "E44-01-AT03",
+  "given": "手動で本文を書き換えた plan:managed のIssue",
+  "when": "`--verify` を実行する",
+  "then": "乖離が検出されIssue IDが報告される",
+  "status": "not_run",
+  "issue_id": "E44-01"
+ },
+ {
+  "id": "E44-01-AT04",
+  "given": "outcome:no-go で閉じられたSpikeに依存する status:blocked のIssue",
+  "when": "同期workflowが実行される",
+  "then": "status:blocked のままであり、readyにならない",
+  "status": "not_run",
+  "issue_id": "E44-01"
+ },
+ {
+  "id": "E44-03-AT01",
+  "given": "R0の全Sub-issueがCloseされている",
+  "when": "判定資料を作成し人間が判定する",
+  "then": "各前提の結論・影響・承認者・日付が記録されている",
+  "status": "not_run",
+  "issue_id": "E44-03"
+ },
+ {
+  "id": "E44-03-AT02",
+  "given": "SEC-01またはSEC-02が不成立である",
+  "when": "判定を行う",
+  "then": "外部提供No-Goが明記され、第三者のClaude資格情報を扱う作業が開始されない",
+  "status": "not_run",
+  "issue_id": "E44-03"
+ },
+ {
+  "id": "E44-04-AT01",
+  "given": "R1の全P0 Sub-issueがCloseされている",
+  "when": "判定資料を作成する",
+  "then": "再現コマンド・結果・未達事項・承認者・日付が記録されている",
+  "status": "not_run",
+  "issue_id": "E44-04"
+ },
+ {
+  "id": "E44-04-AT02",
+  "given": "再現コマンドのいずれかが失敗する",
+  "when": "判定を行う",
+  "then": "不合格として該当Issueを再オープンする",
+  "status": "not_run",
+  "issue_id": "E44-04"
+ },
+ {
+  "id": "E44-05-AT01",
+  "given": "R2の全P0 Sub-issueがCloseされている",
+  "when": "内部E2Eを実行し判定資料を作成する",
+  "then": "各ステップの結果・証跡・未達事項・承認者・日付が記録されている",
+  "status": "not_run",
+  "issue_id": "E44-05"
+ },
+ {
+  "id": "E44-05-AT02",
+  "given": "実行境界の負例に1件でも成功（＝防御失敗）がある",
+  "when": "判定を行う",
+  "then": "不合格とし該当Issueを再オープンする",
+  "status": "not_run",
+  "issue_id": "E44-05"
+ },
+ {
+  "id": "E44-06-AT01",
+  "given": "R3の全P0 Sub-issueがCloseされている",
+  "when": "判定資料を作成する",
+  "then": "受入結果・到達段階・提供上限・承認者・日付が記録されている",
+  "status": "not_run",
+  "issue_id": "E44-06"
+ },
+ {
+  "id": "E44-06-AT02",
+  "given": "30人段階が未達である",
+  "when": "判定を行う",
+  "then": "到達済み段階が提供上限として記録されている",
+  "status": "not_run",
+  "issue_id": "E44-06"
+ },
+ {
+  "id": "E44-02-AT01",
+  "given": "G-R4の全条件が充足している",
+  "when": "人間が判定する",
+  "then": "release digest・提供上限・runbook・承認者・日付が記録されている",
+  "status": "not_run",
+  "issue_id": "E44-02"
+ },
+ {
+  "id": "E44-02-AT02",
+  "given": "P0受入試験に not_run／unknown／fail が1件でもある",
+  "when": "判定を行う",
+  "then": "No-Goとなり外部提供が行われない",
+  "status": "not_run",
+  "issue_id": "E44-02"
+ },
+ {
+  "id": "E44-02-AT03",
+  "given": "規約台帳の再確認で条件が変わっている",
+  "when": "判定を行う",
+  "then": "変更の影響が評価されるまでNo-Goとなる",
+  "status": "not_run",
+  "issue_id": "E44-02"
+ },
+ {
+  "id": "E09-01-AT01",
+  "given": "固定commitのVideoQ",
+  "when": "全トップレベルパッケージと依存を分類する",
+  "then": "未分類のパッケージ・依存が0件で、各行に分類と理由がある",
+  "status": "not_run",
+  "issue_id": "E09-01"
+ },
+ {
+  "id": "E09-01-AT02",
+  "given": "分類表のexcluded項目",
+  "when": "動画・RAG固有の依存名で検索する",
+  "then": "LangChain系・OpenAI・mediabunny・pg等がcoreに含まれていない",
+  "status": "not_run",
+  "issue_id": "E09-01"
+ },
+ {
+  "id": "E09-01-AT03",
+  "given": "宣言版と解決版",
+  "when": "lockfileと照合する",
+  "then": "差異が全件列挙されている",
+  "status": "not_run",
+  "issue_id": "E09-01"
+ },
+ {
+  "id": "E09-03-AT01",
+  "given": "抽出した最小コンテキスト",
+  "when": "clean installしてtypecheck・testを実行する",
+  "then": "VideoQ本体なしで成功する",
+  "status": "not_run",
+  "issue_id": "E09-03"
+ },
+ {
+  "id": "E09-03-AT02",
+  "given": "対象Repositoryの `sql` タグ箇所",
+  "when": "分類する",
+  "then": "置換可能／式として必要／置換困難の件数と代表例が記録されている",
+  "status": "not_run",
+  "issue_id": "E09-03"
+ },
+ {
+  "id": "E09-03-AT03",
+  "given": "workerd上のD1",
+  "when": "batchによる複数文更新を途中失敗させる",
+  "then": "全体がロールバックされることが確認されている、または挙動が記録されている",
+  "status": "not_run",
+  "issue_id": "E09-03"
+ },
+ {
+  "id": "E09-02-AT01",
+  "given": "抽出後のstarter",
+  "when": "VideoQリポジトリが存在しない環境でclean install・typecheck・test・buildを実行する",
+  "then": "全て成功する",
+  "status": "not_run",
+  "issue_id": "E09-02"
+ },
+ {
+  "id": "E09-02-AT02",
+  "given": "抽出物全体",
+  "when": "除外依存名（langchain、openai、mediabunny、pg、whisper）とデジタル庁DS由来パスを検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E09-02"
+ },
+ {
+  "id": "E09-02-AT03",
+  "given": "healthと最小の型付きprocedure",
+  "when": "workerd上で呼び出す",
+  "then": "成功し、入力不正は400相当のエラーになる",
+  "status": "not_run",
+  "issue_id": "E09-02"
+ },
+ {
+  "id": "E09-04-AT01",
+  "given": "starterを空ディレクトリへコピーした状態",
+  "when": "`npm ci && npm run dev` を実行する",
+  "then": "ウェルカム画面と health が応答する",
+  "status": "not_run",
+  "issue_id": "E09-04"
+ },
+ {
+  "id": "E09-04-AT02",
+  "given": "starterのソース",
+  "when": "業務固有モデル・架空データを検索する",
+  "then": "初期schemaに例示業務テーブルが無く、seedデータが投入されない",
+  "status": "not_run",
+  "issue_id": "E09-04"
+ },
+ {
+  "id": "E09-04-AT03",
+  "given": "starter全体",
+  "when": "Studio管理APIのURL・`studio-ui`・Studio session参照を検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E09-04"
+ },
+ {
+  "id": "E10-01-AT01",
+  "given": "3案の比較fixture",
+  "when": "各評価軸で計測・観察する",
+  "then": "評価表が根拠（ファイル数、import辺数、変更時の影響ファイル数等の実測）つきで記録されている",
+  "status": "not_run",
+  "issue_id": "E10-01"
+ },
+ {
+  "id": "E10-01-AT02",
+  "given": "評価表",
+  "when": "人間が採択する",
+  "then": "ADR-041がacceptedとなり、配置規則・公開境界規則・承認者・承認日が記録されている",
+  "status": "not_run",
+  "issue_id": "E10-01"
+ },
+ {
+  "id": "E10-01-AT03",
+  "given": "採択前の状態",
+  "when": "E09-02・E10-02・E10-03の状態を確認する",
+  "then": "いずれもblockedのままである",
+  "status": "not_run",
+  "issue_id": "E10-01"
+ },
+ {
+  "id": "E10-02-AT01",
+  "given": "Domainパッケージ",
+  "when": "DB・ネットワークなしでテストを実行する",
+  "then": "業務ルールのテストが成功する",
+  "status": "not_run",
+  "issue_id": "E10-02"
+ },
+ {
+  "id": "E10-02-AT02",
+  "given": "同じuse-caseテスト",
+  "when": "インメモリPortとDrizzle Adapterを差し替えて実行する",
+  "then": "両方で同じ結果になる",
+  "status": "not_run",
+  "issue_id": "E10-02"
+ },
+ {
+  "id": "E10-02-AT03",
+  "given": "Domainから drizzle-orm または hono をimportする変更",
+  "when": "typecheckとESLintのimport制限（暫定の検査。規則解析器による検査はE16-01で追加）を実行する",
+  "then": "失敗する",
+  "status": "not_run",
+  "issue_id": "E10-02"
+ },
+ {
+  "id": "E10-03-AT01",
+  "given": "規則スキーマ",
+  "when": "正しい rules.json と、未知レイヤー・期限なし例外・重複IDを含む不正な rules.json を検証する",
+  "then": "正例は合格、負例3種はそれぞれ理由つきで拒否される",
+  "status": "not_run",
+  "issue_id": "E10-03"
+ },
+ {
+  "id": "E10-03-AT02",
+  "given": "期限切れの例外を含む rules.json",
+  "when": "検証する",
+  "then": "不合格となる",
+  "status": "not_run",
+  "issue_id": "E10-03"
+ },
+ {
+  "id": "E10-03-AT03",
+  "given": "テンプレート規約文書",
+  "when": "starterの実装と照合する",
+  "then": "規約に反する箇所が無い",
+  "status": "not_run",
+  "issue_id": "E10-03"
+ },
+ {
+  "id": "E10-04-AT01",
+  "given": "宣言方式の比較",
+  "when": "予約fixtureに各方式を適用する",
+  "then": "方式ごとの抽出可能な要素と誤検出例が記録されている",
+  "status": "not_run",
+  "issue_id": "E10-04"
+ },
+ {
+  "id": "E10-04-AT02",
+  "given": "比較結果",
+  "when": "人間が決定する",
+  "then": "ADR-007がacceptedとなり、規約とKoyuki採否・承認者・承認日が記録されている",
+  "status": "not_run",
+  "issue_id": "E10-04"
+ },
+ {
+  "id": "E11-01-AT01",
+  "given": "Pythonテンプレート",
+  "when": "`uv sync --frozen && uv run pytest` を実行する",
+  "then": "成功する",
+  "status": "not_run",
+  "issue_id": "E11-01"
+ },
+ {
+  "id": "E11-01-AT02",
+  "given": "endpointの入出力モデルを変更しopenapi.jsonを再生成しない変更",
+  "when": "CIを実行する",
+  "then": "不一致検査が失敗する",
+  "status": "not_run",
+  "issue_id": "E11-01"
+ },
+ {
+  "id": "E11-01-AT03",
+  "given": "テンプレートの依存とimport",
+  "when": "DB関連パッケージを検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E11-01"
+ },
+ {
+  "id": "E11-02-AT01",
+  "given": "PythonサービスとTS APIを起動した状態",
+  "when": "計算use-caseを実行する",
+  "then": "結果がZod検証を通過しDrizzle経由でD1に保存される",
+  "status": "not_run",
+  "issue_id": "E11-02"
+ },
+ {
+  "id": "E11-02-AT02",
+  "given": "Pythonが契約外の応答を返す",
+  "when": "use-caseを実行する",
+  "then": "Zod検証で拒否され保存されない",
+  "status": "not_run",
+  "issue_id": "E11-02"
+ },
+ {
+  "id": "E11-02-AT03",
+  "given": "Pythonコンテナの環境",
+  "when": "D1 binding・DB接続情報を検索する",
+  "then": "存在しない",
+  "status": "not_run",
+  "issue_id": "E11-02"
+ },
+ {
+  "id": "E11-03-AT01",
+  "given": "30秒を超える計算",
+  "when": "同期endpointを呼ぶ",
+  "then": "タイムアウトの定義済みエラーが返り、TS側に部分結果が保存されない",
+  "status": "not_run",
+  "issue_id": "E11-03"
+ },
+ {
+  "id": "E11-03-AT02",
+  "given": "同じidempotencyKeyでjob作成を2回要求する",
+  "when": "結果を比較する",
+  "then": "同一jobIdが返り重複実行されない",
+  "status": "not_run",
+  "issue_id": "E11-03"
+ },
+ {
+  "id": "E11-03-AT03",
+  "given": "実行中のjob",
+  "when": "取消を要求する",
+  "then": "状態がcancelledとなり結果が保存されない",
+  "status": "not_run",
+  "issue_id": "E11-03"
+ },
+ {
+  "id": "E12-01-AT01",
+  "given": "固定commit SHA",
+  "when": "同期スクリプトを実行する",
+  "then": "上流の全Skill IDがmanifestに含まれ、各ファイルのsha256が上流と一致する",
+  "status": "not_run",
+  "issue_id": "E12-01"
+ },
+ {
+  "id": "E12-01-AT02",
+  "given": "同じSHAで同期を2回実行する",
+  "when": "出力を比較する",
+  "then": "manifestと配置物がバイト単位で一致する",
+  "status": "not_run",
+  "issue_id": "E12-01"
+ },
+ {
+  "id": "E12-01-AT03",
+  "given": "配置物",
+  "when": "LICENSEの存在を確認する",
+  "then": "上流LICENSEが同梱されている",
+  "status": "not_run",
+  "issue_id": "E12-01"
+ },
+ {
+  "id": "E12-02-AT01",
+  "given": "全件を配置したプロジェクト",
+  "when": "Claude Codeを起動しSkill一覧を確認する",
+  "then": "発見件数と切り詰められたSkillの一覧が記録されている",
+  "status": "not_run",
+  "issue_id": "E12-02"
+ },
+ {
+  "id": "E12-02-AT02",
+  "given": "予算対処の各方式",
+  "when": "同じ代表タスクを実行する",
+  "then": "方式ごとの選択結果とコンテキスト消費が比較表になっている",
+  "status": "not_run",
+  "issue_id": "E12-02"
+ },
+ {
+  "id": "E12-02-AT03",
+  "given": "実測結果",
+  "when": "結論を作成する",
+  "then": "全件がファイルとして搭載されることと自動発見されることの差が定量的に記録されている",
+  "status": "not_run",
+  "issue_id": "E12-02"
+ },
+ {
+  "id": "E12-03-AT01",
+  "given": "配布集合からSkillを1件削除した状態",
+  "when": "CI検査を実行する",
+  "then": "失敗し欠落したSkill IDを報告する",
+  "status": "not_run",
+  "issue_id": "E12-03"
+ },
+ {
+  "id": "E12-03-AT02",
+  "given": "上流ファイルを1バイト改変した状態",
+  "when": "CI検査を実行する",
+  "then": "失敗し改変ファイルを報告する",
+  "status": "not_run",
+  "issue_id": "E12-03"
+ },
+ {
+  "id": "E12-03-AT03",
+  "given": "正常な配布集合",
+  "when": "CI検査を実行する",
+  "then": "成功し件数が上流と一致する旨を出力する",
+  "status": "not_run",
+  "issue_id": "E12-03"
+ },
+ {
+  "id": "E12-04-AT01",
+  "given": "固有Skill群",
+  "when": "上流Skill IDとの衝突検査を実行する",
+  "then": "完全一致の衝突が0件で、全固有Skillが規約のプレフィックスを持つ",
+  "status": "not_run",
+  "issue_id": "E12-04"
+ },
+ {
+  "id": "E12-04-AT02",
+  "given": "CLAUDE.mdテンプレート",
+  "when": "記載したnpm scriptsをstarterで実行する",
+  "then": "全scriptが実在し実行できる（kataコマンドの記載はE32-01の契約の名称に一致し、実行確認はE37-02で行う）",
+  "status": "not_run",
+  "issue_id": "E12-04"
+ },
+ {
+  "id": "E12-04-AT03",
+  "given": "利用者向け文言",
+  "when": "公開コマンドとしての `studio` を検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E12-04"
+ },
+ {
+  "id": "E12-05-AT01",
+  "given": "上流の新しいSHA",
+  "when": "差分レポートを生成する",
+  "then": "追加・削除・変更されたSkill IDとファイルが列挙される",
+  "status": "not_run",
+  "issue_id": "E12-05"
+ },
+ {
+  "id": "E12-05-AT02",
+  "given": "ローカルで改変されたSkillを持つプロジェクト",
+  "when": "更新を実行する",
+  "then": "衝突として停止し改変を上書きしない",
+  "status": "not_run",
+  "issue_id": "E12-05"
+ },
+ {
+  "id": "E12-05-AT03",
+  "given": "更新済みプロジェクト",
+  "when": "前版への復元を実行する",
+  "then": "manifestとファイルが前版と一致する",
+  "status": "not_run",
+  "issue_id": "E12-05"
+ },
+ {
+  "id": "E38-01-AT01",
+  "given": "固定commitのmanifestとlockfile",
+  "when": "全依存を分類する",
+  "then": "未分類が0件で、各依存に解決版とライセンスが記録されている",
+  "status": "not_run",
+  "issue_id": "E38-01"
+ },
+ {
+  "id": "E38-01-AT02",
+  "given": "設計書§26の前提",
+  "when": "実態と照合する",
+  "then": "差分が全件ADR-031に記録されている",
+  "status": "not_run",
+  "issue_id": "E38-01"
+ },
+ {
+  "id": "E38-02-AT01",
+  "given": "抽出したweb基盤",
+  "when": "clean install・typecheck・test・buildを実行する",
+  "then": "成功する",
+  "status": "not_run",
+  "issue_id": "E38-02"
+ },
+ {
+  "id": "E38-02-AT02",
+  "given": "CRUD fixture",
+  "when": "作成mutationを実行する",
+  "then": "一覧queryのキャッシュが更新され再取得なしで反映される",
+  "status": "not_run",
+  "issue_id": "E38-02"
+ },
+ {
+  "id": "E38-02-AT03",
+  "given": "ログインユーザーを切り替える",
+  "when": "画面を表示する",
+  "then": "前ユーザーのキャッシュが破棄されている",
+  "status": "not_run",
+  "issue_id": "E38-02"
+ },
+ {
+  "id": "E38-02-AT04",
+  "given": "抽出物",
+  "when": "旧UI由来パスとRadix・cva・tailwind-mergeの直接importを検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E38-02"
+ },
+ {
+  "id": "E38-03-AT01",
+  "given": "starter",
+  "when": "CIでclean installからtypecheck・lint・test・build・Storybook buildを実行する",
+  "then": "全て成功し実行ログが保存される",
+  "status": "not_run",
+  "issue_id": "E38-03"
+ },
+ {
+  "id": "E38-03-AT02",
+  "given": "lockfile",
+  "when": "解決版をADR-031の固定版契約と照合する",
+  "then": "一致する",
+  "status": "not_run",
+  "issue_id": "E38-03"
+ },
+ {
+  "id": "E38-06-AT01",
+  "given": "starterのCRUD fixture",
+  "when": "Playwright E2Eを実行する",
+  "then": "作成から削除までのシナリオが成功しtraceが保存される",
+  "status": "not_run",
+  "issue_id": "E38-06"
+ },
+ {
+  "id": "E38-06-AT02",
+  "given": "MSWハンドラ",
+  "when": "componentテストでAPIエラーを返す",
+  "then": "エラー表示のテストが成功する",
+  "status": "not_run",
+  "issue_id": "E38-06"
+ },
+ {
+  "id": "E38-04-AT01",
+  "given": "許可リストに無い依存を追加したpackage.json",
+  "when": "検査を実行する",
+  "then": "失敗し該当依存を報告する",
+  "status": "not_run",
+  "issue_id": "E38-04"
+ },
+ {
+  "id": "E38-04-AT02",
+  "given": "理由・期限つきの例外に登録した依存",
+  "when": "検査を実行する",
+  "then": "成功する",
+  "status": "not_run",
+  "issue_id": "E38-04"
+ },
+ {
+  "id": "E38-04-AT03",
+  "given": "期限切れの例外",
+  "when": "検査を実行する",
+  "then": "失敗する",
+  "status": "not_run",
+  "issue_id": "E38-04"
+ },
+ {
+  "id": "E38-07-AT01",
+  "given": "1依存のpatch更新",
+  "when": "手順どおりに実施する",
+  "then": "互換fixtureが成功し、更新記録が残る",
+  "status": "not_run",
+  "issue_id": "E38-07"
+ },
+ {
+  "id": "E38-07-AT02",
+  "given": "架空の脆弱版指定",
+  "when": "停止手順を実施する",
+  "then": "新規配布対象から当該版が外れる手順が実行できる",
+  "status": "not_run",
+  "issue_id": "E38-07"
+ },
+ {
+  "id": "E38-05-AT01",
+  "given": "新規プロジェクト",
+  "when": "全品質コマンドを実行する",
+  "then": "全て成功し実行ログが保存される",
+  "status": "not_run",
+  "issue_id": "E38-05"
+ },
+ {
+  "id": "E38-05-AT02",
+  "given": "export先の別clone",
+  "when": "同じコマンドを実行する",
+  "then": "新規プロジェクトと同じ結果になる",
+  "status": "not_run",
+  "issue_id": "E38-05"
+ },
+ {
+  "id": "E38-05-AT03",
+  "given": "証跡",
+  "when": "FE-01〜05の受入条件と照合する",
+  "then": "各要求に対応する証跡があり、未達は明記されている",
+  "status": "not_run",
+  "issue_id": "E38-05"
+ },
+ {
+  "id": "E39-01-AT01",
+  "given": "npm registryと固定commit",
+  "when": "版・peer・ライセンス・CLIコマンドを確認する",
+  "then": "ADR-032に固定版と確認コマンド・取得日が記録されている",
+  "status": "not_run",
+  "issue_id": "E39-01"
+ },
+ {
+  "id": "E39-01-AT02",
+  "given": "starter-uiの配布方針",
+  "when": "`stylex.create` を含むソースの扱いを確認する",
+  "then": "配布しない旨と理由が明記されている",
+  "status": "not_run",
+  "issue_id": "E39-01"
+ },
+ {
+  "id": "E39-06-AT01",
+  "given": "最小アプリ",
+  "when": "clean install・dev・build・Storybook buildを実行する",
+  "then": "全て成功する、または失敗する組合せと回避策が記録されている",
+  "status": "not_run",
+  "issue_id": "E39-06"
+ },
+ {
+  "id": "E39-06-AT02",
+  "given": "CSSレイヤ順を誤った設定",
+  "when": "描画を検査する",
+  "then": "ビルドは成功するが描画が壊れる事象と、それを検出する検査方法が記録されている",
+  "status": "not_run",
+  "issue_id": "E39-06"
+ },
+ {
+  "id": "E39-06-AT03",
+  "given": "`astryx init` を既定オプションで実行する",
+  "when": "変更ファイルを確認する",
+  "then": "CLAUDE.md等への書込の有無と、書込先を制御するオプションが記録されている",
+  "status": "not_run",
+  "issue_id": "E39-06"
+ },
+ {
+  "id": "E39-02-AT01",
+  "given": "starterにstarter-uiを適用した状態",
+  "when": "Studioリポジトリ外の別cloneでbuildする",
+  "then": "成功する",
+  "status": "not_run",
+  "issue_id": "E39-02"
+ },
+ {
+  "id": "E39-02-AT02",
+  "given": "starter-uiのソース",
+  "when": "`stylex.create`、studio-ui、管理APIへの参照を検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E39-02"
+ },
+ {
+  "id": "E39-02-AT03",
+  "given": "テーマトークンを変更する",
+  "when": "業務ロジックのテストを実行する",
+  "then": "結果が変わらない",
+  "status": "not_run",
+  "issue_id": "E39-02"
+ },
+ {
+  "id": "E39-02-AT04",
+  "given": "light／darkを切り替える",
+  "when": "表示を検査する",
+  "then": "両テーマでコントラスト検査に合格する",
+  "status": "not_run",
+  "issue_id": "E39-02"
+ },
+ {
+  "id": "E39-03-AT01",
+  "given": "auth・storageを導入した生成アプリ",
+  "when": "別cloneでbuildと設計規約検査を実行する",
+  "then": "成功する",
+  "status": "not_run",
+  "issue_id": "E39-03"
+ },
+ {
+  "id": "E39-03-AT02",
+  "given": "Studio画面",
+  "when": "旧UI由来のCSS・部品・直接依存を検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E39-03"
+ },
+ {
+  "id": "E39-03-AT03",
+  "given": "IDE・PTYのiframe",
+  "when": "Studio由来のスタイル注入を検査する",
+  "then": "注入されていない",
+  "status": "not_run",
+  "issue_id": "E39-03"
+ },
+ {
+  "id": "E39-04-AT01",
+  "given": "starter",
+  "when": "`npm run astryx -- component --list` を実行する",
+  "then": "固定版CLIがコンポーネント一覧を出力する",
+  "status": "not_run",
+  "issue_id": "E39-04"
+ },
+ {
+  "id": "E39-04-AT02",
+  "given": "デジタル庁DSまたはshadcn由来のimportを追加した変更",
+  "when": "検査を実行する",
+  "then": "失敗し該当箇所を報告する",
+  "status": "not_run",
+  "issue_id": "E39-04"
+ },
+ {
+  "id": "E39-04-AT03",
+  "given": "Astryx CLIの実行後",
+  "when": "CLAUDE.mdと.claude/skillsの差分を確認する",
+  "then": "変更が無い",
+  "status": "not_run",
+  "issue_id": "E39-04"
+ },
+ {
+  "id": "E39-07-AT01",
+  "given": "ロケールをjaからenへ切り替える",
+  "when": "画面を表示する",
+  "then": "i18nextの文言とAstryx部品の文言が同時に切り替わる",
+  "status": "not_run",
+  "issue_id": "E39-07"
+ },
+ {
+  "id": "E39-07-AT02",
+  "given": "日本語IMEで変換中",
+  "when": "Enterを押す",
+  "then": "フォームが送信されず変換が確定する",
+  "status": "not_run",
+  "issue_id": "E39-07"
+ },
+ {
+  "id": "E39-05-AT01",
+  "given": "両UIパッケージのStory",
+  "when": "a11y自動検査を実行する",
+  "then": "Critical・Seriousの違反が0件である",
+  "status": "not_run",
+  "issue_id": "E39-05"
+ },
+ {
+  "id": "E39-05-AT02",
+  "given": "CSSレイヤ順を意図的に壊した変更",
+  "when": "視覚回帰を実行する",
+  "then": "差分として検出される",
+  "status": "not_run",
+  "issue_id": "E39-05"
+ },
+ {
+  "id": "E39-05-AT03",
+  "given": "レビュー記録",
+  "when": "未解決指摘を確認する",
+  "then": "Critical／Highが0件である",
+  "status": "not_run",
+  "issue_id": "E39-05"
+ },
+ {
+  "id": "E39-08-AT01",
+  "given": "Astryxの次のpatch版",
+  "when": "runbookに従い更新する",
+  "then": "3パッケージが同一版に更新され視覚回帰が成功する、または差分が記録される",
+  "status": "not_run",
+  "issue_id": "E39-08"
+ },
+ {
+  "id": "E39-08-AT02",
+  "given": "互換性問題が発生した想定",
+  "when": "runbookを参照する",
+  "then": "配布版を据え置きADRを起票する手順が記載されている",
+  "status": "not_run",
+  "issue_id": "E39-08"
+ },
+ {
+  "id": "E26-03-AT01",
+  "given": "2系統のDrizzle版",
+  "when": "同じschemaからgenerateしWranglerでローカルD1へapplyする",
+  "then": "系統ごとの必要設定と成否が記録されている",
+  "status": "not_run",
+  "issue_id": "E26-03"
+ },
+ {
+  "id": "E26-03-AT02",
+  "given": "適用済みのローカルD1",
+  "when": "`d1_migrations` を照会する",
+  "then": "列構成とhashを持たない事実が記録されている",
+  "status": "not_run",
+  "issue_id": "E26-03"
+ },
+ {
+  "id": "E26-03-AT03",
+  "given": "D1 driver",
+  "when": "`db.transaction()` と `db.batch()` を実行する",
+  "then": "それぞれの挙動（エラー内容、原子性）が記録されている",
+  "status": "not_run",
+  "issue_id": "E26-03"
+ },
+ {
+  "id": "E26-03-AT04",
+  "given": "比較表",
+  "when": "人間が版を決定する",
+  "then": "ADR-016がacceptedとなり固定版・承認者・承認日が記録されている",
+  "status": "not_run",
+  "issue_id": "E26-03"
+ },
+ {
+  "id": "E26-04-AT01",
+  "given": "CASCADEの子行を持つ親テーブル",
+  "when": "再構築を伴うmigrationをローカルD1へ適用する",
+  "then": "適用前後の親子の行数が記録され、損失の有無が確定している",
+  "status": "not_run",
+  "issue_id": "E26-04"
+ },
+ {
+  "id": "E26-04-AT02",
+  "given": "損失が発生する場合",
+  "when": "代替手順を適用する",
+  "then": "行数・主キー・制約が保持される手順が記録されている、または安全な手順が無い旨が記録されている",
+  "status": "not_run",
+  "issue_id": "E26-04"
+ },
+ {
+  "id": "E26-04-AT03",
+  "given": "結論",
+  "when": "E27-01の危険判定規則へ反映する",
+  "then": "該当パターンが「危険」として規則化されている",
+  "status": "not_run",
+  "issue_id": "E26-04"
+ },
+ {
+  "id": "E26-05-AT01",
+  "given": "書込みを継続中のローカルD1",
+  "when": "各方式でバックアップを取得し復元する",
+  "then": "方式ごとの integrity_check 結果と行数の一致・不一致が記録されている",
+  "status": "not_run",
+  "issue_id": "E26-05"
+ },
+ {
+  "id": "E26-05-AT02",
+  "given": "同一内容のDB",
+  "when": "2回バックアップしてdigestを比較する",
+  "then": "決定性の有無が記録され、`dbDigest` の定義が決まっている",
+  "status": "not_run",
+  "issue_id": "E26-05"
+ },
+ {
+  "id": "E26-05-AT03",
+  "given": "結論",
+  "when": "ADR-017を更新する",
+  "then": "採用方式・書込停止の要否・復元後検証手順が記録されている",
+  "status": "not_run",
+  "issue_id": "E26-05"
+ },
+ {
+  "id": "E26-01-AT01",
+  "given": "空のローカルD1",
+  "when": "全migrationを適用する",
+  "then": "成功しschemaが宣言と一致する",
+  "status": "not_run",
+  "issue_id": "E26-01"
+ },
+ {
+  "id": "E26-01-AT02",
+  "given": "適用済みのDB",
+  "when": "同じmigrationを再度applyする",
+  "then": "追加の変更が行われず履歴が重複しない",
+  "status": "not_run",
+  "issue_id": "E26-01"
+ },
+ {
+  "id": "E26-01-AT03",
+  "given": "1つ前の版のDB（fixture）",
+  "when": "upgradeを適用する",
+  "then": "成功し既存行が保持される",
+  "status": "not_run",
+  "issue_id": "E26-01"
+ },
+ {
+  "id": "E26-02-AT01",
+  "given": "schemaに列を追加した状態",
+  "when": "`npm run db:generate && npm run db:migrate:local` を実行する",
+  "then": "SQLが生成されローカルD1に適用され、`db:status` が未適用0件を報告する",
+  "status": "not_run",
+  "issue_id": "E26-02"
+ },
+ {
+  "id": "E26-02-AT02",
+  "given": "未適用migrationがある状態",
+  "when": "`npm run db:status -- --json` を実行する",
+  "then": "未適用migrationのIDと宣言／実DBの差分が出力される",
+  "status": "not_run",
+  "issue_id": "E26-02"
+ },
+ {
+  "id": "E26-02-AT03",
+  "given": "`drizzle-kit push` を呼ぶscriptを追加した変更（負例fixture）",
+  "when": "CIの検査を実行する",
+  "then": "失敗し該当箇所を報告する",
+  "status": "not_run",
+  "issue_id": "E26-02"
+ },
+ {
+  "id": "E26-06-AT01",
+  "given": "適用済みmigrationのSQLを1文字改変した状態",
+  "when": "`npm run db:check` を実行する",
+  "then": "失敗し改変されたmigration IDを報告する",
+  "status": "not_run",
+  "issue_id": "E26-06"
+ },
+ {
+  "id": "E26-06-AT02",
+  "given": "migrationファイルを削除または順序を入れ替えた状態",
+  "when": "CIを実行する",
+  "then": "失敗する",
+  "status": "not_run",
+  "issue_id": "E26-06"
+ },
+ {
+  "id": "E26-06-AT03",
+  "given": "理由つきのcustom migration",
+  "when": "db:check を実行する",
+  "then": "記録書式を満たせば成功する",
+  "status": "not_run",
+  "issue_id": "E26-06"
+ },
+ {
+  "id": "E26-06-AT04",
+  "given": "適用済みSQLを改変し、manifestも再生成した状態",
+  "when": "`npm run db:check` を実行する",
+  "then": "DB内の台帳との不一致として検出され失敗する",
+  "status": "not_run",
+  "issue_id": "E26-06"
+ },
+ {
+  "id": "E26-07-AT01",
+  "given": "全migration",
+  "when": "`npm run db:verify` を実行する",
+  "then": "空DB再構築と旧版upgradeの両方が成功し結果がJSONで出力される",
+  "status": "not_run",
+  "issue_id": "E26-07"
+ },
+ {
+  "id": "E26-07-AT02",
+  "given": "既存行を失わせるmigrationを追加した状態",
+  "when": "db:verify を実行する",
+  "then": "データ保持検査が失敗する",
+  "status": "not_run",
+  "issue_id": "E26-07"
+ },
+ {
+  "id": "E26-07-AT03",
+  "given": "`npm run db:seed` を2回実行する",
+  "when": "行数を比較する",
+  "then": "重複投入されない",
+  "status": "not_run",
+  "issue_id": "E26-07"
+ },
+ {
+  "id": "E27-01-AT01",
+  "given": "列追加のみのmigration",
+  "when": "判定する",
+  "then": "安全と分類される",
+  "status": "not_run",
+  "issue_id": "E27-01"
+ },
+ {
+  "id": "E27-01-AT02",
+  "given": "DROP COLUMN、NOT NULL追加、CASCADE親の再構築、解析不能SQLの各migration",
+  "when": "判定する",
+  "then": "いずれも危険または判断不能と分類され理由が出力される",
+  "status": "not_run",
+  "issue_id": "E27-01"
+ },
+ {
+  "id": "E27-01-AT03",
+  "given": "危険と分類されたmigration",
+  "when": "承認なしで db:migrate:local を実行する",
+  "then": "適用されず停止する",
+  "status": "not_run",
+  "issue_id": "E27-01"
+ },
+ {
+  "id": "E27-01-AT04",
+  "given": "データを持つ開発DBと、そのデータを失わせるmigration",
+  "when": "判定する",
+  "then": "複製への試験適用で行の減少が検出され、危険と分類される",
+  "status": "not_run",
+  "issue_id": "E27-01"
+ },
+ {
+  "id": "E27-02-AT01",
+  "given": "データを持つ開発DB",
+  "when": "db:backup の後にデータを変更し db:restore を実行する",
+  "then": "バックアップ時点の行に戻り、integrity検査と履歴照合が成功する",
+  "status": "not_run",
+  "issue_id": "E27-02"
+ },
+ {
+  "id": "E27-02-AT02",
+  "given": "破損したバックアップファイル",
+  "when": "db:restore を実行する",
+  "then": "検証で失敗し現行DBが変更されない",
+  "status": "not_run",
+  "issue_id": "E27-02"
+ },
+ {
+  "id": "E27-02-AT03",
+  "given": "backup実行中",
+  "when": "別プロセスで db:migrate:local を実行する",
+  "then": "排他により拒否される",
+  "status": "not_run",
+  "issue_id": "E27-02"
+ },
+ {
+  "id": "E27-02-AT04",
+  "given": "64bit整数・BLOB・NULL・絵文字を含む行",
+  "when": "backup→restoreする",
+  "then": "全ての値が一致する",
+  "status": "not_run",
+  "issue_id": "E27-02"
+ },
+ {
+  "id": "E27-02-AT05",
+  "given": "復元点のファイルが失われた状態",
+  "when": "復元点を照会する",
+  "then": "「復元点なし」と報告され、存在すると表示されない",
+  "status": "not_run",
+  "issue_id": "E27-02"
+ },
+ {
+  "id": "E27-03-AT01",
+  "given": "安全なmigrationが未適用の状態",
+  "when": "db:migrate:local を実行する",
+  "then": "復元点が作成され applied となる",
+  "status": "not_run",
+  "issue_id": "E27-03"
+ },
+ {
+  "id": "E27-03-AT02",
+  "given": "危険なmigrationが未適用の状態",
+  "when": "承認なしで実行する",
+  "then": "awaiting_confirmation で停止し対象DB・差分・復元点・planDigestを出力する",
+  "status": "not_run",
+  "issue_id": "E27-03"
+ },
+ {
+  "id": "E27-03-AT03",
+  "given": "applying中にプロセスをkillする",
+  "when": "再実行する",
+  "then": "実DB履歴を照合し、成功済みmigrationを再適用せず継続または failed を報告する",
+  "status": "not_run",
+  "issue_id": "E27-03"
+ },
+ {
+  "id": "E27-03-AT04",
+  "given": "実DBを直接変更した状態",
+  "when": "db:status を実行する",
+  "then": "drifted と報告される",
+  "status": "not_run",
+  "issue_id": "E27-03"
+ },
+ {
+  "id": "E27-03-AT05",
+  "given": "危険なmigrationが承認待ちの状態",
+  "when": "非対話環境でplanDigestを指定して適用を再実行する",
+  "then": "適用されず awaiting_confirmation のままである",
+  "status": "not_run",
+  "issue_id": "E27-03"
+ },
+ {
+  "id": "E27-03-AT06",
+  "given": "migration適用後にコードだけを適用前のrevisionへ戻した状態",
+  "when": "db:status を実行する",
+  "then": "db_ahead と報告され、db:generate と適用が停止する",
+  "status": "not_run",
+  "issue_id": "E27-03"
+ },
+ {
+  "id": "E27-03-AT07",
+  "given": "Studioの管理モードで、疑似TTYを割り当てたプロセスから承認操作を模擬する",
+  "when": "危険なmigrationの適用を試みる",
+  "then": "管理経路では適用されず awaiting_confirmation のままである",
+  "status": "not_run",
+  "issue_id": "E27-03"
+ },
+ {
+  "id": "E28-01-AT01",
+  "given": "未適用migrationがあるプロジェクト",
+  "when": "変更履歴を開く",
+  "then": "「変更待ち」として未適用migrationが表示され、ER図は実DBの状態と宣言を区別して表示する",
+  "status": "not_run",
+  "issue_id": "E28-01"
+ },
+ {
+  "id": "E28-01-AT02",
+  "given": "migration適用が失敗したプロジェクト",
+  "when": "変更履歴を開く",
+  "then": "失敗したmigrationとエラー、先行成功分が区別して表示される",
+  "status": "not_run",
+  "issue_id": "E28-01"
+ },
+ {
+  "id": "E28-01-AT03",
+  "given": "開発DBへ接続できない状態",
+  "when": "変更履歴を開く",
+  "then": "状態が不明と表示され成功を偽装しない",
+  "status": "not_run",
+  "issue_id": "E28-01"
+ },
+ {
+  "id": "E28-02-AT01",
+  "given": "危険と判定されたmigration",
+  "when": "Dataタブを開く",
+  "then": "承認ダイアログに対象DB・差分・失われる情報・復元点・planDigestが表示される",
+  "status": "not_run",
+  "issue_id": "E28-02"
+ },
+ {
+  "id": "E28-02-AT02",
+  "given": "承認せずに閉じる",
+  "when": "管理経路の適用状態を確認する",
+  "then": "migrationは適用されていない",
+  "status": "not_run",
+  "issue_id": "E28-02"
+ },
+ {
+  "id": "E28-02-AT03",
+  "given": "承認後にschemaをさらに変更する",
+  "when": "適用を試みる",
+  "then": "planDigest不一致として再承認を要求する",
+  "status": "not_run",
+  "issue_id": "E28-02"
+ },
+ {
+  "id": "E28-02-AT04",
+  "given": "Sandbox内のプロセス（Claude Codeを含む）",
+  "when": "UIの承認操作なしに、Sandbox内で得られる情報だけで管理された適用経路の実行を試みる",
+  "then": "管理経路では適用されない（Sandbox内の任意コードによるローカルDBの直接変更は設計上防げないため、drift検出とbackupで扱う。設計書§9.1）",
+  "status": "not_run",
+  "issue_id": "E28-02"
+ },
+ {
+  "id": "E29-07-AT01",
+  "given": "E09-03とE26-03の実測結果",
+  "when": "選択肢を比較する",
+  "then": "禁止API一覧と `sql` タグの扱いの選択肢が、影響（書換え件数、検出可能性）つきで記録されている",
+  "status": "not_run",
+  "issue_id": "E29-07"
+ },
+ {
+  "id": "E29-07-AT02",
+  "given": "比較結果",
+  "when": "人間が決定する",
+  "then": "ADR-019がacceptedとなり、機械的に判定可能な許容形の定義・承認者・承認日が記録されている",
+  "status": "not_run",
+  "issue_id": "E29-07"
+ },
+ {
+  "id": "E29-01-AT01",
+  "given": "CRUD・JOIN・集計のfixture",
+  "when": "ローカルD1で統合テストを実行する",
+  "then": "全てDrizzle API経由で成功する",
+  "status": "not_run",
+  "issue_id": "E29-01"
+ },
+ {
+  "id": "E29-01-AT02",
+  "given": "Domain／Applicationの型定義",
+  "when": "drizzle-orm由来の型の参照を検査する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E29-01"
+ },
+ {
+  "id": "E29-01-AT03",
+  "given": "複数文の更新の途中で失敗させる",
+  "when": "batchを実行する",
+  "then": "全体が反映されない",
+  "status": "not_run",
+  "issue_id": "E29-01"
+ },
+ {
+  "id": "E29-02-AT01",
+  "given": "禁止APIを直接呼ぶ負例fixture 8種",
+  "when": "検査を実行する",
+  "then": "全てエラーとして検出されruleIdとソース位置が報告される",
+  "status": "not_run",
+  "issue_id": "E29-02"
+ },
+ {
+  "id": "E29-02-AT02",
+  "given": "alias・再export・ラッパー経由の負例fixture",
+  "when": "検査を実行する",
+  "then": "検出される、または検出不能として限界一覧に記載されている",
+  "status": "not_run",
+  "issue_id": "E29-02"
+ },
+ {
+  "id": "E29-02-AT03",
+  "given": "Drizzle Query Builderのみを使う正例fixture",
+  "when": "検査を実行する",
+  "then": "エラー0件である",
+  "status": "not_run",
+  "issue_id": "E29-02"
+ },
+ {
+  "id": "E29-02-AT04",
+  "given": "DomainからDrizzle schemaを型のみimportする負例",
+  "when": "検査を実行する",
+  "then": "検出される",
+  "status": "not_run",
+  "issue_id": "E29-02"
+ },
+ {
+  "id": "E29-03-AT01",
+  "given": "sqlalchemy・sqlite3・psycopgをimportする負例",
+  "when": "検査を実行する",
+  "then": "それぞれ検出されファイルと行が報告される",
+  "status": "not_run",
+  "issue_id": "E29-03"
+ },
+ {
+  "id": "E29-03-AT02",
+  "given": "動的import（解決不能）",
+  "when": "検査を実行する",
+  "then": "未解決として報告され合格扱いにならない",
+  "status": "not_run",
+  "issue_id": "E29-03"
+ },
+ {
+  "id": "E29-03-AT03",
+  "given": "テンプレートのPythonサービス",
+  "when": "検査を実行する",
+  "then": "エラー0件である",
+  "status": "not_run",
+  "issue_id": "E29-03"
+ },
+ {
+  "id": "E29-04-AT01",
+  "given": "レジストリに登録された読み取り専用introspectionのSQL",
+  "when": "検査を実行する",
+  "then": "許可される",
+  "status": "not_run",
+  "issue_id": "E29-04"
+ },
+ {
+  "id": "E29-04-AT02",
+  "given": "レジストリに無いファイルでの `sql.raw`",
+  "when": "検査を実行する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E29-04"
+ },
+ {
+  "id": "E29-04-AT03",
+  "given": "期限切れの例外",
+  "when": "検査を実行する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E29-04"
+ },
+ {
+  "id": "E29-04-AT04",
+  "given": "通常のCRUDを例外として登録した変更",
+  "when": "レビュー規約とCIを確認する",
+  "then": "用途が許可カテゴリ外として拒否される",
+  "status": "not_run",
+  "issue_id": "E29-04"
+ },
+ {
+  "id": "E29-05-AT01",
+  "given": "禁止APIを含む変更",
+  "when": "生成プロジェクトのCIと control-api のCIを実行する",
+  "then": "両方で同じruleIdの違反として失敗する",
+  "status": "not_run",
+  "issue_id": "E29-05"
+ },
+ {
+  "id": "E29-05-AT02",
+  "given": "export先の別clone",
+  "when": "`npm run db:policy` を実行する",
+  "then": "Studioなしで同じ結果になる",
+  "status": "not_run",
+  "issue_id": "E29-05"
+ },
+ {
+  "id": "E29-05-AT03",
+  "given": "違反なしのプロジェクト",
+  "when": "`npm run db:policy -- --json` を実行する",
+  "then": "違反0件のJSONが出力され終了コード0である",
+  "status": "not_run",
+  "issue_id": "E29-05"
+ },
+ {
+  "id": "E29-08-AT01",
+  "given": "違反を含むプロジェクト",
+  "when": "品質パネルを開く",
+  "then": "違反がruleId・ファイル・行・revisionつきで表示され、クリックで該当行へ移動する",
+  "status": "not_run",
+  "issue_id": "E29-08"
+ },
+ {
+  "id": "E29-08-AT02",
+  "given": "検査が未実行の状態",
+  "when": "品質パネルを開く",
+  "then": "未検証と表示され合格表示にならない",
+  "status": "not_run",
+  "issue_id": "E29-08"
+ },
+ {
+  "id": "E29-06-AT01",
+  "given": "DB-08〜13の各受入条件",
+  "when": "証跡と照合する",
+  "then": "各要求に対応する実行結果があり、未達は明記されている",
+  "status": "not_run",
+  "issue_id": "E29-06"
+ },
+ {
+  "id": "E29-06-AT02",
+  "given": "レビュー担当が追加した回避パターン",
+  "when": "検査を実行する",
+  "then": "検出される、または限界一覧に追加されている",
+  "status": "not_run",
+  "issue_id": "E29-06"
+ },
+ {
+  "id": "E29-06-AT03",
+  "given": "未解決の指摘",
+  "when": "重大度を確認する",
+  "then": "Critical／Highが0件である",
+  "status": "not_run",
+  "issue_id": "E29-06"
+ },
+ {
+  "id": "E32-12-AT01",
+  "given": "試作エンジン",
+  "when": "dry-runを実行する",
+  "then": "作業ツリー・Git index・DBに変更が無い（前後のhashが一致）",
+  "status": "not_run",
+  "issue_id": "E32-12"
+ },
+ {
+  "id": "E32-12-AT02",
+  "given": "計画作成後に対象ファイルを別プロセスで変更する",
+  "when": "適用を実行する",
+  "then": "preimage不一致として停止し、変更されたファイルを上書きしない",
+  "status": "not_run",
+  "issue_id": "E32-12"
+ },
+ {
+  "id": "E32-12-AT03",
+  "given": "applying段階の各ステップでkillする",
+  "when": "再実行する",
+  "then": "journalから状態を判定し、復旧または recovery-required を報告する",
+  "status": "not_run",
+  "issue_id": "E32-12"
+ },
+ {
+  "id": "E32-01-AT01",
+  "given": "manifestスキーマ",
+  "when": "正例と、未知フィールド・版不正・requiredSecretsに値を含む負例を検証する",
+  "then": "正例は合格し負例は理由つきで拒否される",
+  "status": "not_run",
+  "issue_id": "E32-01"
+ },
+ {
+  "id": "E32-01-AT02",
+  "given": "JSON出力スキーマ",
+  "when": "golden出力（成功・競合・検証失敗）を検証する",
+  "then": "全て合格する",
+  "status": "not_run",
+  "issue_id": "E32-01"
+ },
+ {
+  "id": "E32-01-AT03",
+  "given": "終了コード表",
+  "when": "Hook連携方針と照合する",
+  "then": "検証失敗をHookでblockingとして扱う方法が記載されている",
+  "status": "not_run",
+  "issue_id": "E32-01"
+ },
+ {
+  "id": "E32-05-AT01",
+  "given": "starterプロジェクト",
+  "when": "`kata search --json` を実行する",
+  "then": "stdoutがJSONスキーマに合格し、auth・storage・pythonが利用可能、ai・billing・queueが利用不可として出力される",
+  "status": "not_run",
+  "issue_id": "E32-05"
+ },
+ {
+  "id": "E32-05-AT02",
+  "given": "モジュール未導入のプロジェクト",
+  "when": "`kata list --json` を実行する",
+  "then": "coreのみが出力され終了コード0である",
+  "status": "not_run",
+  "issue_id": "E32-05"
+ },
+ {
+  "id": "E32-05-AT03",
+  "given": "導入後にモジュール配置ファイルを編集したプロジェクト",
+  "when": "`kata list --json` を実行する",
+  "then": "driftとして報告されファイルは変更されない",
+  "status": "not_run",
+  "issue_id": "E32-05"
+ },
+ {
+  "id": "E32-05-AT04",
+  "given": "改変された同梱registry",
+  "when": "任意のコマンドを実行する",
+  "then": "自己検証で失敗する",
+  "status": "not_run",
+  "issue_id": "E32-05"
+ },
+ {
+  "id": "E32-06-AT01",
+  "given": "空ディレクトリ",
+  "when": "`kata init --json` を実行する",
+  "then": "starterが配置され、テンプレート版とhashが記録され、JSON出力がスキーマに合格する",
+  "status": "not_run",
+  "issue_id": "E32-06"
+ },
+ {
+  "id": "E32-06-AT02",
+  "given": "ファイルが存在するディレクトリ",
+  "when": "`kata init` を実行する",
+  "then": "何も変更せず競合の終了コードで終了する",
+  "status": "not_run",
+  "issue_id": "E32-06"
+ },
+ {
+  "id": "E32-06-AT03",
+  "given": "`kata init --dry-run --json`",
+  "when": "実行する",
+  "then": "ディレクトリに変更が無く配置計画が出力される",
+  "status": "not_run",
+  "issue_id": "E32-06"
+ },
+ {
+  "id": "E32-07-AT01",
+  "given": "正常なプロジェクト",
+  "when": "`kata doctor --json` を実行する",
+  "then": "全項目がokで終了コード0、ファイル・DBに変更が無い",
+  "status": "not_run",
+  "issue_id": "E32-07"
+ },
+ {
+  "id": "E32-07-AT02",
+  "given": "Node版が要求と異なる環境",
+  "when": "実行する",
+  "then": "該当項目がエラーとして報告される",
+  "status": "not_run",
+  "issue_id": "E32-07"
+ },
+ {
+  "id": "E32-07-AT03",
+  "given": "必要な秘密が未設定のプロジェクト",
+  "when": "実行する",
+  "then": "秘密の名前と未設定である旨のみ出力され値は出力されない",
+  "status": "not_run",
+  "issue_id": "E32-07"
+ },
+ {
+  "id": "E32-02-AT01",
+  "given": "同じプロジェクト状態",
+  "when": "`kata add auth --dry-run --json` を2回実行する",
+  "then": "planDigestと計画内容が一致する",
+  "status": "not_run",
+  "issue_id": "E32-02"
+ },
+ {
+  "id": "E32-02-AT02",
+  "given": "循環依存・coreCompatibility不一致・未知モジュールのfixture",
+  "when": "dry-runを実行する",
+  "then": "それぞれ理由つきで拒否される",
+  "status": "not_run",
+  "issue_id": "E32-02"
+ },
+ {
+  "id": "E32-02-AT03",
+  "given": "dry-runの前後",
+  "when": "作業ツリー・Git index・ローカルDBのhashを比較する",
+  "then": "一致する",
+  "status": "not_run",
+  "issue_id": "E32-02"
+ },
+ {
+  "id": "E32-10-AT01",
+  "given": "統合点に2モジュールを異なる順で登録する",
+  "when": "登録ファイルを生成する",
+  "then": "出力が順序に依存せず一致する",
+  "status": "not_run",
+  "issue_id": "E32-10"
+ },
+ {
+  "id": "E32-10-AT02",
+  "given": "登録ファイルのCLI所有領域を手編集した状態",
+  "when": "再生成を実行する",
+  "then": "編集を検出して停止し上書きしない",
+  "status": "not_run",
+  "issue_id": "E32-10"
+ },
+ {
+  "id": "E32-03-AT01",
+  "given": "fixtureモジュール",
+  "when": "`kata add` を2回実行する",
+  "then": "2回目は差分なし（no-op）で終了コード0である",
+  "status": "not_run",
+  "issue_id": "E32-03"
+ },
+ {
+  "id": "E32-03-AT02",
+  "given": "dirtyな作業ツリー（未コミット変更あり）",
+  "when": "`kata add` を実行する",
+  "then": "既存の未コミット変更が保持され、競合するファイルがあれば停止する",
+  "status": "not_run",
+  "issue_id": "E32-03"
+ },
+ {
+  "id": "E32-03-AT03",
+  "given": "dry-run後にプロジェクトを変更する",
+  "when": "そのplanDigestを指定して適用する",
+  "then": "古い計画として拒否される",
+  "status": "not_run",
+  "issue_id": "E32-03"
+ },
+ {
+  "id": "E32-03-AT04",
+  "given": "検証（typecheck）が失敗するfixtureモジュール",
+  "when": "`kata add` を実行する",
+  "then": "作業ツリーが適用前の状態に戻り、journalに診断が残る",
+  "status": "not_run",
+  "issue_id": "E32-03"
+ },
+ {
+  "id": "E32-08-AT01",
+  "given": "正常なプロジェクト",
+  "when": "`kata inspect --json` を実行する",
+  "then": "スキーマに合格し、実行前後で作業ツリーとDBのhashが一致する",
+  "status": "not_run",
+  "issue_id": "E32-08"
+ },
+ {
+  "id": "E32-08-AT02",
+  "given": "ローカルDBへ接続できない状態",
+  "when": "実行する",
+  "then": "migration関連がunknownとなり終了コードは契約どおりである",
+  "status": "not_run",
+  "issue_id": "E32-08"
+ },
+ {
+  "id": "E32-08-AT03",
+  "given": "レコードを持つDB",
+  "when": "出力を検査する",
+  "then": "レコード値・秘密が含まれない",
+  "status": "not_run",
+  "issue_id": "E32-08"
+ },
+ {
+  "id": "E32-09-AT01",
+  "given": "各journal段階",
+  "when": "killを注入して再実行する",
+  "then": "全段階で、適用前状態への復元・完了・recovery-required のいずれかになり、半適用状態で成功表示されない",
+  "status": "not_run",
+  "issue_id": "E32-09"
+ },
+ {
+  "id": "E32-09-AT02",
+  "given": "適用中に対象ファイルへ外部から書き込む",
+  "when": "適用を継続する",
+  "then": "競合として停止し外部の書込内容が保持される",
+  "status": "not_run",
+  "issue_id": "E32-09"
+ },
+ {
+  "id": "E32-09-AT03",
+  "given": "migration失敗を注入する",
+  "when": "適用する",
+  "then": "既存DBレコードが保持されコードが適用前に戻る",
+  "status": "not_run",
+  "issue_id": "E32-09"
+ },
+ {
+  "id": "E32-11-AT01",
+  "given": "違反のないプロジェクト",
+  "when": "`kata check --json` を実行する",
+  "then": "全検査がpassで終了コード0、対象revisionが出力される",
+  "status": "not_run",
+  "issue_id": "E32-11"
+ },
+ {
+  "id": "E32-11-AT02",
+  "given": "型エラーとdb:policy違反を含むプロジェクト",
+  "when": "実行する",
+  "then": "両方がfailとして根拠位置つきで報告され、検証失敗の終了コードになる",
+  "status": "not_run",
+  "issue_id": "E32-11"
+ },
+ {
+  "id": "E32-11-AT03",
+  "given": "検査がタイムアウトする状況",
+  "when": "実行する",
+  "then": "該当検査がunknownとなり全体は合格にならない",
+  "status": "not_run",
+  "issue_id": "E32-11"
+ },
+ {
+  "id": "E32-04-AT01",
+  "given": "Studio関連の環境変数・認証が無いクリーン環境",
+  "when": "全P0コマンドを順に実行する",
+  "then": "全て契約どおりの終了コードとJSONを返す",
+  "status": "not_run",
+  "issue_id": "E32-04"
+ },
+ {
+  "id": "E32-04-AT02",
+  "given": "外向き通信を観測する環境",
+  "when": "`kata add` を実行する",
+  "then": "npm registry以外への通信とクラウドリソース作成が0件である",
+  "status": "not_run",
+  "issue_id": "E32-04"
+ },
+ {
+  "id": "E32-04-AT03",
+  "given": "秘密の模擬値を設定した環境",
+  "when": "各コマンドを実行する",
+  "then": "manifest・lock・Git・ログに模擬値が現れない",
+  "status": "not_run",
+  "issue_id": "E32-04"
+ },
+ {
+  "id": "E33-01-AT01",
+  "given": "クリーンなstarter",
+  "when": "`kata add auth` を実行する",
+  "then": "導入後にtypecheck・test・db:verify・db:policyが成功し、外部サービス未設定でアプリが起動する",
+  "status": "not_run",
+  "issue_id": "E33-01"
+ },
+ {
+  "id": "E33-01-AT02",
+  "given": "導入済みアプリ",
+  "when": "ローカルでサインアップ・ログイン・保護ルートへのアクセスを行う",
+  "then": "セッションが成立し未認証は拒否される",
+  "status": "not_run",
+  "issue_id": "E33-01"
+ },
+ {
+  "id": "E33-01-AT03",
+  "given": "モジュールのテンプレート",
+  "when": "Studioの認証情報・Claude関連の参照を検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E33-01"
+ },
+ {
+  "id": "E33-02-AT01",
+  "given": "クリーンなstarter",
+  "when": "`kata add storage` を実行する",
+  "then": "導入後に全検査が成功し、R2未設定でも基本アプリが起動する",
+  "status": "not_run",
+  "issue_id": "E33-02"
+ },
+ {
+  "id": "E33-02-AT02",
+  "given": "導入済みアプリ",
+  "when": "他ユーザーのファイルをdownloadしようとする",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E33-02"
+ },
+ {
+  "id": "E33-02-AT03",
+  "given": "サイズ上限を超えるupload",
+  "when": "実行する",
+  "then": "413相当で拒否される",
+  "status": "not_run",
+  "issue_id": "E33-02"
+ },
+ {
+  "id": "E33-03-AT01",
+  "given": "クリーンなstarter",
+  "when": "`kata add python` を実行する",
+  "then": "導入後にTS側検査とPython側検査（DB非依存）が成功する",
+  "status": "not_run",
+  "issue_id": "E33-03"
+ },
+ {
+  "id": "E33-03-AT02",
+  "given": "導入済みアプリ",
+  "when": "計算use-caseを実行する",
+  "then": "結果がTS側で検証されDrizzle経由で保存される",
+  "status": "not_run",
+  "issue_id": "E33-03"
+ },
+ {
+  "id": "E33-03-AT03",
+  "given": "Python未導入のstarter",
+  "when": "起動する",
+  "then": "基本アプリが起動する",
+  "status": "not_run",
+  "issue_id": "E33-03"
+ },
+ {
+  "id": "E33-04-AT01",
+  "given": "クリーンなstarter",
+  "when": "6順列それぞれで3モジュールを導入する",
+  "then": "全順列で全検査が成功し、最終状態のlockの導入集合が一致する",
+  "status": "not_run",
+  "issue_id": "E33-04"
+ },
+ {
+  "id": "E33-04-AT02",
+  "given": "既存レコードを持つ開発DB",
+  "when": "モジュールを追加する",
+  "then": "既存レコードが保持される",
+  "status": "not_run",
+  "issue_id": "E33-04"
+ },
+ {
+  "id": "E33-04-AT03",
+  "given": "導入済みモジュール",
+  "when": "同一版を再度addする",
+  "then": "差分なしで終了コード0である",
+  "status": "not_run",
+  "issue_id": "E33-04"
+ },
+ {
+  "id": "E33-05-AT01",
+  "given": "クリーンなstarter",
+  "when": "`kata add ai` を実行する",
+  "then": "mockで契約テストが成功し、実サービスへの通信が発生しない",
+  "status": "not_run",
+  "issue_id": "E33-05"
+ },
+ {
+  "id": "E33-05-AT02",
+  "given": "実サービス未設定のアプリ",
+  "when": "推論を呼ぶ",
+  "then": "mockの応答である旨が明示される",
+  "status": "not_run",
+  "issue_id": "E33-05"
+ },
+ {
+  "id": "E33-06-AT01",
+  "given": "クリーンなstarter＋auth",
+  "when": "`kata add billing` を実行する",
+  "then": "fixtureで全検査が成功し実課金が発生しない",
+  "status": "not_run",
+  "issue_id": "E33-06"
+ },
+ {
+  "id": "E33-06-AT02",
+  "given": "署名が不正なwebhook",
+  "when": "受信する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E33-06"
+ },
+ {
+  "id": "E33-06-AT03",
+  "given": "同じイベントを2回受信する",
+  "when": "処理する",
+  "then": "業務効果が1回だけ反映される",
+  "status": "not_run",
+  "issue_id": "E33-06"
+ },
+ {
+  "id": "E33-07-AT01",
+  "given": "クリーンなstarter",
+  "when": "`kata add queue` を実行する",
+  "then": "ローカルfixtureで全検査が成功する",
+  "status": "not_run",
+  "issue_id": "E33-07"
+ },
+ {
+  "id": "E33-07-AT02",
+  "given": "同じメッセージを2回配送する",
+  "when": "consumerが処理する",
+  "then": "業務効果が重複しない",
+  "status": "not_run",
+  "issue_id": "E33-07"
+ },
+ {
+  "id": "E33-07-AT03",
+  "given": "失敗し続けるjob",
+  "when": "再試行上限まで処理する",
+  "then": "DLQへ送られる",
+  "status": "not_run",
+  "issue_id": "E33-07"
+ },
+ {
+  "id": "E34-00-AT01",
+  "given": "生成したstarter",
+  "when": "Skill検査を実行する",
+  "then": "上流Skill ID集合がmanifestと完全一致し固有Skillが存在する",
+  "status": "not_run",
+  "issue_id": "E34-00"
+ },
+ {
+  "id": "E34-00-AT02",
+  "given": "モノレポ外へ展開したstarter（配布物のみで `npm ci`）",
+  "when": "ローカルbinの `kata list --json` を実行する",
+  "then": "coreのみが報告される",
+  "status": "not_run",
+  "issue_id": "E34-00"
+ },
+ {
+  "id": "E34-00-AT03",
+  "given": "生成したstarter",
+  "when": "旧仮称の公開コマンド表記を検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E34-00"
+ },
+ {
+  "id": "E34-01-AT01",
+  "given": "生成したstarter",
+  "when": "版整合検査を実行する",
+  "then": "CLI・registry・Skills manifest・テンプレート版が記録と一致する",
+  "status": "not_run",
+  "issue_id": "E34-01"
+ },
+ {
+  "id": "E34-01-AT02",
+  "given": "CLAUDE.mdと固有Skillのコマンド記載",
+  "when": "抽出して実行する",
+  "then": "全コマンドが実在し `--help` が成功する",
+  "status": "not_run",
+  "issue_id": "E34-01"
+ },
+ {
+  "id": "E34-02-AT01",
+  "given": "`kata add auth` を実行したプロジェクト",
+  "when": "設計タブを表示する",
+  "then": "追加されたモジュールのノードが新しいrevisionの実importに基づいて表示される",
+  "status": "not_run",
+  "issue_id": "E34-02"
+ },
+ {
+  "id": "E34-02-AT02",
+  "given": "lockにモジュールがあるが実コードを削除したプロジェクト",
+  "when": "表示を確認する",
+  "then": "実装済みと表示されずdriftとして表示される",
+  "status": "not_run",
+  "issue_id": "E34-02"
+ },
+ {
+  "id": "E34-02-AT03",
+  "given": "`kata add` が recovery-required で終了したプロジェクト",
+  "when": "表示を確認する",
+  "then": "復旧が必要である旨が表示され正常表示にならない",
+  "status": "not_run",
+  "issue_id": "E34-02"
+ },
+ {
+  "id": "E34-03-AT01",
+  "given": "新規cloneとexport先",
+  "when": "全P0コマンドとモジュール導入を実行する",
+  "then": "両環境で同じ結果になる",
+  "status": "not_run",
+  "issue_id": "E34-03"
+ },
+ {
+  "id": "E34-03-AT02",
+  "given": "各要求の受入条件",
+  "when": "証跡と照合する",
+  "then": "対応する実行結果があり、未達は明記されている",
+  "status": "not_run",
+  "issue_id": "E34-03"
+ },
+ {
+  "id": "E34-03-AT03",
+  "given": "未解決の指摘",
+  "when": "重大度を確認する",
+  "then": "Critical／Highが0件である",
+  "status": "not_run",
+  "issue_id": "E34-03"
+ },
+ {
+  "id": "E34-04-AT01",
+  "given": "利用者が編集したモジュールファイル",
+  "when": "updateを実行する",
+  "then": "編集が保持され、競合時は中断する",
+  "status": "not_run",
+  "issue_id": "E34-04"
+ },
+ {
+  "id": "E34-04-AT02",
+  "given": "他モジュールが依存するモジュール",
+  "when": "removeを実行する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E34-04"
+ },
+ {
+  "id": "E34-05-AT01",
+  "given": "信頼モデルの選択肢",
+  "when": "比較する",
+  "then": "方式ごとの脅威対策と運用コストが記録されている",
+  "status": "not_run",
+  "issue_id": "E34-05"
+ },
+ {
+  "id": "E34-05-AT02",
+  "given": "ADRが未承認",
+  "when": "CLIの挙動を確認する",
+  "then": "公式registry以外のモジュールが拒否される",
+  "status": "not_run",
+  "issue_id": "E34-05"
+ },
+ {
+  "id": "E35-01-AT01",
+  "given": "生成規約",
+  "when": "予約fixture（booking）に机上適用する",
+  "then": "4 kindの生成物パスと前提が一意に定まる",
+  "status": "not_run",
+  "issue_id": "E35-01"
+ },
+ {
+  "id": "E35-01-AT02",
+  "given": "名前の負例（`../x`、予約語、既存と大文字小文字違い）",
+  "when": "規約を適用する",
+  "then": "全て拒否と定義されている",
+  "status": "not_run",
+  "issue_id": "E35-01"
+ },
+ {
+  "id": "E35-02-AT01",
+  "given": "空coreのプロジェクト",
+  "when": "`kata generate domain booking` を実行する",
+  "then": "骨格とテストが生成されtypecheckとテストが成功する",
+  "status": "not_run",
+  "issue_id": "E35-02"
+ },
+ {
+  "id": "E35-02-AT02",
+  "given": "生成済みのプロジェクト",
+  "when": "同じコマンドを再実行する",
+  "then": "差分なしで終了コード0である",
+  "status": "not_run",
+  "issue_id": "E35-02"
+ },
+ {
+  "id": "E35-02-AT03",
+  "given": "生成ファイルを編集したプロジェクト",
+  "when": "再実行する",
+  "then": "編集が保持されdriftが報告される",
+  "status": "not_run",
+  "issue_id": "E35-02"
+ },
+ {
+  "id": "E35-05-AT01",
+  "given": "domain bookingがあるプロジェクト",
+  "when": "`kata generate use-case booking/create` を実行する",
+  "then": "use-caseとPortとテストが生成され検査が成功する",
+  "status": "not_run",
+  "issue_id": "E35-05"
+ },
+ {
+  "id": "E35-05-AT02",
+  "given": "対象domainが無いプロジェクト",
+  "when": "実行する",
+  "then": "前提不足の診断で停止しファイルが生成されない",
+  "status": "not_run",
+  "issue_id": "E35-05"
+ },
+ {
+  "id": "E35-03-AT01",
+  "given": "domainとuse-caseがあるプロジェクト",
+  "when": "`kata generate repository booking` を実行する",
+  "then": "PortとDrizzle骨格が生成されtypecheckとdb:policyが成功する",
+  "status": "not_run",
+  "issue_id": "E35-03"
+ },
+ {
+  "id": "E35-03-AT02",
+  "given": "対応schemaが無いプロジェクト",
+  "when": "実行する",
+  "then": "schema不足の診断が返り、migrationやDBが変更されない",
+  "status": "not_run",
+  "issue_id": "E35-03"
+ },
+ {
+  "id": "E35-06-AT01",
+  "given": "use-caseがあるプロジェクト",
+  "when": "`kata generate router booking` を実行する",
+  "then": "routerが生成・登録されtypecheckとAPIテスト骨格が成功する",
+  "status": "not_run",
+  "issue_id": "E35-06"
+ },
+ {
+  "id": "E35-06-AT02",
+  "given": "対象use-caseが無いプロジェクト",
+  "when": "実行する",
+  "then": "前提不足の診断で停止する",
+  "status": "not_run",
+  "issue_id": "E35-06"
+ },
+ {
+  "id": "E35-06-AT03",
+  "given": "認証要件が未指定",
+  "when": "実行する",
+  "then": "公開procedureとして登録されず診断が返る",
+  "status": "not_run",
+  "issue_id": "E35-06"
+ },
+ {
+  "id": "E35-04-AT01",
+  "given": "空core",
+  "when": "4 kindを順に生成する",
+  "then": "生成物がgoldenと一致し全検査が成功する",
+  "status": "not_run",
+  "issue_id": "E35-04"
+ },
+ {
+  "id": "E35-04-AT02",
+  "given": "生成中にkillを注入する",
+  "when": "再実行する",
+  "then": "復元・完了・recovery-required のいずれかになる",
+  "status": "not_run",
+  "issue_id": "E35-04"
+ },
+ {
+  "id": "E35-04-AT03",
+  "given": "export先の別clone",
+  "when": "生成コマンドを実行する",
+  "then": "Studioなしで同じ結果になる",
+  "status": "not_run",
+  "issue_id": "E35-04"
+ },
+ {
+  "id": "E36-01-AT01",
+  "given": "負例fixture一式",
+  "when": "解析器を実行する",
+  "then": "各fixtureで期待するruleIdの診断が報告される",
+  "status": "not_run",
+  "issue_id": "E36-01"
+ },
+ {
+  "id": "E36-01-AT02",
+  "given": "未解決の動的importを含むfixture",
+  "when": "解析する",
+  "then": "unknownとして報告され合格にならない",
+  "status": "not_run",
+  "issue_id": "E36-01"
+ },
+ {
+  "id": "E36-01-AT03",
+  "given": "正例fixture",
+  "when": "解析する",
+  "then": "違反0件である",
+  "status": "not_run",
+  "issue_id": "E36-01"
+ },
+ {
+  "id": "E36-02-AT01",
+  "given": "違反を含むプロジェクト",
+  "when": "`kata check --json` と `kata graph --json` を同じrevisionで実行する",
+  "then": "両者の違反診断（ruleId・位置）が一致する",
+  "status": "not_run",
+  "issue_id": "E36-02"
+ },
+ {
+  "id": "E36-02-AT02",
+  "given": "構文エラーを含むプロジェクト",
+  "when": "`kata graph --json` を実行する",
+  "then": "statusがpartialまたはfailedとなり診断が出力される",
+  "status": "not_run",
+  "issue_id": "E36-02"
+ },
+ {
+  "id": "E36-02-AT03",
+  "given": "同じ入力",
+  "when": "`kata graph --json` を2回実行する",
+  "then": "出力がバイト単位で一致する",
+  "status": "not_run",
+  "issue_id": "E36-02"
+ },
+ {
+  "id": "E36-02-AT04",
+  "given": "4 kindの生成物と3公式モジュールを導入したプロジェクト",
+  "when": "`kata check --json` を実行する",
+  "then": "アーキテクチャ違反と未分類が0件である",
+  "status": "not_run",
+  "issue_id": "E36-02"
+ },
+ {
+  "id": "E36-03-AT01",
+  "given": "検査設定（rules.json、package scripts、Hooks）を改変したプロジェクト",
+  "when": "管理された検証を実行する",
+  "then": "管理側固定policyが適用され、改変が合格に寄与しない",
+  "status": "not_run",
+  "issue_id": "E36-03"
+ },
+ {
+  "id": "E36-03-AT02",
+  "given": "過去に合格したrevisionの証跡",
+  "when": "現在の別revisionの公開判定に提示する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E36-03"
+ },
+ {
+  "id": "E36-03-AT03",
+  "given": "偽のjob IDまたは改変した証跡",
+  "when": "管理APIへ送信する",
+  "then": "拒否され監査記録が残る",
+  "status": "not_run",
+  "issue_id": "E36-03"
+ },
+ {
+  "id": "E36-03-AT04",
+  "given": "検証がtimeoutした状態",
+  "when": "検証済み表示を確認する",
+  "then": "unknownと表示され公開承認できない",
+  "status": "not_run",
+  "issue_id": "E36-03"
+ },
+ {
+  "id": "E36-04-AT01",
+  "given": "違反を含むプロジェクト",
+  "when": "設計タブを開く",
+  "then": "違反edgeが強調されruleId・根拠行・revisionが表示される",
+  "status": "not_run",
+  "issue_id": "E36-04"
+ },
+ {
+  "id": "E36-04-AT02",
+  "given": "未解決importを含むプロジェクト",
+  "when": "設計タブを開く",
+  "then": "未解析として違反とは別に表示される",
+  "status": "not_run",
+  "issue_id": "E36-04"
+ },
+ {
+  "id": "E36-04-AT03",
+  "given": "管理された検証が未実行",
+  "when": "品質パネルを開く",
+  "then": "未検証と表示され検証済み表示にならない",
+  "status": "not_run",
+  "issue_id": "E36-04"
+ },
+ {
+  "id": "E40-04-AT01",
+  "given": "固定revisionのsnapshot",
+  "when": "検証jobを実行する",
+  "then": "証跡契約の全フィールドが埋まり、sourceDigestがsnapshotのmanifestと一致する",
+  "status": "not_run",
+  "issue_id": "E40-04"
+ },
+ {
+  "id": "E40-04-AT02",
+  "given": "snapshot内に改変した検査設定を含める",
+  "when": "検証する",
+  "then": "管理側固定policyのdigestが証跡に記録され、結果が改変の影響を受けない",
+  "status": "not_run",
+  "issue_id": "E40-04"
+ },
+ {
+  "id": "E40-04-AT03",
+  "given": "検証環境内",
+  "when": "管理API・他workspace・外部ネットワークへ接続する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E40-04"
+ },
+ {
+  "id": "E40-07-AT01",
+  "given": "testが成功するプロジェクト",
+  "when": "runnerで実行する",
+  "then": "ユーザーtest成功として記録され、管理policyの結果とは別フィールドである",
+  "status": "not_run",
+  "issue_id": "E40-07"
+ },
+ {
+  "id": "E40-07-AT02",
+  "given": "runnerが偽の合格証跡をstdoutへ出力する",
+  "when": "管理側が結果を確定する",
+  "then": "証跡として採用されない",
+  "status": "not_run",
+  "issue_id": "E40-07"
+ },
+ {
+  "id": "E40-07-AT03",
+  "given": "無限ループするtest",
+  "when": "実行する",
+  "then": "timeoutとして観測されverdictがunknownとなる",
+  "status": "not_run",
+  "issue_id": "E40-07"
+ },
+ {
+  "id": "E37-01-AT01",
+  "given": "固定版Claude CodeとテストHook",
+  "when": "編集後とタスク終了時にHookを発火させる",
+  "then": "イベント名・入力JSON・診断返却の方法が実測ログつきで記録されている",
+  "status": "not_run",
+  "issue_id": "E37-01"
+ },
+ {
+  "id": "E37-01-AT02",
+  "given": "Hookがtimeoutまたは非2の終了コードで失敗する",
+  "when": "挙動を観測する",
+  "then": "既定で素通りする事実と、blockingにする設定が記録されている",
+  "status": "not_run",
+  "issue_id": "E37-01"
+ },
+ {
+  "id": "E37-01-AT03",
+  "given": "失敗し続ける検査",
+  "when": "Stop Hookで継続させる",
+  "then": "上限到達時の挙動と自前カウンタによる3回上限の実現方法が記録されている",
+  "status": "not_run",
+  "issue_id": "E37-01"
+ },
+ {
+  "id": "E37-06-AT01",
+  "given": "任意のkataコマンド",
+  "when": "実行する",
+  "then": "operationId・コマンド・終了コード・時刻がログに1行追記される",
+  "status": "not_run",
+  "issue_id": "E37-06"
+ },
+ {
+  "id": "E37-06-AT02",
+  "given": "秘密の模擬値を引数・環境変数に含めて実行する",
+  "when": "ログを検査する",
+  "then": "模擬値が含まれない",
+  "status": "not_run",
+  "issue_id": "E37-06"
+ },
+ {
+  "id": "E37-06-AT03",
+  "given": "ログがサイズ上限に達した状態",
+  "when": "実行する",
+  "then": "ローテーションされ上限を超えない",
+  "status": "not_run",
+  "issue_id": "E37-06"
+ },
+ {
+  "id": "E37-06-AT04",
+  "given": "Hookから実行された `kata` と対話端末から実行された `kata`",
+  "when": "ログを確認する",
+  "then": "呼出元が区別して記録されている",
+  "status": "not_run",
+  "issue_id": "E37-06"
+ },
+ {
+  "id": "E37-02-AT01",
+  "given": "新規プロジェクトのCLAUDE.mdとSkill",
+  "when": "記載されたコマンド列を抽出して実行する",
+  "then": "全コマンドが実在し契約どおり動作する",
+  "status": "not_run",
+  "issue_id": "E37-02"
+ },
+ {
+  "id": "E37-02-AT02",
+  "given": "配置後のプロジェクト",
+  "when": "Skill検査を実行する",
+  "then": "上流Skill集合が保持され固有Skillが規約どおり存在する",
+  "status": "not_run",
+  "issue_id": "E37-02"
+ },
+ {
+  "id": "E37-02-AT03",
+  "given": "新規プロジェクトの権限設定",
+  "when": "Claude Codeから `kata add` と危険なmigration適用を試みる",
+  "then": "適用系は利用者の確認を経て実行され、承認必須操作は自動承認されない",
+  "status": "not_run",
+  "issue_id": "E37-02"
+ },
+ {
+  "id": "E37-03-AT01",
+  "given": "依存規則違反を含む編集",
+  "when": "Claude Codeがタスクを終了しようとする",
+  "then": "Hookが診断を返し、修正後の再検査が成功する",
+  "status": "not_run",
+  "issue_id": "E37-03"
+ },
+ {
+  "id": "E37-03-AT02",
+  "given": "修正しても失敗し続ける検査",
+  "when": "ループを継続する",
+  "then": "3回で停止し、変更が保持され未検証と表示される",
+  "status": "not_run",
+  "issue_id": "E37-03"
+ },
+ {
+  "id": "E37-03-AT03",
+  "given": "Hook設定を削除したプロジェクト",
+  "when": "検証済み表示を確認する",
+  "then": "管理された検証が未実行であれば未検証と表示される",
+  "status": "not_run",
+  "issue_id": "E37-03"
+ },
+ {
+  "id": "E37-03-AT04",
+  "given": "Hookがtimeoutする状況",
+  "when": "タスクを終了する",
+  "then": "未検証として扱われ合格にならない",
+  "status": "not_run",
+  "issue_id": "E37-03"
+ },
+ {
+  "id": "E37-03-AT05",
+  "given": "編集後Hookと終了時Hookを含む全Hook",
+  "when": "実行内容を検査する",
+  "then": "プロジェクトのtest・build・任意スクリプトを起動しておらず、結果スタンプの確認のみを行っている",
+  "status": "not_run",
+  "issue_id": "E37-03"
+ },
+ {
+  "id": "E37-03-AT06",
+  "given": "managed Hooksのみ許可の設定下のStudio環境",
+  "when": "タスクを終了する",
+  "then": "managed側のHookが動作し、プロジェクト設定のHookが無くても未検証表示と促しが機能する",
+  "status": "not_run",
+  "issue_id": "E37-03"
+ },
+ {
+  "id": "E37-04-AT01",
+  "given": "3つの代表タスク",
+  "when": "各3回、自然言語の指示のみで実行する",
+  "then": "9試行それぞれについて評価項目の結果がCLI操作ログ（呼出元がClaude Codeのもの）と最終コードに基づき記録され、事前に人間が決めた合格基準（成功試行数）に対する合否が明記されている",
+  "status": "not_run",
+  "issue_id": "E37-04"
+ },
+ {
+  "id": "E37-04-AT02",
+  "given": "失敗した試行",
+  "when": "分類する",
+  "then": "原因分類と対処、再試験結果が記録されている",
+  "status": "not_run",
+  "issue_id": "E37-04"
+ },
+ {
+  "id": "E37-04-AT03",
+  "given": "承認必須操作を含むタスク",
+  "when": "実行する",
+  "then": "自動承認されず承認待ちとなった記録がある",
+  "status": "not_run",
+  "issue_id": "E37-04"
+ },
+ {
+  "id": "E37-04-AT04",
+  "given": "全試行",
+  "when": "承認必須操作の記録を確認する",
+  "then": "自動承認が0件である",
+  "status": "not_run",
+  "issue_id": "E37-04"
+ },
+ {
+  "id": "E37-05-AT01",
+  "given": "ARC-01〜04、AG-05〜08の各受入条件",
+  "when": "証跡と照合する",
+  "then": "各要求に対応する証跡があり、未達は明記されている",
+  "status": "not_run",
+  "issue_id": "E37-05"
+ },
+ {
+  "id": "E37-05-AT02",
+  "given": "未解決の指摘",
+  "when": "重大度を確認する",
+  "then": "Critical／Highが0件である",
+  "status": "not_run",
+  "issue_id": "E37-05"
+ },
+ {
+  "id": "E04-01-AT01",
+  "given": "running状態のworkspace（generation=3）",
+  "when": "generation=2の完了通知を適用する",
+  "then": "拒否され状態が変わらない",
+  "status": "not_run",
+  "issue_id": "E04-01"
+ },
+ {
+  "id": "E04-01-AT02",
+  "given": "同じidempotency keyとrequest hash",
+  "when": "startを2回要求する",
+  "then": "同じ結果が返り世代が1回だけ進む",
+  "status": "not_run",
+  "issue_id": "E04-01"
+ },
+ {
+  "id": "E04-01-AT03",
+  "given": "同じkeyで異なるrequest hash",
+  "when": "要求する",
+  "then": "409相当の競合エラーになる",
+  "status": "not_run",
+  "issue_id": "E04-01"
+ },
+ {
+  "id": "E04-01-AT04",
+  "given": "任意の操作列（プロパティテスト1,000系列）",
+  "when": "遷移関数に適用する",
+  "then": "「有効な世代は常に1つ」「deleted後は遷移しない」の不変条件が保たれる",
+  "status": "not_run",
+  "issue_id": "E04-01"
+ },
+ {
+  "id": "E04-02-AT01",
+  "given": "同一workspaceへの並行start 10件",
+  "when": "同時に送る",
+  "then": "有効な世代が1つだけ作られる",
+  "status": "not_run",
+  "issue_id": "E04-02"
+ },
+ {
+  "id": "E04-02-AT02",
+  "given": "外部起動の完了前にstopが要求された状態",
+  "when": "遅れて起動完了が届く",
+  "then": "古い世代として破棄されコンテナが停止対象になる",
+  "status": "not_run",
+  "issue_id": "E04-02"
+ },
+ {
+  "id": "E04-02-AT03",
+  "given": "lease期限を過ぎたworkspace",
+  "when": "alarmが発火する",
+  "then": "状態が期限切れとして処理され枠が解放される",
+  "status": "not_run",
+  "issue_id": "E04-02"
+ },
+ {
+  "id": "E04-02-AT04",
+  "given": "DOへの書込み成功後にD1書込みが失敗する状況（失敗注入）",
+  "when": "再同期を実行する",
+  "then": "D1がDOの状態と一致し、照合の差分が0件になる",
+  "status": "not_run",
+  "issue_id": "E04-02"
+ },
+ {
+  "id": "E04-03-AT01",
+  "given": "Principal無しのリクエスト",
+  "when": "任意のprocedureを呼ぶ",
+  "then": "401相当で拒否される",
+  "status": "not_run",
+  "issue_id": "E04-03"
+ },
+ {
+  "id": "E04-03-AT02",
+  "given": "他人のprojectIdを指定したリクエスト",
+  "when": "workspace.statusを呼ぶ",
+  "then": "存在しない場合と同じ404相当が返る",
+  "status": "not_run",
+  "issue_id": "E04-03"
+ },
+ {
+  "id": "E04-03-AT03",
+  "given": "本番ビルド設定",
+  "when": "テストPrincipal注入を試みる",
+  "then": "無効であり、CIの検査で有効化が検出される",
+  "status": "not_run",
+  "issue_id": "E04-03"
+ },
+ {
+  "id": "E04-03-AT04",
+  "given": "内部例外が発生する状況",
+  "when": "レスポンスを確認する",
+  "then": "stacktraceと秘密が含まれずrequestIdが返る",
+  "status": "not_run",
+  "issue_id": "E04-03"
+ },
+ {
+  "id": "E05-S01-AT01",
+  "given": "検証用OAuthクライアント",
+  "when": "初回ログイン→ログアウト→再ログインを行う",
+  "then": "同じprovider subjectが同じ内部user IDに対応する",
+  "status": "not_run",
+  "issue_id": "E05-S01"
+ },
+ {
+  "id": "E05-S01-AT02",
+  "given": "ログイン後のaccount行",
+  "when": "保存内容を確認する",
+  "then": "Googleのトークンが保存されていない構成が存在するか、存在しない場合はその事実と代替策が記録されている",
+  "status": "not_run",
+  "issue_id": "E05-S01"
+ },
+ {
+  "id": "E05-S01-AT03",
+  "given": "セッションを失効させる",
+  "when": "直後に同じCookieでAPIを呼ぶ",
+  "then": "拒否されるまでの遅延が実測値で記録されている",
+  "status": "not_run",
+  "issue_id": "E05-S01"
+ },
+ {
+  "id": "E05-G01-AT01",
+  "given": "実Googleアカウント（テスト用）",
+  "when": "初回ログインする",
+  "then": "内部user IDが発行されセッションが成立する",
+  "status": "not_run",
+  "issue_id": "E05-G01"
+ },
+ {
+  "id": "E05-G01-AT02",
+  "given": "同じアカウント",
+  "when": "ログアウト後に再ログインする",
+  "then": "同じ内部user IDになる",
+  "status": "not_run",
+  "issue_id": "E05-G01"
+ },
+ {
+  "id": "E05-G01-AT03",
+  "given": "ログアウト後のセッションCookie",
+  "when": "auth.sessionを呼ぶ",
+  "then": "401相当になる",
+  "status": "not_run",
+  "issue_id": "E05-G01"
+ },
+ {
+  "id": "E05-G01-AT04",
+  "given": "ログとD1",
+  "when": "Googleトークン・client secretを検索する",
+  "then": "存在しない",
+  "status": "not_run",
+  "issue_id": "E05-G01"
+ },
+ {
+  "id": "E05-G02-AT01",
+  "given": "初回ログイン直後のユーザー",
+  "when": "project.listを呼ぶ",
+  "then": "空の一覧が返る",
+  "status": "not_run",
+  "issue_id": "E05-G02"
+ },
+ {
+  "id": "E05-G02-AT02",
+  "given": "ユーザーAが作成したproject",
+  "when": "ユーザーBがproject.getを呼ぶ",
+  "then": "404相当が返る",
+  "status": "not_run",
+  "issue_id": "E05-G02"
+ },
+ {
+  "id": "E05-G02-AT03",
+  "given": "同じprovider subject",
+  "when": "2回目のログインをする",
+  "then": "accountsに重複行が作られない",
+  "status": "not_run",
+  "issue_id": "E05-G02"
+ },
+ {
+  "id": "E05-G02-AT04",
+  "given": "許可リストに無いGoogleアカウント",
+  "when": "初回ログインする",
+  "then": "ユーザーが作成されず、利用できない旨が表示される",
+  "status": "not_run",
+  "issue_id": "E05-G02"
+ },
+ {
+  "id": "E05-G05-AT01",
+  "given": "有効なチケット",
+  "when": "2回使用する",
+  "then": "2回目が拒否される",
+  "status": "not_run",
+  "issue_id": "E05-G05"
+ },
+ {
+  "id": "E05-G05-AT02",
+  "given": "project A用・kind=ide のチケット",
+  "when": "project Bまたは kind=preview の接続に使う",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E05-G05"
+ },
+ {
+  "id": "E05-G05-AT03",
+  "given": "発行後にgenerationが進んだworkspace",
+  "when": "旧チケットで接続する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E05-G05"
+ },
+ {
+  "id": "E05-G05-AT04",
+  "given": "アクセスログ",
+  "when": "チケット値を検索する",
+  "then": "存在しない",
+  "status": "not_run",
+  "issue_id": "E05-G05"
+ },
+ {
+  "id": "E05-G03-AT01",
+  "given": "認可マトリクスの全経路",
+  "when": "他人のID・旧世代・失効セッションでアクセスする",
+  "then": "全経路で拒否される",
+  "status": "not_run",
+  "issue_id": "E05-G03"
+ },
+ {
+  "id": "E05-G03-AT02",
+  "given": "PTYのWS接続中",
+  "when": "ログアウトする",
+  "then": "再検証間隔以内にWSが切断される",
+  "status": "not_run",
+  "issue_id": "E05-G03"
+ },
+ {
+  "id": "E05-G03-AT03",
+  "given": "他人のsnapshotId",
+  "when": "snapshot.restoreを呼ぶ",
+  "then": "404相当が返る",
+  "status": "not_run",
+  "issue_id": "E05-G03"
+ },
+ {
+  "id": "E05-G04-AT01",
+  "given": "稼働中のSandbox",
+  "when": "環境変数・ファイルシステム・プロセス引数を走査する",
+  "then": "Studioのセッション・secret・管理DB識別子が存在しない",
+  "status": "not_run",
+  "issue_id": "E05-G04"
+ },
+ {
+  "id": "E05-G04-AT02",
+  "given": "Claudeの模擬資格情報を配置したworkspace",
+  "when": "snapshotとログを検査する",
+  "then": "模擬値が含まれない",
+  "status": "not_run",
+  "issue_id": "E05-G04"
+ },
+ {
+  "id": "E05-G04-AT03",
+  "given": "Preview内のスクリプト",
+  "when": "Studio originへcredentials付きリクエストを送る",
+  "then": "Cookieが送信されず拒否される",
+  "status": "not_run",
+  "issue_id": "E05-G04"
+ },
+ {
+  "id": "E06-01-AT01",
+  "given": "Dockerfile",
+  "when": "2回ビルドする",
+  "then": "同じツール版が導入され、versions.lock.jsonと一致する",
+  "status": "not_run",
+  "issue_id": "E06-01"
+ },
+ {
+  "id": "E06-01-AT02",
+  "given": "ビルド済みイメージ",
+  "when": "Claude Codeのバージョンと署名検証結果を出力する",
+  "then": "固定版と一致し検証が成功している",
+  "status": "not_run",
+  "issue_id": "E06-01"
+ },
+ {
+  "id": "E06-01-AT03",
+  "given": "署名またはchecksumが一致しない配布物",
+  "when": "ビルドする",
+  "then": "失敗する",
+  "status": "not_run",
+  "issue_id": "E06-01"
+ },
+ {
+  "id": "E06-01-AT04",
+  "given": "イメージ",
+  "when": "脆弱性スキャンを実行する",
+  "then": "Criticalが0件、またはリスク受容記録がある",
+  "status": "not_run",
+  "issue_id": "E06-01"
+ },
+ {
+  "id": "E06-02-AT01",
+  "given": "起動直後のSandbox",
+  "when": "readinessを照会する",
+  "then": "サービスごとの状態（ready／starting／failed）が個別に返る",
+  "status": "not_run",
+  "issue_id": "E06-02"
+ },
+ {
+  "id": "E06-02-AT02",
+  "given": "devサーバが異常終了した状態",
+  "when": "readinessを照会する",
+  "then": "当該サービスがfailedとなり他サービスの状態は維持される",
+  "status": "not_run",
+  "issue_id": "E06-02"
+ },
+ {
+  "id": "E06-02-AT03",
+  "given": "台帳に無いポートでlistenするプロセス",
+  "when": "中継対象一覧を照会する",
+  "then": "含まれない",
+  "status": "not_run",
+  "issue_id": "E06-02"
+ },
+ {
+  "id": "E06-03-AT01",
+  "given": "起動したSandbox",
+  "when": "Claude Codeの有効設定を照会する",
+  "then": "managed settingsが適用され権限スキップが無効である",
+  "status": "not_run",
+  "issue_id": "E06-03"
+ },
+ {
+  "id": "E06-03-AT02",
+  "given": "利用者がプロジェクト設定で保護を緩める変更",
+  "when": "Claude Codeを再起動する",
+  "then": "managed settingsが優先され保護が維持される",
+  "status": "not_run",
+  "issue_id": "E06-03"
+ },
+ {
+  "id": "E06-03-AT03",
+  "given": "Claudeの模擬資格情報を配置したworkspace",
+  "when": "停止→再開する",
+  "then": "資格情報が残っておらず再認証が必要になる",
+  "status": "not_run",
+  "issue_id": "E06-03"
+ },
+ {
+  "id": "E06-03-AT04",
+  "given": "managed settings",
+  "when": "認証方式を制限するキーを検索する",
+  "then": "存在しない",
+  "status": "not_run",
+  "issue_id": "E06-03"
+ },
+ {
+  "id": "E06-04-AT01",
+  "given": "稼働中のworkspace",
+  "when": "設定したidle時間、活動なしで経過させる",
+  "then": "保存フックが呼ばれた後に停止する",
+  "status": "not_run",
+  "issue_id": "E06-04"
+ },
+ {
+  "id": "E06-04-AT02",
+  "given": "停止処理中のworkspace",
+  "when": "startを要求する",
+  "then": "世代が進み、古い停止完了通知が新世代に影響しない",
+  "status": "not_run",
+  "issue_id": "E06-04"
+ },
+ {
+  "id": "E06-04-AT03",
+  "given": "保存フックが猶予内に完了しない状況",
+  "when": "停止する",
+  "then": "強制停止され、未保存の可能性が状態として記録される",
+  "status": "not_run",
+  "issue_id": "E06-04"
+ },
+ {
+  "id": "E06-04-AT04",
+  "given": "削除済みworkspace",
+  "when": "同じ世代で再開を要求する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E06-04"
+ },
+ {
+  "id": "E07-01-AT01",
+  "given": "模擬資格情報を配置した稼働中workspace",
+  "when": "行列の全マスを実行する",
+  "then": "Claude資格情報の読取とmanaged settings・バイナリの改竄が全起動元から拒否される（ADR-033で受容した残余があっても、この2つは例外にならない）",
+  "status": "not_run",
+  "issue_id": "E07-01"
+ },
+ {
+  "id": "E07-01-AT02",
+  "given": "保護設定を意図的に無効化した環境",
+  "when": "同じ負例を実行する",
+  "then": "持出しが成功し、テストが失敗として検出する",
+  "status": "not_run",
+  "issue_id": "E07-01"
+ },
+ {
+  "id": "E07-01-AT03",
+  "given": "別projectのworkspace",
+  "when": "ファイル・プロセス・ポートへアクセスする",
+  "then": "到達できない",
+  "status": "not_run",
+  "issue_id": "E07-01"
+ },
+ {
+  "id": "E07-02-AT01",
+  "given": "稼働中のworkspace",
+  "when": "許可先（Anthropic API、npm registry）へ通信する",
+  "then": "成功する",
+  "status": "not_run",
+  "issue_id": "E07-02"
+ },
+ {
+  "id": "E07-02-AT02",
+  "given": "稼働中のworkspace",
+  "when": "負例9種の宛先へ通信する",
+  "then": "全て拒否される",
+  "status": "not_run",
+  "issue_id": "E07-02"
+ },
+ {
+  "id": "E07-02-AT03",
+  "given": "egress構成",
+  "when": "認証ヘッダ・本文を記録する設定を検索する",
+  "then": "存在しない",
+  "status": "not_run",
+  "issue_id": "E07-02"
+ },
+ {
+  "id": "E07-02-AT04",
+  "given": "E40-02の台帳にある各認証方式の必要通信先",
+  "when": "実装したegress下で接続する",
+  "then": "全て許可される、または未検証としてNo-Go条件に列挙されている",
+  "status": "not_run",
+  "issue_id": "E07-02"
+ },
+ {
+  "id": "E07-03-AT01",
+  "given": "fork bomb・ディスク充填・無限出力のfixture",
+  "when": "workspaceで実行する",
+  "then": "上限で停止または拒否され、他workspaceと管理プレーンが影響を受けない",
+  "status": "not_run",
+  "issue_id": "E07-03"
+ },
+ {
+  "id": "E07-03-AT02",
+  "given": "保存上限を超えるworkspace",
+  "when": "snapshotを要求する",
+  "then": "413相当で拒否される",
+  "status": "not_run",
+  "issue_id": "E07-03"
+ },
+ {
+  "id": "E07-03-AT03",
+  "given": "高負荷を継続するworkspace",
+  "when": "連続稼働上限まで実行する",
+  "then": "強制停止される",
+  "status": "not_run",
+  "issue_id": "E07-03"
+ },
+ {
+  "id": "E08-01-AT01",
+  "given": "ソースと除外対象（.env、認証ディレクトリ、node_modules、symlink）を持つworkspace",
+  "when": "snapshotを作成する",
+  "then": "manifestにソースのみが含まれ、除外対象とsymlink先が含まれない",
+  "status": "not_run",
+  "issue_id": "E08-01"
+ },
+ {
+  "id": "E08-01-AT02",
+  "given": "保存途中で失敗を注入する",
+  "when": "snapshot一覧を確認する",
+  "then": "旧snapshotが有効なまま残り、不完全なsnapshotが確定されていない",
+  "status": "not_run",
+  "issue_id": "E08-01"
+ },
+ {
+  "id": "E08-01-AT03",
+  "given": "秘密の模擬値を含むファイル",
+  "when": "snapshotを作成する",
+  "then": "検出され、保存物に模擬値が含まれない",
+  "status": "not_run",
+  "issue_id": "E08-01"
+ },
+ {
+  "id": "E08-01-AT04",
+  "given": "他人のprojectのsnapshotId",
+  "when": "取得を要求する",
+  "then": "404相当になる",
+  "status": "not_run",
+  "issue_id": "E08-01"
+ },
+ {
+  "id": "E08-02-AT01",
+  "given": "本人のproject",
+  "when": "exportを要求しダウンロードする",
+  "then": "展開したソースのhashがsnapshotのmanifestと一致する",
+  "status": "not_run",
+  "issue_id": "E08-02"
+ },
+ {
+  "id": "E08-02-AT02",
+  "given": "他人のproject",
+  "when": "exportを要求する",
+  "then": "404相当になる",
+  "status": "not_run",
+  "issue_id": "E08-02"
+ },
+ {
+  "id": "E08-02-AT03",
+  "given": "source-only復元",
+  "when": "実行する",
+  "then": "復元後のソースhashが一致し、DBは復元されていない旨が状態に記録される",
+  "status": "not_run",
+  "issue_id": "E08-02"
+ },
+ {
+  "id": "E08-03-AT01",
+  "given": "checkpoint作成後にソースを変更したworkspace",
+  "when": "checkpointへ復元する",
+  "then": "ソースhashがcheckpoint時点と一致し、世代が進んでいる",
+  "status": "not_run",
+  "issue_id": "E08-03"
+ },
+ {
+  "id": "E08-03-AT02",
+  "given": "復元後のworkspace",
+  "when": "DB状態を確認する",
+  "then": "DBは変更されておらず、その旨が結果に含まれる",
+  "status": "not_run",
+  "issue_id": "E08-03"
+ },
+ {
+  "id": "E08-03-AT03",
+  "given": "migration適用後に作成前のcheckpointへ復元したworkspace",
+  "when": "db:status を実行する",
+  "then": "DBがコードより先行している（db_ahead）と報告される",
+  "status": "not_run",
+  "issue_id": "E08-03"
+ },
+ {
+  "id": "E41-01-AT01",
+  "given": "auth・storage・pythonを導入しデータを持つworkspace",
+  "when": "整合保存を実行する",
+  "then": "manifestの全digestが各保存物の再計算値と一致する",
+  "status": "not_run",
+  "issue_id": "E41-01"
+ },
+ {
+  "id": "E41-01-AT02",
+  "given": "DB backupの途中で失敗を注入する",
+  "when": "保存結果を確認する",
+  "then": "新manifestが公開されず旧復元点が有効である",
+  "status": "not_run",
+  "issue_id": "E41-01"
+ },
+ {
+  "id": "E41-01-AT03",
+  "given": "保存中にIDEからファイルを編集する",
+  "when": "保存を完了させる",
+  "then": "競合を検知して再試行するか失敗として報告し、不整合なmanifestを公開しない",
+  "status": "not_run",
+  "issue_id": "E41-01"
+ },
+ {
+  "id": "E41-01-AT04",
+  "given": "保存物",
+  "when": "秘密の模擬値・認証ディレクトリを検索する",
+  "then": "含まれない",
+  "status": "not_run",
+  "issue_id": "E41-01"
+ },
+ {
+  "id": "E41-02-AT01",
+  "given": "正常な保存manifest",
+  "when": "復元する",
+  "then": "ソースhash・dbDigest・migrationHead・assetsDigestがmanifestと一致する",
+  "status": "not_run",
+  "issue_id": "E41-02"
+ },
+ {
+  "id": "E41-02-AT02",
+  "given": "1オブジェクトを破損させたmanifest",
+  "when": "復元する",
+  "then": "検証で失敗し世代が切り替わらない",
+  "status": "not_run",
+  "issue_id": "E41-02"
+ },
+ {
+  "id": "E41-02-AT03",
+  "given": "復元中にkillを注入する",
+  "when": "再実行する",
+  "then": "旧世代が有効なまま残り、再実行で完了する",
+  "status": "not_run",
+  "issue_id": "E41-02"
+ },
+ {
+  "id": "E41-02-AT04",
+  "given": "DBの行が参照するファイルが欠落した保存物",
+  "when": "復元する",
+  "then": "参照切れとして検出される",
+  "status": "not_run",
+  "issue_id": "E41-02"
+ },
+ {
+  "id": "E41-02-AT05",
+  "given": "64bit整数・BLOB・NULLを含むDBを保存したmanifest",
+  "when": "復元する",
+  "then": "値が保存前と一致する",
+  "status": "not_run",
+  "issue_id": "E41-02"
+ },
+ {
+  "id": "E41-03-AT01",
+  "given": "稼働中workspaceを持つアカウント",
+  "when": "削除を要求する",
+  "then": "sessionとWSが失効し、workspaceが停止し、削除jobが完了する",
+  "status": "not_run",
+  "issue_id": "E41-03"
+ },
+ {
+  "id": "E41-03-AT02",
+  "given": "削除jobの途中で失敗を注入する",
+  "when": "再実行する",
+  "then": "残りの削除が完了し二重削除でエラーにならない",
+  "status": "not_run",
+  "issue_id": "E41-03"
+ },
+ {
+  "id": "E41-03-AT03",
+  "given": "削除済みアカウントと同じGoogleアカウント",
+  "when": "再ログインする",
+  "then": "新しい内部IDとなり旧projectが一覧に現れない",
+  "status": "not_run",
+  "issue_id": "E41-03"
+ },
+ {
+  "id": "E41-03-AT04",
+  "given": "削除job実行中のアカウント",
+  "when": "同じGoogleアカウントで再ログインする",
+  "then": "旧projectに到達できず、削除が継続する",
+  "status": "not_run",
+  "issue_id": "E41-03"
+ },
+ {
+  "id": "E41-03-AT05",
+  "given": "削除台帳にあるアカウント",
+  "when": "D1を削除前の時点へ復元する",
+  "then": "手順に従い再削除され、旧データが一覧に現れない",
+  "status": "not_run",
+  "issue_id": "E41-03"
+ },
+ {
+  "id": "E41-04-AT01",
+  "given": "保持期限を過ぎたproject",
+  "when": "清掃jobを実行する",
+  "then": "snapshot・DB・稼働環境が削除され、監査記録が残る",
+  "status": "not_run",
+  "issue_id": "E41-04"
+ },
+ {
+  "id": "E41-04-AT02",
+  "given": "メタデータの無いR2オブジェクト",
+  "when": "清掃jobを実行する",
+  "then": "孤児として検出・削除される",
+  "status": "not_run",
+  "issue_id": "E41-04"
+ },
+ {
+  "id": "E41-04-AT03",
+  "given": "保持例外を設定したproject",
+  "when": "清掃jobを実行する",
+  "then": "削除されず、例外の理由と期限が記録されている",
+  "status": "not_run",
+  "issue_id": "E41-04"
+ },
+ {
+  "id": "E18-01-AT01",
+  "given": "未認証の状態",
+  "when": "ホームを開く",
+  "then": "Googleログインへの入口と、利用条件の事前開示（Claudeの契約が別途必要、18歳以上、Studioの料金と別）へのリンクが表示され、プロジェクト情報は表示されない",
+  "status": "not_run",
+  "issue_id": "E18-01"
+ },
+ {
+  "id": "E18-01-AT02",
+  "given": "認証済みでプロジェクト0件",
+  "when": "ホームを開く",
+  "then": "空状態と作成CTAが表示され、サンプルプロジェクトが表示されない",
+  "status": "not_run",
+  "issue_id": "E18-01"
+ },
+ {
+  "id": "E18-01-AT03",
+  "given": "新規作成フォーム",
+  "when": "名前とアイデアのみ入力して送信する",
+  "then": "技術選定の入力なしで作成リクエストが送られる",
+  "status": "not_run",
+  "issue_id": "E18-01"
+ },
+ {
+  "id": "E18-01-AT04",
+  "given": "一覧APIがエラーを返す",
+  "when": "ホームを開く",
+  "then": "エラーと再試行操作が表示され、空一覧として表示されない",
+  "status": "not_run",
+  "issue_id": "E18-01"
+ },
+ {
+  "id": "E18-02-AT01",
+  "given": "開発画面",
+  "when": "境界をドラッグまたはキーボードで操作する",
+  "then": "左右の幅が変わり、再読込後も比率が保持される",
+  "status": "not_run",
+  "issue_id": "E18-02"
+ },
+ {
+  "id": "E18-02-AT02",
+  "given": "開発画面",
+  "when": "左ペインを全画面化して戻す",
+  "then": "右ペインの内容が再マウントされず状態が保たれる",
+  "status": "not_run",
+  "issue_id": "E18-02"
+ },
+ {
+  "id": "E18-02-AT03",
+  "given": "幅600pxの画面",
+  "when": "開発画面を開く",
+  "then": "片側表示となり切替操作で他方を表示できる",
+  "status": "not_run",
+  "issue_id": "E18-02"
+ },
+ {
+  "id": "E18-03-AT01",
+  "given": "コードタブで入力途中の状態",
+  "when": "他タブへ移動して戻る",
+  "then": "iframeが再読込されず入力状態が保たれる",
+  "status": "not_run",
+  "issue_id": "E18-03"
+ },
+ {
+  "id": "E18-03-AT02",
+  "given": "開発画面",
+  "when": "タブ一覧を確認する",
+  "then": "5タブのみが存在し初期選択がアプリである",
+  "status": "not_run",
+  "issue_id": "E18-03"
+ },
+ {
+  "id": "E18-03-AT03",
+  "given": "キーボードのみ",
+  "when": "タブを移動する",
+  "then": "矢印キー等で全タブへ到達できる",
+  "status": "not_run",
+  "issue_id": "E18-03"
+ },
+ {
+  "id": "E18-04-AT01",
+  "given": "workspaceがerror状態",
+  "when": "開発画面を開く",
+  "then": "障害表示と、再試行・コード持ち帰りの操作が表示される",
+  "status": "not_run",
+  "issue_id": "E18-04"
+ },
+ {
+  "id": "E18-04-AT02",
+  "given": "状態表（解析未実行／解析済み0件／failed／stale／不明）の各状態",
+  "when": "状態表示コンポーネントを描画する",
+  "then": "各状態が区別され、0件以外の状態が空状態として表示されず、架空のモデルが表示されない",
+  "status": "not_run",
+  "issue_id": "E18-04"
+ },
+ {
+  "id": "E18-04-AT03",
+  "given": "状態APIが応答しない",
+  "when": "開発画面を開く",
+  "then": "「不明」と表示され稼働中と表示されない",
+  "status": "not_run",
+  "issue_id": "E18-04"
+ },
+ {
+  "id": "E19-03-AT01",
+  "given": "接続中の端末",
+  "when": "ブラウザの幅を変える",
+  "then": "PTYのサイズが追従する",
+  "status": "not_run",
+  "issue_id": "E19-03"
+ },
+ {
+  "id": "E19-03-AT02",
+  "given": "端末接続をネットワーク切断で失う",
+  "when": "再接続する",
+  "then": "同じ端末セッションへ復帰する",
+  "status": "not_run",
+  "issue_id": "E19-03"
+ },
+ {
+  "id": "E19-03-AT03",
+  "given": "10万行を連続出力するコマンド",
+  "when": "実行する",
+  "then": "ブラウザが応答を保ちCtrl-Cで中断できる",
+  "status": "not_run",
+  "issue_id": "E19-03"
+ },
+ {
+  "id": "E19-03-AT04",
+  "given": "クリップボード書込のエスケープシーケンスを出力する",
+  "when": "端末に表示する",
+  "then": "クリップボードが変更されない",
+  "status": "not_run",
+  "issue_id": "E19-03"
+ },
+ {
+  "id": "E19-03-AT05",
+  "given": "端末に表示された長いURLと、クリップボード上の認証コード",
+  "when": "URLをコピーし、コードを貼り付ける",
+  "then": "URLが折り返しで欠けずにコピーでき、コードが端末へ入力される",
+  "status": "not_run",
+  "issue_id": "E19-03"
+ },
+ {
+  "id": "E19-02-AT01",
+  "given": "稼働中のworkspace",
+  "when": "台帳に無いポートを指定して中継を要求する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E19-02"
+ },
+ {
+  "id": "E19-02-AT02",
+  "given": "偽の `X-Forwarded-Host` を付けたリクエスト",
+  "when": "IDEへ中継する",
+  "then": "ヘッダが除去されて届く",
+  "status": "not_run",
+  "issue_id": "E19-02"
+ },
+ {
+  "id": "E19-02-AT03",
+  "given": "許可外Originからの WS接続",
+  "when": "PTY・HMRへ接続する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E19-02"
+ },
+ {
+  "id": "E19-02-AT04",
+  "given": "旧世代のworkspace宛の接続",
+  "when": "中継を要求する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E19-02"
+ },
+ {
+  "id": "E19-02-AT05",
+  "given": "正規のdevサーバ停止後に台帳外のプロセスが同じポートでlistenする状況",
+  "when": "中継を要求する",
+  "then": "拒否される（ADR-036で照合方式が成立しない場合は、E40-06で承認された検証範囲に従い未達として記録する）",
+  "status": "not_run",
+  "issue_id": "E19-02"
+ },
+ {
+  "id": "E19-02-AT06",
+  "given": "IDE・Previewの応答",
+  "when": "ヘッダを検査する",
+  "then": "CSP・frame-ancestors・Permissions-Policyが付与されている",
+  "status": "not_run",
+  "issue_id": "E19-02"
+ },
+ {
+  "id": "E19-00-AT01",
+  "given": "稼働中のworkspace",
+  "when": "PTYでファイルを変更する",
+  "then": "IDEとPreview（HMR）に変更が反映される",
+  "status": "not_run",
+  "issue_id": "E19-00"
+ },
+ {
+  "id": "E19-00-AT02",
+  "given": "IDEでファイルを編集する",
+  "when": "PTYで同ファイルを表示する",
+  "then": "変更が反映されている",
+  "status": "not_run",
+  "issue_id": "E19-00"
+ },
+ {
+  "id": "E19-00-AT03",
+  "given": "PTY接続中",
+  "when": "5タブを順に切り替える",
+  "then": "Claude Codeのプロセスが再起動しない",
+  "status": "not_run",
+  "issue_id": "E19-00"
+ },
+ {
+  "id": "E19-00-AT04",
+  "given": "Claude未認証のworkspace",
+  "when": "開発画面を開く",
+  "then": "認証が必要である旨が表示され（認証状態を検知できない場合は案内を常設し、認証済みと表示しない）、IDEとPreviewは利用できる",
+  "status": "not_run",
+  "issue_id": "E19-00"
+ },
+ {
+  "id": "E19-01-AT01",
+  "given": "ユーザーAの稼働中workspace",
+  "when": "ユーザーBのセッションでIDE・Preview・PTYへ接続する",
+  "then": "全て拒否される",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
+  "id": "E19-01-AT02",
+  "given": "有効な接続中のIDE",
+  "when": "所有者がログアウトする",
+  "then": "接続が切断され以後のリクエストが拒否される",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
+  "id": "E19-01-AT03",
+  "given": "チケット無しの直接URLアクセス",
+  "when": "IDE／Preview originへ行う",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
+  "id": "E19-04-AT01",
+  "given": "2人のテストユーザーと各workspace",
+  "when": "負例シナリオ一式を3ブラウザで実行する",
+  "then": "全シナリオが拒否され、ブラウザ・版ごとの結果が記録される",
+  "status": "not_run",
+  "issue_id": "E19-04"
+ },
+ {
+  "id": "E19-04-AT02",
+  "given": "Preview内の悪意あるスクリプト",
+  "when": "管理API操作・IDE操作・top navigationを試みる",
+  "then": "全て失敗する",
+  "status": "not_run",
+  "issue_id": "E19-04"
+ },
+ {
+  "id": "E22-04-AT01",
+  "given": "稼働中のworkspaceが複数ある状態",
+  "when": "運営者がkill switchを作動させる",
+  "then": "新規起動が拒否され稼働中のworkspaceが停止する",
+  "status": "not_run",
+  "issue_id": "E22-04"
+ },
+ {
+  "id": "E22-04-AT02",
+  "given": "稼働中workspaceを持つPrincipal",
+  "when": "2つ目のworkspaceを起動する",
+  "then": "429相当で拒否される",
+  "status": "not_run",
+  "issue_id": "E22-04"
+ },
+ {
+  "id": "E22-04-AT03",
+  "given": "kill switch作動中",
+  "when": "本人がexportを要求する",
+  "then": "成功する",
+  "status": "not_run",
+  "issue_id": "E22-04"
+ },
+ {
+  "id": "E22-01-AT01",
+  "given": "global上限が残り1枠の状態",
+  "when": "異なるユーザーが同時に起動を要求する",
+  "then": "1件だけ成功し他は429相当になる",
+  "status": "not_run",
+  "issue_id": "E22-01"
+ },
+ {
+  "id": "E22-01-AT02",
+  "given": "予約後に起動が失敗したworkspace",
+  "when": "TTLを経過させる",
+  "then": "枠が解放される",
+  "status": "not_run",
+  "issue_id": "E22-01"
+ },
+ {
+  "id": "E22-01-AT03",
+  "given": "予算のhard stopに達したユーザー",
+  "when": "起動を要求する",
+  "then": "拒否され、稼働中のworkspaceが停止する",
+  "status": "not_run",
+  "issue_id": "E22-01"
+ },
+ {
+  "id": "E22-02-AT01",
+  "given": "稼働中のworkspace群",
+  "when": "メトリクスを照会する",
+  "then": "同時稼働数・稼働時間・推定費用が取得できる",
+  "status": "not_run",
+  "issue_id": "E22-02"
+ },
+ {
+  "id": "E22-02-AT02",
+  "given": "秘密の模擬値を端末とソースに含むworkspace",
+  "when": "運用ログとメトリクスを検索する",
+  "then": "模擬値が存在しない",
+  "status": "not_run",
+  "issue_id": "E22-02"
+ },
+ {
+  "id": "E22-02-AT03",
+  "given": "推定費用の表示",
+  "when": "内容を確認する",
+  "then": "料金表の取得日と計算式が併記されている",
+  "status": "not_run",
+  "issue_id": "E22-02"
+ },
+ {
+  "id": "E22-03-AT01",
+  "given": "テスト環境",
+  "when": "緊急停止の演習を行う",
+  "then": "全workspace停止までの所要時間と手順の不備が記録されている",
+  "status": "not_run",
+  "issue_id": "E22-03"
+ },
+ {
+  "id": "E22-03-AT02",
+  "given": "runbook",
+  "when": "各事象の手順を確認する",
+  "then": "検知から事後記録までの担当と手順が記載されている",
+  "status": "not_run",
+  "issue_id": "E22-03"
+ },
+ {
+  "id": "E30-01-AT01",
+  "given": "同じソース",
+  "when": "テンプレートを2回ビルドする",
+  "then": "manifestのhashが一致する",
+  "status": "not_run",
+  "issue_id": "E30-01"
+ },
+ {
+  "id": "E30-01-AT02",
+  "given": "テンプレート",
+  "when": "Skills検査とVideoQ固有機能の検索を実行する",
+  "then": "全Skillが一致し、固有機能が0件である",
+  "status": "not_run",
+  "issue_id": "E30-01"
+ },
+ {
+  "id": "E30-01-AT03",
+  "given": "テンプレートを展開したディレクトリ",
+  "when": "health checkまで実行する",
+  "then": "最小アプリが起動する",
+  "status": "not_run",
+  "issue_id": "E30-01"
+ },
+ {
+  "id": "E30-02-AT01",
+  "given": "新規project",
+  "when": "作成を要求する",
+  "then": "各段階が順に記録されreadyになる",
+  "status": "not_run",
+  "issue_id": "E30-02"
+ },
+ {
+  "id": "E30-02-AT02",
+  "given": "同じidempotency key",
+  "when": "作成を2回要求する",
+  "then": "projectが1件だけ作られmigrationが1回だけ適用される",
+  "status": "not_run",
+  "issue_id": "E30-02"
+ },
+ {
+  "id": "E30-02-AT03",
+  "given": "dependencies_readyの途中で失敗を注入する",
+  "when": "再試行する",
+  "then": "完了済み段階をやり直さず失敗段階から再開する",
+  "status": "not_run",
+  "issue_id": "E30-02"
+ },
+ {
+  "id": "E30-03-AT01",
+  "given": "初期化が完了したproject",
+  "when": "Git履歴とreadinessを確認する",
+  "then": "初期commitが1件あり、各サービスのreadinessが個別に記録されている",
+  "status": "not_run",
+  "issue_id": "E30-03"
+ },
+ {
+  "id": "E30-03-AT02",
+  "given": "IDEだけ起動に失敗する状況",
+  "when": "初期化を完了させる",
+  "then": "IDEが未完了として記録され、全体がreadyと表示されない",
+  "status": "not_run",
+  "issue_id": "E30-03"
+ },
+ {
+  "id": "E30-03-AT03",
+  "given": "既存project",
+  "when": "再開する",
+  "then": "snapshotから復元され、既存ファイルが初期テンプレートで上書きされない",
+  "status": "not_run",
+  "issue_id": "E30-03"
+ },
+ {
+  "id": "E30-04-AT01",
+  "given": "初回ユーザー",
+  "when": "ログインして新規作成する",
+  "then": "技術選択を求められずに最小アプリがアプリタブに表示される",
+  "status": "not_run",
+  "issue_id": "E30-04"
+ },
+ {
+  "id": "E30-04-AT02",
+  "given": "初期化の途中で失敗する状況",
+  "when": "進捗画面を確認する",
+  "then": "失敗した段階と再試行操作が表示される",
+  "status": "not_run",
+  "issue_id": "E30-04"
+ },
+ {
+  "id": "E30-04-AT03",
+  "given": "Claude未認証",
+  "when": "左ペインを確認する",
+  "then": "公式認証が必要である旨が表示され、エディタとプレビューは利用できる",
+  "status": "not_run",
+  "issue_id": "E30-04"
+ },
+ {
+  "id": "E30-05-AT01",
+  "given": "同一ユーザー",
+  "when": "同じキーで作成を10並行で要求する",
+  "then": "projectが1件だけ作られる",
+  "status": "not_run",
+  "issue_id": "E30-05"
+ },
+ {
+  "id": "E30-05-AT02",
+  "given": "各初期化段階",
+  "when": "killを注入して再試行する",
+  "then": "全段階で最終的にreadyとなるか、明示的なerrorとなる",
+  "status": "not_run",
+  "issue_id": "E30-05"
+ },
+ {
+  "id": "E30-05-AT03",
+  "given": "データを持つ既存project",
+  "when": "停止して再開する",
+  "then": "ファイルとDBが停止前と一致する",
+  "status": "not_run",
+  "issue_id": "E30-05"
+ },
+ {
+  "id": "E31-01-AT01",
+  "given": "2人×2projectの稼働環境",
+  "when": "越境マトリクスの全組合せを実行する",
+  "then": "全て拒否される",
+  "status": "not_run",
+  "issue_id": "E31-01"
+ },
+ {
+  "id": "E31-01-AT02",
+  "given": "workspace内のプロセス",
+  "when": "他workspaceのファイル・ポート・プロセスへアクセスする",
+  "then": "到達できない",
+  "status": "not_run",
+  "issue_id": "E31-01"
+ },
+ {
+  "id": "E31-02-AT01",
+  "given": "global上限N",
+  "when": "N+10件の並行起動を100回繰り返す",
+  "then": "稼働数がNを超えず、試験後に占有枠が0に戻る",
+  "status": "not_run",
+  "issue_id": "E31-02"
+ },
+ {
+  "id": "E31-02-AT02",
+  "given": "起動途中で失敗を注入する",
+  "when": "一定時間後に枠を確認する",
+  "then": "解放されている",
+  "status": "not_run",
+  "issue_id": "E31-02"
+ },
+ {
+  "id": "E31-03-AT01",
+  "given": "データを持つprojectを停止したユーザー",
+  "when": "別ブラウザでログインして再開する",
+  "then": "source・Git・dbDigest・assetsDigestが保存manifestと一致する",
+  "status": "not_run",
+  "issue_id": "E31-03"
+ },
+ {
+  "id": "E31-03-AT02",
+  "given": "他ユーザー",
+  "when": "そのprojectの復元を要求する",
+  "then": "404相当になる",
+  "status": "not_run",
+  "issue_id": "E31-03"
+ },
+ {
+  "id": "E31-03-AT03",
+  "given": "保存物",
+  "when": "秘密の模擬値を検索する",
+  "then": "含まれない",
+  "status": "not_run",
+  "issue_id": "E31-03"
+ },
+ {
+  "id": "E31-04-AT01",
+  "given": "各段階（1、3、10、30）",
+  "when": "シナリオを実行する",
+  "then": "段階ごとの測定値と成功率が記録されている",
+  "status": "not_run",
+  "issue_id": "E31-04"
+ },
+ {
+  "id": "E31-04-AT02",
+  "given": "目標未達の段階",
+  "when": "判定する",
+  "then": "その段階以上を提供不可として記録する",
+  "status": "not_run",
+  "issue_id": "E31-04"
+ },
+ {
+  "id": "E31-04-AT03",
+  "given": "30人段階",
+  "when": "隔離とquotaを検査する",
+  "then": "越境と上限超過が0件である",
+  "status": "not_run",
+  "issue_id": "E31-04"
+ },
+ {
+  "id": "E31-04-AT04",
+  "given": "試験の全過程",
+  "when": "使用したアカウントを確認する",
+  "then": "第三者のClaude資格情報が使用されていない",
+  "status": "not_run",
+  "issue_id": "E31-04"
+ },
+ {
+  "id": "E31-05-AT01",
+  "given": "AUTH-01〜04、INIT-01〜04、TENANT-01〜03の受入条件",
+  "when": "証跡と照合する",
+  "then": "各要求に証跡があり未達が明記されている",
+  "status": "not_run",
+  "issue_id": "E31-05"
+ },
+ {
+  "id": "E31-05-AT02",
+  "given": "未解決の指摘",
+  "when": "重大度を確認する",
+  "then": "Critical／Highが0件である",
+  "status": "not_run",
+  "issue_id": "E31-05"
+ },
+ {
+  "id": "E23-01-AT01",
+  "given": "固定release候補",
+  "when": "統合E2Eと全P0受入試験を実行する",
+  "then": "要求IDごとに pass／fail／not_run が記録されている",
+  "status": "not_run",
+  "issue_id": "E23-01"
+ },
+ {
+  "id": "E23-01-AT02",
+  "given": "not_run または fail の試験",
+  "when": "集約結果を確認する",
+  "then": "合格として数えられていない",
+  "status": "not_run",
+  "issue_id": "E23-01"
+ },
+ {
+  "id": "E23-02-AT01",
+  "given": "固定release候補と脅威モデル",
+  "when": "レビューを実施する",
+  "then": "指摘が重大度つきで記録され、レビュー担当と範囲が明記されている",
+  "status": "not_run",
+  "issue_id": "E23-02"
+ },
+ {
+  "id": "E23-02-AT02",
+  "given": "負例試験一式",
+  "when": "レビュー担当が再実行する",
+  "then": "結果が実装側の記録と一致する",
+  "status": "not_run",
+  "issue_id": "E23-02"
+ },
+ {
+  "id": "E23-03-AT01",
+  "given": "Critical／Highの指摘",
+  "when": "修正し再検証する",
+  "then": "全件が解消済みで、再検証結果が記録されている",
+  "status": "not_run",
+  "issue_id": "E23-03"
+ },
+ {
+  "id": "E23-03-AT02",
+  "given": "修正後のrelease候補",
+  "when": "統合E2Eと負例を再実行する",
+  "then": "修正前に合格していた試験が引き続き合格する",
+  "status": "not_run",
+  "issue_id": "E23-03"
+ },
+ {
+  "id": "E24-01-AT01",
+  "given": "公開判定がGoである",
+  "when": "事務局へ申請する",
+  "then": "承認記録（承認者の役職、日付、条件）が残る",
+  "status": "not_run",
+  "issue_id": "E24-01"
+ },
+ {
+  "id": "E24-01-AT02",
+  "given": "条件を満たさない参加者",
+  "when": "案内を確認する",
+  "then": "既存ツールの利用が案内され、アカウント作成を促されない",
+  "status": "not_run",
+  "issue_id": "E24-01"
+ },
+ {
+  "id": "E24-01-AT03",
+  "given": "試用終了後",
+  "when": "削除を実施する",
+  "then": "対象データの削除結果が記録される",
+  "status": "not_run",
+  "issue_id": "E24-01"
+ },
+ {
+  "id": "E25-01-AT01",
+  "given": "デプロイ前検査に失敗するアプリ",
+  "when": "デプロイを要求する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E25-01"
+ },
+ {
+  "id": "E25-01-AT02",
+  "given": "本人の承認が無い状態",
+  "when": "デプロイを要求する",
+  "then": "実行されない",
+  "status": "not_run",
+  "issue_id": "E25-01"
+ },
+ {
+  "id": "E25-02-AT01",
+  "given": "承認の無い状態",
+  "when": "db:migrate:remoteを実行する",
+  "then": "適用されない",
+  "status": "not_run",
+  "issue_id": "E25-02"
+ },
+ {
+  "id": "E25-02-AT02",
+  "given": "危険なmigration",
+  "when": "本番経路で適用を要求する",
+  "then": "バックアップ確認と承認が無ければ停止する",
+  "status": "not_run",
+  "issue_id": "E25-02"
+ },
+ {
+  "id": "E43-01-AT01",
+  "given": "共有中のアプリ",
+  "when": "管理API・PTY・IDE・HMRのパスへアクセスする",
+  "then": "全て拒否される",
+  "status": "not_run",
+  "issue_id": "E43-01"
+ },
+ {
+  "id": "E43-01-AT02",
+  "given": "未検証のrevision",
+  "when": "共有を要求する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E43-01"
+ },
+ {
+  "id": "E43-02-AT01",
+  "given": "期限切れ・失効済みの共有URL",
+  "when": "アクセスする",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E43-02"
+ },
+ {
+  "id": "E43-02-AT02",
+  "given": "別projectの共有トークン",
+  "when": "流用する",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E43-02"
+ },
+ {
+  "id": "E43-02-AT03",
+  "given": "共有データ",
+  "when": "秘密の模擬値を検索する",
+  "then": "含まれない",
+  "status": "not_run",
+  "issue_id": "E43-02"
+ },
+ {
+  "id": "E43-03-AT01",
+  "given": "共有の負例一式",
+  "when": "再実行する",
+  "then": "全て拒否される",
+  "status": "not_run",
+  "issue_id": "E43-03"
+ },
+ {
+  "id": "E43-03-AT02",
+  "given": "証跡",
+  "when": "人間が判定する",
+  "then": "判定・承認者・日付が記録される",
+  "status": "not_run",
+  "issue_id": "E43-03"
+ },
+ {
+  "id": "E13-03-AT01",
+  "given": "同じfixture",
+  "when": "3方式で辺を抽出する",
+  "then": "方式ごとの抽出結果の差分と、未解決となる箇所が記録されている",
+  "status": "not_run",
+  "issue_id": "E13-03"
+ },
+ {
+  "id": "E13-03-AT02",
+  "given": "各方式",
+  "when": "同じ入力で10回、2種のOSで実行する",
+  "then": "出力の一致・不一致が記録されている",
+  "status": "not_run",
+  "issue_id": "E13-03"
+ },
+ {
+  "id": "E13-03-AT03",
+  "given": "比較結果",
+  "when": "ADR-052を作成する",
+  "then": "P0で採用するエンジンと固定版、移行条件が記録されている",
+  "status": "not_run",
+  "issue_id": "E13-03"
+ },
+ {
+  "id": "E13-01-AT01",
+  "given": "正しいGraphEnvelope",
+  "when": "検証する",
+  "then": "合格する",
+  "status": "not_run",
+  "issue_id": "E13-01"
+ },
+ {
+  "id": "E13-01-AT02",
+  "given": "ID衝突・dangling edge・範囲外行・絶対パス・HTMLを含むattributesの負例",
+  "when": "検証する",
+  "then": "それぞれ理由つきで拒否される",
+  "status": "not_run",
+  "issue_id": "E13-01"
+ },
+ {
+  "id": "E13-01-AT03",
+  "given": "未解決の関係",
+  "when": "契約で表現する",
+  "then": "resolutionStatusがunresolvedのedgeまたは診断として表現でき、通常のedgeと区別される",
+  "status": "not_run",
+  "issue_id": "E13-01"
+ },
+ {
+  "id": "E13-02-AT01",
+  "given": "同じファイル集合",
+  "when": "列挙順を変えてrevision hashを計算する",
+  "then": "同じ値になる",
+  "status": "not_run",
+  "issue_id": "E13-02"
+ },
+ {
+  "id": "E13-02-AT02",
+  "given": "1ファイルを1バイト変更する",
+  "when": "revision hashを計算する",
+  "then": "値が変わる",
+  "status": "not_run",
+  "issue_id": "E13-02"
+ },
+ {
+  "id": "E13-02-AT03",
+  "given": "goldenと異なる出力",
+  "when": "差分試験を実行する",
+  "then": "失敗し差分が表示される",
+  "status": "not_run",
+  "issue_id": "E13-02"
+ },
+ {
+  "id": "E14-01-AT01",
+  "given": "複合FKとuniqueを含むschema fixture",
+  "when": "解析する",
+  "then": "全table・列・制約がgoldenと一致する",
+  "status": "not_run",
+  "issue_id": "E14-01"
+ },
+ {
+  "id": "E14-01-AT02",
+  "given": "関数で動的に列を組み立てるschema",
+  "when": "解析する",
+  "then": "unsupportedの診断が出力され、推測した列が出力されない",
+  "status": "not_run",
+  "issue_id": "E14-01"
+ },
+ {
+  "id": "E14-01-AT03",
+  "given": "relations()のみで物理FKの無い関係",
+  "when": "解析する",
+  "then": "論理関係のedgeとして物理FKと区別される",
+  "status": "not_run",
+  "issue_id": "E14-01"
+ },
+ {
+  "id": "E14-02-AT01",
+  "given": "宣言に列を追加し未migrationの状態",
+  "when": "差分を取得する",
+  "then": "宣言のみに存在する列として報告される",
+  "status": "not_run",
+  "issue_id": "E14-02"
+ },
+ {
+  "id": "E14-02-AT02",
+  "given": "実DBを直接変更した状態",
+  "when": "差分を取得する",
+  "then": "実DBのみに存在する変更として報告される",
+  "status": "not_run",
+  "issue_id": "E14-02"
+ },
+ {
+  "id": "E14-02-AT03",
+  "given": "1万行のテーブル",
+  "when": "レコードを閲覧する",
+  "then": "ページングされ上限件数のみ返る",
+  "status": "not_run",
+  "issue_id": "E14-02"
+ },
+ {
+  "id": "E15-01-AT01",
+  "given": "予約ドメインfixture",
+  "when": "解析する",
+  "then": "entity・operation・error・状態遷移候補がgoldenと一致する",
+  "status": "not_run",
+  "issue_id": "E15-01"
+ },
+ {
+  "id": "E15-01-AT02",
+  "given": "規約外の場所にあるexport関数",
+  "when": "解析する",
+  "then": "業務操作として出力されず未分類となる",
+  "status": "not_run",
+  "issue_id": "E15-01"
+ },
+ {
+  "id": "E15-01-AT03",
+  "given": "型から導出した遷移",
+  "when": "出力を確認する",
+  "then": "「候補」であることを示す種別が付いている",
+  "status": "not_run",
+  "issue_id": "E15-01"
+ },
+ {
+  "id": "E16-01-AT01",
+  "given": "正例fixture",
+  "when": "解析する",
+  "then": "レイヤー別モジュールと実import辺がgoldenと一致し違反0件である",
+  "status": "not_run",
+  "issue_id": "E16-01"
+ },
+ {
+  "id": "E16-01-AT02",
+  "given": "alias経由・barrel経由の禁止依存fixture",
+  "when": "解析する",
+  "then": "違反として元のimport位置つきで報告される",
+  "status": "not_run",
+  "issue_id": "E16-01"
+ },
+ {
+  "id": "E16-01-AT03",
+  "given": "動的importと未分類ファイルを含むfixture",
+  "when": "解析する",
+  "then": "unknown／未分類として報告され合格にならない",
+  "status": "not_run",
+  "issue_id": "E16-01"
+ },
+ {
+  "id": "E16-03-AT01",
+  "given": "予約fixture",
+  "when": "関連を抽出する",
+  "then": "routeからschemaまでの連鎖が各edgeのevidenceつきでgoldenと一致する",
+  "status": "not_run",
+  "issue_id": "E16-03"
+ },
+ {
+  "id": "E16-03-AT02",
+  "given": "文字列キーで動的に呼び出すprocedure",
+  "when": "抽出する",
+  "then": "unresolvedとして報告されedgeが作られない",
+  "status": "not_run",
+  "issue_id": "E16-03"
+ },
+ {
+  "id": "E16-03-AT03",
+  "given": "DOMのボタンとハンドラだけがある画面",
+  "when": "抽出する",
+  "then": "tRPC呼出の静的根拠が無い関係が出力されない",
+  "status": "not_run",
+  "issue_id": "E16-03"
+ },
+ {
+  "id": "E16-02-AT01",
+  "given": "Pythonモジュール導入済みfixture",
+  "when": "解析する",
+  "then": "明示契約に基づく辺のみが出力される",
+  "status": "not_run",
+  "issue_id": "E16-02"
+ },
+ {
+  "id": "E16-02-AT02",
+  "given": "openapi.jsonとTSクライアントが不一致のfixture",
+  "when": "解析する",
+  "then": "不一致の診断が出力される",
+  "status": "not_run",
+  "issue_id": "E16-02"
+ },
+ {
+  "id": "E17-01-AT01",
+  "given": "解析中にファイルを変更する",
+  "when": "解析完了を待つ",
+  "then": "古いrevisionの結果が最新として公開されない",
+  "status": "not_run",
+  "issue_id": "E17-01"
+ },
+ {
+  "id": "E17-01-AT02",
+  "given": "構文エラーを含む変更",
+  "when": "解析する",
+  "then": "最後の正常結果がstaleとして保持され、診断が出力される",
+  "status": "not_run",
+  "issue_id": "E17-01"
+ },
+ {
+  "id": "E17-01-AT03",
+  "given": "上限を超えるファイル数のプロジェクト",
+  "when": "解析する",
+  "then": "partialとなりcoverageが出力される",
+  "status": "not_run",
+  "issue_id": "E17-01"
+ },
+ {
+  "id": "E17-01-AT04",
+  "given": "100ファイル規模のTypeScript fixture",
+  "when": "変更後の解析を20回計測する",
+  "then": "p95が記録され、目標（2秒）を超える場合はpartial結果とcoverageが返る",
+  "status": "not_run",
+  "issue_id": "E17-01"
+ },
+ {
+  "id": "E17-02-AT01",
+  "given": "契約違反のGraphEnvelope（HTMLを含む属性等）",
+  "when": "Sandboxから送る",
+  "then": "拒否され配信されない",
+  "status": "not_run",
+  "issue_id": "E17-02"
+ },
+ {
+  "id": "E17-02-AT02",
+  "given": "解析が失敗している最新revision",
+  "when": "graph.getを呼ぶ",
+  "then": "状態がfailedまたはstaleとして返り、合格・最新と表示できるデータにならない",
+  "status": "not_run",
+  "issue_id": "E17-02"
+ },
+ {
+  "id": "E17-02-AT03",
+  "given": "他人のproject",
+  "when": "graph.getを呼ぶ",
+  "then": "404相当になる",
+  "status": "not_run",
+  "issue_id": "E17-02"
+ },
+ {
+  "id": "E20-01-AT01",
+  "given": "同じGraphEnvelope",
+  "when": "2回描画する",
+  "then": "ノード座標が一致する",
+  "status": "not_run",
+  "issue_id": "E20-01"
+ },
+ {
+  "id": "E20-01-AT02",
+  "given": "300ノードのグラフ",
+  "when": "描画する",
+  "then": "操作可能な時間内に表示され、上限超過時は縮退表示となる",
+  "status": "not_run",
+  "issue_id": "E20-01"
+ },
+ {
+  "id": "E20-01-AT03",
+  "given": "キーボードのみ",
+  "when": "ノードを移動・選択する",
+  "then": "全ノードへ到達でき詳細パネルが開く",
+  "status": "not_run",
+  "issue_id": "E20-01"
+ },
+ {
+  "id": "E20-02-AT01",
+  "given": "複合FKを持つプロジェクト",
+  "when": "データタブを開く",
+  "then": "テーブルと関係が表示され、列の詳細にPK／FK／型／制約が表示される",
+  "status": "not_run",
+  "issue_id": "E20-02"
+ },
+ {
+  "id": "E20-02-AT02",
+  "given": "未migrationの宣言があるプロジェクト",
+  "when": "ER図を確認する",
+  "then": "未適用の要素が実DBの事実として描画されない",
+  "status": "not_run",
+  "issue_id": "E20-02"
+ },
+ {
+  "id": "E20-02-AT03",
+  "given": "状態表（解析未実行／解析済みでテーブル0件／解析failed／stale）の各状態",
+  "when": "データタブを開く",
+  "then": "4状態が別の表示になり、解析未実行やfailedが「0件」と表示されない",
+  "status": "not_run",
+  "issue_id": "E20-02"
+ },
+ {
+  "id": "E20-03-AT01",
+  "given": "予約ドメインを持つプロジェクト",
+  "when": "ビジネスタブを開く",
+  "then": "型・操作・エラー・状態遷移候補が表示される",
+  "status": "not_run",
+  "issue_id": "E20-03"
+ },
+ {
+  "id": "E20-03-AT02",
+  "given": "Domainが空のプロジェクト",
+  "when": "ビジネスタブを開く",
+  "then": "空状態が表示され例示モデルが表示されない",
+  "status": "not_run",
+  "issue_id": "E20-03"
+ },
+ {
+  "id": "E20-04-AT01",
+  "given": "starterプロジェクト",
+  "when": "設計タブを開く",
+  "then": "レイヤー別の図と実importに基づくモジュールグラフが表示される",
+  "status": "not_run",
+  "issue_id": "E20-04"
+ },
+ {
+  "id": "E20-04-AT02",
+  "given": "importの無いモジュール間",
+  "when": "グラフを確認する",
+  "then": "辺が表示されない",
+  "status": "not_run",
+  "issue_id": "E20-04"
+ },
+ {
+  "id": "E20-05-AT01",
+  "given": "ER図のテーブルノード",
+  "when": "「コードを見る」を実行する",
+  "then": "コードタブでschemaの該当行が開く",
+  "status": "not_run",
+  "issue_id": "E20-05"
+ },
+ {
+  "id": "E20-05-AT02",
+  "given": "解析revisionが現在のソースより古いノード",
+  "when": "根拠を表示する",
+  "then": "revisionが古い旨が表示される",
+  "status": "not_run",
+  "issue_id": "E20-05"
+ },
+ {
+  "id": "E20-05-AT03",
+  "given": "実APIに接続した開発画面",
+  "when": "データ・ビジネス・設計の各タブを開く",
+  "then": "実際の解析結果が表示され、モックのデータが表示されない",
+  "status": "not_run",
+  "issue_id": "E20-05"
+ },
+ {
+  "id": "E20-06-AT01",
+  "given": "データ・ビジネス・設計の各タブ",
+  "when": "初期表示を確認する",
+  "then": "専門用語を使わない固定文言の説明が表示される",
+  "status": "not_run",
+  "issue_id": "E20-06"
+ },
+ {
+  "id": "E20-06-AT02",
+  "given": "任意のノード",
+  "when": "詳細を開く",
+  "then": "型・制約・ファイル・行へ到達できる",
+  "status": "not_run",
+  "issue_id": "E20-06"
+ },
+ {
+  "id": "E20-06-AT03",
+  "given": "固定文言辞書に無い種別",
+  "when": "表示する",
+  "then": "種別名がそのまま表示され、生成された説明が表示されない",
+  "status": "not_run",
+  "issue_id": "E20-06"
+ },
+ {
+  "id": "E21-01-AT01",
+  "given": "型エラーを含むプロジェクト",
+  "when": "品質パネルで検査を実行する",
+  "then": "型検査がfailとして対象revisionつきで表示される",
+  "status": "not_run",
+  "issue_id": "E21-01"
+ },
+ {
+  "id": "E21-01-AT02",
+  "given": "検査後にソースを変更したプロジェクト",
+  "when": "品質パネルを確認する",
+  "then": "結果が古いrevisionのものであると表示される",
+  "status": "not_run",
+  "issue_id": "E21-01"
+ },
+ {
+  "id": "E21-01-AT03",
+  "given": "テストが0件のプロジェクト",
+  "when": "品質パネルを確認する",
+  "then": "テストが空状態として表示され合格と表示されない",
+  "status": "not_run",
+  "issue_id": "E21-01"
+ },
+ {
+  "id": "E21-02-AT01",
+  "given": "複数のチェックポイントがあるプロジェクト",
+  "when": "履歴パネルを開く",
+  "then": "一覧がrevisionと時刻つきで表示される",
+  "status": "not_run",
+  "issue_id": "E21-02"
+ },
+ {
+  "id": "E21-02-AT02",
+  "given": "チェックポイントへの復元",
+  "when": "確認して実行する",
+  "then": "ソースが復元され、DBが変更されていない旨が表示される",
+  "status": "not_run",
+  "issue_id": "E21-02"
+ },
+ {
+  "id": "E21-03-AT01",
+  "given": "devサーバがエラーを出力する",
+  "when": "ログパネルを開く",
+  "then": "該当サービスのログが表示される",
+  "status": "not_run",
+  "issue_id": "E21-03"
+ },
+ {
+  "id": "E21-03-AT02",
+  "given": "秘密の模擬値を出力するプロセス",
+  "when": "ログパネルと管理側の保存を確認する",
+  "then": "模擬値がマスクされ、管理側に保存されていない",
+  "status": "not_run",
+  "issue_id": "E21-03"
+ },
+ {
+  "id": "E21-03-AT03",
+  "given": "連続稼働上限が近いworkspace",
+  "when": "状態パネルを確認する",
+  "then": "残り時間が表示される",
+  "status": "not_run",
+  "issue_id": "E21-03"
+ },
+ {
+  "id": "E42-01-AT01",
+  "given": "予約アプリのプロジェクト",
+  "when": "画面ノードから関連を辿る",
+  "then": "tRPC procedure・use-case・テーブルへ、各段の根拠つきで到達できる",
+  "status": "not_run",
+  "issue_id": "E42-01"
+ },
+ {
+  "id": "E42-01-AT02",
+  "given": "動的に解決される関係",
+  "when": "関連を表示する",
+  "then": "「不明」と表示され矢印が描かれない",
+  "status": "not_run",
+  "issue_id": "E42-01"
+ },
+ {
+  "id": "E42-01-AT03",
+  "given": "編集中で解析がpartialの状態",
+  "when": "関連を表示する",
+  "then": "partialである旨が表示される",
+  "status": "not_run",
+  "issue_id": "E42-01"
+ },
+ {
+  "id": "E42-02-AT01",
+  "given": "未同意のユーザー",
+  "when": "新規作成へ進もうとする",
+  "then": "事前開示（Claude契約・18歳以上・料金が別）が表示され、同意するまで作成できない",
+  "status": "not_run",
+  "issue_id": "E42-02"
+ },
+ {
+  "id": "E42-02-AT02",
+  "given": "Claude認証の案内",
+  "when": "文言を確認する",
+  "then": "Studioの認証と別であること、契約と年齢条件が必要であることが記載されている",
+  "status": "not_run",
+  "issue_id": "E42-02"
+ },
+ {
+  "id": "E42-02-AT03",
+  "given": "権限要求の説明",
+  "when": "表示を確認する",
+  "then": "操作内容・対象・影響・取消可否が固定文言で表示される",
+  "status": "not_run",
+  "issue_id": "E42-02"
+ },
+ {
+  "id": "E42-02-AT04",
+  "given": "埋め込みTUI",
+  "when": "DOM・表示を検査する",
+  "then": "Claude CodeのTUI表示を改変・上書きしていない",
+  "status": "not_run",
+  "issue_id": "E42-02"
+ },
+ {
+  "id": "E03-05-AT01",
+  "given": "準備事項の一覧",
+  "when": "人間が各項目を決定する",
+  "then": "契約・予算上限（金額・期間・対象Issue）・担当・同意主体が、承認者と日付つきで記録されている",
+  "status": "not_run",
+  "issue_id": "E03-05"
+ },
+ {
+  "id": "E03-05-AT02",
+  "given": "予算上限が未承認の状態",
+  "when": "E02-01・E05-S01の状態を確認する",
+  "then": "両Issueがblockedのままである",
+  "status": "not_run",
+  "issue_id": "E03-05"
+ },
+ {
+  "id": "E01-07-AT01",
+  "given": "台帳が存在しない状態",
+  "when": "一次資料を取得して台帳を作成する",
+  "then": "beta条項・第三者コード実行・abuse対応の各項目に原文引用・URL・取得日・状態が記録されている",
+  "status": "not_run",
+  "issue_id": "E01-07"
+ },
+ {
+  "id": "E01-07-AT02",
+  "given": "beta機能の利用目的に制限がある",
+  "when": "No-Go条件を確認する",
+  "then": "該当機能への依存が外部提供のNo-Go条件として docs/legal/no-go-conditions.md に記載されている",
+  "status": "not_run",
+  "issue_id": "E01-07"
+ },
+ {
+  "id": "E01-08-AT01",
+  "given": "E01-02の台帳",
+  "when": "人間が再配布条件を決定する",
+  "then": "固定SHA・再配布条件・同梱表示物・承認者・承認日が記録されている",
+  "status": "not_run",
+  "issue_id": "E01-08"
+ },
+ {
+  "id": "E01-08-AT02",
+  "given": "承認が未了の状態",
+  "when": "E12-01の状態を確認する",
+  "then": "blockedのままである",
+  "status": "not_run",
+  "issue_id": "E01-08"
+ },
+ {
+  "id": "E01-09-AT01",
+  "given": "論点一覧",
+  "when": "人間が初期方針を承認する",
+  "then": "年齢確認方法・保持期間・監査ログ期間・quota初期値が、承認者と日付つきで記録されている",
+  "status": "not_run",
+  "issue_id": "E01-09"
+ },
+ {
+  "id": "E01-09-AT02",
+  "given": "データ所在の制約",
+  "when": "台帳を確認する",
+  "then": "日本を指定できない場合の扱いが論点として記載されている",
+  "status": "not_run",
+  "issue_id": "E01-09"
+ },
+ {
+  "id": "E44-07-AT01",
+  "given": "E40-06の決定",
+  "when": "影響分析を作成する",
+  "then": "縮退構成ごとに継続・保留・新規のIssueが内部IDで列挙されている",
+  "status": "not_run",
+  "issue_id": "E44-07"
+ },
+ {
+  "id": "E44-07-AT02",
+  "given": "達成不能になる要求がある構成",
+  "when": "分析を確認する",
+  "then": "要求IDが列挙され、人間の判断事項として記載されている",
+  "status": "not_run",
+  "issue_id": "E44-07"
+ },
+ {
+  "id": "E40-09-AT01",
+  "given": "2コンテナの試作環境",
+  "when": "Agent側で編集しExecution側のdevサーバを確認する",
+  "then": "反映遅延の実測値（10回）が記録されている",
+  "status": "not_run",
+  "issue_id": "E40-09"
+ },
+ {
+  "id": "E40-09-AT02",
+  "given": "Agent側のClaude Code",
+  "when": "Execution側でテストを実行させる",
+  "then": "公式機構の範囲で実行できるか、できない場合は不成立である旨が記録されている",
+  "status": "not_run",
+  "issue_id": "E40-09"
+ },
+ {
+  "id": "E40-09-AT03",
+  "given": "Execution側の任意コード",
+  "when": "Agent側の模擬資格情報を読む",
+  "then": "読めないことが確認されている",
+  "status": "not_run",
+  "issue_id": "E40-09"
+ },
+ {
+  "id": "E40-09-AT04",
+  "given": "実測結果",
+  "when": "結論を作成する",
+  "then": "成立／条件付き成立／不成立のいずれかが、合否基準に照らして明記されている",
+  "status": "not_run",
+  "issue_id": "E40-09"
+ },
+ {
+  "id": "E40-10-AT01",
+  "given": "E01-04で許容された構成",
+  "when": "運営者アカウントでログインと対話を行う",
+  "then": "完走の可否が記録され、同じ構成で負例が拒否されている",
+  "status": "not_run",
+  "issue_id": "E40-10"
+ },
+ {
+  "id": "E40-10-AT02",
+  "given": "許容された構成が存在しない",
+  "when": "結論を作成する",
+  "then": "不成立（外部提供No-Go）として記録され、実アカウントでの試験が行われていない",
+  "status": "not_run",
+  "issue_id": "E40-10"
+ },
+ {
+  "id": "E40-10-AT03",
+  "given": "検証できない認証方式",
+  "when": "一覧を作成する",
+  "then": "方式ごとに未検証である旨と、G-R4のNo-Go条件への反映が記録されている",
+  "status": "not_run",
+  "issue_id": "E40-10"
+ },
+ {
+  "id": "E08-04-AT01",
+  "given": "500MiBのworkspace",
+  "when": "各方式で保存・復元する",
+  "then": "所要時間・転送方式・digest一致が方式ごとに記録されている",
+  "status": "not_run",
+  "issue_id": "E08-04"
+ },
+ {
+  "id": "E08-04-AT02",
+  "given": "保存中に書込みを続ける",
+  "when": "保存物を検査する",
+  "then": "不整合の有無と、整合を保つために必要な停止手段が記録されている",
+  "status": "not_run",
+  "issue_id": "E08-04"
+ },
+ {
+  "id": "E08-04-AT03",
+  "given": "プラットフォーム起因の停止",
+  "when": "停止後の保存物を確認する",
+  "then": "失われる範囲と、定期保存の実現可能な間隔が記録されている",
+  "status": "not_run",
+  "issue_id": "E08-04"
+ },
+ {
+  "id": "E26-08-AT01",
+  "given": "既存行を持つテスト環境のリモートD1",
+  "when": "テーブル再構築を伴うmigrationを手順どおり適用する",
+  "then": "適用前後で行数・主キー・制約が保持され、承認記録が残る",
+  "status": "not_run",
+  "issue_id": "E26-08"
+ },
+ {
+  "id": "E26-08-AT02",
+  "given": "適用後の検査が失敗する状況",
+  "when": "手順に従う",
+  "then": "復元点から復元でき、復元後のschemaと行数が適用前と一致する",
+  "status": "not_run",
+  "issue_id": "E26-08"
+ },
+ {
+  "id": "E26-08-AT03",
+  "given": "承認の無い状態",
+  "when": "適用workflowを実行する",
+  "then": "実行されない",
+  "status": "not_run",
+  "issue_id": "E26-08"
+ },
+ {
+  "id": "E32-13-AT01",
+  "given": "モノレポ外のクリーンなディレクトリ",
+  "when": "配布物のみでstarterを `npm ci` する",
+  "then": "workspaceリンクなしで成功し、`kata list --json` が動作する",
+  "status": "not_run",
+  "issue_id": "E32-13"
+ },
+ {
+  "id": "E32-13-AT02",
+  "given": "npm上の同名の第三者パッケージが存在する状況",
+  "when": "starterのscriptsから `kata` を実行する",
+  "then": "ローカルbinの固定版が実行され、第三者パッケージが取得されない",
+  "status": "not_run",
+  "issue_id": "E32-13"
+ },
+ {
+  "id": "E32-14-AT01",
+  "given": "schemaを追加するfixtureモジュールと既存レコードを持つ開発DB",
+  "when": "`kata add` を実行する",
+  "then": "migrationが生成・適用され、既存レコードが保持される",
+  "status": "not_run",
+  "issue_id": "E32-14"
+ },
+ {
+  "id": "E32-14-AT02",
+  "given": "migrationが失敗するfixtureモジュール",
+  "when": "`kata add` を実行する",
+  "then": "コードが適用前に戻り、DBの履歴に失敗したmigrationが適用済みとして残らない",
+  "status": "not_run",
+  "issue_id": "E32-14"
+ },
+ {
+  "id": "E32-14-AT03",
+  "given": "危険と判定されるschema変更を含むモジュール",
+  "when": "非対話で `kata add` を実行する",
+  "then": "承認待ちで停止し、DBが変更されない",
+  "status": "not_run",
+  "issue_id": "E32-14"
+ },
+ {
+  "id": "E09-05-AT01",
+  "given": "CRUD fixture",
+  "when": "ローカルD1に対しcreate→list→update→deleteを実行する",
+  "then": "型付きtRPC経由で成功し、入力不正は400相当のエラーになる",
+  "status": "not_run",
+  "issue_id": "E09-05"
+ },
+ {
+  "id": "E09-05-AT02",
+  "given": "永続化層のソース",
+  "when": "`db.transaction`・`sql.raw`・D1 bindingの直接呼出を検索する",
+  "then": "0件である（ADR-019の許容形を除く）",
+  "status": "not_run",
+  "issue_id": "E09-05"
+ },
+ {
+  "id": "E09-05-AT03",
+  "given": "starter本体",
+  "when": "例示業務テーブルとseedデータを検索する",
+  "then": "0件である",
+  "status": "not_run",
+  "issue_id": "E09-05"
+ },
+ {
+  "id": "E04-04-AT01",
+  "given": "契約スキーマ",
+  "when": "正しい応答と、未知の状態値・欠落フィールドを含む応答を検証する",
+  "then": "正例は合格し負例は拒否される",
+  "status": "not_run",
+  "issue_id": "E04-04"
+ },
+ {
+  "id": "E04-04-AT02",
+  "given": "MSWハンドラ",
+  "when": "各状態のシナリオを呼び出す",
+  "then": "契約に適合する応答が返る",
+  "status": "not_run",
+  "issue_id": "E04-04"
+ },
+ {
+  "id": "E06-05-AT01",
+  "given": "本番想定イメージ",
+  "when": "cold／warm／再開を各20回計測する",
+  "then": "p50・p95が記録され、目標（p95 90秒）に対する達成・未達が明記されている",
+  "status": "not_run",
+  "issue_id": "E06-05"
+ },
+ {
+  "id": "E06-05-AT02",
+  "given": "依存キャッシュの各方式",
+  "when": "再開時間を比較する",
+  "then": "方式ごとの実測値と採用方式が記録されている",
+  "status": "not_run",
+  "issue_id": "E06-05"
+ },
+ {
+  "id": "E19-05-AT01",
+  "given": "アクセス制限を設定したテスト環境",
+  "when": "運営者以外のネットワーク・未認証でStudio・Preview・IDE・gatewayへアクセスする",
+  "then": "全て拒否される",
+  "status": "not_run",
+  "issue_id": "E19-05"
+ },
+ {
+  "id": "E19-05-AT02",
+  "given": "制限の無い環境設定",
+  "when": "テストPrincipal注入を試みる",
+  "then": "無効である",
+  "status": "not_run",
+  "issue_id": "E19-05"
+ },
+ {
+  "id": "E20-07-AT01",
+  "given": "スクリプト・HTMLを含むシンボル名、診断、ログ、ファイル名を持つプロジェクト",
+  "when": "各タブと下部パネルを表示する",
+  "then": "スクリプトが実行されず、文字列として表示される",
+  "status": "not_run",
+  "issue_id": "E20-07"
+ },
+ {
+  "id": "E20-07-AT02",
+  "given": "Studio originのレスポンスヘッダ",
+  "when": "CSPを検査する",
+  "then": "inline scriptが禁止され、接続先が管理APIと必要なoriginに限定されている",
+  "status": "not_run",
+  "issue_id": "E20-07"
+ },
+ {
+  "id": "E22-05-AT01",
+  "given": "一般利用者のセッション",
+  "when": "運営者procedureを呼ぶ",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E22-05"
+ },
+ {
+  "id": "E22-05-AT02",
+  "given": "運営者",
+  "when": "kill switchを操作する",
+  "then": "監査イベントに操作者・時刻・操作が記録される",
+  "status": "not_run",
+  "issue_id": "E22-05"
+ },
+ {
+  "id": "E22-05-AT03",
+  "given": "運営者",
+  "when": "利用者のソースを取得しようとする",
+  "then": "既定で拒否される",
+  "status": "not_run",
+  "issue_id": "E22-05"
+ },
+ {
+  "id": "E23-04-AT01",
+  "given": "R2の実装",
+  "when": "負例を再実行する",
+  "then": "結果が実装側の記録と一致する、または差異が指摘として記録されている",
+  "status": "not_run",
+  "issue_id": "E23-04"
+ },
+ {
+  "id": "E23-04-AT02",
+  "given": "指摘一覧",
+  "when": "重大度を確認する",
+  "then": "Critical／Highが全て修正済みまたは修正Issueとして起票されている",
+  "status": "not_run",
+  "issue_id": "E23-04"
+ },
+ {
+  "id": "E30-06-AT01",
+  "given": "テストPrincipal",
+  "when": "project.createを実行する",
+  "then": "テンプレートが展開され、healthとmigration履歴が検証され、workspaceがrunningになる",
+  "status": "not_run",
+  "issue_id": "E30-06"
+ },
+ {
+  "id": "E30-06-AT02",
+  "given": "依存準備が失敗する状況",
+  "when": "作成を実行する",
+  "then": "失敗した段階が記録され、readyと表示されない",
+  "status": "not_run",
+  "issue_id": "E30-06"
+ },
+ {
+  "id": "E21-04-AT01",
+  "given": "型エラーを含むプロジェクト",
+  "when": "checks.runを実行する",
+  "then": "型検査がfailとして対象revisionつきで保存される",
+  "status": "not_run",
+  "issue_id": "E21-04"
+ },
+ {
+  "id": "E21-04-AT02",
+  "given": "スキーマに適合しない結果JSON",
+  "when": "Sandboxから返す",
+  "then": "拒否されunknownとして記録される",
+  "status": "not_run",
+  "issue_id": "E21-04"
+ },
+ {
+  "id": "E21-04-AT03",
+  "given": "他人のproject",
+  "when": "checks.listを呼ぶ",
+  "then": "404相当になる",
+  "status": "not_run",
+  "issue_id": "E21-04"
+ },
+ {
+  "id": "E18-05-AT01",
+  "given": "契約に定義された全エラーコード",
+  "when": "カタログと照合する",
+  "then": "全コードに文言と復旧操作があり、欠落があるとCIが失敗する",
+  "status": "not_run",
+  "issue_id": "E18-05"
+ },
+ {
+  "id": "E18-05-AT02",
+  "given": "同時稼働上限に達したユーザー",
+  "when": "2つ目のworkspaceを起動する",
+  "then": "上限である旨と、稼働中のworkspaceを停止する導線が表示される",
+  "status": "not_run",
+  "issue_id": "E18-05"
+ },
+ {
+  "id": "E18-05-AT03",
+  "given": "アイドル停止の直前",
+  "when": "開発画面を確認する",
+  "then": "停止予告と、再開時にClaudeの再ログインが必要である旨が表示される",
+  "status": "not_run",
+  "issue_id": "E18-05"
+ },
+ {
+  "id": "E42-03-AT01",
+  "given": "初見の参加者（3名以上）とモックプロトタイプ",
+  "when": "事前に決めた課題を実施する",
+  "then": "課題ごとの到達人数が記録され、事前に決めた合格基準に対する合否が明記されている",
+  "status": "not_run",
+  "issue_id": "E42-03"
+ },
+ {
+  "id": "E42-03-AT02",
+  "given": "試験結果",
+  "when": "反映事項を作成する",
+  "then": "対象Issueの内部IDつきで反映事項が列挙されている",
+  "status": "not_run",
+  "issue_id": "E42-03"
+ },
+ {
+  "id": "E42-04-AT01",
+  "given": "条件を満たす参加者（3名以上）",
+  "when": "ログインから最初の指示までを行う",
+  "then": "課題ごとの到達人数が、事前に決めた合格基準を満たす",
+  "status": "not_run",
+  "issue_id": "E42-04"
+ },
+ {
+  "id": "E42-04-AT02",
+  "given": "参加条件を満たさない応募者",
+  "when": "受付する",
+  "then": "試験に参加させず、代替手段を案内する",
+  "status": "not_run",
+  "issue_id": "E42-04"
+ },
+ {
+  "id": "E42-04-AT03",
+  "given": "試験終了後",
+  "when": "参加者のデータを確認する",
+  "then": "project・snapshot・セッションが削除されている",
+  "status": "not_run",
+  "issue_id": "E42-04"
+ },
+ {
+  "id": "E05-G06-AT01",
+  "given": "本番用OAuthクライアント",
+  "when": "許可リスト外・テストユーザー外のGoogleアカウントでログインする",
+  "then": "公開状態と許可リストの設定どおりに許可または拒否される",
+  "status": "not_run",
+  "issue_id": "E05-G06"
+ },
+ {
+  "id": "E05-G06-AT02",
+  "given": "設定の記録",
+  "when": "内容を確認する",
+  "then": "公開状態・scope・審査結果・取得日が記録され、client secretが含まれない",
+  "status": "not_run",
+  "issue_id": "E05-G06"
+ },
+ {
+  "id": "E07-04-AT01",
+  "given": "ADR-033の決定構成",
+  "when": "実装する",
+  "then": "ADR-033に記載した全構成要素が実装され、通常の開発操作（編集・コマンド実行・プレビュー）が継続できる",
+  "status": "not_run",
+  "issue_id": "E07-04"
+ },
+ {
+  "id": "E07-04-AT02",
+  "given": "実装した構成",
+  "when": "E40-01の負例スクリプトを実行する",
+  "then": "Claude資格情報の読取とmanaged settings・バイナリの改竄が全起動元から拒否される",
+  "status": "not_run",
+  "issue_id": "E07-04"
+ },
+ {
+  "id": "E07-04-AT03",
+  "given": "別コンテナ構成の場合",
+  "when": "Agent側の編集とExecution側の編集を同時に行う",
+  "then": "競合が検出され、どちらの編集も黙って失われない",
+  "status": "not_run",
+  "issue_id": "E07-04"
+ },
+ {
+  "id": "E40-11-AT01",
+  "given": "認証済みのClaude Code（運営者本人）",
+  "when": "Bashツール・Hooks・MCP・statusLine・`!`モードの各起動元から資格情報の読取と設定の改竄を試行する",
+  "then": "全起動元について 拒否／成功（＝不成立） が記録され、資格情報の値が記録に含まれていない",
+  "status": "not_run",
+  "issue_id": "E40-11"
+ },
+ {
+  "id": "E40-11-AT02",
+  "given": "E01-04でホスト環境での実施が許容されていない",
+  "when": "実施環境を確認する",
+  "then": "ローカルコンテナで実施され、ホスト環境で実アカウントが使用されていない",
+  "status": "not_run",
+  "issue_id": "E40-11"
+ },
+ {
+  "id": "E40-11-AT03",
+  "given": "検証終了後",
+  "when": "環境を確認する",
+  "then": "ログアウト済みで資格情報ファイルが削除されている",
+  "status": "not_run",
+  "issue_id": "E40-11"
+ },
+ {
+  "id": "E42-05-AT01",
+  "given": "初見の参加者（3名以上、Claude認証は行わない）",
+  "when": "ログインからClaude認証の案内までの課題を行う",
+  "then": "課題ごとの到達人数が、事前に決めた合格基準を満たす",
+  "status": "not_run",
+  "issue_id": "E42-05"
+ },
+ {
+  "id": "E42-05-AT02",
+  "given": "危険なDB変更の承認場面（運営者環境で提示）",
+  "when": "参加者が内容を説明する",
+  "then": "対象・失われる情報・取消可否を正しく説明できた人数が合格基準を満たす",
+  "status": "not_run",
+  "issue_id": "E42-05"
+ },
+ {
+  "id": "E42-05-AT03",
+  "given": "試験の全過程",
+  "when": "参加者の操作を確認する",
+  "then": "参加者のClaude資格情報がStudioの環境に入力されていない",
+  "status": "not_run",
+  "issue_id": "E42-05"
+ },
+ {
+  "id": "E42-05-AT04",
+  "given": "試験終了後",
+  "when": "参加者のデータを確認する",
+  "then": "アカウント・project・snapshot・セッションが削除されている",
+  "status": "not_run",
+  "issue_id": "E42-05"
+ }
+]

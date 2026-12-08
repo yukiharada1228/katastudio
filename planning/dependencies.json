@@ -1,0 +1,1746 @@
+[
+ {
+  "blocking": "E01-02",
+  "blocked": "E01-03"
+ },
+ {
+  "blocking": "E01-01",
+  "blocked": "E01-04"
+ },
+ {
+  "blocking": "E41-04",
+  "blocked": "E01-06"
+ },
+ {
+  "blocking": "E01-01",
+  "blocked": "E02-01"
+ },
+ {
+  "blocking": "E03-05",
+  "blocked": "E02-01"
+ },
+ {
+  "blocking": "E03-02",
+  "blocked": "E02-01"
+ },
+ {
+  "blocking": "E02-01",
+  "blocked": "E02-02"
+ },
+ {
+  "blocking": "E02-01",
+  "blocked": "E02-03"
+ },
+ {
+  "blocking": "E02-01",
+  "blocked": "E02-04"
+ },
+ {
+  "blocking": "E01-07",
+  "blocked": "E02-05"
+ },
+ {
+  "blocking": "E02-02",
+  "blocked": "E02-05"
+ },
+ {
+  "blocking": "E02-03",
+  "blocked": "E02-05"
+ },
+ {
+  "blocking": "E02-04",
+  "blocked": "E02-05"
+ },
+ {
+  "blocking": "E03-01",
+  "blocked": "E03-02"
+ },
+ {
+  "blocking": "E44-03",
+  "blocked": "E03-03"
+ },
+ {
+  "blocking": "E03-01",
+  "blocked": "E03-04"
+ },
+ {
+  "blocking": "E02-01",
+  "blocked": "E40-01"
+ },
+ {
+  "blocking": "E02-01",
+  "blocked": "E40-02"
+ },
+ {
+  "blocking": "E02-06",
+  "blocked": "E40-03"
+ },
+ {
+  "blocking": "E02-02",
+  "blocked": "E40-03"
+ },
+ {
+  "blocking": "E02-03",
+  "blocked": "E40-03"
+ },
+ {
+  "blocking": "E02-01",
+  "blocked": "E40-05"
+ },
+ {
+  "blocking": "E40-08",
+  "blocked": "E40-06"
+ },
+ {
+  "blocking": "E40-03",
+  "blocked": "E40-06"
+ },
+ {
+  "blocking": "E02-05",
+  "blocked": "E40-06"
+ },
+ {
+  "blocking": "E40-09",
+  "blocked": "E40-06"
+ },
+ {
+  "blocking": "E40-11",
+  "blocked": "E40-06"
+ },
+ {
+  "blocking": "E40-10",
+  "blocked": "E40-06"
+ },
+ {
+  "blocking": "E03-01",
+  "blocked": "E44-01"
+ },
+ {
+  "blocking": "E01-05",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E01-09",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E12-02",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E37-01",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E01-08",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E44-01",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E05-S01",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E08-04",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E40-05",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E26-04",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E26-05",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E29-07",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E10-04",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E39-06",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E44-07",
+  "blocked": "E44-03"
+ },
+ {
+  "blocking": "E38-06",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E37-06",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E26-07",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E11-03",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E42-03",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E04-03",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E06-03",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E06-05",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E34-00",
+  "blocked": "E44-04"
+ },
+ {
+  "blocking": "E18-05",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E08-02",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E21-03",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E21-02",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E29-06",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E41-02",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E44-04",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E38-05",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E23-04",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E37-05",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E42-01",
+  "blocked": "E44-05"
+ },
+ {
+  "blocking": "E38-07",
+  "blocked": "E44-06"
+ },
+ {
+  "blocking": "E12-05",
+  "blocked": "E44-06"
+ },
+ {
+  "blocking": "E39-08",
+  "blocked": "E44-06"
+ },
+ {
+  "blocking": "E22-03",
+  "blocked": "E44-06"
+ },
+ {
+  "blocking": "E05-G06",
+  "blocked": "E44-06"
+ },
+ {
+  "blocking": "E44-05",
+  "blocked": "E44-06"
+ },
+ {
+  "blocking": "E42-05",
+  "blocked": "E44-06"
+ },
+ {
+  "blocking": "E31-05",
+  "blocked": "E44-06"
+ },
+ {
+  "blocking": "E42-04",
+  "blocked": "E44-02"
+ },
+ {
+  "blocking": "E01-02",
+  "blocked": "E09-01"
+ },
+ {
+  "blocking": "E03-02",
+  "blocked": "E09-01"
+ },
+ {
+  "blocking": "E01-03",
+  "blocked": "E09-03"
+ },
+ {
+  "blocking": "E09-01",
+  "blocked": "E09-03"
+ },
+ {
+  "blocking": "E10-01",
+  "blocked": "E09-02"
+ },
+ {
+  "blocking": "E29-07",
+  "blocked": "E09-02"
+ },
+ {
+  "blocking": "E09-05",
+  "blocked": "E09-04"
+ },
+ {
+  "blocking": "E10-02",
+  "blocked": "E09-04"
+ },
+ {
+  "blocking": "E38-02",
+  "blocked": "E09-04"
+ },
+ {
+  "blocking": "E13-03",
+  "blocked": "E10-01"
+ },
+ {
+  "blocking": "E09-03",
+  "blocked": "E10-01"
+ },
+ {
+  "blocking": "E10-03",
+  "blocked": "E10-02"
+ },
+ {
+  "blocking": "E10-04",
+  "blocked": "E10-02"
+ },
+ {
+  "blocking": "E09-02",
+  "blocked": "E10-02"
+ },
+ {
+  "blocking": "E13-01",
+  "blocked": "E10-03"
+ },
+ {
+  "blocking": "E10-01",
+  "blocked": "E10-03"
+ },
+ {
+  "blocking": "E10-01",
+  "blocked": "E10-04"
+ },
+ {
+  "blocking": "E10-02",
+  "blocked": "E11-01"
+ },
+ {
+  "blocking": "E11-01",
+  "blocked": "E11-02"
+ },
+ {
+  "blocking": "E29-01",
+  "blocked": "E11-02"
+ },
+ {
+  "blocking": "E11-02",
+  "blocked": "E11-03"
+ },
+ {
+  "blocking": "E01-08",
+  "blocked": "E12-01"
+ },
+ {
+  "blocking": "E01-01",
+  "blocked": "E12-02"
+ },
+ {
+  "blocking": "E12-01",
+  "blocked": "E12-03"
+ },
+ {
+  "blocking": "E12-02",
+  "blocked": "E12-04"
+ },
+ {
+  "blocking": "E32-01",
+  "blocked": "E12-04"
+ },
+ {
+  "blocking": "E09-04",
+  "blocked": "E12-04"
+ },
+ {
+  "blocking": "E12-03",
+  "blocked": "E12-05"
+ },
+ {
+  "blocking": "E12-04",
+  "blocked": "E12-05"
+ },
+ {
+  "blocking": "E09-01",
+  "blocked": "E38-01"
+ },
+ {
+  "blocking": "E38-01",
+  "blocked": "E38-02"
+ },
+ {
+  "blocking": "E10-03",
+  "blocked": "E38-02"
+ },
+ {
+  "blocking": "E09-02",
+  "blocked": "E38-02"
+ },
+ {
+  "blocking": "E38-01",
+  "blocked": "E38-03"
+ },
+ {
+  "blocking": "E09-02",
+  "blocked": "E38-03"
+ },
+ {
+  "blocking": "E38-03",
+  "blocked": "E38-06"
+ },
+ {
+  "blocking": "E38-02",
+  "blocked": "E38-04"
+ },
+ {
+  "blocking": "E03-04",
+  "blocked": "E38-07"
+ },
+ {
+  "blocking": "E38-04",
+  "blocked": "E38-07"
+ },
+ {
+  "blocking": "E38-06",
+  "blocked": "E38-05"
+ },
+ {
+  "blocking": "E39-05",
+  "blocked": "E38-05"
+ },
+ {
+  "blocking": "E38-01",
+  "blocked": "E39-01"
+ },
+ {
+  "blocking": "E39-01",
+  "blocked": "E39-06"
+ },
+ {
+  "blocking": "E39-06",
+  "blocked": "E39-02"
+ },
+ {
+  "blocking": "E09-04",
+  "blocked": "E39-02"
+ },
+ {
+  "blocking": "E18-01",
+  "blocked": "E39-03"
+ },
+ {
+  "blocking": "E33-04",
+  "blocked": "E39-03"
+ },
+ {
+  "blocking": "E34-00",
+  "blocked": "E39-04"
+ },
+ {
+  "blocking": "E39-02",
+  "blocked": "E39-07"
+ },
+ {
+  "blocking": "E38-03",
+  "blocked": "E39-05"
+ },
+ {
+  "blocking": "E39-07",
+  "blocked": "E39-05"
+ },
+ {
+  "blocking": "E39-03",
+  "blocked": "E39-05"
+ },
+ {
+  "blocking": "E39-04",
+  "blocked": "E39-05"
+ },
+ {
+  "blocking": "E03-04",
+  "blocked": "E39-08"
+ },
+ {
+  "blocking": "E39-05",
+  "blocked": "E39-08"
+ },
+ {
+  "blocking": "E03-02",
+  "blocked": "E26-03"
+ },
+ {
+  "blocking": "E26-03",
+  "blocked": "E26-04"
+ },
+ {
+  "blocking": "E26-03",
+  "blocked": "E26-05"
+ },
+ {
+  "blocking": "E26-04",
+  "blocked": "E26-01"
+ },
+ {
+  "blocking": "E04-01",
+  "blocked": "E26-01"
+ },
+ {
+  "blocking": "E09-05",
+  "blocked": "E26-02"
+ },
+ {
+  "blocking": "E26-02",
+  "blocked": "E26-06"
+ },
+ {
+  "blocking": "E26-04",
+  "blocked": "E26-07"
+ },
+ {
+  "blocking": "E26-06",
+  "blocked": "E26-07"
+ },
+ {
+  "blocking": "E26-04",
+  "blocked": "E27-01"
+ },
+ {
+  "blocking": "E26-05",
+  "blocked": "E27-01"
+ },
+ {
+  "blocking": "E26-02",
+  "blocked": "E27-01"
+ },
+ {
+  "blocking": "E26-05",
+  "blocked": "E27-02"
+ },
+ {
+  "blocking": "E26-06",
+  "blocked": "E27-02"
+ },
+ {
+  "blocking": "E27-01",
+  "blocked": "E27-03"
+ },
+ {
+  "blocking": "E27-02",
+  "blocked": "E27-03"
+ },
+ {
+  "blocking": "E27-03",
+  "blocked": "E28-01"
+ },
+ {
+  "blocking": "E14-02",
+  "blocked": "E28-01"
+ },
+ {
+  "blocking": "E20-02",
+  "blocked": "E28-01"
+ },
+ {
+  "blocking": "E42-03",
+  "blocked": "E28-02"
+ },
+ {
+  "blocking": "E28-01",
+  "blocked": "E28-02"
+ },
+ {
+  "blocking": "E26-03",
+  "blocked": "E29-07"
+ },
+ {
+  "blocking": "E09-03",
+  "blocked": "E29-07"
+ },
+ {
+  "blocking": "E09-05",
+  "blocked": "E29-01"
+ },
+ {
+  "blocking": "E10-02",
+  "blocked": "E29-01"
+ },
+ {
+  "blocking": "E16-01",
+  "blocked": "E29-02"
+ },
+ {
+  "blocking": "E29-01",
+  "blocked": "E29-02"
+ },
+ {
+  "blocking": "E11-01",
+  "blocked": "E29-03"
+ },
+ {
+  "blocking": "E26-06",
+  "blocked": "E29-04"
+ },
+ {
+  "blocking": "E29-02",
+  "blocked": "E29-04"
+ },
+ {
+  "blocking": "E29-03",
+  "blocked": "E29-05"
+ },
+ {
+  "blocking": "E29-04",
+  "blocked": "E29-05"
+ },
+ {
+  "blocking": "E29-05",
+  "blocked": "E29-08"
+ },
+ {
+  "blocking": "E21-01",
+  "blocked": "E29-08"
+ },
+ {
+  "blocking": "E11-03",
+  "blocked": "E29-06"
+ },
+ {
+  "blocking": "E29-08",
+  "blocked": "E29-06"
+ },
+ {
+  "blocking": "E03-01",
+  "blocked": "E32-12"
+ },
+ {
+  "blocking": "E32-12",
+  "blocked": "E32-01"
+ },
+ {
+  "blocking": "E10-03",
+  "blocked": "E32-01"
+ },
+ {
+  "blocking": "E01-05",
+  "blocked": "E32-05"
+ },
+ {
+  "blocking": "E32-01",
+  "blocked": "E32-05"
+ },
+ {
+  "blocking": "E32-05",
+  "blocked": "E32-06"
+ },
+ {
+  "blocking": "E09-04",
+  "blocked": "E32-06"
+ },
+ {
+  "blocking": "E32-05",
+  "blocked": "E32-07"
+ },
+ {
+  "blocking": "E26-02",
+  "blocked": "E32-07"
+ },
+ {
+  "blocking": "E32-05",
+  "blocked": "E32-02"
+ },
+ {
+  "blocking": "E32-02",
+  "blocked": "E32-10"
+ },
+ {
+  "blocking": "E32-10",
+  "blocked": "E32-03"
+ },
+ {
+  "blocking": "E32-05",
+  "blocked": "E32-08"
+ },
+ {
+  "blocking": "E26-06",
+  "blocked": "E32-08"
+ },
+ {
+  "blocking": "E32-14",
+  "blocked": "E32-09"
+ },
+ {
+  "blocking": "E32-05",
+  "blocked": "E32-11"
+ },
+ {
+  "blocking": "E38-04",
+  "blocked": "E32-11"
+ },
+ {
+  "blocking": "E29-05",
+  "blocked": "E32-11"
+ },
+ {
+  "blocking": "E32-13",
+  "blocked": "E32-04"
+ },
+ {
+  "blocking": "E32-07",
+  "blocked": "E32-04"
+ },
+ {
+  "blocking": "E32-06",
+  "blocked": "E32-04"
+ },
+ {
+  "blocking": "E32-08",
+  "blocked": "E32-04"
+ },
+ {
+  "blocking": "E32-11",
+  "blocked": "E32-04"
+ },
+ {
+  "blocking": "E32-09",
+  "blocked": "E32-04"
+ },
+ {
+  "blocking": "E05-S01",
+  "blocked": "E33-01"
+ },
+ {
+  "blocking": "E39-02",
+  "blocked": "E33-01"
+ },
+ {
+  "blocking": "E29-05",
+  "blocked": "E33-01"
+ },
+ {
+  "blocking": "E32-14",
+  "blocked": "E33-01"
+ },
+ {
+  "blocking": "E39-02",
+  "blocked": "E33-02"
+ },
+ {
+  "blocking": "E32-14",
+  "blocked": "E33-02"
+ },
+ {
+  "blocking": "E29-03",
+  "blocked": "E33-03"
+ },
+ {
+  "blocking": "E11-02",
+  "blocked": "E33-03"
+ },
+ {
+  "blocking": "E32-03",
+  "blocked": "E33-03"
+ },
+ {
+  "blocking": "E33-03",
+  "blocked": "E33-04"
+ },
+ {
+  "blocking": "E33-01",
+  "blocked": "E33-04"
+ },
+ {
+  "blocking": "E33-02",
+  "blocked": "E33-04"
+ },
+ {
+  "blocking": "E32-04",
+  "blocked": "E33-04"
+ },
+ {
+  "blocking": "E32-04",
+  "blocked": "E33-05"
+ },
+ {
+  "blocking": "E33-01",
+  "blocked": "E33-06"
+ },
+ {
+  "blocking": "E32-04",
+  "blocked": "E33-06"
+ },
+ {
+  "blocking": "E11-03",
+  "blocked": "E33-07"
+ },
+ {
+  "blocking": "E32-04",
+  "blocked": "E33-07"
+ },
+ {
+  "blocking": "E12-03",
+  "blocked": "E34-00"
+ },
+ {
+  "blocking": "E12-04",
+  "blocked": "E34-00"
+ },
+ {
+  "blocking": "E33-04",
+  "blocked": "E34-00"
+ },
+ {
+  "blocking": "E35-04",
+  "blocked": "E34-00"
+ },
+ {
+  "blocking": "E37-02",
+  "blocked": "E34-01"
+ },
+ {
+  "blocking": "E39-04",
+  "blocked": "E34-01"
+ },
+ {
+  "blocking": "E17-02",
+  "blocked": "E34-02"
+ },
+ {
+  "blocking": "E20-04",
+  "blocked": "E34-02"
+ },
+ {
+  "blocking": "E21-01",
+  "blocked": "E34-02"
+ },
+ {
+  "blocking": "E34-01",
+  "blocked": "E34-02"
+ },
+ {
+  "blocking": "E34-02",
+  "blocked": "E34-03"
+ },
+ {
+  "blocking": "E33-04",
+  "blocked": "E34-04"
+ },
+ {
+  "blocking": "E34-04",
+  "blocked": "E34-05"
+ },
+ {
+  "blocking": "E10-04",
+  "blocked": "E35-01"
+ },
+ {
+  "blocking": "E32-01",
+  "blocked": "E35-01"
+ },
+ {
+  "blocking": "E35-01",
+  "blocked": "E35-02"
+ },
+ {
+  "blocking": "E32-03",
+  "blocked": "E35-02"
+ },
+ {
+  "blocking": "E35-02",
+  "blocked": "E35-05"
+ },
+ {
+  "blocking": "E29-01",
+  "blocked": "E35-03"
+ },
+ {
+  "blocking": "E35-05",
+  "blocked": "E35-03"
+ },
+ {
+  "blocking": "E35-03",
+  "blocked": "E35-06"
+ },
+ {
+  "blocking": "E32-04",
+  "blocked": "E35-04"
+ },
+ {
+  "blocking": "E35-06",
+  "blocked": "E35-04"
+ },
+ {
+  "blocking": "E29-05",
+  "blocked": "E36-01"
+ },
+ {
+  "blocking": "E36-01",
+  "blocked": "E36-02"
+ },
+ {
+  "blocking": "E35-06",
+  "blocked": "E36-02"
+ },
+ {
+  "blocking": "E33-04",
+  "blocked": "E36-02"
+ },
+ {
+  "blocking": "E40-07",
+  "blocked": "E36-03"
+ },
+ {
+  "blocking": "E20-04",
+  "blocked": "E36-04"
+ },
+ {
+  "blocking": "E21-01",
+  "blocked": "E36-04"
+ },
+ {
+  "blocking": "E36-02",
+  "blocked": "E36-04"
+ },
+ {
+  "blocking": "E08-01",
+  "blocked": "E40-04"
+ },
+ {
+  "blocking": "E36-02",
+  "blocked": "E40-04"
+ },
+ {
+  "blocking": "E40-04",
+  "blocked": "E40-07"
+ },
+ {
+  "blocking": "E01-01",
+  "blocked": "E37-01"
+ },
+ {
+  "blocking": "E32-05",
+  "blocked": "E37-06"
+ },
+ {
+  "blocking": "E37-06",
+  "blocked": "E37-02"
+ },
+ {
+  "blocking": "E36-02",
+  "blocked": "E37-02"
+ },
+ {
+  "blocking": "E34-00",
+  "blocked": "E37-02"
+ },
+ {
+  "blocking": "E37-02",
+  "blocked": "E37-03"
+ },
+ {
+  "blocking": "E36-03",
+  "blocked": "E37-03"
+ },
+ {
+  "blocking": "E22-04",
+  "blocked": "E37-04"
+ },
+ {
+  "blocking": "E07-03",
+  "blocked": "E37-04"
+ },
+ {
+  "blocking": "E28-02",
+  "blocked": "E37-04"
+ },
+ {
+  "blocking": "E36-04",
+  "blocked": "E37-04"
+ },
+ {
+  "blocking": "E39-05",
+  "blocked": "E37-04"
+ },
+ {
+  "blocking": "E19-00",
+  "blocked": "E37-04"
+ },
+ {
+  "blocking": "E37-03",
+  "blocked": "E37-04"
+ },
+ {
+  "blocking": "E34-03",
+  "blocked": "E37-05"
+ },
+ {
+  "blocking": "E37-04",
+  "blocked": "E37-05"
+ },
+ {
+  "blocking": "E02-05",
+  "blocked": "E04-01"
+ },
+ {
+  "blocking": "E26-01",
+  "blocked": "E04-02"
+ },
+ {
+  "blocking": "E19-05",
+  "blocked": "E04-02"
+ },
+ {
+  "blocking": "E04-02",
+  "blocked": "E04-03"
+ },
+ {
+  "blocking": "E03-05",
+  "blocked": "E05-S01"
+ },
+ {
+  "blocking": "E03-02",
+  "blocked": "E05-S01"
+ },
+ {
+  "blocking": "E04-03",
+  "blocked": "E05-G01"
+ },
+ {
+  "blocking": "E26-08",
+  "blocked": "E05-G02"
+ },
+ {
+  "blocking": "E05-G01",
+  "blocked": "E05-G02"
+ },
+ {
+  "blocking": "E05-G02",
+  "blocked": "E05-G05"
+ },
+ {
+  "blocking": "E19-02",
+  "blocked": "E05-G03"
+ },
+ {
+  "blocking": "E21-04",
+  "blocked": "E05-G03"
+ },
+ {
+  "blocking": "E17-02",
+  "blocked": "E05-G03"
+ },
+ {
+  "blocking": "E05-G05",
+  "blocked": "E05-G03"
+ },
+ {
+  "blocking": "E08-02",
+  "blocked": "E05-G03"
+ },
+ {
+  "blocking": "E05-G03",
+  "blocked": "E05-G04"
+ },
+ {
+  "blocking": "E03-04",
+  "blocked": "E06-01"
+ },
+ {
+  "blocking": "E19-05",
+  "blocked": "E06-01"
+ },
+ {
+  "blocking": "E06-01",
+  "blocked": "E06-02"
+ },
+ {
+  "blocking": "E06-01",
+  "blocked": "E06-03"
+ },
+ {
+  "blocking": "E04-02",
+  "blocked": "E06-04"
+ },
+ {
+  "blocking": "E06-02",
+  "blocked": "E06-04"
+ },
+ {
+  "blocking": "E07-04",
+  "blocked": "E07-01"
+ },
+ {
+  "blocking": "E06-04",
+  "blocked": "E07-02"
+ },
+ {
+  "blocking": "E07-02",
+  "blocked": "E07-03"
+ },
+ {
+  "blocking": "E07-01",
+  "blocked": "E07-03"
+ },
+ {
+  "blocking": "E04-03",
+  "blocked": "E08-01"
+ },
+ {
+  "blocking": "E06-03",
+  "blocked": "E08-01"
+ },
+ {
+  "blocking": "E06-04",
+  "blocked": "E08-01"
+ },
+ {
+  "blocking": "E08-01",
+  "blocked": "E08-02"
+ },
+ {
+  "blocking": "E27-03",
+  "blocked": "E08-03"
+ },
+ {
+  "blocking": "E08-01",
+  "blocked": "E08-03"
+ },
+ {
+  "blocking": "E08-01",
+  "blocked": "E41-01"
+ },
+ {
+  "blocking": "E33-04",
+  "blocked": "E41-01"
+ },
+ {
+  "blocking": "E41-01",
+  "blocked": "E41-02"
+ },
+ {
+  "blocking": "E22-01",
+  "blocked": "E41-03"
+ },
+ {
+  "blocking": "E05-G03",
+  "blocked": "E41-03"
+ },
+ {
+  "blocking": "E41-02",
+  "blocked": "E41-03"
+ },
+ {
+  "blocking": "E41-03",
+  "blocked": "E41-04"
+ },
+ {
+  "blocking": "E04-04",
+  "blocked": "E18-01"
+ },
+ {
+  "blocking": "E39-02",
+  "blocked": "E18-01"
+ },
+ {
+  "blocking": "E18-01",
+  "blocked": "E18-02"
+ },
+ {
+  "blocking": "E18-02",
+  "blocked": "E18-03"
+ },
+ {
+  "blocking": "E18-03",
+  "blocked": "E18-04"
+ },
+ {
+  "blocking": "E18-02",
+  "blocked": "E19-03"
+ },
+ {
+  "blocking": "E06-02",
+  "blocked": "E19-03"
+ },
+ {
+  "blocking": "E04-03",
+  "blocked": "E19-02"
+ },
+ {
+  "blocking": "E06-02",
+  "blocked": "E19-02"
+ },
+ {
+  "blocking": "E19-02",
+  "blocked": "E19-00"
+ },
+ {
+  "blocking": "E19-03",
+  "blocked": "E19-00"
+ },
+ {
+  "blocking": "E18-04",
+  "blocked": "E19-00"
+ },
+ {
+  "blocking": "E07-01",
+  "blocked": "E19-00"
+ },
+ {
+  "blocking": "E30-06",
+  "blocked": "E19-00"
+ },
+ {
+  "blocking": "E05-G03",
+  "blocked": "E19-01"
+ },
+ {
+  "blocking": "E19-00",
+  "blocked": "E19-01"
+ },
+ {
+  "blocking": "E19-01",
+  "blocked": "E19-04"
+ },
+ {
+  "blocking": "E22-05",
+  "blocked": "E22-04"
+ },
+ {
+  "blocking": "E06-04",
+  "blocked": "E22-04"
+ },
+ {
+  "blocking": "E05-G02",
+  "blocked": "E22-01"
+ },
+ {
+  "blocking": "E22-04",
+  "blocked": "E22-01"
+ },
+ {
+  "blocking": "E22-01",
+  "blocked": "E22-02"
+ },
+ {
+  "blocking": "E22-02",
+  "blocked": "E22-03"
+ },
+ {
+  "blocking": "E41-04",
+  "blocked": "E22-03"
+ },
+ {
+  "blocking": "E34-00",
+  "blocked": "E30-01"
+ },
+ {
+  "blocking": "E05-G02",
+  "blocked": "E30-02"
+ },
+ {
+  "blocking": "E30-06",
+  "blocked": "E30-02"
+ },
+ {
+  "blocking": "E30-02",
+  "blocked": "E30-03"
+ },
+ {
+  "blocking": "E19-01",
+  "blocked": "E30-03"
+ },
+ {
+  "blocking": "E18-05",
+  "blocked": "E30-04"
+ },
+ {
+  "blocking": "E30-03",
+  "blocked": "E30-04"
+ },
+ {
+  "blocking": "E41-02",
+  "blocked": "E30-05"
+ },
+ {
+  "blocking": "E30-04",
+  "blocked": "E30-05"
+ },
+ {
+  "blocking": "E05-G04",
+  "blocked": "E31-01"
+ },
+ {
+  "blocking": "E19-04",
+  "blocked": "E31-01"
+ },
+ {
+  "blocking": "E30-05",
+  "blocked": "E31-01"
+ },
+ {
+  "blocking": "E22-01",
+  "blocked": "E31-02"
+ },
+ {
+  "blocking": "E31-01",
+  "blocked": "E31-03"
+ },
+ {
+  "blocking": "E22-02",
+  "blocked": "E31-04"
+ },
+ {
+  "blocking": "E31-02",
+  "blocked": "E31-04"
+ },
+ {
+  "blocking": "E31-03",
+  "blocked": "E31-04"
+ },
+ {
+  "blocking": "E41-04",
+  "blocked": "E31-05"
+ },
+ {
+  "blocking": "E31-04",
+  "blocked": "E31-05"
+ },
+ {
+  "blocking": "E44-06",
+  "blocked": "E23-01"
+ },
+ {
+  "blocking": "E23-01",
+  "blocked": "E23-02"
+ },
+ {
+  "blocking": "E23-02",
+  "blocked": "E23-03"
+ },
+ {
+  "blocking": "E44-02",
+  "blocked": "E24-01"
+ },
+ {
+  "blocking": "E44-02",
+  "blocked": "E25-01"
+ },
+ {
+  "blocking": "E25-01",
+  "blocked": "E25-02"
+ },
+ {
+  "blocking": "E44-02",
+  "blocked": "E43-01"
+ },
+ {
+  "blocking": "E43-01",
+  "blocked": "E43-02"
+ },
+ {
+  "blocking": "E43-02",
+  "blocked": "E43-03"
+ },
+ {
+  "blocking": "E03-02",
+  "blocked": "E13-03"
+ },
+ {
+  "blocking": "E13-03",
+  "blocked": "E13-01"
+ },
+ {
+  "blocking": "E13-01",
+  "blocked": "E13-02"
+ },
+ {
+  "blocking": "E13-02",
+  "blocked": "E14-01"
+ },
+ {
+  "blocking": "E09-05",
+  "blocked": "E14-01"
+ },
+ {
+  "blocking": "E14-01",
+  "blocked": "E14-02"
+ },
+ {
+  "blocking": "E29-04",
+  "blocked": "E14-02"
+ },
+ {
+  "blocking": "E13-02",
+  "blocked": "E15-01"
+ },
+ {
+  "blocking": "E10-02",
+  "blocked": "E15-01"
+ },
+ {
+  "blocking": "E13-02",
+  "blocked": "E16-01"
+ },
+ {
+  "blocking": "E10-03",
+  "blocked": "E16-01"
+ },
+ {
+  "blocking": "E16-01",
+  "blocked": "E16-03"
+ },
+ {
+  "blocking": "E38-02",
+  "blocked": "E16-03"
+ },
+ {
+  "blocking": "E14-01",
+  "blocked": "E16-03"
+ },
+ {
+  "blocking": "E35-06",
+  "blocked": "E16-03"
+ },
+ {
+  "blocking": "E16-01",
+  "blocked": "E16-02"
+ },
+ {
+  "blocking": "E11-01",
+  "blocked": "E16-02"
+ },
+ {
+  "blocking": "E13-02",
+  "blocked": "E17-01"
+ },
+ {
+  "blocking": "E06-02",
+  "blocked": "E17-01"
+ },
+ {
+  "blocking": "E15-01",
+  "blocked": "E17-02"
+ },
+ {
+  "blocking": "E14-02",
+  "blocked": "E17-02"
+ },
+ {
+  "blocking": "E04-03",
+  "blocked": "E17-02"
+ },
+ {
+  "blocking": "E17-01",
+  "blocked": "E17-02"
+ },
+ {
+  "blocking": "E39-02",
+  "blocked": "E20-01"
+ },
+ {
+  "blocking": "E20-01",
+  "blocked": "E20-02"
+ },
+ {
+  "blocking": "E18-04",
+  "blocked": "E20-02"
+ },
+ {
+  "blocking": "E20-01",
+  "blocked": "E20-03"
+ },
+ {
+  "blocking": "E18-04",
+  "blocked": "E20-03"
+ },
+ {
+  "blocking": "E20-01",
+  "blocked": "E20-04"
+ },
+ {
+  "blocking": "E18-04",
+  "blocked": "E20-04"
+ },
+ {
+  "blocking": "E17-02",
+  "blocked": "E20-05"
+ },
+ {
+  "blocking": "E20-02",
+  "blocked": "E20-05"
+ },
+ {
+  "blocking": "E20-03",
+  "blocked": "E20-05"
+ },
+ {
+  "blocking": "E20-04",
+  "blocked": "E20-05"
+ },
+ {
+  "blocking": "E19-00",
+  "blocked": "E20-05"
+ },
+ {
+  "blocking": "E42-03",
+  "blocked": "E20-06"
+ },
+ {
+  "blocking": "E20-05",
+  "blocked": "E20-06"
+ },
+ {
+  "blocking": "E18-04",
+  "blocked": "E21-01"
+ },
+ {
+  "blocking": "E21-01",
+  "blocked": "E21-02"
+ },
+ {
+  "blocking": "E08-03",
+  "blocked": "E21-02"
+ },
+ {
+  "blocking": "E21-04",
+  "blocked": "E21-03"
+ },
+ {
+  "blocking": "E21-01",
+  "blocked": "E21-03"
+ },
+ {
+  "blocking": "E16-03",
+  "blocked": "E42-01"
+ },
+ {
+  "blocking": "E20-06",
+  "blocked": "E42-01"
+ },
+ {
+  "blocking": "E37-05",
+  "blocked": "E42-02"
+ },
+ {
+  "blocking": "E30-04",
+  "blocked": "E42-02"
+ },
+ {
+  "blocking": "E01-02",
+  "blocked": "E01-08"
+ },
+ {
+  "blocking": "E01-01",
+  "blocked": "E01-09"
+ },
+ {
+  "blocking": "E40-06",
+  "blocked": "E44-07"
+ },
+ {
+  "blocking": "E40-01",
+  "blocked": "E40-09"
+ },
+ {
+  "blocking": "E01-04",
+  "blocked": "E40-10"
+ },
+ {
+  "blocking": "E40-02",
+  "blocked": "E40-10"
+ },
+ {
+  "blocking": "E02-01",
+  "blocked": "E08-04"
+ },
+ {
+  "blocking": "E26-01",
+  "blocked": "E26-08"
+ },
+ {
+  "blocking": "E03-03",
+  "blocked": "E26-08"
+ },
+ {
+  "blocking": "E32-05",
+  "blocked": "E32-13"
+ },
+ {
+  "blocking": "E32-03",
+  "blocked": "E32-14"
+ },
+ {
+  "blocking": "E27-03",
+  "blocked": "E32-14"
+ },
+ {
+  "blocking": "E09-02",
+  "blocked": "E09-05"
+ },
+ {
+  "blocking": "E13-01",
+  "blocked": "E04-04"
+ },
+ {
+  "blocking": "E04-01",
+  "blocked": "E04-04"
+ },
+ {
+  "blocking": "E06-02",
+  "blocked": "E06-05"
+ },
+ {
+  "blocking": "E03-03",
+  "blocked": "E19-05"
+ },
+ {
+  "blocking": "E40-03",
+  "blocked": "E20-07"
+ },
+ {
+  "blocking": "E20-01",
+  "blocked": "E20-07"
+ },
+ {
+  "blocking": "E21-01",
+  "blocked": "E20-07"
+ },
+ {
+  "blocking": "E04-03",
+  "blocked": "E22-05"
+ },
+ {
+  "blocking": "E20-07",
+  "blocked": "E23-04"
+ },
+ {
+  "blocking": "E07-03",
+  "blocked": "E23-04"
+ },
+ {
+  "blocking": "E36-03",
+  "blocked": "E23-04"
+ },
+ {
+  "blocking": "E04-03",
+  "blocked": "E30-06"
+ },
+ {
+  "blocking": "E06-04",
+  "blocked": "E30-06"
+ },
+ {
+  "blocking": "E30-01",
+  "blocked": "E30-06"
+ },
+ {
+  "blocking": "E04-03",
+  "blocked": "E21-04"
+ },
+ {
+  "blocking": "E32-11",
+  "blocked": "E21-04"
+ },
+ {
+  "blocking": "E06-04",
+  "blocked": "E21-04"
+ },
+ {
+  "blocking": "E42-03",
+  "blocked": "E18-05"
+ },
+ {
+  "blocking": "E18-04",
+  "blocked": "E18-05"
+ },
+ {
+  "blocking": "E04-04",
+  "blocked": "E42-03"
+ },
+ {
+  "blocking": "E39-02",
+  "blocked": "E42-03"
+ },
+ {
+  "blocking": "E23-03",
+  "blocked": "E42-04"
+ },
+ {
+  "blocking": "E01-06",
+  "blocked": "E05-G06"
+ },
+ {
+  "blocking": "E06-03",
+  "blocked": "E07-04"
+ },
+ {
+  "blocking": "E06-04",
+  "blocked": "E07-04"
+ },
+ {
+  "blocking": "E01-04",
+  "blocked": "E40-11"
+ },
+ {
+  "blocking": "E40-01",
+  "blocked": "E40-11"
+ },
+ {
+  "blocking": "E01-06",
+  "blocked": "E42-05"
+ },
+ {
+  "blocking": "E42-02",
+  "blocked": "E42-05"
+ },
+ {
+  "blocking": "E31-01",
+  "blocked": "E42-05"
+ }
+]
