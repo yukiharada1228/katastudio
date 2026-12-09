@@ -9,7 +9,7 @@
   "acceptance_tests": 789,
   "labels": 47,
   "adrs": 53,
-  "risks": 26,
+  "risks": 30,
   "milestones": 6,
   "release_gates": 9,
   "priorities": {
@@ -43,7 +43,6 @@
   "post_gate_p0_issues": [],
   "initial_ready": [
     "E01-05",
-    "E40-08",
     "E03-02",
     "E03-04",
     "E32-12",

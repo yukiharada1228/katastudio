@@ -483,7 +483,7 @@
 | E40-03 (#82) | R0 | P0 | spike | critical | para+human | blocked | localhostでのorigin・Cookie分離とポート横取り Spike | E01-01, E02-06, E03-05, E03-02, E02-02, E02-03 |
 | E40-05 (#76) | R0 | P0 | spike | high | para+human | deferred | 独立Verification Sandboxの成立性 Spike | E02-01 |
 | E40-06 (#92) | R0 | P0 | adr | critical | para+human | blocked | ローカル版の信頼境界の決定と残余リスク受容（ADR-033／ADR-034の改訂） | E01-07, E40-08, E01-04, E40-01, E40-03, E02-05, E40-09, E40-11, E40-10 |
-| E40-08 (#52) | R0 | P0 | documentation | high | para | ready | 脅威モデル（STRIDE）と信頼境界図の作成（ローカル実行版） | — |
+| E40-08 (#52) | R0 | P0 | documentation | high | para | done | 脅威モデル（STRIDE）と信頼境界図の作成（ローカル実行版） | — |
 | E40-04 (#218) | R2 | P0 | security | high | para+human | deferred | Verification Sandbox（不変snapshot入力・固定digestの静的検査器・証跡契約） | E08-01, E36-02 |
 | E40-07 (#224) | R2 | P0 | security | high | para+human | deferred | 未信頼runnerでのbuild／test実行と管理側観測 | E40-04 |
 | E40-09 (#84) | R0 | P0 | spike | critical | para+human | deferred | Agent／Execution別コンテナ構成の同期・実行契約 試作Spike | E40-01 |

@@ -3701,7 +3701,8 @@
    "SEC-04-AT"
   ],
   "local_adaptation": "本文をローカル実行版として改訂済み（2026-12-09）",
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#285",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -3720,14 +3721,13 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
    "area:security",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
    "plan:managed"
   ]
  },
