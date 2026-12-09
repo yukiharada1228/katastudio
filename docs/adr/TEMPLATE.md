@@ -47,7 +47,7 @@ DEC <決定内容（accepted 以降）>
 
 ## 承認の記録
 
-誰が承認するかは `docs/planning/delegation.md`（2026-12-09の所有者の決定）による。
+誰が承認するかは `docs/planning/delegation.md`（2026-12-09の所有者の決定）による。Issue本文の「人間の承認を得て accepted にする」との優先順位は `docs/development/autonomous-workflow.md` §1 による。
 
 - 所有者に残す判断（段階判定、公開、費用、名称、規約・ライセンスの解釈、提供形態など）: `HUM` に「承認者: 所有者（YYYY-MM-DD）。発言の記録: 「…」」の形で、所有者の発言を引用して記録する（例: `planning/src/adrs.txt` の ADR-001、ADR-049、ADR-050）。AIが作成・レビューしただけでは accepted にしない。
 - 委任された技術的な判断: 実装担当が検証結果と一次資料に基づいて決め、`HUM` に「技術方針の判断の委任（docs/planning/delegation.md、2026-12-09）に基づき <担当Issue> で決定。所有者へ報告: <PR番号>」と記録する。実装者と別の担当によるレビューは省略しない。所有者はいつでも覆せる。

@@ -14,6 +14,20 @@ KataStudioは利用者が自分のPCで使うローカルのツールである�
 
 判断の分担は `docs/planning/delegation.md` に従う。技術的な判断（`type:adr`・`type:security`・`risk:critical／high` の完了承認を含む）は実装担当に委任されており、根拠をADRに記録して完了時に所有者へ報告する。段階判定、公開、費用、名称、規約・ライセンスの解釈などは所有者に残っており、AIが作成・レビューしただけで承認済みとして扱わない。
 
+### Issue本文の「人間の承認」との優先順位
+
+生成されたIssue本文と計画には、`docs/planning/delegation.md`（2026-12-09の所有者の決定）より前の規則が残っている。
+
+- Definition of Done の「type:adr・type:security・risk:critical／highのIssueは人間のレビュー承認が必須」（`planning/src/build.py` の `DOD_BASE`）
+- 「このIssueで決定するADR: …（人間の承認を得て accepted にする）」（`planning/tools/plan_lib.py` の `render_issue`）
+- ラベル `execution:human-required`（`planning/validate-plan.py` が type:adr・type:security・risk:critical のIssueに必須としている）
+
+これらとこの文書・`delegation.md` が食い違うときは、`delegation.md` を優先して次のように読む。計画の生成元の文言は別の計画PRで直すまで変更しない。
+
+- 「人間のレビュー承認」「人間の承認を得て accepted にする」: その判断が `delegation.md` の「委任された判断」に当たるなら、実装担当が決め、実装者と別の担当（別エージェントでよい）のレビューでCritical／Highの指摘が解消され、ADRの `HUM` に委任に基づく決定と報告PRを記録し（`docs/adr/TEMPLATE.md`）、完了時に所有者へ報告したことで満たしたとみなす。「所有者に残す判断」に当たるなら、所有者の明示の承認が必要で、AIのレビューでは代えられない。
+- `execution:human-required`: ラベルだけでは所有者の作業が要るとは限らない。Issue本文の「人間の判断・承認が必要な事項」（`pre_start_decisions`）や所有者のアカウントを使う作業など、`delegation.md` の「所有者に残す判断」に当たる項目は所有者が行う。それ以外は上の項目と同じく委任として扱う。
+- どちらに当たるか判断できない場合は、所有者に残す判断として扱い、PRに「所有者の判断待ち」と書く。
+
 ## 2. 着手するIssueを選ぶ
 
 ```sh
