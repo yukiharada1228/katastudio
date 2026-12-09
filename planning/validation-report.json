@@ -42,11 +42,14 @@
   "p0_gate_ancestors_including_gate": 195,
   "post_gate_p0_issues": [],
   "initial_ready": [
-    "E01-05",
-    "E03-02",
     "E03-04",
     "E32-12",
-    "E12-03"
+    "E09-01",
+    "E13-03",
+    "E26-03",
+    "E40-01",
+    "E40-03",
+    "E04-01"
   ],
   "initial_needs_decision": [
     "E12-02",

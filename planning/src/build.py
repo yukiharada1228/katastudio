@@ -113,7 +113,7 @@ DOD_BASE = [
     'Acceptance Criteriaの全項目を、記載したGiven/When/Thenのとおり実行し結果をPRに添付した（未実行の項目を成功と記録しない）',
     'Test Planの5分類（Normal/Edge/Failure/Security/Regression）の各項目が自動テストまたは記録済み手順として存在し、CIが成功している',
     'Required Evidenceを秘密除去のうえPRまたはdocs/配下に保存した',
-    '実装者と別のレビュー担当がReview Focusに沿ってレビューし、Critical/High指摘が解消されている（type:adr・type:security・risk:critical／highのIssueは人間のレビュー承認が必須。それ以外は別エージェントによるレビューも可）',
+    '実装者と別のレビュー担当がReview Focusに沿ってレビューし、Critical/High指摘が解消されている（type:adr・type:security・risk:critical／highのIssueの完了承認は docs/planning/delegation.md の分担に従う。技術的な判断は別のレビュー担当〔別エージェント可〕の確認のうえ実装担当が決めて所有者へ報告し、所有者に残す判断は所有者が承認する）',
     '自Issueの受入試験定義（planning/acceptance-tests.json）を実装PRで変更していない（変更が必要な場合は別PRで人間の承認を得る）',
     'Technical DesignがScope以上の具体性を持たない場合、実装の最初のコミットで設計メモ（データ構造・インターフェース・失敗時の挙動）をPRに追加し、レビューを受けてから実装した',
     'planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする',

@@ -110,7 +110,7 @@ def render_issue(x, plan, nums):
     if x['pre_start_decisions']:
         d += ['', '**人間の判断・承認が必要な事項（「完了時」と書かれたもの以外は着手前に必要）**', _ul(x['pre_start_decisions'])]
     if x.get('decides_adrs'):
-        d += ['', '**このIssueで決定するADR**: ' + '、'.join(x['decides_adrs']) + '（人間の承認を得て accepted にする）']
+        d += ['', '**このIssueで決定するADR**: ' + '、'.join(x['decides_adrs']) + '（docs/planning/delegation.md の分担に従って承認し、accepted にする）']
     d += ['', '依存の正本はGitHubネイティブのIssue依存関係（blocked by）および `planning/dependencies.json`。親Epicとの親子関係は実装依存ではない。']
     L.append('## Dependencies\n\n' + '\n'.join(d))
     L.append('## Acceptance Criteria\n\n' + '\n'.join(
