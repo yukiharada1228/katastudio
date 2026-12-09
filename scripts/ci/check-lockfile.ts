@@ -7,9 +7,11 @@
 //   - .npmrc does not switch the registry.
 // Other package managers' lockfiles (yarn.lock, pnpm-lock.yaml) are rejected: npm is the only one in use.
 //
-// With `--base <git ref>` (CI on pull requests) it also fails when a lockfile changed but no package.json
-// at or below the lockfile's directory changed (a lockfile-only change is how a dependency can be swapped
-// without anyone noticing). KATA_ALLOW_LOCKFILE_ONLY=1 (set by CI from the `deps:lockfile-only` label)
+// With `--base <git ref>` (CI on pull requests) it also fails when a lockfile changed but none of its own
+// manifests (the package.json next to it and its declared workspaces' package.json) changed a dependency
+// field (a lockfile-only change is how a dependency can be swapped without anyone noticing). Unrelated
+// package.json files (spikes/*, tests/fixtures/**) and non-dependency edits (scripts, description) do not
+// count. This is a tripwire: the lockfile diff itself is still reviewed (docs/operations/dependency-policy.md). KATA_ALLOW_LOCKFILE_ONLY=1 (set by CI from the `deps:lockfile-only` label)
 // turns that one rule into a notice; the registry rules still apply.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -61,12 +63,61 @@ export function checkNpmrc(file: string, text: string): LockfileFinding[] {
   return out;
 }
 
-/** Lockfiles that changed while no package.json at or below their directory changed. */
-export function lockfileOnlyChanges(changed: string[]): string[] {
-  const manifests = changed.filter((f) => posix.basename(f) === 'package.json').map((f) => posix.dirname(f));
+/** package.json fields that decide what a lockfile contains. */
+export const DEPENDENCY_FIELDS = [
+  'dependencies', 'devDependencies', 'peerDependencies', 'peerDependenciesMeta', 'optionalDependencies',
+  'bundleDependencies', 'bundledDependencies', 'overrides', 'workspaces',
+] as const;
+
+/** True when two package.json texts differ in a dependency field (a missing or unparsable side counts as a change). */
+export function dependencyFieldsChanged(before: string | undefined, after: string | undefined): boolean {
+  if (before === undefined || after === undefined) return true;
+  let a: Record<string, unknown>, b: Record<string, unknown>;
+  try {
+    a = JSON.parse(before) as Record<string, unknown>;
+    b = JSON.parse(after) as Record<string, unknown>;
+  } catch {
+    return true;
+  }
+  return DEPENDENCY_FIELDS.some((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+}
+
+/**
+ * The manifests whose dependencies a lockfile records: the package.json next to it and, when that manifest
+ * declares workspaces (`<dir>/*` only, as in scripts/ci/workspaces.ts), `<dir>/<name>/package.json` of each
+ * workspace. A package.json anywhere else (spikes/*, tests/fixtures/**, nested non-workspace projects) is not
+ * one of them, so touching it does not excuse a change to this lockfile.
+ */
+export function ownedManifest(lockfile: string, manifest: string, workspacePatterns: string[]): boolean {
+  const dir = posix.dirname(lockfile);
+  const rel = dir === '.' ? manifest : manifest.startsWith(`${dir}/`) ? manifest.slice(dir.length + 1) : undefined;
+  if (rel === undefined) return false;
+  if (rel === 'package.json') return true;
+  return workspacePatterns.some((pattern) => {
+    const m = /^([A-Za-z0-9_.-]+)\/\*$/.exec(pattern);
+    if (!m?.[1]) throw new Error(`unsupported workspace pattern in ${dir}/package.json: ${pattern}`);
+    const parts = rel.split('/');
+    return parts.length === 3 && parts[0] === m[1] && parts[2] === 'package.json';
+  });
+}
+
+export interface LockfileOnlyOptions {
+  /** Workspace patterns declared by the package.json in a lockfile's directory (default: none). */
+  workspaces?: (lockfileDir: string) => string[];
+  /** Whether a changed package.json changed a dependency field (default: any change counts). */
+  dependencyChanged?: (manifest: string) => boolean;
+}
+
+/**
+ * Lockfiles that changed while none of their own manifests (see ownedManifest) changed a dependency field.
+ * This is a tripwire, not proof: a PR that edits one dependency of a manifest can still change unrelated
+ * entries of the same lockfile, so the lockfile diff itself must still be reviewed.
+ */
+export function lockfileOnlyChanges(changed: string[], opts: LockfileOnlyOptions = {}): string[] {
+  const manifests = changed.filter((f) => posix.basename(f) === 'package.json');
   return changed.filter(isLockfile).filter((lock) => {
-    const dir = posix.dirname(lock);
-    return !manifests.some((m) => dir === '.' || m === dir || m.startsWith(`${dir}/`));
+    const patterns = opts.workspaces?.(posix.dirname(lock)) ?? [];
+    return !manifests.some((m) => ownedManifest(lock, m, patterns) && (opts.dependencyChanged?.(m) ?? true));
   });
 }
 
@@ -89,6 +140,25 @@ function changedSince(root: string, base: string): string[] {
   return out.split('\0').filter(Boolean);
 }
 
+function fileAt(root: string, rev: string, file: string): string | undefined {
+  try {
+    return execFileSync('git', ['show', `${rev}:${file}`], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return undefined;
+  }
+}
+
+function workspacesAt(root: string, dir: string): string[] {
+  const text = fileAt(root, 'HEAD', dir === '.' ? 'package.json' : `${dir}/package.json`);
+  if (text === undefined) return [];
+  try {
+    const w = (JSON.parse(text) as { workspaces?: unknown }).workspaces;
+    return Array.isArray(w) ? w.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
 if (import.meta.main) {
   const root = process.cwd();
   const findings = checkRepository(root, trackedFiles(root));
@@ -101,13 +171,17 @@ if (import.meta.main) {
   const baseIndex = process.argv.indexOf('--base');
   const base = baseIndex >= 0 ? process.argv[baseIndex + 1] : undefined;
   if (base) {
-    const only = lockfileOnlyChanges(changedSince(root, base));
+    const mergeBase = execFileSync('git', ['merge-base', base, 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+    const only = lockfileOnlyChanges(changedSince(root, base), {
+      workspaces: (dir) => workspacesAt(root, dir),
+      dependencyChanged: (m) => dependencyFieldsChanged(fileAt(root, mergeBase, m), fileAt(root, 'HEAD', m)),
+    });
     if (only.length && process.env.KATA_ALLOW_LOCKFILE_ONLY === '1') {
-      for (const f of only) console.log(`lockfile check: ${f} changed without a package.json change (allowed by the deps:lockfile-only label)`);
+      for (const f of only) console.log(`lockfile check: ${f} changed without a dependency change in its own package.json or its workspaces' (allowed by the deps:lockfile-only label)`);
     } else if (only.length) {
       failed = true;
       for (const f of only)
-        console.error(`lockfile check: ${f} changed without a package.json change since ${base}; explain the change and add the deps:lockfile-only label (docs/operations/dependency-policy.md)`);
+        console.error(`lockfile check: ${f} changed without a dependency change in its own package.json or its workspaces' since ${base}; explain the change and add the deps:lockfile-only label (docs/operations/dependency-policy.md)`);
     }
   } else {
     console.log('lockfile check: no --base given, the lockfile-only diff rule was not evaluated (CI evaluates it on pull requests)');

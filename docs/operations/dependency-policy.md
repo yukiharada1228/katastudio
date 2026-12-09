@@ -10,7 +10,7 @@
 | 検査 | コマンド | ネットワーク | `npm run check` | CI |
 |---|---|---|---|---|
 | lockfileの取得元とintegrity | `npm run check:lockfile` | 不要 | 含む | `ci`・`supply-chain` |
-| lockfileだけの変更（package.json変更なし） | `node scripts/ci/check-lockfile.ts --base origin/develop` | 不要（git履歴） | 含まない（比較対象がないため） | `supply-chain`（pull_request） |
+| lockfileだけの変更（自分のpackage.jsonの依存欄の変更なし） | `node scripts/ci/check-lockfile.ts --base origin/develop` | 不要（git履歴） | 含まない（比較対象がないため） | `supply-chain`（pull_request） |
 | install scriptの許可リスト | `npm run check:install-scripts` | 不要 | 含む | `ci`・`supply-chain` |
 | 禁止依存（LLM SDK、ClaudeのOAuth／APIエンドポイント） | `npm run check:forbidden-deps` | 不要 | 含む | `ci`・`supply-chain` |
 | SBOM（CycloneDX 1.5） | `npm run check:sbom`（検証のみ）／`node scripts/ci/sbom.ts --out sbom.cdx.json` | 不要 | 含む（検証のみ） | `supply-chain`（成果物 `sbom-cyclonedx` として90日保存） |
@@ -24,11 +24,13 @@
 - npm以外のlockfile（`yarn.lock`、`pnpm-lock.yaml`、`bun.lock(b)`）は置かない。
 - 追跡されている全ての `package-lock.json`（ルート、`spikes/*` を含む。`tests/fixtures/` は除く）で、インストールされる全パッケージの `resolved` が `https://registry.npmjs.org/` で始まり、`sha512-` のintegrityを持つこと。git・http・`file:`・tarball URL・他のregistryは、パッケージのパスと共に報告して失敗する。ワークスペースへのリンクは `apps/` か `packages/` の下だけを指すこと。
 - `.npmrc` で `registry=` または `@scope:registry=` を公式以外に変えない。
-- pull requestで、lockfileが変わったのに、そのlockfileのディレクトリ以下の `package.json` が変わっていない場合は失敗する（依存を気づかれずに差し替える経路のため）。推移的な依存だけの更新（脆弱性修正等）が必要な場合は、PR本文に理由と変わったパッケージを書き、レビューのうえ `deps:lockfile-only` ラベルを付ける。ラベルで外れるのはこの規則だけで、取得元とintegrityの検査は外れない。
+- pull requestで、lockfileが変わったのに、そのlockfileが記録する `package.json`（lockfileと同じディレクトリの `package.json` と、それが `workspaces` で宣言するワークスペース。ルートのlockfileならルートと `apps/*`・`packages/*` の `package.json`）のどれも依存欄（`dependencies`・`devDependencies`・`peerDependencies`・`peerDependenciesMeta`・`optionalDependencies`・`bundle(d)Dependencies`・`overrides`・`workspaces`）を変えていない場合は失敗する（依存を気づかれずに差し替える経路のため）。`spikes/*`・`tests/fixtures/**` 等の無関係な `package.json` や、`scripts`・`description` だけの変更では外れない。
+  - この規則は検知の目印であり、証明ではない。ある依存を1つ変えたPRが、同じlockfileの無関係な項目（推移的な依存を含む）も差し替えることは防げない。依存を変えるPRのレビューでは、lockfileの差分で変わったパッケージが `package.json` の変更で説明できるかを確かめる。推移的な依存だけの更新（脆弱性修正等）が必要な場合は、PR本文に理由と変わったパッケージを書き、レビューのうえ `deps:lockfile-only` ラベルを付ける。ラベルで外れるのはこの規則だけで、取得元とintegrityの検査は外れない。
 
 ## 3. install script
 
 - ルートの `.npmrc` に `ignore-scripts=true` を置き、依存の `preinstall`・`install`・`postinstall` を既定で実行しない（`npm ci` も `npm install` も同じ）。CIは念のため `npm ci --ignore-scripts` と明示する。
+  - npmは `.npmrc` の同じキーを後の行で上書きする（npm 11.20.0で、`ignore-scripts=true` の後に `ignore-scripts=false` を置くと `npm config get ignore-scripts` は false。2026-12-10に実測）。このため検査は、セクション外の `ignore-scripts` の行が1つ以上あり、その全てが厳密に `true` であることを求める（`false`・`"false"`・`0`・値なし等が1行でもあれば失敗）。検査が通る `.npmrc` で npm自身が true と解釈することを `tests/ci/check-install-scripts.test.ts` が `npm config get` で確かめる。
   - `npm run <script>`・`npm test` のように明示したスクリプトは実行される。`pre<name>`／`post<name>` は実行されないため、ルートとワークスペースの `package.json` には pre／post スクリプトとinstall系のlifecycle（`preinstall`・`install`・`postinstall`・`prepare` 等）を置かない（`npm run check:install-scripts` が検出して失敗する）。
 - ルートの `package-lock.json` で `hasInstallScript` を持つパッケージは、`scripts/ci/dependency-policy.json` の `installScripts` に理由付きで載っていなければ失敗する。どのパッケージにも当たらない古い項目も失敗にする。
   - `run: false`: スクリプトを確認し、実行しなくても動くと判断したもの。現在は `fsevents`（vite経由。gypfileから `node-gyp rebuild` が推定されるが、ビルド済みの `fsevents.node` を同梱している）。

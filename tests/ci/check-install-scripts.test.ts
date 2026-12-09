@@ -16,6 +16,32 @@ describe('install-script policy', () => {
     expect(npmrcIgnoresScripts('ignore-scripts=false\n# ignore-scripts=true\n')).toBe(false);
   });
 
+  // npm uses the last top-level value; a later `false` must not hide behind an earlier `true`.
+  const npmrcCases: [string, boolean][] = [
+    ['ignore-scripts=true\n', true],
+    ['ignore-scripts = true\r\nsave-exact=true\n', true],
+    ['ignore-scripts=true\nignore-scripts=false\n', false],
+    ['ignore-scripts=false\nignore-scripts=true\n', false],
+    ['ignore-scripts=true\nignore-scripts="false"\n', false],
+    ['ignore-scripts=true\nignore-scripts=0\n', false],
+    ['ignore-scripts=true\n[x]\nignore-scripts=false\n', true],
+    ['[x]\nignore-scripts=true\n', false],
+    ['save-exact=true\n', false],
+  ];
+  it('requires every top-level ignore-scripts line to be true', () => {
+    for (const [text, expected] of npmrcCases) expect(npmrcIgnoresScripts(text), JSON.stringify(text)).toBe(expected);
+  });
+
+  it('never passes an .npmrc for which npm itself does not resolve ignore-scripts to true', () => {
+    const env = isolatedNpmEnv();
+    for (const [text] of npmrcCases) {
+      const dir = tmpRepo({ 'package.json': { name: 'x', version: '0.0.0', private: true }, '.npmrc': text });
+      const r = spawnSync('npm', ['config', 'get', 'ignore-scripts'], { cwd: dir, env, encoding: 'utf8' });
+      expect(r.status).toBe(0);
+      if (npmrcIgnoresScripts(text)) expect(r.stdout.trim(), JSON.stringify(text)).toBe('true');
+    }
+  }, 60_000);
+
   it('reports packages with install scripts that are not allowlisted, and stale allowlist entries', () => {
     const lock: Lockfile = {
       name: 'x', lockfileVersion: 3, packages: {

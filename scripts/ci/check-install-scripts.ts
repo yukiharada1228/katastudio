@@ -57,9 +57,25 @@ export function skippedOwnScripts(manifests: { dir: string; manifest: PackageMan
   return out;
 }
 
-/** The .npmrc must keep ignore-scripts=true (the default this policy relies on). */
+/**
+ * The .npmrc must keep ignore-scripts=true (the default this policy relies on). npm reads the file as ini:
+ * a later line overrides an earlier one (measured with npm 11.20.0: `ignore-scripts=true` followed by
+ * `ignore-scripts=false` gives false), keys are case-sensitive, and keys under a `[section]` header do not set
+ * the top-level config. So every top-level ignore-scripts line must say exactly `true` (not just one of them):
+ * any other value anywhere, even before a `true`, fails, which also covers "the last one wins".
+ */
 export function npmrcIgnoresScripts(text: string): boolean {
-  return text.split('\n').some((l) => /^\s*ignore-scripts\s*=\s*true\s*$/.test(l));
+  const values: string[] = [];
+  for (const raw of text.split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#') || line.startsWith(';')) continue;
+    if (line.startsWith('[')) break; // section: no longer top-level config
+    const eq = line.indexOf('=');
+    const key = (eq < 0 ? line : line.slice(0, eq)).trim().replace(/^(["'])(.*)\1$/, '$2');
+    if (key !== 'ignore-scripts') continue;
+    values.push(eq < 0 ? '' : line.slice(eq + 1).trim());
+  }
+  return values.length > 0 && values.every((v) => v === 'true');
 }
 
 if (import.meta.main) {
