@@ -3,7 +3,7 @@
 //  (b) package.json "license" and the package LICENSE file match its class,
 //  (c) an MIT package does not depend on a PolyForm Noncommercial package (any dependency kind).
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, posix } from 'node:path';
 import { listWorkspaces } from './workspaces.ts';
 
 export type LicenseClass = 'MIT' | 'PolyForm-Noncommercial-1.0.0' | 'UPSTREAM';
@@ -61,14 +61,28 @@ export function checkLicenseBoundary(root: string): string[] {
     else if (norm(readFileSync(licPath, 'utf8')) !== norm(readFileSync(join(root, ROOT_LICENSE_FILE[cls]), 'utf8')))
       errors.push(`${w.dir}: LICENSE differs from the root ${ROOT_LICENSE_FILE[cls]}`);
   }
+  // Resolve what a dependency entry really points to: the key, an `npm:<name>@<range>` alias target, or a
+  // `file:`/`link:` folder. Only package.json is inspected; undeclared imports of hoisted workspaces are a known
+  // limit to be closed by import rules (eslint-plugin-kata, E36).
+  const classOfDir = new Map(workspaces.map((w) => [w.dir, boundary.get(w.dir)]));
+  const targetOf = (fromDir: string, key: string, spec: string): { label: string; cls: LicenseClass | undefined } => {
+    const alias = /^npm:((?:@[^/@]+\/)?[^@]+)(?:@.*)?$/.exec(spec);
+    if (alias?.[1]) return { label: alias[1], cls: classOfName.get(alias[1])?.cls };
+    const local = /^(?:file|link):(.+)$/.exec(spec);
+    if (local?.[1]) {
+      const dir = posix.normalize(posix.join(fromDir, local[1])).replace(/\/$/, '');
+      return { label: dir, cls: classOfDir.get(dir) };
+    }
+    return { label: key, cls: classOfName.get(key)?.cls };
+  };
   for (const w of workspaces) {
     if (boundary.get(w.dir) !== 'MIT') continue;
     const m = w.manifest;
     for (const [kind, deps] of Object.entries({ dependencies: m.dependencies, devDependencies: m.devDependencies, peerDependencies: m.peerDependencies, optionalDependencies: m.optionalDependencies })) {
-      for (const dep of Object.keys(deps ?? {})) {
-        const target = classOfName.get(dep);
-        if (target?.cls === 'PolyForm-Noncommercial-1.0.0')
-          errors.push(`${w.dir}: MIT package depends on PolyForm Noncommercial package ${dep} (${target.dir}) via ${kind}`);
+      for (const [dep, spec] of Object.entries(deps ?? {})) {
+        const t = targetOf(w.dir, dep, spec);
+        if (t.cls === 'PolyForm-Noncommercial-1.0.0')
+          errors.push(`${w.dir}: MIT package depends on PolyForm Noncommercial package ${t.label} via ${kind} (${dep}: ${spec})`);
       }
     }
   }

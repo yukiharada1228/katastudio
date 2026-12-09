@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { plan } from '../../scripts/ci/run-workspaces.ts';
 import { listWorkspaces } from '../../scripts/ci/workspaces.ts';
 import { matchGolden } from '../helpers/golden.ts';
 import { tmpRepo } from '../helpers/tmp-repo.ts';
@@ -28,5 +29,24 @@ describe('workspaces', () => {
     expect(listWorkspaces(root).map((w) => w.dir)).toEqual(['apps/a']);
     const bad = tmpRepo({ 'package.json': { workspaces: ['packages/**'] } });
     expect(() => listWorkspaces(bad)).toThrow(/unsupported workspace pattern/);
+  });
+});
+
+describe('run-workspaces', () => {
+  it('fails for a package without a standard script unless it opts out with a reason', () => {
+    const root = tmpRepo({
+      'package.json': { workspaces: ['packages/*'] },
+      'packages/a/package.json': { name: 'a', scripts: { test: 'vitest run' } },
+      'packages/b/package.json': { name: 'b' },
+      'packages/c/package.json': { name: 'c', kata: { skipScripts: { test: 'templates only, covered by E30-05' } } },
+      'packages/d/package.json': { name: 'd', kata: { skipScripts: { test: ' ' } } },
+    });
+    const r = plan(listWorkspaces(root), 'test');
+    expect(r.run.map((w) => w.dir)).toEqual(['packages/a']);
+    expect(r.skipped).toEqual(['packages/c (templates only, covered by E30-05)']);
+    expect(r.errors).toEqual([
+      'packages/b: no "test" script and no "kata.skipScripts.test" reason in package.json',
+      'packages/d: no "test" script and no "kata.skipScripts.test" reason in package.json',
+    ]);
   });
 });

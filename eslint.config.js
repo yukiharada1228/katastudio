@@ -1,9 +1,10 @@
 // Flat config. Type-aware rules use the TypeScript 6 JS API (`typescript` is aliased to @typescript/typescript6),
 // while `tsc` (type checking) is the native TypeScript 7 binary (`@typescript/native`). See README "TypeScript".
 import js from '@eslint/js';
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
+export default defineConfig(
   { ignores: ['node_modules/**', 'dist/**', 'coverage/**', 'tests/fixtures/**', 'planning/**', 'docs/**', '**/*.py'] },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,

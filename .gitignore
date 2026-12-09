@@ -8,3 +8,4 @@ coverage/
 .env
 .env.*
 scripts/ci/__toolchain_probe__.ts
+!.env.example

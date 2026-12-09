@@ -5,10 +5,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { trackedFiles } from './tracked-files.ts';
 
-const SUBCOMMANDS = 'init|add|generate|inspect|check|graph|doctor|list|search|diff|update|remove';
+const SUBCOMMANDS = 'init|add|generate|inspect|check|graph|doctor|list|search|diff|update|remove|skills|exec|--version|--help';
 const PATTERNS: { re: RegExp; why: string }[] = [
-  { re: new RegExp(`(?<![\\w./-])studio\\s+(?:${SUBCOMMANDS})\\b`), why: '`studio <subcommand>` (use `kata`)' },
-  { re: /\bnpx\s+studio\b/, why: '`npx studio` (use `kata`)' },
+  { re: new RegExp(`(?<![\\w./-])studio\\s+(?:${SUBCOMMANDS})(?![\\w-])`), why: '`studio <subcommand>` (use `kata`)' },
+  { re: /\b(?:npx|bunx|npm\s+exec|pnpm\s+(?:exec|dlx)|yarn\s+dlx)\s+studio\b/, why: '`npx studio` and similar runners (use `kata`)' },
+  { re: /^\s*\$\s+studio\b/, why: 'shell prompt `$ studio` (use `kata`)' },
+  { re: /\.name\(\s*['"`]studio['"`]\s*\)/, why: 'CLI program name `studio` (use `kata`)' },
 ]; // package.json "bin" is checked structurally below
 
 // Places that quote the rule or the received design text, not product output.
@@ -23,7 +25,7 @@ export function findNaming(root: string, files: string[]): Finding[] {
   for (const file of files) {
     if (EXCLUDED_FILES.has(file) || EXCLUDED_PREFIXES.some((p) => file.startsWith(p))) continue;
     const base = file.split('/').pop() ?? '';
-    if (!TEXT_EXT.test(file) && base !== 'CLAUDE.md' && !file.includes('/hooks/')) continue;
+    if (!TEXT_EXT.test(file) && base !== 'CLAUDE.md' && !/(^|\/)(hooks|bin)\//.test(file)) continue;
     const path = join(root, file);
     if (!existsSync(path)) continue;
     const text = readFileSync(path, 'utf8');
@@ -31,8 +33,9 @@ export function findNaming(root: string, files: string[]): Finding[] {
       for (const p of PATTERNS) if (p.re.test(line)) out.push({ file, line: i + 1, text: line.trim(), why: p.why });
     });
     if (base === 'package.json') {
-      const bin = (JSON.parse(text) as { bin?: unknown }).bin;
-      const names = typeof bin === 'string' ? [] : Object.keys((bin as Record<string, string> | undefined) ?? {});
+      const manifest = JSON.parse(text) as { name?: string; bin?: unknown };
+      // a string "bin" installs a command named after the package (without its scope)
+      const names = typeof manifest.bin === 'string' ? [(manifest.name ?? '').split('/').pop() ?? ''] : Object.keys((manifest.bin as Record<string, string> | undefined) ?? {});
       for (const n of names) if (n === 'studio') out.push({ file, line: 1, text: `bin: ${n}`, why: 'bin name `studio` (use `kata`)' });
     }
   }

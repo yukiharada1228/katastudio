@@ -39,7 +39,7 @@ describe('license boundary', () => {
       });
       const errors = checkLicenseBoundary(root);
       expect(errors).toHaveLength(1);
-      expect(errors[0]).toContain(`packages/starter-ui: MIT package depends on PolyForm Noncommercial package @katastudio/studio-ui (packages/studio-ui) via ${kind}`);
+      expect(errors[0]).toContain(`packages/starter-ui: MIT package depends on PolyForm Noncommercial package @katastudio/studio-ui via ${kind}`);
     }
   });
 
@@ -60,6 +60,17 @@ describe('license boundary', () => {
       'packages/starter-ui: LICENSE differs from the root LICENSE-MIT',
       'packages/unknown: not listed in LICENSING.md (add it to the table before creating the package)',
     ]);
+  });
+
+  it('resolves npm: aliases and file:/link: specs to the real target', () => {
+    for (const [key, spec] of [['ui', 'npm:@katastudio/studio-ui@0.0.0'], ['ui', 'file:../studio-ui'], ['@katastudio/x', 'link:../studio-ui/']]) {
+      const root = tmpRepo({
+        ...base,
+        'packages/studio-ui/package.json': pkg('@katastudio/studio-ui', 'PolyForm-Noncommercial-1.0.0'), 'packages/studio-ui/LICENSE': 'POLYFORM',
+        'packages/starter-ui/package.json': pkg('@katastudio/starter-ui', 'MIT', { [key as string]: spec as string }), 'packages/starter-ui/LICENSE': 'MIT',
+      });
+      expect(checkLicenseBoundary(root)).toHaveLength(1);
+    }
   });
 
   it('fails closed when the table cannot be parsed', () => {

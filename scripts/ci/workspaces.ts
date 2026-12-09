@@ -16,7 +16,9 @@ export interface PackageManifest {
   devDependencies?: Record<string, string>;
   peerDependencies?: Record<string, string>;
   optionalDependencies?: Record<string, string>;
+  bundleDependencies?: string[] | boolean;
   workspaces?: string[];
+  kata?: { skipScripts?: Record<string, string> };
 }
 
 export function readManifest(path: string): PackageManifest {

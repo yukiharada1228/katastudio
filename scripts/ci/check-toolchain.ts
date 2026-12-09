@@ -12,7 +12,9 @@ const root = process.cwd();
 const tscVersion = execFileSync(join(root, 'node_modules/.bin/tsc'), ['--version'], { encoding: 'utf8' }).trim();
 if (!/^Version 7\./.test(tscVersion)) errors.push(`tsc must be the native TypeScript 7 (got "${tscVersion}")`);
 
-const ts = createRequire(import.meta.url)('typescript') as { version: string; createProgram?: unknown };
+// resolve `typescript` the way typescript-eslint does (from its own folder)
+const fromTsEslint = createRequire(createRequire(import.meta.url).resolve('typescript-eslint'));
+const ts = fromTsEslint('typescript') as { version: string; createProgram?: unknown };
 if (!ts.version.startsWith('6.') || typeof ts.createProgram !== 'function')
   errors.push(`require('typescript') must be the TypeScript 6 JS API with createProgram (got ${ts.version})`);
 
