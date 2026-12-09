@@ -38,7 +38,7 @@
   "research_findings": [
    "18歳以上が条件。認証方式を remove／disable／restrict しないことが条件に含まれる"
   ],
-  "decision": "2026-12-09、所有者の決定（「公式文書に依拠して進めて」）。Anthropicへの照会は窓口が個人の規約照会に合わないため送付しない。公式文書（legal-and-compliance）の明記「プラットフォームがホストする場合も、利用者本人が未改変のClaude Codeに自分のサブスクリプションでサインインすることは妨げない」に依拠し、Aの提供形態で進める。条件: Commercial Termsへの同意（第三者への提供前に所有者が行う）、未改変、認証方式を制限しない（全認証方式の必要通信を許可する）、利用料を肩代わり・再販・仲介しない、資格情報を収集・保存・仲介しない（端末内容を解析・記録しない、資格情報を読まない・バックアップしない・停止後に残さない）、Anthropic宛ての通信のTLSを終端しない。残余リスク（ログインコードが端末中継を通ること、資格情報がホストのディスクに一時的に保存されること）は所有者が受容した。Anthropicから異なる指摘があれば提供を止め、ADR-050へ切り替える",
+  "decision": "2026-12-09（改訂）、所有者の決定: Bを採用する。KataStudioは運営者が第三者のClaude Codeを動かすサービスとしては提供せず、利用者が自分のPCに導入し、自分でインストールしてログインしたClaude Codeを使う（ADR-050）。理由: Aは公式文書に依拠すれば可能と読めるが、資格情報の中継・保存、Cloudflare上での第三者コードの実行・再販・プロキシ該当性にグレーが残る。所有者は「できれば白で行きたい」とし、利用場所は「自分のPCだけで十分」と決めた。Agent SDKを使う運営者APIキー方式（Lovable型）も検討したが、Claudeの利用料を運営者が負担し課金事業になるため採らない。改訂前の決定（同日、Aで進める）: 2026-12-09、所有者の決定（「公式文書に依拠して進めて」）。Anthropicへの照会は窓口が個人の規約照会に合わないため送付しない。公式文書（legal-and-compliance）の明記「プラットフォームがホストする場合も、利用者本人が未改変のClaude Codeに自分のサブスクリプションでサインインすることは妨げない」に依拠し、Aの提供形態で進める。条件: Commercial Termsへの同意（第三者への提供前に所有者が行う）、未改変、認証方式を制限しない（全認証方式の必要通信を許可する）、利用料を肩代わり・再販・仲介しない、資格情報を収集・保存・仲介しない（端末内容を解析・記録しない、資格情報を読まない・バックアップしない・停止後に残さない）、Anthropic宛ての通信のTLSを終端しない。残余リスク（ログインコードが端末中継を通ること、資格情報がホストのディスクに一時的に保存されること）は所有者が受容した。Anthropicから異なる指摘があれば提供を止め、ADR-050へ切り替える",
   "decision_issue": "E01-04",
   "referenced_by_issues": [
    "E01-04",
@@ -50,7 +50,7 @@
  {
   "id": "ADR-002",
   "title": "Sandbox SDK現行版・実行基盤の構成",
-  "status": "proposed",
+  "status": "deferred",
   "context": "Sandbox SDKは1.0で全面書換えされ、preview URL発行・session・sleepAfter等が無い。自前DO＋ctx.containerで、中継・プロセス管理・idle判定・停止時保存を自作する必要がある。",
   "options": [
    "A: Sandbox SDK 1.x（自作コンポーネントを追加）",
@@ -83,11 +83,11 @@
    "npm @cloudflare/sandbox 1.0.3。境界はコンテナ（microVM）単位のみ"
   ],
   "decision_issue": "E02-05",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
    "E02-05",
    "E04-01",
    "E04-02",
-   "E06-01",
    "E06-02",
    "E06-04",
    "E44-07",
@@ -132,7 +132,6 @@
   "decision_issue": "E40-03",
   "referenced_by_issues": [
    "E40-03",
-   "E05-G05",
    "E19-03",
    "E19-02",
    "E19-00"
@@ -141,7 +140,7 @@
  {
   "id": "ADR-004",
   "title": "ソース永続化と秘密除外",
-  "status": "proposed",
+  "status": "deferred",
   "context": "snapshotに秘密を含めず、本人のみが復元・exportできる保存方式。",
   "options": [
    "A: 明示allowlist＋内容検査＋秘密をそもそも渡さない設計",
@@ -173,9 +172,9 @@
    "100MiB級のボディ上限によりmultipartが必要。R2 bindingはpresigned URLを発行できない"
   ],
   "decision_issue": "E08-04",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
    "E08-01",
-   "E08-02",
    "E08-03",
    "E21-02",
    "E08-04"
@@ -381,7 +380,7 @@
  {
   "id": "ADR-010",
   "title": "費用とquota",
-  "status": "proposed",
+  "status": "deferred",
   "context": "利用量・予算の上限と緊急停止。プラットフォームのspending limitはContainers等を対象としない。",
   "options": [
    "A: 管理側で予約・確定・補償のquotaと自前kill switch",
@@ -414,16 +413,11 @@
    "料金表2026-12-09時点の概算はE02-04で実測に置換"
   ],
   "decision_issue": "E02-05",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
    "E02-05",
    "E03-03",
    "E06-04",
-   "E07-03",
-   "E22-04",
-   "E22-01",
-   "E22-02",
-   "E22-03",
-   "E31-04",
    "E06-05",
    "E22-05"
   ]
@@ -431,7 +425,7 @@
  {
   "id": "ADR-011",
   "title": "code-server配布・拡張機能の条件",
-  "status": "proposed",
+  "status": "deferred",
   "context": "code-serverの固定版、再配布表示、拡張マーケットプレースの扱い。",
   "options": [
    "A: 自前インストール、マーケットプレース無効で開始",
@@ -461,15 +455,15 @@
    "code-server 4.149.0（MIT）。公式Dockerイメージはsudo付きで不適"
   ],
   "decision_issue": "E02-05",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
-   "E02-05",
-   "E06-01"
+   "E02-05"
   ]
  },
  {
   "id": "ADR-012",
   "title": "未成年者とイベント試用",
-  "status": "proposed",
+  "status": "deferred",
   "context": "Claudeの年齢条件（18歳以上）と、未成年を含むイベントでの扱い。",
   "options": [
    "A: 条件を満たす希望者のみ、他は既存ツール",
@@ -497,8 +491,8 @@
   "human_approval": "事務局の承認",
   "research_findings": [],
   "decision_issue": "E01-09",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
-   "E01-06",
    "E24-01",
    "E01-09"
   ]
@@ -694,7 +688,6 @@
    "E41-01",
    "E41-02",
    "E25-02",
-   "E26-08",
    "E32-14"
   ]
  },
@@ -792,7 +785,7 @@
  {
   "id": "ADR-020",
   "title": "Better Auth Google OAuth・session・三認証境界",
-  "status": "proposed",
+  "status": "deferred",
   "context": "Better AuthをWorkers＋D1＋Drizzleで使う構成と、Googleトークン非保持、失効の即時性。",
   "options": [
    "A: Better Auth＋Drizzle adapter（トークン除去、連結無効、D1セッション）",
@@ -821,14 +814,12 @@
    "KVはsecondaryStorageに使えない。cookieCacheで失効が最大5分遅延"
   ],
   "decision_issue": "E05-S01",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
    "E04-03",
    "E05-S01",
    "E05-G01",
-   "E05-G02",
-   "E05-G03",
-   "E05-G04",
-   "E05-G06"
+   "E05-G03"
   ]
  },
  {
@@ -910,13 +901,8 @@
   "decision_issue": "E04-03",
   "referenced_by_issues": [
    "E04-03",
-   "E05-G02",
    "E05-G03",
-   "E22-01",
    "E31-01",
-   "E31-02",
-   "E31-03",
-   "E31-05",
    "E22-05"
   ]
  },
@@ -1347,10 +1333,7 @@
   "decision_issue": "E40-06",
   "referenced_by_issues": [
    "E40-06",
-   "E05-G04",
-   "E06-01",
    "E06-03",
-   "E07-01",
    "E23-04",
    "E07-04"
   ]
@@ -1389,14 +1372,13 @@
   "research_findings": [],
   "decision_issue": "E40-06",
   "referenced_by_issues": [
-   "E40-06",
-   "E07-02"
+   "E40-06"
   ]
  },
  {
   "id": "ADR-035",
   "title": "独立検証証跡",
-  "status": "proposed",
+  "status": "deferred",
   "context": "管理プレーンが確定する検証証跡の契約と、静的検査器・未信頼runnerの分離。",
   "options": [
    "A: 不変snapshot＋固定digestの検査器＋管理側での証跡確定",
@@ -1423,11 +1405,10 @@
   "human_approval": "",
   "research_findings": [],
   "decision_issue": "E40-05",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
    "E40-05",
-   "E36-03",
-   "E40-04",
-   "E40-07"
+   "E36-03"
   ]
  },
  {
@@ -1464,12 +1445,10 @@
   "decision_issue": "E40-03",
   "referenced_by_issues": [
    "E40-03",
-   "E05-G05",
    "E19-02",
    "E19-00",
    "E19-01",
    "E19-04",
-   "E19-05",
    "E20-07"
   ]
  },
@@ -1508,8 +1487,7 @@
    "E33-02",
    "E33-03",
    "E41-01",
-   "E41-02",
-   "E31-03"
+   "E41-02"
   ]
  },
  {
@@ -1800,7 +1778,7 @@
  {
   "id": "ADR-045",
   "title": "期限付き共有",
-  "status": "proposed",
+  "status": "deferred",
   "context": "MVP共有の方式。",
   "options": [
    "A: 固定revisionからの共有専用環境",
@@ -1826,16 +1804,16 @@
   "human_approval": "",
   "research_findings": [],
   "decision_issue": "E43-01",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
    "E43-01",
-   "E43-02",
-   "E43-03"
+   "E43-02"
   ]
  },
  {
   "id": "ADR-046",
   "title": "quota／retention",
-  "status": "proposed",
+  "status": "deferred",
   "context": "資源上限と保持期間の強制。バックアップ層に最大30日残る。",
   "options": [
    "A: 管理側で強制、保持期間はバックアップ層を含めて告知",
@@ -1863,16 +1841,9 @@
   "human_approval": "保持期間の値",
   "research_findings": [],
   "decision_issue": "E01-09",
+  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
-   "E01-06",
-   "E07-03",
    "E41-03",
-   "E41-04",
-   "E22-04",
-   "E22-01",
-   "E22-03",
-   "E31-02",
-   "E31-04",
    "E01-09"
   ]
  },
@@ -1998,7 +1969,7 @@
  },
  {
   "id": "ADR-050",
-  "title": "ローカル実行フォールバック",
+  "title": "ローカル実行を本線とする提供形態",
   "status": "accepted",
   "context": "Claude Codeのホスト提供が成立しない場合の代替。",
   "options": [
@@ -2016,22 +1987,20 @@
    "E01-04、E40-06"
   ],
   "owner_issues": [
+   "E44-07",
    "E01-04",
-   "E40-06",
-   "E44-07"
+   "E40-06"
   ],
   "requirements": [
    "AG-02",
    "SEC-01"
   ],
   "related_adrs": [],
-  "human_approval": "",
+  "human_approval": "承認者: 所有者（2026-12-09）。発言の記録: 「できれば白で行きたい」、Agent SDKがサブスクの枠で使えるかを確認した後に「自分の PC だけで十分」",
   "research_findings": [],
-  "decision": "2026-12-09: 現時点では採用しない。ADR-001で依拠した公式文書の解釈についてAnthropicから異なる指摘があった場合、または資格情報境界・egressが成立しない場合（E40-06）の切替先として保持する（影響分析はE44-07）",
-  "decision_issue": "E01-04",
+  "decision": "2026-12-09、所有者の決定: Aを採用し、本線とする（ADR-001の改訂）。利用者は自分のPCにKataStudioを導入し、公式手順でインストール・ログインした未改変のClaude Codeを自分の契約で使う。Studioはlocalhostで動き、資格情報を読まない・記録しない。StudioはClaude Codeを同梱・自動インストールせず、認証方式を制限する設定も入れない（Claude Codeは利用者が公式手順で導入し、Studioの端末では利用者が自分で起動する）。運営者のサーバ・Sandbox・ログイン・マルチテナントは対象外とし、該当するIssue・要求は削除せず「対象外（deferred）」として残す（一覧は docs/planning/fallback-analysis.md）。将来ホスト提供を再検討する場合は、対象外のIssueを再開する前にADR-001を改めて決定する",
+  "decision_issue": "E44-07",
   "referenced_by_issues": [
-   "E01-04",
-   "E40-06",
    "E44-07"
   ]
  },

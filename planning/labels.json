@@ -252,6 +252,12 @@
   "description": "依存は解消済みだが着手前に人間の判断・承認が必要"
  },
  {
+  "name": "status:deferred",
+  "color": "cfd3d7",
+  "group": "status",
+  "description": "対象外（ADR-050でローカル実行を本線としたため、ホスト提供専用の作業として保留。削除せず残す）"
+ },
+ {
   "name": "outcome:go",
   "color": "0e8a16",
   "group": "outcome",

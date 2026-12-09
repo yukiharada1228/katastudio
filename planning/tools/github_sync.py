@@ -8,7 +8,10 @@
 Design:
 - Target repository is taken from `git remote get-url origin` only (never guessed). --repo must match it if given.
 - Identity of a managed issue is the hidden marker `<!-- kata-plan-id: <ID> -->` in its body. Issues without a marker are never touched.
-- Nothing is deleted or closed. Labels outside the managed prefixes are preserved.
+- Nothing is deleted. An issue is closed only when the plan says so: status done -> closed as completed,
+  status deferred (out of scope by ADR-050) -> closed as not planned. An epic is closed when all of its
+  sub-issues are done (completed) or done/deferred (not planned). Labels outside the managed prefixes are preserved.
+- Milestones are matched by the number recorded in github-mapping.json first, then by title, so a renamed milestone is updated in place.
 - Native relationships use the REST API: POST /issues/{n}/sub_issues and POST /issues/{n}/dependencies/blocked_by.
 - planning/github-mapping.json is rewritten after every successful creation so that an interrupted run can resume.
 Requires: gh CLI authenticated with `repo` scope. Python standard library only.
@@ -170,21 +173,27 @@ def main():
         for ms in plan['milestones']:
             t = pl.milestone_title(ms)
             desc = ms['github_description']
-            cur = milestones.get(t)
+            known = m['milestones'].get(ms['id'], {}).get('number')
+            cur = next((x for x in milestones.values() if x['number'] == known), None) if known else None
+            cur = cur or milestones.get(t)
             if not cur:
                 actions['milestones_create'].append(t)
                 if apply:
                     cur = gh('POST', f'repos/{repo}/milestones', {'title': t, 'description': desc})
                     milestones[t] = cur
-            elif (cur.get('description') or '') != desc:
+            elif (cur.get('description') or '') != desc or cur['title'] != t:
                 actions['milestones_update'].append(t)
                 if apply:
-                    gh('PATCH', f"repos/{repo}/milestones/{cur['number']}", {'description': desc})
+                    cur = gh('PATCH', f"repos/{repo}/milestones/{cur['number']}", {'title': t, 'description': desc})
             if cur:
                 m['milestones'][ms['id']] = {'number': cur['number'], 'title': t, 'url': cur['html_url']}
         if apply:
             save_map(m)
     msnum = lambda mid: m['milestones'].get(mid, {}).get('number')
+
+    def close_reason(kind, key):
+        st = (plan['E'] if kind == 'epic' else plan['I']).get(key, {}).get('status')
+        return {'done': 'completed', 'deferred': 'not_planned'}.get(st)
 
     def upsert(kind, key, title, body, lbls, mid):
         bucket = 'epics' if kind == 'epic' else 'issues'
@@ -207,13 +216,13 @@ def main():
         if (cur.get('body') or '').replace('\r\n', '\n').strip() != body.strip(): diff.append('body')
         if sorted(l['name'] for l in cur['labels']) != want: diff.append('labels')
         if (cur.get('milestone') or {}).get('number') != msnum(mid): diff.append('milestone')
-        want_state = 'closed' if plan['I'].get(key, {}).get('status') == 'done' else None
-        if want_state and cur['state'] != want_state: diff.append('state')
+        reason = close_reason(kind, key)
+        if reason and cur['state'] != 'closed': diff.append('state')
         if diff:
             actions['issues_update'].append({'id': key, 'number': cur['number'], 'fields': diff})
             if apply:
                 payload = {'title': title, 'body': body, 'labels': want, 'milestone': msnum(mid)}
-                if 'state' in diff: payload.update(state='closed', state_reason='completed')
+                if 'state' in diff: payload.update(state='closed', state_reason=reason)
                 x = gh('PATCH', f"repos/{repo}/issues/{cur['number']}", payload)
                 by_marker[key] = x
 
@@ -295,7 +304,7 @@ def main():
             problems.append({'sub_issue_mismatch': {'missing': [x for x in want_sub if x not in got_sub][:20], 'extra': [x for x in got_sub if x not in want_sub][:20]}})
         if got_dep != want_dep:
             problems.append({'dependency_mismatch': {'missing': [x for x in want_dep if x not in got_dep][:20], 'extra': [x for x in got_dep if x not in want_dep][:20]}})
-        closed = [k for k, x in by_marker.items() if (x['state'] != 'open') != (plan['I'].get(k, {}).get('status') == 'done')]
+        closed = [k for k, x in by_marker.items() if (x['state'] != 'open') != bool(close_reason('epic' if k in plan['E'] else 'issue', k))]
         report['verified'] = {'labels_present': sum(1 for l in plan['labels'] if l['name'] in labels), 'milestones_present': len(m['milestones']),
                               'epics_registered': len(m['epics']), 'issues_registered': len(m['issues']),
                               'native_sub_issue_links': len(got_sub), 'native_dependency_links': len(got_dep),

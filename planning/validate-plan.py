@@ -85,7 +85,9 @@ for k, x in i.items():
     check(x['requirements'] and x['acceptance'] and x['acceptance_tests'], 'issue without requirement/acceptance', k)
     check(len(x['depends_on']) == len(set(x['depends_on'])), 'duplicate dependency', k)
     check(x.get('summary') and x.get('title'), 'issue without summary/title', k)
-    check(x['status'] in ('planned', 'done'), 'unknown issue status', k)
+    check(x['status'] in ('planned', 'done', 'deferred'), 'unknown issue status', k)
+    if x['status'] == 'deferred':
+        check(x.get('deferred_reason'), 'deferred issue needs a reason', k)
     if x['type'] in ('spike', 'adr') and x['status'] == 'done':
         check(x.get('outcome_final') in ('go', 'conditional', 'no-go'), 'closed spike/adr needs outcome_final', k)
     for f in LIST_FIELDS:
@@ -124,12 +126,17 @@ for k, x in i.items():
     check(f"priority:{x['priority']}" in L and f"type:{x['type']}" in L and f"risk:{x['risk']}" in L, 'label/field mismatch', k)
     check(('execution:human-required' in L) == bool(x['execution']['human_required']), 'human-required label mismatch', k)
 
+DEF = {k for k, x in i.items() if x['status'] == 'deferred'}
 for k, x in r.items():
-    check(x['issue_ids'] and x['acceptance'], 'requirement without owner issue or acceptance', k)
+    check(x.get('scope') in ('active', 'deferred'), 'requirement scope must be active or deferred', k)
+    if x.get('scope') == 'deferred':
+        check(x.get('deferred_reason'), 'deferred requirement needs a reason', k)
+    else:
+        check([a for a in x['issue_ids'] if a not in DEF], 'active requirement owned only by deferred issues', k)
     check(set(x['issue_ids']) == {a for a, y in i.items() if k in y['requirements']}, 'requirement reverse trace', k)
     check(f'{k}-AT' in t and t[f'{k}-AT']['then'] == x['acceptance'], 'requirement acceptance test missing', k)
-    if x['priority'] == 'P0':
-        check(any(i[a]['priority'] == 'P0' for a in x['issue_ids'] if a in i), 'P0 requirement without P0 owner', k)
+    if x['priority'] == 'P0' and x.get('scope') != 'deferred':
+        check(any(i[a]['priority'] == 'P0' for a in x['issue_ids'] if a in i and a not in DEF), 'P0 requirement without active P0 owner', k)
 for k, x in e.items():
     check(set(x['issue_ids']) == {a for a, y in i.items() if y['epic'] == k}, 'epic reverse', k)
     check(x['issue_ids'], 'epic without sub-issue', k)
@@ -170,22 +177,27 @@ acyclic = check(len(order) == len(i), 'cycle detected among', sorted(k for k, v 
 if not acyclic:
     print(json.dumps({'status': 'FAIL', 'errors': errors}, ensure_ascii=False, indent=2))
     sys.exit(1)
+# a deferred issue is treated as satisfied, so paths through it do not count as ordering
 anc = {}
 for k in order:
     s = set()
     for d in i[k]['depends_on']:
-        s |= {d} | anc[d]
+        s |= {d} | (anc[d] if d not in DEF else set())
     anc[k] = s
-redundant = [(d, k) for k in order for d in i[k]['depends_on'] if any(d in anc[o] for o in i[k]['depends_on'] if o != d)]
+redundant = [(d, k) for k in order for d in i[k]['depends_on'] if any(d in anc[o] for o in i[k]['depends_on'] if o != d and o not in DEF)]
 check(not redundant, 'transitively redundant (unnecessary) edges', redundant[:10])
 
 # status labels must reflect the real dependency state
 # a closed spike/ADR with outcome no-go (or without an outcome) does not unblock its successors
 # (decision/handling issues, i.e. type adr/documentation, may start on a no-go result because they process it)
 closed = {k for k, x in i.items() if x['status'] == 'done'}
-done = {k for k in closed if i[k].get('outcome_final', 'go') in ('go', 'conditional')}
+done = {k for k in closed if i[k].get('outcome_final', 'go') in ('go', 'conditional')} | DEF
+closed |= DEF
 for k, x in i.items():
     if x['status'] == 'done':
+        continue
+    if x['status'] == 'deferred':
+        check(x['plan_state'] == 'deferred' and 'status:deferred' in x['labels'], 'deferred issue must carry status:deferred', k)
         continue
     start_pre = [q for q in x['pre_start_decisions'] if not q.startswith('完了時')]
     satisfied = closed if x['type'] in ('adr', 'documentation') else done
@@ -195,18 +207,24 @@ for k, x in i.items():
 # ---- 5. release gates
 GATE = 'E44-02'
 pre = anc[GATE] | {GATE}
-p0 = {k for k, x in i.items() if x['priority'] == 'P0'}
+p0 = {k for k, x in i.items() if x['priority'] == 'P0' and k not in DEF}
 post_gate_p0 = set(G['G-R4'].get('post_gate_p0_issues', []))
 check(p0 - post_gate_p0 <= pre, 'P0 issues not gated by the external release gate', sorted(p0 - post_gate_p0 - pre))
 for k in post_gate_p0:
     check(GATE in anc[k], 'post-gate P0 issue must follow the release gate', k)
 for k, x in r.items():
-    if x['priority'] == 'P0':
+    if x['priority'] == 'P0' and x.get('scope') != 'deferred':
         check(set(x['issue_ids']) & pre, 'P0 requirement not connected to the release gate', k)
 check(all(i[k]['priority'] == 'P0' for k in pre), 'P1/P2 issue blocks the external release gate', sorted(k for k in pre if i[k]['priority'] != 'P0'))
 for g in gates:
     for k in g.get('required_issues', []):
+        check(k not in DEF or g.get('status') == 'deferred', 'gate requires a deferred issue', g['id'], k)
+for g in gates:
+    for k in g.get('required_issues', []):
         check(k in i, 'gate references unknown issue', g['id'], k)
+    if g.get('status') == 'deferred':
+        check(g.get('deferred_reason'), 'deferred gate needs a reason', g['id'])
+        continue
     if g.get('gate_issue'):
         gi = g['gate_issue']
         if check(gi in i, 'gate issue unknown', g['id']):
@@ -219,10 +237,10 @@ for k, x in m.items():
     gi = x.get('gate_issue')
     if gi:
         if check(gi in i, 'milestone gate issue unknown', k):
-            miss = [a for a in x['issue_ids'] if i[a]['priority'] == 'P0' and a != gi and a not in anc[gi] and a not in post_gate_p0 and GATE not in anc.get(a, set())]
+            miss = [a for a in x['issue_ids'] if i[a]['priority'] == 'P0' and a not in DEF and a != gi and a not in anc[gi] and a not in post_gate_p0 and GATE not in anc.get(a, set())]
             check(not miss, 'milestone gate does not wait for its P0 issues', k, miss[:10])
 # security verification must precede external release
-sec_issues = {k for k, x in i.items() if x['priority'] == 'P0' and (x['type'] == 'security' or 'area:security' in x['labels'])}
+sec_issues = {k for k, x in i.items() if x['priority'] == 'P0' and k not in DEF and (x['type'] == 'security' or 'area:security' in x['labels'])}
 check(sec_issues - post_gate_p0 <= pre, 'security issues not required before external release', sorted(sec_issues - pre))
 # spikes must block something (otherwise their result cannot gate the design)
 for k, x in i.items():

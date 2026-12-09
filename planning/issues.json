@@ -536,8 +536,7 @@
    "E01-01"
   ],
   "adr_refs": [
-   "ADR-001",
-   "ADR-050"
+   "ADR-001"
   ],
   "split_from": [
    "E01-01"
@@ -598,7 +597,7 @@
   "technical_design": [
    "照会と回答は docs/legal/anthropic-inquiry.md に、個人名を除いて記録する",
    "ADR-001の決定は SEC-01/SEC-02のSpike結果（E40-01、E40-02）と独立に、規約面の可否だけを先に確定する",
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-001、ADR-050）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-001）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -626,10 +625,11 @@
   "research_notes": [],
   "title": "Anthropicへの提供形態照会と回答に基づくホスティング条件判断（ADR-001）",
   "summary": "E01-01で「グレー」と分類した事項（資格情報の中継・保存該当性、egress中継、認証状態の扱い、未成年、名称表記）をAnthropicへ照会し、回答または回答不能の事実に基づいてADR-001（Claude Codeホスティング条件と本人認証）を決定する。",
-  "adr_related": [],
-  "decides_adrs": [
-   "ADR-001",
+  "adr_related": [
    "ADR-050"
+  ],
+  "decides_adrs": [
+   "ADR-001"
   ],
   "outcome": "pending",
   "acceptance": [
@@ -860,10 +860,7 @@
   "depends_on": [
    "E41-04"
   ],
-  "adr_refs": [
-   "ADR-012",
-   "ADR-046"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E01-01"
   ],
@@ -914,7 +911,7 @@
   ],
   "technical_design": [
    "文書は docs/legal/ 配下にドラフトとして置き、公開版はStudioのログイン画面からリンクする（リンク実装はE42-02）",
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-012、ADR-046）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -940,7 +937,10 @@
   "research_notes": [],
   "title": "利用規約・プライバシーポリシー・保持期間告知・年齢確認方針の作成と承認",
   "summary": "外部提供前に必要な利用者向け文書（利用規約、プライバシーポリシー、データ保持期間と削除の告知、Claude利用契約が別であることの説明、年齢条件）を作成し、人間の承認を得る。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-012",
+   "ADR-046"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "承認者・承認日が記録され、保持期間がOPS-04の実装値（E41-04）と一致している",
@@ -954,7 +954,8 @@
    "LEG-01-AT",
    "OPS-04-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "運営者がサービスを提供しないため、利用規約・プライバシーポリシー・保持期間告知は不要（配布物のライセンスが条件となる）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -973,7 +974,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -982,7 +983,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -1142,7 +1143,8 @@
    "AG-01-AT",
    "SB-05-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のSandbox実測",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -1165,7 +1167,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -1174,7 +1176,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -1309,7 +1311,8 @@
   "requirement_acceptance_refs": [
    "ED-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "code-serverを使わない（利用者は自分のエディタで同じファイルを編集する）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -1332,7 +1335,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -1341,7 +1344,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -1476,7 +1479,8 @@
    "PR-01-AT",
    "SB-05-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のPreview中継",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -1499,7 +1503,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -1508,7 +1512,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -1648,7 +1652,8 @@
    "SB-03-AT",
    "OPS-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のSandboxライフサイクル",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -1671,7 +1676,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -1680,7 +1685,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -1820,7 +1825,8 @@
    "SB-01-AT",
    "SB-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の実行基盤ADR（ADR-002）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -1841,7 +1847,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -1850,7 +1856,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -2141,6 +2147,7 @@
   "requirement_acceptance_refs": [
    "QA-01-AT"
   ],
+  "local_adaptation": "ローカル実行版（Studioはnpmパッケージとして配布し利用者のPCで起動）を前提に構成する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -2468,7 +2475,8 @@
    "OPS-01-AT",
    "QA-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "隔離テスト用Cloudflare環境は、生成アプリのデプロイ（E25-01、P1）まで不要",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -2486,7 +2494,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -2495,7 +2503,7 @@
    "execution:exclusive",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -2700,6 +2708,9 @@
    "SEC-01"
   ],
   "depends_on": [
+   "E01-01",
+   "E03-05",
+   "E03-02",
    "E02-01"
   ],
   "adr_refs": [],
@@ -2795,7 +2806,7 @@
    "調査（docs/planning/research/02-claude-code.md）: 資格情報ファイルは既定でwrite保護のみ、readの組み込みdeny listは無い。Hooks・MCP・statusLine・`!`モードはサンドボックス外で全権限実行。未改変CLIのBash/Read/EditはCLIと同じ環境で動き、別環境で実行させる公式機能は確認できなかった",
    "調査（docs/planning/research/03-cloudflare-sandbox.md）: デプロイ環境では全プロセスがroot相当のcapabilityを持ち、非rootは隔離境界にならない。境界はコンテナ（microVM）単位のみ"
   ],
-  "title": "Claude資格情報と任意コード実行の境界 Spike（公式sandbox・managed settings・環境分離）",
+  "title": "ローカル実行時のClaude Code安全設定（公式sandbox・permissions）とStudioプロセスの権限 Spike",
   "summary": "未改変Claude CodeのBash等から実行される任意コードがClaude資格情報を読めないようにする手段（Claude Code公式のBashサンドボックス、managed settingsによるdeny、別コンテナ分離）を、Cloudflare Sandbox上で模擬資格情報を使って実測し、成立する構成と残余リスクを確定する。",
   "adr_related": [
    "ADR-033",
@@ -2814,6 +2825,7 @@
   "requirement_acceptance_refs": [
    "SEC-01-AT"
   ],
+  "local_adaptation": "ホストのSandboxではなく利用者のPCが対象。(1) Claude Codeの公式sandbox・permissionsを、プロジェクト設定（.claude/settings.json）で有効にした場合の挙動、(2) Studioのローカルサーバ・kata CLIがClaudeの資格情報を読まない・記録しないこと、(3) 認証方式を制限する設定を入れないことを確認する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -2991,7 +3003,8 @@
    "SEC-02-AT",
    "AG-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のegress観測",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -3014,7 +3027,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -3024,7 +3037,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -3055,7 +3068,10 @@
    "SEC-04"
   ],
   "depends_on": [
+   "E01-01",
    "E02-06",
+   "E03-05",
+   "E03-02",
    "E02-02",
    "E02-03"
   ],
@@ -3156,7 +3172,7 @@
    "調査（docs/planning/research/04-code-server-origin.md）: Storage Access APIはユーザー操作とプロンプトが必要で初回体験に使えない。CHIPS（Partitioned）Cookieが必要。2階層ワイルドカードはUniversal SSL対象外",
    "2026-12-09: 独自ドメインは未取得（E02-06、条件付き）。workers.dev はPublic Suffix Listに登録されており同じアカウントのWorkerは同じsiteになるため、site分離の負例は、用途ごとに別の Pages プロジェクト（`<project>.pages.dev` はプロジェクトごとに別site）を入口にして検証する。Pages Functions での WebSocket 中継が成立しない場合、site分離の負例は E02-07（独自ドメイン確保）で行う"
   ],
-  "title": "Origin分離・接続チケット・ポート横取り Spike",
+  "title": "localhostでのorigin・Cookie分離とポート横取り Spike",
   "summary": "Studio・Preview・IDEを別siteに置いた構成で、Cookie、CSRF、WebSocket、HMR、リダイレクト、ポート横取り、別テナントの負例を実ブラウザで検証し、接続チケットとgateway側セッションの方式を確定する。",
   "adr_related": [],
   "decides_adrs": [
@@ -3176,6 +3192,7 @@
   "requirement_acceptance_refs": [
    "SEC-04-AT"
   ],
+  "local_adaptation": "Studio（例: 127.0.0.1）と生成アプリのPreview（例: localhost の別ポート）について、Cookieはポートで分離されないこと、DNS rebinding、他サイトからのlocalhost宛てリクエスト（CSRF・WebSocket）、ポートの先取りを実測する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -3344,7 +3361,8 @@
   "requirement_acceptance_refs": [
    "SEC-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の独立Verification Sandbox",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -3367,7 +3385,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -3377,7 +3395,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -3410,7 +3428,10 @@
    "AG-02"
   ],
   "depends_on": [
+   "E01-07",
    "E40-08",
+   "E01-04",
+   "E40-01",
    "E40-03",
    "E02-05",
    "E40-09",
@@ -3419,8 +3440,7 @@
   ],
   "adr_refs": [
    "ADR-033",
-   "ADR-034",
-   "ADR-050"
+   "ADR-034"
   ],
   "split_from": [
    "E40-01"
@@ -3477,7 +3497,7 @@
   ],
   "technical_design": [
    "残余リスクの受容は人間のみが行える。受容しない場合は後続のE06-03・E07-01・E07-02をblockedのまま維持する",
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-033、ADR-034、ADR-050）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-033、ADR-034）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -3505,10 +3525,11 @@
    "§4, §8, §29.1, §29.2"
   ],
   "research_notes": [],
-  "title": "信頼境界・egress・IDE配置の決定と残余リスク受容（ADR-033／ADR-034）",
+  "title": "ローカル版の信頼境界の決定と残余リスク受容（ADR-033／ADR-034の改訂）",
   "summary": "E40-01・E40-02のSpike結果とE01-04の規約判断に基づき、Agent環境とExecution環境の構成（単一コンテナ＋公式サンドボックス／別コンテナ／不成立）、egress方針、code-serverとPTYの配置、残余リスクの受容可否を人間が決定する。",
   "adr_related": [
-   "ADR-015"
+   "ADR-015",
+   "ADR-050"
   ],
   "decides_adrs": [
    "ADR-033",
@@ -3529,6 +3550,7 @@
    "SEC-02-AT",
    "AG-02-AT"
   ],
+  "local_adaptation": "ホストのSandbox・egressではなく、利用者のPC上の信頼境界（Studioのローカルサーバ、ブラウザ、Claude Code、生成アプリ）を決める。IDEはcode-serverを置かず、利用者自身のエディタとする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -3677,6 +3699,7 @@
    "SEC-01-AT",
    "SEC-04-AT"
   ],
+  "local_adaptation": "脅威モデルはローカル実行版を対象とする（運営者のSandbox・マルチテナントは対象外）。主な脅威: 他サイトからlocalhostのStudioへの攻撃（CSRF・DNS rebinding・WebSocket）、Previewのアプリから Studio への越境、Claude Codeが生成したコードの実行、配布物の改竄",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -4007,6 +4030,7 @@
   "requirement_acceptance_refs": [
    "REL-01-AT"
   ],
+  "local_adaptation": "R0の判定対象はローカル実行版の前提（localhostの防御、Claude Codeの安全設定、Hooks、Drizzle、Astryx、VideoQ抽出）とする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -4068,6 +4092,7 @@
    "E11-03",
    "E42-03",
    "E04-03",
+   "E06-02",
    "E06-03",
    "E06-05",
    "E34-00"
@@ -4312,6 +4337,7 @@
   "requirement_acceptance_refs": [
    "REL-01-AT"
   ],
+  "local_adaptation": "R2の判定は運営者アカウントの内部E2Eではなく、所有者のPCでのローカルアルファとする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -4448,7 +4474,7 @@
    "§13, §29.6"
   ],
   "research_notes": [],
-  "title": "R3終了判定（マルチテナント内部検証）",
+  "title": "R3終了判定（ローカルベータ）",
   "summary": "R3の成果（Google認証、全経路認可、三認証分離、初期化、quota、削除・retention、別端末復元、段階負荷）について、テストアカウントでの受入結果と到達した同時利用段階を集約し、人間がR4統合検証への移行を判定する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -4462,6 +4488,7 @@
   "requirement_acceptance_refs": [
    "REL-01-AT"
   ],
+  "local_adaptation": "マルチテナント内部検証ではなく、所有者が自分のPCで実際に開発に使うローカルベータの判定とする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -4603,7 +4630,7 @@
    "§13, §16, §29.6"
   ],
   "research_notes": [],
-  "title": "公開判定（Go／No-Go）と提供人数の承認",
+  "title": "公開判定（Go／No-Go）とパッケージ配布の承認",
   "summary": "固定release digestに対し、全P0の受入結果、独立セキュリティレビューの結果、規約・ライセンスの承認記録、負荷試験の到達段階を照合し、人間が外部提供の可否と提供人数の上限を判定する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -4618,6 +4645,7 @@
   "requirement_acceptance_refs": [
    "REL-01-AT"
   ],
+  "local_adaptation": "運営者がサービスを提供するのではなく、KataStudioのパッケージ（npm等）を公開して利用者が自分のPCに導入する形の公開判定とする。提供人数の上限は対象外",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -10288,7 +10316,7 @@
    "§9, §9.1"
   ],
   "research_notes": [],
-  "title": "Studio管理DBのDrizzle schemaとバージョン付きmigration",
+  "title": "Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration",
   "summary": "Studio管理用D1のDrizzle schema（projects、workspaces、snapshots、usage_intervals、quota_policies、audit_events、idempotency_keys等。認証テーブルはE05-G02）とmigrationを作成し、空DBと旧版DBへの適用、同一migrationの再実行で二重適用されないことを検証する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -10305,6 +10333,7 @@
    "DB-01-AT",
    "DB-06-AT"
   ],
+  "local_adaptation": "Studioの管理情報（プロジェクト一覧・解析状態など）は利用者のPC上のSQLiteに置く",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -14902,6 +14931,7 @@
    "ST-05"
   ],
   "depends_on": [
+   "E03-05",
    "E05-S01",
    "E39-02",
    "E29-05",
@@ -18188,6 +18218,10 @@
    "SEC-03"
   ],
   "depends_on": [
+   "E04-03",
+   "E06-02",
+   "E06-03",
+   "E36-02",
    "E40-07"
   ],
   "adr_refs": [
@@ -18277,7 +18311,7 @@
    "§24.5, §29.3"
   ],
   "research_notes": [],
-  "title": "独立検証証跡の確定と公開ゲートへの接続",
+  "title": "検証証跡の確定（Studio側に固定した検査器・revision照合）",
   "summary": "Verification Sandboxの結果を管理プレーンで証跡として確定し、検証済み表示と公開承認の判定に接続する。利用者編集可能な検査設定の改変、結果の再送、古い結果、偽のjob、タイムアウトで検証済みを偽装できないことを負例で検証する。",
   "adr_related": [],
   "decides_adrs": [
@@ -18297,6 +18331,7 @@
    "AG-07-AT",
    "SEC-03-AT"
   ],
+  "local_adaptation": "独立Verification Sandboxは置かない。Studioが表示する「検証済み」は、プロジェクト内で編集できる検査設定ではなく、インストールしたkataパッケージに固定した検査器とrevisionに基づく",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -18514,9 +18549,7 @@
    "E08-01",
    "E36-02"
   ],
-  "adr_refs": [
-   "ADR-035"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -18570,7 +18603,7 @@
   ],
   "technical_design": [
    "検証jobは管理プレーンがsnapshotのmanifestからsourceDigestを計算して発行し、検証コンテナにはsnapshotをread-onlyで渡す。結果は検証コンテナの申告ではなく、管理側が固定検査器の出力を自ら受け取り、digestを付けて証跡として書く",
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-035）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -18595,7 +18628,9 @@
   "research_notes": [],
   "title": "Verification Sandbox（不変snapshot入力・固定digestの静的検査器・証跡契約）",
   "summary": "管理プレーンが発行する検証jobを、不変のソースsnapshot（canonical manifestとSHA-256）を入力に、管理側固定digestの検査器・policy・イメージで実行する独立検証環境を実装し、証跡契約に沿った結果を生成する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-035"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "証跡契約の全フィールドが埋まり、sourceDigestがsnapshotのmanifestと一致する",
@@ -18610,7 +18645,8 @@
    "SEC-03-AT",
    "AG-07-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のVerification Sandbox",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -18630,7 +18666,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -18639,7 +18675,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -18673,9 +18709,7 @@
   "depends_on": [
    "E40-04"
   ],
-  "adr_refs": [
-   "ADR-035"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E40-04"
   ],
@@ -18731,7 +18765,7 @@
   ],
   "technical_design": [
    "runnerは検証jobごとに新しいコンテナで起動し、終了コードと終了理由（正常・timeout・強制終了）は管理側のコンテナ制御APIから取得する。runnerの出力は「利用者テスト結果」としてのみ保存する",
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-035）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -18756,7 +18790,9 @@
   "research_notes": [],
   "title": "未信頼runnerでのbuild／test実行と管理側観測",
   "summary": "利用者コードのbuild・test等の任意コード実行を、静的検査器とは別の未信頼runnerで行い、管理側が実行終了・timeoutを観測する。runner内のJSON・stdout・利用者のtest自体を信頼の根にせず、ユーザーtestの成功と管理policyの合格を別の結果として扱う。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-035"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "ユーザーtest成功として記録され、管理policyの結果とは別フィールドである",
@@ -18769,7 +18805,8 @@
   "requirement_acceptance_refs": [
    "SEC-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の未信頼runner",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -18789,7 +18826,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -18798,7 +18835,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -18934,6 +18971,7 @@
   "requirement_acceptance_refs": [
    "AG-06-AT"
   ],
+  "local_adaptation": "所有者のPC上の固定版Claude Codeで実測する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -19453,6 +19491,7 @@
    "AG-06-AT",
    "AG-07-AT"
   ],
+  "local_adaptation": "managed側のHook定義は使わず、生成プロジェクトの設定に置くHookとする（Studioの「検証済み」表示は E36-03 の固定検査器に基づく）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -19852,6 +19891,10 @@
    "OPS-01"
   ],
   "depends_on": [
+   "E01-01",
+   "E01-07",
+   "E03-05",
+   "E03-02",
    "E02-05"
   ],
   "adr_refs": [
@@ -19942,7 +19985,7 @@
    "§7, §9"
   ],
   "research_notes": [],
-  "title": "workspaceライフサイクルの管理ドメイン（状態機械・generation・idempotency・Port）",
+  "title": "ローカルの開発環境ライフサイクルの管理ドメイン（状態機械・冪等性・Port）",
   "summary": "workspaceの状態機械（new→provisioning→running→stopping→stopped、error、deleting→deleted）、世代番号、idempotency key、leaseを純粋なドメインとして実装し、外部操作をPortとして定義する。",
   "adr_related": [
    "ADR-022"
@@ -19962,6 +20005,7 @@
    "SB-02-AT",
    "OPS-01-AT"
   ],
+  "local_adaptation": "workspace（Sandbox）ではなく、ローカルのプロジェクトと開発プロセス（devサーバ・解析・端末）の起動・停止・再開の状態機械とする。Durable Object・世代管理は不要",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -20131,7 +20175,8 @@
   "requirement_acceptance_refs": [
    "SB-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のWorkspace coordinator（Durable Object）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -20149,7 +20194,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -20157,7 +20202,7 @@
    "area:infrastructure",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -20193,6 +20238,8 @@
    "SB-02"
   ],
   "depends_on": [
+   "E26-01",
+   "E44-03",
    "E04-02"
   ],
   "adr_refs": [
@@ -20288,7 +20335,7 @@
    "§9"
   ],
   "research_notes": [],
-  "title": "control-api骨格（Hono／tRPC・Principal契約・エラー契約・監査・idempotency）",
+  "title": "ローカルStudio API骨格（Hono／tRPC・エラー契約・監査・idempotency）",
   "summary": "管理APIの骨格（Hono＋tRPC、HTTPエラー契約、requestId、監査イベント、idempotency key保存）と、全procedureが必ず通る認可境界としてのPrincipal契約を実装する。実認証（E05）が入る前から、所有権検査を省略できない構造にする。",
   "adr_related": [],
   "decides_adrs": [
@@ -20308,6 +20355,7 @@
    "AUTH-03-AT",
    "SB-02-AT"
   ],
+  "local_adaptation": "利用者は1人のため、Principalは起動トークンを持つローカルの利用者のみとする（認可の仕組みは E19-01）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -20472,7 +20520,8 @@
   "requirement_acceptance_refs": [
    "AUTH-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "Studioにログインが無いため（生成アプリのBetter Authは E09-03・E33-01 で扱う）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -20495,7 +20544,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -20504,7 +20553,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -20640,7 +20689,8 @@
   "requirement_acceptance_refs": [
    "AUTH-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "Studioにログインが無いため",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -20658,7 +20708,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -20667,7 +20717,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -20702,10 +20752,7 @@
    "E26-08",
    "E05-G01"
   ],
-  "adr_refs": [
-   "ADR-020",
-   "ADR-022"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -20766,7 +20813,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-020、ADR-022）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -20791,7 +20838,10 @@
   "research_notes": [],
   "title": "認証schema（Drizzle）とプロジェクト所有権・owner scope",
   "summary": "Better Auth固定版の公式schemaをDrizzleで管理DBに追加し、projectsのowner_idによる所有権、本人のプロジェクトのみを返す一覧・取得・作成・名前変更を実装する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-020",
+   "ADR-022"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "空の一覧が返る",
@@ -20805,7 +20855,8 @@
   "requirement_acceptance_refs": [
    "AUTH-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "単一利用者のため所有権管理が不要",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -20823,7 +20874,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -20831,7 +20882,7 @@
    "area:database",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -20867,10 +20918,7 @@
   "depends_on": [
    "E05-G02"
   ],
-  "adr_refs": [
-   "ADR-036",
-   "ADR-003"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E05-G03"
   ],
@@ -20934,7 +20982,7 @@
   "technical_design": [
    "チケットは128bit以上の乱数の不透明な値で、サーバ側に {projectId, sessionId, kind, host, generation, expiresAt, usedAt} を保存する。消費は「未使用かつ期限内」を条件とする単一の条件付き更新で行う",
    "受け渡しはE40-03で確定した方式（URLに載せない）。IDE／Preview originのCookieは `__Host-` prefix・Partitionedとし、値はサーバ側セッションへの参照のみ",
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-036、ADR-003）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -20961,7 +21009,10 @@
   "research_notes": [],
   "title": "接続チケット（短命・一回使用）とgateway側Partitioned Cookieセッション",
   "summary": "IDE／Preview／PTY／解析等への接続を許可する接続チケット（対象project・session・kind・host・generation・期限に束縛、一回使用）と、IDE／Preview originでのgateway側セッション（`SameSite=None; Secure; Partitioned`）を実装する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-036",
+   "ADR-003"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "2回目が拒否される",
@@ -20977,7 +21028,8 @@
    "SEC-04-AT",
    "SB-05-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の接続チケット",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -20997,7 +21049,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -21007,7 +21059,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -21140,7 +21192,8 @@
    "AUTH-03-AT",
    "SB-05-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "単一利用者のため（localhostの防御は E19-01 で扱う）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -21160,7 +21213,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -21169,7 +21222,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -21201,10 +21254,7 @@
   "depends_on": [
    "E05-G03"
   ],
-  "adr_refs": [
-   "ADR-020",
-   "ADR-033"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -21257,7 +21307,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-020、ADR-033）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -21283,7 +21333,10 @@
   "research_notes": [],
   "title": "三認証（KataStudio・Claude Code・生成アプリ）の分離検証",
   "summary": "StudioのGoogleセッション・ID token・Cookie・OAuth secret・管理DB資格情報がSandbox・Preview・生成アプリへ渡らないこと、Claude認証が公式CLIの本人操作のみで行われStudioが収集・仲介・保存しないことを回帰試験として検証する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-020",
+   "ADR-033"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "Studioのセッション・secret・管理DB識別子が存在しない",
@@ -21296,7 +21349,8 @@
   "requirement_acceptance_refs": [
    "AUTH-04-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "Studioの認証が無く、Claude Codeの認証は利用者がローカルで行うため",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -21316,7 +21370,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -21326,7 +21380,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -21366,11 +21420,7 @@
    "E03-04",
    "E19-05"
   ],
-  "adr_refs": [
-   "ADR-002",
-   "ADR-011",
-   "ADR-033"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -21432,7 +21482,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-002、ADR-011、ADR-033）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -21461,7 +21511,11 @@
   ],
   "title": "固定Sandboxイメージ（ツール版固定・公式Claude Code署名検証・code-server・digest・SBOM）",
   "summary": "ADR-002／033の構成に従い、公式Claude Code（固定版、署名とchecksumを検証して取得）、Node、npm、Git、Python、uv、code-server、ビルドツールを版固定で含むSandboxイメージを作成し、digest固定、SBOM生成、脆弱性スキャンを行う。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-002",
+   "ADR-011",
+   "ADR-033"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "同じツール版が導入され、versions.lock.jsonと一致する",
@@ -21479,7 +21533,8 @@
    "AG-01-AT",
    "ED-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のSandboxイメージ（Claude Codeは利用者が公式手順でインストールする）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -21497,7 +21552,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -21506,7 +21561,7 @@
    "execution:exclusive",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -21537,6 +21592,8 @@
    "SB-05"
   ],
   "depends_on": [
+   "E03-04",
+   "E44-03",
    "E06-01"
   ],
   "adr_refs": [
@@ -21619,7 +21676,7 @@
    "§7"
   ],
   "research_notes": [],
-  "title": "Sandbox supervisor（プロセス・ポート台帳・readiness・端末セッション）",
+  "title": "ローカルのプロセス管理（devサーバ・ポート台帳・readiness・端末セッション）",
   "summary": "Sandbox内でdevサーバ（Vite／Hono／任意のFastAPI）、code-server、端末セッションを起動・監視するsupervisorを実装し、サービス種別ごとのポート台帳とreadinessを管理側へ返す。",
   "adr_related": [],
   "decides_adrs": [],
@@ -21636,6 +21693,7 @@
    "SB-02-AT",
    "SB-05-AT"
   ],
+  "local_adaptation": "Sandbox内のsupervisorではなく、利用者のPC上でStudioのローカルサーバが子プロセスを管理する。Studio終了時に子プロセスを残さない",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -21695,6 +21753,8 @@
    "AG-02"
   ],
   "depends_on": [
+   "E03-04",
+   "E44-03",
    "E06-01"
   ],
   "adr_refs": [
@@ -21790,7 +21850,7 @@
   "research_notes": [
    "公式条件は組み込み認証方式を remove／disable／restrict しないこと。認証方式を限定する設定は使用しない"
   ],
-  "title": "Claude Code managed settingsベースラインと資格情報ディレクトリの非永続化",
+  "title": "Claude Codeのプロジェクト設定ベースライン（認証方式を制限しない）",
   "summary": "ADR-033で決定した保護構成（公式Bashサンドボックス、資格情報のread拒否、権限スキップ無効、managed Hooksのみ許可等）をmanaged settingsとしてイメージに配置し、Claudeの設定・資格情報ディレクトリを揮発領域に置いてsnapshot・バックアップ対象から除外する。",
   "adr_related": [],
   "decides_adrs": [
@@ -21812,6 +21872,7 @@
    "AG-01-AT",
    "AG-02-AT"
   ],
+  "local_adaptation": "managed settingsではなく、生成プロジェクトに置く .claude/settings.json の推奨設定とする。認証方式を制限する設定は入れない。資格情報は利用者のPCの通常の場所に置かれ、Studioは読まない",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -21985,7 +22046,8 @@
    "SB-02-AT",
    "SB-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のSandboxライフサイクル（ローカルのプロセス管理は E06-02 で扱う）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -22003,7 +22065,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -22011,7 +22073,7 @@
    "area:backend",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -22044,9 +22106,7 @@
   "depends_on": [
    "E07-04"
   ],
-  "adr_refs": [
-   "ADR-033"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -22098,7 +22158,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-033）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -22126,7 +22186,9 @@
   "research_notes": [],
   "title": "資格情報・実行境界の負例の自動化と回帰試験",
   "summary": "ADR-033で決定した構成（単一コンテナ＋公式サンドボックス、または別コンテナ分離）を管理プレーン・イメージ・supervisorに実装し、E40-01の負例を自動化して回帰試験とする。成立しない経路が残る場合は外部提供No-Goを維持する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-033"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "Claude資格情報の読取とmanaged settings・バイナリの改竄が全起動元から拒否される（ADR-033で受容した残余があっても、この2つは例外にならない）",
@@ -22141,7 +22203,8 @@
    "SB-01-AT",
    "SEC-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の実行境界",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -22161,7 +22224,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -22171,7 +22234,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -22205,9 +22268,7 @@
   "depends_on": [
    "E06-04"
   ],
-  "adr_refs": [
-   "ADR-034"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E07-01"
   ],
@@ -22271,7 +22332,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-034）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -22298,7 +22359,9 @@
   "research_notes": [],
   "title": "egress制御の実装（許可先の版管理・負例の自動化）",
   "summary": "ADR-034で決定したegress方式を実装し、許可先と用途を版管理された設定として持ち、プライベートIP・リンクローカル・メタデータ・管理ドメイン・他workspace・DNS rebinding・redirect・IPv6・トンネルの負例を自動化する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-034"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "成功する",
@@ -22314,7 +22377,8 @@
    "SB-03-AT",
    "SEC-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のegress制御",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -22334,7 +22398,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -22343,7 +22407,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -22376,10 +22440,7 @@
    "E07-02",
    "E07-01"
   ],
-  "adr_refs": [
-   "ADR-010",
-   "ADR-046"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E07-01"
   ],
@@ -22433,7 +22494,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-010、ADR-046）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -22457,7 +22518,10 @@
   "research_notes": [],
   "title": "資源制限（CPU・RAM・disk・process・出力・依存サイズ）と悪意あるコード試験",
   "summary": "workspaceのCPU・メモリ・ディスク・プロセス数・出力量・依存サイズ・保存サイズの上限をサーバ側で強制し、fork bomb、ディスク充填、大量出力、巨大依存、暗号通貨マイニング相当の負荷に対して停止または拒否されることを試験する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-010",
+   "ADR-046"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "上限で停止または拒否され、他workspaceと管理プレーンが影響を受けない",
@@ -22472,7 +22536,8 @@
    "SB-03-AT",
    "SB-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の資源制限",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -22492,7 +22557,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -22501,7 +22566,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -22650,7 +22715,8 @@
    "SB-04-AT",
    "QA-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のsnapshot",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -22668,7 +22734,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -22677,7 +22743,7 @@
    "area:security",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -22710,9 +22776,7 @@
   "depends_on": [
    "E08-01"
   ],
-  "adr_refs": [
-   "ADR-004"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E08-01"
   ],
@@ -22767,7 +22831,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-004）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -22793,7 +22857,9 @@
   ],
   "title": "ソースexport（認可付きダウンロード・展開制限）とsource-only復元",
   "summary": "本人が自分のプロジェクトのソースを持ち帰れるexport（Worker経由の認可付きストリーム配信）と、snapshotからのsource-only復元（別領域へ展開→hash検証→世代切替）を実装する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-004"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "展開したソースのhashがsnapshotのmanifestと一致する",
@@ -22806,7 +22872,8 @@
   "requirement_acceptance_refs": [
    "SB-04-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ソースは利用者のPCにあるため、ダウンロードによるexportは不要",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -22824,7 +22891,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -22832,7 +22899,7 @@
    "area:security",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -22864,6 +22931,9 @@
   ],
   "depends_on": [
    "E27-03",
+   "E04-03",
+   "E06-02",
+   "E06-03",
    "E08-01"
   ],
   "adr_refs": [
@@ -22960,6 +23030,7 @@
   "requirement_acceptance_refs": [
    "QA-02-AT"
   ],
+  "local_adaptation": "ローカルのGitリポジトリ上で行う",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -23019,6 +23090,9 @@
    "DB-04"
   ],
   "depends_on": [
+   "E04-03",
+   "E06-02",
+   "E06-03",
    "E08-01",
    "E33-04"
   ],
@@ -23130,6 +23204,7 @@
    "PER-01-AT",
    "DB-04-AT"
   ],
+  "local_adaptation": "Cloudflare上の保存ではなく、利用者のPC上のソース・Git・ローカルD1・ローカルR2の整合したbackupとする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -23300,6 +23375,7 @@
    "PER-01-AT",
    "SB-04-AT"
   ],
+  "local_adaptation": "ローカルのbackupからの復元を対象とする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -23474,7 +23550,8 @@
   "requirement_acceptance_refs": [
    "OPS-04-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "運営者がアカウントを持たないため",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -23492,7 +23569,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -23500,7 +23577,7 @@
    "area:auth",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -23534,9 +23611,7 @@
   "depends_on": [
    "E41-03"
   ],
-  "adr_refs": [
-   "ADR-046"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E41-03"
   ],
@@ -23591,7 +23666,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-046）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -23619,7 +23694,9 @@
   ],
   "title": "保持期間の強制・孤児清掃・保持例外の記録",
   "summary": "プロジェクト・snapshot・監査ログの保持期間をサーバ側で強制し、期限切れデータと孤児オブジェクトを清掃する。保持例外は理由と期限を記録する。プラットフォームのバックアップ層に残る期間を含めた実際の消去時期を算出する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-046"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "snapshot・DB・稼働環境が削除され、監査記録が残る",
@@ -23634,7 +23711,8 @@
    "OPS-04-AT",
    "OPS-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "運営者がデータを保持しないため",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -23652,7 +23730,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -23661,7 +23739,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -23785,7 +23863,7 @@
    "§3, §3.1"
   ],
   "research_notes": [],
-  "title": "Studio SPAシェル・ルーティング・ホーム（未認証入口・本人の一覧・空状態・新規作成）",
+  "title": "Studio SPAシェル・ルーティング・ホーム（ローカルのプロジェクト一覧・空状態・新規作成）",
   "summary": "apps/studio-web のSPAシェル（ルーティング、tRPC／TanStack Query、エラー境界）とホーム画面（未認証時のログイン入口、認証後の本人のプロジェクト一覧、空状態と作成CTA、名前と任意のアイデアによる新規作成）を実装する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -23803,6 +23881,7 @@
    "UX-01-AT",
    "UX-05-AT"
   ],
+  "local_adaptation": "ログイン画面は無い。ホームはPC上のプロジェクト一覧から始まる",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -24431,6 +24510,7 @@
    "AG-01-AT",
    "SB-05-AT"
   ],
+  "local_adaptation": "端末はStudioのローカルサーバが利用者のPC上で起動するシェル（その中で利用者が `claude` を起動する）に接続する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -24600,7 +24680,7 @@
    "§8, §29.4"
   ],
   "research_notes": [],
-  "title": "IDE／Preview／PTYのgateway中継（固定サービス種別・ヘッダ除去・Origin検査）",
+  "title": "PTY・Previewのローカル接続（固定サービス種別・Origin検査）",
   "summary": "管理プレーンのgatewayに、supervisorのポート台帳にある固定サービス種別（pty／ide／web／api）のみを中継するHTTP／WS中継を実装し、転送ヘッダの除去、Origin検査、frame-ancestors等のセキュリティヘッダ付与を行う。",
   "adr_related": [],
   "decides_adrs": [],
@@ -24622,6 +24702,7 @@
    "PR-01-AT",
    "SB-05-AT"
   ],
+  "local_adaptation": "gatewayは置かない。Studioのローカルサーバが端末（PTY）を中継し、PreviewはlocalhostのdevサーバをiframeまたはPreview用タブで開く",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -24684,10 +24765,12 @@
    "SB-05"
   ],
   "depends_on": [
+   "E06-03",
    "E19-02",
    "E19-03",
    "E18-04",
    "E07-01",
+   "E30-01",
    "E30-06"
   ],
   "adr_refs": [
@@ -24778,7 +24861,7 @@
    "§3, §4"
   ],
   "research_notes": [],
-  "title": "PTY・IDE・Previewの開発画面への統合（内部検証用）",
+  "title": "PTY・Previewの開発画面への統合",
   "summary": "開発画面の左ペインに公式Claude CodeのPTY、アプリタブにPreview、コードタブにcode-serverを別originのiframeとして統合し、AIと人の変更が同じworkspaceで双方に反映されること、タブ切替でCLIが再起動しないことを内部環境で検証する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -24800,6 +24883,7 @@
    "PR-01-AT",
    "SB-05-AT"
   ],
+  "local_adaptation": "IDE（code-server）は含めない。コードの編集は利用者自身のエディタで行い、Studioは「エディタで開く」操作を提供する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -24861,6 +24945,8 @@
   ],
   "depends_on": [
    "E02-07",
+   "E21-04",
+   "E17-02",
    "E05-G03",
    "E19-00"
   ],
@@ -24945,7 +25031,7 @@
    "§29.4"
   ],
   "research_notes": [],
-  "title": "認可付きgatewayとorigin・接続チケットの本統合",
+  "title": "ローカルサーバの防御（127.0.0.1限定・起動トークン・Host／Origin検査）",
   "summary": "gateway中継（E19-02）に実認可（Googleセッション、owner、generation、接続チケット、IDE／Preview originのPartitioned Cookie）を統合し、別利用者・失効セッション・旧世代からのHTTP／WS接続が全面で拒否されるようにする。",
   "adr_related": [],
   "decides_adrs": [],
@@ -24962,6 +25048,7 @@
    "SEC-04-AT",
    "SB-05-AT"
   ],
+  "local_adaptation": "Studioのローカルサーバを127.0.0.1にのみbindし、起動ごとの秘密トークン、Hostヘッダ検査（DNS rebinding対策）、Origin検査（CSRF・WebSocket）を全API・PTYに適用する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -25095,7 +25182,7 @@
    "§15, §29.4"
   ],
   "research_notes": [],
-  "title": "ブラウザ境界の負例E2E（実ブラウザ・複数テナント）",
+  "title": "ブラウザ境界の負例E2E（他サイト・DNS rebinding・Preview越境）",
   "summary": "実ブラウザ（Chrome・Safari・Firefox）で、Cookie、CSRF、WebSocket、HMR、リダイレクト、ポート横取り、XSS、悪意あるiframe、別テナントの負例を自動E2Eとして実行し、Studio・Preview・IDEのorigin分離を検証する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -25109,6 +25196,7 @@
   "requirement_acceptance_refs": [
    "SEC-04-AT"
   ],
+  "local_adaptation": "別テナントではなく、他サイトのページ、DNS rebinding、Previewで動く生成アプリからStudioへの越境を負例とする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -25173,10 +25261,7 @@
    "E22-05",
    "E06-04"
   ],
-  "adr_refs": [
-   "ADR-010",
-   "ADR-046"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E22-01"
   ],
@@ -25231,7 +25316,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-010、ADR-046）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -25257,7 +25342,10 @@
   ],
   "title": "緊急停止（global kill switch）と1人1稼働・連続稼働上限の最小強制",
   "summary": "内部検証段階から費用暴走を防ぐため、全workspaceの新規起動拒否と稼働停止を行うglobal kill switch、1人1稼働、連続稼働上限を管理側で強制する最小実装を行う。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-010",
+   "ADR-046"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "新規起動が拒否され稼働中のworkspaceが停止する",
@@ -25272,7 +25360,8 @@
    "OPS-01-AT",
    "SB-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の緊急停止",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -25290,7 +25379,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -25298,7 +25387,7 @@
    "area:backend",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -25334,11 +25423,7 @@
    "E05-G02",
    "E22-04"
   ],
-  "adr_refs": [
-   "ADR-010",
-   "ADR-046",
-   "ADR-022"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -25392,7 +25477,7 @@
   ],
   "technical_design": [
    "枠はuser用とglobal用の調停オブジェクトで管理する。起動は「予約（TTLつき、予約IDを発行）→コンテナ起動→確定」、失敗・期限切れは「解放」の補償を行う。確定・解放は予約IDで冪等にする",
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-010、ADR-046、ADR-022）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -25416,7 +25501,11 @@
   "research_notes": [],
   "title": "user／global quotaの予約・確定・補償と利用量記録",
   "summary": "user・project・globalの稼働枠と予算を、予約（TTLつき）→確定→補償の手順とfencingで調停し、並行起動・失敗・lease期限切れでも枠が二重取得・永久占有されないようにする。開発・Agent・Verification・共有の全稼働を利用量として記録する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-010",
+   "ADR-046",
+   "ADR-022"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "1件だけ成功し他は429相当になる",
@@ -25433,7 +25522,8 @@
    "OPS-03-AT",
    "SB-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のquota",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -25451,7 +25541,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -25459,7 +25549,7 @@
    "area:backend",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -25492,9 +25582,7 @@
   "depends_on": [
    "E22-01"
   ],
-  "adr_refs": [
-   "ADR-010"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -25548,7 +25636,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-010）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -25571,7 +25659,9 @@
   "research_notes": [],
   "title": "運用メトリクス・費用推定・アラート（秘密を含まない）",
   "summary": "起動時間、成功率、同時稼働数、CPU・RAM・ディスク・稼働時間、推定費用、強制停止、保存失敗、解析時間とcoverageを、端末内容・ソース・資格情報を含めずに収集し、費用推定とアラートを提供する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-010"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "同時稼働数・稼働時間・推定費用が取得できる",
@@ -25586,7 +25676,8 @@
    "OPS-02-AT",
    "OPS-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の運用メトリクス",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -25604,14 +25695,14 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:observability",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -25643,10 +25734,7 @@
    "E22-02",
    "E41-04"
   ],
-  "adr_refs": [
-   "ADR-010",
-   "ADR-046"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E22-02"
   ],
@@ -25693,7 +25781,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-010、ADR-046）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -25717,7 +25805,10 @@
   "research_notes": [],
   "title": "運用runbookと緊急停止・障害対応の演習",
   "summary": "費用超過、隔離違反の疑い、資格情報漏洩の疑い、プラットフォーム障害、脆弱版の発覚に対するrunbookを作成し、テスト環境で緊急停止の演習を行う。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-010",
+   "ADR-046"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "全workspace停止までの所要時間と手順の不備が記録されている",
@@ -25731,7 +25822,8 @@
    "OPS-01-AT",
    "OPS-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の運用runbook",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -25750,7 +25842,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -25758,7 +25850,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -25943,7 +26035,10 @@
    "INIT-02"
   ],
   "depends_on": [
+   "E04-03",
+   "E06-02",
    "E05-G02",
+   "E30-01",
    "E30-06"
   ],
   "adr_refs": [
@@ -26024,7 +26119,7 @@
    "§3.2"
   ],
   "research_notes": [],
-  "title": "初期化状態機械と冪等なプロビジョニング",
+  "title": "ローカルの初期化状態機械と冪等な準備",
   "summary": "project.createからreadyまでの準備段階（allocated→template_ready→dependencies_ready→db_ready→skills_ready→git_ready→services_ready→ready）を記録する初期化状態機械を実装し、再送で別projectを作らず、失敗時は安全な段階から再試行する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -26039,6 +26134,7 @@
   "requirement_acceptance_refs": [
    "INIT-02-AT"
   ],
+  "local_adaptation": "利用者のPC上で、テンプレート配置・依存install・ローカルD1・初期migrationを冪等に行う",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -26328,7 +26424,7 @@
    "§3.1, §29.12"
   ],
   "research_notes": [],
-  "title": "初回体験UI（ログイン→空一覧→作成→初期化進捗→最小アプリ→Claude認証案内）",
+  "title": "初回体験UI（空一覧→作成→初期化進捗→最小アプリ→Claude Codeの導入・ログイン案内）",
   "summary": "Studio UIを実APIに接続し、Googleログインから最小アプリの表示までを技術選択なしで完了できる初回体験と、初期化進捗・失敗箇所・再試行・再開導線を実装する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -26345,6 +26441,7 @@
    "UX-01-AT",
    "INIT-01-AT"
   ],
+  "local_adaptation": "Googleログインは無い。Claude Codeが未インストール・未ログインの場合は公式の手順を案内する（Studioは資格情報を扱わない）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -26662,7 +26759,8 @@
    "SB-01-AT",
    "AUTH-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のマルチテナント試験",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -26683,7 +26781,7 @@
    "失敗した試験は原因分類と再試験結果を記録した",
    "試験・レビューで判明した修正のうち本Issueの範囲を超えるものは、修正Issueとして計画JSONへ追加し、対応する段階ゲートIssueの前提に加えた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:test",
@@ -26693,7 +26791,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -26724,10 +26822,7 @@
   "depends_on": [
    "E22-01"
   ],
-  "adr_refs": [
-   "ADR-022",
-   "ADR-046"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -26771,7 +26866,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-022、ADR-046）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -26796,7 +26891,10 @@
   "research_notes": [],
   "title": "user／global稼働枠の競合試験",
   "summary": "同時起動、lease失効、停止競合、起動失敗の組合せで、user・global上限が超過されず枠が永久占有されないことを負荷をかけた競合試験で検証する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-022",
+   "ADR-046"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "稼働数がNを超えず、試験後に占有枠が0に戻る",
@@ -26808,7 +26906,8 @@
   "requirement_acceptance_refs": [
    "OPS-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の稼働枠試験",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -26829,7 +26928,7 @@
    "失敗した試験は原因分類と再試験結果を記録した",
    "試験・レビューで判明した修正のうち本Issueの範囲を超えるものは、修正Issueとして計画JSONへ追加し、対応する段階ゲートIssueの前提に加えた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:test",
@@ -26837,7 +26936,7 @@
    "area:backend",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -26869,10 +26968,7 @@
   "depends_on": [
    "E31-01"
   ],
-  "adr_refs": [
-   "ADR-037",
-   "ADR-022"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -26924,7 +27020,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-037、ADR-022）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -26949,7 +27045,10 @@
   "research_notes": [],
   "title": "本人別・別端末の整合復元試験",
   "summary": "ログアウト・別ブラウザ・停止後に、本人がコード・Git・開発DB・ローカルR2を整合した復元点から再開でき、他人は復元できないこと、秘密が保存物に含まれないことを検証する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-037",
+   "ADR-022"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "source・Git・dbDigest・assetsDigestが保存manifestと一致する",
@@ -26964,7 +27063,8 @@
    "TENANT-02-AT",
    "PER-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の本人別復元試験",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -26985,7 +27085,7 @@
    "失敗した試験は原因分類と再試験結果を記録した",
    "試験・レビューで判明した修正のうち本Issueの範囲を超えるものは、修正Issueとして計画JSONへ追加し、対応する段階ゲートIssueの前提に加えた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:test",
@@ -26993,7 +27093,7 @@
    "area:database",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -27027,10 +27127,7 @@
    "E31-02",
    "E31-03"
   ],
-  "adr_refs": [
-   "ADR-010",
-   "ADR-046"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -27092,7 +27189,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-010、ADR-046）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -27120,7 +27217,10 @@
   "research_notes": [],
   "title": "1→3→10→30人の段階負荷試験",
   "summary": "1→3→10→30の独立アカウントで、起動・編集・保存・停止・復元を段階的に実行し、所要時間・成功率・費用・隔離・quotaを測定する。未達の段階以上は提供しない。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-010",
+   "ADR-046"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "段階ごとの測定値と成功率が記録されている",
@@ -27134,7 +27234,8 @@
   "requirement_acceptance_refs": [
    "TENANT-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の負荷試験",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -27155,7 +27256,7 @@
    "失敗した試験は原因分類と再試験結果を記録した",
    "試験・レビューで判明した修正のうち本Issueの範囲を超えるものは、修正Issueとして計画JSONへ追加し、対応する段階ゲートIssueの前提に加えた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:test",
@@ -27164,7 +27265,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -27198,9 +27299,7 @@
    "E41-04",
    "E31-04"
   ],
-  "adr_refs": [
-   "ADR-022"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -27245,7 +27344,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-022）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -27270,7 +27369,9 @@
   "research_notes": [],
   "title": "テナント関連要求の独立レビュー・修正・再検証",
   "summary": "AUTH／INIT／TENANTの要求について、実装者と別の担当が証跡を照合し、重大な未達事項を記録して、修正と再検証を行う。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-022"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "各要求に証跡があり未達が明記されている",
@@ -27286,7 +27387,8 @@
    "TENANT-02-AT",
    "TENANT-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のテナント要求レビュー",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -27307,7 +27409,7 @@
    "失敗した試験は原因分類と再試験結果を記録した",
    "試験・レビューで判明した修正のうち本Issueの範囲を超えるものは、修正Issueとして計画JSONへ追加し、対応する段階ゲートIssueの前提に加えた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:test",
@@ -27315,7 +27417,7 @@
    "area:auth",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -27431,6 +27533,7 @@
   "requirement_acceptance_refs": [
    "REL-01-AT"
   ],
+  "local_adaptation": "所有者のPCでのローカル統合E2Eとする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -27592,6 +27695,7 @@
    "SEC-03-AT",
    "SEC-04-AT"
   ],
+  "local_adaptation": "対象はローカル実行版（ローカルサーバの防御、ブラウザ境界、配布物、Claude Code設定）とする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -27890,7 +27994,8 @@
   "requirement_acceptance_refs": [
    "LEG-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "運営者の環境で参加者に試用させる形を取らないため（各自のPCへの導入で参加する形は公開後に別途検討する）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -27909,7 +28014,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -27918,7 +28023,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -28036,6 +28141,7 @@
   "requirement_acceptance_refs": [
    "DP-01-AT"
   ],
+  "local_adaptation": "利用者自身のCloudflareアカウントへ、利用者の承認のもとで wrangler deploy する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -28327,7 +28433,8 @@
   "requirement_acceptance_refs": [
    "SHARE-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の共有実行面",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -28345,7 +28452,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P1",
    "type:feature",
@@ -28353,7 +28460,7 @@
    "area:security",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -28477,7 +28584,8 @@
   "requirement_acceptance_refs": [
    "SHARE-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の共有の期限・quota",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -28495,7 +28603,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P1",
    "type:feature",
@@ -28503,7 +28611,7 @@
    "area:security",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -28533,9 +28641,7 @@
   "depends_on": [
    "E43-02"
   ],
-  "adr_refs": [
-   "ADR-045"
-  ],
+  "adr_refs": [],
   "split_from": [],
   "test_plan": {
    "normal": [
@@ -28579,7 +28685,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-045）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -28604,7 +28710,9 @@
   "research_notes": [],
   "title": "共有機能の独立レビューと機能別Go／No-Go",
   "summary": "期限付き共有について、実装者と別の担当が負例と証跡をレビューし、人間が機能別の提供可否を判定する。未達の場合は本人PCでのデモを代替手段とする。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-045"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "全て拒否される",
@@ -28616,7 +28724,8 @@
   "requirement_acceptance_refs": [
    "SHARE-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の共有機能レビュー",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -28637,7 +28746,7 @@
    "失敗した試験は原因分類と再試験結果を記録した",
    "試験・レビューで判明した修正のうち本Issueの範囲を超えるものは、修正Issueとして計画JSONへ追加し、対応する段階ゲートIssueの前提に加えた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P1",
    "type:test",
@@ -28645,7 +28754,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -31674,7 +31783,7 @@
    "§3, §12"
   ],
   "research_notes": [],
-  "title": "ログ・Sandbox状態パネルと秘密のredaction",
+  "title": "ログ・プロセス状態パネルと秘密のredaction",
   "summary": "下部パネルに開発サーバ・検査のログとSandbox状態（稼働、残り時間、資源）を表示する。表示・保存するログから秘密を除去し、端末内容を運用ログへ送らない。",
   "adr_related": [
    "ADR-029"
@@ -31693,6 +31802,7 @@
    "QA-01-AT",
    "OPS-02-AT"
   ],
+  "local_adaptation": "Sandbox状態ではなく、ローカルの開発プロセスの状態を表示する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -32004,7 +32114,7 @@
    "§29.12"
   ],
   "research_notes": [],
-  "title": "初心者向け認証・権限・復旧の案内UI（事前開示・同意・公式ログイン手順ガイド）",
+  "title": "初心者向け導入・権限・復旧の案内UI（Claude Codeの公式導入・ログイン手順ガイド）",
   "summary": "初回体験の各所に、Google／Claudeの認証の違い、Claude利用契約と年齢条件、Studio料金との違い、権限要求の内容、拒否・再試行・復旧の案内を配置する。埋め込みのClaude Code（TUI）は改変せず、周囲の補助UIと固定文言で案内する。",
   "adr_related": [],
   "decides_adrs": [],
@@ -32025,6 +32135,7 @@
    "UX-04-AT",
    "DB-14-AT"
   ],
+  "local_adaptation": "Googleログインの案内は不要。Claude Codeの導入とログインは公式の手順を案内し、Studioは資格情報を扱わない",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -32632,7 +32743,8 @@
    "LEG-01-AT",
    "OPS-04-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "運営者が個人情報を受け取らないため。年齢条件は利用者とAnthropicの契約で扱われる",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -32651,7 +32763,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "needs-decision",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -32660,7 +32772,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:needs-decision",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -32767,7 +32879,9 @@
   "title": "不成立時の縮退構成の影響分析（ローカル実行フォールバック等）",
   "summary": "資格情報境界・egress・規約のいずれかが不成立だった場合に取り得る縮退構成（利用者のローカル環境でClaude Codeを動かす構成等）について、残るEpic・不要になるEpic・新規に必要な作業を列挙し、計画の改訂案を作る。",
   "adr_related": [],
-  "decides_adrs": [],
+  "decides_adrs": [
+   "ADR-050"
+  ],
   "acceptance": [
    "縮退構成ごとに継続・保留・新規のIssueが内部IDで列挙されている",
    "要求IDが列挙され、人間の判断事項として記載されている"
@@ -32780,7 +32894,8 @@
    "REL-01-AT",
    "PLAN-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#281",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -32799,7 +32914,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -32807,7 +32922,6 @@
    "area:security",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
    "plan:managed"
   ]
  },
@@ -32949,7 +33063,8 @@
   "requirement_acceptance_refs": [
    "SEC-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の別コンテナ構成",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -32972,7 +33087,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -32982,7 +33097,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -33122,7 +33237,8 @@
    "SEC-02-AT",
    "AG-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のegress中継",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -33145,7 +33261,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -33155,7 +33271,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -33294,7 +33410,8 @@
    "SB-04-AT",
    "PER-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用のsnapshot方式",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -33317,7 +33434,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -33326,7 +33443,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -33362,8 +33479,7 @@
    "E03-03"
   ],
   "adr_refs": [
-   "ADR-016",
-   "ADR-017"
+   "ADR-016"
   ],
   "split_from": [
    "E26-01"
@@ -33419,7 +33535,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-016、ADR-017）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-016）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -33446,7 +33562,9 @@
   "research_notes": [],
   "title": "Studio管理DB（リモートD1）のmigration保護手順と適用検証",
   "summary": "Studio管理用のリモートD1へmigrationを適用する保護された手順（事前の復元点、staging相当の環境での適用、明示承認、直列適用、適用後のschema照合）を実装し、テーブル再構築を伴う変更で既存行が保持されることを検証する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-017"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "適用前後で行数・主キー・制約が保持され、承認記録が残る",
@@ -33461,7 +33579,8 @@
    "DB-01-AT",
    "DB-06-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "Studio管理DBをリモートD1に置かないため",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -33479,7 +33598,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -33488,7 +33607,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -34247,7 +34366,8 @@
    "SB-02-AT",
    "OPS-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の起動時間",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -34268,7 +34388,7 @@
    "失敗した試験は原因分類と再試験結果を記録した",
    "試験・レビューで判明した修正のうち本Issueの範囲を超えるものは、修正Issueとして計画JSONへ追加し、対応する段階ゲートIssueの前提に加えた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:test",
@@ -34276,7 +34396,7 @@
    "area:observability",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -34308,9 +34428,7 @@
   "depends_on": [
    "E03-03"
   ],
-  "adr_refs": [
-   "ADR-036"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E19-00"
   ],
@@ -34357,7 +34475,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-036）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -34383,7 +34501,9 @@
   "research_notes": [],
   "title": "内部検証環境の到達制限（運営者のみ到達可能・テストPrincipalの環境限定）",
   "summary": "実Google認証が入る前の内部検証環境（R1〜R2）が、運営者以外から到達できないよう、ネットワーク層のアクセス制限を設け、テストPrincipalがその環境でのみ有効であることを強制する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-036"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "全て拒否される",
@@ -34397,7 +34517,8 @@
    "SB-05-AT",
    "AUTH-03-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "内部検証環境を公開しないため（localhostの防御は E19-01 で扱う）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -34417,7 +34538,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -34426,7 +34547,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -34711,7 +34832,8 @@
    "OPS-01-AT",
    "OPS-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の運営者プレーン",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -34731,7 +34853,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -34740,7 +34862,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -34867,6 +34989,7 @@
    "SEC-02-AT",
    "SEC-03-AT"
   ],
+  "local_adaptation": "対象はローカル実行版とする",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -35020,7 +35143,8 @@
    "INIT-01-AT",
    "SB-02-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の最小プロビジョニング（ローカルの初期化は E30-02 で扱う）",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -35038,7 +35162,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -35046,7 +35170,7 @@
    "area:sandbox",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -35078,6 +35202,7 @@
   ],
   "depends_on": [
    "E04-03",
+   "E06-02",
    "E32-11",
    "E06-04"
   ],
@@ -35158,7 +35283,7 @@
    "§9"
   ],
   "research_notes": [],
-  "title": "checks.list／run API（Sandbox内での kata check 実行job）",
+  "title": "checks.list／run API（ローカルでの kata check 実行job）",
   "summary": "管理APIの checks.run（Sandbox内で `kata check --json` を実行するjob）と checks.list を実装し、結果を対象revisionつきで保存・取得できるようにする。結果はローカル検査結果として扱い、管理された検証結果（E36-03）と区別する。",
   "adr_related": [
    "ADR-029"
@@ -35175,6 +35300,7 @@
   "requirement_acceptance_refs": [
    "QA-01-AT"
   ],
+  "local_adaptation": "Sandbox内ではなく、利用者のPC上で実行する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -35332,6 +35458,7 @@
    "UX-05-AT",
    "UX-06-AT"
   ],
+  "local_adaptation": "quota・稼働上限の文言は対象外。Claude Code未インストール・未ログイン、ポート使用中、Node版不足などローカル固有のエラーを含める",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -35645,6 +35772,7 @@
   "requirement_acceptance_refs": [
    "UX-06-AT"
   ],
+  "local_adaptation": "参加者は各自のPCに導入し、本人のClaude Codeで試験する（運営者の環境で資格情報を扱わない）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -35707,9 +35835,7 @@
   "depends_on": [
    "E01-06"
   ],
-  "adr_refs": [
-   "ADR-020"
-  ],
+  "adr_refs": [],
   "split_from": [
    "E05-G01"
   ],
@@ -35757,7 +35883,7 @@
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
-   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-020）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
@@ -35783,7 +35909,9 @@
   "research_notes": [],
   "title": "Google OAuth本番準備（同意画面の公開・ブランド確認・教育機関アカウントの扱い）",
   "summary": "外部提供に必要なGoogle OAuthの本番設定（同意画面の公開状態、ブランド確認に必要なホームページとプライバシーポリシー、取得scopeの最小化、テストユーザー上限、教育機関アカウントの制限）を確認・実施し、記録する。",
-  "adr_related": [],
+  "adr_related": [
+   "ADR-020"
+  ],
   "decides_adrs": [],
   "acceptance": [
    "公開状態と許可リストの設定どおりに許可または拒否される",
@@ -35797,7 +35925,8 @@
    "AUTH-01-AT",
    "LEG-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "Google OAuthを使わないため",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -35816,7 +35945,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -35825,7 +35954,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -35963,7 +36092,8 @@
    "SEC-01-AT",
    "SB-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の資格情報境界",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -35983,7 +36113,7 @@
    "負例試験（攻撃シナリオ）が自動化され、防御が無効化されるとテストが失敗することを確認した",
    "残余リスクを docs/security/ に記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:security",
@@ -35993,7 +36123,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -36128,7 +36258,8 @@
   "requirement_acceptance_refs": [
    "SEC-01-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の資格情報境界",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -36151,7 +36282,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -36161,7 +36292,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:deferred",
    "plan:managed"
   ]
  },
@@ -36193,6 +36324,8 @@
   ],
   "depends_on": [
    "E01-06",
+   "E19-04",
+   "E30-05",
    "E42-02",
    "E31-01"
   ],
@@ -36302,6 +36435,7 @@
    "UX-06-AT",
    "DB-14-AT"
   ],
+  "local_adaptation": "参加者は各自のPCで試験する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -36449,7 +36583,8 @@
   "requirement_acceptance_refs": [
    "SEC-04-AT"
   ],
-  "status": "planned",
+  "deferred_reason": "ホスト提供（第三者のClaude Codeを運営者の環境で動かす形）専用の本番ドメイン",
+  "status": "deferred",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -36468,7 +36603,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "needs-decision",
+  "plan_state": "deferred",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -36477,7 +36612,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:needs-decision",
+   "status:deferred",
    "plan:managed"
   ]
  }

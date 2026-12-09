@@ -6,39 +6,30 @@
   "title": "技術成立性の判定",
   "external_release": false,
   "conditions": [
-   "R0の全Sub-issueがClose",
+   "R0の全Sub-issueがClose（対象外のIssueを除く）",
    "全Spikeに成立／条件付き／不成立の結論と実測証跡がある",
-   "ADR-001・033・034・036・041・016・019・049がaccepted、または不成立として代替が記録されている",
+   "ADR-033・034（ローカル版の信頼境界）・036・041・016・019・049がaccepted、または不成立として代替が記録されている",
    "不成立の前提に依存する後続Issueがblockedのままである",
    "Spike・ADRのIssueは結論ラベル（outcome:go／conditional／no-go）つきでCloseされている"
   ],
   "no_go": [
-   "SEC-01またはSEC-02が不成立の場合、第三者のClaude資格情報を扱う作業を開始しない",
-   "Cloudflare利用条件（E01-07）にNo-Go条件が残る間、第三者への提供を前提とする作業に進まない",
-   "ADR-001（Claude Codeホスティング条件）が未決定の間、第三者のClaude資格情報をホスト環境で扱わない"
+   "SEC-01（ローカルでClaude Codeの資格情報をStudioが読まない・記録しない）またはSEC-04（localhostの防御）が不成立の場合、後続の実装に進まない"
   ],
   "required_issues": [
    "E01-03",
    "E40-06",
    "E40-03",
-   "E40-05",
    "E10-01",
    "E26-04",
    "E29-07",
    "E13-03",
    "E37-01",
    "E12-02",
-   "E05-S01",
    "E26-03",
    "E26-05",
-   "E08-04",
-   "E40-09",
-   "E40-10",
    "E01-07",
    "E01-08",
-   "E01-09",
-   "E44-07",
-   "E40-11"
+   "E44-07"
   ]
  },
  {
@@ -64,20 +55,18 @@
   "id": "G-R2",
   "milestone": "R2",
   "gate_issue": "E44-05",
-  "title": "内部アルファの判定",
+  "title": "ローカルアルファの判定",
   "external_release": false,
   "conditions": [
-   "R2の全P0 Sub-issueがClose",
-   "内部E2Eが運営者アカウントで完走",
-   "実行境界・egress・独立検証の負例が全て拒否",
+   "R2の全P0 Sub-issueがClose（対象外のIssueを除く）",
+   "所有者のPCでの統合E2Eが完走",
+   "localhostの負例（他サイト・DNS rebinding・Preview越境）と検証表示の偽装の負例が全て拒否",
    "中間セキュリティレビュー（E23-04）のCritical／Highが解消または修正Issueとして起票されている"
   ],
   "no_go": [
    "負例に1件でも防御失敗がある"
   ],
   "required_issues": [
-   "E07-01",
-   "E07-02",
    "E36-03",
    "E37-05",
    "E41-02",
@@ -89,60 +78,44 @@
   "id": "G-R3",
   "milestone": "R3",
   "gate_issue": "E44-06",
-  "title": "マルチテナント内部検証の判定",
+  "title": "ローカルベータの判定",
   "external_release": false,
   "conditions": [
-   "R3の全P0 Sub-issueがClose",
-   "AUTH／INIT／TENANT／OPSの受入試験が実機証跡つきで合格",
-   "到達した同時利用段階が記録されている"
+   "R3の全P0 Sub-issueがClose（対象外のIssueを除く）",
+   "INITの受入試験が実機証跡つきで合格",
+   "所有者が自分のPCで実際の開発に使い、致命的な問題が残っていない"
   ],
   "no_go": [
-   "越境が1件でも成功",
-   "第三者のClaude資格情報をR3の環境で扱った（R3の試験は運営者管理のアカウントに限定する）"
+   "localhostの負例に1件でも防御失敗がある"
   ],
   "required_issues": [
-   "E31-05",
    "E19-04",
-   "E22-03",
-   "E42-05",
-   "E01-06",
-   "E05-G06",
-   "E26-08"
+   "E42-05"
   ]
  },
  {
   "id": "G-R4",
   "milestone": "R4",
   "gate_issue": "E44-02",
-  "title": "外部提供の公開判定",
+  "title": "配布公開の判定",
   "external_release": true,
   "conditions": [
-   "全P0要求の担当IssueがCloseし受入試験がpass（not_run／unknown／failはNo-Go）",
+   "有効な（対象外でない）全P0要求の担当IssueがCloseし受入試験がpass（not_run／unknown／failはNo-Go）",
    "独立セキュリティレビューの未解決Critical／Highが0件",
-   "規約・ライセンス・年齢条件の人間承認記録がある（公開判定時点で再確認）",
-   "固定release digestと提供人数上限（負荷試験の到達段階以下）が承認されている",
-   "停止runbookと監査手順がある",
-   "ADR-001がacceptedで、所有者のリスク受容記録があり、docs/legal/no-go-conditions.md の全項目が解消または受容済みである",
-   "実利用者による総括ユーザー試験（E42-04）が合格基準を満たす",
-   "サインアップの許可リストにより提供人数が強制されている",
-   "Google OAuthの本番準備（E05-G06）が完了している",
-   "未検証の公式認証方式が残る場合、その扱いが人間により承認されている",
-   "（R4のP0のうちE24-01はイベント固有であり、本ゲートの後に実施する）"
+   "規約・ライセンス・名称の人間承認記録がある（公開判定時点で再確認）",
+   "固定版のパッケージ（digest・SBOM・LICENSE・NOTICE）と導入手順が承認されている",
+   "実利用者（各自のPC・各自のClaude契約）による総括ユーザー試験（E42-04）が合格基準を満たす",
+   "Studioが資格情報を読まない・記録しないこと、認証方式を制限しないことが確認されている"
   ],
   "no_go": [
-   "いずれかの条件が未達",
-   "イベント日程を理由とする条件の免除"
+   "いずれかの条件が未達"
   ],
   "required_issues": [
    "E23-03",
    "E44-06",
    "E42-04",
    "E01-03",
-   "E01-05",
-   "E01-06"
-  ],
-  "post_gate_p0_issues": [
-   "E24-01"
+   "E01-05"
   ],
   "required_requirements": []
  },
@@ -162,7 +135,9 @@
   ],
   "required_issues": [
    "E44-02"
-  ]
+  ],
+  "status": "deferred",
+  "deferred_reason": "運営者の環境で参加者に試用させる形を取らないため（ADR-050）"
  },
  {
   "id": "G-SHARE",
@@ -179,15 +154,16 @@
    "未達の場合は本人PCでのデモ"
   ],
   "required_issues": [
-   "E43-02",
    "E44-02"
-  ]
+  ],
+  "status": "deferred",
+  "deferred_reason": "ホスト提供専用の共有実行面のため（ADR-050）"
  },
  {
   "id": "G-DEPLOY",
   "milestone": "R5",
   "gate_issue": null,
-  "title": "独立商用デプロイ・本番migration",
+  "title": "利用者自身のCloudflareへのデプロイ・本番migration",
   "external_release": true,
   "conditions": [
    "G-R4がGo",
