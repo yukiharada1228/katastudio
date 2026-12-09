@@ -61,9 +61,15 @@ class ValidatorNegativeTest(unittest.TestCase):
 
     def test_unassigned_requirement(self):
         reqs = self.load('requirements.json')
-        reqs.append({'id': 'ZZ-99', 'priority': 'P0', 'title': 't', 'acceptance': 'a', 'issue_ids': [], 'scope': 'active'})
+        reqs.append({'id': 'ZZ-99', 'priority': 'P1', 'title': 't', 'acceptance': 'a', 'issue_ids': [], 'scope': 'active'})
         self.save('requirements.json', reqs)
-        self.assertIn('ZZ-99', self.errors())
+        tests = self.load('acceptance-tests.json')
+        tests.append({'id': 'ZZ-99-AT', 'requirement_id': 'ZZ-99', 'then': 'a', 'issue_ids': [], 'status': 'not_run'})
+        self.save('acceptance-tests.json', tests)
+        code, report = self.run_validator()
+        self.assertEqual(code, 1)
+        # only the owner check fires (P1, acceptance test present): it is what rejects the unassigned requirement
+        self.assertEqual(report['errors'], ['active requirement owned only by deferred issues ZZ-99'])
 
     def test_priority_inversion(self):
         issues = self.load('issues.json')

@@ -3,8 +3,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'tools')
 from sync_status import compute
 
 
-def issue(k, typ='feature', deps=(), status='planned', pre=()):
-    return {'id': k, 'type': typ, 'depends_on': list(deps), 'status': status, 'pre_start_decisions': list(pre)}
+def issue(k, typ='feature', deps=(), status='planned', pre=(), outcome=None):
+    x = {'id': k, 'type': typ, 'depends_on': list(deps), 'status': status, 'pre_start_decisions': list(pre)}
+    if outcome:
+        x['outcome_final'] = outcome
+    return x
 
 
 class ComputeTest(unittest.TestCase):
@@ -48,6 +51,17 @@ class ComputeTest(unittest.TestCase):
         live = {'X': {'state': 'closed', 'labels': []}, 'F': {'state': 'open', 'labels': []}, 'Y': {'state': 'closed', 'labels': ['status:deferred']}}
         out = compute(plan, live)
         self.assertEqual(out, {'F': 'status:ready'})
+
+    def test_plan_outcome_is_used_until_the_label_arrives(self):
+        plan = [issue('S', typ='spike', status='done', outcome='go'), issue('F', deps=['S'])]
+        live = {'S': {'state': 'closed', 'labels': []}, 'F': {'state': 'open', 'labels': []}}
+        self.assertEqual(compute(plan, live)['F'], 'status:ready')
+        live['S']['labels'] = ['outcome:no-go']  # the label on GitHub wins
+        self.assertEqual(compute(plan, live)['F'], 'status:blocked')
+
+    def test_done_in_plan_but_still_open_is_not_touched(self):
+        plan = [issue('A', status='done')]
+        self.assertEqual(compute(plan, {'A': {'state': 'open', 'labels': ['status:ready']}}), {})
 
     def test_closed_and_unregistered_issues_are_not_touched(self):
         plan = [issue('A'), issue('B', deps=['A'])]

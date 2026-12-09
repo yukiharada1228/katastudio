@@ -10,9 +10,9 @@ status:ready (or status:needs-decision) as soon as their blockers close, before 
 Rules (the same as planning/validate-plan.py, but using live GitHub state):
 - An issue's dependencies are planning/issues.json `depends_on` (verified equal to the native blocked-by links
   by `github_sync.py --verify`).
-- A blocker is satisfied when its GitHub issue is closed. A closed spike/ADR blocker only satisfies
-  implementation-type successors (feature/refactor/security/test/spike) when it carries outcome:go or
-  outcome:conditional; with outcome:no-go or no outcome label it does not. adr/documentation successors may start
+- A blocker is satisfied when its GitHub issue is closed. A closed spike/ADR blocker only satisfies successors
+  other than adr/documentation when its outcome is go or conditional: the outcome:* label on GitHub, or, until that
+  label arrives, the outcome recorded in the plan (outcome_final). With no-go or no outcome it does not. adr/documentation successors may start
   on any closed blocker, because they process the result.
 - A blocker that is deferred in the plan (closed as not planned) is satisfied.
 - Satisfied issues with start-time human decisions get status:needs-decision, otherwise status:ready.
@@ -23,7 +23,7 @@ import argparse, json, pathlib, re, subprocess, sys, time
 
 PLAN = pathlib.Path(__file__).resolve().parent.parent
 MARKER = re.compile(r'<!-- kata-plan-id: ([A-Z0-9-]+) -->')
-IMPL_TYPES = {'feature', 'refactor', 'security', 'test', 'spike'}
+START_ON_ANY_RESULT = ('adr', 'documentation')  # same rule as validate-plan.py
 STATUS_LABELS = ('status:ready', 'status:blocked', 'status:needs-decision', 'status:deferred')
 
 
@@ -34,7 +34,7 @@ def compute(issues, live):
     out = {}
     for k, x in I.items():
         lv = live.get(k)
-        if not lv or lv['state'] != 'open' or x['status'] == 'deferred':
+        if not lv or lv['state'] != 'open' or x['status'] in ('deferred', 'done'):
             continue
         blocked = False
         for d in x['depends_on']:
@@ -44,8 +44,11 @@ def compute(issues, live):
             if not dl or dl['state'] != 'closed':
                 blocked = True
                 break
-            if dep['type'] in ('spike', 'adr') and x['type'] in IMPL_TYPES:
-                if not ({'outcome:go', 'outcome:conditional'} & set(dl['labels'])):
+            if dep['type'] in ('spike', 'adr') and x['type'] not in START_ON_ANY_RESULT:
+                # the outcome label on GitHub wins; until it arrives, the plan's recorded outcome is used
+                labels = [l for l in dl['labels'] if l.startswith('outcome:')]
+                outcome = labels[0].split(':', 1)[1] if labels else dep.get('outcome_final')
+                if outcome not in ('go', 'conditional'):
                     blocked = True
                     break
         start_pre = [q for q in x.get('pre_start_decisions', []) if not q.startswith('完了時')]
@@ -53,14 +56,15 @@ def compute(issues, live):
     return out
 
 
-def gh(args, body=None, retries=6):
+def gh(args, body=None, retries=4):
     for attempt in range(retries):
         r = subprocess.run(['gh', 'api', '-H', 'Accept: application/vnd.github+json', *args], input=body, capture_output=True, text=True)
         if r.returncode == 0:
             return r.stdout
         err = (r.stdout + r.stderr).lower()
         if 'rate limit' in err or 'secondary' in err or 'http 502' in err or 'http 503' in err:
-            time.sleep(min(30 * 2 ** attempt, 600))
+            if attempt < retries - 1:
+                time.sleep(min(20 * 2 ** attempt, 120))  # 20+40+80s, well inside the job timeout
             continue
         raise RuntimeError(f"gh api {' '.join(args)} failed: {(r.stdout + r.stderr).strip()[:400]}")
     raise RuntimeError('retries exhausted')
