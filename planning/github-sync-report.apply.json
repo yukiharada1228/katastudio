@@ -2,43 +2,235 @@
  "mode": "apply",
  "repository": "yukiharada1228/katastudio",
  "url": "https://github.com/yukiharada1228/katastudio",
- "at": "2026-12-09T01:22:02Z",
+ "at": "2026-12-09T03:55:40Z",
  "planned": {
-  "labels": 46,
+  "labels": 47,
   "milestones": 6,
   "epics": 44,
   "issues": 227,
   "sub_issue_links": 227,
-  "dependency_links": 438
+  "dependency_links": 466
  },
  "pending_actions": {
-  "labels_create": 0,
+  "labels_create": 1,
   "labels_update": 0,
   "milestones_create": 0,
-  "milestones_update": 0,
+  "milestones_update": 6,
   "epics_create": 0,
   "issues_create": 0,
-  "issues_update": 3,
+  "issues_update": 150,
   "sub_issue_links_add": 0,
-  "dependency_links_add": 0,
+  "dependency_links_add": 39,
+  "dependency_links_remove": 11,
   "unmanaged_issues_untouched": 0
  },
  "stats": {
-  "api_calls": 268,
-  "mutations": 3,
+  "api_calls": 481,
+  "mutations": 207,
   "rate_limit_waits": 0
  },
  "actions": {
-  "labels_create": [],
+  "labels_create": [
+   "status:deferred"
+  ],
   "labels_update": [],
   "milestones_create": [],
-  "milestones_update": [],
+  "milestones_update": [
+   "R0: 技術成立性",
+   "R1: 個人開発基盤",
+   "R2: ローカルアルファ",
+   "R3: ローカルベータ",
+   "R4: 配布公開ゲート",
+   "R5: 機能別拡張"
+  ],
   "epics_create": [],
   "issues_create": [],
   "issues_update": [
    {
+    "id": "E01",
+    "number": 1,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E02",
+    "number": 2,
+    "fields": [
+     "body",
+     "state"
+    ]
+   },
+   {
+    "id": "E03",
+    "number": 3,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E04",
+    "number": 4,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E05",
+    "number": 5,
+    "fields": [
+     "body",
+     "state"
+    ]
+   },
+   {
+    "id": "E06",
+    "number": 6,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E07",
+    "number": 7,
+    "fields": [
+     "body",
+     "state"
+    ]
+   },
+   {
+    "id": "E08",
+    "number": 8,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E18",
+    "number": 18,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E19",
+    "number": 19,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E21",
+    "number": 21,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E22",
+    "number": 22,
+    "fields": [
+     "body",
+     "state"
+    ]
+   },
+   {
+    "id": "E24",
+    "number": 24,
+    "fields": [
+     "body",
+     "state"
+    ]
+   },
+   {
+    "id": "E26",
+    "number": 26,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E30",
+    "number": 30,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E31",
+    "number": 31,
+    "fields": [
+     "body",
+     "state"
+    ]
+   },
+   {
+    "id": "E36",
+    "number": 36,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40",
+    "number": 40,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E41",
+    "number": 41,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E42",
+    "number": 42,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E43",
+    "number": 43,
+    "fields": [
+     "body",
+     "state"
+    ]
+   },
+   {
+    "id": "E44",
+    "number": 44,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E01-01",
+    "number": 45,
+    "fields": [
+     "body"
+    ]
+   },
+   {
     "id": "E01-07",
     "number": 48,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E02-06",
+    "number": 49,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E02-07",
+    "number": 275,
     "fields": [
      "body",
      "labels",
@@ -46,8 +238,244 @@
     ]
    },
    {
+    "id": "E03-01",
+    "number": 50,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E03-05",
+    "number": 51,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-08",
+    "number": 52,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E01-04",
+    "number": 53,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E01-09",
+    "number": 54,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E37-01",
+    "number": 56,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E03-02",
+    "number": 59,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E03-04",
+    "number": 60,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E02-01",
+    "number": 64,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E05-S01",
+    "number": 65,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E02-02",
+    "number": 70,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E02-03",
+    "number": 71,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E02-04",
+    "number": 72,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E08-04",
+    "number": 73,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E40-01",
+    "number": 74,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E40-02",
+    "number": 75,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E40-05",
+    "number": 76,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E09-03",
+    "number": 77,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E26-04",
+    "number": 80,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-03",
+    "number": 82,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
     "id": "E02-05",
     "number": 83,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E40-09",
+    "number": 84,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E40-11",
+    "number": 85,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E40-10",
+    "number": 86,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E04-01",
+    "number": 91,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E40-06",
+    "number": 92,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E04-04",
+    "number": 97,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E26-01",
+    "number": 98,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E44-07",
+    "number": 99,
+    "fields": [
+     "body",
+     "labels"
+    ]
+   },
+   {
+    "id": "E44-03",
+    "number": 106,
     "fields": [
      "body"
     ]
@@ -56,12 +484,963 @@
     "id": "E03-03",
     "number": 117,
     "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E39-02",
+    "number": 130,
+    "fields": [
      "body"
+    ]
+   },
+   {
+    "id": "E38-07",
+    "number": 131,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E19-05",
+    "number": 132,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E26-08",
+    "number": 133,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E12-05",
+    "number": 140,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E18-01",
+    "number": 141,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E04-02",
+    "number": 145,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E06-01",
+    "number": 146,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E18-02",
+    "number": 151,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E04-03",
+    "number": 152,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E06-03",
+    "number": 154,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E32-11",
+    "number": 158,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E05-G01",
+    "number": 161,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E19-01",
+    "number": 240,
+    "fields": [
+     "title",
+     "body",
+     "labels",
+     "milestone"
+    ]
+   },
+   {
+    "id": "E22-05",
+    "number": 162,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E33-01",
+    "number": 170,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E18-04",
+    "number": 172,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E05-G02",
+    "number": 173,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E06-02",
+    "number": 153,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E19-04",
+    "number": 245,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E18-05",
+    "number": 182,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E21-01",
+    "number": 186,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E05-G05",
+    "number": 187,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E06-04",
+    "number": 163,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E06-05",
+    "number": 164,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E17-01",
+    "number": 165,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E19-02",
+    "number": 166,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E19-03",
+    "number": 167,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E20-07",
+    "number": 198,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E07-02",
+    "number": 174,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E07-04",
+    "number": 175,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E08-01",
+    "number": 176,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E21-04",
+    "number": 177,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E22-04",
+    "number": 178,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E17-02",
+    "number": 179,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E36-02",
+    "number": 209,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E39-03",
+    "number": 210,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E29-06",
+    "number": 213,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E07-01",
+    "number": 188,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E08-02",
+    "number": 189,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E08-03",
+    "number": 190,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E41-01",
+    "number": 211,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E21-03",
+    "number": 199,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E22-01",
+    "number": 191,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E40-04",
+    "number": 218,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E07-03",
+    "number": 201,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E05-G03",
+    "number": 202,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E21-02",
+    "number": 203,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E41-02",
+    "number": 219,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E22-02",
+    "number": 204,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E31-02",
+    "number": 205,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E30-01",
+    "number": 220,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E44-04",
+    "number": 223,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-07",
+    "number": 224,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E05-G04",
+    "number": 214,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E41-03",
+    "number": 225,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E30-06",
+    "number": 226,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E36-03",
+    "number": 229,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E41-04",
+    "number": 230,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E19-00",
+    "number": 231,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E30-02",
+    "number": 232,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E34-02",
+    "number": 233,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E38-05",
+    "number": 234,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E39-08",
+    "number": 235,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E23-04",
+    "number": 236,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E37-03",
+    "number": 237,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E01-06",
+    "number": 238,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E22-03",
+    "number": 239,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E20-05",
+    "number": 241,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E30-03",
+    "number": 246,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E37-04",
+    "number": 243,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E05-G06",
+    "number": 244,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E30-04",
+    "number": 249,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E37-05",
+    "number": 248,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E42-01",
+    "number": 250,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E30-05",
+    "number": 251,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E42-02",
+    "number": 252,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E44-05",
+    "number": 253,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E31-01",
+    "number": 254,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E31-03",
+    "number": 255,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E42-05",
+    "number": 256,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E31-04",
+    "number": 257,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E31-05",
+    "number": 258,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E44-06",
+    "number": 259,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E23-01",
+    "number": 260,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E23-02",
+    "number": 261,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E42-04",
+    "number": 263,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E44-02",
+    "number": 264,
+    "fields": [
+     "title",
+     "body"
+    ]
+   },
+   {
+    "id": "E24-01",
+    "number": 265,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E25-01",
+    "number": 266,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E43-01",
+    "number": 267,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E43-02",
+    "number": 269,
+    "fields": [
+     "body",
+     "labels",
+     "state"
+    ]
+   },
+   {
+    "id": "E43-03",
+    "number": 270,
+    "fields": [
+     "body",
+     "labels",
+     "state"
     ]
    }
   ],
   "sub_issue_links_add": [],
-  "dependency_links_add": [],
+  "dependency_links_add": [
+   [
+    "E01-01",
+    "E40-01"
+   ],
+   [
+    "E03-05",
+    "E40-01"
+   ],
+   [
+    "E03-02",
+    "E40-01"
+   ],
+   [
+    "E01-01",
+    "E40-03"
+   ],
+   [
+    "E03-05",
+    "E40-03"
+   ],
+   [
+    "E03-02",
+    "E40-03"
+   ],
+   [
+    "E01-01",
+    "E04-01"
+   ],
+   [
+    "E01-07",
+    "E04-01"
+   ],
+   [
+    "E03-05",
+    "E04-01"
+   ],
+   [
+    "E03-02",
+    "E04-01"
+   ],
+   [
+    "E01-07",
+    "E40-06"
+   ],
+   [
+    "E01-04",
+    "E40-06"
+   ],
+   [
+    "E40-01",
+    "E40-06"
+   ],
+   [
+    "E26-01",
+    "E04-03"
+   ],
+   [
+    "E44-03",
+    "E04-03"
+   ],
+   [
+    "E03-04",
+    "E06-03"
+   ],
+   [
+    "E44-03",
+    "E06-03"
+   ],
+   [
+    "E04-03",
+    "E19-01"
+   ],
+   [
+    "E03-05",
+    "E33-01"
+   ],
+   [
+    "E03-04",
+    "E06-02"
+   ],
+   [
+    "E19-01",
+    "E06-02"
+   ],
+   [
+    "E06-02",
+    "E21-04"
+   ],
+   [
+    "E06-03",
+    "E08-03"
+   ],
+   [
+    "E06-02",
+    "E08-03"
+   ],
+   [
+    "E06-03",
+    "E41-01"
+   ],
+   [
+    "E06-02",
+    "E41-01"
+   ],
+   [
+    "E06-02",
+    "E44-04"
+   ],
+   [
+    "E06-03",
+    "E36-03"
+   ],
+   [
+    "E06-02",
+    "E36-03"
+   ],
+   [
+    "E36-02",
+    "E36-03"
+   ],
+   [
+    "E06-03",
+    "E19-00"
+   ],
+   [
+    "E30-01",
+    "E19-00"
+   ],
+   [
+    "E06-02",
+    "E30-02"
+   ],
+   [
+    "E30-01",
+    "E30-02"
+   ],
+   [
+    "E17-02",
+    "E30-03"
+   ],
+   [
+    "E19-04",
+    "E42-05"
+   ],
+   [
+    "E21-04",
+    "E42-05"
+   ],
+   [
+    "E30-05",
+    "E42-05"
+   ],
+   [
+    "E02-07",
+    "E44-06"
+   ]
+  ],
+  "dependency_links_remove": [
+   [
+    "E05-G03",
+    "E19-01"
+   ],
+   [
+    "E19-00",
+    "E19-01"
+   ],
+   [
+    "E02-07",
+    "E19-01"
+   ],
+   [
+    "E04-02",
+    "E06-04"
+   ],
+   [
+    "E04-03",
+    "E19-02"
+   ],
+   [
+    "E04-03",
+    "E08-01"
+   ],
+   [
+    "E04-03",
+    "E21-04"
+   ],
+   [
+    "E04-03",
+    "E17-02"
+   ],
+   [
+    "E04-03",
+    "E44-04"
+   ],
+   [
+    "E04-03",
+    "E30-06"
+   ],
+   [
+    "E19-01",
+    "E30-03"
+   ]
+  ],
   "unmanaged_issues_untouched": []
  }
 }
