@@ -2,7 +2,7 @@
  "mode": "apply",
  "repository": "yukiharada1228/katastudio",
  "url": "https://github.com/yukiharada1228/katastudio",
- "at": "2026-12-09T00:25:55Z",
+ "at": "2026-12-09T00:35:23Z",
  "planned": {
   "labels": 46,
   "milestones": 6,
@@ -17,15 +17,15 @@
   "milestones_create": 0,
   "milestones_update": 0,
   "epics_create": 0,
-  "issues_create": 1,
-  "issues_update": 10,
-  "sub_issue_links_add": 1,
-  "dependency_links_add": 1,
+  "issues_create": 0,
+  "issues_update": 2,
+  "sub_issue_links_add": 0,
+  "dependency_links_add": 0,
   "unmanaged_issues_untouched": 0
  },
  "stats": {
-  "api_calls": 278,
-  "mutations": 13,
+  "api_calls": 267,
+  "mutations": 2,
   "rate_limit_waits": 0
  },
  "actions": {
@@ -34,21 +34,11 @@
   "milestones_create": [],
   "milestones_update": [],
   "epics_create": [],
-  "issues_create": [
-   "E02-07"
-  ],
+  "issues_create": [],
   "issues_update": [
    {
-    "id": "E02",
-    "number": 2,
-    "fields": [
-     "body",
-     "milestone"
-    ]
-   },
-   {
-    "id": "E02-06",
-    "number": 49,
+    "id": "E03-05",
+    "number": 51,
     "fields": [
      "body",
      "labels",
@@ -61,69 +51,10 @@
     "fields": [
      "body"
     ]
-   },
-   {
-    "id": "E02-02",
-    "number": 70,
-    "fields": [
-     "body"
-    ]
-   },
-   {
-    "id": "E02-03",
-    "number": 71,
-    "fields": [
-     "body"
-    ]
-   },
-   {
-    "id": "E02-04",
-    "number": 72,
-    "fields": [
-     "body"
-    ]
-   },
-   {
-    "id": "E40-03",
-    "number": 82,
-    "fields": [
-     "body"
-    ]
-   },
-   {
-    "id": "E02-05",
-    "number": 83,
-    "fields": [
-     "body"
-    ]
-   },
-   {
-    "id": "E03-03",
-    "number": 117,
-    "fields": [
-     "body"
-    ]
-   },
-   {
-    "id": "E19-01",
-    "number": 240,
-    "fields": [
-     "body"
-    ]
    }
   ],
-  "sub_issue_links_add": [
-   [
-    "E02",
-    "E02-07"
-   ]
-  ],
-  "dependency_links_add": [
-   [
-    "E02-07",
-    "E19-01"
-   ]
-  ],
+  "sub_issue_links_add": [],
+  "dependency_links_add": [],
   "unmanaged_issues_untouched": []
  }
 }
