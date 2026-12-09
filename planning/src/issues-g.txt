@@ -211,6 +211,7 @@ TN 配布物のsha256が記録されている
 TE オフライン環境での `npm ci`（tarball同梱方式の場合）
 TF 配布物が欠落している場合にinstallが明示的に失敗する
 A 配布物 | ライセンス表示を検査する | 各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない
+NOTE 2026-12-09（脅威モデル T-18）: KataStudio本体（Studio）のパッケージの配布方式（npmのprovenance、署名、公開アカウントの2要素認証）も、このIssueで合わせて決める
 
 ## E32-14 | R1 | P0 | feature | cli,registry,database | high | par
 T kata add のmigration連携（schema変更を伴うモジュールの適用と復元点）

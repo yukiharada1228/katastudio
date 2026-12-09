@@ -79,6 +79,7 @@ TS 副作用のある操作がGETで実行できないこと、owner検査を迂
 SF apps/control-api/src/router.ts, wrangler.jsonc
 > procedureは `authedProcedure`（Principal必須）と `ownedProjectProcedure`（projectIdからowner一致を検査し、不一致は404）の2段の基底から作り、基底を通らないprocedureをlintで禁止する
 > routerは機能ごとのファイルを自動集約する構成とし、後続Issueが共通のrouterファイルを編集しない
+NOTE 2026-12-09（脅威モデル T-09）: 全てのファイル操作で、パスの正規化、プロジェクト外の拒否、symlinkの扱いを定め、負例を含める
 
 // ===== E05 認証・認可 =====
 ## E05-S01 | R0 | P0 | spike | auth,database | high | par human
@@ -269,6 +270,9 @@ TE ポート競合時の再割当
 TF supervisor自身の再起動後に台帳が実プロセスと再照合される
 > supervisorは単一プロセスで、サービス定義（種別→起動コマンド・ポート・readiness判定）を固定の設定から読む。任意コマンドの起動APIは持たない
 > 管理側との通信は管理側からの要求に対する応答のみ（supervisorから管理APIへ資格情報つきで接続しない）
+NOTE 2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する
+NOTE 2026-12-09（脅威モデル T-26）: Studio用のポート範囲を予約し、Studioが起動するdevサーバ・Previewにはその範囲を割り当てない（ポート台帳で強制する）
+A Studioが起動するdevサーバ・Preview | ポートを割り当てる | Studio用に予約した範囲のポートが割り当てられない
 
 ## E06-03 | R1 | P0 | security | sandbox,agent,security | critical | par
 D E06-01, E37-01
@@ -293,6 +297,7 @@ TE Claude Code固定版の更新時に設定キーの互換性を検査する
 TF managed settingsが読み込めない場合にPTYを起動しない
 TS E40-01の負例スクリプトを本イメージで再実行し結果がADR-033の記載と一致する
 PRE 完了時に人間がプロジェクト設定（.claude/settings.json）の推奨内容を確認して承認する
+NOTE 2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める
 
 ## E06-04 | R2 | P0 | feature | sandbox,backend | high | par
 FROM E06-01
@@ -495,6 +500,7 @@ TN 停止→復元→起動でアプリが保存時点の状態で動作する
 TE 空のDB、ファイル0件
 TF 復元不能時に明示エラーと復旧選択肢のデータが返る
 A 64bit整数・BLOB・NULLを含むDBを保存したmanifest | 復元する | 値が保存前と一致する
+NOTE 2026-12-09（脅威モデル T-12）: backupの復元・取込みで、展開サイズ・件数の上限、展開先の逸脱（../、絶対パス、symlink）の拒否を含める
 
 ## E41-03 | R3 | P0 | feature | backend,auth | high | par
 D E41-02, E22-01, E05-G03
@@ -708,10 +714,13 @@ ADR ADR-036
 REF §29.4
 S Studioのローカルサーバ（API・端末〔PTY〕・Previewの案内）を、利用者のPC上の他のプロセスや、ブラウザで開いた他サイトから使われないよう防御する。端末を提供するIssue（E06-02、E19-02、E19-03）より前に完了させる（2026-12-09、ADR-050によりローカル実行版として本文を改訂）。
 + 127.0.0.1のみにbindする（0.0.0.0・LAN側アドレスへのbindを拒否。ポートを指定した場合も同じ）
-+ 起動ごとの秘密トークン（十分な長さの乱数）。ブラウザへは起動時に開くURL経由で渡し、ログ・履歴・Referer・Preview側へ漏らさない
-+ Hostヘッダの検査（127.0.0.1:<port>／localhost:<port>／[::1]:<port> 以外を拒否。DNS rebinding対策）
++ 起動ごとの秘密トークン（十分な長さの乱数）。起動URLのトークンは一度だけ使え、Studio origin内のセッションに交換した後は無効にする（ブラウザ履歴・同期からの再利用を防ぐ）。ブラウザを開く際にトークンをコマンドの引数に含めない（利用者本人だけが読める一時ファイル〔0600〕を開き、そこからStudioへ移る等。同じPCの別ユーザーが `ps` で読めないようにする）。ログ・Referer・Preview側へ漏らさない
++ Studioは常に `http://127.0.0.1:<port>` で開き、Hostヘッダは 127.0.0.1:<port> 以外を拒否する（DNS rebinding対策。`localhost` や `[::1]` を使わないことで、::1側でのポート横取りを避け、`localhost` で開くPreviewと必ず別originにする）
++ StudioのページはiframeへのEmbeddingを拒否し（CSP frame-ancestors 'none'）、別のwindowからの操作を受けない（Cross-Origin-Opener-Policy）。postMessageを受け付けない
++ Studioのoriginに残ったService Worker・保存データの影響を受けない（Previewと別originにする上記の方式に加え、起動時の確認）
 + Origin検査（Studio以外のoriginからのAPI・WebSocketを拒否。CSRF対策）。状態を変える操作は独自ヘッダ必須の非単純リクエストとする
-+ PreviewをStudioと別のホスト名またはポートで開き、Studioのトークン・Cookie・APIがPreviewのページから使えないこと（Cookieはポートで分離されない点を前提に設計する）
++ StudioはCookieを使わない。セッションはStudioのページのメモリまたはsessionStorageに置き、リクエストヘッダで送る（Cookieはポートで分離されず、127.0.0.1の別ポートで動く生成アプリのサーバへ送られるため）
++ PreviewをStudioと別のホスト名・ポートで開き、Studioのトークン・セッション・APIがPreviewのページから使えないこと
 + 全API・PTY・ファイル操作への一律適用（ミドルウェア）と、検査を迂回する経路が無いことの確認
 + Studioは外部へ送信しない（テレメトリ・クラッシュ報告を持たない）
 - Previewで動く生成アプリ自体の安全性（E20-07、E40-08）
@@ -722,10 +731,13 @@ A トークンを持たないリクエスト | API・PTY・WebSocketへ送る | 
 A 同じPCのLAN側アドレス | Studioのポートへ接続する | 接続できない
 A Previewで開いたページ | Studioのトークン・Cookie・APIの利用を試みる | 取得・利用できない
 TN 正しいトークンを持つStudio画面からの全操作が成功する
-TE localhost・127.0.0.1・::1 の表記の違い、複数タブ
+TE localhost・::1 で開かれた場合の拒否、複数タブ、起動URLの再利用の拒否
 TF 検査コンポーネントの例外時にfail-closedとなる
 PRE 完了時に人間が負例結果を確認して承認する
 A Studioを起動して全画面を操作する | Studioのプロセスの外部への通信を観測する | localhost以外への送信が発生していない（テレメトリ・クラッシュ報告が無い）
+A 使用済みの起動URL | もう一度開く | 拒否される
+A 他のoriginのページ | StudioをiframeでEmbeddingする | 表示されない
+A Studioのセッションが有効な状態 | ブラウザから127.0.0.1の別ポート（devサーバ）へリクエストする | Studioの資格情報（Cookie・ヘッダ）が送られていない
 
 ## E19-04 | R3 | P0 | test | security,frontend | high | par
 FROM E19-01
@@ -867,6 +879,7 @@ TN 初期化後にhealthとmigration履歴が検証される
 TE 名前にシェル特殊文字を含むproject
 TF 再試行上限に達した場合にerrorと復旧選択肢が記録される
 > 初期化は段階ごとに「前提の検証→実行→結果の検証→段階の記録」を行う。各段階は成果物のhashや履歴で完了を再判定でき、再試行時は記録ではなく実体を検証して開始位置を決める
+NOTE 2026-12-09（脅威モデル T-21、T-10）: 依存のinstall時のinstall scriptの扱い（`--ignore-scripts` の既定と例外）を定める。他人から受け取ったプロジェクトを初めて開く場合に、そのコード（devサーバ・検査・テスト・Claude Codeのプロジェクト設定）を実行する前の確認を設ける
 
 ## E30-03 | R3 | P0 | feature | backend,sandbox | medium | par
 T 初期Gitコミットと開発環境のreadiness検証

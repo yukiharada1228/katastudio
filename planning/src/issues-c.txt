@@ -102,6 +102,7 @@ TN workspaceのgeneration一意制約・project FKが機能する
 TE 途中のmigrationが失敗した場合に先行成功分と失敗分が区別される
 TF 適用済みmigrationファイルを改変した場合にCIが失敗する
 TS 管理DBのbinding名・IDがSandboxイメージと生成テンプレートに含まれないことを検査する
+NOTE 2026-12-09（脅威モデル T-31）: Studioのデータディレクトリ（管理DB・ログ・backup）は利用者本人だけが読み書きできる権限（0700／0600）で作る
 
 ## E26-02 | R1 | P0 | feature | database,framework | medium | par
 D E26-03, E09-05

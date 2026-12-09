@@ -105,6 +105,7 @@ TN scripts契約の全コマンドが終了コード0で完了する
 TE Node版不一致・ポート使用中の場合のエラーメッセージ
 TF ローカルD1未初期化で `db:status` が未適用を報告する
 SF packages/starter/package.json
+NOTE 2026-12-09（脅威モデル T-28）: 生成アプリのdevサーバは127.0.0.1にのみbindし、Hostの許可リスト（Viteの allowedHosts 等）とCORSを既定で有効にする
 
 // ===== E10 アーキテクチャ =====
 ## E10-01 | R0 | P0 | adr | framework,backend | high | par human

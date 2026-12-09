@@ -407,5 +407,73 @@
    "R2"
   ],
   "status": "open"
+ },
+ {
+  "id": "RISK-027",
+  "severity": "high",
+  "title": "localhostで動くStudioのサーバが、ブラウザ経由で他サイトから操作される",
+  "description": "CSRF、DNS rebinding、WebSocket hijacking、Previewからの越境（Cookieはポートで分離されない）。端末を持つため、成立するとPC上でシェルを操作される（docs/security/threat-model.md T-01〜T-06、T-08）。",
+  "mitigation_issues": [
+   "E19-01",
+   "E40-03",
+   "E19-04"
+  ],
+  "milestones": [
+   "R0",
+   "R1",
+   "R3"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-028",
+  "severity": "high",
+  "title": "Claude Codeが生成したコードやプロジェクト由来のデータが、利用者の権限でPCに被害を与える",
+  "description": "Claude Codeのサンドボックスは既定で無効で、対象もシェルコマンドに限られる。devサーバ・生成アプリはサンドボックスの外で動く（threat-model T-07、T-14、T-15、T-17、T-22）。",
+  "mitigation_issues": [
+   "E06-03",
+   "E40-01",
+   "E20-07",
+   "E42-02"
+  ],
+  "milestones": [
+   "R0",
+   "R1",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-029",
+  "severity": "medium",
+  "title": "信頼していないプロジェクトを開くと、そのコードや設定が実行される",
+  "description": "Studioが起動するdevサーバ・検査、プロジェクトのClaude Code設定（hooks、env、MCP）。親フォルダを信頼済みだと確認なしで実行される。T-10の担当は未確定（threat-model T-10、T-16）。",
+  "mitigation_issues": [
+   "E30-02",
+   "E06-03",
+   "E37-03"
+  ],
+  "milestones": [
+   "R1",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-030",
+  "severity": "high",
+  "title": "KataStudioの配布物・公式モジュール・Skills・依存の改竄",
+  "description": "npmパッケージのなりすまし・乗っ取り、install script、上流Skillsへの悪意ある指示の混入（threat-model T-18〜T-21）。",
+  "mitigation_issues": [
+   "E32-13",
+   "E03-04",
+   "E32-01",
+   "E12-03"
+  ],
+  "milestones": [
+   "R1",
+   "R4"
+  ],
+  "status": "open"
  }
 ]
