@@ -6610,14 +6610,14 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "blocked",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:skills",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
+   "status:blocked",
    "plan:managed"
   ]
  },
@@ -7187,13 +7187,13 @@
     "id": "E12-05-AT04",
     "given": "references に字幕と20文字以上一致する箇所を含む上流の新しいSHA",
     "when": "更新手順を実行する",
-    "then": "一致箇所が報告され、固定commitの更新が止まる",
+    "then": "検査が終了コード1で一致箇所を報告し、人の確認記録が無い限り固定commitの更新が止まる",
     "status": "not_run"
    }
   ],
   "scope": [
    "新旧SHA間のSkill追加・削除・変更の差分レポート",
-   "固定commitを上げる前に、referencesと字幕の逐語一致検査（scripts/legal/caption_overlap.py）を再実行し、20文字以上の一致が0件であることを確認する（docs/legal/skills-redistribution.md 第5節）。字幕は作者の手元にのみあるため、この検査は所有者が実行する",
+   "固定commitを上げる前に、referencesと字幕の逐語一致検査（scripts/legal/caption_overlap.py）を再実行し、20文字以上の一致が0件であること、または一致が報告された場合は人が内容を確認し、題名・専門用語以外の書き写しが無いことを確認する（docs/legal/skills-redistribution.md 第5節）。字幕は作者の手元にのみあるため、この検査は所有者が実行する",
    "更新時の検証手順（ライセンス変更、実行スクリプト追加、外部通信の有無）",
    "既存プロジェクトの更新コマンド（dry-run、ローカル改変の検出、衝突時は停止）と前版復元。生成アプリ側で動く更新コマンドは `kata` CLI（MIT対象、packages/cli）のサブコマンド（名称はE32-01のCLI契約に合わせて決める。仮称 `kata skills update`）として実装し、上流との差分検出（scripts/skills、Studio側のツール）には依存させない（LICENSING.mdの依存方向の規則）"
   ],
@@ -7233,7 +7233,7 @@
    "追加・削除・変更されたSkill IDとファイルが列挙される",
    "衝突として停止し改変を上書きしない",
    "manifestとファイルが前版と一致する",
-   "一致箇所が報告され、固定commitの更新が止まる"
+   "検査が終了コード1で一致箇所を報告し、人の確認記録が無い限り固定commitの更新が止まる"
   ],
   "acceptance_requirement_ids": [
    "AG-04"
@@ -32446,9 +32446,7 @@
    "LEG-01-AT",
    "AG-04-AT"
   ],
-  "status": "done",
-  "outcome_final": "go",
-  "delivered_by": "(pending)",
+  "status": "planned",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -32469,7 +32467,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "done",
+  "plan_state": "needs-decision",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -32478,8 +32476,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "plan:managed",
-   "outcome:go"
+   "status:needs-decision",
+   "plan:managed"
   ]
  },
  {

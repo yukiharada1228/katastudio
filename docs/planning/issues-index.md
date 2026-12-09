@@ -15,7 +15,7 @@
 | E01-05 (#47) | R0 | P0 | documentation | high | para+human | ready | 正式名称・配布識別子（bin名kata、npm scope、GitHub owner、商標）の利用可能性確認 | — |
 | E01-06 (#238) | R3 | P0 | documentation | high | para+human | blocked | 利用規約・プライバシーポリシー・保持期間告知・年齢確認方針の作成と承認 | E41-04 |
 | E01-07 (#48) | R0 | P0 | documentation | critical | para+human | ready | Cloudflare利用条件の台帳（beta条項・第三者コード実行・abuse対応） | — |
-| E01-08 (#58) | R0 | P0 | adr | high | para+human | done | engineering-video-skillsの再配布条件とDRAFT全件既定配置の承認 | E01-02 |
+| E01-08 (#58) | R0 | P0 | adr | high | para+human | needs-decision | engineering-video-skillsの再配布条件とDRAFT全件既定配置の承認 | E01-02 |
 | E01-09 (#54) | R0 | P0 | documentation | high | para+human | blocked | 個人情報・未成年・年齢確認・保持期間方針の論点整理と初期方針の承認 | E01-01 |
 
 ## E02 (#2) Sandbox SDK実地Spikeと実行基盤の決定
@@ -141,7 +141,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E12-01 (#63) | R1 | P0 | feature | medium | para | ready | engineering-video-skills全件の同期スクリプトとmanifest・LICENSE同梱 | E01-08 |
+| E12-01 (#63) | R1 | P0 | feature | medium | para | blocked | engineering-video-skills全件の同期スクリプトとmanifest・LICENSE同梱 | E01-08 |
 | E12-02 (#55) | R0 | P0 | spike | high | para+human | blocked | Skill発見件数・一覧予算・自動選択の実測Spike | E01-01 |
 | E12-03 (#69) | R1 | P0 | feature | low | para | blocked | Skill集合のCI検査（ID集合一致・hash・必須参照・重複・秘密・symlink） | E12-01 |
 | E12-04 (#128) | R1 | P0 | feature | medium | para | blocked | Studio固有Skillの命名規約・基盤Skill群・CLAUDE.mdテンプレート | E12-02, E32-01, E09-04 |
