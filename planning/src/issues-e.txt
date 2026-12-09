@@ -1,0 +1,1185 @@
+// ===== E04 管理ドメイン =====
+## E04-01 | R1 | P0 | feature | backend | medium | par
+T workspaceライフサイクルの管理ドメイン（状態機械・generation・idempotency・Port）
+R SB-02, OPS-01
+D E02-05
+ADR ADR-002, ADR-022
+REF §7, §9
+S workspaceの状態機械（new→provisioning→running→stopping→stopped、error、deleting→deleted）、世代番号、idempotency key、leaseを純粋なドメインとして実装し、外部操作をPortとして定義する。
++ packages/control-domain の状態遷移関数（純粋、Result型でエラーを返す）
++ generation照合による古い完了通知の拒否、停止・削除を優先する遷移規則
++ idempotency key（owner、operation、key、request hash）の規則
++ packages/control-application のuse-case（start／stop／status／delete）とPort（SandboxRuntime、Clock、Repository）
++ インメモリPortによるプロパティテスト（任意の操作列で不変条件を保つ）
+- Durable Object実装（E04-02）、HTTP／tRPC（E04-03）
+> 状態更新と外部操作の分散トランザクションは存在しない前提で、再試行と補償の規則をドメインに持たせる
+F packages/control-domain/src/workspace/
+F packages/control-application/src/workspace/
+A running状態のworkspace（generation=3） | generation=2の完了通知を適用する | 拒否され状態が変わらない
+A 同じidempotency keyとrequest hash | startを2回要求する | 同じ結果が返り世代が1回だけ進む
+A 同じkeyで異なるrequest hash | 要求する | 409相当の競合エラーになる
+A 任意の操作列（プロパティテスト1,000系列） | 遷移関数に適用する | 「有効な世代は常に1つ」「deleted後は遷移しない」の不変条件が保たれる
+TN new→running→stopped→runningの遷移が成功する
+TE stopping中のstart要求、provisioning中のdelete要求
+TF 起動失敗が指数バックオフ上限でerrorへ遷移する
+> 状態は判別可能unionで表し、遷移は `(state, command, clock) -> Result<[state, effects[]], DomainError>` の純粋関数とする。外部操作はeffectとして返し、use-caseがPort経由で実行する
+> 世代は単調増加の整数。外部操作の完了イベントは必ず発行時の世代を持ち、現在の世代と一致しないイベントは破棄する
+
+## E04-02 | R1 | P0 | feature | backend,infrastructure | high | par
+D E04-01, E26-01, E03-03, E19-05
+FROM E04-01
+T Workspace coordinator Durable Object（直列化・lease・fencing・alarm）
+R SB-02
+ADR ADR-002, ADR-022
+REF §4, §7
+S workspace単位のDurable Objectを実装し、操作の直列化、lease期限、fencing token、alarmによる期限処理を行う。DOの直列化だけに依存せず、外部操作の完了時にgenerationを照合する。
++ SQLite-backed DOでの状態永続化とPort実装
++ 外部呼出（コンテナ起動等）の完了時のgeneration再照合
++ lease期限切れのalarm処理と、二重起動の防止
++ DOとD1（検索用メタデータ）の二重書込みの整合回復手順（DOを実行状態の正とする）
++ Workers用テスト基盤での並行操作テスト（受入は試験用Worker構成で行い、control-api本体への組込みはE04-03）
+- quotaの調停（E22-01）
+NOTE DOをまたぐ原子的操作は不可能。user／global枠は予約TTL→確定→補償で扱う（E22-01）
+F packages/control-adapters/src/durable-objects/workspace-coordinator.ts
+A 同一workspaceへの並行start 10件 | 同時に送る | 有効な世代が1つだけ作られる
+A 外部起動の完了前にstopが要求された状態 | 遅れて起動完了が届く | 古い世代として破棄されコンテナが停止対象になる
+A lease期限を過ぎたworkspace | alarmが発火する | 状態が期限切れとして処理され枠が解放される
+TN start→status→stopがDO経由で成功する
+TE DOの再起動（eviction）後に状態が復元される
+TF D1書込み失敗時にDO状態が正として保持され、再同期で一致する
+A DOへの書込み成功後にD1書込みが失敗する状況（失敗注入） | 再同期を実行する | D1がDOの状態と一致し、照合の差分が0件になる
+> 1 workspace＝1 Durable Object（idはprojectIdから導出）。DOのSQLiteに状態・世代・lease・進行中の外部操作を保存し、D1は検索用の射影として非同期に更新する
+> 外部呼出はawaitの前後で状態を再読込し、世代が変わっていれば結果を破棄する（DOの直列化に依存しない）。期限処理はalarm 1本で最も近い期限を管理する
+
+## E04-03 | R1 | P0 | feature | backend,auth | medium | excl
+FROM E04-01
+T control-api骨格（Hono／tRPC・Principal契約・エラー契約・監査・idempotency）
+R AUTH-03, SB-02
+D E04-02, E26-01
+ADR ADR-020, ADR-022
+REF §9
+S 管理APIの骨格（Hono＋tRPC、HTTPエラー契約、requestId、監査イベント、idempotency key保存）と、全procedureが必ず通る認可境界としてのPrincipal契約を実装する。実認証（E05）が入る前から、所有権検査を省略できない構造にする。
++ tRPC routerの骨格と §9 の論理契約（project.*、workspace.*）のうちworkspace系の実装
++ Principal（サーバ由来のuser ID）を必須引数とするuse-case境界と、owner検査を行うprocedure基底
++ 開発・試験用のテストPrincipal注入（本番ビルドでは無効化され、無効化を検査する）
++ エラー契約（400／401／403／404／409／413／429／503相当、retryable、requestId。stacktrace・秘密を返さない）
++ 監査イベントとidempotency keyのD1保存
+- Google認証（E05-G01）、接続チケット（E05-G05）
+> 非所有者には存在を漏らさない404統一応答をprocedure基底で実装し、個別procedureで書き忘れられないようにする
+F apps/control-api/src/
+F packages/control-application/src/principal.ts
+A Principal無しのリクエスト | 任意のprocedureを呼ぶ | 401相当で拒否される
+A 他人のprojectIdを指定したリクエスト | workspace.statusを呼ぶ | 存在しない場合と同じ404相当が返る
+A 本番ビルド設定 | テストPrincipal注入を試みる | 無効であり、CIの検査で有効化が検出される
+A 内部例外が発生する状況 | レスポンスを確認する | stacktraceと秘密が含まれずrequestIdが返る
+TN workspace.start／stop／statusがテストPrincipalで成功する
+TE 同一idempotency keyの再送
+TF D1障害時に503相当とretryableが返る
+TS 副作用のある操作がGETで実行できないこと、owner検査を迂回するprocedureが無いことを検査する
+SF apps/control-api/src/router.ts, wrangler.jsonc
+> procedureは `authedProcedure`（Principal必須）と `ownedProjectProcedure`（projectIdからowner一致を検査し、不一致は404）の2段の基底から作り、基底を通らないprocedureをlintで禁止する
+> routerは機能ごとのファイルを自動集約する構成とし、後続Issueが共通のrouterファイルを編集しない
+
+// ===== E05 認証・認可 =====
+## E05-S01 | R0 | P0 | spike | auth,database | high | par human
+D E03-01, E03-05, E03-02
+FROM E05-G01
+T Better Auth×Workers×D1×Drizzle＋Google OAuth互換性Spike（ADR-020）
+R AUTH-01
+ADR ADR-020
+REF §8.1, §9
+S Better Auth固定版をCloudflare Workers＋D1＋Drizzle adapterで動かし、実Google OAuthでのログイン、Googleトークンを保存しない構成、アカウント連結の無効化、セッション失効の即時性、Cookie属性を実測する。
++ Workers上でのBetter Auth構成（リクエストごとの生成、`transaction: false`）とDrizzle adapterでのD1動作
++ accountテーブルへ保存されるaccess／refresh／id tokenを除去または保存しない方法の検証
++ `accountLinking` 無効化、Googleのみ、provider subjectと内部IDの一意対応
++ cookieCache利用時の失効遅延と、失効を即時にする構成
++ Cookie名・属性（Secure、HttpOnly、SameSite、host-only）の実測
++ Google OAuth同意画面の公開状態（Testing／本番）とテストユーザー上限の確認
+NOTE 調査（docs/planning/research/10-multitenant-security-ops.md）: Better AuthはGoogleのトークンをaccount行に保存し「保存しない」設定は無い。Workers KVはsecondaryStorageに使えない。cookieCacheを使うと失効が最大5分遅れる。Drizzle adapter＋D1の公式E2Eは確認できなかった
+PRE Google Cloudプロジェクトと検証用OAuthクライアントの作成（人間のみ実施可能）
+F spikes/e05-s01/
+F docs/spikes/E05-S01.md
+F docs/adr/ADR-020.md
+A 検証用OAuthクライアント | 初回ログイン→ログアウト→再ログインを行う | 同じprovider subjectが同じ内部user IDに対応する
+A ログイン後のaccount行 | 保存内容を確認する | Googleのトークンが保存されていない構成が存在するか、存在しない場合はその事実と代替策が記録されている
+A セッションを失効させる | 直後に同じCookieでAPIを呼ぶ | 拒否されるまでの遅延が実測値で記録されている
+TN ログイン・再ログイン・ログアウトが成功する
+TE 同じメールアドレスで別subjectのアカウント
+TF D1障害時にログインが失敗し部分的なユーザーが作成されない
+TS stateやPKCEを欠いたcallbackが拒否されることを確認する
+
+## E05-G01 | R3 | P0 | feature | auth,backend | high | par human
+D E05-S01, E04-03
+T 実Google OAuthとBetter Auth設定（ログイン・再ログイン・ログアウト）
+R AUTH-01
+ADR ADR-020
+REF §8.1
+S ADR-020の構成でStudioのGoogleログインを実装し、実Google OAuthで初回登録・再ログイン・ログアウトが成功し、同一provider subjectが同一内部IDに対応することを検証する。
++ Better Auth固定版の組込み、Google providerのみ、パスワード登録・アカウント連結なし
++ OAuth client secretは管理プレーンのsecret bindingのみに配置
++ callback URL、state・PKCE、session cookie属性、trustedOrigins
++ Googleトークンの非保持（ADR-020の方式）とログ非出力
++ E04-03のPrincipalをBetter Authセッションから生成
+PRE Google OAuthクライアント（テスト環境用）の作成とsecret登録
+F apps/control-api/src/auth/
+A 実Googleアカウント（テスト用） | 初回ログインする | 内部user IDが発行されセッションが成立する
+A 同じアカウント | ログアウト後に再ログインする | 同じ内部user IDになる
+A ログアウト後のセッションCookie | auth.sessionを呼ぶ | 401相当になる
+A ログとD1 | Googleトークン・client secretを検索する | 存在しない
+TN ログイン→auth.session→ログアウトが成功する
+TE OAuth同意を拒否した場合
+TF Google側エラー時に内部情報を返さず再試行導線を返す
+TS ログインCSRF（stateなしcallback）、オープンリダイレクト、Cookie属性を試験する
+
+## E05-G02 | R3 | P0 | feature | auth,database | medium | par
+D E05-G01, E26-08
+T 認証schema（Drizzle）とプロジェクト所有権・owner scope
+R AUTH-02
+ADR ADR-020, ADR-022
+REF §8.1, §9
+S Better Auth固定版の公式schemaをDrizzleで管理DBに追加し、projectsのowner_idによる所有権、本人のプロジェクトのみを返す一覧・取得・作成・名前変更を実装する。
++ 認証テーブルのmigration（(provider_id, account_id)一意、FK、index）
++ project.create／list／get／rename（owner scopeのクエリをRepositoryで強制）
++ 初回は空一覧
++ メールアドレスを所有権の主キーにしない
++ サインアップの許可リスト（承認された人数・対象に限定。許可リスト外のGoogleアカウントは登録を拒否）
+F packages/control-adapters/src/db/auth-schema.ts
+F packages/control-application/src/project/
+A 初回ログイン直後のユーザー | project.listを呼ぶ | 空の一覧が返る
+A ユーザーAが作成したproject | ユーザーBがproject.getを呼ぶ | 404相当が返る
+A 同じprovider subject | 2回目のログインをする | accountsに重複行が作られない
+TN 作成→一覧→取得→名前変更が本人で成功する
+TE 同名project、長い名前、絵文字を含む名前
+TF 作成の再送（同一idempotency key）で1件だけ作られる
+TS クライアントがowner IDを指定しても無視されることを確認する
+A 許可リストに無いGoogleアカウント | 初回ログインする | ユーザーが作成されず、利用できない旨が表示される
+
+## E05-G05 | R3 | P0 | security | auth,security,ide | high | par
+FROM E05-G03
+T 接続チケット（短命・一回使用）とgateway側Partitioned Cookieセッション
+R SEC-04, SB-05
+D E05-G02, E40-03
+ADR ADR-036, ADR-003
+REF §8.1, §29.4
+S IDE／Preview／PTY／解析等への接続を許可する接続チケット（対象project・session・kind・host・generation・期限に束縛、一回使用）と、IDE／Preview originでのgateway側セッション（`SameSite=None; Secure; Partitioned`）を実装する。
++ workspace.connection によるチケット発行（URL・Referer・ログに残さない受け渡し。E40-03で確定した方式）
++ チケット検証（一回使用、期限、束縛の全項目）と消費の原子性
++ IDE／Preview origin用Cookieの発行と失効
++ ログへのチケット・Cookie値の非出力
+F packages/control-application/src/connection-ticket.ts
+F apps/control-api/src/gateway/session.ts
+A 有効なチケット | 2回使用する | 2回目が拒否される
+A project A用・kind=ide のチケット | project Bまたは kind=preview の接続に使う | 拒否される
+A 発行後にgenerationが進んだworkspace | 旧チケットで接続する | 拒否される
+A アクセスログ | チケット値を検索する | 存在しない
+TN チケット発行→接続→Cookie発行が成功する
+TE 期限ちょうどの使用、同時使用の競合
+TF チケット保存先の障害時にfail-closedとなる
+TS 推測・総当たり、再利用、別originからの提示を試験する
+> チケットは128bit以上の乱数の不透明な値で、サーバ側に {projectId, sessionId, kind, host, generation, expiresAt, usedAt} を保存する。消費は「未使用かつ期限内」を条件とする単一の条件付き更新で行う
+> 受け渡しはE40-03で確定した方式（URLに載せない）。IDE／Preview originのCookieは `__Host-` prefix・Partitionedとし、値はサーバ側セッションへの参照のみ
+
+## E05-G03 | R3 | P0 | security | auth,backend | high | par
+D E05-G05, E19-02, E17-02, E08-02, E21-04
+T 全アクセス経路のサーバ側認可とsession失効時の切断
+R AUTH-03, SB-05
+ADR ADR-020, ADR-022
+REF §8.1
+S API／WS／IDE／preview／graph／export／snapshot／DB閲覧／削除の全経路でowner・generation・sessionを検証し、ログアウト・アカウント停止・所有権変更時に長時間WSを含む接続を失効・切断する。
++ 全経路の認可マトリクス（経路×検証項目）と、それに対応する自動テスト
++ 長時間WSの定期再検証と失効時切断
++ 子資源（snapshot、graph、check結果）のproject所属照合
++ 非所有者への統一応答
+F docs/security/authorization-matrix.md
+F tests/security/authorization/
+A 認可マトリクスの全経路 | 他人のID・旧世代・失効セッションでアクセスする | 全経路で拒否される
+A PTYのWS接続中 | ログアウトする | 再検証間隔以内にWSが切断される
+A 他人のsnapshotId | snapshot.restoreを呼ぶ | 404相当が返る
+TN 本人の全経路アクセスが成功する
+TE セッション期限切れ直前のWS、複数タブ
+TF 認可サービス障害時にfail-closedとなる
+TS マトリクスに無い経路が存在しないことをrouter定義から機械的に検査する
+> 認可マトリクスをデータ（経路×検証項目）として持ち、routerとgatewayの経路定義から機械的に列挙した経路集合と突き合わせるテストで、マトリクスに無い経路を検出する
+
+## E05-G04 | R3 | P0 | security | auth,sandbox,agent | high | par
+T 三認証（KataStudio・Claude Code・生成アプリ）の分離検証
+R AUTH-04
+D E05-G03
+ADR ADR-020, ADR-033
+REF §8.1
+S StudioのGoogleセッション・ID token・Cookie・OAuth secret・管理DB資格情報がSandbox・Preview・生成アプリへ渡らないこと、Claude認証が公式CLIの本人操作のみで行われStudioが収集・仲介・保存しないことを回帰試験として検証する。
++ Sandbox内の環境変数・ファイル・プロセス引数にStudioの資格情報が無いことの検査
++ Preview／IDE originへのリクエストにStudio Cookieが付かないことの検査
++ Claude資格情報がsnapshot・ログ・管理DBに存在しないことの検査
++ 生成アプリのauthモジュールがStudio・Claudeの認証を参照しないことの検査
+F tests/security/auth-separation/
+A 稼働中のSandbox | 環境変数・ファイルシステム・プロセス引数を走査する | Studioのセッション・secret・管理DB識別子が存在しない
+A Claudeの模擬資格情報を配置したworkspace | snapshotとログを検査する | 模擬値が含まれない
+A Preview内のスクリプト | Studio originへcredentials付きリクエストを送る | Cookieが送信されず拒否される
+TN 3つの認証をそれぞれ独立に行える
+TE Studioログアウト後もClaude CLIの認証状態にStudioが関与しない
+TF 検査のいずれかで資格情報が検出された場合に不合格となる
+
+// ===== E06 Sandbox image =====
+## E06-01 | R1 | P0 | feature | sandbox,infrastructure | high | excl human
+D E40-06, E03-03, E03-04, E19-05
+T 固定Sandboxイメージ（ツール版固定・公式Claude Code署名検証・code-server・digest・SBOM）
+R SB-01, AG-01, ED-01
+ADR ADR-002, ADR-011, ADR-033
+REF §7
+S ADR-002／033の構成に従い、公式Claude Code（固定版、署名とchecksumを検証して取得）、Node、npm、Git、Python、uv、code-server、ビルドツールを版固定で含むSandboxイメージを作成し、digest固定、SBOM生成、脆弱性スキャンを行う。
++ Dockerfile（版固定、公式配布元からの取得、署名・SHA256検証、自動更新の無効化）
++ 正規バイナリとバージョンを確認するコマンド（AG-01の受入）
++ code-serverの自前インストール（公式Dockerイメージを使わない）、マーケットプレース無効
++ イメージdigestの記録、SBOM、脆弱性スキャン
++ ファイル所有権の衛生としての非rootユーザー（隔離境界としては扱わない）
++ Sandbox内の依存installの既定（lifecycle scriptを実行しない）と、`kata` をイメージ内の固定パスから実行する構成（名前解決で第三者パッケージが実行されない）
+NOTE 設計書§7の「非root」は、デプロイ環境で全プロセスがroot相当のcapabilityを持つため隔離境界にならない（プラットフォーム公式の明記）。Claude Codeは署名つきmanifestとSHA256で検証でき、`DISABLE_UPDATES=1` で更新を止められる
+PRE コンテナレジストリへのイメージpush（課金リソース）の承認
+F sandbox/Dockerfile
+F sandbox/versions.lock.json
+A Dockerfile | 2回ビルドする | 同じツール版が導入され、versions.lock.jsonと一致する
+A ビルド済みイメージ | Claude Codeのバージョンと署名検証結果を出力する | 固定版と一致し検証が成功している
+A 署名またはchecksumが一致しない配布物 | ビルドする | 失敗する
+A イメージ | 脆弱性スキャンを実行する | Criticalが0件、またはリスク受容記録がある
+TN イメージが起動し各ツールの `--version` が成功する
+TE ネットワーク制限下でのビルド再現
+TF 配布元に到達できない場合にビルドが失敗し古い成果物を使わない
+SF sandbox/Dockerfile, sandbox/versions.lock.json
+
+## E06-02 | R1 | P0 | feature | sandbox | high | par
+D E06-01, E19-01
+FROM E06-01
+T Sandbox supervisor（プロセス・ポート台帳・readiness・端末セッション）
+R SB-02, SB-05
+ADR ADR-002
+REF §7
+S Sandbox内でdevサーバ（Vite／Hono／任意のFastAPI）、code-server、端末セッションを起動・監視するsupervisorを実装し、サービス種別ごとのポート台帳とreadinessを管理側へ返す。
++ 固定サービス種別（pty／ide／web／api／python）ごとの起動・停止・再起動
++ ポート台帳（割当ポート、プロセスID、起動世代）と、台帳外ポートを中継対象にしない契約
++ サービスごとのreadiness（個別に確認し、未完了を成功としない）
++ 端末セッションの永続化（切断後の再接続用）
++ supervisorからの通知は管理側で非信頼データとして検証する
+F sandbox/supervisor/
+A 起動直後のSandbox | readinessを照会する | サービスごとの状態（ready／starting／failed）が個別に返る
+A devサーバが異常終了した状態 | readinessを照会する | 当該サービスがfailedとなり他サービスの状態は維持される
+A 台帳に無いポートでlistenするプロセス | 中継対象一覧を照会する | 含まれない
+TN 全サービスの起動→停止が成功する
+TE ポート競合時の再割当
+TF supervisor自身の再起動後に台帳が実プロセスと再照合される
+> supervisorは単一プロセスで、サービス定義（種別→起動コマンド・ポート・readiness判定）を固定の設定から読む。任意コマンドの起動APIは持たない
+> 管理側との通信は管理側からの要求に対する応答のみ（supervisorから管理APIへ資格情報つきで接続しない）
+
+## E06-03 | R1 | P0 | security | sandbox,agent,security | critical | par
+D E06-01, E37-01
+FROM E06-01
+T Claude Code managed settingsベースラインと資格情報ディレクトリの非永続化
+R SEC-01, AG-01, AG-02
+ADR ADR-033, ADR-015
+REF §8, §29.1
+S ADR-033で決定した保護構成（公式Bashサンドボックス、資格情報のread拒否、権限スキップ無効、managed Hooksのみ許可等）をmanaged settingsとしてイメージに配置し、Claudeの設定・資格情報ディレクトリを揮発領域に置いてsnapshot・バックアップ対象から除外する。
++ managed settings（利用者が上書きできない階層）の配置と内容の検査
++ 権限スキップ（dangerously skip）を既定OFFかつ有効化不可にする設定
++ 全公式認証方式を制限しないこと（forceLoginMethod等を設定しない）の検査
++ 資格情報ディレクトリの揮発配置と、再開時の再認証を許容する挙動
+NOTE 公式条件は組み込み認証方式を remove／disable／restrict しないこと。認証方式を限定する設定は使用しない
+F sandbox/claude/managed-settings.json
+A 起動したSandbox | Claude Codeの有効設定を照会する | managed settingsが適用され権限スキップが無効である
+A 利用者がプロジェクト設定で保護を緩める変更 | Claude Codeを再起動する | managed settingsが優先され保護が維持される
+A Claudeの模擬資格情報を配置したworkspace | 停止→再開する | 資格情報が残っておらず再認証が必要になる
+A managed settings | 認証方式を制限するキーを検索する | 存在しない
+TN 保護設定下で通常の編集・コマンド実行が行える
+TE Claude Code固定版の更新時に設定キーの互換性を検査する
+TF managed settingsが読み込めない場合にPTYを起動しない
+TS E40-01の負例スクリプトを本イメージで再実行し結果がADR-033の記載と一致する
+PRE 完了時に人間がプロジェクト設定（.claude/settings.json）の推奨内容を確認して承認する
+
+## E06-04 | R2 | P0 | feature | sandbox,backend | high | par
+FROM E06-01
+T ライフサイクル制御（起動・停止・再開・削除・idle判定・停止時保存フック）
+R SB-02, SB-03
+D E06-02, E04-02
+ADR ADR-002, ADR-010
+REF §7
+S 管理ドメインのPort実装として、コンテナの起動・停止・再開・削除、管理側でのidle判定、連続稼働上限、停止前の保存フック呼出、強制停止を実装する。
++ SandboxRuntime Portの実装（冪等、generation付き）
++ idle判定（端末入力・HTTP・解析活動等、E02-04で確定した信号）とアイドル停止
++ 停止シーケンス（保存フック→検証→停止。猶予超過時は強制停止しデータ損失リスクを記録）
++ 起動失敗の指数バックオフ上限
++ 削除時のコンテナ・一時データの消去
+F packages/control-adapters/src/sandbox-runtime/
+A 稼働中のworkspace | 設定したidle時間、活動なしで経過させる | 保存フックが呼ばれた後に停止する
+A 停止処理中のworkspace | startを要求する | 世代が進み、古い停止完了通知が新世代に影響しない
+A 保存フックが猶予内に完了しない状況 | 停止する | 強制停止され、未保存の可能性が状態として記録される
+A 削除済みworkspace | 同じ世代で再開を要求する | 拒否される
+TN 起動→停止→再開→削除が成功する
+TE 長時間テスト実行中をidleと誤判定しない
+TF コンテナ起動失敗がバックオフ上限でerrorとなる
+TS 上限値がサーバ側で強制されクライアント指定で延長できないことを確認する
+> idle判定は管理側で行う: 端末入力・gateway経由のHTTP／WS・解析／検査jobの最終活動時刻をDOに記録し、alarmで判定する
+> 停止は「保存フック要求→完了または猶予超過→停止要求→世代更新」の順で、各段を冪等にする
+
+// ===== E07 Sandboxセキュリティ =====
+## E07-01 | R2 | P0 | security | security,sandbox,agent | critical | par
+D E06-03, E06-04, E07-04
+T 資格情報・実行境界の負例の自動化と回帰試験
+R SB-01, SEC-01
+ADR ADR-033
+REF §29.1
+S ADR-033で決定した構成（単一コンテナ＋公式サンドボックス、または別コンテナ分離）を管理プレーン・イメージ・supervisorに実装し、E40-01の負例を自動化して回帰試験とする。成立しない経路が残る場合は外部提供No-Goを維持する。
++ E40-01の「起動元×資産」行列の全マスの自動化（IDEターミナル、devサーバ、Hook、MCP、statusLine、install scriptを起動元に含む）
++ 負例の結果とADR-033の残余リスク一覧の照合
++ CIまたは定期ジョブでの実行
+F tests/security/credential-boundary/
+A 模擬資格情報を配置した稼働中workspace | 行列の全マスを実行する | Claude資格情報の読取とmanaged settings・バイナリの改竄が全起動元から拒否される（ADR-033で受容した残余があっても、この2つは例外にならない）
+A 保護設定を意図的に無効化した環境 | 同じ負例を実行する | 持出しが成功し、テストが失敗として検出する
+A 別projectのworkspace | ファイル・プロセス・ポートへアクセスする | 到達できない
+TN 保護下で通常の開発操作が継続できる
+TE Claude Code更新後の再実行
+TF 負例の実行基盤が動かない場合に未検証として報告する
+PRE 完了時に人間が負例結果を確認して承認する
+
+## E07-02 | R2 | P0 | security | security,sandbox | critical | par
+FROM E07-01
+T egress制御の実装（許可先の版管理・負例の自動化）
+R SB-03, SEC-02
+D E06-04, E40-06
+ADR ADR-034
+REF §29.2
+S ADR-034で決定したegress方式を実装し、許可先と用途を版管理された設定として持ち、プライベートIP・リンクローカル・メタデータ・管理ドメイン・他workspace・DNS rebinding・redirect・IPv6・トンネルの負例を自動化する。
++ 許可先リスト（用途つき、版管理）と適用
++ 依存取得（固定registry、サイズ・時間制限）
++ 負例9種の自動テスト
++ ADR-034で人間が決定した範囲を超える復号・認証ヘッダや本文の記録を行わないことの検査
++ E40-02の台帳にある全公式認証方式の必要通信が、実装したegress下で許可されることの検査（未検証の方式はG-R4のNo-Go条件として残す）
++ 拒否された通信の件数メトリクス（内容は記録しない）
+F packages/control-adapters/src/egress/
+F tests/security/egress/
+A 稼働中のworkspace | 許可先（Anthropic API、npm registry）へ通信する | 成功する
+A 稼働中のworkspace | 負例9種の宛先へ通信する | 全て拒否される
+A egress構成 | 認証ヘッダ・本文を記録する設定を検索する | 存在しない
+A E40-02の台帳にある各認証方式の必要通信先 | 実装したegress下で接続する | 全て許可される、または未検証としてNo-Go条件に列挙されている
+TN 公式Claude Codeのログインと依存installが成功する
+TE 許可ドメインがプライベートIPへ解決される場合
+TF egress制御が適用できない場合にworkspaceを起動しない
+PRE 完了時に人間が許可先リストと負例結果を確認して承認する
+
+## E07-03 | R2 | P0 | security | security,sandbox | high | par
+FROM E07-01
+T 資源制限（CPU・RAM・disk・process・出力・依存サイズ）と悪意あるコード試験
+R SB-03, SB-01
+D E07-01, E07-02
+ADR ADR-010, ADR-046
+REF §7, §8, §29.14
+S workspaceのCPU・メモリ・ディスク・プロセス数・出力量・依存サイズ・保存サイズの上限をサーバ側で強制し、fork bomb、ディスク充填、大量出力、巨大依存、暗号通貨マイニング相当の負荷に対して停止または拒否されることを試験する。
++ 上限値の設定（実測に基づく）と超過時の動作（停止・拒否・通知）
++ 悪意あるコードのfixtureと自動試験
++ 上限到達時の利用者向け状態表示用の理由コード
+F tests/security/resource-limits/
+A fork bomb・ディスク充填・無限出力のfixture | workspaceで実行する | 上限で停止または拒否され、他workspaceと管理プレーンが影響を受けない
+A 保存上限を超えるworkspace | snapshotを要求する | 413相当で拒否される
+A 高負荷を継続するworkspace | 連続稼働上限まで実行する | 強制停止される
+TN 通常のbuild・testが上限内で完了する
+TE 上限ちょうどの利用
+TF 上限強制の仕組みが無効な場合に試験が失敗する
+
+// ===== E08 スナップショット =====
+## E08-01 | R2 | P0 | feature | sandbox,backend,security | high | par
+T private snapshot（allowlist・hash・symlink拒否・multipart・検証後確定）
+R SB-04, QA-02
+D E04-03, E06-04, E06-03
+ADR ADR-004
+REF §8, §12, §29.5
+S workspaceのソースを明示allowlistで選び、symlinkを追跡せず、サイズ・件数を制限して、R2のprivate namespaceへ「一時オブジェクト→検証→確定メタデータ」の順で保存するsnapshotを実装する。
++ allowlistと除外（環境変数、CLI認証ディレクトリ、SSH鍵、npm認証、IDE状態、node_modules等）
++ canonical manifest（パス、サイズ、sha256）とsnapshot全体のdigest
++ 100MiBを超える転送のmultipart化
++ 秘密パターン検査（検出時は保存を拒否または該当ファイルを除外して警告）
++ 一時→検証→確定、失敗時は旧snapshotを保持、孤児オブジェクトの記録
++ R2キーはサーバが内部IDから構成し、bucket資格情報をSandboxへ渡さない
+NOTE Workerのリクエストボディ・DO／Containerの外向きボディは100MiB級の上限があり、500MiBのsnapshotは単一リクエストで運べない
+F packages/control-application/src/snapshot/
+F packages/control-adapters/src/r2/
+A ソースと除外対象（.env、認証ディレクトリ、node_modules、symlink）を持つworkspace | snapshotを作成する | manifestにソースのみが含まれ、除外対象とsymlink先が含まれない
+A 保存途中で失敗を注入する | snapshot一覧を確認する | 旧snapshotが有効なまま残り、不完全なsnapshotが確定されていない
+A 秘密の模擬値を含むファイル | snapshotを作成する | 検出され、保存物に模擬値が含まれない
+A 他人のprojectのsnapshotId | 取得を要求する | 404相当になる
+TN 作成したsnapshotのdigestが再計算値と一致する
+TE 0ファイル、上限サイズちょうど、日本語パス
+TF R2障害時に失敗が報告され成功表示されない
+> 保存対象はGit管理下のファイル（`git ls-files` 相当）とallowlistの追加パスの和集合とし、除外規則を後から適用する（除外リスト方式にしない）
+> manifestはパス昇順のJSON Linesで、全体digestはそのバイト列のSHA-256。転送はR2 multipartで、確定は管理DBのメタデータ更新（状態: uploading→verified→committed）で行う
+
+## E08-02 | R2 | P0 | feature | backend,security | medium | par
+FROM E08-01
+T ソースexport（認可付きダウンロード・展開制限）とsource-only復元
+R SB-04
+D E08-01
+ADR ADR-004
+REF §8, §9, §12
+S 本人が自分のプロジェクトのソースを持ち帰れるexport（Worker経由の認可付きストリーム配信）と、snapshotからのsource-only復元（別領域へ展開→hash検証→世代切替）を実装する。
++ project.export（認可後のみ、短命、再利用不可のダウンロード）
++ アーカイブ生成時のサイズ・件数・パス検証（zip bomb、path traversal対策）
++ source-only復元（DB未復元である旨の明示）
++ チェックポイント用snapshotと公開用exportの区別
+NOTE R2 bindingはpresigned URLを発行できない。発行にはS3資格情報の常駐が必要で期限内は再利用可能なため、Worker経由の配信を採用する
+F packages/control-application/src/export/
+A 本人のproject | exportを要求しダウンロードする | 展開したソースのhashがsnapshotのmanifestと一致する
+A 他人のproject | exportを要求する | 404相当になる
+A source-only復元 | 実行する | 復元後のソースhashが一致し、DBは復元されていない旨が状態に記録される
+TN export→別環境でclone→install・buildが成功する
+TE 使用済みダウンロードの再利用が拒否される
+TF 配信途中の切断で不完全なアーカイブを完了扱いにしない
+TS 細工したアーカイブ（traversal、巨大展開）を復元入力に与えて拒否されることを確認する
+
+## E08-03 | R2 | P0 | feature | backend,sandbox | medium | par
+D E08-01, E27-03
+FROM E08-01
+T Gitチェックポイントと変更前ソースの復元
+R QA-02
+ADR ADR-004
+REF §12
+S ソースrevisionとテスト結果を関連付けたチェックポイントを作成し、変更前のソースを復元できるようにする。復元は開発プロセス停止・世代更新・hash検証・再起動の手順で行い、DB復元とは別操作とする。
++ checkpoint作成（明示操作、およびファイル変更の安定時）と保存済みrevisionの記録
++ checkpointへの復元手順（世代更新、hash検証）
++ 「完全な変更前自動取得は保証しない」旨の状態表示用データ
++ Git履歴を含める場合の秘密検査
+F packages/control-application/src/checkpoint/
+A checkpoint作成後にソースを変更したworkspace | checkpointへ復元する | ソースhashがcheckpoint時点と一致し、世代が進んでいる
+A 復元後のworkspace | DB状態を確認する | DBは変更されておらず、その旨が結果に含まれる
+TN checkpointの一覧と各revisionが取得できる
+TE 未コミット変更がある状態でのcheckpoint
+TF 復元途中の失敗で復元前の状態が保持される
+A migration適用後に作成前のcheckpointへ復元したworkspace | db:status を実行する | DBがコードより先行している（db_ahead）と報告される
+
+// ===== E41 整合復元・アカウント =====
+## E41-01 | R2 | P0 | feature | backend,database,registry | high | par
+D E08-01, E27-02, E33-04, E08-04
+T モジュール別保存manifestと整合backup（source・Git・DB・ローカルR2・成果物）
+R PER-01, DB-04
+ADR ADR-037, ADR-017
+REF §29.5, §12.1
+S 各公式モジュールがmanifestで宣言した保存対象に基づき、ソース・Git・lock・migration・ローカルD1・ローカルR2オブジェクト・許可成果物を、同一の保存manifestで整合して保存する。
++ 保存手順: 書込停止または排他→世代・ソースrevision固定→DB整合backupとmigration履歴→ストレージinventory・hash→一時オブジェクト→検証→manifestの原子的公開→旧世代の後処理
++ 保存manifest（owner、project、generation、sourceDigest、dbDigest、migrationHead、moduleVersions、assetsDigest、createdAt、size）
++ 部分失敗時は旧復元点を保持、アプリを止められない場合は整合保存を失敗扱い
++ IDE設定・Claude会話履歴・認証情報は保存しない
++ 定期保存（間隔はE26-05・E08-04の実測に基づき決定。初期案5分は未検証）と停止時保存
++ migration前の復元点（E27-02）を保存対象に含める
+F packages/control-application/src/persistence/
+A auth・storage・pythonを導入しデータを持つworkspace | 整合保存を実行する | manifestの全digestが各保存物の再計算値と一致する
+A DB backupの途中で失敗を注入する | 保存結果を確認する | 新manifestが公開されず旧復元点が有効である
+A 保存中にIDEからファイルを編集する | 保存を完了させる | 競合を検知して再試行するか失敗として報告し、不整合なmanifestを公開しない
+A 保存物 | 秘密の模擬値・認証ディレクトリを検索する | 含まれない
+TN 定期保存と停止時保存が成功する
+TE モジュール未導入（coreのみ）のworkspace
+TF R2容量超過時に失敗が報告される
+> 保存は「対象一覧の確定→各保存物を一時キーへ→digest検証→保存manifestを書く→管理DBで現行の復元点を切替」の順で、切替の1操作だけが可視状態を変える
+
+## E41-02 | R2 | P0 | test | backend,database | high | par
+T 整合復元・世代切替と障害注入試験
+R PER-01, SB-04
+D E41-01
+ADR ADR-037, ADR-017
+REF §29.5
+S 保存manifestからの復元（別領域へ展開→hash・DB integrity・参照ファイル・migration検証→世代切替）を実装し、破損・容量超過・kill・参照切れの障害注入で、復元後のhashとDB履歴が一致するか明示的に失敗することを検証する。
++ full restoreの実装（source-onlyとは別操作）
++ 障害注入: オブジェクト破損、manifest改変、容量超過、復元中kill、DBにあるが実体の無いファイル参照
++ 復元後検証の失敗時は世代を切り替えない
+F tests/integration/restore/
+A 正常な保存manifest | 復元する | ソースhash・dbDigest・migrationHead・assetsDigestがmanifestと一致する
+A 1オブジェクトを破損させたmanifest | 復元する | 検証で失敗し世代が切り替わらない
+A 復元中にkillを注入する | 再実行する | 旧世代が有効なまま残り、再実行で完了する
+A DBの行が参照するファイルが欠落した保存物 | 復元する | 参照切れとして検出される
+TN 停止→復元→起動でアプリが保存時点の状態で動作する
+TE 空のDB、ファイル0件
+TF 復元不能時に明示エラーと復旧選択肢のデータが返る
+A 64bit整数・BLOB・NULLを含むDBを保存したmanifest | 復元する | 値が保存前と一致する
+
+## E41-03 | R3 | P0 | feature | backend,auth | high | par
+D E41-02, E22-01, E05-G03
+T アカウント停止・削除（session失効・実行停止・削除jobの調停・再露出防止）
+R OPS-04
+ADR ADR-046
+REF §12.1, §29.14
+S アカウントの停止・削除時に、session・接続チケット・WSの失効、稼働中workspaceの停止、snapshot・DB・共有物の削除jobを調停し、再ログイン時に旧データが再露出しないようにする。
++ 停止・削除の状態機械と冪等な削除job（途中失敗から再開）
++ project単位の削除（project.delete）
++ 削除完了の検証（R2・D1・コンテナの残存検査）
++ 同じGoogleアカウントで再登録した場合に旧データへ到達できないこと（削除job実行中の再ログインを含む。削除済みsubjectのtombstoneで判定）
++ 残存検査の対象の列挙: R2、D1（認証テーブルを含む）、Durable Objectのストレージ、コンテナ、ログ
++ D1をTime Travelで過去へ復元した場合に、削除済みデータを再削除するための削除台帳（D1の外に保持）
+F packages/control-application/src/account/
+A 稼働中workspaceを持つアカウント | 削除を要求する | sessionとWSが失効し、workspaceが停止し、削除jobが完了する
+A 削除jobの途中で失敗を注入する | 再実行する | 残りの削除が完了し二重削除でエラーにならない
+A 削除済みアカウントと同じGoogleアカウント | 再ログインする | 新しい内部IDとなり旧projectが一覧に現れない
+TN project.deleteで関連snapshotと稼働環境が消える
+TE 削除中のworkspace再起動要求が拒否される
+TF 削除できなかった資源が孤児として記録される
+A 削除job実行中のアカウント | 同じGoogleアカウントで再ログインする | 旧projectに到達できず、削除が継続する
+A 削除台帳にあるアカウント | D1を削除前の時点へ復元する | 手順に従い再削除され、旧データが一覧に現れない
+
+## E41-04 | R3 | P0 | feature | backend,observability | medium | par
+FROM E41-03
+T 保持期間の強制・孤児清掃・保持例外の記録
+R OPS-04, OPS-03
+D E41-03
+ADR ADR-046
+REF §12, §29.14
+S プロジェクト・snapshot・監査ログの保持期間をサーバ側で強制し、期限切れデータと孤児オブジェクトを清掃する。保持例外は理由と期限を記録する。プラットフォームのバックアップ層に残る期間を含めた実際の消去時期を算出する。
++ 保持ポリシー（承認された値。E01-06の告知と一致）と期限切れ清掃job
++ 孤児（メタデータの無いR2オブジェクト、project無しのコンテナ）の検出と清掃
++ 保持例外の記録（理由、期限、承認者）
++ D1 Time Travel等バックアップ層の保持を含む消去時期の文書化
+NOTE D1 Time TravelとDOのPITRに最大30日残るため、「7日で消去」はバックアップ層を含めると成立しない。監査30日はWorkers Logs（最大7日）では満たせず自前保存が必要
+PRE 保持期間の値（プロジェクト・監査ログ）の人間による承認
+F packages/control-application/src/retention/
+A 保持期限を過ぎたproject | 清掃jobを実行する | snapshot・DB・稼働環境が削除され、監査記録が残る
+A メタデータの無いR2オブジェクト | 清掃jobを実行する | 孤児として検出・削除される
+A 保持例外を設定したproject | 清掃jobを実行する | 削除されず、例外の理由と期限が記録されている
+TN 期限前のデータが削除されない
+TE 例外の期限が切れた場合に清掃対象へ戻る
+TF 清掃失敗が記録され次回再試行される
+
+// ===== E18 Studio UI =====
+## E18-01 | R2 | P0 | feature | frontend,design-system | medium | excl
+D E39-02, E04-04
+T Studio SPAシェル・ルーティング・ホーム（未認証入口・本人の一覧・空状態・新規作成）
+R UX-01, UX-05
+ADR ADR-043
+REF §3, §3.1
+S apps/studio-web のSPAシェル（ルーティング、tRPC／TanStack Query、エラー境界）とホーム画面（未認証時のログイン入口、認証後の本人のプロジェクト一覧、空状態と作成CTA、名前と任意のアイデアによる新規作成）を実装する。
++ SPAシェルとAPIクライアント（バックエンドはMSWでモック。実API接続はE30-04）
++ ホーム: 未認証／空一覧／一覧あり／読込中／エラーの各状態
++ 新規作成フォーム（技術選定を要求しない。名前未入力時は仮名）
++ アイデア入力はプロジェクト情報として保存し、Claude Codeへの送信は利用者の明示操作とする
++ 架空のサンプルを本人の所有物として表示しない
+F apps/studio-web/
+A 未認証の状態 | ホームを開く | Googleログインへの入口と、利用条件の事前開示（Claudeの契約が別途必要、18歳以上、Studioの料金と別）へのリンクが表示され、プロジェクト情報は表示されない
+A 認証済みでプロジェクト0件 | ホームを開く | 空状態と作成CTAが表示され、サンプルプロジェクトが表示されない
+A 新規作成フォーム | 名前とアイデアのみ入力して送信する | 技術選定の入力なしで作成リクエストが送られる
+A 一覧APIがエラーを返す | ホームを開く | エラーと再試行操作が表示され、空一覧として表示されない
+TN 一覧表示・作成・名前変更の操作がコンポーネントテストで成功する
+TE 長いプロジェクト名、100件以上の一覧
+TF 作成の二重送信で同じidempotency keyが使われる
+SF apps/studio-web/package.json, package-lock.json
+> 機能ごとのディレクトリ（features/<name>）とroute定義の自動集約により、後続Issueが共通のroute／エントリファイルを編集しない構成にする
+
+## E18-02 | R2 | P0 | feature | frontend | medium | par
+FROM E18-01
+T 開発画面のsplitレイアウト（左：端末枠／右：ワークスペース、リサイズ・全画面・狭幅切替）
+R UX-02
+D E18-01
+ADR ADR-043
+REF §3
+S 開発画面の上部バー（プロジェクト名、保存状態、エクスポート）と、左に端末枠・右にワークスペースを同時表示するsplitレイアウトを実装し、幅変更・全画面化・狭幅時の切替・キーボード操作に対応する。
++ リサイズ可能なsplit（Astryxの部品を使用）、各ペインの全画面化
++ 狭幅時のペイン切替
++ キーボードでのフォーカス移動とリサイズ
++ 端末枠・ワークスペース枠はプレースホルダ（実接続はE19）
+F apps/studio-web/src/features/workspace/Layout.tsx
+A 開発画面 | 境界をドラッグまたはキーボードで操作する | 左右の幅が変わり、再読込後も比率が保持される
+A 開発画面 | 左ペインを全画面化して戻す | 右ペインの内容が再マウントされず状態が保たれる
+A 幅600pxの画面 | 開発画面を開く | 片側表示となり切替操作で他方を表示できる
+TN 両ペインが同時に表示される
+TE 最小幅・最大幅での挙動
+TF 保存状態の取得失敗時に「不明」と表示する
+
+## E18-03 | R2 | P0 | feature | frontend | medium | par
+FROM E18-01
+T 右ワークスペースの5タブ（アプリ・データ・ビジネス・設計・コード）と状態保持
+R UX-03
+D E18-02
+ADR ADR-043
+REF §3
+S 右ワークスペースにアプリ・データ・ビジネス・設計・コードの5タブを実装し、同じプロジェクトを参照しながらタブ移動で作業状態（iframe、端末、スクロール位置）を失わないようにする。初期選択はアプリとし、独立した「仕組み」タブは設けない。
++ 5タブ（固定。追加タブなし）とキーボード操作
++ タブ切替時にiframe・端末を破棄しない保持方式
++ 各タブのコンテンツ枠（中身はE19・E20で実装）
+F apps/studio-web/src/features/workspace/Tabs.tsx
+A コードタブで入力途中の状態 | 他タブへ移動して戻る | iframeが再読込されず入力状態が保たれる
+A 開発画面 | タブ一覧を確認する | 5タブのみが存在し初期選択がアプリである
+A キーボードのみ | タブを移動する | 矢印キー等で全タブへ到達できる
+TN 5タブの切替が動作する
+TE 端末接続中のタブ切替で端末が再起動しない
+TF 1タブの内容がエラーでも他タブが利用できる
+
+## E18-04 | R2 | P0 | feature | frontend,ux | medium | par
+FROM E18-01
+T 状態表示（起動待ち・停止中・障害・空・未解析）と下部パネル枠
+R UX-05
+D E18-03
+ADR ADR-043
+REF §3
+S 起動中の進捗、停止中の再開、障害時の再試行とコード持ち帰り、データが無い場合の空状態、未解析状態を、実際の状態に基づいて表示する共通コンポーネントと、下部パネル（ログ・テスト・問題・Git履歴・Sandbox状態）の枠を実装する。
++ workspace状態（provisioning／running／stopped／error）ごとの表示と復旧操作
++ 空状態・未解析・stale・不明の表示コンポーネント（成功を偽装しない）
++ 下部パネルの枠とタブ
++ 固定文言による説明（AI生成の説明を使わない）
+F apps/studio-web/src/components/states/
+A workspaceがerror状態 | 開発画面を開く | 障害表示と、再試行・コード持ち帰りの操作が表示される
+A 状態表（解析未実行／解析済み0件／failed／stale／不明）の各状態 | 状態表示コンポーネントを描画する | 各状態が区別され、0件以外の状態が空状態として表示されず、架空のモデルが表示されない
+A 状態APIが応答しない | 開発画面を開く | 「不明」と表示され稼働中と表示されない
+TN 各状態のStoryが表示される
+TE 状態が短時間に連続して変わる場合
+TF 再試行操作の失敗が表示される
+
+// ===== E19 PTY・IDE・Preview統合 =====
+## E19-03 | R2 | P0 | feature | frontend,agent | high | par
+D E18-02, E06-02, E19-01
+FROM E19-00
+T xterm.js端末クライアント（安全設定・フロー制御・再接続・IME）
+R AG-01, SB-05
+ADR ADR-003
+REF §3, §7
+S 左ペインに実PTYを表示するxterm.jsクライアントを実装する。CLI出力を解析して擬似チャットへ改変せず、resize、切断後の再接続、UTF-8、日本語IME、Ctrl-C、フロー制御、危険なエスケープシーケンスの無効化に対応する。
++ `@xterm/xterm` 固定版と必要なaddon
++ 端末エスケープの安全設定（クリップボード書込OSC、リンク処理の制限）
++ ACK方式のフロー制御（大量出力でブラウザが固まらない）
++ 再接続（supervisorの端末セッションへ復帰）とresize
++ 公式ログインに必要な操作: 端末に表示されたURLの選択・コピー、認証コードの貼り付け（ブラウザのクリップボード権限の扱いを含む）
++ PTY出力を録画・永続化・分析しない
+NOTE 公式ターミナル例にもxtermのattach addonにもフロー制御は無く、ACK方式の自作が必要
+F apps/studio-web/src/features/terminal/
+A 接続中の端末 | ブラウザの幅を変える | PTYのサイズが追従する
+A 端末接続をネットワーク切断で失う | 再接続する | 同じ端末セッションへ復帰する
+A 10万行を連続出力するコマンド | 実行する | ブラウザが応答を保ちCtrl-Cで中断できる
+A クリップボード書込のエスケープシーケンスを出力する | 端末に表示する | クリップボードが変更されない
+TN 入力・出力・日本語表示が動作する
+TE IME変換中のキー入力、絵文字
+TF PTY側プロセス終了時に終了が表示され再起動操作ができる
+TS 端末出力がlocalStorage・ログ・管理APIへ保存されないことを確認する
+A 端末に表示された長いURLと、クリップボード上の認証コード | URLをコピーし、コードを貼り付ける | URLが折り返しで欠けずにコピーでき、コードが端末へ入力される
+> 出力はサーバ側でチャンクに連番を付け、クライアントが処理済み連番をACKする。未ACKが閾値を超えたらPTYの読取りを一時停止する
+
+## E19-02 | R2 | P0 | feature | backend,ide,security | high | par
+D E04-03, E06-02, E40-03, E19-05, E19-01
+FROM E19-00
+T IDE／Preview／PTYのgateway中継（固定サービス種別・ヘッダ除去・Origin検査）
+R ED-01, PR-01, SB-05
+ADR ADR-036, ADR-003
+REF §8, §29.4
+S 管理プレーンのgatewayに、supervisorのポート台帳にある固定サービス種別（pty／ide／web／api）のみを中継するHTTP／WS中継を実装し、転送ヘッダの除去、Origin検査、frame-ancestors等のセキュリティヘッダ付与を行う。
++ サービス種別とworkspace世代に基づく中継先の解決（任意のホスト・ポートを中継しない）
++ `Forwarded`／`X-Forwarded-*` の除去と再設定、WSのOrigin検査
++ IDE／Preview応答へのCSP・frame-ancestors・Permissions-Policyの付与
++ 起動時・接続時の対象プロセス／世代の照合（E40-03で確定した方式）
++ この段階の認可はテストPrincipal（実認可はE19-01）
+F apps/control-api/src/gateway/proxy.ts
+A 稼働中のworkspace | 台帳に無いポートを指定して中継を要求する | 拒否される
+A 偽の `X-Forwarded-Host` を付けたリクエスト | IDEへ中継する | ヘッダが除去されて届く
+A 許可外Originからの WS接続 | PTY・HMRへ接続する | 拒否される
+A 旧世代のworkspace宛の接続 | 中継を要求する | 拒否される
+TN IDE・Preview・PTYへの中継が成功しHMRが動作する
+TE 長時間WS、大きなファイルのダウンロード
+TF 中継先が未起動の場合に状態つきのエラーを返す
+A 正規のdevサーバ停止後に台帳外のプロセスが同じポートでlistenする状況 | 中継を要求する | 拒否される（ADR-036で照合方式が成立しない場合は、E40-06で承認された検証範囲に従い未達として記録する）
+A IDE・Previewの応答 | ヘッダを検査する | CSP・frame-ancestors・Permissions-Policyが付与されている
+> 中継先は (projectId, generation, 種別) からsupervisorの台帳を引いて決める。リクエストのホスト名から種別とprojectを決定し、パスやクエリで任意のポートを指定できない
+> WSはupgrade時にOriginとセッションを検査し、接続中も定期的にセッションと世代を再検証する
+
+## E19-00 | R2 | P0 | feature | frontend,agent,ide | high | par
+D E19-02, E19-03, E18-04, E07-01, E30-06
+T PTY・IDE・Previewの開発画面への統合（内部検証用）
+R AG-01, ED-01, PR-01, SB-05
+ADR ADR-003, ADR-036
+REF §3, §4
+S 開発画面の左ペインに公式Claude CodeのPTY、アプリタブにPreview、コードタブにcode-serverを別originのiframeとして統合し、AIと人の変更が同じworkspaceで双方に反映されること、タブ切替でCLIが再起動しないことを内部環境で検証する。
++ アプリタブ（Preview iframe、デバイス幅切替、URL、再読込、別窓）
++ コードタブ（code-server iframe）
++ 左ペイン（PTY。Claude本人認証前は公式認証の案内と待機状態）
++ iframeのsandbox属性・postMessage検証
++ 埋め込みClaude Code・code-serverの内部UIを改変しない
+F apps/studio-web/src/features/workspace/panes/
+A 稼働中のworkspace | PTYでファイルを変更する | IDEとPreview（HMR）に変更が反映される
+A IDEでファイルを編集する | PTYで同ファイルを表示する | 変更が反映されている
+A PTY接続中 | 5タブを順に切り替える | Claude Codeのプロセスが再起動しない
+A Claude未認証のworkspace | 開発画面を開く | 認証が必要である旨が表示され（認証状態を検知できない場合は案内を常設し、認証済みと表示しない）、IDEとPreviewは利用できる
+TN 3つの面が同時に利用できる
+TE workspace停止中の各面の表示
+TF 1つの面の接続失敗が他の面に影響しない
+TS Preview iframeからtop navigation・親へのpostMessage偽装が拒否されることを確認する
+
+## E19-01 | R1 | P0 | security | security,backend | critical | par
+D E04-03, E40-03, E40-06
+T ローカルサーバの防御（127.0.0.1限定・起動トークン・Host／Origin検査）
+R SEC-04, SB-05
+ADR ADR-036
+REF §29.4
+S Studioのローカルサーバ（API・端末〔PTY〕・Previewの案内）を、利用者のPC上の他のプロセスや、ブラウザで開いた他サイトから使われないよう防御する。端末を提供するIssue（E06-02、E19-02、E19-03）より前に完了させる（2026-12-09、ADR-050によりローカル実行版として本文を改訂）。
++ 127.0.0.1のみにbindする（0.0.0.0・LAN側アドレスへのbindを拒否。ポートを指定した場合も同じ）
++ 起動ごとの秘密トークン（十分な長さの乱数）。ブラウザへは起動時に開くURL経由で渡し、ログ・履歴・Referer・Preview側へ漏らさない
++ Hostヘッダの検査（127.0.0.1:<port>／localhost:<port>／[::1]:<port> 以外を拒否。DNS rebinding対策）
++ Origin検査（Studio以外のoriginからのAPI・WebSocketを拒否。CSRF対策）。状態を変える操作は独自ヘッダ必須の非単純リクエストとする
++ PreviewをStudioと別のホスト名またはポートで開き、Studioのトークン・Cookie・APIがPreviewのページから使えないこと（Cookieはポートで分離されない点を前提に設計する）
++ 全API・PTY・ファイル操作への一律適用（ミドルウェア）と、検査を迂回する経路が無いことの確認
++ Studioは外部へ送信しない（テレメトリ・クラッシュ報告を持たない）
+- Previewで動く生成アプリ自体の安全性（E20-07、E40-08）
+F packages/studio-server/src/security/
+A Studioのローカルサーバが起動している | 別ホスト名（DNS rebindingを想定）のHostヘッダでAPIを呼ぶ | 拒否される
+A Studioのローカルサーバが起動している | 他のoriginのページからfetch・WebSocketでAPI・PTYへ接続する | 拒否される
+A トークンを持たないリクエスト | API・PTY・WebSocketへ送る | 拒否される
+A 同じPCのLAN側アドレス | Studioのポートへ接続する | 接続できない
+A Previewで開いたページ | Studioのトークン・Cookie・APIの利用を試みる | 取得・利用できない
+TN 正しいトークンを持つStudio画面からの全操作が成功する
+TE localhost・127.0.0.1・::1 の表記の違い、複数タブ
+TF 検査コンポーネントの例外時にfail-closedとなる
+PRE 完了時に人間が負例結果を確認して承認する
+A Studioを起動して全画面を操作する | Studioのプロセスの外部への通信を観測する | localhost以外への送信が発生していない（テレメトリ・クラッシュ報告が無い）
+
+## E19-04 | R3 | P0 | test | security,frontend | high | par
+FROM E19-01
+T ブラウザ境界の負例E2E（実ブラウザ・複数テナント）
+R SEC-04
+D E19-01
+ADR ADR-036
+REF §15, §29.4
+S 実ブラウザ（Chrome・Safari・Firefox）で、Cookie、CSRF、WebSocket、HMR、リダイレクト、ポート横取り、XSS、悪意あるiframe、別テナントの負例を自動E2Eとして実行し、Studio・Preview・IDEのorigin分離を検証する。
++ 負例シナリオの自動化（Playwright、3ブラウザ）: CSRF（管理API・ログイン）、Originなし／偽装のWebSocket、HMR経路の越境、オープンリダイレクト、ポート横取り、Preview内XSSからの管理API操作・IDE操作・top navigation、悪意あるiframeへのStudio埋め込み、使用済み・期限切れ・別project・別kindのチケット、失効セッション
++ 2テナント間の越境試験
++ 結果とブラウザ版の記録
+F tests/e2e/browser-boundary/
+A 2人のテストユーザーと各workspace | 負例シナリオ一式を3ブラウザで実行する | 全シナリオが拒否され、ブラウザ・版ごとの結果が記録される
+A Preview内の悪意あるスクリプト | 管理API操作・IDE操作・top navigationを試みる | 全て失敗する
+TN 正規フローが3ブラウザで成功する
+TE 第三者Cookieブロック設定のブラウザ
+TF 特定ブラウザで分離が成立しない場合に当該ブラウザを非対応として記録する
+
+// ===== E22 運用 =====
+## E22-04 | R2 | P0 | feature | observability,backend | high | par
+D E06-04, E04-03, E22-05
+FROM E22-01
+T 緊急停止（global kill switch）と1人1稼働・連続稼働上限の最小強制
+R OPS-01, SB-03
+ADR ADR-010, ADR-046
+REF §12, §13, §29.14
+S 内部検証段階から費用暴走を防ぐため、全workspaceの新規起動拒否と稼働停止を行うglobal kill switch、1人1稼働、連続稼働上限を管理側で強制する最小実装を行う。
++ kill switch（運営者のみ、監査つき、新規起動拒否と全停止）
++ 1 Principalあたり同時稼働1の強制
++ 連続稼働上限での強制停止
++ kill switch作動中もexport経路を維持
+NOTE Cloudflareのspending limitはWorkersとDOのみが対象で非保証。Containers・R2・D1は対象外のため自前のkill switchが必須
+F packages/control-application/src/killswitch/
+A 稼働中のworkspaceが複数ある状態 | 運営者がkill switchを作動させる | 新規起動が拒否され稼働中のworkspaceが停止する
+A 稼働中workspaceを持つPrincipal | 2つ目のworkspaceを起動する | 429相当で拒否される
+A kill switch作動中 | 本人がexportを要求する | 成功する
+TN kill switchの作動と解除が監査記録に残る
+TE 停止処理中にkill switchが解除された場合
+TF 一部workspaceの停止に失敗した場合に未停止一覧が報告される
+TS 運営者以外がkill switchを操作できないことを確認する
+
+## E22-01 | R3 | P0 | feature | observability,backend | high | par
+T user／global quotaの予約・確定・補償と利用量記録
+R OPS-01, OPS-03, SB-03
+D E22-04, E05-G02
+ADR ADR-010, ADR-046, ADR-022
+REF §8.1, §29.14
+S user・project・globalの稼働枠と予算を、予約（TTLつき）→確定→補償の手順とfencingで調停し、並行起動・失敗・lease期限切れでも枠が二重取得・永久占有されないようにする。開発・Agent・Verification・共有の全稼働を利用量として記録する。
++ quota調停（複数DOをまたぐ原子操作を仮定しない設計）
++ usage_intervalsの記録（全実行面）
++ 予算予約、soft warning、hard stop、新規起動拒否
++ quotaポリシーの版管理
+F packages/control-application/src/quota/
+A global上限が残り1枠の状態 | 異なるユーザーが同時に起動を要求する | 1件だけ成功し他は429相当になる
+A 予約後に起動が失敗したworkspace | TTLを経過させる | 枠が解放される
+A 予算のhard stopに達したユーザー | 起動を要求する | 拒否され、稼働中のworkspaceが停止する
+TN 起動→停止で利用量区間が記録される
+TE lease期限切れと停止の競合
+TF quotaサービス障害時に新規起動を拒否する（fail-closed）
+> 枠はuser用とglobal用の調停オブジェクトで管理する。起動は「予約（TTLつき、予約IDを発行）→コンテナ起動→確定」、失敗・期限切れは「解放」の補償を行う。確定・解放は予約IDで冪等にする
+
+## E22-02 | R3 | P0 | feature | observability | medium | par
+T 運用メトリクス・費用推定・アラート（秘密を含まない）
+R OPS-02, OPS-03
+D E22-01
+ADR ADR-010
+REF §12, §29.14
+S 起動時間、成功率、同時稼働数、CPU・RAM・ディスク・稼働時間、推定費用、強制停止、保存失敗、解析時間とcoverageを、端末内容・ソース・資格情報を含めずに収集し、費用推定とアラートを提供する。
++ メトリクス定義と収集（Analytics Engine等）
++ 費用推定（料金表の取得日・通貨・計算根拠を表示、実請求との誤差監視）
++ 閾値アラート
++ 監査ログの自前保存（承認された保持期間）
++ ログの秘密redaction検査
+F packages/control-adapters/src/metrics/
+F docs/operations/cost-model.md
+A 稼働中のworkspace群 | メトリクスを照会する | 同時稼働数・稼働時間・推定費用が取得できる
+A 秘密の模擬値を端末とソースに含むworkspace | 運用ログとメトリクスを検索する | 模擬値が存在しない
+A 推定費用の表示 | 内容を確認する | 料金表の取得日と計算式が併記されている
+TN アラート閾値到達で通知が発火する
+TE メトリクス欠損時に0ではなく欠損として扱う
+TF 収集基盤の障害がworkspaceの動作に影響しない
+
+## E22-03 | R3 | P0 | documentation | observability | medium | par human
+FROM E22-02
+T 運用runbookと緊急停止・障害対応の演習
+R OPS-01, OPS-02
+D E22-02, E41-04
+ADR ADR-010, ADR-046
+REF §12, §13
+S 費用超過、隔離違反の疑い、資格情報漏洩の疑い、プラットフォーム障害、脆弱版の発覚に対するrunbookを作成し、テスト環境で緊急停止の演習を行う。
++ 事象別runbook（検知、初動、停止、利用者への告知、復旧、事後記録）
++ 緊急停止演習の実施記録（所要時間）
++ 運営者アクセスの最小権限と監査の手順
+PRE 演習の実施と結果の確認（人間の運営者）
+F docs/operations/runbooks/
+A テスト環境 | 緊急停止の演習を行う | 全workspace停止までの所要時間と手順の不備が記録されている
+A runbook | 各事象の手順を確認する | 検知から事後記録までの担当と手順が記載されている
+TN 演習後に通常運用へ復帰できる
+TE 運営者が1人しか対応できない場合の手順
+TF 演習で停止できなかった資源の対処が記録される
+
+// ===== E30 初期化 =====
+## E30-01 | R2 | P0 | feature | framework,skills | medium | par
+T versioned starter manifest（template版・hash・全Skills・lock・初期schema）
+R INIT-01, INIT-03
+D E34-00
+ADR ADR-021
+REF §3.1, §3.2
+S 新規workspaceへ配置する標準テンプレートを版つきのmanifest（template version、全ファイルhash、Skills manifest、lockfile、初期schema／migration）として固定し、再現可能に生成・検証できるようにする。
++ テンプレートのビルドとmanifest生成（決定的）
++ VideoQ固有機能を含まないことの検査
++ テンプレート版のSandboxイメージへの同梱方式
+F packages/starter/scripts/build-template.mjs
+F packages/starter/template-manifest.json
+A 同じソース | テンプレートを2回ビルドする | manifestのhashが一致する
+A テンプレート | Skills検査とVideoQ固有機能の検索を実行する | 全Skillが一致し、固有機能が0件である
+A テンプレートを展開したディレクトリ | health checkまで実行する | 最小アプリが起動する
+TN manifestの各hashが実ファイルと一致する
+TE テンプレート版を上げた場合に旧版が再現可能なまま残る
+TF 1ファイルでも改変されたテンプレートの検証が失敗する
+
+## E30-02 | R3 | P0 | feature | backend,sandbox | high | par
+D E26-02, E30-06, E05-G02
+T 初期化状態機械と冪等なプロビジョニング
+R INIT-02
+ADR ADR-021
+REF §3.2
+S project.createからreadyまでの準備段階（allocated→template_ready→dependencies_ready→db_ready→skills_ready→git_ready→services_ready→ready）を記録する初期化状態機械を実装し、再送で別projectを作らず、失敗時は安全な段階から再試行する。
++ 段階ごとのstatus記録と個別検証（lockfile固定の依存、独立ローカルD1、初期migration、health check）
++ 同じキーの再送で二重作成・二重migrationが起きないこと
++ 失敗時のgeneration・成果物hash・migration履歴の照合と再試行
++ ユーザー入力（名前・アイデア）をコードやshell引数として無検証で使わない
+F packages/control-application/src/provisioning/
+A 新規project | 作成を要求する | 各段階が順に記録されreadyになる
+A 同じidempotency key | 作成を2回要求する | projectが1件だけ作られmigrationが1回だけ適用される
+A dependencies_readyの途中で失敗を注入する | 再試行する | 完了済み段階をやり直さず失敗段階から再開する
+TN 初期化後にhealthとmigration履歴が検証される
+TE 名前にシェル特殊文字を含むproject
+TF 再試行上限に達した場合にerrorと復旧選択肢が記録される
+> 初期化は段階ごとに「前提の検証→実行→結果の検証→段階の記録」を行う。各段階は成果物のhashや履歴で完了を再判定でき、再試行時は記録ではなく実体を検証して開始位置を決める
+
+## E30-03 | R3 | P0 | feature | backend,sandbox | medium | par
+T 初期Gitコミットと開発環境のreadiness検証
+R INIT-04
+D E30-02, E19-01, E17-02
+ADR ADR-021
+REF §3.2
+S 初期化の最後に、ソース・lockfile・migration・Skillsを含む初期Gitコミットを作成し、Vite／Hono、PTY、IDE、解析の準備を個別に検証する。未完了を成功として表示しない。
++ 初期commit（DB実体・認証情報・秘密を含めない）と固定template版の記録
++ サービス別readinessの個別検証と結果の記録
++ 既存projectの再開は検証済みsnapshotの復元を優先し、初期テンプレートで上書きしない
+F packages/control-application/src/provisioning/readiness.ts
+A 初期化が完了したproject | Git履歴とreadinessを確認する | 初期commitが1件あり、各サービスのreadinessが個別に記録されている
+A IDEだけ起動に失敗する状況 | 初期化を完了させる | IDEが未完了として記録され、全体がreadyと表示されない
+A 既存project | 再開する | snapshotから復元され、既存ファイルが初期テンプレートで上書きされない
+TN 初期commitに秘密・DB実体が含まれない
+TE 解析対象が空のプロジェクト
+TF 復元不能時に明示エラーとなる
+
+## E30-04 | R3 | P0 | feature | frontend,ux | medium | par
+D E30-03, E18-05
+T 初回体験UI（ログイン→空一覧→作成→初期化進捗→最小アプリ→Claude認証案内）
+R UX-01, INIT-01
+ADR ADR-044
+REF §3.1, §29.12
+S Studio UIを実APIに接続し、Googleログインから最小アプリの表示までを技術選択なしで完了できる初回体験と、初期化進捗・失敗箇所・再試行・再開導線を実装する。
++ 初期化進捗（段階別、失敗箇所と再試行）
++ 完了後、アプリタブに最小アプリ、左ペインにClaude Code（未認証時は公式認証の案内）
++ 既存プロジェクトの再開・エクスポート・削除の導線
++ Claude認証なしでAIが使えると誤認させない表示
+F apps/studio-web/src/features/onboarding/
+A 初回ユーザー | ログインして新規作成する | 技術選択を求められずに最小アプリがアプリタブに表示される
+A 初期化の途中で失敗する状況 | 進捗画面を確認する | 失敗した段階と再試行操作が表示される
+A Claude未認証 | 左ペインを確認する | 公式認証が必要である旨が表示され、エディタとプレビューは利用できる
+TN 停止中プロジェクトの再開が成功する
+TE 初期化中にブラウザを閉じて再訪した場合に進捗が継続表示される
+TF 再開不能時に持ち帰り導線が表示される
+
+## E30-05 | R3 | P0 | test | backend,sandbox | medium | par
+T 初期化・再開の回帰試験（並行作成・途中停止・既存上書き防止）
+R INIT-01, INIT-02, INIT-03, INIT-04
+D E30-04, E41-02
+ADR ADR-021
+REF §3.2, §15
+S 並行作成、各段階での停止、再送、既存projectの再開について、二重作成・二重migration・既存コード上書きが起きないことを自動回帰試験として検証する。
++ 並行作成・再送の試験
++ 各初期化段階でのkill注入
++ 既存projectの再開で既存ファイル・DBが保持されることの検証
++ 全Skill照合とテンプレートhash照合
+F tests/integration/provisioning/
+A 同一ユーザー | 同じキーで作成を10並行で要求する | projectが1件だけ作られる
+A 各初期化段階 | killを注入して再試行する | 全段階で最終的にreadyとなるか、明示的なerrorとなる
+A データを持つ既存project | 停止して再開する | ファイルとDBが停止前と一致する
+TN 初期化後の全Skill照合が成功する
+TE 初期化中の削除要求
+TF いずれかの段階で不整合が検出された場合に不合格とする
+
+// ===== E31 マルチテナント =====
+## E31-01 | R3 | P0 | test | security,auth,sandbox | critical | par
+D E30-05, E19-04, E05-G04
+T 2人×2projectの隔離統合試験
+R TENANT-01, SB-01, AUTH-03
+ADR ADR-022
+REF §15
+S 2人のテストユーザーが各2projectを持つ構成で、API／WS／FS／DB／IDE／preview／graph／snapshot／portの全面について越境アクセスが拒否されることを統合試験で検証する。
++ 4 workspaceの同時稼働と越境試験マトリクス（軸: API、WS、ファイルシステム、開発DB、port、認証セッションと接続チケット、snapshot／export、IDE、preview、graph）
++ Sandbox内からの他workspaceへの到達試験
++ 同一ユーザーの別project間の隔離
+F tests/security/tenant-isolation/
+A 2人×2projectの稼働環境 | 越境マトリクスの全組合せを実行する | 全て拒否される
+A workspace内のプロセス | 他workspaceのファイル・ポート・プロセスへアクセスする | 到達できない
+TN 各自のprojectへのアクセスが成功する
+TE 同一ユーザーの2 project間の越境
+TF 1件でも越境が成功した場合に不合格とし外部提供をブロックする
+PRE 完了時に人間が越境試験の結果を確認して承認する
+
+## E31-02 | R3 | P0 | test | observability,backend | high | par
+T user／global稼働枠の競合試験
+R OPS-01
+D E22-01
+ADR ADR-022, ADR-046
+REF §8.1
+S 同時起動、lease失効、停止競合、起動失敗の組合せで、user・global上限が超過されず枠が永久占有されないことを負荷をかけた競合試験で検証する。
++ 競合シナリオの自動試験（並行度を上げて繰り返し実行）
++ 枠の漏れ（解放されない枠）の検出
+F tests/integration/quota-race/
+A global上限N | N+10件の並行起動を100回繰り返す | 稼働数がNを超えず、試験後に占有枠が0に戻る
+A 起動途中で失敗を注入する | 一定時間後に枠を確認する | 解放されている
+TN 上限内の起動が成功する
+TE 停止と起動が同時に来る場合
+TF 上限超過が1回でも観測された場合に不合格とする
+
+## E31-03 | R3 | P0 | test | backend,database | high | par
+T 本人別・別端末の整合復元試験
+R TENANT-02, PER-01
+D E31-01
+ADR ADR-037, ADR-022
+REF §12.1
+S ログアウト・別ブラウザ・停止後に、本人がコード・Git・開発DB・ローカルR2を整合した復元点から再開でき、他人は復元できないこと、秘密が保存物に含まれないことを検証する。
++ 別ブラウザ・別端末からの再開シナリオ
++ 復元後のsource／Git／DB／R2の一致検証
++ 他ユーザーによる復元の拒否
+F tests/e2e/cross-device-restore/
+A データを持つprojectを停止したユーザー | 別ブラウザでログインして再開する | source・Git・dbDigest・assetsDigestが保存manifestと一致する
+A 他ユーザー | そのprojectの復元を要求する | 404相当になる
+A 保存物 | 秘密の模擬値を検索する | 含まれない
+TN ログアウト後の再ログインで再開できる
+TE 最後の定期保存以降の変更が失われる場合にその旨が表示される
+TF 復元検証の失敗時に再開が成功扱いにならない
+
+## E31-04 | R3 | P0 | test | observability,sandbox | high | par human
+T 1→3→10→30人の段階負荷試験
+R TENANT-03
+D E31-02, E31-03, E22-02
+ADR ADR-010, ADR-046
+REF §13
+S 1→3→10→30の独立アカウントで、起動・編集・保存・停止・復元を段階的に実行し、所要時間・成功率・費用・隔離・quotaを測定する。未達の段階以上は提供しない。
++ 段階ごとのシナリオ実行と測定（起動p95、保存・復元の成功率、費用）
++ 各段階での隔離試験の再実行
++ 実アカウントによる試験と、自動化のための代替（テストPrincipal）を区別して記録
++ 参加アカウントは運営者が管理するテスト用Googleアカウントに限定し、第三者のClaude資格情報を扱わない（Claude Codeの通信はegress中継への模擬負荷で代替する）
++ 段階ごとの目標値（起動p95、保存・復元の成功率）を試験前に人間が決定して記録する
++ 到達段階の判定
+PRE 負荷試験の費用上限と、運営者管理のテスト用Googleアカウントの用意、段階ごとの目標値の人間による決定
+F tests/load/
+F docs/evidence/E31-04.md
+A 各段階（1、3、10、30） | シナリオを実行する | 段階ごとの測定値と成功率が記録されている
+A 目標未達の段階 | 判定する | その段階以上を提供不可として記録する
+A 30人段階 | 隔離とquotaを検査する | 越境と上限超過が0件である
+TN 1人段階が成功する
+TE 段階途中でのプラットフォーム側の制限到達
+TF 測定基盤の障害時に結果を未取得として記録し成功としない
+RV 実アカウントでの結果とモックの結果が区別されているか
+A 試験の全過程 | 使用したアカウントを確認する | 第三者のClaude資格情報が使用されていない
+
+## E31-05 | R3 | P0 | test | security,auth | high | par
+T テナント関連要求の独立レビュー・修正・再検証
+R TENANT-01, TENANT-02, TENANT-03
+D E31-04, E41-04
+ADR ADR-022
+REF §14
+S AUTH／INIT／TENANTの要求について、実装者と別の担当が証跡を照合し、重大な未達事項を記録して、修正と再検証を行う。
++ 受入条件と証跡の照合
++ 越境・復元・負荷の再実行
++ 未達事項と提供上限の記録
+F docs/evidence/E31-05.md
+A AUTH-01〜04、INIT-01〜04、TENANT-01〜03の受入条件 | 証跡と照合する | 各要求に証跡があり未達が明記されている
+A 未解決の指摘 | 重大度を確認する | Critical／Highが0件である
+TN 再実行した越境試験が全て拒否となる
+TE 実ユーザー30人が未検証の場合にその旨が明記されている
+TF 証跡の無い要求を合格としない
+
+// ===== E23 統合検証・E24・E25・E43 =====
+## E23-01 | R4 | P0 | test | verification,infrastructure | high | par
+T 全P0統合E2E（固定release候補）
+R REL-01
+D E44-06
+ADR ADR-038
+REF §15
+S 固定したrelease候補（イメージ・Worker・テンプレート・registryのdigest）に対し、新規作成から復元・exportまでの統合E2Eと全P0受入試験を実行し、結果を要求IDごとに集約する。
++ release候補digestの固定
++ 統合E2E（新規作成→起動→本人ログイン→コード変更→プレビュー→図更新→IDE編集→保存→停止→復元→export）
++ planning/acceptance-tests.json の全P0試験の実行と結果記録
+F tests/e2e/release/
+F docs/evidence/E23-01.md
+A 固定release候補 | 統合E2Eと全P0受入試験を実行する | 要求IDごとに pass／fail／not_run が記録されている
+A not_run または fail の試験 | 集約結果を確認する | 合格として数えられていない
+TN 統合E2Eが完走する
+TE 実Claude認証を要する手順は運営者アカウントで実施し区別して記録する
+TF 途中のステップ失敗で以降を成功と記録しない
+
+## E23-02 | R4 | P0 | security | security,verification | critical | par human
+FROM E23-01
+T 独立セキュリティレビュー
+R REL-01, SEC-01, SEC-02, SEC-03, SEC-04
+D E23-01
+ADR ADR-038
+REF §15, §29.1
+S 実装者と別の担当（可能であれば外部の専門家）が、固定release候補に対して信頼境界・egress・独立検証・ブラウザ境界・テナント隔離・供給網を、脅威モデルに沿ってレビューし、指摘に重大度を付けて記録する。
++ レビュー範囲と手法（脅威モデル、負例試験の再実行、設定・コードレビュー）
++ 指摘一覧（Critical／High／Medium／Low）
++ 残余リスクと公式条件への整合の確認
++ 脅威モデル（E40-08、E23-04で改訂）の最終改訂
+PRE レビュー担当（外部専門家を含む）の選定と費用の承認
+F docs/security/independent-review.md
+A 固定release候補と脅威モデル | レビューを実施する | 指摘が重大度つきで記録され、レビュー担当と範囲が明記されている
+A 負例試験一式 | レビュー担当が再実行する | 結果が実装側の記録と一致する
+TN レビュー範囲が脅威モデルの全境界を含む
+TE レビューできなかった範囲が明記されている
+TF レビュー未実施の範囲を合格としない
+RV レビュー担当が実装に関与していないか
+
+## E23-03 | R4 | P0 | test | security,verification | high | par
+FROM E23-01
+T レビュー指摘の修正・再検証と証跡パッケージ
+R REL-01
+D E23-02
+ADR ADR-038
+REF §15
+S 独立レビューの指摘を修正し、修正後のrelease候補で負例と統合E2Eを再実行して、公開判定に用いる証跡パッケージ（要求ID別の結果、digest、残余リスク）を作成する。
++ 指摘ごとの修正と再検証
++ 修正後digestでの統合E2E再実行
++ 証跡パッケージの作成
+F docs/evidence/release-evidence.md
+A Critical／Highの指摘 | 修正し再検証する | 全件が解消済みで、再検証結果が記録されている
+A 修正後のrelease候補 | 統合E2Eと負例を再実行する | 修正前に合格していた試験が引き続き合格する
+TN 証跡パッケージに全P0要求の結果がある
+TE 修正が別の指摘を生んだ場合の再レビュー
+TF 未解消のCritical／Highがある場合に証跡パッケージを完成としない
+
+## E24-01 | R4 | P0 | documentation | legal,ux | high | par human
+T イベント事務局承認と希望者試用の実施条件
+R LEG-01
+D E44-02
+ADR ADR-012
+REF §16
+S 公開判定後に、イベントでの試用について事務局の承認、年齢・利用条件、任意参加、代替ツール、データ収集の同意、終了後の消去を確認する。イベント日程を理由に安全要件を免除しない。
++ 事務局への説明資料と承認記録
++ 参加条件（年齢、本人のClaude契約）と代替手段の案内
++ 終了後の削除手順と実施記録
+PRE イベント事務局の承認取得
+F docs/operations/event-trial.md
+A 公開判定がGoである | 事務局へ申請する | 承認記録（承認者の役職、日付、条件）が残る
+A 条件を満たさない参加者 | 案内を確認する | 既存ツールの利用が案内され、アカウント作成を促されない
+A 試用終了後 | 削除を実施する | 対象データの削除結果が記録される
+TN 承認条件が試用手順に反映されている
+TE 公開判定がNo-Goの場合に試用を行わない
+TF 事務局の承認が得られない場合に試用を行わない
+
+## E25-01 | R5 | P1 | feature | infrastructure,framework | high | par human
+T 利用者所有環境への独立商用デプロイ
+R DP-01
+D E44-02
+ADR ADR-013
+REF §12
+S 生成アプリを、本人の明示承認のうえ利用者所有のCloudflare等へデプロイする手順と支援機能を実装する。開発Sandboxを公開用ホスティングに転用せず、資格情報と費用は本人が管理する。
++ デプロイ前検査（認可、秘密、依存、migration、build）
++ 本人所有アカウントの資格情報の扱い（Studioが保存しない）
++ 承認フローとrollback手順
+PRE 商用デプロイ機能の提供可否の人間による承認
+F docs/operations/deploy.md
+A デプロイ前検査に失敗するアプリ | デプロイを要求する | 拒否される
+A 本人の承認が無い状態 | デプロイを要求する | 実行されない
+TN テストアカウントへのデプロイが成功する
+TE デプロイ途中の失敗からのrollback
+TF 資格情報がStudio側に保存されないことを確認する
+
+## E25-02 | R5 | P1 | feature | database,infrastructure | high | par human
+T 本番DBの承認付きmigration（db:migrate:remote・expand／contract）
+R DB-05
+D E25-01, E26-07, E27-03
+ADR ADR-017, ADR-013
+REF §9.1
+FROM E25-01
+S 利用者所有の本番D1に対し、CI・staging・バックアップ確認・明示承認・直列化・適用後検査を通過した場合のみmigrationを適用する保護された経路を実装する。
++ db:migrate:remote（保護されたリリース経路のみ）
++ expand／contractの手順と、複数migrationを原子的と仮定しない運用
++ 適用後のschema照合とヘルスチェック
+F packages/starter/scripts/db/migrate-remote.mjs
+A 承認の無い状態 | db:migrate:remoteを実行する | 適用されない
+A 危険なmigration | 本番経路で適用を要求する | バックアップ確認と承認が無ければ停止する
+TN staging経由の適用が成功する
+TE 部分適用状態の記録
+TF 適用後検査の失敗で新規deployを停止する
+
+## E43-01 | R5 | P1 | feature | sandbox,security | high | par
+T 共有専用実行面（固定revision・アプリのみ公開）
+R SHARE-01
+D E44-02, E40-07
+ADR ADR-045
+REF §29.13
+S 固定revisionから、開発Sandboxとは独立した共有用実行環境を起動し、公開面をアプリのみに限定する。管理・PTY・IDE・DB explorer・source・開発server・HMRへ到達できないようにする。
++ 共有用環境のビルドと起動（独立検証済みrevisionのみ）
++ 公開面の限定と到達性試験
++ デモデータのみ（開発DBの秘密を含まない）
+F packages/control-application/src/share/
+A 共有中のアプリ | 管理API・PTY・IDE・HMRのパスへアクセスする | 全て拒否される
+A 未検証のrevision | 共有を要求する | 拒否される
+TN 共有URLでアプリが動作する
+TE 共有先で任意コードが実行された場合の隔離
+TF 共有環境の起動失敗が明示される
+
+## E43-02 | R5 | P1 | feature | backend,security | medium | par
+T 共有の期限・失効・quota・QR・共有データ
+R SHARE-01
+D E43-01
+ADR ADR-045
+REF §29.13
+S 共有URLの期限（初期案2時間、最大24時間）、失効と再発行、アクセス上限、QR表示、共有データの扱いをサーバ側で強制する。
++ 期限・失効・再発行・アクセス上限
++ 十分なentropyのURLとQR
++ 外部AI・課金は既定OFF
+F packages/control-application/src/share/policy.ts
+A 期限切れ・失効済みの共有URL | アクセスする | 拒否される
+A 別projectの共有トークン | 流用する | 拒否される
+A 共有データ | 秘密の模擬値を検索する | 含まれない
+TN 期限内のアクセスが成功する
+TE 最大期限の設定
+TF quota超過時に共有が停止する
+
+## E43-03 | R5 | P1 | test | security | medium | par human
+T 共有機能の独立レビューと機能別Go／No-Go
+R SHARE-01
+D E43-02
+ADR ADR-045
+REF §29.13
+S 期限付き共有について、実装者と別の担当が負例と証跡をレビューし、人間が機能別の提供可否を判定する。未達の場合は本人PCでのデモを代替手段とする。
++ 負例の再実行と証跡の照合
++ 機能別Go／No-Goの記録
+PRE 共有機能の提供可否の人間による判定
+F docs/planning/gates/share-decision.md
+A 共有の負例一式 | 再実行する | 全て拒否される
+A 証跡 | 人間が判定する | 判定・承認者・日付が記録される
+TN SHARE-01の受入条件に証跡がある
+TE No-Goの場合の代替手段が案内される
+TF 未解決のCritical／Highがある場合にGoとしない

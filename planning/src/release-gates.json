@@ -1,0 +1,197 @@
+[
+ {
+  "id": "G-R0",
+  "milestone": "R0",
+  "gate_issue": "E44-03",
+  "title": "技術成立性の判定",
+  "external_release": false,
+  "conditions": [
+   "R0の全Sub-issueがClose（対象外のIssueを除く）",
+   "全Spikeに成立／条件付き／不成立の結論と実測証跡がある",
+   "ADR-033・034（ローカル版の信頼境界）・036・041・016・019・049がaccepted、または不成立として代替が記録されている",
+   "不成立の前提に依存する後続Issueがblockedのままである",
+   "Spike・ADRのIssueは結論ラベル（outcome:go／conditional／no-go）つきでCloseされている"
+  ],
+  "no_go": [
+   "SEC-01（ローカルでClaude Codeの資格情報をStudioが読まない・記録しない）またはSEC-04（localhostの防御）が不成立の場合、後続の実装に進まない"
+  ],
+  "required_issues": [
+   "E01-03",
+   "E40-06",
+   "E40-03",
+   "E10-01",
+   "E26-04",
+   "E29-07",
+   "E13-03",
+   "E37-01",
+   "E12-02",
+   "E26-03",
+   "E26-05",
+   "E01-07",
+   "E01-08",
+   "E44-07"
+  ]
+ },
+ {
+  "id": "G-R1",
+  "milestone": "R1",
+  "gate_issue": "E44-04",
+  "title": "個人開発基盤の判定",
+  "external_release": false,
+  "conditions": [
+   "R1の全P0 Sub-issueがClose",
+   "Studioなしの新規cloneで全品質コマンドとkata checkが成功",
+   "3モジュールの6順列導入回帰が成功"
+  ],
+  "no_go": [],
+  "required_issues": [
+   "E33-04",
+   "E34-00",
+   "E32-04",
+   "E35-04"
+  ]
+ },
+ {
+  "id": "G-R2",
+  "milestone": "R2",
+  "gate_issue": "E44-05",
+  "title": "ローカルアルファの判定",
+  "external_release": false,
+  "conditions": [
+   "R2の全P0 Sub-issueがClose（対象外のIssueを除く）",
+   "所有者のPCでの統合E2Eが完走",
+   "localhostの負例（他サイト・DNS rebinding・Preview越境）と検証表示の偽装の負例が全て拒否",
+   "中間セキュリティレビュー（E23-04）のCritical／Highが解消または修正Issueとして起票されている"
+  ],
+  "no_go": [
+   "負例に1件でも防御失敗がある"
+  ],
+  "required_issues": [
+   "E36-03",
+   "E37-05",
+   "E41-02",
+   "E23-04",
+   "E20-07"
+  ]
+ },
+ {
+  "id": "G-R3",
+  "milestone": "R3",
+  "gate_issue": "E44-06",
+  "title": "ローカルベータの判定",
+  "external_release": false,
+  "conditions": [
+   "R3の全P0 Sub-issueがClose（対象外のIssueを除く）",
+   "INITの受入試験が実機証跡つきで合格",
+   "所有者が自分のPCで実際の開発に使い、致命的な問題が残っていない"
+  ],
+  "no_go": [
+   "localhostの負例に1件でも防御失敗がある"
+  ],
+  "required_issues": [
+   "E19-04",
+   "E42-05"
+  ]
+ },
+ {
+  "id": "G-R4",
+  "milestone": "R4",
+  "gate_issue": "E44-02",
+  "title": "配布公開の判定",
+  "external_release": true,
+  "conditions": [
+   "有効な（対象外でない）全P0要求の担当IssueがCloseし受入試験がpass（not_run／unknown／failはNo-Go）",
+   "独立セキュリティレビューの未解決Critical／Highが0件",
+   "規約・ライセンス・名称の人間承認記録がある（公開判定時点で再確認）",
+   "固定版のパッケージ（digest・SBOM・LICENSE・NOTICE）と導入手順が承認されている",
+   "実利用者（各自のPC・各自のClaude契約）による総括ユーザー試験（E42-04）が合格基準を満たす",
+   "Studioが資格情報を読まない・記録しないこと、認証方式を制限しないことが確認されている"
+  ],
+  "no_go": [
+   "いずれかの条件が未達"
+  ],
+  "required_issues": [
+   "E23-03",
+   "E44-06",
+   "E42-04",
+   "E01-03",
+   "E01-05"
+  ],
+  "required_requirements": []
+ },
+ {
+  "id": "G-EVENT",
+  "milestone": "R4",
+  "gate_issue": "E24-01",
+  "title": "イベント試用",
+  "external_release": true,
+  "conditions": [
+   "G-R4がGo",
+   "事務局の承認",
+   "年齢・利用条件・任意参加・代替ツール・終了後消去の確認"
+  ],
+  "no_go": [
+   "G-R4がNo-Go"
+  ],
+  "required_issues": [
+   "E44-02"
+  ],
+  "status": "deferred",
+  "deferred_reason": "運営者の環境で参加者に試用させる形を取らないため（ADR-050）"
+ },
+ {
+  "id": "G-SHARE",
+  "milestone": "R5",
+  "gate_issue": "E43-03",
+  "title": "期限付きMVP共有",
+  "external_release": true,
+  "conditions": [
+   "G-R4がGo",
+   "SHARE-01の負例が全て拒否",
+   "機能別の人間承認"
+  ],
+  "no_go": [
+   "未達の場合は本人PCでのデモ"
+  ],
+  "required_issues": [
+   "E44-02"
+  ],
+  "status": "deferred",
+  "deferred_reason": "ホスト提供専用の共有実行面のため（ADR-050）"
+ },
+ {
+  "id": "G-DEPLOY",
+  "milestone": "R5",
+  "gate_issue": null,
+  "title": "利用者自身のCloudflareへのデプロイ・本番migration",
+  "external_release": true,
+  "conditions": [
+   "G-R4がGo",
+   "E25-01・E25-02がClose",
+   "機能別の人間承認"
+  ],
+  "no_go": [],
+  "required_issues": [
+   "E25-01",
+   "E25-02"
+  ]
+ },
+ {
+  "id": "G-MOD-P1",
+  "milestone": "R5",
+  "gate_issue": null,
+  "title": "P1モジュール（ai／billing／queue／update）",
+  "external_release": true,
+  "conditions": [
+   "各モジュールのローカルfixture受入",
+   "実サービス有効化は別承認"
+  ],
+  "no_go": [],
+  "required_issues": [
+   "E33-05",
+   "E33-06",
+   "E33-07",
+   "E34-04"
+  ]
+ }
+]

@@ -21,5 +21,6 @@
   "packages/starter": "MIT",
   "packages/starter-python": "MIT",
   "packages/starter-ui": "MIT",
+  "packages/studio-server": "PolyForm-Noncommercial-1.0.0",
   "packages/studio-ui": "PolyForm-Noncommercial-1.0.0"
 }

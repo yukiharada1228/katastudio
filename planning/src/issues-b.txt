@@ -1,0 +1,726 @@
+// ===== E09 VideoQ抽出 =====
+## E09-01 | R0 | P0 | documentation | framework | high | par
+D E01-02, E03-01, E03-02
+T VideoQ固定commitの抽出inventory（core／optional／excluded分類）
+R ST-01
+ADR ADR-005, ADR-031
+REF §5, §26.1, §26.5
+S VideoQの固定commitについて、ファイル・パッケージ・依存を「汎用基盤（抽出対象）／任意／業務固有（除外）」に分類したinventoryを作成し、抽出の単位と除外理由を機械可読な形で記録する。
++ apps/api・apps/web・packages/* のディレクトリ単位とnpm依存単位の分類表（core／optional／excluded、理由つき）
++ 動画・RAG・LangChain・OpenAI・MCP・mediabunny・Python worker／whisper等の除外対象の列挙
++ デジタル庁デザインシステム由来物（components/ui、lib/digital-agency、styles/digital-*、components.json、同期スクリプト、NOTICE等）と、それにのみ使われる依存（Radix、cva、tailwind-merge）の除外範囲
++ D1経路（SQLite用Drizzle schema、drizzle-d1 migration、D1 Repository、workerd契約テスト）とPostgreSQL経路の区別
++ 設計書§26.2/26.4/26.5の宣言版とlockfile解決版の差分表
++ 抽出対象（core／optional）の各ファイルについて、VideoQの作者以外の人によるコミットと第三者由来コードの有無（E01-03の許諾範囲の確認に使う）
+- コードの複製・抽出（E09-02。E01-03の決定後）
+- VideoQリポジトリへの変更
+> inventoryは docs/framework/videoq-inventory.md と tests/fixtures/videoq-inventory.json（パス→分類）で保持し、固定commit SHAを冒頭に記録する
+NOTE videoq-jp/videoq@65e242ef48c6c46226ec3aea920aedfa115fe52d: 本番設定は PERSISTENCE_BACKEND=d1。SQLite用Drizzle schema（73テーブル）、drizzle-d1（26 migration）、D1 Repository 77ファイルが既に存在する。設計書§5・§26.5の「Neon PostgreSQL、D1は別途移植」は古く、作業は「D1側の抽出」になる
+NOTE 構造は単一 apps/api/src 内でトップレベルがレイヤー、内部がcontext単位。packagesは domain と trpc の2つのみ
+F docs/framework/videoq-inventory.md
+F tests/fixtures/videoq-inventory.json
+A 固定commitのVideoQ | 全トップレベルパッケージと依存を分類する | 未分類のパッケージ・依存が0件で、各行に分類と理由がある
+A 分類表のexcluded項目 | 動画・RAG固有の依存名で検索する | LangChain系・OpenAI・mediabunny・pg等がcoreに含まれていない
+A 宣言版と解決版 | lockfileと照合する | 差異が全件列挙されている
+TN inventory JSONの全パスが固定commitに実在することをスクリプトで確認する
+TE 1ファイルに汎用部分と業務固有部分が混在する場合に「分割して抽出」と記録している
+TF 分類できない項目を「未確定」として残し抽出対象に含めない
+A 抽出対象のファイル | Git履歴で作者以外の人によるコミットを調べる | 該当ファイルが列挙されている、または0件であることが記録されている
+
+## E09-03 | R0 | P0 | spike | framework,database | high | par
+FROM E09-02
+T D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1）
+R ST-01, ST-02
+D E09-01, E01-03
+ADR ADR-005, ADR-019
+REF §5, §9.1.1, §26.5
+S VideoQの作者（所有者本人）がMITでの提供を許諾した範囲（作者が著作権を持つ部分。E09-01で作者以外の寄与が無いと確認したファイル）の複製により、VideoQのD1経路から1コンテキスト分の型付きCRUDを独立リポジトリとして成立させ、`sql` タグ多用箇所をDrizzle Query Builderで書き直すコストと、D1でのトランザクション代替（batch・冪等性レコード）の移植可能性を実測する。
++ 1コンテキスト（例: 汎用的なユーザー設定等）のschema・Repository・use-case・tRPC routerの最小抽出
++ Repository内の `sql` タグ箇所の分類（Query Builderで置換可能／式として正当に必要／置換困難）と件数
++ `db.batch` と条件付きDMLによる原子性の代替パターンの動作確認（workerd上）
++ Better Auth（Drizzle adapter、`transaction: false`）がD1で動作するかの最小確認
++ ARC-05比較（E10-01）に使える構造上の観察の記録
+- 全体の抽出（E09-02）
+- 新規機能の追加
+NOTE VideoQの apps/api/src には `sql` タグが1,910箇所/144ファイル（うちD1 adapter 1,243箇所）あり、DB-09（sqlタグ原則禁止）と不適合。persistence/db層に閉じておりfeatures/domain/applicationは0件。D1側は `.transaction(` を使わず `db.batch` 40箇所等で代替している
+F spikes/e09-03/
+F docs/spikes/E09-03.md
+A 抽出した最小コンテキスト | clean installしてtypecheck・testを実行する | VideoQ本体なしで成功する
+A 対象Repositoryの `sql` タグ箇所 | 分類する | 置換可能／式として必要／置換困難の件数と代表例が記録されている
+A workerd上のD1 | batchによる複数文更新を途中失敗させる | 全体がロールバックされることが確認されている、または挙動が記録されている
+TN 抽出したCRUDのcreate/read/update/deleteがローカルD1で成功する
+TE Query Builderで表現できない集計・JOINの例を記録する
+TF 依存が業務固有コードへ連鎖して切り出せない場合に範囲と理由を記録する
+RV 複製方式がADR-049の決定に従っているか
+
+## E09-02 | R1 | P0 | refactor | framework,backend,database | high | excl
+T VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root）
+R ST-01, ST-02
+D E09-03, E10-01, E29-07
+ADR ADR-005, ADR-049, ADR-041
+REF §5, §6, §26.5
+S E09-01のinventoryとADR-041の構成に従い、VideoQの汎用API基盤（Hono／tRPC／Zod／Drizzle D1経路、エラー処理、composition root）を動画・RAG固有コードなしで抽出し、型付きCRUDのfixtureが独立リポジトリとして型検査・テストを通過する状態にする。
++ packages/starter（またはADR-041で決めた配置）へのAPI基盤の配置と、VideoQ内部パッケージ名（`@videoq/*`）の生成物用名称への変更
++ Hono＋tRPCのエントリ、エラー契約、入力検証、composition root（binding注入のみ）
++ 抽出元commitと対応表（抽出元パス→抽出先パス）の記録。抽出物はMIT対象（LICENSING.md）であり、E09-01で作者以外の寄与・第三者由来コードが無いと確認したファイルのみを複製する（それ以外は除外または新規実装）
+- D1永続化とCRUD fixture（E09-05）、フロントエンド（E38-02）、品質基盤（E38-03）、認証（E33-01）
+- PostgreSQL経路、Python worker
+> procedureからuse-caseへは直接呼出とし、VideoQの文字列キーbus（`ctx.call('...')`）は継承しない（静的に関連を抽出できなくなるため。AN-08）
+F packages/starter/apps/api/
+F packages/starter/packages/（domain・application・adapters・infrastructure相当）
+F docs/framework/extraction-map.md
+A 抽出後のstarter | VideoQリポジトリが存在しない環境でclean install・typecheck・test・buildを実行する | 全て成功する
+A 抽出物全体 | 除外依存名（langchain、openai、mediabunny、pg、whisper）とデジタル庁DS由来パスを検索する | 0件である
+A healthと最小の型付きprocedure | workerd上で呼び出す | 成功し、入力不正は400相当のエラーになる
+TN API基盤の統合テストがworkerd上で成功する
+TE 未定義のprocedure呼出
+TF 内部例外が定義済みのエラー契約へ変換される
+TS 抽出物にVideoQの秘密・環境固有値・本番URLが含まれないことを検査する
+SF packages/starter/package.json, package-lock.json
+RV inventoryのexcludedが混入していないか、ライセンス方式がADR-049に従っているか
+A 抽出対応表の各抽出元ファイル | E09-01の寄与者確認結果と照合する | 作者以外の寄与・第三者由来コードを含むファイルが複製されていない
+
+## E09-04 | R1 | P0 | feature | framework | medium | par
+D E10-02, E38-02, E09-05
+FROM E09-02
+T 生成アプリstarterの最小構成とnpm scripts契約
+R ST-02, INIT-01
+ADR ADR-021
+REF §3.1, §5, §9.1
+S 新規プロジェクトの初期状態となる最小アプリ（ウェルカム画面、health、最小の型付きAPI、最小schemaと初期migration）と、標準npm scripts（dev／typecheck／lint／test／build／db:*／architecture:check）の契約を定義する。
++ apps/web の最小ウェルカム画面、apps/api の health と最小tRPC procedure
++ 最小初期schemaと初期migration（例示CRUDはfixtureに分離）
++ package.json scriptsの契約（名前・終了コード・出力）と README
++ `wrangler.jsonc`（ローカルD1のみ。本番リソースIDを含めない）
++ Studio SaaSに依存しないことの検査（管理API・Studio session・studio-uiへの参照が無い）
+- 公式モジュール、CLI同梱（E34-00）、Skills配置（E12）
+F packages/starter/package.json
+F packages/starter/apps/web/
+F packages/starter/wrangler.jsonc
+F packages/starter/README.md
+A starterを空ディレクトリへコピーした状態 | `npm ci && npm run dev` を実行する | ウェルカム画面と health が応答する
+A starterのソース | 業務固有モデル・架空データを検索する | 初期schemaに例示業務テーブルが無く、seedデータが投入されない
+A starter全体 | Studio管理APIのURL・`studio-ui`・Studio session参照を検索する | 0件である
+TN scripts契約の全コマンドが終了コード0で完了する
+TE Node版不一致・ポート使用中の場合のエラーメッセージ
+TF ローカルD1未初期化で `db:status` が未適用を報告する
+SF packages/starter/package.json
+
+// ===== E10 アーキテクチャ =====
+## E10-01 | R0 | P0 | adr | framework,backend | high | par human
+D E09-01, E01-03, E09-03, E13-03
+T レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041）
+R ARC-05, ST-03
+ADR ADR-041, ADR-006
+REF §5, §6, §29.9
+S 生成アプリの構成を、(a) レイヤー単位、(b) packages/modules/<domain>/{domain,application,adapters}、(c) VideoQの実形（レイヤー先行＋内部コンテキスト分割）の3案について、予約＋決済fixtureで比較し、採択する構成と公開境界の規則を決定する。
++ 3案それぞれで予約＋決済の2ドメインを最小実装した比較fixture
++ 評価: 変更局所性、public API、循環、依存性逆転、可視化の根拠の取りやすさ（E13-03の型エンジンで静的に抽出できること）、生成CLIの単純さ、VideoQからの抽出コスト（E09-03の実測）、ライセンス方式（ADR-049）との整合
++ 必須条件: 依存規則を機械検査できること、画面からデータまでの関連を静的に抽出できること。満たさない案は採択しない
++ 採択構成でのDomain／Application／Adapter／composition rootの配置規則と、境界間の公開契約・private import禁止の規則
++ 採択規則をtemplate／CLI／Analyzer／CI／Skillsへ同じ版で適用するための規則ID体系
+- 規則スキーマの実装（E10-03）、境界の実装（E10-02）
+> 小規模で不要な抽象化を強制しない。モジュラーモノリスを維持する
+NOTE VideoQの実構造は設計書§5案とも§29.9案とも一致しない（調査 docs/planning/research/01-videoq.md、08-architecture-analysis.md）。比較は2案でなく3案とする
+PRE 採択構成の人間による承認
+F spikes/e10-01/（3案の比較fixture）
+F docs/adr/ADR-041.md
+A 3案の比較fixture | 各評価軸で計測・観察する | 評価表が根拠（ファイル数、import辺数、変更時の影響ファイル数等の実測）つきで記録されている
+A 評価表 | 人間が採択する | ADR-041がacceptedとなり、配置規則・公開境界規則・承認者・承認日が記録されている
+A 採択前の状態 | E09-02・E10-02・E10-03の状態を確認する | いずれもblockedのままである
+RV 比較fixtureが3案で同じ業務機能を実装しているか
+
+## E10-02 | R1 | P0 | feature | framework,backend | medium | par
+D E09-02, E10-03, E10-04
+T Domain／Application／Adapter境界とcomposition rootの実装
+R ST-03, ARC-03
+ADR ADR-041, ADR-006
+REF §6, §24.1, §24.5
+S ADR-041の構成に従い、純粋なDomain、Portを持つApplication、Portを実装するAdapter、具象を組み立てるcomposition rootの最小実装と、DBなしのDomainテスト・Adapter差替えテストをstarterへ組み込む。
++ Domain（純粋な型・関数・エラー）とそのDBなしユニットテスト
++ Application（use-caseとPort定義）と、インメモリPort実装によるテスト
++ Drizzle実装とインメモリ実装を差し替える契約テスト
++ composition rootでの組立（binding注入のみ、業務クエリを実行しない）
++ ORM型・HTTP型が内側へ漏れないことを示す型レベルの検査
+- 依存規則の解析器（E16-01）、ORM禁止API検査（E29-02）
+F packages/starter/packages/domain/
+F packages/starter/packages/application/
+F packages/starter/apps/api/src/composition-root.ts
+A Domainパッケージ | DB・ネットワークなしでテストを実行する | 業務ルールのテストが成功する
+A 同じuse-caseテスト | インメモリPortとDrizzle Adapterを差し替えて実行する | 両方で同じ結果になる
+A Domainから drizzle-orm または hono をimportする変更 | typecheckとESLintのimport制限（暫定の検査。規則解析器による検査はE16-01で追加）を実行する | 失敗する
+TN 予約fixtureの作成・取消が両Adapterで成功する
+TE 禁止状態遷移がResult相当の型付きエラーとして返る
+TF Adapterが例外を投げた場合にApplicationが定義済みエラーへ変換する
+RV 抽象化が必要以上に増えていないか（単純な機能が単純な関数のままか）
+
+## E10-03 | R1 | P0 | feature | framework,analyzer | medium | par
+D E10-01, E13-01
+FROM E10-02
+T architecture/rules.json の規則スキーマと静的抽出可能なテンプレート規約
+R ST-03, ARC-02
+ADR ADR-041, ADR-006
+REF §5, §6, §24.5, §29.10
+S ADR-041の採択構成に基づき、module×layerの2軸で分類と許可依存を表す rules.json のスキーマ（規則ID、分類、許可表、type-only区別、例外allowlist・理由・期限）と、Analyzerが静的に関連を抽出できるためのテンプレート規約を定義する。
++ rules.json のJSON Schema／Zod定義と版番号、規則ID体系
++ 例外allowlist（ファイル単位、理由、期限、承認者）の書式と、期限切れを不合格とする規則
++ 未分類・未解決を合格扱いしない規則（unknownは不合格）
++ テンプレート規約: 静的なroute表、procedureからuse-caseの直接呼出、Port／Adapterの明示宣言、operationの戻り値型注釈
++ プロジェクト内 rules.json（利用者が編集可能）と管理側固定policy（独立検証で使用）の関係の定義: 管理された検証では、プロジェクト側の規則は厳格化する方向のみ有効とし、プロジェクト内の例外・分類の緩和は無効（例外を有効にするには管理側に承認記録を持つ）
++ モジュールが配置するファイルの分類方法（manifestで分類を宣言し、rules.jsonの分類に一致させる）
+- 解析器の実装（E16-01）
+> 管理された検証（E40-04）はプロジェクト内 rules.json を信頼せず、管理側固定版のpolicyを適用する（§24.5）。プロジェクト内の規則はローカル検査用
+F packages/graph-contract/src/rules-schema.ts
+F packages/starter/architecture/rules.json
+F docs/framework/conventions.md
+A 規則スキーマ | 正しい rules.json と、未知レイヤー・期限なし例外・重複IDを含む不正な rules.json を検証する | 正例は合格、負例3種はそれぞれ理由つきで拒否される
+A 期限切れの例外を含む rules.json | 検証する | 不合格となる
+A テンプレート規約文書 | starterの実装と照合する | 規約に反する箇所が無い
+TN starterの rules.json がスキーマ検証に合格する
+TE 同一ファイルが2つの分類に一致する場合に曖昧として拒否する
+TF スキーマ版が解析器の対応版と異なる場合に明示エラーになる
+
+## E10-04 | R0 | P0 | adr | framework,analyzer | medium | par human
+D E10-01, E13-03
+FROM E10-01
+T Domain解析規約（明示宣言方式）とKoyuki採否（ADR-007）
+R AN-04, ARC-03
+ADR ADR-007
+REF §10.2, §24.1
+S ビジネスタブに表示するentity／value object／operation／error／状態契約を「明示的な宣言のみ」から抽出するための規約（ディレクトリ規則、型の書き方、マーカー）を決定し、関数型DDDライブラリKoyukiを標準に採用するかを判断する。
++ 宣言方式の選択肢（ディレクトリ規約、判別可能union＋命名規約、`satisfies` マーカー、明示登録ファイル）と誤検出リスクの比較
++ 状態遷移候補を型から導出する規則と、実行時到達可能性と区別する表示方針
++ Koyukiの評価（依存の固定方式、要求Node版、VideoQが未採用である事実、学習コスト）と採否
+- 解析器の実装（E15-01）
+NOTE `koyuki@1.1.0`（MIT）は実在する。effect と react-reconciler をexact pinし Node 26以上が前提。VideoQは採用していない（調査 docs/planning/research/08-architecture-analysis.md）
+PRE Domain宣言規約とKoyuki採否の人間による承認
+F docs/adr/ADR-007.md
+A 宣言方式の比較 | 予約fixtureに各方式を適用する | 方式ごとの抽出可能な要素と誤検出例が記録されている
+A 比較結果 | 人間が決定する | ADR-007がacceptedとなり、規約とKoyuki採否・承認者・承認日が記録されている
+RV 規約が「一般的なexport関数を業務ルールと断定しない」原則を満たすか
+
+// ===== E11 Python =====
+## E11-01 | R1 | P0 | feature | python,framework | medium | par
+T Python計算サービステンプレート（uv・FastAPI・Pydantic・OpenAPI出力）
+R ST-04, DB-12
+D E10-02
+ADR ADR-009
+REF §6, §6.1
+S 任意追加のPython計算サービスのテンプレート（uv lock、FastAPI、Pydanticモデル、OpenAPIの静的出力）を作成し、DBドライバ・ORM・DB資格情報を一切持たない計算専用サービスとして起動・テストできるようにする。
++ apps/python のテンプレート（pyproject.toml、uv.lock、FastAPIアプリ、サンプル計算endpoint、pytest）
++ OpenAPIをコミット済みファイル（openapi.json）として出力するscriptと、出力とコードの不一致をCIで検出する検査
++ 禁止依存（sqlalchemy、alembic、sqlite3利用、psycopg等）を含まないこと
++ Pythonあり・なし両方のstarter構成が起動すること
+- TS側のPort・Adapter（E11-02）、時間・取消契約（E11-03）、禁止import検査器（E29-03）
+> FastAPIのOpenAPIは実行しないと得られないため、生成したopenapi.jsonをコミットし、Analyzerと契約検証はコミット済みファイルを読む
+F packages/starter-python/pyproject.toml
+F packages/starter-python/uv.lock
+F packages/starter-python/app/main.py
+F packages/starter-python/openapi.json
+A Pythonテンプレート | `uv sync --frozen && uv run pytest` を実行する | 成功する
+A endpointの入出力モデルを変更しopenapi.jsonを再生成しない変更 | CIを実行する | 不一致検査が失敗する
+A テンプレートの依存とimport | DB関連パッケージを検索する | 0件である
+TN サンプル計算endpointが入力検証つきで応答する
+TE 入力サイズ上限超過で413相当を返す
+TF 計算中の例外が定義済みエラー形式で返る
+TS 環境変数・設定にDB接続情報のキーが存在しないことを検査する
+
+## E11-02 | R1 | P0 | feature | python,backend,database | medium | par
+FROM E11-01
+T TS側Inference Port・HTTP Adapter・生成クライアントと計算結果のDrizzle保存E2E
+R DB-12, ST-04
+D E11-01, E29-01
+ADR ADR-009
+REF §6.1
+S TypeScript側にInference Portと、openapi.jsonから生成した型付きクライアントによるHTTP Adapterを実装し、Pythonの計算結果をZodで検証してからDrizzle経由で保存するE2Eを成立させる。
++ Application層のInference Port定義と、HTTP Adapter（タイムアウト、エラー変換）
++ openapi.jsonからのTSクライアント生成と、生成物の差分検査
++ 結果のZod検証→Drizzle Repositoryでの保存を行うuse-caseとE2Eテスト
++ Pythonサービス未起動・未導入時にもTS側の基本機能が起動すること
+- 非同期job（E11-03）
+F packages/starter/packages/application/ports/inference.ts
+F packages/starter/packages/adapters/inference-http/
+F tests/e2e/python-compute.test.ts
+A PythonサービスとTS APIを起動した状態 | 計算use-caseを実行する | 結果がZod検証を通過しDrizzle経由でD1に保存される
+A Pythonが契約外の応答を返す | use-caseを実行する | Zod検証で拒否され保存されない
+A Pythonコンテナの環境 | D1 binding・DB接続情報を検索する | 存在しない
+TN 計算→検証→保存のE2Eが成功する
+TE 空結果・最大サイズ結果の扱い
+TF Pythonサービス停止時にタイムアウトし定義済みエラーになる
+TS PythonからTSのDB操作APIへ汎用アクセスできる経路が無いことを確認する
+
+## E11-03 | R1 | P0 | feature | python,backend | medium | par
+FROM E11-01
+T Python計算の同期上限・取消・非同期job契約fixture
+R PY-01
+D E11-02
+ADR ADR-047
+REF §6.1, §29.14
+S Python同期計算のタイムアウト（初期候補30秒）と入出力サイズ上限を強制し、同期範囲を超える要求を明示的に拒否するとともに、TS側がjob状態を管理する非同期契約（jobId、冪等性、取消、期限、再試行）をfixtureで検証する。
++ 同期呼出のタイムアウト・サイズ上限の強制と超過時の定義済みエラー
++ 非同期job契約のスキーマ（jobId、idempotencyKey、状態、取消、期限）とTS側Drizzleでの状態管理のfixture
++ P0では同期範囲を超える要求を明示拒否する挙動（QueueモジュールはP1）
+- Queueモジュール（E33-07）
+F packages/starter/packages/contracts/compute-job.ts
+F tests/fixtures/python-job-contract/
+A 30秒を超える計算 | 同期endpointを呼ぶ | タイムアウトの定義済みエラーが返り、TS側に部分結果が保存されない
+A 同じidempotencyKeyでjob作成を2回要求する | 結果を比較する | 同一jobIdが返り重複実行されない
+A 実行中のjob | 取消を要求する | 状態がcancelledとなり結果が保存されない
+TN 同期上限内の計算が成功する
+TE 期限ちょうどで完了する計算、取消と完了の競合
+TF Python側クラッシュ時にjobがfailedとなり再試行回数が上限で止まる
+
+// ===== E12 Skills =====
+## E12-01 | R1 | P0 | feature | skills | medium | par
+D E01-02, E01-08
+T engineering-video-skills全件の同期スクリプトとmanifest・LICENSE同梱
+R AG-03, AG-04, INIT-03
+ADR ADR-018
+REF §11.1
+S 上流の固定commitからskills/以下の全Skillと必要な付属ファイルを無改変で取得する再現可能な同期スクリプトと、Skill ID・ファイルhash・上流commit・ライセンス・出典を記録するmanifestを実装する。
++ 固定commit SHAを入力に、全Skill（SKILL.mdと付属ファイル）をpackages/skills/upstream/へ配置する同期スクリプト
++ manifest（skillId、files[{path, sha256}]、upstreamCommit、license、出典）の生成
++ 上流LICENSEの同梱と、元動画・字幕・local/raw等の非配布物の除外
++ 通知文 NOTICE.md（docs/legal/skills-redistribution.md 第4節）の同梱
++ 上流checkoutに対する上流検証スクリプトの実行（適用可能な範囲）
+- CI検査（E12-03）、発見予算の実測（E12-02）、Studio固有Skill（E12-04）
+> 上流ファイルは改変しない。上流にtag・releaseは無いため固定はcommit SHAで行う
+NOTE yukiharada1228/engineering-video-skills@454e0d9ff50cc13487eed95929847ced25713acc: Skill 118件、skills/配下319ファイル・約1.0MB、実行スクリプト・symlink・バイナリなし。全件が上流の自己申告でDRAFT（上流install.pyは --allow-drafts なしでは導入を拒否）
+F scripts/skills/sync-upstream.mjs
+F packages/skills/upstream/（同期結果）
+F packages/skills/manifest.json
+A 固定commit SHA | 同期スクリプトを実行する | 上流の全Skill IDがmanifestに含まれ、各ファイルのsha256が上流と一致する
+A 同じSHAで同期を2回実行する | 出力を比較する | manifestと配置物がバイト単位で一致する
+A 配置物 | LICENSEの存在を確認する | 上流LICENSEが同梱されている
+TN 同期後のSkill件数が上流の件数と一致する
+TE 上流でSkillが追加・削除されたSHAへ切り替えた場合に差分が報告される
+TF ネットワーク失敗・SHA不存在時に部分配置を残さず失敗する
+TS 取得元が固定の上流リポジトリURLに限定され、任意URLを受け付けない
+> 同期は固定SHAのアーカイブ取得→skills/配下とLICENSEの展開→パス正規化とsymlink検査→manifest生成の順で、出力をソート済みにして決定的にする
+A 配布物 | NOTICE.mdの存在を確認する | 上流LICENSE（追記を含む）とともに通知文が同梱されている
+
+## E12-02 | R0 | P0 | spike | skills,agent | high | par human
+FROM E12-01
+T Skill発見件数・一覧予算・自動選択の実測Spike
+R AG-04, AG-03
+D E01-01
+ADR ADR-018
+REF §11.1
+S Claude Code固定版で、上流118件＋Studio固有Skillを `.claude/skills/` に配置した場合の発見件数、一覧予算の超過と切り詰め挙動、代表タスクでの自動選択を実測し、全件搭載を維持したまま予算に対処する方式（予算引き上げ／name-only指定）を決定する材料を得る。
++ 既定設定での発見件数、description切り詰めの有無と対象の実測
++ `skillListingBudgetFraction` 引き上げ、または一部Skillの name-only 指定を行った場合の挙動とコンテキスト消費の比較
++ 代表タスク（Web開発3種、数学・ML 2種）での自動選択と誤発火の記録
++ 利用者の個人Skill（~/.claude/skills）と同名の場合の優先順位の確認
++ DRAFT自己申告のSkillを既定配置することの論点整理（人間判断事項）
+- Skillの削減（禁止。全件搭載は維持する）
+NOTE 調査（docs/planning/research/07-skills.md）: 一覧予算は既定でコンテキストの1%（フォールバック8,000文字）。上流118件のname＋descriptionは約12,400〜13,000文字で、200Kコンテキストでは超過する見込み。名前は全件残りdescriptionが落ちる。`.claude/skills/` に名前空間機構は無い
+PRE 運営者本人のClaudeアカウントを検証に使用することの承認（ローカル環境で運営者本人が対話操作する。ホスト環境では行わない）
+F spikes/e12-02/
+F docs/spikes/E12-02.md
+A 全件を配置したプロジェクト | Claude Codeを起動しSkill一覧を確認する | 発見件数と切り詰められたSkillの一覧が記録されている
+A 予算対処の各方式 | 同じ代表タスクを実行する | 方式ごとの選択結果とコンテキスト消費が比較表になっている
+A 実測結果 | 結論を作成する | 全件がファイルとして搭載されることと自動発見されることの差が定量的に記録されている
+TN 代表タスクで期待するSkillが呼び出される
+TE 個人Skillと同名のSkillがある場合の挙動
+TF 予算超過時にエラーなくdescriptionが落ちる事実の確認
+RV 実測に用いたClaude Codeの版とモデル・コンテキスト長が記録されているか
+
+## E12-03 | R1 | P0 | feature | skills,infrastructure | low | par
+FROM E12-01
+T Skill集合のCI検査（ID集合一致・hash・必須参照・重複・秘密・symlink）
+R AG-04
+D E12-01
+ADR ADR-018
+REF §11.1
+S 上流Skill ID集合と配布集合の完全一致（検査器は、生成アプリのCIでも使える場合に備えてMIT対象の packages/skills/bin に置く。生成アプリへの組込みはE34-00で判断する）、ファイルhash、必須参照の存在、重複ID、path traversal、symlink、秘密混入、出典欠落をCIで検査し、欠落・改変を検出する。
++ manifestと実ファイルの照合（欠落、改変、余剰）
++ frontmatterの必須項目・name制約・重複IDの検査
++ SKILL.mdから参照される付属ファイルの存在検査
++ symlink・path traversal・秘密パターンの検査
++ 負例fixture（Skill1件削除、1バイト改変、LICENSE削除、重複ID）
+- 上流更新フロー（E12-05）
+F packages/skills/bin/verify.mjs
+F tests/skills/fixtures/
+A 配布集合からSkillを1件削除した状態 | CI検査を実行する | 失敗し欠落したSkill IDを報告する
+A 上流ファイルを1バイト改変した状態 | CI検査を実行する | 失敗し改変ファイルを報告する
+A 正常な配布集合 | CI検査を実行する | 成功し件数が上流と一致する旨を出力する
+TN 現行の配布集合で検査が成功する
+TE 付属ファイルが0件のSkill、日本語ファイル名
+TF manifest自体が欠落・破損している場合に失敗する
+TS 秘密パターンを含むファイルを追加した負例で失敗する
+
+## E12-04 | R1 | P0 | feature | skills,agent | medium | par
+D E12-02, E10-02, E10-04, E09-04, E32-01
+FROM E12-01
+T Studio固有Skillの命名規約・基盤Skill群・CLAUDE.mdテンプレート
+R AG-03
+ADR ADR-018
+REF §11.2, §24.3, §30
+S Studio固有Skillを上流と区別する命名規約（プレフィックス）を定め、基盤となる固有Skill群とCLAUDE.mdテンプレート（依存規則、検査コマンド、秘密の扱い、解析可能な宣言、変更範囲）を作成する。
++ プレフィックス規約の決定と、設計書§11.2・§24.3・§28.3の候補名の整理（上流Skill IDとの衝突なしを検査）
++ 基盤Skill: mvp-scope、starter-conventions、domain-modeling、architecture-boundary-check、database-migration、drizzle-persistence-policy、python-compute-only、contract-validation 相当
++ CLAUDE.mdテンプレート（kata CLIの呼出名、検査コマンド、秘密の扱い）
++ E12-02の結論に基づく `.claude/settings.json` のSkill一覧予算設定
+- CLI利用規則のSkill（E37-02）、Astryx Skill（E39-04）、モジュール用Skill（E33-*）
+> Skillは設計判断支援であり、適用の保証や安全性の保証として扱わない。強制はCIと受入試験で行う
+F packages/skills/studio/
+F packages/starter/CLAUDE.md
+F packages/starter/.claude/settings.json
+A 固有Skill群 | 上流Skill IDとの衝突検査を実行する | 完全一致の衝突が0件で、全固有Skillが規約のプレフィックスを持つ
+A CLAUDE.mdテンプレート | 記載したnpm scriptsをstarterで実行する | 全scriptが実在し実行できる（kataコマンドの記載はE32-01の契約の名称に一致し、実行確認はE37-02で行う）
+A 利用者向け文言 | 公開コマンドとしての `studio` を検索する | 0件である
+TN 固有Skillのfrontmatterが検査（E12-03）に合格する
+TE 個人Skillと同名になり得る一般的な名前を避けていることの確認
+TF CLAUDE.mdが参照するscriptが存在しない場合にCIが失敗する
+
+## E12-05 | R3 | P0 | feature | skills | medium | par
+D E12-03, E12-04, E32-05
+FROM E12-01
+T 上流Skills更新フロー（差分検知・検証・既存プロジェクトへの承認つき更新・復元）
+R AG-04
+ADR ADR-018
+REF §11.1
+S 上流commitの変更を検知し、差分・ライセンス・安全性の検証、manifest再生成、回帰試験、テンプレート版更新までの手順と、既存プロジェクトを本人承認のうえ更新しローカル改変との衝突を検出・前版へ復元する仕組みを実装する。
++ 新旧SHA間のSkill追加・削除・変更の差分レポート
++ 固定commitを上げる前に、referencesと字幕の逐語一致検査（scripts/legal/caption_overlap.py）を再実行し、20文字以上の一致が0件であること、または一致が報告された場合は人が内容を確認し、題名・専門用語以外の書き写しが無いことを確認する（docs/legal/skills-redistribution.md 第5節）。字幕は作者の手元にのみあるため、この検査は所有者が実行する
++ 更新時の検証手順（ライセンス変更、実行スクリプト追加、外部通信の有無）
++ 既存プロジェクトの更新コマンド（dry-run、ローカル改変の検出、衝突時は停止）と前版復元。生成アプリ側で動く更新コマンドは `kata` CLI（MIT対象、packages/cli）のサブコマンド（名称はE32-01のCLI契約に合わせて決める。仮称 `kata skills update`）として実装し、上流との差分検出（scripts/skills、Studio側のツール）には依存させない（LICENSING.mdの依存方向の規則）
+- 自動更新（既存プロジェクトへ無断上書きしない）
+F scripts/skills/diff-upstream.mjs
+F packages/cli/src/commands/skills-update.ts
+F docs/operations/skills-update.md
+A 上流の新しいSHA | 差分レポートを生成する | 追加・削除・変更されたSkill IDとファイルが列挙される
+A ローカルで改変されたSkillを持つプロジェクト | 更新を実行する | 衝突として停止し改変を上書きしない
+A 更新済みプロジェクト | 前版への復元を実行する | manifestとファイルが前版と一致する
+TN 無改変プロジェクトの更新が成功しmanifestが新SHAになる
+TE 上流でSkillが改名された場合の扱い
+TF 更新途中の失敗で旧版が保持される
+TS 上流に実行スクリプトが追加された場合に人間のレビューを要求して停止する
+A references に字幕と20文字以上一致する箇所を含む上流の新しいSHA | 更新手順を実行する | 検査が終了コード1で一致箇所を報告し、人の確認記録が無い限り固定commitの更新が止まる
+
+// ===== E38 フロントエンド・品質基盤 =====
+## E38-01 | R0 | P0 | adr | framework,frontend | medium | par
+T VideoQ由来依存のinventory・固定版契約（ADR-031）
+R FE-01, FE-04
+D E09-01
+ADR ADR-031
+REF §26.1, §26.2, §26.4, §26.5
+S VideoQ固定commitのmanifest・lockfile・実importを照合し、フロントエンド・バックエンド・品質基盤の依存を core／optional／excluded に確定して、解決版を固定版契約として記録する。
++ 依存ごとの分類・宣言版・lockfile解決版・実import有無・ライセンスの表
++ root overridesとpeer dependenciesの記録（TypeScript二本立て、複数版共存のwrangler・vite等）
++ 設計書§26.2の前提と実態の差分（フォームライブラリ不使用、webからのzod直接importなし、MSWはStorybook専用、PlaywrightはVitest browser providerとしてのみ使用）
++ 未承認依存を検出するための許可リストの初版
+- 抽出作業（E38-02、E38-03）
+NOTE videoq@65e242ef: 解決版が宣言下限と異なるもの（better-auth 1.7.29、tailwindcss 4.3.5、storybook 10.6.9、msw 3.0.8、hono 4.13.21等）。`typescript` はTS 6.0.2のalias（ESLint用API）、`@typescript/native` はTS 7.0.2で、typescript-eslintのpeerが <6.1.0 のため併用が必須
+F docs/adr/ADR-031.md
+F packages/starter/dependency-allowlist.json
+A 固定commitのmanifestとlockfile | 全依存を分類する | 未分類が0件で、各依存に解決版とライセンスが記録されている
+A 設計書§26の前提 | 実態と照合する | 差分が全件ADR-031に記録されている
+RV 「版の違いを勝手に解消しない」方針に従い、差異が記録されているか
+
+## E38-02 | R1 | P0 | refactor | frontend,framework | medium | excl
+D E38-01, E09-02, E10-03
+T React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック）
+R FE-01, FE-02
+ADR ADR-031, ADR-049
+REF §26.2, §26.3
+S VideoQのフロントエンドから、React Router（declarative mode）、TanStack Query、tRPC統合（createTRPCOptionsProxy）、i18n設定等のUI非依存の基盤を抽出し、型付きCRUDのquery／mutation、キャッシュ更新、ルート遷移、セッション切替時のキャッシュ破棄を再現する。
++ ルーティング基盤（Analyzerが静的抽出できるroute表の形に整える。E10-03の規約に従う）
++ tRPCクライアントとTanStack Queryの統合、エラー・ローディングの扱い
++ セッション切替時のQueryClient差替え
++ i18next設定の抽出
++ CRUD fixtureのフロント側（視覚表現は最小。Astryx適用はE39-02）
+- 旧UI部品（デジタル庁DS、Radix、cva）の抽出（除外）
+- 品質基盤（E38-03）
+F packages/starter/apps/web/src/
+F tests/fixtures/crud-booking/web/
+A 抽出したweb基盤 | clean install・typecheck・test・buildを実行する | 成功する
+A CRUD fixture | 作成mutationを実行する | 一覧queryのキャッシュが更新され再取得なしで反映される
+A ログインユーザーを切り替える | 画面を表示する | 前ユーザーのキャッシュが破棄されている
+A 抽出物 | 旧UI由来パスとRadix・cva・tailwind-mergeの直接importを検索する | 0件である
+TN ルート遷移・query・mutation・エラー表示のコンポーネントテストが成功する
+TE 存在しないルート、オフライン時の再試行
+TF APIが401を返した場合の遷移
+SF packages/starter/apps/web/package.json, package-lock.json
+
+## E38-03 | R1 | P0 | refactor | frontend,infrastructure | medium | excl
+T VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook）
+R FE-03
+D E38-01, E09-02
+ADR ADR-031
+REF §26.4
+S VideoQに実在する品質基盤（型検査用のTypeScript nativeとESLint用TypeScript APIの併用、ESLint、Vitest、Testing Library、Storybookとそのaddon）を固定依存でstarterへ移し、CIで実行証跡を取得する。
++ TypeScript二本立ての設定（root overridesを含む）
++ ESLint設定、Vitest（browser providerを含むVideoQの実構成）、Testing Library、jsdom
++ Storybook設定とaddon（a11y、docs、vitest）、Storybook buildのCI
++ CIでのclean install・typecheck・lint・test・build・Storybook build
+- Playwright E2Eとunitテスト用MSW（VideoQに存在しないため新設。E38-06）
+F packages/starter/tsconfig.json
+F packages/starter/eslint.config.js
+F packages/starter/vitest.config.ts
+F packages/starter/.storybook/
+A starter | CIでclean installからtypecheck・lint・test・build・Storybook buildを実行する | 全て成功し実行ログが保存される
+A lockfile | 解決版をADR-031の固定版契約と照合する | 一致する
+TN 各ツールが固定版で実行される
+TE TypeScript nativeとESLint用TSの版がoverrideと一致することの確認
+TF 型エラー・Lintエラーを含む負例でそれぞれのジョブが失敗する
+SF packages/starter/package.json, package-lock.json
+
+## E38-06 | R1 | P0 | feature | frontend,infrastructure | medium | par
+FROM E38-03
+T Playwright E2Eとunitテスト用MSWの新設
+R FE-03
+D E38-03
+ADR ADR-031
+REF §26.4
+S FE-03が求めるがVideoQには存在しない、PlaywrightによるブラウザE2Eスイートとunit／componentテスト用のMSWハンドラをstarterへ新設する。
++ Playwright設定とCRUD fixtureに対するE2E（作成→一覧→更新→削除）
++ component／unitテストで使うMSWハンドラとセットアップ
++ CIでのE2E実行（ヘッドレス、成果物としてtraceを保存）
+- 視覚回帰（E39-05）
+NOTE VideoQではMSWはStorybook専用、PlaywrightはVitest browser providerとしてのみ使われE2Eスイートは無い。FE-03の該当部分は「移植」ではなく「新設」として扱う（人間の承認事項として docs/planning/design-refinements.md に記録）
+F packages/starter/playwright.config.ts
+F packages/starter/tests/e2e/
+F packages/starter/src/mocks/
+A starterのCRUD fixture | Playwright E2Eを実行する | 作成から削除までのシナリオが成功しtraceが保存される
+A MSWハンドラ | componentテストでAPIエラーを返す | エラー表示のテストが成功する
+TN E2Eがchromiumで成功する
+TE APIの遅延応答時のローディング表示
+TF devサーバ未起動時にE2Eが明示的に失敗する
+
+## E38-04 | R1 | P0 | feature | frontend,infrastructure | low | par
+T 未承認依存の検出CI（依存許可リストと例外管理）
+R FE-04
+D E38-02
+ADR ADR-031
+REF §26.6
+S starterと生成プロジェクトの依存を許可リストと照合し、未承認の依存追加・代替ライブラリ（別ルーター、別状態管理、旧UI）の導入をCIで検出する。例外は理由・期限つきで管理する。
++ package.jsonとlockfileの直接依存を許可リストと照合する検査
++ 禁止依存（TanStack Router、Zustand、shadcn/ui、デジタル庁DS等）の明示リスト
++ 例外の書式（理由、期限、承認者）と期限切れの不合格
++ 負例fixture（未承認依存の追加、禁止依存の追加）
+- 依存更新手順（E38-07）
+> これは品質規約であり、任意コードを実行できるSandboxのセキュリティ境界ではない
+F packages/starter/scripts/check-dependencies.mjs
+A 許可リストに無い依存を追加したpackage.json | 検査を実行する | 失敗し該当依存を報告する
+A 理由・期限つきの例外に登録した依存 | 検査を実行する | 成功する
+A 期限切れの例外 | 検査を実行する | 失敗する
+TN 現行starterで検査が成功する
+TE devDependenciesとdependenciesの区別、workspace内部パッケージの除外
+TF 許可リストファイルが破損している場合に失敗する
+
+## E38-07 | R3 | P0 | documentation | frontend,infrastructure | medium | par
+FROM E38-04
+T 固定依存の更新・脆弱性対応手順と互換fixture
+R FE-05
+D E38-04, E03-04
+ADR ADR-048
+REF §29.14
+S template／registry／lockfileで固定した依存の更新手順（互換fixtureでの検証、明示承認、新規配布版の切替）と、脆弱な版が判明した場合の新規起動停止・既存プロジェクトへの案内手順を定める。
++ 更新PRの手順（lockfile更新、互換fixtureの実行、変更履歴）
++ 脆弱版の停止手順（新規配布の停止、安全な範囲でのexport経路の維持）
++ 既存プロジェクトの更新は本人の明示承認・検証・rollbackつきとする手順
++ 手順のリハーサル（1依存のpatch更新と、架空の脆弱性報告への対応）
+- 自動更新botの導入判断（人間の判断事項として記載）
+F docs/operations/dependency-update.md
+F tests/fixtures/compat/
+A 1依存のpatch更新 | 手順どおりに実施する | 互換fixtureが成功し、更新記録が残る
+A 架空の脆弱版指定 | 停止手順を実施する | 新規配布対象から当該版が外れる手順が実行できる
+TN 互換fixtureが現行lockfileで成功する
+TE peer dependencyが連動する更新（複数パッケージ同時）
+TF 互換fixtureが失敗した更新を配布しない
+FROM E38-05
+
+## E38-05 | R2 | P0 | test | frontend,framework | medium | par
+D E38-06, E39-05
+T フロントエンド独立再現試験（新規プロジェクトとexport先）
+R FE-01, FE-02, FE-03, FE-04
+ADR ADR-031
+REF §26.7
+S 新規に初期化したプロジェクトと、exportして別環境にcloneしたプロジェクトの双方で、固定依存によるclean install・型検査・Lint・テスト・ビルド・Storybook・E2E・依存検査を再現し、FE-01〜05の証跡をまとめる。
++ 新規プロジェクトでの全品質コマンドの実行
++ export先（Studioなしの別ディレクトリ）での同コマンドの実行
++ lockfile解決版と固定版契約の照合
++ 実装者と別の担当によるレビュー記録
+- Astryx統合の詳細検証（E39-05）
+F docs/evidence/E38-05.md
+A 新規プロジェクト | 全品質コマンドを実行する | 全て成功し実行ログが保存される
+A export先の別clone | 同じコマンドを実行する | 新規プロジェクトと同じ結果になる
+A 証跡 | FE-01〜05の受入条件と照合する | 各要求に対応する証跡があり、未達は明記されている
+TN 2環境で結果が一致する
+TE ネットワーク制限下（registryのみ許可）でのclean install
+TF いずれかのコマンドが失敗した場合に不合格として記録する
+
+// ===== E39 Astryx =====
+## E39-01 | R0 | P0 | adr | design-system,frontend | high | par
+T Astryx採用契約・版固定・旧UI除外・ソース配布制約（ADR-032）
+R DS-01, DS-02
+D E38-01
+ADR ADR-032, ADR-043
+REF §28, §29.11
+S Astryxの固定版（core・theme・cliを同一版で連動固定）、CSS読込順、テーマ適用方法、旧UI除外一覧、starter-uiのソース配布で許す範囲を机上で確定し、ADR-032として記録する。
++ 固定版とpeer dependencies、`@stylexjs/stylex` が実行時依存であることの記録
++ Tailwind CSS v4との併用規則（`@layer` 宣言を `@import "tailwindcss"` より先に置く）
++ starter-uiのソース配布制約: pre-built部品＋classNameのみを許し、`stylex.create` を含むソース（swizzle出力、xstyle利用、該当する公式ページテンプレート）を配布しない
++ 旧UI除外一覧（E09-01のinventoryと整合）
++ `astryx init` がCLAUDE.md等を書き換える挙動への対処方針、日本語フォント非同梱への対処方針
++ 名称「Astryx」「Meta」の表記に関する確認事項（人間判断）
+- 実ビルド検証（E39-06）
+NOTE npm 0.7.20（2026-12-07公開）: `@astryxdesign/theme-neutral` のpeerはcoreの完全一致。`@astryxdesign/cli` はNode >=22.13.0。無スコープのnpm `astryx` は無関係の別パッケージ。5.5か月で安定版56回のリリースがあり破壊的変更はminorのみ（meta/astryx@63b4f0fd）
+F docs/adr/ADR-032.md
+F docs/design-system/astryx-contract.md
+A npm registryと固定commit | 版・peer・ライセンス・CLIコマンドを確認する | ADR-032に固定版と確認コマンド・取得日が記録されている
+A starter-uiの配布方針 | `stylex.create` を含むソースの扱いを確認する | 配布しない旨と理由が明記されている
+RV 実機未検証の事項が「成立済み」と書かれていないか
+
+## E39-06 | R0 | P0 | spike | design-system,frontend | high | par
+FROM E39-01
+T Astryx×Vite（SWC）×Tailwind（PostCSS）×Storybook実ビルドSpike
+R DS-02
+D E39-01
+ADR ADR-032
+REF §28.2
+S VideoQの構成（`@vitejs/plugin-react-swc`、`@tailwindcss/postcss`、Storybook 10）とAstryx固定版の組合せで、clean install・HMR・build・Storybook build・light／darkテーマ・日本語表示が成立するかを実測する。
++ 最小アプリでのclean install、dev（HMR）、build、Storybook build
++ CSSレイヤ順が誤っている場合に描画だけ壊れる事象の再現と、検出方法（視覚回帰またはcomputed style検査）
++ light／dark切替、portal・z-index、iframe内表示
++ 日本語表示（システムフォント）とIME入力
++ `astryx` CLIのコンポーネント一覧コマンドの動作と、`init` の書込先制御
+- starter-ui／studio-uiの実装（E39-02）
+NOTE 公式例は `@tailwindcss/vite` と `@vitejs/plugin-react` であり、VideoQの組合せは公式例の外で未検証。Storybookの消費者向け統合手順は上流に無い
+F spikes/e39-06/
+F docs/spikes/E39-06.md
+A 最小アプリ | clean install・dev・build・Storybook buildを実行する | 全て成功する、または失敗する組合せと回避策が記録されている
+A CSSレイヤ順を誤った設定 | 描画を検査する | ビルドは成功するが描画が壊れる事象と、それを検出する検査方法が記録されている
+A `astryx init` を既定オプションで実行する | 変更ファイルを確認する | CLAUDE.md等への書込の有無と、書込先を制御するオプションが記録されている
+TN HMRでコンポーネント変更が反映される
+TE Dialog等のportal部品がiframe内で表示される
+TF peer不一致の版を入れた場合のエラー
+RV 検証した各パッケージの版が記録されているか
+
+## E39-02 | R1 | P0 | feature | design-system,frontend | medium | excl
+D E39-06, E38-02, E09-04
+T starter-ui・studio-ui・design-tokensパッケージとテーマ契約
+R DS-01, DS-02, DS-05
+ADR ADR-032, ADR-043
+REF §28.2, §29.11
+S 管理画面用の packages/studio-ui、生成アプリ用にソース配布する packages/starter-ui、非機密のテーマ初期値のみを持つ design-tokens を分離して作成し、生成アプリがStudio管理API・studio-ui・Studio sessionに依存しないことを検査する。
++ 3パッケージの作成と依存方向（starter-uiはstudio-uiに依存しない）
++ テーマ契約（Neutralを初期値、プロジェクト固有トークンで変更可能、light／dark）
++ CSS読込順を固定するエントリCSSと、レイヤ順の検査
++ starter（E09-04）へのstarter-ui適用（ウェルカム画面）
++ 生成アプリの別clone buildと、管理依存・旧UI依存の負例検査
+- Studio画面の実装（E18-*）、モジュールUI（E39-03）
+F packages/studio-ui/
+F packages/starter-ui/
+F packages/design-tokens/
+A starterにstarter-uiを適用した状態 | Studioリポジトリ外の別cloneでbuildする | 成功する
+A starter-uiのソース | `stylex.create`、studio-ui、管理APIへの参照を検索する | 0件である
+A テーマトークンを変更する | 業務ロジックのテストを実行する | 結果が変わらない
+A light／darkを切り替える | 表示を検査する | 両テーマでコントラスト検査に合格する
+TN 両UIパッケージのbuildとStorybook buildが成功する
+TE StudioとPreview iframeで別テーマが同時に表示されCSSが干渉しない
+TF CSSエントリを読み込まない場合に検査が失敗する
+SF packages/starter/apps/web/package.json, package-lock.json
+
+## E39-03 | R2 | P0 | feature | design-system,frontend,registry | medium | par
+T Studio画面と公式モジュールUIのAstryx統合契約
+R DS-01, DS-04, DS-05
+D E39-02, E18-01, E33-04
+ADR ADR-043
+REF §28.4, §29.11
+S Studioのhome／login／tabs／dialog／formと、公式モジュール（auth・storage）が配置するUIテンプレートをAstryxで統一し、埋め込みClaude Code・code-serverの内部UIを改変しないこと、モジュール追加後も生成物が独立してbuildできることを検査する。
++ studio-uiのhome／login／tabs／dialog／formコンポーネントのfixtureとStory
++ auth・storageモジュールのUIテンプレートのstarter-ui準拠化
++ モジュール追加後の生成アプリの別clone buildと設計規約検査
++ 埋め込みiframe（PTY・IDE）にStudioのCSSが注入されないことの検査
+- 視覚回帰とa11yの網羅（E39-05）
+F packages/studio-ui/src/
+F packages/module-registry/auth/templates/ui/
+A auth・storageを導入した生成アプリ | 別cloneでbuildと設計規約検査を実行する | 成功する
+A Studio画面 | 旧UI由来のCSS・部品・直接依存を検索する | 0件である
+A IDE・PTYのiframe | Studio由来のスタイル注入を検査する | 注入されていない
+TN 各画面fixtureのStoryが表示される
+TE 狭幅・日本語長文でのレイアウト
+TF モジュールUIがstudio-uiをimportした場合に検査が失敗する
+
+## E39-04 | R2 | P0 | feature | design-system,skills,agent | medium | par
+T Astryx CLI連携・Astryx Skill・旧UI再導入の検出
+R DS-03
+D E39-02, E34-00
+ADR ADR-032
+REF §28.3
+S Claude CodeがUI実装前に公式Astryx CLIでコンポーネント情報を参照できるようnpm scriptとStudio固有Skillを整備し、旧UI（デジタル庁DS、shadcn/ui、Radix直接依存）の再導入を機械的に検出する。
++ package.jsonの `astryx` script（固定版CLIを呼ぶ）と動作確認
++ Astryx利用手順のStudio固有Skill（E12-04の命名規約に従う）
++ `astryx init` 等がCLAUDE.md・Skillsを書き換えないための実行方法の固定
++ 旧UI import・CSS・依存追加を検出する検査と負例fixture
++ 全上流Skillが保持されていることの確認（E12-03の検査を再実行）
+- 実Claude Codeでの自然言語タスク受入（E37-04で実施）
+F packages/skills/studio/（Astryx用Skill）
+F packages/starter/scripts/check-ui-imports.mjs
+A starter | `npm run astryx -- component --list` を実行する | 固定版CLIがコンポーネント一覧を出力する
+A デジタル庁DSまたはshadcn由来のimportを追加した変更 | 検査を実行する | 失敗し該当箇所を報告する
+A Astryx CLIの実行後 | CLAUDE.mdと.claude/skillsの差分を確認する | 変更が無い
+TN Skill検査（E12-03）が成功する
+TE Astryxの間接依存としてのRadix等は禁止対象にしない
+TF CLIの版がlockfileと異なる場合に失敗する
+
+## E39-07 | R2 | P0 | feature | design-system,frontend | medium | par
+FROM E39-02
+T i18n（i18next＋Astryxロケール同期）・日本語表示・IMEの統合
+R DS-02
+D E39-02
+ADR ADR-032
+REF §28.2
+S i18nextとAstryxのロケール提供を同期させるProvider構成を実装し、日本語表示（フォントフォールバック）、日英切替、フォーム部品でのIME入力を検証する。
++ i18nextとAstryxのロケールを同一の値で同期するProvider
++ 日本語フォントのフォールバック指定（Astryx同梱フォントはlatinのみ）
++ フォーム部品でのIME変換中のEnter・確定の扱いのテスト
++ 日英切替時のレイアウト崩れ検査
+NOTE Astryxは `ja-JP` を含む30ロケールを同梱するが、i18nextとの単一カタログ統合は未提供
+F packages/starter-ui/src/i18n-provider.tsx
+A ロケールをjaからenへ切り替える | 画面を表示する | i18nextの文言とAstryx部品の文言が同時に切り替わる
+A 日本語IMEで変換中 | Enterを押す | フォームが送信されず変換が確定する
+TN 日英両ロケールでStoryが表示される
+TE 未翻訳キーのフォールバック表示
+TF ロケール値が不正な場合に既定ロケールへ戻る
+
+## E39-05 | R2 | P0 | test | design-system,frontend | medium | par
+T Storybook・アクセシビリティ・視覚回帰とAstryx統合の独立レビュー
+R DS-02, DS-04
+D E39-03, E39-04, E39-07, E38-03
+ADR ADR-032
+REF §28.4
+S studio-uiとstarter-uiについて、Storybook上でテーマ・CSS・portal・キーボード操作・フォーカス・コントラストを検査し、視覚回帰の基準画像を作成して、実装者と別の担当がDS-01〜05の観点でレビューする。
++ addon-a11yによる自動検査とキーボード操作シナリオ
++ light／dark・日英の視覚回帰基準
++ export fixture（生成アプリ単独）のbuildと表示確認
++ CSSレイヤ順の誤りを検出する回帰テスト
++ レビュー記録と未解決指摘の一覧
+F packages/studio-ui/.storybook/
+F docs/evidence/E39-05.md
+A 両UIパッケージのStory | a11y自動検査を実行する | Critical・Seriousの違反が0件である
+A CSSレイヤ順を意図的に壊した変更 | 視覚回帰を実行する | 差分として検出される
+A レビュー記録 | 未解決指摘を確認する | Critical／Highが0件である
+TN 視覚回帰が基準と一致する
+TE Dialog内のフォーカストラップ、Escでの閉鎖
+TF 基準画像が存在しないStoryを未検証として報告する
+
+## E39-08 | R3 | P0 | documentation | design-system | medium | par
+D E39-05, E03-04
+FROM E39-05
+T Astryxアップグレードrunbookとcodemodリハーサル
+R FE-05, DS-02
+ADR ADR-032, ADR-048
+REF §28.5, §29.14
+S Beta段階のAstryxを更新する際の手順（core・theme・cliの同時更新、codemod適用、視覚回帰、変更履歴）をrunbook化し、1回のpatch更新でリハーサルする。互換性に問題がある場合はADRで報告し、ユーザー承認なしに別のデザインシステムへ切り替えない。
++ 更新手順とチェックリスト
++ patch更新1回のリハーサル記録
++ 互換性問題が出た場合の報告手順（ADR起票、配布版の据え置き）
+F docs/operations/astryx-upgrade.md
+A Astryxの次のpatch版 | runbookに従い更新する | 3パッケージが同一版に更新され視覚回帰が成功する、または差分が記録される
+A 互換性問題が発生した想定 | runbookを参照する | 配布版を据え置きADRを起票する手順が記載されている
+TN リハーサル後に全Storyとbuildが成功する
+TE coreとthemeの版が不一致になる更新を検出する
+TF 視覚回帰が失敗した更新を配布しない

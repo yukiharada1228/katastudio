@@ -1,0 +1,658 @@
+# ADR-001 | Claude Codeホスティング条件と本人認証
+STATUS accepted
+DEC 2026-12-09（改訂）、所有者の決定: Bを採用する。KataStudioは運営者が第三者のClaude Codeを動かすサービスとしては提供せず、利用者が自分のPCに導入し、自分でインストールしてログインしたClaude Codeを使う（ADR-050）。理由: Aは公式文書に依拠すれば可能と読めるが、資格情報の中継・保存、Cloudflare上での第三者コードの実行・再販・プロキシ該当性にグレーが残る。所有者は「できれば白で行きたい」とし、利用場所は「自分のPCだけで十分」と決めた。Agent SDKを使う運営者APIキー方式（Lovable型）も検討したが、Claudeの利用料を運営者が負担し課金事業になるため採らない。改訂前の決定（同日、Aで進める）: 2026-12-09、所有者の決定（「公式文書に依拠して進めて」）。Anthropicへの照会は窓口が個人の規約照会に合わないため送付しない。公式文書（legal-and-compliance）の明記「プラットフォームがホストする場合も、利用者本人が未改変のClaude Codeに自分のサブスクリプションでサインインすることは妨げない」に依拠し、Aの提供形態で進める。条件: Commercial Termsへの同意（第三者への提供前に所有者が行う）、未改変、認証方式を制限しない（全認証方式の必要通信を許可する）、利用料を肩代わり・再販・仲介しない、資格情報を収集・保存・仲介しない（端末内容を解析・記録しない、資格情報を読まない・バックアップしない・停止後に残さない）、Anthropic宛ての通信のTLSを終端しない。残余リスク（ログインコードが端末中継を通ること、資格情報がホストのディスクに一時的に保存されること）は所有者が受容した。Anthropicから異なる指摘があれば提供を止め、ADR-050へ切り替える
+CTX 未改変の公式Claude Codeを第三者ホストのSandboxで動かし、利用者本人が自分の契約で認証する提供形態の可否。公式資料には hosted sandboxes の条件と、資格情報の collect／store／intermediate 禁止が併記されている。
+OPT A: 公式条件の範囲で提供（Anthropicへの照会でグレー項目を解消）
+OPT B: 利用者のローカル環境でClaude Codeを動かし、StudioはCLI・可視化のみ提供（ADR-050）
+OPT C: 提供しない（外部提供No-Go）
+CRIT 公式条件への適合が一次資料または回答で確認できること
+CRIT 資格情報をStudioが収集・保存・仲介しないこと
+REC Aを目標とし、照会でグレー項目が解消しない場合はBまたはCとする。独自OAuth・認証仲介は選択肢にしない。
+RISK 照会への回答が得られない、または条件が改訂される
+RISK PTY中継・egress中継が仲介に該当すると判断される
+VER E01-01の台帳、E01-04の照会記録、R4公開判定時の再確認
+OWN E01-04, E01-01
+REQ AG-02, LEG-01
+REL ADR-033, ADR-034, ADR-050
+HUM 承認者: 所有者（2026-12-09）。発言の記録: 「ブラウザ上でclaude codeを埋め込むのがダメってこと？」への回答の後、「公式文書に依拠して進めて」
+FIND 18歳以上が条件。認証方式を remove／disable／restrict しないことが条件に含まれる
+
+# ADR-002 | Sandbox SDK現行版・実行基盤の構成
+CTX Sandbox SDKは1.0で全面書換えされ、preview URL発行・session・sleepAfter等が無い。自前DO＋ctx.containerで、中継・プロセス管理・idle判定・停止時保存を自作する必要がある。
+OPT A: Sandbox SDK 1.x（自作コンポーネントを追加）
+OPT B: Cloudflare Containersを直接利用
+OPT C: 別の実行基盤
+CRIT PTY・IDE・Previewの成立、隔離単位、egress制御、費用、beta依存の度合い
+REC Spike（E02-01〜04）の実測後に決定。現時点の候補はA。
+RISK public beta機能への依存、非rootが隔離境界にならない、ディスク揮発
+VER E02-01〜04のSpike報告
+OWN E02-05
+REQ SB-01, SB-02
+REL ADR-010, ADR-033
+HUM beta依存の受容
+FIND npm @cloudflare/sandbox 1.0.3。境界はコンテナ（microVM）単位のみ
+
+# ADR-003 | PTY・IDE・Previewの中継と認証方式
+CTX PTY・IDE・Previewを管理プレーンのgateway経由で認証付きに中継する方式。code-serverのCookie認証は別site iframeで使えない。
+OPT A: gatewayが認証を全面的に担い、code-serverは --auth none
+OPT B: code-server内蔵認証を併用
+CRIT 別site iframeでの成立、チケットをURLに残さないこと、Origin検査
+REC A。固定サービス種別のみ中継し内蔵port proxyを無効化する。
+RISK 同一コンテナ内からIDEへ無認証で到達できる
+VER E02-02、E40-03、E19-04
+OWN E40-03, E19-02
+REQ SB-05, ED-01, PR-01
+REL ADR-036
+FIND PTY中継はWebSocket Hibernationを使えずDOが常駐する
+
+# ADR-004 | ソース永続化と秘密除外
+CTX snapshotに秘密を含めず、本人のみが復元・exportできる保存方式。
+OPT A: 明示allowlist＋内容検査＋秘密をそもそも渡さない設計
+OPT B: ディスク全体snapshot
+CRIT 秘密の非保存、復元の検証可能性、サイズ制約
+REC A。ディスク全体snapshotは禁止を既定とする。
+RISK 任意コードが秘密を通常ファイルへコピーした場合の検出漏れ
+VER E08-01の負例、E05-G04
+OWN E08-04, E08-01
+REQ SB-04, QA-02
+REL ADR-037
+FIND 100MiB級のボディ上限によりmultipartが必要。R2 bindingはpresigned URLを発行できない
+
+# ADR-005 | VideoQ抽出範囲とD1経路
+CTX VideoQは既にD1実装（SQLite用schema、D1 Repository）を持つ。設計書の「D1は別途移植」は古い。
+OPT A: D1経路のみを抽出
+OPT B: PostgreSQL経路から移植
+CRIT 作業量、DB-08〜13との適合、ライセンス（ADR-049）
+REC A。sqlタグ多用箇所はADR-019の決定に従い書き直す。
+RISK Repositoryの書換えコスト
+VER E09-03、E09-02
+OWN E09-03, E09-01
+REQ ST-01, ST-02
+REL ADR-049, ADR-019, ADR-031
+FIND videoq@65e242ef。D1 adapterにsqlタグ1,243箇所
+
+# ADR-006 | レイヤー分類・type-only依存ルール
+CTX 依存規則の許可表、type-onlyと実行時依存の区別、例外allowlistの扱い。
+OPT A: module×layerの2軸規則、unknownは不合格、例外は期限つき
+OPT B: レイヤー1軸のみ
+CRIT ADR-041の構成との整合、機械検査の決定性
+REC A。
+RISK 規則が複雑になり初心者に説明しにくい
+VER E36-01のfixture
+OWN E10-03
+REQ ST-03, ARC-02
+REL ADR-041
+
+# ADR-007 | Domain解析規約とKoyuki採否
+CTX ビジネスタブに表示する要素を明示宣言のみから抽出する規約と、関数型DDDライブラリKoyukiの採否。
+OPT A: ディレクトリ規約＋型の書き方の規約（ライブラリ非依存）
+OPT B: Koyukiを標準採用
+OPT C: 明示登録ファイル
+CRIT 誤検出の少なさ、学習コスト、依存の安定性
+REC Aを基本とし、Koyukiは比較後に人間が判断。
+RISK 規約に沿わないコードが未分類として表示されない
+VER E10-04の比較、E15-01のfixture
+OWN E10-04
+REQ AN-04, ARC-03
+HUM 規約とKoyuki採否の承認
+FIND koyuki@1.1.0は実在。VideoQは未採用
+
+# ADR-008 | Drizzle解析対象範囲
+CTX Drizzle schemaを実行せずに解析する範囲と、動的構成の扱い。
+OPT A: 静的宣言のみ対象、動的構成はunsupported
+OPT B: schemaを隔離実行して取得
+CRIT 対象コードを実行しないこと、決定性
+REC A。
+RISK Drizzleの版により宣言形式が変わる
+VER E14-01のfixture
+OWN E14-01
+REQ AN-02
+REL ADR-016
+
+# ADR-009 | Python計算専用サービス契約・DB非所有
+CTX Pythonを計算専用とし、業務DBをTypeScriptのみが所有する契約。
+OPT A: HTTP＋OpenAPI契約、コミット済みopenapi.json、TS側で検証と保存
+OPT B: PythonにもDBアクセスを許す
+CRIT DB-12、契約の静的検証可能性
+REC A。Bは採用しない。
+RISK openapi.jsonとコードの乖離
+VER E11-01、E11-02、E29-03
+OWN E11-01
+REQ ST-04, DB-12
+REL ADR-047
+
+# ADR-010 | 費用とquota
+CTX 利用量・予算の上限と緊急停止。プラットフォームのspending limitはContainers等を対象としない。
+OPT A: 管理側で予約・確定・補償のquotaと自前kill switch
+OPT B: プラットフォームの上限に依存
+CRIT 上限超過を防げること、fail-closed
+REC A。
+RISK 推定費用と実請求の誤差
+VER E22-04、E22-01、E31-02
+OWN E02-05, E22-01, E22-04
+REQ OPS-01, OPS-03
+REL ADR-046
+FIND 料金表2026-12-09時点の概算はE02-04で実測に置換
+
+# ADR-011 | code-server配布・拡張機能の条件
+CTX code-serverの固定版、再配布表示、拡張マーケットプレースの扱い。
+OPT A: 自前インストール、マーケットプレース無効で開始
+OPT B: Open VSXを有効化
+CRIT ライセンス条件、供給網リスク
+REC A。拡張の有効化は別途判断。
+RISK 拡張なしでの利便性低下
+VER E02-02、E06-01
+OWN E02-05, E02-02, E06-01
+REQ ED-01
+FIND code-server 4.149.0（MIT）。公式Dockerイメージはsudo付きで不適
+
+# ADR-012 | 未成年者とイベント試用
+CTX Claudeの年齢条件（18歳以上）と、未成年を含むイベントでの扱い。
+OPT A: 条件を満たす希望者のみ、他は既存ツール
+OPT B: イベントで提供しない
+CRIT 規約適合、事務局の承認
+REC A（公開判定後のみ）。
+RISK 条件確認の運用負荷
+VER E01-01、E24-01
+OWN E01-09, E24-01, E01-06
+REQ LEG-01
+HUM 事務局の承認
+
+# ADR-013 | デプロイと資格情報
+CTX 生成アプリの本番デプロイにおける利用者所有資格情報の扱い。
+OPT A: 利用者所有環境へ、Studioは資格情報を保存しない
+OPT B: Studioが代行保管
+CRIT 資格情報の非保持、本人の明示承認
+REC A。
+RISK 手順が初心者に難しい
+VER E25-01
+OWN E25-01
+REQ DP-01, DB-05
+
+# ADR-014 | グラフrevisionとID
+CTX 解析結果のrevision表現とノード・edgeの安定ID。
+OPT A: 作業ツリーのコンテンツhashをrevision、パス・qualified name・種別からID
+OPT B: Git commitをrevision
+CRIT 未コミット変更の表現、決定性
+REC A。レイアウト座標は契約に含めない。analyzerVersionを契約に持ち、実行場所（Sandbox内・CLI・Verification）で版が異なる結果を混在させない。
+RISK 改名でIDが変わる
+VER E13-02
+OWN E13-01
+REQ AN-01
+
+# ADR-015 | 権限スキップ採否
+CTX Claude Codeの権限スキップ（dangerously skip）の扱い。
+OPT A: 既定OFFかつ有効化不可
+OPT B: 隔離検証後に許可
+CRIT 資格情報保護、利用者への明示
+REC A。Bは別ADRなしに採用しない。
+RISK 権限確認が多く初心者の負担になる
+VER E06-03
+OWN E06-03
+REQ SEC-01
+
+# ADR-016 | Drizzle／Wranglerの固定版・生成物配置・適用履歴
+CTX Drizzleの版により生成物形式が異なる。Wranglerの適用履歴はhashを持たない。
+OPT A: 現行安定版（0.45系、VideoQと同じ）
+OPT B: 1.0 RC系
+CRIT 安定性、Wranglerとの適合、VideoQとの差、移行コスト
+REC Spike（E26-03）後に人間が決定。migrations_patternで適合させ、自前manifestでhashを保証する。
+RISK 1.0安定版での再移行
+VER E26-03、E26-06
+OWN E26-03
+REQ DB-01, DB-02, DB-06
+HUM 採用版の承認
+FIND wrangler 4.98.0で migrations_pattern 追加。d1_migrationsは id／name／applied_at のみ
+
+# ADR-017 | DBバックアップ・復元・本番expand／contract
+CTX ローカルD1の整合バックアップ方式と、破壊的変更時の保護、本番の変更手順。
+OPT A: wrangler d1 export --local によるSQLダンプ
+OPT B: SQLite backup API／VACUUM INTO
+OPT C: 書込停止後のファイルコピー
+CRIT 稼働中の整合性、決定的なdigest、復元検証
+REC Spike（E26-05）後に決定。本番はexpand／contractを基本とする。
+RISK テーブル再構築時のCASCADEによるデータ損失
+VER E26-04、E26-05、E27-02
+OWN E26-05, E27-02
+REQ DB-03, DB-04
+FIND D1ではmigration中に foreign_keys を変更できない
+
+# ADR-018 | 全Skill同期・ライセンス・発見制限と更新方式
+CTX 上流118件を無改変で全件搭載する方式、講演要約を含む内容の再配布とDRAFT全件既定配置の承認、一覧予算の超過への対処。
+OPT A: .claude/skills/ へ全件コピー＋予算設定の引き上げ
+OPT B: 全件コピー＋一部をname-only指定
+OPT C: plugin／marketplace方式
+CRIT 全件搭載の維持、Studio外での独立利用、再現性
+REC 配置はコピー方式。予算対処（AかB）はE12-02の実測後に人間が決定。
+RISK 一覧予算超過でdescriptionが落ち自動選択されにくい
+VER E12-02、E12-03
+OWN E01-08, E12-02, E12-01
+REQ AG-03, AG-04, INIT-03
+HUM DRAFT自己申告Skillの既定配置と再配布条件は2026-12-09に所有者が承認（E01-08、docs/legal/skills-redistribution.md）。一覧予算への対処方式はE12-02の実測後に決定
+FIND E01-08（2026-12-09）: references 191件と字幕の逐語一致検査で、20文字以上の一致は0件（最長16文字、題名・用語のみ）
+FIND skills@454e0d9f。MIT＋第三者資料の追記。LICENSE同梱が必要
+
+# ADR-019 | Drizzle必須・生SQL例外・永続化依存境界・静的検査の限界
+CTX DB-08〜13の検査対象。sqlタグは式として正当に必要な場面があり、設計書の全面禁止の文言と通常利用が衝突する。
+OPT A: sqlタグ全面禁止（例外レジストリのみ）
+OPT B: 機械的に判定可能な式用途のみ限定許容
+CRIT DB-09の受入条件を弱めないこと、検出可能性、書換えコスト
+REC E09-03・E26-03の実測後に人間が決定。db.transaction・db.$client・db.run等を禁止APIに加える。
+RISK 許容形が回避に悪用される
+VER E29-02の負例fixture、E29-06
+OWN E29-07
+REQ DB-08, DB-09, DB-10, DB-13
+HUM sqlタグ許容範囲の決定
+FIND eslint-plugin-drizzleはDB-09に使えない
+
+# ADR-020 | Better Auth Google OAuth・session・三認証境界
+CTX Better AuthをWorkers＋D1＋Drizzleで使う構成と、Googleトークン非保持、失効の即時性。
+OPT A: Better Auth＋Drizzle adapter（トークン除去、連結無効、D1セッション）
+OPT B: 自前のOAuth実装
+CRIT AUTH-01〜04、トークン非保持、失効遅延
+REC A（Spikeで成立確認後）。
+RISK トークン非保存の設定が無く除去の成立が未検証
+VER E05-S01
+OWN E05-S01
+REQ AUTH-01, AUTH-04
+FIND KVはsecondaryStorageに使えない。cookieCacheで失効が最大5分遅延
+
+# ADR-021 | 初期テンプレート版・初期化冪等性・readiness
+CTX 新規プロジェクトのテンプレート版管理と初期化段階の冪等性。
+OPT A: 版つきmanifest＋段階別状態機械
+OPT B: 都度生成
+CRIT 再現性、二重適用の防止
+REC A。
+RISK テンプレート更新時の既存プロジェクトとの差
+VER E30-01、E30-05
+OWN E09-04, E30-01, E30-02
+REQ INIT-01, INIT-02, INIT-04
+
+# ADR-022 | owner／project隔離・user／global quota・別端末復元
+CTX 所有権に基づく隔離と、複数DOをまたぐ枠の調停。
+OPT A: Principal契約＋owner scope、枠は予約TTL→確定→補償
+OPT B: 単一のglobal DOで直列化
+CRIT 越境拒否、枠の二重取得・永久占有の防止
+REC A。
+RISK 補償処理の抜け
+VER E31-01、E31-02
+OWN E04-03, E22-01
+REQ AUTH-02, AUTH-03, TENANT-01
+
+# ADR-023 | 公式モジュール配布・manifest／lock・ソース配置
+CTX モジュールの配布方式とmanifest／lock／CLI JSON契約。
+OPT A: registryをCLIに同梱しsha256で自己検証
+OPT B: リモートregistryから取得
+CRIT 決定性、オフライン動作、完全性
+REC A。任意URL・外部manifest・任意shell hookを受け付けない。
+RISK registry更新にCLIのリリースが必要
+VER E32-01、E32-05
+OWN E32-01
+REQ MOD-01, MOD-02
+FIND shadcnのregistryはversion・hash・lockを持たない
+
+# ADR-024 | 追加の排他・journal・復旧とDBの整合
+CTX kata addの適用を安全に行うための排他・journal・復元。
+OPT A: Plan／Stage／Commitの三層＋journal
+OPT B: 直接書込み＋Gitでの復元
+CRIT dry-run無変更、利用者編集の保護、クラッシュ復旧
+REC A。
+RISK FSとDBの完全な原子性は得られない
+VER E32-12、E32-09
+OWN E32-12, E32-03
+REQ MOD-03
+
+# ADR-025 | CLI独立実行と外部権限・秘密境界
+CTX CLIがStudioなしで動作し、外部リソース操作と秘密の扱いを制限する。
+OPT A: ローカル構成変更のみ、秘密は名前だけ扱う
+OPT B: CLIから外部リソースを作成
+CRIT MOD-05
+REC A。
+RISK 利用者が手動で外部設定を行う負担
+VER E32-04
+OWN E32-01, E32-04
+REQ MOD-01, MOD-05
+
+# ADR-026 | モジュール更新・削除・第三者registryの信頼モデル
+CTX P1の3-way更新・削除と、P2の第三者モジュール受入。
+OPT A: 来歴からbaseを再生成する3-way更新、第三者は署名・審査つき
+OPT B: 上書き更新
+CRIT 利用者編集の保護、供給網の安全性
+REC A。第三者registryはADR承認まで禁止。
+RISK lockにbase再生成情報が不足すると後付けできない
+VER E34-04
+OWN E34-04, E34-05
+REQ MOD-08, MOD-10
+
+# ADR-027 | 機能生成CLI・構造契約・粒度
+CTX kata generateのkind別責務と生成物。
+OPT A: 4 kind（domain／use-case／repository／router）の最小骨格
+OPT B: 機能一式を一括生成
+CRIT 過剰な抽象化を強制しないこと、再実行no-op
+REC A。
+RISK 骨格が完成と誤認される
+VER E35-04
+OWN E35-01
+REQ ARC-01
+
+# ADR-028 | Claude Code Hooksの対応版・診断返却・停止条件
+CTX Hooksで検査結果を返し有限の修正ループを作る方式。既定ではHookの失敗・timeoutは素通りする。
+OPT A: Hookはコードや検査を実行しない。編集後Hookは検査結果が古くなった印を付け、終了時Hookは結果スタンプを確認して検査の実行を促す（exit 2）。回数上限は自前カウンタ
+OPT B: Hookを使わずCLAUDE.mdの指示のみ
+CRIT 公式仕様への適合、再帰防止、未検証を合格としないこと
+REC A（E37-01の実証後）。Hookはセキュリティ境界として扱わない。
+RISK Claude Codeの版でHook仕様が変わる
+VER E37-01、E37-03
+OWN E37-01
+REQ AG-06
+FIND exit 2のみblocking。Stop継続は8連続で終了
+
+# ADR-029 | 独立した品質ゲートと信頼境界
+CTX 検証済み表示と公開承認の根拠を、利用者が編集可能な設定から独立させる。
+OPT A: 管理プレーンが証跡を確定、ローカル結果は別表示
+OPT B: ローカル検査結果を信頼
+CRIT AG-07、SEC-03
+REC A。
+RISK 検証の費用と待ち時間
+VER E36-03
+OWN E36-03
+REQ AG-07
+
+# ADR-030 | AI自律操作の受入評価・非決定性
+CTX 実Claude Codeによる自然言語タスクの評価方法と証跡の取り方。
+OPT A: CLI操作ログと最終コードで評価、PTYは録画しない
+OPT B: PTY出力を録画して評価
+CRIT 資格情報を保存しないこと、評価の再現性
+REC A。試行数は統計的保証ではないと明記する。
+RISK モデル更新で結果が変わる
+VER E37-04
+OWN E37-06, E37-04
+REQ AG-05, AG-08
+
+# ADR-031 | VideoQ由来の依存選定・固定commit・追加依存の承認
+CTX 継承する依存の分類と固定版契約、未承認依存の統制。
+OPT A: 固定commitのlockfile解決版を契約とし許可リストで統制
+OPT B: 最新版へ更新して採用
+CRIT 再現性、VideoQとの整合
+REC A。VideoQに無いPlaywright E2E・unit MSWは新設扱い。
+RISK TypeScript二本立ての将来の解消
+VER E38-01、E38-05
+OWN E38-01
+REQ FE-01, FE-04
+
+# ADR-032 | Astryx採用・固定版・テーマとCSS統合・旧UI除外
+CTX Betaのデザインシステムを版固定で採用する契約。
+OPT A: core・theme・cliを同一版で固定、pre-built部品＋classNameのみ配布
+OPT B: StyleXソースを含めて配布
+CRIT 生成アプリが追加ビルドプラグインなしでbuildできること
+REC A。
+RISK Betaの破壊的変更、CSSレイヤ順の誤りが無警告で描画を壊す
+VER E39-06、E39-05
+OWN E39-01
+REQ DS-01, DS-02
+FIND 0.7.20。themeはcoreを完全一致で要求
+
+# ADR-033 | Agent／Execution資格情報境界
+CTX Claude資格情報を、Claude Codeが実行する任意コードから保護する構成。未改変CLIのツールを別環境で実行させる公式機能は確認できていない。
+OPT A: 単一コンテナ＋公式Bashサンドボックス＋managed settings
+OPT B: Agent用とExecution用の別コンテナ
+OPT C: 不成立として第三者のClaude契約を扱わない（ADR-050へ）
+CRIT 模擬資格情報の負例が全経路で拒否されること、公式条件への適合
+REC Spike（E40-01）の結果で人間が決定。保護を証明できない場合はC。
+RISK サンドボックス外で動く経路（Hooks、MCP等）からの読取
+VER E40-01、E07-01
+OWN E40-06, E40-01, E40-09, E40-11
+REQ SEC-01
+HUM 残余リスクの受容
+FIND 資格情報ファイルのread拒否は既定に無く自分で設定する必要がある
+
+# ADR-034 | 正規認証とegress
+CTX 全公式認証方式を制限せず、egressを原則denyとする両立。HTTPS許可にTLS終端が伴う制約がある。
+OPT A: intercept方式（TLS終端あり）で許可先のみ通す
+OPT B: インターネット有効＋外側フィルタ
+OPT C: 両立不能として提供停止
+CRIT TLS復号・認証ヘッダ記録をしないこと、負例の拒否、規約適合
+REC Spike（E40-02）と照会（E01-04）の結果で人間が決定。
+RISK 許可通信経由の持出し、認証方式の暗黙の制限
+VER E40-02、E07-02
+OWN E40-06, E40-02, E40-10
+REQ SEC-02, AG-02
+HUM egress方針の決定
+
+# ADR-035 | 独立検証証跡
+CTX 管理プレーンが確定する検証証跡の契約と、静的検査器・未信頼runnerの分離。
+OPT A: 不変snapshot＋固定digestの検査器＋管理側での証跡確定
+OPT B: 開発Sandbox内で検証
+CRIT 改変・再送・古い結果の拒否
+REC A。
+RISK 検証環境の費用
+VER E40-05、E40-04、E36-03
+OWN E40-05, E40-04
+REQ SEC-03
+
+# ADR-036 | originと接続権限
+CTX Studio・Preview・IDEの別site分離、Cookie、接続チケット。
+OPT A: 3つの別registrable domain、Partitioned Cookie、一回使用チケット
+OPT B: 同一siteのサブドメイン分離
+CRIT 管理CookieがPreview／IDEへ送られないこと、第三者Cookie制限下での成立
+REC A。
+RISK ブラウザごとの挙動差、ドメイン費用
+VER E40-03、E19-04
+OWN E40-03, E05-G05
+REQ SEC-04
+HUM ドメイン取得
+FIND 2階層ワイルドカードは有料証明書が必要
+
+# ADR-037 | module保存manifest
+CTX モジュールごとの保存対象の宣言と整合保存。
+OPT A: モジュールmanifestで保存対象を宣言し単一の保存manifestで整合
+OPT B: 固定パスのみ保存
+CRIT PER-01、秘密の除外
+REC A。
+RISK モジュール宣言の漏れ
+VER E41-01、E41-02
+OWN E32-01, E41-01
+REQ PER-01
+
+# ADR-038 | リリース段階
+CTX R0〜R5の段階と公開ゲート。
+OPT A: 段階ごとの終了判定Issueと機械可読なゲート
+OPT B: 期日ベースのリリース
+CRIT 未達のP0がある状態で外部提供しないこと
+REC A。
+RISK 判定の形骸化
+VER planning/release-gates.json、validator
+OWN E44-03, E44-02
+REQ REL-01
+
+# ADR-039 | 計画schema
+CTX 機械可読な計画の形式と検証。
+OPT A: planning/*.jsonを正本としvalidatorとGitHub同期で管理
+OPT B: GitHub Issueのみを正本
+CRIT トレーサビリティ、再現性
+REC A。
+RISK JSONとGitHubの乖離
+VER validate-plan.py、github_sync.py --verify
+OWN E44-01
+REQ PLAN-01
+
+# ADR-040 | inspectと競合復旧
+CTX read-onlyのinspectと、CLI操作とIDE編集の競合時の扱い。
+OPT A: preimage hash照合＋staging後の短時間排他＋journal
+OPT B: 作業ツリー全体のロック
+CRIT 利用者編集を消さないこと
+REC A。
+RISK IDE保存を完全にはロックできない
+VER E32-09
+OWN E32-12, E32-08, E32-09
+REQ CLI-01
+
+# ADR-041 | ドメイン単位構成
+CTX 生成アプリの構成。VideoQの実形は設計書のどちらの案とも異なる。
+OPT A: レイヤー単位
+OPT B: modules/<domain>/{domain,application,adapters}
+OPT C: VideoQ実形（レイヤー先行＋内部コンテキスト分割）
+CRIT 変更局所性、可視化の根拠、生成CLIの単純さ、抽出コスト
+REC 比較fixture（E10-01）後に人間が決定。
+RISK 採択後の変更コストが大きい
+VER E10-01
+OWN E10-01
+REQ ARC-05
+HUM 採択構成の承認
+
+# ADR-042 | evidence graph
+CTX 関連探索のための根拠つきグラフと解析状態の表現。
+OPT A: 全edgeにevidenceとresolutionStatusを持たせる
+OPT B: edgeのみ
+CRIT 曖昧な関係を表示しないこと
+REC A。
+RISK 規約外コードで関連が取れない
+VER E16-03、E42-01
+OWN E13-01, E16-03
+REQ AN-08, AN-09
+
+# ADR-043 | UI責務分離
+CTX Studio用UIと生成アプリ用UIの分離。
+OPT A: studio-ui／starter-ui／design-tokensの3パッケージ
+OPT B: 単一UIパッケージ
+CRIT 生成アプリが管理依存を持たないこと
+REC A。
+RISK 重複実装
+VER E39-02
+OWN E39-01, E39-02
+REQ DS-05
+
+# ADR-044 | onboarding／承認
+CTX 初心者向けの認証・権限・DB変更承認の提示。
+OPT A: 未改変TUIの周囲に補助UIと固定文言
+OPT B: TUIを改変して案内を埋め込む
+CRIT 未改変、誤認の防止
+REC A。
+RISK 案内が読まれない
+VER E42-02
+OWN E42-03, E42-02, E28-02
+REQ UX-06, DB-14
+
+# ADR-045 | 期限付き共有
+CTX MVP共有の方式。
+OPT A: 固定revisionからの共有専用環境
+OPT B: 開発Sandboxの公開
+CRIT 管理経路への非到達
+REC A。Bは採用しない。
+RISK 共有環境の費用
+VER E43-03
+OWN E43-01
+REQ SHARE-01
+
+# ADR-046 | quota／retention
+CTX 資源上限と保持期間の強制。バックアップ層に最大30日残る。
+OPT A: 管理側で強制、保持期間はバックアップ層を含めて告知
+OPT B: プラットフォーム既定に依存
+CRIT OPS-03、OPS-04、告知との一致
+REC A。
+RISK 告知した期間と実際の消去時期の乖離
+VER E41-04、E22-01
+OWN E01-09, E41-04
+REQ OPS-03, OPS-04
+HUM 保持期間の値
+
+# ADR-047 | Python時間境界
+CTX Python計算の同期上限と非同期契約。
+OPT A: 同期30秒上限、超過は明示拒否、非同期はTS側job管理
+OPT B: 長時間同期を許容
+CRIT PY-01
+REC A。
+RISK 上限値が用途に合わない
+VER E11-03
+OWN E11-03
+REQ PY-01
+
+# ADR-048 | 依存更新
+CTX 固定依存の更新と脆弱性対応。
+OPT A: 互換fixture＋明示承認＋新規配布版の切替
+OPT B: 自動更新
+CRIT FE-05
+REC A。
+RISK 更新の滞留
+VER E38-07、E39-08
+OWN E03-04, E38-07
+REQ FE-05
+
+# ADR-049 | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）とVideoQ由来コードの許諾
+STATUS accepted
+DEC 2026-12-09、リポジトリ所有者の決定。(1) Studio本体（管理プレーン、Studio UI、Sandboxイメージ）はPolyForm Noncommercial License 1.0.0。(2) 生成アプリに入るもの、および生成アプリが依存するもの（starter、starter-ui、design-tokens、module-registry、module-engine、kata CLI、検査プラグイン、Analyzer、graph-contract、Studio固有Skill、生成コード）はMIT License。生成アプリは商用利用可能。(3) VideoQから抽出してMIT対象へ含める部分は、VideoQの作者である所有者本人がMITでの提供を許諾する（VideoQリポジトリ自体のライセンスは変更しない）。境界の一覧は LICENSING.md。
+CTX VideoQはPolyForm Noncommercial 1.0.0であり、KataStudioも同ライセンスに合わせる一方、生成アプリは商用利用可能にしたいという要望があった。非商用ライセンスは利用目的も制限するため、生成アプリに入るコードだけでなく、生成アプリが開発時に依存するツールの扱いも決める必要があった。
+OPT A: 生成アプリに入るもの・依存するものをMITで提供し、Studio本体のみPolyForm Noncommercial（採用）
+OPT B: PolyForm Noncommercialのまま、生成アプリ部分に商用利用の追加許諾を付す
+OPT C: 生成アプリ部分はVideoQ由来コードを使わず新規実装する
+OPT （不採用）全体を非商用のまま配布する
+CRIT 生成アプリの商用利用を妨げないこと、一般的で理解しやすいこと、周辺の依存（Astryx、Better Auth、Hono、tRPC等がMIT）との整合、ライセンス境界の分かりやすさ
+REC A（決定済み）。
+RISK 抽出対象に作者以外の寄与・第三者由来のコードが含まれる場合、その部分は作者の許諾だけではMITにできない
+RISK MIT対象がPolyForm対象に依存すると、生成アプリの商用利用が実質的に妨げられる
+RISK MIT対象へ含める第三者資産のライセンスがMITでの配布と両立しない可能性
+VER E01-02の台帳との照合（E01-03）、抽出対象ファイルの寄与者確認（E09-01）、ライセンス境界のCI検査（E03-01）、配布物の表示検査（E32-13）
+OWN E01-03
+REQ LEG-01, ST-01
+REL ADR-005, ADR-053, ADR-043
+HUM 承認者: リポジトリ所有者（2026-12-09）。所有者の発言の記録: 「ライセンスは，VideoQに合わせて，PolyForm Noncommercial License 1.0.0にしてほしい」「生成アプリのライセンスは商用利用可能にしたい」「MITで決定．その線引きで反映して」「VideoQで抽出した部分もMITでOKです」「videoqの作者は私です」。E01-03で台帳（E01-02、#271）と照合し、パス別の区分と依存方向の規則を LICENSING.md に確定した
+FIND E01-03の照合（2026-12-09）: 両立する＝Astryx（MIT）、Figtree（OFL-1.1）、engineering-video-skillsの原著部分（MIT）。未決＝engineering-video-skillsのreferencesの第三者資料部分（E01-08）、VideoQの作者以外の寄与（E09-01）、npm・PyPI依存の原文（E38-01、照合まで再配布保留）。除外・別扱い＝ELK.js（不採用、dagreに変更）、Claude Code（生成アプリに含めない）。計画上、MIT対象からPolyForm対象への依存は無い（Skills更新コマンドはMIT側のkata CLIに置く）。上流Skillは再ライセンスせず上流のライセンスのまま同梱する
+FIND VideoQのcontributors一覧（2026-12-09取得）には、作者以外の人のアカウントによる1コミットと匿名の1コミットがある
+FIND PolyForm NoncommercialはOSI定義のオープンソースではない。対外表記は source-available とする
+
+# ADR-050 | ローカル実行を本線とする提供形態
+STATUS accepted
+DEC 2026-12-09、所有者の決定: Aを採用し、本線とする（ADR-001の改訂）。利用者は自分のPCにKataStudioを導入し、公式手順でインストール・ログインした未改変のClaude Codeを自分の契約で使う。Studioはlocalhostで動き、資格情報を読まない・記録しない。外部へ送信しない（テレメトリを持たない）。StudioやスクリプトがClaude Codeをサブスクリプションの認証のまま非対話で反復実行しない（台帳 U-2）。StudioはClaude Codeを同梱・自動インストールせず、認証方式を制限する設定も入れない（Claude Codeは利用者が公式手順で導入し、Studioの端末では利用者が自分で起動する）。運営者のサーバ・Sandbox・ログイン・マルチテナントは対象外とし、該当するIssue・要求は削除せず「対象外（deferred）」として残す（一覧は docs/planning/fallback-analysis.md）。将来ホスト提供を再検討する場合は、対象外のIssueを再開する前にADR-001を改めて決定する
+CTX 運営者のサーバでClaude Codeをホスト提供する形（ADR-001のA）は、資格情報の中継・保存、Cloudflare上での第三者コード実行の再販・プロキシ該当性、public beta依存にグレーが残る。所有者はグレーの無い形を求め、利用場所は自分のPCで十分とした
+OPT A: 利用者のPCで、利用者が導入したClaude Codeを使い、StudioはlocalhostのUI・CLI・可視化を提供する（本線）
+OPT B: 利用者自身のCloudflareアカウントにStudioをデプロイして使う（セルフホスト）
+CRIT 規約上のグレーが無いこと、所有者の費用負担が無いこと、初心者の導入負担
+REC Aを採用する。Bは、ブラウザがあればどこからでも使いたい要望が出た場合に再検討する。運営者のAPIキーで提供する形（Agent SDK、Lovable型）は、Claudeの利用料を運営者が負担する課金事業になるため採らない
+RISK 利用者の導入負担（Node.js、Git、Claude Codeの導入）
+RISK localhostのサーバへの他サイトからの攻撃（E19-01で防ぐ）
+RISK ローカル実行の規約上の読み（台帳 L-1）が結論ではないこと
+VER docs/planning/fallback-analysis.md、台帳 L-1（ローカル実行の読み）を公開判定（E44-02）で再確認、localhostの負例（E19-01、E19-04）
+OWN E44-07, E01-04, E40-06
+REQ AG-02, SEC-01
+HUM 承認者: 所有者（2026-12-09）。発言の記録: 「できれば白で行きたい」、Agent SDKがサブスクの枠で使えるかを確認した後に「自分の PC だけで十分」
+REL ADR-001, ADR-033, ADR-034
+FIND Agent SDKは、個人の利用ではサブスクリプションで認証できるが、第三者向けの製品ではAPIキー認証が必要（code.claude.com/docs/en/agent-sdk/overview、2026-12-09確認）
+
+# ADR-051 | 配布識別子の衝突対応
+CTX bin名kataに先行利用があり、GitHub org katastudioは第三者が保有する。
+OPT A: bin名を維持し共存を案内
+OPT B: 別のbin名
+OPT C: scoped実行のみ
+CRIT 利用者の混乱、設計書§30の規範（無断変更禁止）
+REC 人間が決定。決定まで設計書の名称を維持する。
+RISK 既存ツールとのPATH衝突
+VER E01-05
+OWN E01-05
+REQ LEG-01
+HUM 名称の決定
+
+# ADR-052 | Analyzerの型エンジン
+CTX TypeScript 7系は従来のCompiler APIを公開しておらず、新APIは未安定。
+OPT A: 構文層はoxc、型層はTypeScript 6系のclassic APIを狭いポート越しに利用
+OPT B: TypeScript 7の新API
+OPT C: 構文層のみ
+CRIT 安定性、決定性、型解決の必要範囲
+REC Spike（E13-03）後に決定。現時点の候補はA。
+RISK TS6系のサポート終了、TS7との解決結果の差
+VER E13-03
+OWN E13-03
+REQ AN-01
+
+# ADR-053 | KataStudio由来パッケージの配布方式
+CTX 生成アプリが依存するkata CLI・検査プラグイン・Analyzer等を、モノレポのworkspaceリンクなしで取得できる必要がある。名称とライセンスが未確定の間はnpm公開できない。
+OPT A: npm公開（名称・ライセンス確定後）
+OPT B: tarballをテンプレートに同梱
+OPT C: Git依存
+CRIT Studioなしで `npm ci` できること、再現性、供給網の安全性、名称・ライセンスの決定状況
+REC 人間が決定。名称・ライセンス確定前はBを暫定とする。
+RISK 同名の第三者パッケージが解決される、配布物の更新手順が煩雑になる
+VER E32-13のモノレポ外install検証
+OWN E32-13
+REQ MOD-01, ST-05
+REL ADR-051, ADR-049, ADR-023
+HUM 配布方式とnpm公開の可否

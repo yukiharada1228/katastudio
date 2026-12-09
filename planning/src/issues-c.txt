@@ -1,0 +1,461 @@
+// ===== E26 Migration基盤 =====
+## E26-03 | R0 | P0 | spike | database | high | par human
+D E03-01, E03-02
+FROM E26-02
+T Drizzle版選定とWrangler D1 migration適合 Spike（ADR-016）
+R DB-02, DB-06
+ADR ADR-016
+REF §9.1
+S Drizzle ORM／Kitの採用版（現行安定版0.45系／1.0 RC系）を決定するため、各版の生成物形式とWrangler `d1 migrations apply`（`migrations_dir`・`migrations_pattern`）の適合、適用履歴テーブルの内容、D1でのtransaction／batch挙動を固定版で実測する。
++ 0.45系（フラットSQL＋meta/_journal.json）と1.0 RC系（<時刻>_<name>/migration.sql＋snapshot.json）それぞれでgenerate→apply→listを実行
++ `migrations_pattern` を使った適合設定の確認と、statement-breakpointコメントの扱い
++ `d1_migrations` テーブルの列（hashを持たないこと）の確認
++ `db.transaction()` がD1で失敗すること、`db.batch()` の原子性の確認
++ Better Auth Drizzle adapterのpeer範囲との整合
++ 版選定の比較表（安定性、VideoQとの差、生成物形式、移行コスト）
+- migration manifestの実装（E26-06）
+> Drizzle migratorとWranglerを同じDBに混用しない。`drizzle-kit push` は検証対象外（禁止）
+NOTE 調査（docs/planning/research/05-drizzle-d1.md）: wrangler 4.98.0で `migrations_pattern` が追加され、D1公式docsにDrizzle用設定例がある。`d1_migrations` は id／name／applied_at のみでhash保証は無い。`drizzle-kit check` はSQL改変や適用履歴を検査しない。VideoQは drizzle-orm ^0.45.4／drizzle-kit ^0.31.11
+PRE Drizzle採用版（安定版系かRC系か）の人間による承認
+F spikes/e26-03/
+F docs/spikes/E26-03.md
+F docs/adr/ADR-016.md
+A 2系統のDrizzle版 | 同じschemaからgenerateしWranglerでローカルD1へapplyする | 系統ごとの必要設定と成否が記録されている
+A 適用済みのローカルD1 | `d1_migrations` を照会する | 列構成とhashを持たない事実が記録されている
+A D1 driver | `db.transaction()` と `db.batch()` を実行する | それぞれの挙動（エラー内容、原子性）が記録されている
+A 比較表 | 人間が版を決定する | ADR-016がacceptedとなり固定版・承認者・承認日が記録されている
+TN 選定候補版でgenerate→apply→listが成功する
+TE 複数migrationを連続applyした場合の順序
+TF 途中のmigrationが失敗した場合の履歴状態（先行成功分と失敗分の区別）
+RV 実測したツール版がすべて記録されているか
+
+## E26-04 | R0 | P0 | spike | database | critical | par
+FROM E26-02
+T D1テーブル再構築時のFK・CASCADEデータ保持 Spike
+R DB-03, DB-06
+D E26-03
+ADR ADR-016, ADR-017
+REF §9.1
+S Drizzle Kitが生成するテーブル再構築migration（列の型変更・NOT NULL追加等）を、CASCADEの子を持つ親テーブルに対してD1で適用した場合に、子の行が失われるかを実測し、安全な適用手順または禁止規則を確定する。
++ `ON DELETE CASCADE` の子を持つ親テーブルの再構築migrationの生成と適用
++ `PRAGMA foreign_keys=OFF` がD1のmigration内で無効であること、`defer_foreign_keys` の効果の確認
++ 適用前後の行数・主キー・制約の比較（CASCADE、SET NULL、RESTRICTの各参照動作）
++ 合否基準: 子行の損失・値の変化が0件である手順が存在すること。リモートD1での再現はE26-08で行う
++ データ損失が起きる場合の安全な代替手順（expand／contract、手書きcustom migration）の検証
+- 危険判定器の実装（E27-01）
+NOTE 調査: Drizzle Kitは `PRAGMA foreign_keys=OFF` を生成するがD1ではmigration中に変更できず、`defer_foreign_keys` でもcascadeは防げないとdocsに明記されている。親テーブル再構築で子の行が消える恐れがある（推測、要実測）
+F spikes/e26-04/
+F docs/spikes/E26-04.md
+A CASCADEの子行を持つ親テーブル | 再構築を伴うmigrationをローカルD1へ適用する | 適用前後の親子の行数が記録され、損失の有無が確定している
+A 損失が発生する場合 | 代替手順を適用する | 行数・主キー・制約が保持される手順が記録されている、または安全な手順が無い旨が記録されている
+A 結論 | E27-01の危険判定規則へ反映する | 該当パターンが「危険」として規則化されている
+TN FKを持たないテーブルの再構築でデータが保持される
+TE 複合FK、自己参照FK、SET NULL
+TF 再構築の途中失敗時のテーブル状態
+
+## E26-05 | R0 | P0 | spike | database,sandbox | high | par
+FROM E27-01
+T ローカルD1の整合backup／restore方式 Spike（ADR-017）
+R DB-04, PER-01
+D E26-03
+ADR ADR-017
+REF §9.1, §29.5
+S Sandbox内のローカルD1（Wrangler／Miniflare）について、稼働中でも整合したバックアップを取得する方式（`wrangler d1 export --local`、SQLiteのbackup API、書込停止）と復元手順を実測し、`dbDigest` の定義と復元後検証の方法を確定する。
++ ローカルD1の永続化パスとWALの有無の確認
++ 各方式での、書込み継続中のバックアップの整合性（integrity_check、行数）
++ ダンプの決定性（同一内容から同一digestが得られるか）と `dbDigest` の定義
++ 復元（別領域へ展開→検証→切替）の手順と所要時間
++ virtual table等、export不可の対象の扱い
++ 値の往復（64bit整数、REAL、BLOB、NULL、Unicode）が保持されるかの確認
++ devサーバ稼働中のexport／restoreの可否と、書込停止が必要な場合の停止手段・所要時間（定期保存の間隔の現実的な値）
++ 合否基準: 書込み継続中でも integrity_check 合格かつ全行一致となる方式があること。無い場合は書込停止を必須とする
+- 復元点の実装（E27-02）、整合snapshot（E41-01）
+NOTE 調査: 公式に確認できた整合経路は `wrangler d1 export --local`（SQLダンプ）と `d1 execute --local --file`。稼働中の安全性、WALの有無、ダンプの決定性は未検証
+F spikes/e26-05/
+F docs/spikes/E26-05.md
+F docs/adr/ADR-017.md
+A 書込みを継続中のローカルD1 | 各方式でバックアップを取得し復元する | 方式ごとの integrity_check 結果と行数の一致・不一致が記録されている
+A 同一内容のDB | 2回バックアップしてdigestを比較する | 決定性の有無が記録され、`dbDigest` の定義が決まっている
+A 結論 | ADR-017を更新する | 採用方式・書込停止の要否・復元後検証手順が記録されている
+TN 静止状態のDBのbackup→restoreで全行が一致する
+TE 500MiB級のDB、空DB
+TF バックアップ中にプロセスがkillされた場合に不完全なバックアップが検出される
+
+## E26-01 | R1 | P0 | feature | database,backend | medium | par
+D E04-01, E26-03, E26-04
+T Studio管理DBのDrizzle schemaとバージョン付きmigration
+R DB-01, DB-06
+ADR ADR-016
+REF §9, §9.1
+S Studio管理用D1のDrizzle schema（projects、workspaces、snapshots、usage_intervals、quota_policies、audit_events、idempotency_keys等。認証テーブルはE05-G02）とmigrationを作成し、空DBと旧版DBへの適用、同一migrationの再実行で二重適用されないことを検証する。
++ 管理DBのDrizzle schema（FK、index、ユニーク制約、UTC時刻、opaque ID、金額は整数minor units）
++ ADR-016の方式によるmigration生成・適用とmanifest
++ 空DB再構築と、1つ前の版からのupgradeテスト
++ 管理DBは運営者のみが適用する手順（Sandboxと生成アプリに資格情報を渡さない）
+- 認証schema（E05-G02）、生成アプリ用migrationコマンド（E26-02）
+F packages/control-adapters/src/db/schema.ts
+F packages/control-adapters/migrations/
+A 空のローカルD1 | 全migrationを適用する | 成功しschemaが宣言と一致する
+A 適用済みのDB | 同じmigrationを再度applyする | 追加の変更が行われず履歴が重複しない
+A 1つ前の版のDB（fixture） | upgradeを適用する | 成功し既存行が保持される
+TN workspaceのgeneration一意制約・project FKが機能する
+TE 途中のmigrationが失敗した場合に先行成功分と失敗分が区別される
+TF 適用済みmigrationファイルを改変した場合にCIが失敗する
+TS 管理DBのbinding名・IDがSandboxイメージと生成テンプレートに含まれないことを検査する
+
+## E26-02 | R1 | P0 | feature | database,framework | medium | par
+D E26-03, E09-05
+T 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local）
+R DB-02, DB-06
+ADR ADR-016
+REF §9.1
+S 生成アプリの標準script（db:generate、db:check、db:status、db:migrate:local の基本経路）を実装し、Drizzle schemaの変更からSQLを生成してローカルD1へ適用し、履歴と差分を出力できるようにする。
++ db:generate（固定版Drizzle KitでSQLとメタデータを生成）
++ db:check（履歴衝突・順序の検査）と db:status（未適用migration、宣言と実DBの差分をJSONで出力）
++ db:migrate:local の基本経路（固定版Wranglerでの適用。危険判定・復元点・状態機械はE27）
++ `drizzle-kit push` と起動時自動DDLを使わないことの検査
+- manifest・hash検証（E26-06）、db:verify（E26-07）、危険判定（E27-01）
+F packages/starter/drizzle.config.ts
+F packages/starter/scripts/db/
+A schemaに列を追加した状態 | `npm run db:generate && npm run db:migrate:local` を実行する | SQLが生成されローカルD1に適用され、`db:status` が未適用0件を報告する
+A 未適用migrationがある状態 | `npm run db:status -- --json` を実行する | 未適用migrationのIDと宣言／実DBの差分が出力される
+A `drizzle-kit push` を呼ぶscriptを追加した変更（負例fixture） | CIの検査を実行する | 失敗し該当箇所を報告する
+TN 空DBから全migrationを適用できる
+TE schema変更なしで db:generate を実行した場合に生成物が増えない
+TF ローカルD1へ接続できない場合に db:status が unknown を報告し成功を偽装しない
+
+## E26-06 | R1 | P0 | feature | database,infrastructure | medium | par
+FROM E26-02
+T migration manifest（ID・順序・SQL hash・ツール版）と適用済み改変の検出
+R DB-06, DB-02
+D E26-02
+ADR ADR-016
+REF §9.1
+S Wranglerの適用履歴がhashを持たないことを補うため、各migrationのID・順序・SQL hash・schema revision・生成ツール版を記録するmanifestを実装し、適用済み・共有済みmigrationの変更・削除・順序改変をCIと db:check で拒否する。
++ manifestの生成・更新と、db:check でのSQL hash照合
++ 適用履歴（実DB）とmanifestの照合
++ 適用時のSQL hashを、Gitで再生成できるmanifestとは別に、適用先DB内の台帳（承認済みSQL例外として管理）へ記録し、manifestごと再生成された改変を検出する
++ 負例fixture: 適用済みSQLの改変、削除、順序入替、履歴テーブルの手動改変
++ custom migration（データ移行・生成器非対応DDL）の理由・事前条件・事後条件の記録書式
+F packages/starter/scripts/db/manifest.mjs
+F packages/starter/packages/infrastructure/database/migrations/manifest.json
+A 適用済みmigrationのSQLを1文字改変した状態 | `npm run db:check` を実行する | 失敗し改変されたmigration IDを報告する
+A migrationファイルを削除または順序を入れ替えた状態 | CIを実行する | 失敗する
+A 理由つきのcustom migration | db:check を実行する | 記録書式を満たせば成功する
+TN 正常な履歴で db:check が成功する
+TE 未適用の新規migrationの編集は許可される
+TF manifestが欠落している場合に失敗する
+A 適用済みSQLを改変し、manifestも再生成した状態 | `npm run db:check` を実行する | DB内の台帳との不一致として検出され失敗する
+> manifestは migrations ディレクトリの各SQLのSHA-256を順序つきで持つ。適用時に同じhashを適用先DB内の台帳テーブルへ記録し、db:checkは「ファイル・manifest・DB内台帳・Wrangler履歴」の4者を照合する
+
+## E26-07 | R1 | P0 | feature | database | medium | par
+D E26-06, E26-04
+FROM E26-02
+T db:verify（空DB再構築・旧版upgrade・データ保持）と db:seed
+R DB-06
+ADR ADR-016
+REF §9.1
+S migration品質を検証する db:verify（一時DBでの空DB再構築、旧版fixtureからのupgrade、制約とデータ保持の検査）と、開発専用の再実行可能な合成データ投入 db:seed を実装する。
++ 一時ローカルD1での全migration再構築と、宣言schemaとの一致検査
++ 旧版fixture DBからのupgradeと、行数・主キー・制約の保持検査
++ db:seed（冪等、migrationと区別、本番で実行不可）
++ CIへの組込み
+F packages/starter/scripts/db/verify.mjs
+F packages/starter/scripts/db/seed.mjs
+A 全migration | `npm run db:verify` を実行する | 空DB再構築と旧版upgradeの両方が成功し結果がJSONで出力される
+A 既存行を失わせるmigrationを追加した状態 | db:verify を実行する | データ保持検査が失敗する
+A `npm run db:seed` を2回実行する | 行数を比較する | 重複投入されない
+TN starterの初期migrationで db:verify が成功する
+TE 旧版fixtureが存在しない初回は upgrade 検査を「対象なし」として明示する
+TF 一時DBの作成に失敗した場合に検証を未実行として報告する
+
+// ===== E27 データ保護 =====
+## E27-01 | R1 | P0 | feature | database | high | par
+D E26-02, E26-04, E26-05
+T 危険migration判定（SQL構文解析・schema差分・一時DB試験）
+R DB-03, DB-06
+ADR ADR-017
+REF §9.1
+S 生成されたmigrationを、SQL構文解析・schema差分・一時DBでの試験適用により 安全／危険／判断不能 に分類し、危険または判断不能の場合は理由とデータへの影響を出力して管理された適用経路を停止する。
++ DROP TABLE／COLUMN、型・制約変更、NOT NULL追加、データ削除・大規模更新、テーブル再構築、未知SQL、renameの曖昧性の検出
++ E26-04で確定したCASCADE親テーブル再構築パターンの危険判定
++ 現在の開発DBの整合した複製（E26-05の方式）への試験適用と、行数・主キー・制約の前後比較（空の一時DBだけで安全と判定しない）
++ 判定結果のJSON契約（classification、reasons、affectedTables、estimatedRowImpact）
++ 正規表現のみで安全と宣言しないこと（解析不能は判断不能）
+- 承認UI（E28-02）、状態機械（E27-03）
+F packages/starter/scripts/db/classify.mjs
+F tests/fixtures/migrations/（安全・危険・不明の各例）
+A 列追加のみのmigration | 判定する | 安全と分類される
+A DROP COLUMN、NOT NULL追加、CASCADE親の再構築、解析不能SQLの各migration | 判定する | いずれも危険または判断不能と分類され理由が出力される
+A 危険と分類されたmigration | 承認なしで db:migrate:local を実行する | 適用されず停止する
+TN 安全な変更が自動適用可能と判定される
+TE SQLiteでテーブル再構築が必要な安全な意図の変更を、データ保持検査つきで扱う
+TF 構文解析に失敗したSQLを安全と分類しない
+A データを持つ開発DBと、そのデータを失わせるmigration | 判定する | 複製への試験適用で行の減少が検出され、危険と分類される
+> SQLはSQLite方言のパーサで文単位に解析し、文種別と対象テーブルから一次分類する。続けてDBの複製へ試験適用し、適用前後のテーブル別行数・主キー集合・制約を比較して最終分類する。解析不能・比較不能は「判断不能」とする
+
+## E27-02 | R1 | P0 | feature | database | high | par
+FROM E27-01
+T 開発DBの復元点（整合backup／restore・排他・コードrevisionとの関連付け）
+R DB-04
+D E26-05, E26-06
+ADR ADR-017
+REF §9.1, §12
+S ADR-017の方式で開発DBの整合バックアップと復元を行う db:backup／db:restore を実装し、復元点にコードrevision・migration manifest hash・DBバックアップ・対象generationを関連付ける。
++ db:backup（書込停止または整合バックアップAPI。稼働中ファイルの無条件コピーをしない）
++ db:restore（別領域へ展開→integrity・履歴・schema検証→切替）
++ 復元点メタデータ（sourceRevision、migrationHead、manifestHash、dbDigest、createdAt）
++ 復元点の保存先の定義（Studio内では揮発ディスクだけに置かず、E41-01の保存対象に含める。保存前に失われた場合は「復元点なし」と報告する）
++ 値の往復検証（64bit整数、REAL、BLOB、NULL、Unicode）と、dbDigestを「保存物のバイト列」と「論理内容」に分けた定義
++ 排他制御（backup／restore／migrateの同時実行を防ぐ）
++ Gitのrollbackとは別操作であることの明示
+- Studio側snapshotとの統合（E41-01）
+F packages/starter/scripts/db/backup.mjs
+F packages/starter/scripts/db/restore.mjs
+A データを持つ開発DB | db:backup の後にデータを変更し db:restore を実行する | バックアップ時点の行に戻り、integrity検査と履歴照合が成功する
+A 破損したバックアップファイル | db:restore を実行する | 検証で失敗し現行DBが変更されない
+A backup実行中 | 別プロセスで db:migrate:local を実行する | 排他により拒否される
+TN backup→restoreで全テーブルの行数と内容が一致する
+TE 空DB、大きなDBの復元
+TF 復元途中でkillされた場合に現行DBが保持される
+A 64bit整数・BLOB・NULL・絵文字を含む行 | backup→restoreする | 全ての値が一致する
+A 復元点のファイルが失われた状態 | 復元点を照会する | 「復元点なし」と報告され、存在すると表示されない
+
+## E27-03 | R1 | P0 | feature | database | high | par
+FROM E27-01
+T db:migrate:local の状態機械（承認待ち・クラッシュ再開・drift検出）
+R DB-03, DB-04, DB-06
+D E27-01, E27-02
+ADR ADR-017
+REF §9.1
+S ローカルmigration適用を clean／pending／validating／awaiting_confirmation／applying／applied／failed／drifted の状態機械として実装し、適用前の復元点作成、危険変更の承認待ち、途中クラッシュ後の履歴再照合、schema drift検出を行う。
++ 状態の永続化と、workspace世代・migration集合hashを含む操作キーによる重複実行防止
++ 適用前のチェックポイントとDB復元点の作成（作成できなければ適用しない）
++ 危険・判断不能の場合の awaiting_confirmation。承認はplanDigestの再提示だけでは成立させない: Studio外では対話端末（TTY）での明示確認のみ、Studio内（イメージが設定する管理モード）ではTTY対話による承認を無効とし、管理プレーンがUIでの承認後に検証済みの一回使用トークンを添えて起動する適用jobのみが危険な変更を適用できる。トークンの検証は管理プレーン側で行い、Sandbox内のCLIはトークンの正否を自ら判定しない。非対話実行・疑似TTY・Claude Code配下の実行では承認できない
++ コードだけを過去へ戻した結果「DBがコードより先行」している状態（db_ahead）の検出。この状態では db:generate と適用を停止し、復旧方法を提示する
++ クラッシュ後の再開（実DB履歴を再照合し成功済みSQLを再適用しない）
++ 宣言と実DBのdrift検出（drifted状態）
+- 承認UI（E28-02）
+> Sandbox内の任意コードがローカルDBを直接変更することは防げない。本状態機械は管理された経路の制約であり、drift検出とバックアップで事故を軽減する
+F packages/starter/scripts/db/migrate-local.mjs
+A 安全なmigrationが未適用の状態 | db:migrate:local を実行する | 復元点が作成され applied となる
+A 危険なmigrationが未適用の状態 | 承認なしで実行する | awaiting_confirmation で停止し対象DB・差分・復元点・planDigestを出力する
+A applying中にプロセスをkillする | 再実行する | 実DB履歴を照合し、成功済みmigrationを再適用せず継続または failed を報告する
+A 実DBを直接変更した状態 | db:status を実行する | drifted と報告される
+TN 複数migrationの連続適用が成功する
+TE 同じ操作キーでの同時実行が1つだけ成功する
+TF 復元点の作成に失敗した場合に適用を開始しない
+A 危険なmigrationが承認待ちの状態 | 非対話環境でplanDigestを指定して適用を再実行する | 適用されず awaiting_confirmation のままである
+A migration適用後にコードだけを適用前のrevisionへ戻した状態 | db:status を実行する | db_ahead と報告され、db:generate と適用が停止する
+> 状態と操作キー（workspace世代＋migration集合hash）はプロジェクト内の状態ファイルへ原子的rename で書く。再開時は必ずDB内台帳とWrangler履歴を読み直し、状態ファイルより実DBを正とする
+A Studioの管理モードで、疑似TTYを割り当てたプロセスから承認操作を模擬する | 危険なmigrationの適用を試みる | 管理経路では適用されず awaiting_confirmation のままである
+
+// ===== E28 DataタブのMigration UI =====
+## E28-01 | R2 | P0 | feature | frontend,database | medium | par
+T Dataタブの変更履歴・migration状態表示
+R DB-02, DB-04
+D E27-03, E14-02, E20-02
+ADR ADR-016
+REF §9.1, §3
+S Dataタブ内に「変更履歴」ビューを追加し、migrationの状態（最新・変更待ち・確認が必要・失敗）、migration ID、SQL、宣言と実DBの差分、適用時刻、エラー、復元点を、SQL・履歴・introspectionから機械的に生成して表示する。
++ 状態サマリ（初心者向けの平易な表示）と詳細（migration ID、SQL、差分、復元点、ソース位置）
++ 未適用の宣言を実DBの事実として描画しない表示の区別
++ 取得不能時のunknown表示
+- 承認ダイアログ（E28-02）
+F apps/studio-web/src/features/data/migrations/
+A 未適用migrationがあるプロジェクト | 変更履歴を開く | 「変更待ち」として未適用migrationが表示され、ER図は実DBの状態と宣言を区別して表示する
+A migration適用が失敗したプロジェクト | 変更履歴を開く | 失敗したmigrationとエラー、先行成功分が区別して表示される
+A 開発DBへ接続できない状態 | 変更履歴を開く | 状態が不明と表示され成功を偽装しない
+TN 適用済みmigrationの一覧と時刻が表示される
+TE migrationが0件、100件以上
+TF 履歴取得APIがエラーの場合に再試行導線を表示する
+
+## E28-02 | R2 | P0 | feature | frontend,database,ux | high | par
+D E28-01, E42-03, E04-04
+FROM E28-01
+T 危険なDB変更の承認ダイアログ（差分・失われる情報・復元点・planDigest）
+R DB-03, DB-14
+ADR ADR-044
+REF §9.1, §29.12
+S 危険または判断不能と判定されたmigrationについて、対象DB、差分、失われる情報、復元点、planDigestを初心者に分かる形で提示し、明示承認がなければ管理経路で適用しないダイアログを実装する。
++ 承認ダイアログ（対象DB、変更前後の構造、影響する行数の見積、復元点の有無、取消可否）
++ 承認は管理プレーンが発行する一回使用の承認トークン（planDigest・project・generationに束縛）で行い、Sandbox内の情報だけでは適用できないようにする。計画が変わった場合は再承認を要求
++ 拒否・後で決める・復元点から戻す導線
++ 承認・拒否の監査記録（秘密・レコード値を含めない）
+- 外部リソース作成・本番migrationの承認（別承認）
+F apps/studio-web/src/features/data/migrations/ApprovalDialog.tsx
+A 危険と判定されたmigration | Dataタブを開く | 承認ダイアログに対象DB・差分・失われる情報・復元点・planDigestが表示される
+A 承認せずに閉じる | 管理経路の適用状態を確認する | migrationは適用されていない
+A 承認後にschemaをさらに変更する | 適用を試みる | planDigest不一致として再承認を要求する
+TN 承認後に適用され履歴に反映される
+TE 復元点が作成できない場合に承認ボタンが無効となり理由を表示する
+TF 適用失敗時に復元導線を表示する
+TS 承認APIがCSRF・別project・旧世代のリクエストを拒否する
+A Sandbox内のプロセス（Claude Codeを含む） | UIの承認操作なしに、Sandbox内で得られる情報だけで管理された適用経路の実行を試みる | 管理経路では適用されない（Sandbox内の任意コードによるローカルDBの直接変更は設計上防げないため、drift検出とbackupで扱う。設計書§9.1）
+
+// ===== E29 ORM強制 =====
+## E29-07 | R0 | P0 | adr | database,framework | high | par human
+FROM E29-02
+T Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019）
+R DB-08, DB-09, DB-13
+D E09-03, E26-03
+ADR ADR-019
+REF §9.1.1
+S DB-08〜13の検査対象を確定するため、Drizzleの `sql` タグのうち式として正当に必要な用途（`set` や default の式等）の扱い、禁止するAPIの一覧、例外の管理方法、静的検査で検出できない範囲を決定する。
++ 禁止APIの一覧: D1 bindingの prepare／batch／exec 直接呼出、`db.run／all／get／values` への文字列SQL、`sql.raw`、`db.$client` 経由のbinding到達、`db.transaction`（D1で動作しない）
++ `sql` タグの扱い: 全面禁止（設計書§9.1.1の文言どおり）／式としての限定許容（許容形を列挙）の比較と決定
++ 例外の書式（承認済み限定ファイル、用途、理由、期限、テスト、レビュー証跡）
++ 検査の限界（任意コード経路は隔離・権限試験で扱う）の明文化
++ E09-03の実測（VideoQ Repositoryの書換えコスト）の反映
+- 検査器の実装（E29-02）
+> 要求DB-09の受入条件（sqlタグによる回避を負例fixtureで検出しCIが失敗する）は変更しない。許容形を設ける場合も「回避」と区別できる機械的基準を定義する
+NOTE 調査: `eslint-plugin-drizzle` のルールはdelete／updateのwhere強制の2つのみでDB-09には使えない。型情報つきカスタムルールの自作が必要。`sql` タグは `set` やdefaultの式で正規に必要な場面がある
+PRE `sql` タグの許容範囲に関する人間の決定
+F docs/adr/ADR-019.md
+A E09-03とE26-03の実測結果 | 選択肢を比較する | 禁止API一覧と `sql` タグの扱いの選択肢が、影響（書換え件数、検出可能性）つきで記録されている
+A 比較結果 | 人間が決定する | ADR-019がacceptedとなり、機械的に判定可能な許容形の定義・承認者・承認日が記録されている
+RV 決定がDB-09の受入条件を弱めていないか
+
+## E29-01 | R1 | P0 | feature | database,backend | medium | par
+D E10-02, E09-05
+T Drizzle標準Repositoryと永続化境界
+R DB-08, DB-10
+ADR ADR-019
+REF §9.1.1
+S CRUD・JOIN・集計・認証の永続化をDrizzle Query Builder／Relational Query APIで実装する標準Repositoryのパターンと、ORM型をDomainへ漏らさないmapperをstarterとfixtureに実装する。
++ 標準Repositoryパターン（Port実装、mapper、`db.batch` による複数文の原子更新）
++ CRUD・JOIN・集計のfixture実装とテスト
++ Drizzle schemaと永続化モデルをInfrastructure、Repository実装をPersistence Adapterに置く配置
++ composition rootはbinding注入のみで業務クエリを実行しないことの検査
+- 禁止API検査器（E29-02）
+F packages/starter/packages/adapters/persistence/
+F tests/fixtures/crud-booking/persistence/
+A CRUD・JOIN・集計のfixture | ローカルD1で統合テストを実行する | 全てDrizzle API経由で成功する
+A Domain／Applicationの型定義 | drizzle-orm由来の型の参照を検査する | 0件である
+A 複数文の更新の途中で失敗させる | batchを実行する | 全体が反映されない
+TN Repositoryの契約テストがインメモリ実装とDrizzle実装の両方で成功する
+TE 0件・大量件数・NULLを含む集計
+TF D1エラーが定義済みの永続化エラーへ変換される
+
+## E29-02 | R1 | P0 | feature | database,analyzer | high | par
+D E29-01, E16-01
+T 禁止SQL・直接driver・ORM境界違反の静的検査器
+R DB-09, DB-10
+ADR ADR-019
+REF §9.1.1
+S ADR-019の禁止API一覧に基づき、型情報つきの静的検査（ESLintカスタムルールと依存解析）で、生SQL・直接driver呼出・`sql` タグによる回避・Domain／Application／PresentationからのORM依存を検出し、alias・再export・別名import・computed access・ラッパー経由の代表的回避を負例として検査する。
++ 型情報つきカスタムルール: D1 bindingの prepare／batch／exec、`db.run／all／get／values`、`sql.raw`、`db.$client`、`db.transaction`、ADR-019で禁止とした `sql` タグ用法
++ レイヤー境界検査: Domain／Application／PresentationからのORM・DB bindingへの直接・間接依存（E16-01の規則評価を利用し、依存解析を二重実装しない。ESLintカスタムルールは呼出箇所の禁止API検出に限定する）
++ 回避パターンの負例fixture（alias、再export、別名import、computed access、ラッパー関数）と正例fixture
++ 解決不能な箇所を「未解決」として報告し合格扱いしない
+- Python側検査（E29-03）、例外管理（E29-04）
+> 単純な文字列検索で完全性を保証しない。検出できない経路は限界として文書化する
+F packages/eslint-plugin-kata/src/rules/
+F tests/fixtures/db-policy/
+A 禁止APIを直接呼ぶ負例fixture 8種 | 検査を実行する | 全てエラーとして検出されruleIdとソース位置が報告される
+A alias・再export・ラッパー経由の負例fixture | 検査を実行する | 検出される、または検出不能として限界一覧に記載されている
+A Drizzle Query Builderのみを使う正例fixture | 検査を実行する | エラー0件である
+A DomainからDrizzle schemaを型のみimportする負例 | 検査を実行する | 検出される
+TN starter全体で検査がエラー0件で完了する
+TE 生成済みmigration SQLとDrizzle内部実装は検査対象外として扱われる
+TF 型情報を取得できないファイルを未解決として報告する
+> ESLintカスタムルールは型情報（呼出対象の型がD1Database／Drizzle DBインスタンスか）で判定し、識別子名に依存しない。型が解決できない呼出は別ruleIdの「未解決」として報告する
+
+## E29-03 | R1 | P0 | feature | python,database | medium | par
+T PythonのDB非依存検査（禁止import・接続情報・binding）
+R DB-12
+D E11-01
+ADR ADR-009, ADR-019
+REF §6.1, §9.1.1
+S Pythonサービスのソースと依存をAST／import検査し、業務DBドライバ・ORM（sqlalchemy、alembic、sqlite3、psycopg、asyncpg等）の利用、DB接続情報の環境変数、DB bindingの付与を検出して拒否する。
++ Python ASTによる禁止importの検出（`import`、`from ... import`、`__import__`・importlibの文字列引数が静的な場合）
++ pyproject.toml／uv.lockの禁止依存検査
++ 起動設定・コンテナ定義にDB binding・接続情報が無いことの検査
++ 負例fixture（各禁止import、動的import）と正例
+- TS側の検査（E29-02）
+F packages/starter-python/scripts/check_db_free.py
+F tests/fixtures/python-db-policy/
+A sqlalchemy・sqlite3・psycopgをimportする負例 | 検査を実行する | それぞれ検出されファイルと行が報告される
+A 動的import（解決不能） | 検査を実行する | 未解決として報告され合格扱いにならない
+A テンプレートのPythonサービス | 検査を実行する | エラー0件である
+TN 標準ライブラリの計算用モジュールは許可される
+TE 一時ファイル・プロセス内キャッシュの利用は許可される
+TF 構文エラーのPythonファイルを未解析として報告する
+
+## E29-04 | R1 | P0 | feature | database | medium | par
+T SQL例外の明示管理とmigration境界
+R DB-13
+D E26-06, E29-02
+ADR ADR-019
+REF §9.1.1
+S 例外的に必要な生SQL（生成器非対応のDDL、データ移行、読み取り専用introspection等）を、承認済み限定ファイル・用途・理由・期限・テスト・レビュー証跡つきで管理し、未承認の例外と通常CRUDの例外化をCIで拒否する。
++ 例外レジストリ（ファイル、対象API、用途、理由、期限、テスト、承認者）の書式と検査
++ 生成済みmigration SQLとDrizzle内部を禁止対象外とする境界の定義
++ 期限切れ・レジストリ外・通常CRUDの例外をCIで拒否
++ 任意SQL実行APIを作らないことの検査
+F packages/starter/db-policy-exceptions.json
+F packages/eslint-plugin-kata/src/exceptions.ts
+A レジストリに登録された読み取り専用introspectionのSQL | 検査を実行する | 許可される
+A レジストリに無いファイルでの `sql.raw` | 検査を実行する | 拒否される
+A 期限切れの例外 | 検査を実行する | 拒否される
+A 通常のCRUDを例外として登録した変更 | レビュー規約とCIを確認する | 用途が許可カテゴリ外として拒否される
+TN 生成済みmigration SQLは検査対象外である
+TE 例外ファイル内でも対象API以外の禁止APIは拒否される
+TF レジストリの書式不正で失敗する
+
+## E29-05 | R1 | P0 | feature | database,infrastructure | medium | par
+T db:policy統一コマンドと生成プロジェクト・export先CIへの組込み
+R DB-11
+D E29-03, E29-04
+ADR ADR-019
+REF §9.1.1
+S TS側検査・Python側検査・例外検査を `npm run db:policy` に統合し、Studio管理APIのCI、生成テンプレートのCI、ローカル検査、export先CIで同一規約を適用する。
++ `db:policy` コマンド（JSON出力: ruleId、severity、sourcePath、sourceRange、status）
++ 生成プロジェクトに同梱するCI workflowへの組込み
++ Studioモノレポ（control-api）への同じ規約の適用
++ 検査ルールの版をlockfileで固定し、規則変更は信頼されたレビュー経路で行う旨の規約
+- 品質パネルでの表示（E29-08）
+F packages/starter/.github/workflows/ci.yml
+F packages/starter/scripts/db-policy.mjs
+A 禁止APIを含む変更 | 生成プロジェクトのCIと control-api のCIを実行する | 両方で同じruleIdの違反として失敗する
+A export先の別clone | `npm run db:policy` を実行する | Studioなしで同じ結果になる
+A 違反なしのプロジェクト | `npm run db:policy -- --json` を実行する | 違反0件のJSONが出力され終了コード0である
+TN starterで db:policy が成功する
+TE Pythonなし構成でPython検査が「対象なし」と報告される
+TF 検査器が異常終了した場合に成功扱いにせず失敗する
+
+## E29-08 | R2 | P0 | feature | frontend,database | low | par
+FROM E29-05
+T 品質パネルへのDB規約診断の表示
+R DB-11
+D E29-05, E21-01
+ADR ADR-019
+REF §9.1.1
+S `db:policy` の診断を品質パネルに表示し、違反のruleId・根拠コード位置・対象revisionを示してソースへ移動できるようにする。
++ 診断一覧（ruleId、メッセージ、ファイル・行、revision）とソース移動
++ 未実行・検査失敗・古いrevisionの結果の区別
+F apps/studio-web/src/features/quality/DbPolicy.tsx
+A 違反を含むプロジェクト | 品質パネルを開く | 違反がruleId・ファイル・行・revisionつきで表示され、クリックで該当行へ移動する
+A 検査が未実行の状態 | 品質パネルを開く | 未検証と表示され合格表示にならない
+TN 違反0件の場合に対象revisionつきで合格が表示される
+TE 編集後に結果が古くなった場合にstale表示となる
+TF 診断取得APIのエラー時に再試行導線を表示する
+
+## E29-06 | R2 | P0 | test | database,security | medium | par
+T ORM境界の独立レビューと回帰検証
+R DB-08, DB-09, DB-10, DB-11, DB-12, DB-13
+D E29-08, E11-03
+ADR ADR-019
+REF §9.1.1, §15
+S DB-08〜13について、実装者と別の担当が受入条件を検証し、証跡・残存する静的解析の限界・実行時隔離の検証結果を記録する。
++ 各要求の受入条件に対する証跡の照合
++ 回避パターンの追加探索（新たな負例の追加）
++ 静的解析で検出できない経路の一覧と、隔離・権限試験による補完状況
++ 指摘の修正と再検証
+F docs/evidence/E29-06.md
+A DB-08〜13の各受入条件 | 証跡と照合する | 各要求に対応する実行結果があり、未達は明記されている
+A レビュー担当が追加した回避パターン | 検査を実行する | 検出される、または限界一覧に追加されている
+A 未解決の指摘 | 重大度を確認する | Critical／Highが0件である
+TN 全負例fixtureが検出される
+TE 新しいDrizzle版で追加されたAPIの確認
+TF 検出されない回避パターンを限界として記録し成功扱いにしない

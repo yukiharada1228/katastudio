@@ -1,0 +1,68 @@
+{
+ "kata init": [
+  "E32-06"
+ ],
+ "kata inspect --json": [
+  "E32-08"
+ ],
+ "kata search --json": [
+  "E32-05"
+ ],
+ "kata list --json": [
+  "E32-05"
+ ],
+ "kata add auth": [
+  "E32-03",
+  "E32-14",
+  "E33-01"
+ ],
+ "kata add storage": [
+  "E32-03",
+  "E32-14",
+  "E33-02"
+ ],
+ "kata add python": [
+  "E32-03",
+  "E33-03"
+ ],
+ "kata add ai": [
+  "E33-05"
+ ],
+ "kata add billing": [
+  "E33-06"
+ ],
+ "kata add queue": [
+  "E33-07"
+ ],
+ "kata generate domain": [
+  "E35-02"
+ ],
+ "kata generate use-case": [
+  "E35-05"
+ ],
+ "kata generate repository": [
+  "E35-03"
+ ],
+ "kata generate router": [
+  "E35-06"
+ ],
+ "kata check --json": [
+  "E32-11",
+  "E36-02"
+ ],
+ "kata graph --json": [
+  "E36-02"
+ ],
+ "kata doctor --json": [
+  "E32-07"
+ ],
+ "kata add --dry-run": [
+  "E32-02"
+ ],
+ "kata diff / update / remove (P1)": [
+  "E34-04"
+ ],
+ "kata skills update（仮称、既存プロジェクトのSkills更新）": [
+  "E12-05"
+ ]
+}

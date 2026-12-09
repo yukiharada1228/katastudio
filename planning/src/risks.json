@@ -1,0 +1,411 @@
+[
+ {
+  "id": "RISK-001",
+  "severity": "critical",
+  "title": "Claude Code第三者ホスティングの規約適合を公式文書の解釈に依拠している（Anthropicの確認なし）",
+  "description": "2026-12-09、所有者がAnthropicへの照会を行わず公式文書に依拠して進めると決定（ADR-001）。ログインコードの端末中継・資格情報のホスト側ディスクへの一時保存が「仲介・保存」に当たると判断された場合は、提供を止めてADR-050へ切り替える。",
+  "mitigation_issues": [
+   "E01-01",
+   "E01-04",
+   "E40-06",
+   "E42-04"
+  ],
+  "milestones": [
+   "R0",
+   "R4"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-002",
+  "severity": "critical",
+  "title": "Claude資格情報を任意コードから保護できない可能性",
+  "description": "未改変CLIのツールを別環境で実行させる公式機能が無く、サンドボックス外の経路（Hooks、MCP等）が残る。",
+  "mitigation_issues": [
+   "E40-01",
+   "E40-06",
+   "E06-03",
+   "E07-01",
+   "E40-09",
+   "E07-04",
+   "E40-11"
+  ],
+  "milestones": [
+   "R0",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-003",
+  "severity": "critical",
+  "title": "egress原則denyとTLS非復号が両立しない可能性",
+  "description": "HTTPSの許可にプラットフォームのTLS終端が伴う。",
+  "mitigation_issues": [
+   "E40-02",
+   "E40-06",
+   "E07-02",
+   "E40-10"
+  ],
+  "milestones": [
+   "R0",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-004",
+  "severity": "high",
+  "title": "Sandbox SDK 1.xで自作範囲が大きくbeta依存がある",
+  "description": "preview中継・プロセス管理・idle判定・停止時保存を自作。public beta機能に依存。",
+  "mitigation_issues": [
+   "E02-01",
+   "E02-04",
+   "E02-05",
+   "E06-02",
+   "E06-04"
+  ],
+  "milestones": [
+   "R0",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-005",
+  "severity": "critical",
+  "title": "年齢条件によりイベント参加者へ提供できない可能性",
+  "description": "Claudeの利用は18歳以上。",
+  "mitigation_issues": [
+   "E01-01",
+   "E24-01",
+   "E01-06"
+  ],
+  "milestones": [
+   "R0",
+   "R4"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-006",
+  "severity": "medium",
+  "title": "MIT対象へ含めるコードに作者以外の寄与・非互換ライセンスの第三者資産が混入する",
+  "description": "ライセンス構成は2026-12-09に決定済み（Studio本体=PolyForm Noncommercial、生成アプリと依存ツール=MIT、VideoQ抽出部分は作者がMITで許諾）。残るリスクは、抽出対象に作者以外の寄与が含まれる場合と、MIT対象がPolyForm対象に依存する・非互換の第三者資産を含む場合。",
+  "mitigation_issues": [
+   "E01-02",
+   "E01-03",
+   "E09-01",
+   "E03-01",
+   "E32-13"
+  ],
+  "milestones": [
+   "R0",
+   "R1"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-007",
+  "severity": "high",
+  "title": "DB-09（sqlタグ禁止）とVideoQ実装・Drizzle通常利用の不適合",
+  "description": "D1 adapterにsqlタグ1,243箇所。書換えコストと許容範囲の決定が必要。",
+  "mitigation_issues": [
+   "E09-03",
+   "E29-07",
+   "E29-02"
+  ],
+  "milestones": [
+   "R0",
+   "R1"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-008",
+  "severity": "high",
+  "title": "Drizzle版選定（0.45系／1.0 RC）による生成物形式の差と再移行",
+  "description": "",
+  "mitigation_issues": [
+   "E26-03"
+  ],
+  "milestones": [
+   "R0",
+   "R1"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-009",
+  "severity": "critical",
+  "title": "D1のテーブル再構築でCASCADEによりデータを失う可能性",
+  "description": "",
+  "mitigation_issues": [
+   "E26-04",
+   "E27-01"
+  ],
+  "milestones": [
+   "R0",
+   "R1"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-010",
+  "severity": "high",
+  "title": "別siteのiframeでのIDE・Preview認証がブラウザにより成立しない可能性",
+  "description": "第三者Cookie制限。Partitioned Cookieの挙動差。",
+  "mitigation_issues": [
+   "E40-03",
+   "E05-G05",
+   "E19-04"
+  ],
+  "milestones": [
+   "R0",
+   "R3",
+   "R5"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-011",
+  "severity": "high",
+  "title": "同一コンテナ内でPreviewのコードからIDE・PTYへlocalhost到達できる",
+  "description": "ブラウザ／gateway経路の分離だけでは防げない。",
+  "mitigation_issues": [
+   "E02-03",
+   "E40-06",
+   "E07-01"
+  ],
+  "milestones": [
+   "R0",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-012",
+  "severity": "high",
+  "title": "Skill一覧予算の超過で全件が自動発見されない",
+  "description": "118件のdescriptionが既定予算を超える見込み。",
+  "mitigation_issues": [
+   "E12-02",
+   "E12-04"
+  ],
+  "milestones": [
+   "R0",
+   "R1"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-013",
+  "severity": "high",
+  "title": "TypeScript 7でCompiler APIが利用できずAnalyzerの基盤が不安定",
+  "description": "",
+  "mitigation_issues": [
+   "E13-03"
+  ],
+  "milestones": [
+   "R0"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-014",
+  "severity": "medium",
+  "title": "AstryxがBetaで破壊的変更が多い／CSSレイヤ順の誤りが無警告",
+  "description": "",
+  "mitigation_issues": [
+   "E39-01",
+   "E39-06",
+   "E39-08"
+  ],
+  "milestones": [
+   "R0",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-015",
+  "severity": "high",
+  "title": "Hooksの失敗・timeoutが既定で素通りし検証ループが強制されない",
+  "description": "",
+  "mitigation_issues": [
+   "E37-01",
+   "E37-03",
+   "E36-03"
+  ],
+  "milestones": [
+   "R0",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-016",
+  "severity": "high",
+  "title": "プラットフォームに費用のハード上限が無い",
+  "description": "",
+  "mitigation_issues": [
+   "E22-04",
+   "E22-01",
+   "E22-03"
+  ],
+  "milestones": [
+   "R2",
+   "R3",
+   "R5"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-017",
+  "severity": "medium",
+  "title": "Better AuthがGoogleトークンを保存し非保持構成が未検証",
+  "description": "",
+  "mitigation_issues": [
+   "E05-S01",
+   "E05-G01"
+  ],
+  "milestones": [
+   "R0",
+   "R3"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-018",
+  "severity": "high",
+  "title": "独立セキュリティレビューの担当確保",
+  "description": "実装に関与しないレビュー担当が必要。",
+  "mitigation_issues": [
+   "E23-02"
+  ],
+  "milestones": [
+   "R4"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-019",
+  "severity": "medium",
+  "title": "bin名kata・GitHub orgの先行利用",
+  "description": "",
+  "mitigation_issues": [
+   "E01-05"
+  ],
+  "milestones": [
+   "R0"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-020",
+  "severity": "medium",
+  "title": "保持期間の告知とバックアップ層の実消去時期の乖離",
+  "description": "",
+  "mitigation_issues": [
+   "E41-04",
+   "E01-06"
+  ],
+  "milestones": [
+   "R3"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-021",
+  "severity": "high",
+  "title": "実Google OAuthと30独立アカウントを自動E2Eの合否基準にできない",
+  "description": "人間の作業と読み替えの承認が必要。",
+  "mitigation_issues": [
+   "E05-G01",
+   "E31-04"
+  ],
+  "milestones": [
+   "R3"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-022",
+  "severity": "medium",
+  "title": "elkjsのライセンス（EPL-2.0 OR GPL-3.0-or-later）",
+  "description": "",
+  "mitigation_issues": [
+   "E01-02",
+   "E20-01"
+  ],
+  "milestones": [
+   "R0",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-023",
+  "severity": "critical",
+  "title": "Cloudflareの利用条件（beta条項・第三者コード実行）が未確認",
+  "description": "beta機能（Durable Objectのスケジューリング方式）は試験目的。利用者の悪用でアカウントが予告なく制限され得る（同じアカウントのVideoQにも影響）。コンテナでの任意コード実行が「サービスへのアクセスの販売」に当たるか不明（docs/legal/cloudflare-terms-ledger.md）。",
+  "mitigation_issues": [
+   "E01-07",
+   "E02-05",
+   "E03-03",
+   "E07-03",
+   "E44-02"
+  ],
+  "milestones": [
+   "R0",
+   "R4"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-024",
+  "severity": "high",
+  "title": "技術設計の詳細が未決定のADRに依存するIssueが多い",
+  "description": "独立レビューの指摘（ARCH-R09／DAG-R04）。ADRの決定Issueを祖先に持つIssueのみADRを拘束的に参照し、着手時に設計を具体化する運用とした。",
+  "mitigation_issues": [
+   "E03-02",
+   "E44-03"
+  ],
+  "milestones": [
+   "R0",
+   "R1"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-025",
+  "severity": "medium",
+  "title": "同一パッケージを並列に変更するIssueのmerge競合",
+  "description": "conflict groupごとの直列mergeで運用する。",
+  "mitigation_issues": [
+   "E03-02"
+  ],
+  "milestones": [
+   "R1",
+   "R2"
+  ],
+  "status": "open"
+ },
+ {
+  "id": "RISK-026",
+  "severity": "high",
+  "title": "起動p95 90秒・解析p95 2秒の目標が未実測",
+  "description": "",
+  "mitigation_issues": [
+   "E06-05",
+   "E13-03",
+   "E17-01"
+  ],
+  "milestones": [
+   "R0",
+   "R1",
+   "R2"
+  ],
+  "status": "open"
+ }
+]
