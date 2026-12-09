@@ -2137,6 +2137,14 @@
   "issue_id": "E12-01"
  },
  {
+  "id": "E12-01-AT04",
+  "given": "配布物",
+  "when": "NOTICE.mdの存在を確認する",
+  "then": "上流LICENSE（追記を含む）とともに通知文が同梱されている",
+  "status": "not_run",
+  "issue_id": "E12-01"
+ },
+ {
   "id": "E12-02-AT01",
   "given": "全件を配置したプロジェクト",
   "when": "Claude Codeを起動しSkill一覧を確認する",
@@ -2229,6 +2237,14 @@
   "given": "更新済みプロジェクト",
   "when": "前版への復元を実行する",
   "then": "manifestとファイルが前版と一致する",
+  "status": "not_run",
+  "issue_id": "E12-05"
+ },
+ {
+  "id": "E12-05-AT04",
+  "given": "references に字幕と20文字以上一致する箇所を含む上流の新しいSHA",
+  "when": "更新手順を実行する",
+  "then": "検査が終了コード1で一致箇所を報告し、人の確認記録が無い限り固定commitの更新が止まる",
   "status": "not_run",
   "issue_id": "E12-05"
  },

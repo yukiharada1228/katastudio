@@ -728,8 +728,9 @@
    "INIT-03"
   ],
   "related_adrs": [],
-  "human_approval": "DRAFT自己申告Skillの既定配置と予算対処方式",
+  "human_approval": "DRAFT自己申告Skillの既定配置と再配布条件は2026-12-09に所有者が承認（E01-08、docs/legal/skills-redistribution.md）。一覧予算への対処方式はE12-02の実測後に決定",
   "research_findings": [
+   "E01-08（2026-12-09）: references 191件と字幕の逐語一致検査で、20文字以上の一致は0件（最長16文字、題名・用語のみ）",
    "skills@454e0d9f。MIT＋第三者資料の追記。LICENSE同梱が必要"
   ],
   "decision_issue": "E01-08",

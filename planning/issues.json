@@ -6524,12 +6524,20 @@
     "when": "LICENSEの存在を確認する",
     "then": "上流LICENSEが同梱されている",
     "status": "not_run"
+   },
+   {
+    "id": "E12-01-AT04",
+    "given": "配布物",
+    "when": "NOTICE.mdの存在を確認する",
+    "then": "上流LICENSE（追記を含む）とともに通知文が同梱されている",
+    "status": "not_run"
    }
   ],
   "scope": [
    "固定commit SHAを入力に、全Skill（SKILL.mdと付属ファイル）をpackages/skills/upstream/へ配置する同期スクリプト",
    "manifest（skillId、files[{path, sha256}]、upstreamCommit、license、出典）の生成",
    "上流LICENSEの同梱と、元動画・字幕・local/raw等の非配布物の除外",
+   "通知文 NOTICE.md（docs/legal/skills-redistribution.md 第4節）の同梱",
    "上流checkoutに対する上流検証スクリプトの実行（適用可能な範囲）"
   ],
   "out_of_scope": [
@@ -6571,7 +6579,8 @@
   "acceptance": [
    "上流の全Skill IDがmanifestに含まれ、各ファイルのsha256が上流と一致する",
    "manifestと配置物がバイト単位で一致する",
-   "上流LICENSEが同梱されている"
+   "上流LICENSEが同梱されている",
+   "上流LICENSE（追記を含む）とともに通知文が同梱されている"
   ],
   "acceptance_requirement_ids": [
    "AG-03",
@@ -7173,10 +7182,18 @@
     "when": "前版への復元を実行する",
     "then": "manifestとファイルが前版と一致する",
     "status": "not_run"
+   },
+   {
+    "id": "E12-05-AT04",
+    "given": "references に字幕と20文字以上一致する箇所を含む上流の新しいSHA",
+    "when": "更新手順を実行する",
+    "then": "検査が終了コード1で一致箇所を報告し、人の確認記録が無い限り固定commitの更新が止まる",
+    "status": "not_run"
    }
   ],
   "scope": [
    "新旧SHA間のSkill追加・削除・変更の差分レポート",
+   "固定commitを上げる前に、referencesと字幕の逐語一致検査（scripts/legal/caption_overlap.py）を再実行し、20文字以上の一致が0件であること、または一致が報告された場合は人が内容を確認し、題名・専門用語以外の書き写しが無いことを確認する（docs/legal/skills-redistribution.md 第5節）。字幕は作者の手元にのみあるため、この検査は所有者が実行する",
    "更新時の検証手順（ライセンス変更、実行スクリプト追加、外部通信の有無）",
    "既存プロジェクトの更新コマンド（dry-run、ローカル改変の検出、衝突時は停止）と前版復元。生成アプリ側で動く更新コマンドは `kata` CLI（MIT対象、packages/cli）のサブコマンド（名称はE32-01のCLI契約に合わせて決める。仮称 `kata skills update`）として実装し、上流との差分検出（scripts/skills、Studio側のツール）には依存させない（LICENSING.mdの依存方向の規則）"
   ],
@@ -7215,7 +7232,8 @@
   "acceptance": [
    "追加・削除・変更されたSkill IDとファイルが列挙される",
    "衝突として停止し改変を上書きしない",
-   "manifestとファイルが前版と一致する"
+   "manifestとファイルが前版と一致する",
+   "検査が終了コード1で一致箇所を報告し、人の確認記録が無い限り固定commitの更新が止まる"
   ],
   "acceptance_requirement_ids": [
    "AG-04"
