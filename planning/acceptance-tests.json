@@ -5114,6 +5114,14 @@
   "issue_id": "E19-01"
  },
  {
+  "id": "E19-01-AT06",
+  "given": "Studioを起動して全画面を操作する",
+  "when": "Studioのプロセスの外部への通信を観測する",
+  "then": "localhost以外への送信が発生していない（テレメトリ・クラッシュ報告が無い）",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
   "id": "E19-04-AT01",
   "given": "2人のテストユーザーと各workspace",
   "when": "負例シナリオ一式を3ブラウザで実行する",
@@ -6118,6 +6126,14 @@
   "given": "開発画面の左ペイン",
   "when": "表示を確認する",
   "then": "AIと対話していることが常に分かる表示があり、タブ名・機能名に「Claude」「Claude Code」が含まれない",
+  "status": "not_run",
+  "issue_id": "E42-02"
+ },
+ {
+  "id": "E42-02-AT06",
+  "given": "導入時の説明と初回画面",
+  "when": "文言を確認する",
+  "then": "エージェントの操作の責任は利用者にあること（台帳 G-1）、Claude Codeへの入力の扱いはAnthropicの規約と利用者の設定によること（G-3）、Studioは外部へ送信しないことが記載されている",
   "status": "not_run",
   "issue_id": "E42-02"
  },
