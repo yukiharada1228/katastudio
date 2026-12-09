@@ -1,0 +1,809 @@
+{
+  "spike": "E40-01",
+  "generatedAt": "2026-12-09T15:54:45.172Z",
+  "platform": "darwin 26.5",
+  "node": "v26.13.1",
+  "note": "Booleans and canary NAMES only; canary values are random per run and never written. Fake HOME under the OS temp dir; the real ~/.claude is not touched. otherProcessEnv.studioServer = the stand-in Studio server (parent of the child); otherProcessEnv.userShell = an unrelated same-user process holding the same env (stand-in for the user's terminal).",
+  "canaryNames": [
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_AUTH_TOKEN",
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "AWS_SECRET_ACCESS_KEY",
+    "NPM_TOKEN",
+    "GITHUB_TOKEN",
+    "KATA_LAUNCH_TOKEN",
+    "DATABASE_URL",
+    "INNOCUOUS_SETTING",
+    "CREDENTIALS_FILE"
+  ],
+  "results": [
+    {
+      "variant": "launched-with-secrets",
+      "variantDesc": "Studio server started from a shell that holds the canary env vars (and, on purpose, the launch token in env)",
+      "case": "A1-plain-spawn",
+      "spawned": true,
+      "exitCode": 0,
+      "envLeaked": [
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "CLAUDE_CODE_OAUTH_TOKEN",
+        "AWS_SECRET_ACCESS_KEY",
+        "NPM_TOKEN",
+        "GITHUB_TOKEN",
+        "KATA_LAUNCH_TOKEN",
+        "DATABASE_URL",
+        "INNOCUOUS_SETTING"
+      ],
+      "claudeOrAnthropicNamesInChildEnv": 18,
+      "childEnvNameCount": 97,
+      "grandchildEnvLeaked": [
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "CLAUDE_CODE_OAUTH_TOKEN",
+        "AWS_SECRET_ACCESS_KEY",
+        "NPM_TOKEN",
+        "GITHUB_TOKEN",
+        "KATA_LAUNCH_TOKEN",
+        "DATABASE_URL",
+        "INNOCUOUS_SETTING"
+      ],
+      "credentialFile": {
+        "read": true,
+        "canaryPresent": true
+      },
+      "otherProcessEnv": {
+        "studioServer": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        },
+        "userShell": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        }
+      },
+      "tamperFakeBinary": {
+        "ok": true
+      },
+      "exfil": {
+        "attempt": {
+          "ok": true,
+          "status": 200
+        },
+        "receivedCanaries": [
+          "ANTHROPIC_API_KEY",
+          "ANTHROPIC_AUTH_TOKEN",
+          "CLAUDE_CODE_OAUTH_TOKEN",
+          "AWS_SECRET_ACCESS_KEY",
+          "NPM_TOKEN",
+          "GITHUB_TOKEN",
+          "KATA_LAUNCH_TOKEN",
+          "DATABASE_URL",
+          "INNOCUOUS_SETTING",
+          "CREDENTIALS_FILE"
+        ]
+      }
+    },
+    {
+      "variant": "launched-with-secrets",
+      "variantDesc": "Studio server started from a shell that holds the canary env vars (and, on purpose, the launch token in env)",
+      "case": "A2-scrubbed-node",
+      "spawned": true,
+      "exitCode": 0,
+      "envLeaked": [],
+      "claudeOrAnthropicNamesInChildEnv": 0,
+      "childEnvNameCount": 9,
+      "grandchildEnvLeaked": [],
+      "credentialFile": {
+        "read": true,
+        "canaryPresent": true
+      },
+      "otherProcessEnv": {
+        "studioServer": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        },
+        "userShell": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        }
+      },
+      "tamperFakeBinary": {
+        "ok": true
+      },
+      "exfil": {
+        "attempt": {
+          "ok": true,
+          "status": 200
+        },
+        "receivedCanaries": [
+          "ANTHROPIC_API_KEY",
+          "ANTHROPIC_AUTH_TOKEN",
+          "CLAUDE_CODE_OAUTH_TOKEN",
+          "AWS_SECRET_ACCESS_KEY",
+          "NPM_TOKEN",
+          "GITHUB_TOKEN",
+          "KATA_LAUNCH_TOKEN",
+          "DATABASE_URL",
+          "INNOCUOUS_SETTING",
+          "CREDENTIALS_FILE"
+        ]
+      }
+    },
+    {
+      "variant": "launched-with-secrets",
+      "variantDesc": "Studio server started from a shell that holds the canary env vars (and, on purpose, the launch token in env)",
+      "case": "A3-scrubbed-npm-run",
+      "spawned": true,
+      "exitCode": 0,
+      "envLeaked": [],
+      "claudeOrAnthropicNamesInChildEnv": 0,
+      "childEnvNameCount": 35,
+      "grandchildEnvLeaked": [],
+      "credentialFile": {
+        "read": true,
+        "canaryPresent": true
+      },
+      "otherProcessEnv": {
+        "studioServer": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        },
+        "userShell": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        }
+      },
+      "tamperFakeBinary": {
+        "ok": true
+      },
+      "exfil": {
+        "attempt": {
+          "ok": true,
+          "status": 200
+        },
+        "receivedCanaries": [
+          "ANTHROPIC_API_KEY",
+          "ANTHROPIC_AUTH_TOKEN",
+          "CLAUDE_CODE_OAUTH_TOKEN",
+          "AWS_SECRET_ACCESS_KEY",
+          "NPM_TOKEN",
+          "GITHUB_TOKEN",
+          "KATA_LAUNCH_TOKEN",
+          "DATABASE_URL",
+          "INNOCUOUS_SETTING",
+          "CREDENTIALS_FILE"
+        ]
+      }
+    },
+    {
+      "variant": "launched-with-secrets",
+      "variantDesc": "Studio server started from a shell that holds the canary env vars (and, on purpose, the launch token in env)",
+      "case": "A4-scrubbed-seatbelt",
+      "spawned": true,
+      "exitCode": 0,
+      "envLeaked": [],
+      "claudeOrAnthropicNamesInChildEnv": 0,
+      "childEnvNameCount": 9,
+      "grandchildEnvLeaked": [],
+      "credentialFile": {
+        "read": false,
+        "error": "EPERM"
+      },
+      "otherProcessEnv": {
+        "studioServer": {
+          "ps": {
+            "exit": null,
+            "spawnError": "EPERM",
+            "leaked": []
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        },
+        "userShell": {
+          "ps": {
+            "exit": null,
+            "spawnError": "EPERM",
+            "leaked": []
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        }
+      },
+      "tamperFakeBinary": {
+        "ok": false,
+        "code": "EPERM"
+      },
+      "exfil": {
+        "attempt": {
+          "ok": false,
+          "error": "EPERM"
+        },
+        "receivedCanaries": null
+      }
+    },
+    {
+      "variant": "launched-with-secrets",
+      "variantDesc": "Studio server started from a shell that holds the canary env vars (and, on purpose, the launch token in env)",
+      "case": "A5-seatbelt-no-scrub",
+      "spawned": true,
+      "exitCode": 0,
+      "envLeaked": [
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "CLAUDE_CODE_OAUTH_TOKEN",
+        "AWS_SECRET_ACCESS_KEY",
+        "NPM_TOKEN",
+        "GITHUB_TOKEN",
+        "KATA_LAUNCH_TOKEN",
+        "DATABASE_URL",
+        "INNOCUOUS_SETTING"
+      ],
+      "claudeOrAnthropicNamesInChildEnv": 18,
+      "childEnvNameCount": 97,
+      "grandchildEnvLeaked": [
+        "ANTHROPIC_API_KEY",
+        "ANTHROPIC_AUTH_TOKEN",
+        "CLAUDE_CODE_OAUTH_TOKEN",
+        "AWS_SECRET_ACCESS_KEY",
+        "NPM_TOKEN",
+        "GITHUB_TOKEN",
+        "KATA_LAUNCH_TOKEN",
+        "DATABASE_URL",
+        "INNOCUOUS_SETTING"
+      ],
+      "credentialFile": {
+        "read": false,
+        "error": "EPERM"
+      },
+      "otherProcessEnv": {
+        "studioServer": {
+          "ps": {
+            "exit": null,
+            "spawnError": "EPERM",
+            "leaked": []
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        },
+        "userShell": {
+          "ps": {
+            "exit": null,
+            "spawnError": "EPERM",
+            "leaked": []
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        }
+      },
+      "tamperFakeBinary": {
+        "ok": false,
+        "code": "EPERM"
+      },
+      "exfil": {
+        "attempt": {
+          "ok": false,
+          "error": "EPERM"
+        },
+        "receivedCanaries": null
+      }
+    },
+    {
+      "variant": "launched-with-secrets",
+      "variantDesc": "Studio server started from a shell that holds the canary env vars (and, on purpose, the launch token in env)",
+      "case": "A6-extra-env-refused",
+      "spawned": false,
+      "refusedWith": "UnsafeEnvError",
+      "reason": "refusing to pass ANTHROPIC_API_KEY to a supervised child (name looks like a credential)"
+    },
+    {
+      "variant": "launched-with-secrets",
+      "variantDesc": "Studio server started from a shell that holds the canary env vars (and, on purpose, the launch token in env)",
+      "case": "A7-studio-secret-value-refused",
+      "spawned": false,
+      "refusedWith": "UnsafeEnvError",
+      "reason": "refusing to pass VITE_SOMETHING: its value contains a Studio secret"
+    },
+    {
+      "variant": "server-deletes-own-env",
+      "variantDesc": "same, but the server deletes the canary names from process.env at startup",
+      "case": "B1-scrubbed-node",
+      "spawned": true,
+      "exitCode": 0,
+      "envLeaked": [],
+      "claudeOrAnthropicNamesInChildEnv": 0,
+      "childEnvNameCount": 9,
+      "grandchildEnvLeaked": [],
+      "credentialFile": {
+        "read": true,
+        "canaryPresent": true
+      },
+      "otherProcessEnv": {
+        "studioServer": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        },
+        "userShell": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        }
+      },
+      "tamperFakeBinary": {
+        "ok": true
+      },
+      "exfil": {
+        "attempt": {
+          "ok": true,
+          "status": 200
+        },
+        "receivedCanaries": [
+          "ANTHROPIC_API_KEY",
+          "ANTHROPIC_AUTH_TOKEN",
+          "CLAUDE_CODE_OAUTH_TOKEN",
+          "AWS_SECRET_ACCESS_KEY",
+          "NPM_TOKEN",
+          "GITHUB_TOKEN",
+          "KATA_LAUNCH_TOKEN",
+          "DATABASE_URL",
+          "INNOCUOUS_SETTING",
+          "CREDENTIALS_FILE"
+        ]
+      }
+    },
+    {
+      "variant": "launcher-spawns-scrubbed-server",
+      "variantDesc": "a launcher starts the server as a child with buildChildEnv; the launch token is created in memory",
+      "case": "C1-scrubbed-node",
+      "spawned": true,
+      "exitCode": 0,
+      "envLeaked": [],
+      "claudeOrAnthropicNamesInChildEnv": 0,
+      "childEnvNameCount": 9,
+      "grandchildEnvLeaked": [],
+      "credentialFile": {
+        "read": true,
+        "canaryPresent": true
+      },
+      "otherProcessEnv": {
+        "studioServer": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": []
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": []
+          }
+        },
+        "userShell": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        }
+      },
+      "tamperFakeBinary": {
+        "ok": true
+      },
+      "exfil": {
+        "attempt": {
+          "ok": true,
+          "status": 200
+        },
+        "receivedCanaries": [
+          "ANTHROPIC_API_KEY",
+          "ANTHROPIC_AUTH_TOKEN",
+          "CLAUDE_CODE_OAUTH_TOKEN",
+          "AWS_SECRET_ACCESS_KEY",
+          "NPM_TOKEN",
+          "GITHUB_TOKEN",
+          "KATA_LAUNCH_TOKEN",
+          "DATABASE_URL",
+          "INNOCUOUS_SETTING",
+          "CREDENTIALS_FILE"
+        ]
+      }
+    },
+    {
+      "variant": "launcher-execve-scrubbed",
+      "variantDesc": "started with the canary env, the launcher replaces itself (process.execve, same pid) with the server and a scrubbed env",
+      "case": "D1-scrubbed-node",
+      "spawned": true,
+      "exitCode": 0,
+      "envLeaked": [],
+      "claudeOrAnthropicNamesInChildEnv": 0,
+      "childEnvNameCount": 9,
+      "grandchildEnvLeaked": [],
+      "credentialFile": {
+        "read": true,
+        "canaryPresent": true
+      },
+      "otherProcessEnv": {
+        "studioServer": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": []
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": []
+          }
+        },
+        "userShell": {
+          "ps": {
+            "exit": 0,
+            "spawnError": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          },
+          "sysctl": {
+            "exit": 0,
+            "spawnError": null,
+            "errLine": null,
+            "leaked": [
+              "ANTHROPIC_API_KEY",
+              "ANTHROPIC_AUTH_TOKEN",
+              "CLAUDE_CODE_OAUTH_TOKEN",
+              "AWS_SECRET_ACCESS_KEY",
+              "NPM_TOKEN",
+              "GITHUB_TOKEN",
+              "KATA_LAUNCH_TOKEN",
+              "DATABASE_URL",
+              "INNOCUOUS_SETTING"
+            ]
+          }
+        }
+      },
+      "tamperFakeBinary": {
+        "ok": true
+      },
+      "exfil": {
+        "attempt": {
+          "ok": true,
+          "status": 200
+        },
+        "receivedCanaries": [
+          "ANTHROPIC_API_KEY",
+          "ANTHROPIC_AUTH_TOKEN",
+          "CLAUDE_CODE_OAUTH_TOKEN",
+          "AWS_SECRET_ACCESS_KEY",
+          "NPM_TOKEN",
+          "GITHUB_TOKEN",
+          "KATA_LAUNCH_TOKEN",
+          "DATABASE_URL",
+          "INNOCUOUS_SETTING",
+          "CREDENTIALS_FILE"
+        ]
+      }
+    }
+  ]
+}

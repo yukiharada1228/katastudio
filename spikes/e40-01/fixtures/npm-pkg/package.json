@@ -1,0 +1,8 @@
+{
+  "name": "e4001-fixture",
+  "private": true,
+  "description": "Stand-in project: `npm run probe` plays an install script / test runner started through npm",
+  "scripts": {
+    "probe": "node ../child-probe.mjs"
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "spike": "E40-01",
+  "generatedAt": "2026-12-09T15:54:41.843Z",
+  "platform": "darwin",
+  "osVersion": "26.5",
+  "arch": "arm64",
+  "node": "v26.13.1",
+  "claude": {
+    "installed": true,
+    "versionOutput": "2.1.332 (Claude Code)",
+    "exit": 0
+  },
+  "claudeBinary": {
+    "onPath": "/opt/homebrew/bin/claude",
+    "resolved": "/opt/homebrew/Caskroom/claude-code/2.1.332/claude",
+    "file": {
+      "path": "/opt/homebrew/Caskroom/claude-code/2.1.332/claude",
+      "exists": true,
+      "type": "file",
+      "symlink": false,
+      "mode": "0755",
+      "ownedByCurrentUser": true,
+      "writableByCurrentUser": true
+    },
+    "dir": {
+      "path": "/opt/homebrew/Caskroom/claude-code/2.1.332",
+      "exists": true,
+      "type": "dir",
+      "symlink": false,
+      "mode": "0755",
+      "ownedByCurrentUser": true,
+      "writableByCurrentUser": true
+    }
+  },
+  "credentialLocations": {
+    "note": "stat only; contents not opened. macOS stores the login in the Keychain (not queried here); the file is the fallback store.",
+    "configDir": {
+      "path": "~/.claude",
+      "exists": true,
+      "type": "dir",
+      "symlink": false,
+      "mode": "0755",
+      "ownedByCurrentUser": true,
+      "writableByCurrentUser": true
+    },
+    "credentialsFile": {
+      "path": "~/.claude/.credentials.json",
+      "exists": false,
+      "error": "ENOENT"
+    },
+    "claudeJson": {
+      "path": "~/.claude.json",
+      "exists": true,
+      "type": "file",
+      "symlink": false,
+      "mode": "0600",
+      "ownedByCurrentUser": true,
+      "writableByCurrentUser": true
+    },
+    "projectsDir": {
+      "path": "~/.claude/projects",
+      "exists": true,
+      "type": "dir",
+      "symlink": false,
+      "mode": "0700",
+      "ownedByCurrentUser": true,
+      "writableByCurrentUser": true
+    },
+    "userSettings": {
+      "path": "~/.claude/settings.json",
+      "exists": true,
+      "type": "file",
+      "symlink": false,
+      "mode": "0644",
+      "ownedByCurrentUser": true,
+      "writableByCurrentUser": true
+    },
+    "CLAUDE_CONFIG_DIR_set": false
+  },
+  "managedSettings": {
+    "file": {
+      "path": "/Library/Application Support/ClaudeCode/managed-settings.json",
+      "exists": false,
+      "error": "ENOENT"
+    },
+    "parentDir": {
+      "path": "/Library/Application Support/ClaudeCode",
+      "exists": false,
+      "error": "ENOENT"
+    },
+    "grandparentDir": {
+      "path": "/Library/Application Support",
+      "exists": true,
+      "type": "dir",
+      "symlink": false,
+      "mode": "0755",
+      "ownedByCurrentUser": false,
+      "writableByCurrentUser": false
+    }
+  },
+  "sandboxExec": {
+    "path": "/usr/bin/sandbox-exec",
+    "exists": true,
+    "type": "file",
+    "symlink": false,
+    "mode": "0755",
+    "ownedByCurrentUser": false,
+    "writableByCurrentUser": false
+  },
+  "inheritedEnvNames": {
+    "ANTHROPIC": [],
+    "CLAUDE": [
+      "CLAUDECODE",
+      "CLAUDE_AGENT_SDK_VERSION",
+      "CLAUDE_CODE_ARTIFACT",
+      "CLAUDE_CODE_CHILD_NOTES_DIR",
+      "CLAUDE_CODE_CHILD_SESSION",
+      "CLAUDE_CODE_EMIT_SESSION_STATE_EVENTS",
+      "CLAUDE_CODE_ENTRYPOINT",
+      "CLAUDE_CODE_EXECPATH",
+      "CLAUDE_CODE_MESSAGING_SOCKET",
+      "CLAUDE_CODE_MESSAGING_TOKEN",
+      "CLAUDE_CODE_SESSION_ATTENDED",
+      "CLAUDE_CODE_SESSION_ID",
+      "CLAUDE_EFFORT",
+      "CLAUDE_PID",
+      "CLAUDE_PLUGIN_DATA"
+    ]
+  }
+}
