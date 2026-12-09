@@ -4,7 +4,7 @@
 // own secret scan does not see them.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { appendFileSync, chmodSync, cpSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -209,6 +209,32 @@ describe('skills verify: security cases', () => {
     expect(codes(run(fx, '--json'))).toContain('SYMLINK');
   });
 
+  it('checks node_modules and .git directories below the package root (only the top-level ones are skipped)', () => {
+    const fx = copy(FIXTURE);
+    const fake = ['AKIA', 'Z'.repeat(16)].join(''); // built at runtime: not a real key, not in the repository
+    const nm = join(fx, 'upstream/skills/alpha-check/node_modules');
+    mkdirSync(nm);
+    writeFileSync(join(nm, 'run.sh'), `#!/bin/sh\nkey=${fake}\n`);
+    chmodSync(join(nm, 'run.sh'), 0o755);
+    const git = join(fx, 'upstream/skills/alpha-check/.git');
+    mkdirSync(git);
+    symlinkSync(join(fx, 'manifest.json'), join(git, 'x'));
+    const r = run(fx, '--json');
+    expect(r.status).toBe(1);
+    expect(r.json!.errors).toEqual(expect.arrayContaining([
+      expect.objectContaining({ code: 'FILE_UNEXPECTED', path: 'upstream/skills/alpha-check/node_modules/run.sh' }),
+      expect.objectContaining({ code: 'SYMLINK', path: 'upstream/skills/alpha-check/.git/x' }),
+    ]));
+    expect(r.stdout + r.stderr).not.toContain(fake);
+
+    const top = copy(FIXTURE); // top-level node_modules / .git of the package are not part of the distribution
+    mkdirSync(join(top, 'node_modules'));
+    writeFileSync(join(top, 'node_modules/x.js'), 'x');
+    mkdirSync(join(top, '.git'));
+    writeFileSync(join(top, '.git/HEAD'), 'ref: refs/heads/main\n');
+    expect(run(top).status).toBe(0);
+  });
+
   it('fails on path traversal in the manifest and in SKILL.md links', () => {
     const fx = copy(FIXTURE);
     const m = readManifest(fx);
@@ -225,6 +251,21 @@ describe('skills verify: security cases', () => {
     const fx = copy(FIXTURE);
     chmodSync(join(fx, 'upstream/skills/beta-minimal/SKILL.md'), 0o755);
     expect(codes(run(fx, '--json'))).toEqual(['EXECUTABLE']);
+  });
+
+  it('runs its checks when started through a symlinked bin path, and does nothing when imported', () => {
+    const d = mkdtempSync(join(tmpdir(), 'kata-skills-verify-bin-'));
+    const link = join(d, 'kata-skills-verify');
+    symlinkSync(BIN, link);
+    const fx = copy(FIXTURE);
+    rmSync(join(fx, 'upstream/skills/beta-minimal'), { recursive: true });
+    const viaLink = spawnSync(process.execPath, [link, '--dir', fx], { encoding: 'utf8' });
+    expect(viaLink.status).toBe(1);
+    expect(viaLink.stderr).toContain('[SKILL_MISSING]');
+    const imported = spawnSync(process.execPath, ['--input-type=module', '-e', `await import(${JSON.stringify(new URL(`file://${BIN}`).href)}); console.log('imported');`], { encoding: 'utf8' });
+    expect(imported.status).toBe(0);
+    expect(imported.stdout).toBe('imported\n');
+    expect(imported.stderr).toBe('');
   });
 
   it('imports only Node built-ins (MIT bin/ must not depend on scripts/ or any package)', () => {

@@ -15,7 +15,7 @@
 //   - no file contains something that looks like a credential
 // Exit status: 0 ok, 1 verification failed, 2 usage error.
 import { createHash } from 'node:crypto';
-import { existsSync, lstatSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { dirname, join, posix } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -38,7 +38,8 @@ const SECRET_RULES = [
   { name: 'npm token', re: /\bnpm_[A-Za-z0-9]{36}\b/ },
   { name: 'Stripe secret key', re: /\b[rs]k_live_[A-Za-z0-9]{20,}/ },
 ];
-// directories of the package that are not part of the distribution and are not walked
+// directories at the top level of the package that are not part of the distribution and are not walked; the same
+// names deeper in the tree (e.g. upstream/skills/x/node_modules) are walked and checked like any other directory
 const SKIP_DIRS = new Set(['node_modules', '.git']);
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -110,7 +111,7 @@ function walk(root, rel, add, files) {
     const r = rel ? `${rel}/${ent.name}` : ent.name;
     if (ent.isSymbolicLink()) add('SYMLINK', `${r}: symbolic links are not allowed`, { path: r });
     else if (ent.isDirectory()) {
-      if (!SKIP_DIRS.has(ent.name)) walk(root, r, add, files);
+      if (rel !== '' || !SKIP_DIRS.has(ent.name)) walk(root, r, add, files);
     } else if (ent.isFile()) files.push(r);
     else add('SPECIAL_FILE', `${r}: not a regular file`, { path: r });
   }
@@ -294,4 +295,17 @@ function main(argv) {
   return r.ok ? 0 : 1;
 }
 
-if (import.meta.main) process.exitCode = main(process.argv.slice(2));
+/**
+ * True when this file is the process entry point. Does not use import.meta.main (only on newer Node versions, and
+ * undefined elsewhere, which would silently skip every check); compares real paths so npm bin symlinks also count.
+ */
+function isEntryPoint() {
+  if (!process.argv[1]) return false;
+  try {
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isEntryPoint()) process.exitCode = main(process.argv.slice(2));
