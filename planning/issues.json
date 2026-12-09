@@ -2651,7 +2651,8 @@
    "FE-05-AT",
    "QA-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#302",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -2669,7 +2670,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -2677,7 +2678,6 @@
    "area:security",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -21721,7 +21721,8 @@
    "2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する",
    "2026-12-09（脅威モデル T-26）: Studio用のポート範囲を予約し、Studioが起動するdevサーバ・Previewにはその範囲を割り当てない（ポート台帳で強制する）",
    "2026-12-09（E40-03）: ポート範囲の予約はOSが強制しないため、Service Worker対策としては不十分（起動URLの横取りはE19-01の起動ごとの新しいoriginで防ぐ）。PreviewのdevサーバはPの127.0.0.1と::1の両方を確保する（片方だけだと他のプロセスがもう片方を取り、ブラウザのlocalhostがそちらへつながる。P-01）。Previewを `127.0.0.1:P` で開かない。devサーバの停止を検知したらPreviewの表示を止め、再表示の前にlistenしているPIDが自分の子孫であることを確認する（lsof等。TOCTOUが残る軽減策）。同じポートを使う別のプロジェクトにはPreviewのSW・localStorageが残る（S-01）ため、プロジェクトごとにポートを分けるか、切り替え時に利用者へ知らせる",
-   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: ネイティブのWindowsではStudioを起動せず、WSL2の利用を案内する"
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: ネイティブのWindowsではStudioを起動せず、WSL2の利用を案内する",
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: supervisorが起動する子プロセス（devサーバ・テストランナー・解析・install）は許可リスト方式の環境で起動する（spikes/e40-01/lib/scrubbed-spawn.mjs の方式: `PATH`・`HOME` 等の許可した名前だけを渡し、`extraEnv` の資格情報らしい名前とStudioの秘密を含む値は起動前に拒否し、`shell: true` を使わない）。対照の通常のspawn（A1）では9個のcanaryが子・孫に渡り、許可リスト方式（A2・A3）では0個だった。この負例と対照を回帰試験にする。Studioの端末（PTY）は利用者のシェルとして利用者の環境を継承する（除くと利用者のClaude Codeの認証方式を制限し得る）"
   ],
   "title": "ローカルのプロセス管理（devサーバ・ポート台帳・readiness・端末セッション）",
   "summary": "Sandbox内でdevサーバ（Vite／Hono／任意のFastAPI）、code-server、端末セッションを起動・監視するsupervisorを実装し、サービス種別ごとのポート台帳とreadinessを管理側へ返す。",
@@ -21899,7 +21900,8 @@
   "research_notes": [
    "公式条件は組み込み認証方式を remove／disable／restrict しないこと。認証方式を限定する設定は使用しない",
    "2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める",
-   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 対応OSはmacOS・Linux・WSL2。推奨設定でサンドボックスを有効にし、`sandbox.failIfUnavailable` を有効にする（サンドボックスが使えない環境では、サンドボックスなしで実行せず止める）"
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 対応OSはmacOS・Linux・WSL2。推奨設定でサンドボックスを有効にし、`sandbox.failIfUnavailable` を有効にする（サンドボックスが使えない環境では、サンドボックスなしで実行せず止める）",
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: ローカル版の推奨設定は managed settings ではなく生成プロジェクトの `.claude/settings.json`（credential-boundary-evidence.md §3: `sandbox.enabled`・`failIfUnavailable`・`allowUnsandboxedCommands: false`・`credentials` のdeny・`permissions.blockReadsOutsideWorkingDirectories`・`Read` のdeny）。認証方式を制限するキー（`forceLoginMethod`・`forceLoginOrgUUID`・`allowedProviders`・`apiKeyHelper`・`env` での資格情報）を入れないことをCIで検査する（spikes/e40-01/probes/static-scan.mjs の規則を移す案）。`blockReadsOutsideWorkingDirectories` 下では `~/.npmrc` の設定がエラーなしに無視され、`~/.gitconfig` が読めないと git が fatal になる（自作Seatbeltでの機構の実測 N-04・N-06〜N-08。Claude Codeは `~/.gitconfig` を読めるように戻すと文書にある）ため、TN（通常の編集・コマンド実行）の試験に npm の私設registry・認証設定を使う場合と git commit を含める。認証済みセッションでの実測（M-1）は所有者の手動確認"
   ],
   "title": "Claude Codeのプロジェクト設定ベースライン（認証方式を制限しない）",
   "summary": "ADR-033で決定した保護構成（公式Bashサンドボックス、資格情報のread拒否、権限スキップ無効、managed Hooksのみ許可等）をmanaged settingsとしてイメージに配置し、Claudeの設定・資格情報ディレクトリを揮発領域に置いてsnapshot・バックアップ対象から除外する。",
@@ -23062,7 +23064,9 @@
   "design_refs": [
    "§12"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: Gitチェックポイントに作業フォルダ内の秘密（`.env*`、子プロセスが書いた資格情報の写し等）が入り得る。チェックポイントの対象から除外する規則を設計する（行列のE列、未確認）"
+  ],
   "title": "Gitチェックポイントと変更前ソースの復元",
   "summary": "ソースrevisionとテスト結果を関連付けたチェックポイントを作成し、変更前のソースを復元できるようにする。復元は開発プロセス停止・世代更新・hash検証・再起動の手順で行い、DB復元とは別操作とする。",
   "adr_related": [],
@@ -23232,7 +23236,9 @@
   "design_refs": [
    "§29.5, §12.1"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: Claude CodeのBashツール・子プロセスが作業フォルダに書いた秘密（読めた資格情報の写し等）はbackupに入り得る。保存対象から `.env*` 等を除外する規則と、除外した旨の表示を設計する（行列のE列、未確認）"
+  ],
   "title": "モジュール別保存manifestと整合backup（source・Git・DB・ローカルR2・成果物）",
   "summary": "各公式モジュールがmanifestで宣言した保存対象に基づき、ソース・Git・lock・migration・ローカルD1・ローカルR2オブジェクト・許可成果物を、同一の保存manifestで整合して保存する。",
   "adr_related": [],
@@ -25141,7 +25147,8 @@
   ],
   "research_notes": [
    "2026-12-09（E40-03、docs/spikes/E40-03.md）: セッションはAuthorizationヘッダで、WebSocketでは `Sec-WebSocket-Protocol: kata.v1, kata.session.<session>` で送る（4ブラウザで成立）。`file://` の起動ファイルからの遷移は `Sec-Fetch-Site: cross-site` になるため、トップページのGETだけは許し、APIは許さない。負例の自動化には `spikes/e40-03/run.mjs` のケースと対照を移植する",
-   "2026-12-09（E40-03）: 起動ごとの `k<乱数>.localhost` はPreview `localhost:P` と同じsiteになる見込み（推測）。この方式に切り替えた上で、E40-03の負例（X-01〜X-08、T-01〜T-05、N-01〜N-03、E-01、S-02b、S-03）を4ブラウザで再実行する。採れない場合は `127.0.0.1` のまま、Studioのポートを一時ポート範囲から毎回選び、SWのスクリプト取得に削除用のSWと `Clear-Site-Data` を返し（2回目以降だけに効く。Firefoxでは効かなかった）、1回目の横取りが残ることを利用者に承認してもらう"
+   "2026-12-09（E40-03）: 起動ごとの `k<乱数>.localhost` はPreview `localhost:P` と同じsiteになる見込み（推測）。この方式に切り替えた上で、E40-03の負例（X-01〜X-08、T-01〜T-05、N-01〜N-03、E-01、S-02b、S-03）を4ブラウザで再実行する。採れない場合は `127.0.0.1` のまま、Studioのポートを一時ポート範囲から毎回選び、SWのスクリプト取得に削除用のSWと `Clear-Site-Data` を返し（2回目以降だけに効く。Firefoxでは効かなかった）、1回目の横取りが残ることを利用者に承認してもらう",
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: 起動トークン・セッションを環境変数・コマンド引数に置かない。macOSでは同じユーザーのプロセスが sysctl `KERN_PROCARGS2` で他プロセスの起動時の環境変数を読め（自作Seatbelt内からも読めた）、Studioのサーバの環境変数に置いたトークンは子から読めた（A1〜B1）。起動後に `process.env` から消しても読める（B1）。トークンをメモリだけに持つ構成（C1・D1）では、子はトークンを得られなかった"
   ],
   "title": "ローカルサーバの防御（127.0.0.1限定・起動トークン・Host／Origin検査）",
   "summary": "Studioのローカルサーバ（API・端末〔PTY〕・Previewの案内）を、利用者のPC上の他のプロセスや、ブラウザで開いた他サイトから使われないよう防御する。端末を提供するIssue（E06-02、E19-02、E19-03）より前に完了させる（2026-12-09、ADR-050によりローカル実行版として本文を改訂）。",
@@ -26240,7 +26247,8 @@
   ],
   "research_notes": [
    "2026-12-09（脅威モデル T-21、T-10）: 依存のinstall時のinstall scriptの扱い（`--ignore-scripts` の既定と例外）を定める。他人から受け取ったプロジェクトを初めて開く場合に、そのコード（devサーバ・検査・テスト・Claude Codeのプロジェクト設定）を実行する前の確認を設ける",
-   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 初期化したプロジェクトをStudioの管理DBへ登録する。登録の無いフォルダに対しては、devサーバ・検査・テストを起動しない"
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 初期化したプロジェクトをStudioの管理DBへ登録する。登録の無いフォルダに対しては、devサーバ・検査・テストを起動しない",
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: install scriptはStudio経由でも利用者の全権限で動き、同じユーザーの資格情報ファイル（Linux・WSL2）と他プロセスの環境変数を読める（A3、`npm run` 経由で実測）。環境変数は許可リスト方式で渡さないが（A3で0個）、ファイルと他プロセスは防げないため、`--ignore-scripts` の既定を維持する"
   ],
   "title": "ローカルの初期化状態機械と冪等な準備",
   "summary": "project.createからreadyまでの準備段階（allocated→template_ready→dependencies_ready→db_ready→skills_ready→git_ready→services_ready→ready）を記録する初期化状態機械を実装し、再送で別projectを作らず、失敗時は安全な段階から再試行する。",
@@ -29180,7 +29188,8 @@
    "AN-01-AT",
    "AN-07-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#303",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -29198,14 +29207,13 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:analyzer",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -29353,7 +29361,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -29361,7 +29369,7 @@
    "area:infrastructure",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -30399,7 +30407,8 @@
    "§10"
   ],
   "research_notes": [
-   "E13-03の結果（ADR-052、docs/spikes/E13-03.md §7）: TS6はin-processで約320〜360MiBのRSSを使い、104ファイルで約0.6〜1.0秒（大半がProgram作成）。ファイル数・時間・メモリの上限と、Programの再利用（watch）をここで設計する。合成サンプル以外（実際の生成アプリ、Windows・x64）の計測もここで行う"
+   "E13-03の結果（ADR-052、docs/spikes/E13-03.md §7）: TS6はin-processで約320〜360MiBのRSSを使い、104ファイルで約0.6〜1.0秒（大半がProgram作成）。ファイル数・時間・メモリの上限と、Programの再利用（watch）をここで設計する。合成サンプル以外（実際の生成アプリ、Windows・x64）の計測もここで行う",
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: 解析プロセスを子プロセスとして起動する場合は、E06-02の許可リスト方式の環境で起動する"
   ],
   "title": "Analyzer orchestration（watch・debounce・revision競合・上限・読み取り専用実行）",
   "summary": "Sandbox内でファイル変更を監視し、debounce後の安定したファイル集合に対して解析を実行するorchestratorを実装する。解析中に新revisionが生じた場合は古い結果での上書きを拒否し、時間・ファイル数・深さ・メモリの上限を設ける。",
@@ -31917,7 +31926,9 @@
   "design_refs": [
    "§3, §12"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: Studioが起動する子プロセスは同じユーザーの資格情報ファイルと他プロセスの環境変数を読める（A2・A3）ため、devサーバ・検査の出力に秘密が出る経路がある。表示・保存するログのredactionはこの前提で設計する"
+  ],
   "title": "ログ・プロセス状態パネルと秘密のredaction",
   "summary": "下部パネルに開発サーバ・検査のログとSandbox状態（稼働、残り時間、資源）を表示する。表示・保存するログから秘密を除去し、端末内容を運用ログへ送らない。",
   "adr_related": [
@@ -32256,7 +32267,8 @@
    "§29.12"
   ],
   "research_notes": [
-   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 導入手順と初回画面で次を開示する: 同じPCで動くプログラムはClaudeの資格情報ファイルを読み得ること（Studioは読まない）、プロンプトインジェクションの危険とClaude Codeの承認の仕組み、サンドボックスの推奨、Studioで作成したプロジェクトだけを開けること、プロジェクトを信頼済みの親フォルダの下に置かないこと、対応OS"
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 導入手順と初回画面で次を開示する: 同じPCで動くプログラムはClaudeの資格情報ファイルを読み得ること（Studioは読まない）、プロンプトインジェクションの危険とClaude Codeの承認の仕組み、サンドボックスの推奨、Studioで作成したプロジェクトだけを開けること、プロジェクトを信頼済みの親フォルダの下に置かないこと、対応OS",
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: 開示に次を加える: Hooks・MCPサーバ・statusLine・`!` シェルモード・端末・Studioが起動するdevサーバ・テスト・install scriptはサンドボックスの外で利用者の全権限で動くこと、同じユーザーのプログラムは他のプログラムの起動時の環境変数を読めること、Homebrew等で利用者が書ける場所に入れたClaude Codeのバイナリは同じユーザーのプログラムが書き換え得ること（docs/spikes/E40-01.md §11 R-1〜R-3）"
   ],
   "title": "初心者向け導入・権限・復旧の案内UI（Claude Codeの公式導入・ログイン手順ガイド）",
   "summary": "初回体験の各所に、Google／Claudeの認証の違い、Claude利用契約と年齢条件、Studio料金との違い、権限要求の内容、拒否・再試行・復旧の案内を配置する。埋め込みのClaude Code（TUI）は改変せず、周囲の補助UIと固定文言で案内する。",
@@ -35428,7 +35440,9 @@
   "design_refs": [
    "§9"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: `kata check` のjobはE06-02の許可リスト方式の環境で起動する（Studioの環境変数・起動トークンを渡さない）"
+  ],
   "title": "checks.list／run API（ローカルでの kata check 実行job）",
   "summary": "管理APIの checks.run（Sandbox内で `kata check --json` を実行するjob）と checks.list を実装し、結果を対象revisionつきで保存・取得できるようにする。結果はローカル検査結果として扱い、管理された検証結果（E36-03）と区別する。",
   "adr_related": [
@@ -35586,7 +35600,9 @@
   "design_refs": [
    "§3, §9, §29.12"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: Claude Codeの認証状態を資格情報を読まずに知る公式手段は `claude auth status` だが、Studioが実行するとClaude Codeを起動することになるため自動では実行しない。UIの認証案内を常設し、確認したい利用者が端末で自分で `claude auth status --text` を打つ案内にとどめる"
+  ],
   "title": "エラーカタログ（上限・quota・非対応ブラウザ等の固定文言と復旧操作）",
   "summary": "管理APIのエラーコードと状態（利用上限、同時稼働上限、quota到達、停止予告、非対応ブラウザ、認証切れ等）ごとに、初心者向けの固定文言と復旧操作を定義するカタログを実装し、未対応のコードをCIで検出する。",
   "adr_related": [],

@@ -19,7 +19,7 @@
 | [ADR-011](ADR-011.md) | code-server配布・拡張機能の条件 | deferred | E02-05, E02-02, E06-01 | ED-01 |
 | [ADR-012](ADR-012.md) | 未成年者とイベント試用 | deferred | E01-09, E24-01, E01-06 | LEG-01 |
 | [ADR-013](ADR-013.md) | デプロイと資格情報 | proposed | E25-01 | DP-01, DB-05 |
-| [ADR-014](ADR-014.md) | グラフrevisionとID | proposed | E13-01 | AN-01 |
+| [ADR-014](ADR-014.md) | グラフrevisionとID | accepted | E13-01 | AN-01 |
 | [ADR-015](ADR-015.md) | 権限スキップ採否 | proposed | E06-03 | SEC-01 |
 | [ADR-016](ADR-016.md) | Drizzle／Wranglerの固定版・生成物配置・適用履歴 | accepted | E26-03 | DB-01, DB-02, DB-06 |
 | [ADR-017](ADR-017.md) | DBバックアップ・復元・本番expand／contract | accepted | E26-05, E27-02 | DB-03, DB-04 |
@@ -47,13 +47,13 @@
 | [ADR-039](ADR-039.md) | 計画schema | proposed | E44-01 | PLAN-01 |
 | [ADR-040](ADR-040.md) | inspectと競合復旧 | proposed | E32-12, E32-08, E32-09 | CLI-01 |
 | [ADR-041](ADR-041.md) | ドメイン単位構成 | proposed | E10-01 | ARC-05 |
-| [ADR-042](ADR-042.md) | evidence graph | proposed | E13-01, E16-03 | AN-08, AN-09 |
+| [ADR-042](ADR-042.md) | evidence graph | accepted | E13-01, E16-03 | AN-08, AN-09 |
 | [ADR-043](ADR-043.md) | UI責務分離 | proposed | E39-01, E39-02 | DS-05 |
 | [ADR-044](ADR-044.md) | onboarding／承認 | proposed | E42-03, E42-02, E28-02 | UX-06, DB-14 |
 | [ADR-045](ADR-045.md) | 期限付き共有 | deferred | E43-01 | SHARE-01 |
 | [ADR-046](ADR-046.md) | quota／retention | deferred | E01-09, E41-04 | OPS-03, OPS-04 |
 | [ADR-047](ADR-047.md) | Python時間境界 | proposed | E11-03 | PY-01 |
-| [ADR-048](ADR-048.md) | 依存更新 | proposed | E03-04, E38-07 | FE-05 |
+| [ADR-048](ADR-048.md) | 依存更新 | accepted | E03-04, E38-07 | FE-05 |
 | [ADR-049](ADR-049.md) | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）とVideoQ由来コードの許諾 | accepted | E01-03 | LEG-01, ST-01 |
 | [ADR-050](ADR-050.md) | ローカル実行を本線とする提供形態 | accepted | E44-07, E01-04, E40-06 | AG-02, SEC-01 |
 | [ADR-051](ADR-051.md) | 配布識別子の衝突対応 | proposed | E01-05 | LEG-01 |
