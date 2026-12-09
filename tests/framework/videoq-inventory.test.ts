@@ -96,8 +96,15 @@ describe('VideoQ inventory (E09-01)', () => {
       'apps/api/src/features/mcp/x.ts', 'apps/api/src/tools/x.ts', 'apps/web/src/components/ui/x.tsx', 'apps/web/src/lib/digital-agency/cn.ts',
       'apps/web/src/styles/digital-agency.css', 'apps/web/components.json', 'apps/web/NOTICE', 'apps/web/THIRD_PARTY_LICENSES.md',
       'apps/web/scripts/sync-digital-agency-ui.mjs', 'apps/worker/x.py', 'apps/inference/whisper/x.py', 'whisper.cpp', 'LICENSE',
-      'apps/api/worker-configuration.d.ts', 'apps/web/public/licenses/mediabunny.txt'];
+      'apps/api/worker-configuration.d.ts', 'apps/web/public/licenses/mediabunny.txt',
+      // the MCP OAuth authorization server is excluded together with the repository and tests that operate on its tables
+      'apps/api/src/application/identity/oauth-consent.ts', 'apps/web/src/lib/oauthResume.ts',
+      'apps/api/src/persistence/contracts/oauth-grant-repository.ts', 'apps/api/src/persistence/d1/oauth-grant-repository.ts',
+      'apps/api/test/persistence/contracts/oauth-grant.contract.ts', 'apps/api/test/oauth-grant.integration.test.ts'];
     for (const f of bannedPaths) expect(extracted(f.endsWith('/') ? `${f}x.ts` : f), f).toBe(false);
+    // no extracted row describes itself as part of the OAuth grant / provider feature
+    for (const p of inv.paths.filter((x) => x.classification === 'core' || x.classification === 'optional'))
+      expect(/oauth-grant|oauth-provider/i.test(p.path), p.path).toBe(false);
   });
 
   it('records the D1 path for extraction and the PostgreSQL path as excluded', () => {
@@ -114,6 +121,16 @@ describe('VideoQ inventory (E09-01)', () => {
     expect(split.length).toBeGreaterThan(0);
     expect(rules.get('apps/api/src/lib/auth.ts')?.extraction).toBe('split');
     expect(doc).toContain('分割して抽出');
+    // files verified (2026-12-10, fixed commit) to contain PostgreSQL / MCP / LTI branches or to import excluded or
+    // undetermined modules; check_videoq_inventory.py (7) re-checks the import closure against the commit itself
+    const mixed = ['apps/api/src/persistence/auth.ts', 'apps/api/src/middleware/cors.ts', 'apps/api/src/middleware/security-headers.ts',
+      'apps/api/tsconfig.application.json', 'apps/api/src/persistence/contracts/user-repository.ts', 'apps/api/src/application/csv.ts',
+      'apps/api/src/shared/csv.ts', 'apps/api/src/lib/mail.ts', 'apps/web/vitest.setup.ts', 'apps/web/src/lib/document-logout.test.tsx',
+      'apps/api/test/billing-redirects.test.ts', 'apps/api/src/persistence/d1/idempotency-retention-repository.ts'];
+    for (const f of mixed) {
+      expect(owner(f)?.path, f).toBe(f);
+      expect(owner(f)?.extraction, f).toBe('split');
+    }
   });
 
   it('keeps undetermined rows out of extraction and lists every one of them in the document (failure case)', () => {

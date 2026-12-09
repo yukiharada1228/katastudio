@@ -2,7 +2,7 @@
 
 - Issue: E09-01（#66）
 - 対象: `videoq-jp/videoq@65e242ef48c6c46226ec3aea920aedfa115fe52d`（commit日時 2026-12-07T02:52:55Z、追跡ファイル 4,670、履歴 4,578 commit）。https://github.com/videoq-jp/videoq/tree/65e242ef48c6c46226ec3aea920aedfa115fe52d
-- 作成日: 2026-12-09（以下の事実はすべてこの日に、上記commitのcloneで確認した）
+- 作成日: 2026-12-09（以下の事実はすべてこの日に、上記commitのcloneで確認した）。2026-12-10にレビュー指摘（全体抽出ファイルのimport閉包、MCP用OAuthの分類の矛盾）を受けて分類を改訂した（第2.1節）
 - 機械可読版: `tests/fixtures/videoq-inventory.json`（パス→分類、依存→分類、版の差分、作者以外の寄与）。本書の表はJSONから生成した。食い違う場合はJSONを正とし、本書を直す。
 - 位置づけ: VideoQから汎用基盤を抽出する（要求ST-01）ための分類表。**コードの複製は行っていない**（複製はE09-02）。VideoQリポジトリは読み取り専用で扱い、変更・pushしていない。
 - 法的結論ではない。作者以外の寄与の扱い（第8節）は所有者の判断事項として残す。
@@ -26,12 +26,12 @@
 
 ## 1. 結果の要約
 
-- パス行 330（core 123、optional 98、excluded 94、未確定 15）。固定commitの追跡ファイル 4,670件すべてがいずれかの行に該当し、**未分類のファイルは0件**（第2節のスクリプトで確認）。ファイル数では core 128、optional 111、excluded 4,349、未確定 82。
-- 「分割して抽出」の行は112、「全体」は109。
+- パス行 332（core 125、optional 94、excluded 98、未確定 15）。固定commitの追跡ファイル 4,670件すべてがいずれかの行に該当し、**未分類のファイルは0件**（第2節のスクリプトで確認）。ファイル数では core 128、optional 107、excluded 4,353、未確定 82。
+- 「分割して抽出」の行は129、「全体」は90。「全体」の行に該当するソースファイル79件は、相対・`@/`・`@videoq/*` のimportとvi.mockの対象がすべてcore・optionalのファイルに解決する（import閉包。第2.1節）。
 - トップレベルパッケージ 18（npm workspace 7、workspace外のnpm・Python manifest 10、git submodule 1）。すべてに分類と理由がある（第3節）。
 - npmの直接依存 133（workspace 7個のmanifestの dependencies・devDependencies・optionalDependencies。peerDependenciesは無い）: core 55、optional 34、excluded 44、**未分類・未確定 0**（第6節）。
 - 設計書§26.2/26.4/26.5の宣言版とmanifestの宣言は全件一致。lockfileの解決版が宣言の下限と異なるものは設計書記載分で10件、設計書外を含む全直接依存で15件（第7節）。
-- core・optionalの239ファイルのうち、固定commit時点で作者以外の行が残るファイルは25（AIエージェント用とみられるアカウント `Codex` が18ファイル、bot が9ファイル。重複あり）。**作者以外の人（人間）のアカウントによる寄与は0件**（第8節）。第三者のライセンス・著作権表示は0件。
+- core・optionalの235ファイルのうち、固定commit時点で作者以外の行が残るファイルは25（AIエージェント用とみられるアカウント `Codex` が18ファイル、bot が9ファイル。重複あり）。**作者以外の人（人間）のアカウントによる寄与は0件**（第8節）。第三者のライセンス・著作権表示は0件。
 
 ## 2. 方法・環境・コマンド
 
@@ -54,10 +54,13 @@ python3 -I scripts/framework/check_videoq_inventory.py "$TMPDIR/videoq"
 4. 版の差分表・複数版の表がlockfileと一致する
 5. core・optionalの全ファイルについて、作者以外のcommit（`git log --follow`）と、固定commit時点で残る作者以外の行（`git blame -M -C`）がJSONと一致する
 6. core・optionalの全ファイルにライセンス・著作権表示が無い（第8.4節の正規表現）
+7. import閉包: 抽出が「全体」のcore・optionalのソースファイル（`.ts`・`.tsx`・`.js`・`.mjs`・`.cjs`・`.jsx`・`.css`）について、相対import・`@/`（apps/web）・`@videoq/*`（workspaceのexports）・動的import・`require`・CSSの `@import`・`vi.mock` の対象がすべてcore・optionalのファイルに解決する（excluded・未確定・解決不能が1件でもあれば失敗）。外部パッケージは3.で扱う
+
+`--tree` を付けると、`.git` の無い固定commitの書き出し（GitHubのtarball）に対して1〜4・6・7を確かめる。5.はgit履歴が要るため省き、core・optionalのファイル数と総行数（＝blameの総行数）だけを確かめる。
 
 gitからは名前（`%an`、Co-authored-byの名前部分）だけを読み、メールアドレスは要求も記録もしない。
 
-実行結果（2026-12-09、秘密情報なし）:
+実行結果（2026-12-09、改訂前のJSONに対して。秘密情報なし。改訂後の結果は第2.1節）:
 
 ```text
 commit 65e242ef48c6c46226ec3aea920aedfa115fe52d: 4670 tracked files, 330 inventory paths, 133 direct npm dependencies, 239 core/optional files, non-author authors ['Codex', 'dependabot[bot]', 'videoq-dependency-bot[bot]'], surviving non-author lines in 25 files
@@ -72,6 +75,33 @@ MISMATCH: covered_files apps/api/: 396 != 0
 MISMATCH: dependency set differs: missing ['pg'] extra []
 FAILED (3)
 ```
+
+### 2.1 改訂（2026-12-10）: import閉包とMCP用OAuth
+
+レビューで、「全体」とした行の一部が除外対象のコードを含む（PostgreSQL分岐、MCPのヘッダ、LTI経路の分岐、excludedのモジュールのimport）こと、MCP用OAuth認可サーバを除外としながら同じ機能のRepositoryとテストをoptionalとしていたことの指摘を受けた。固定commitの書き出しで確認し、次のとおり改訂した。
+
+- 全体→分割して抽出（16行。除く部分は各行の理由欄）: `apps/api/src/persistence/auth.ts`（PostgreSQL分岐）、`apps/api/tsconfig.application.json`（LTI等の業務ファイルの列挙）、`apps/api/src/persistence/contracts/user-repository.ts`（excludedの `application/account-summary.ts` の `CurrentUser`）、`apps/api/src/application/csv.ts`・`apps/api/src/shared/csv.ts`（チャット履歴export）、`apps/api/src/lib/mail.ts`（未確定の `lib/deployment.ts`）、`apps/web/vitest.setup.ts`（excludedのi18n翻訳・AppNav・api関数のmock）、`apps/web/src/lib/document-logout.test.tsx`（excludedの `DocumentNavigation`）、`apps/api/test/billing-redirects.test.ts`（excludedの `repositories/billing-repository.ts`）、`apps/api/src/persistence/d1/idempotency-retention-repository.ts`（excludedの `modern.ts` の `mcpIdempotencyRecords`）、`apps/api/src/application/creation-idempotency.ts`（動画・YouTube・講座のaction）、`apps/api/src/shared/log-path.ts`・`apps/api/test/log-path.test.ts`（講座招待のpath）、`apps/web/src/env.d.ts`・`apps/web/.storybook/vite.config.ts`・`apps/web/vitest.unit.config.ts`（動画storageの `VITE_USE_S3_STORAGE`）
+- 行を追加（core・分割して抽出）: `apps/api/src/middleware/cors.ts`（MCPのヘッダとMCP/OAuth公開経路の分岐）、`apps/api/src/middleware/security-headers.ts`（LTI・Classroom経路の分岐）。`apps/api/src/middleware/`（core・全体）は残る3ファイル（request-id、logger、error-handler）になった
+- optional→excluded（4行）: `apps/api/src/persistence/contracts/oauth-grant-repository.ts`、`apps/api/src/persistence/d1/oauth-grant-repository.ts`、`apps/api/test/persistence/contracts/oauth-grant.contract.ts`、`apps/api/test/oauth-grant.integration.test.ts`。D1実装が削除する `oauthConsent`・`oauthAccessToken`・`oauthRefreshToken` は `@better-auth/oauth-provider`（MCP用OAuth認可サーバ）のテーブルで、providerを除外する理由（MCPは除外対象）がそのまま当てはまるため。providerの除外は変えない。併せて `persistence/d1/auth.ts`・`db/schema/sqlite/better-auth.ts` の理由欄の「oauth-grant・oauth*はoptional」を除外に直した
+
+上の判断に使った事実（2026-12-10、固定commitの書き出しで確認）: `persistence/auth.ts` は `persistenceBackend(env) === "postgres"` のとき `../db/pool` と `./postgres/auth` を動的importする。`middleware/cors.ts` は `Mcp-Session-Id` 等4種のヘッダと `isMcpProtocolPath`（`/api/mcp`、`/api/auth/oauth2/` 等）の分岐を持つ。`middleware/security-headers.ts` は `/api/lti/`・`/api/classroom/` のHTMLだけframe埋め込み禁止を外す。`persistence/d1/oauth-grant-repository.ts` は `db/schema/sqlite` から `oauthConsent`・`oauthAccessToken`・`oauthRefreshToken` をimportして削除する。
+
+確認方法と結果: 改訂時の作業環境ではVideoQのgit cloneに対するgit操作を行えなかったため、固定commitのtarball（`https://codeload.github.com/videoq-jp/videoq/tar.gz/65e242ef48c6c46226ec3aea920aedfa115fe52d`、2026-12-10取得。ファイル4,669件＋submodule 1件＝追跡ファイル4,670件と一致）を作業ツリーの外に展開し、`--tree` で照合した。
+
+```sh
+mkdir -p "$TMPDIR/vq" && curl -sSL https://codeload.github.com/videoq-jp/videoq/tar.gz/65e242ef48c6c46226ec3aea920aedfa115fe52d | tar xz -C "$TMPDIR/vq"
+python3 -I scripts/framework/check_videoq_inventory.py --tree "$TMPDIR/vq/videoq-65e242ef48c6c46226ec3aea920aedfa115fe52d"
+```
+
+```text
+NOTE: --tree: git log/blame checks of (5) skipped
+commit 65e242ef48c6c46226ec3aea920aedfa115fe52d: 4670 tracked files, 332 inventory paths, 133 direct npm dependencies, 235 core/optional files, 79 whole-extracted source files import-checked, non-author authors (skipped), surviving non-author lines in (skipped) files
+OK
+```
+
+負例: 改訂前のJSON（2026-12-09版）で同じコマンドを実行すると、import閉包の検査が17件の食い違い（`persistence/auth.ts` → `db/pool.ts`・`persistence/postgres/auth.ts`、`user-repository.ts` → `account-summary.ts`、`vitest.setup.ts` → i18n翻訳JSON等、`mail.ts` → 未確定の `lib/deployment.ts` を含む）を報告し、終了コード1で失敗した（17件には改訂前の `oauth-grant.contract.ts` → excludedの `test/helpers/login-fixture.ts` も含まれる）。
+
+作者以外の寄与（第8節）への影響: 抽出対象から外れたのはoauth-grantの4ファイルだけで、どれも作者以外のcommit・残存行の一覧（第8.2節）に含まれていなかった。core・optionalのファイル数は239→235、総行数は15,788→15,511（4ファイルの行数 5＋61＋99＋112＝277を引いた。`--tree` の行数検査で一致を確認）。4ファイルのblame（GitHub GraphQL APIの `blame`、`gh api graphql`、2026-12-10）はすべて作者のcommitで、Co-authored-byを持つcommitの行は0だったため、Co-authored-byの行数（2,768行・79ファイル）は変えていない。ただしGitHubのblameは `-M -C` のコピー検出をしないため、この0件はgit blame -M -Cでの再計算ではない（第11節）。
 
 CIにはVideoQのcloneが無いため、CIで走るのは `tests/framework/videoq-inventory.test.ts`（JSONの形、全行の分類と理由、除外依存がcoreに無いこと、版の差分の整合、未確定行が抽出対象に入らないこと、本書との対応、メールアドレス・UUID・canaryが無いこと）である。固定commitとの照合は上記スクリプトを手で実行し、結果を本節に記録する。
 
@@ -112,7 +142,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | migration | `apps/api/drizzle.d1.config.ts`（core）。`apps/api/drizzle-d1/`（26 migration）は業務schemaのためexcludedとし、抽出後のschemaから作り直す | `apps/api/drizzle.config.ts`、`apps/api/drizzle/`（72 SQL） |
 | 接続・query補助 | `apps/api/src/db/d1/`（core）、`db/errors.ts`・`db/materialized-cte.ts`（core） | `apps/api/src/db/pool.ts`、`db/postgres/` |
 | Repository | `persistence/d1/auth.ts`・`user-repository.ts`（core・分割）、auth・billing・admin・冪等性の一部（optional）。業務Repositoryはexcluded | `apps/api/src/persistence/postgres/`、`*-policy-sql.ts`（billing・adminを除く） |
-| composition | `persistence/backend.ts`・`factory.ts`（core・分割。PostgreSQL・onprem分岐を除く） | 同ファイルのPostgreSQL分岐 |
+| composition | `persistence/backend.ts`・`factory.ts`・`auth.ts`（core・分割。PostgreSQL・onprem分岐を除く） | 同ファイルのPostgreSQL分岐 |
 | 契約テスト | `apps/api/vitest.workers.config.ts`（core・分割、workerd/Miniflare上でD1 migrationを適用）、`test/persistence/d1-fixture.ts`（core・分割）、`test/workers/` の基盤（core） | `*.postgres.integration.test.ts`、`test/persistence/isolated-postgres.ts` 等（excluded） |
 | 依存 | `drizzle-orm`、`drizzle-kit`、`@better-auth/drizzle-adapter`、`wrangler`、`@cloudflare/vitest-plugin`、`miniflare`（core） | `pg`、`@types/pg`、`@langchain/langgraph-checkpoint-postgres`、`@videoq-jp/langchainjs-postgres`（excluded） |
 | 移行運用 | — | `apps/api/scripts/d1-*.ts`（PG→D1移行ツール）、`tsconfig.d1-tools.json`、`wrangler.d1-*.jsonc`（excluded） |
@@ -122,7 +152,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 動画・RAG・LangChain・OpenAI・MCP・mediabunny・Python worker・推論:
 
 - ディレクトリ: `apps/worker/`（Python worker）、`apps/inference/`（whisper、whispercpp、llamacpp、vllm）、submodule `whisper.cpp`、`apps/security/`、`apps/demo-video/`（Remotion）、`apps/docs/`（Docusaurus）
-- api: `apps/api/src/` の既定をexcludedとし、汎用部分だけを個別の行でcore・optionalにした。したがって `features/`（videos、chat、media、lti、lms、classroom、teaching、courses、course-*、evidence、qa、tags、material-management、mcp、worker-internal、maintenance 等）、`domain/`（media、search、conversation、lms、learning、qa）、`tools/`（MCP tools）、`workflows/`、`lib/`（rag*、llm、embeddings、openai、youtube、mcp-auth 等）、`durable-objects/`（chat-execution、task-scheduler）、`runtime/`（node・LLM・embedding）はexcluded。MCPは本Issueのscopeに従い除外とし、MCP用のOAuth認可サーバ（`@better-auth/oauth-provider`、`application/identity/oauth-consent.ts`、`web/src/lib/oauthResume.ts`）も除外した
+- api: `apps/api/src/` の既定をexcludedとし、汎用部分だけを個別の行でcore・optionalにした。したがって `features/`（videos、chat、media、lti、lms、classroom、teaching、courses、course-*、evidence、qa、tags、material-management、mcp、worker-internal、maintenance 等）、`domain/`（media、search、conversation、lms、learning、qa）、`tools/`（MCP tools）、`workflows/`、`lib/`（rag*、llm、embeddings、openai、youtube、mcp-auth 等）、`durable-objects/`（chat-execution、task-scheduler）、`runtime/`（node・LLM・embedding）はexcluded。MCPは本Issueのscopeに従い除外とし、MCP用のOAuth認可サーバ（`@better-auth/oauth-provider`、`application/identity/oauth-consent.ts`、`web/src/lib/oauthResume.ts`）と、そのテーブル（`oauthConsent`・`oauthAccessToken`・`oauthRefreshToken`）を操作するgrant取り消しのRepository・契約・テスト（`persistence/contracts/oauth-grant-repository.ts`、`persistence/d1/oauth-grant-repository.ts`、`test/persistence/contracts/oauth-grant.contract.ts`、`test/oauth-grant.integration.test.ts`）も除外した
 - npm依存: `@langchain/core`、`@langchain/langgraph`、`@langchain/langgraph-checkpoint`、`@langchain/langgraph-checkpoint-postgres`、`@langchain/openai`、`langchain`、`langsmith`、`@videoq-jp/langchainjs-cloudflare`、`@videoq-jp/langchainjs-postgres`、`openai`、`js-tiktoken`、`@modelcontextprotocol/sdk`、`@hono/mcp`、`@better-auth/oauth-provider`、`mediabunny`、`pg`、`@types/pg`、`aws4fetch`、`undici`、Docusaurus系、Remotion系
 - Python（workspace外）: `apps/worker/pyproject.toml`（psycopg、openai、boto3 等）、`apps/inference/whisper/pyproject.toml`（fastapi、uvicorn 等）ほか（第3節）
 
@@ -237,7 +267,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/security/` | excluded | — | 2 | APIコンテナのSBOM・脆弱性例外（オンプレ） |
 | `apps/api/skills/` | excluded | — | 1 | VideoQ開発用のAgent Skill |
 | `apps/api/tsconfig.acceptance.json` | excluded | — | 1 | VideoQ受入試験スクリプト用 |
-| `apps/api/tsconfig.application.json` | core | 全体 | 1 | application/domainだけをDOM・Node型無しで型検査する設定（内側の純度の強制） |
+| `apps/api/tsconfig.application.json` | core | 分割して抽出 | 1 | application/domainだけをDOM・Node型無しで型検査する設定（内側の純度の強制）。includeに列挙されたVideoQ業務のファイル（`src/features/lti/*`・lms・courses・chat・videos、`src/application/lti-authorization.ts` 等）を除き、設定の形だけを残す |
 | `apps/api/tsconfig.d1-tools.json` | excluded | — | 1 | PG→D1移行ツール用 |
 | `apps/api/tsconfig.eslint.json` | core | 全体 | 1 | lint用型検査設定 |
 | `apps/api/tsconfig.json` | core | 分割して抽出 | 1 | API workspaceの型検査設定。PG・オンプレ用のpathを除く |
@@ -256,14 +286,14 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/wrangler.d1-visual-staging.jsonc` | excluded | — | 1 | VideoQの画像検索staging環境 |
 | `apps/api/wrangler.jsonc` | core | 分割して抽出 | 1 | Workers設定の構造（D1 binding DB、migrations_dir drizzle-d1、PERSISTENCE_BACKEND）。本番ID・route・R2・Vectorize・Queue・DO・Workflowsは除く |
 
-#### apps/api/src（101行）
+#### apps/api/src（103行）
 
 | パス | 分類 | 抽出 | ファイル数 | 理由 |
 |---|---|---|---:|---|
 | `apps/api/src/` | excluded | — | 396 | 動画・RAG・LMS等のVideoQ業務固有 |
 | `apps/api/src/app.ts` | core | 分割して抽出 | 1 | Honoの組立（共通middleware、/api/trpc、health、onError）。動画・chat・MCP・LTI・LMS・billingのroute登録を除いて分割抽出 |
-| `apps/api/src/application/creation-idempotency.ts` | optional | 全体 | 1 | 作成操作の冪等性キーの扱い（D1でのbatch原子性と組み合わせる汎用部品） |
-| `apps/api/src/application/csv.ts` | optional | 全体 | 1 | CSV出力の汎用ヘルパ |
+| `apps/api/src/application/creation-idempotency.ts` | optional | 分割して抽出 | 1 | 作成操作の冪等性キーの検証と結果判定。action の列挙（`request_video_upload`・`create_youtube_video`・`create_course`）は業務固有のため除き、生成アプリで定義する |
+| `apps/api/src/application/csv.ts` | optional | 分割して抽出 | 1 | CSVの安全な行生成（数式injection対策・quote）。チャット履歴の列定義（`CHAT_HISTORY_HEADER`・`chatHistoryCsvRow`、excludedの `chat-history.ts` に依存）を除く |
 | `apps/api/src/application/errors.ts` | core | 全体 | 1 | ApplicationErrorとFailureKind（業務依存なし） |
 | `apps/api/src/application/identity/account-registration.ts` | optional | 分割して抽出 | 1 | アカウント登録の規則（auth module）。VideoQのsignup quota連携を除く |
 | `apps/api/src/application/identity/google-account.ts` | core | 全体 | 1 | Googleアカウント連携の規則（Better Auth Google social loginに使う） |
@@ -277,7 +307,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/src/db/materialized-cte.ts` | core | 全体 | 1 | db/d1/query-builders.tsが参照するCTE補助（Drizzleのみに依存） |
 | `apps/api/src/db/schema/` | excluded | — | 6 | PostgreSQL経路のDrizzle schema（pgTable） |
 | `apps/api/src/db/schema/sqlite/` | excluded | — | 10 | D1経路のVideoQ業務テーブル（動画・RAG・LMS・scene index等） |
-| `apps/api/src/db/schema/sqlite/better-auth.ts` | core | 分割して抽出 | 1 | Better AuthのSQLiteテーブル（user/session/account/verification等）。apikey・jwks・oauth*はoptional/除外、modern.tsへの参照は分割時に切り離す |
+| `apps/api/src/db/schema/sqlite/better-auth.ts` | core | 分割して抽出 | 1 | Better AuthのSQLiteテーブル（user/session/account/verification等）。apikey・jwksはoptional、oauth*（MCP用OAuth認可サーバのテーブル）は除外、modern.tsへの参照は分割時に切り離す |
 | `apps/api/src/db/schema/sqlite/columns.ts` | core | 全体 | 1 | D1経路の共通column型（customType） |
 | `apps/api/src/db/schema/sqlite/index.ts` | core | 分割して抽出 | 1 | D1 schemaの集約export。業務テーブルのexportを除く |
 | `apps/api/src/db/schema/sqlite/mutation-receipts.ts` | optional | 分割して抽出 | 1 | 冪等性レコード（mutation receipt）のテーブル。D1の原子性パターンで使う |
@@ -312,18 +342,20 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/src/lib/auth-security.ts` | optional | 分割して抽出 | 1 | admin・管理操作の認可補助。LMS・MCP同意の部分を除く |
 | `apps/api/src/lib/auth.ts` | core | 分割して抽出 | 1 | Better Auth組立（createAuthWithPersistence）。core はGoogle social login + drizzle adapterのみ。magicLink・username・apiKey・admin・jwtはoptional、oauthProvider（MCP用）とdomain/lms参照は除外 |
 | `apps/api/src/lib/deployment.ts` | 未確定 | — | 1 | edition判定（packages/domain/src/deployment.tsと同じく未決定） |
-| `apps/api/src/lib/mail.ts` | optional | 全体 | 1 | メール送信（magic link等）。宛先・本文はVideoQ固有の値を持たない汎用部品 |
+| `apps/api/src/lib/mail.ts` | optional | 分割して抽出 | 1 | メール送信（transactional）。未確定の `lib/deployment.ts` の `requireFeature(env, "emailDelivery")`（edition判定）を除く。editionの要否はE09-02で決める |
 | `apps/api/src/lib/rate-limit-history.ts` | optional | 全体 | 1 | レート制限の履歴計算（rate limit module） |
 | `apps/api/src/lib/rate-limit.ts` | optional | 分割して抽出 | 1 | レート制限（rate limit module）。公開デモ用の定数参照を除く |
 | `apps/api/src/lib/request-timeout.ts` | core | 全体 | 1 | 外部fetchのtimeout補助 |
 | `apps/api/src/lib/secret-encryption.ts` | optional | 全体 | 1 | 利用者の秘密値の暗号化保存 |
 | `apps/api/src/lib/url.ts` | core | 全体 | 1 | URL組立の汎用補助 |
-| `apps/api/src/middleware/` | core | 全体 | 5 | 共通middleware（request-id、logger、cors、security-headers、error-handler） |
+| `apps/api/src/middleware/` | core | 全体 | 3 | 共通middleware（request-id、logger、error-handler）。cors・security-headersは個別の行（分割） |
 | `apps/api/src/middleware/auth.ts` | core | 分割して抽出 | 1 | session取得・認証要求のmiddleware。MCP（mcp-auth）・Bearer経路を除く |
+| `apps/api/src/middleware/cors.ts` | core | 分割して抽出 | 1 | CORS（credentials付きのSPA向け許可）。MCPのヘッダ（`Mcp-Session-Id`・`Mcp-Protocol-Version`・`Mcp-Method`・`Mcp-Name`）とMCP/OAuth公開経路（`isMcpProtocolPath`）の分岐を除く |
+| `apps/api/src/middleware/security-headers.ts` | core | 分割して抽出 | 1 | APIレスポンス共通のセキュリティヘッダ（nosniff、frame埋め込み禁止、Referrer-Policy）。LTI・Classroom経路（`/api/lti/`・`/api/classroom/`）のHTMLだけframe埋め込みを許す分岐を除く |
 | `apps/api/src/middleware/upload-session-auth.ts` | excluded | — | 1 | 動画アップロードsession（動画固有） |
 | `apps/api/src/persistence/` | excluded | — | 25 | VideoQ業務のRepositoryと、PostgreSQLへ写すpolicy SQL |
 | `apps/api/src/persistence/admin-policy-sql.ts` | optional | 分割して抽出 | 1 | admin規則のSQL写像（admin module） |
-| `apps/api/src/persistence/auth.ts` | core | 全体 | 1 | リクエスト毎のBetter Authインスタンス生成（withAuth） |
+| `apps/api/src/persistence/auth.ts` | core | 分割して抽出 | 1 | Better Authの永続化をbackend別に選ぶcomposition。PostgreSQL分岐（`db/pool`・`postgres/auth` の動的import）を除き、D1分岐だけを残す |
 | `apps/api/src/persistence/backend.ts` | core | 分割して抽出 | 1 | PERSISTENCE_BACKENDの判定。PostgreSQL・onprem分岐を除きD1のみにする |
 | `apps/api/src/persistence/billing-policy-sql.ts` | optional | 分割して抽出 | 1 | billing規則のSQL写像（billing module） |
 | `apps/api/src/persistence/contracts/` | excluded | — | 57 | VideoQ業務のRepository Port |
@@ -332,16 +364,16 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/src/persistence/contracts/creation-idempotency.ts` | optional | 全体 | 1 | 作成冪等性のPort |
 | `apps/api/src/persistence/contracts/credential-repository.ts` | optional | 分割して抽出 | 1 | 資格情報Repository Port |
 | `apps/api/src/persistence/contracts/idempotency-retention-repository.ts` | optional | 全体 | 1 | 冪等性レコード保持のPort |
-| `apps/api/src/persistence/contracts/oauth-grant-repository.ts` | optional | 全体 | 1 | OAuth grant Repository Port |
-| `apps/api/src/persistence/contracts/user-repository.ts` | core | 全体 | 1 | ユーザーRepository Port |
+| `apps/api/src/persistence/contracts/oauth-grant-repository.ts` | excluded | — | 1 | MCP用OAuth認可サーバ（`@better-auth/oauth-provider`）のgrant取り消しPort（MCPは除外対象） |
+| `apps/api/src/persistence/contracts/user-repository.ts` | core | 分割して抽出 | 1 | 利用者Repository Port。`CurrentUser` をexcludedの `application/account-summary.ts`（video_count・upload quota等を持つ）からimport・re-exportしているため、その型を除き汎用の利用者型を新たに定義する |
 | `apps/api/src/persistence/contracts/user-secrets.ts` | optional | 全体 | 1 | 秘密値Repository Port |
 | `apps/api/src/persistence/d1/` | excluded | — | 69 | D1経路のVideoQ業務Repository（動画・RAG・LMS等） |
 | `apps/api/src/persistence/d1/admin-user-repository.ts` | optional | 分割して抽出 | 1 | admin moduleのD1 Repository |
-| `apps/api/src/persistence/d1/auth.ts` | core | 分割して抽出 | 1 | Better Auth drizzle adapter（provider sqlite、transaction false）。oauth-grant上書きはoptional |
+| `apps/api/src/persistence/d1/auth.ts` | core | 分割して抽出 | 1 | Better Auth drizzle adapter（provider sqlite、transaction false）。oauth-grant上書き（MCP用OAuth認可サーバ）は除く |
 | `apps/api/src/persistence/d1/billing-repository.ts` | optional | 分割して抽出 | 1 | billing moduleのD1 Repository |
 | `apps/api/src/persistence/d1/credential-repository.ts` | optional | 分割して抽出 | 1 | 資格情報のD1 Repository（auth module） |
-| `apps/api/src/persistence/d1/idempotency-retention-repository.ts` | optional | 全体 | 1 | 冪等性レコードの保持期間管理 |
-| `apps/api/src/persistence/d1/oauth-grant-repository.ts` | optional | 全体 | 1 | OAuth grant削除をD1 batchで原子的に行うRepository（auth moduleでtransaction false時の補償） |
+| `apps/api/src/persistence/d1/idempotency-retention-repository.ts` | optional | 分割して抽出 | 1 | 冪等性レコードの保持期間管理（期限切れの有界削除）。対象テーブル `mcpIdempotencyRecords`（excludedの `db/schema/sqlite/modern.ts`、MCP作成ツール用）を、抽出後に定義する冪等性テーブルへ差し替える |
+| `apps/api/src/persistence/d1/oauth-grant-repository.ts` | excluded | — | 1 | MCP用OAuth認可サーバのgrant取り消し。provider pluginが定義する `oauthConsent`・`oauthAccessToken`・`oauthRefreshToken` を削除する（MCPは除外対象） |
 | `apps/api/src/persistence/d1/user-repository.ts` | core | 分割して抽出 | 1 | D1のユーザーRepository。account-summary（動画・利用枠の集計）参照を除く |
 | `apps/api/src/persistence/d1/user-secrets.ts` | optional | 全体 | 1 | 利用者の秘密値のD1保存（secret-encryptionと組で使う） |
 | `apps/api/src/persistence/factory.ts` | core | 分割して抽出 | 1 | backend判定 + 動的importでAdapterを生成するcompositionの形。業務Repositoryの生成を除く |
@@ -351,10 +383,10 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/src/runtime/prototype-app.ts` | optional | 分割して抽出 | 1 | prototype runtimeのHono組立 |
 | `apps/api/src/runtime/prototype.ts` | optional | 分割して抽出 | 1 | DB無しprototype runtimeのentry（生成CLIの前例） |
 | `apps/api/src/shared/crypto.ts` | optional | 全体 | 1 | 乱数・ハッシュの汎用ヘルパ |
-| `apps/api/src/shared/csv.ts` | optional | 全体 | 1 | CSVの汎用ヘルパ |
+| `apps/api/src/shared/csv.ts` | optional | 分割して抽出 | 1 | CSVのstreaming出力の形。チャット履歴export（`streamChatHistoryCsv`、excludedの `chat-repository.ts` に依存）を除き、`csvRow` の再exportだけを残す |
 | `apps/api/src/shared/datetime.ts` | optional | 全体 | 1 | 日時の汎用ヘルパ |
 | `apps/api/src/shared/errors.ts` | core | 全体 | 1 | HTTPエラーとZodエラーの共通表現 |
-| `apps/api/src/shared/log-path.ts` | core | 全体 | 1 | ログに出すpathの正規化 |
+| `apps/api/src/shared/log-path.ts` | core | 分割して抽出 | 1 | ログに出すpathの正規化（tokenを含むsegmentの伏せ字）。講座招待（`/course-invitations/`）のパターンを除き、Better Authのreset-password・verify-emailを残す |
 | `apps/api/src/trpc/context.ts` | core | 分割して抽出 | 1 | リクエスト毎にhandlerを束ねてTrpcContext.callへ注入する形。VideoQ業務handlerの登録を除く |
 | `apps/api/src/trpc/handlers/account.ts` | optional | 分割して抽出 | 1 | account手続きのhandler（auth module） |
 | `apps/api/src/trpc/handlers/admin.ts` | optional | 分割して抽出 | 1 | admin手続きのhandler（admin module） |
@@ -373,7 +405,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/test/auth-google.test.ts` | core | 分割して抽出 | 1 | Google social loginのテスト |
 | `apps/api/test/better-auth-schema.test.ts` | core | 分割して抽出 | 1 | Better Auth schemaとDrizzle schemaの整合テスト |
 | `apps/api/test/billing-catalog.test.ts` | optional | 分割して抽出 | 1 | billing catalogのテスト |
-| `apps/api/test/billing-redirects.test.ts` | optional | 全体 | 1 | billing redirectのテスト |
+| `apps/api/test/billing-redirects.test.ts` | optional | 分割して抽出 | 1 | 課金のredirect先検証のテスト。excludedの `repositories/billing-repository.ts` のimport・mockと、動画・storage・文字起こしのquota fixtureを除く |
 | `apps/api/test/billing-routes.test.ts` | optional | 分割して抽出 | 1 | billing routeのテスト |
 | `apps/api/test/billing-state-policy.test.ts` | optional | 全体 | 1 | billing state規則のテスト |
 | `apps/api/test/billing-stripe-sdk.test.ts` | optional | 全体 | 1 | Stripe SDK adapterのテスト |
@@ -386,14 +418,14 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/test/helpers/auth.ts` | 未確定 | — | 1 | 認証テスト補助。VideoQ業務fixtureへの依存の有無を読み切っていない |
 | `apps/api/test/helpers/persistence-error.ts` | 未確定 | — | 1 | 永続化エラーのテスト補助。同上 |
 | `apps/api/test/helpers/trpc.ts` | 未確定 | — | 1 | tRPCテスト補助。同上 |
-| `apps/api/test/log-path.test.ts` | core | 全体 | 1 | log-pathのテスト |
+| `apps/api/test/log-path.test.ts` | core | 分割して抽出 | 1 | log-pathのテスト。動画・講座・講座招待のpathを使う例を除く |
 | `apps/api/test/mail.test.ts` | optional | 全体 | 1 | mailのテスト |
-| `apps/api/test/oauth-grant.integration.test.ts` | optional | 分割して抽出 | 1 | OAuth grant Repositoryの統合テスト |
+| `apps/api/test/oauth-grant.integration.test.ts` | excluded | — | 1 | MCP用OAuth grant Repositoryの統合テスト（MCPは除外対象） |
 | `apps/api/test/persistence/admin-users.integration.test.ts` | optional | 分割して抽出 | 1 | admin Repositoryの統合テスト（D1側） |
 | `apps/api/test/persistence/backend.test.ts` | core | 分割して抽出 | 1 | backend判定のテスト（D1のみにする） |
 | `apps/api/test/persistence/billing.integration.test.ts` | optional | 分割して抽出 | 1 | billing Repositoryの統合テスト（D1/PGの対のうちD1側） |
 | `apps/api/test/persistence/contracts/credential.contract.ts` | optional | 分割して抽出 | 1 | 資格情報Repositoryの契約定義 |
-| `apps/api/test/persistence/contracts/oauth-grant.contract.ts` | optional | 全体 | 1 | OAuth grant Repositoryの契約定義 |
+| `apps/api/test/persistence/contracts/oauth-grant.contract.ts` | excluded | — | 1 | MCP用OAuth grant Repositoryの契約定義（MCPは除外対象。excludedの `test/helpers/login-fixture.ts` にも依存） |
 | `apps/api/test/persistence/contracts/user-secrets.contract.ts` | optional | 全体 | 1 | 秘密値Repositoryの契約定義 |
 | `apps/api/test/persistence/d1-fixture.ts` | core | 分割して抽出 | 1 | workerd上でD1 migrationを適用する契約テスト用fixture |
 | `apps/api/test/persistence/idempotency-retention.integration.test.ts` | optional | 分割して抽出 | 1 | 冪等性保持の統合テスト（D1側） |
@@ -423,7 +455,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/web/.storybook/main.ts` | core | 分割して抽出 | 1 | Storybook設定（react-vite、addon docs/a11y/vitest、msw-storybook-addon、telemetry無効）。デジタル庁テーマ・VideoQ固有addon設定を除く |
 | `apps/web/.storybook/preview.tsx` | core | 分割して抽出 | 1 | Storybook preview（MSW初期化・Provider）。デジタル庁CSS・VideoQ mockを除く |
 | `apps/web/.storybook/public/` | excluded | — | 1 | msw initの生成物（mockServiceWorker.js）。生成アプリで再生成する |
-| `apps/web/.storybook/vite.config.ts` | core | 全体 | 1 | Storybook用のVite設定 |
+| `apps/web/.storybook/vite.config.ts` | core | 分割して抽出 | 1 | Storybook用のVite設定。`VITE_USE_S3_STORAGE`（動画storage）のdefineを除く |
 | `apps/web/Dockerfile` | excluded | — | 1 | オンプレ（nginx）用コンテナ |
 | `apps/web/Dockerfile.dev` | excluded | — | 1 | オンプレ開発用コンテナ |
 | `apps/web/NOTICE` | excluded | — | 1 | デジタル庁デザインシステム由来部品の告知（デジタル庁DS由来物は継承しない） |
@@ -455,9 +487,9 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/web/tsconfig.storybook.json` | core | 全体 | 1 | Storybook用の型検査設定 |
 | `apps/web/vite.config.ts` | core | 分割して抽出 | 1 | Vite設定（plugin-react-swc、/api proxy、manualChunks）。onprem HTML差替・deploymentAliases・prerenderを除く |
 | `apps/web/vitest.config.ts` | core | 全体 | 1 | Vitest projects（unit + storybook） |
-| `apps/web/vitest.setup.ts` | core | 全体 | 1 | jest-dom等のsetup |
+| `apps/web/vitest.setup.ts` | core | 分割して抽出 | 1 | unitテストのsetup（jest-dom・QueryClient・FeedbackProvider・react-router等のmock）。excludedのi18n翻訳JSON（`src/i18n/locales/`）のimport、`AppNav`・`lib/i18n`・`lib/api`（動画URL・チャット・アップロード関数）のmockを除く |
 | `apps/web/vitest.storybook.config.ts` | core | 全体 | 1 | Storybook browser test（@vitest/browser-playwright）設定 |
-| `apps/web/vitest.unit.config.ts` | core | 全体 | 1 | unit（jsdom + Testing Library）設定 |
+| `apps/web/vitest.unit.config.ts` | core | 分割して抽出 | 1 | unit（jsdom + Testing Library）設定。`VITE_USE_S3_STORAGE`（動画storage）の環境変数を除く |
 | `apps/web/worker/` | excluded | — | 2 | 配信WorkerのうちLP計測・LP media（マーケ固有） |
 | `apps/web/worker/env.d.ts` | optional | 全体 | 1 | 配信Workerの型 |
 | `apps/web/worker/index.ts` | optional | 分割して抽出 | 1 | Workers Static Assetsの配信Worker（run_worker_first）。SEO・legal・LPの処理を除く |
@@ -478,7 +510,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/web/src/components/common/__tests__/FeedbackProvider.test.tsx` | core | 分割して抽出 | 1 | FeedbackProviderの挙動テスト |
 | `apps/web/src/components/common/feedback.ts` | core | 全体 | 1 | Feedback contextの型とhook |
 | `apps/web/src/components/ui/` | excluded | — | 31 | デジタル庁デザインシステム由来のshadcn形式UI部品（継承しない。Astryxで置き換え） |
-| `apps/web/src/env.d.ts` | core | 全体 | 1 | Viteの環境変数型 |
+| `apps/web/src/env.d.ts` | core | 分割して抽出 | 1 | Viteの環境変数型。`VITE_USE_S3_STORAGE`（動画storage）と `VITE_DEPLOYMENT_EDITION`（edition、未確定）を除く |
 | `apps/web/src/hooks/__tests__/` | 未確定 | — | 22 | hooksのテスト群。useAuth等の汎用hookと業務hookのテストが混在し、ファイル単位の振り分けをしていない |
 | `apps/web/src/hooks/useAuth.ts` | core | 分割して抽出 | 1 | 認証状態のhook。lib/api（動画等を含む）からauth部分だけを使う形に分割 |
 | `apps/web/src/hooks/useAuthForm.ts` | core | 全体 | 1 | useState + FormData + useMutationのフォーム補助 |
@@ -494,7 +526,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/web/src/lib/authSession.ts` | core | 全体 | 1 | session取得 |
 | `apps/web/src/lib/cacheInvalidation.ts` | core | 分割して抽出 | 1 | cancelQueries→invalidateQueriesの規約。VideoQ手続きのkeyを除く |
 | `apps/web/src/lib/digital-agency/` | excluded | — | 1 | デジタル庁DS用のclass結合（extendTailwindMerge） |
-| `apps/web/src/lib/document-logout.test.tsx` | core | 全体 | 1 | document-logoutのテスト |
+| `apps/web/src/lib/document-logout.test.tsx` | core | 分割して抽出 | 1 | document-logoutのテスト。excludedの `DocumentNavigation`（文書・料金ページのnavigation）を描画する検証を除く |
 | `apps/web/src/lib/document-logout.ts` | core | 全体 | 1 | ログアウト時の文書遷移 |
 | `apps/web/src/lib/jsonFetch.ts` | core | 全体 | 1 | 非RPCのJSON fetchラッパ（Accept-Language付与） |
 | `apps/web/src/lib/oauthResume.ts` | excluded | — | 1 | MCP用OAuth認可フローの再開（MCPは除外対象） |
@@ -781,7 +813,7 @@ root `overrides`（固定commitの `package.json`）: `vitest`・`@vitest/browse
 
 ### 8.1 方法
 
-- 対象: core・optionalの行に該当する239ファイル。
+- 対象: core・optionalの行に該当する235ファイル（2026-12-10の改訂でoauth-grantの4ファイルを除いた。第2.1節）。
 - 作者の識別: commitのauthor名が `yukiharada1228` または `Yuki Harada`（LICENSEのRequired Notice `Copyright (c) 2026 Yuki Harada` と同じ名前）。
 - (a) 履歴: `git log --follow --format=<SHA, author名, Co-authored-byの名前>` で、作者以外がauthorのcommitを列挙した。
 - (b) 残存行: `git blame -M -C --line-porcelain` で、固定commit時点の各行のauthor名を数えた（移動・コピーされた行は元のcommitに帰属させる）。
@@ -792,8 +824,8 @@ root `overrides`（固定commitの `package.json`）: `vitest`・`@vitest/browse
 - **作者以外の人（人間）のアカウントによる寄与: 0件**。リポジトリ全体には `tktkymym`（GitHub User）による1 commit（`a2dbc77760ed`、動画の文字起こし編集）と、GitHubアカウントに紐付かない名前 `原田優輝` による1 commit（`9b4e39081ffd`、Python依存管理）があるが、どちらもcore・optionalのファイルに触れていない（(a)(b)とも0）。`原田優輝` が作者本人かは確認していない（名前からの推測にとどまる）。
 - **AIエージェント用とみられるアカウント `Codex`**（GitHub上は `codex`、type User。AIエージェント用という判断はアカウント名からの推測）: 21 commitがcore・optionalの21ファイルに触れ、固定commit時点で18ファイルに行が残る（下表）。
 - **bot**: `dependabot[bot]`（78 commit）と `videoq-dependency-bot[bot]`（6 commit）。残存行は9ファイル（`package.json` 3個、`ci.yml`、`.node-version`、`.nvmrc`、`apps/web/vite.config.ts`、`apps/web/.storybook/vite.config.ts`）。大半は依存の版番号・Node.jsの版・GitHub ActionsのSHA固定の更新だが、**版の更新以外の行もある**: `ci.yml` の frontend-coverage job（`b3e940fe9`「chore(ci): upgrade actions and fix Dependabot checks (#940)」、squash mergeでauthorが `dependabot[bot]` になっている）、`apps/web/vite.config.ts` と `.storybook/vite.config.ts` の型キャスト各3行（`2a75f3a9ee93`「fix: compatibility after dependency update (#1220)」、author `videoq-dependency-bot[bot]`）。作者の修正がsquash mergeや自動化の名義でbotに帰属した可能性がある（推測。リポジトリに `.github/workflows/claude-dependency-worker.yml` がある）。`coderabbitai[bot]`（5 commit）と `yuki-dependency-patches-20261022[bot]`（3 commit）はcore・optionalのファイルに行を残していない。
-- **Co-authored-by**: 作者がauthorのcommitのうち、AIツール（Claude各版、Cursor、Codex）を共著者に記すものがある。core・optionalの239ファイル・15,788行のうち、これらのcommitに帰属する行は2,768行（79ファイル）。`yukiharada1228 (Hermes)` は作者のアカウント名を含む共著表記（作者本人の別ツールと推測）。
-- 作者以外の行が残っていないファイル: 214／239。
+- **Co-authored-by**: 作者がauthorのcommitのうち、AIツール（Claude各版、Cursor、Codex）を共著者に記すものがある。core・optionalの235ファイル・15,511行のうち、これらのcommitに帰属する行は2,768行（79ファイル）。`yukiharada1228 (Hermes)` は作者のアカウント名を含む共著表記（作者本人の別ツールと推測）。
+- 作者以外の行が残っていないファイル: 210／235。
 
 | ファイル | 総行数 | 作者以外の行（名前: 行数、commit） |
 |---|---:|---|
@@ -853,7 +885,7 @@ root `overrides`（固定commitの `package.json`）: `vitest`・`@vitest/browse
 
 ### 8.4 第三者由来コードの表示
 
-core・optionalの239ファイルを、次の正規表現（大文字小文字を区別しない）で検索し、**該当0件**だった。
+core・optionalの235ファイルを、次の正規表現（大文字小文字を区別しない）で検索し、**該当0件**だった。
 
 ```text
 copyright|@license|spdx-license|licensed under|license:|\(c\) ?\d{4}|all rights reserved|adapted from|ported from|based on .*https?://|taken from|stackoverflow\.com|gist\.github
@@ -887,12 +919,14 @@ VideoQ内でライセンス表示のあるファイル（`apps/api/src/features/
 
 1. 設計書§5・§26.5「Neon PostgreSQL、D1は別途移植」は古い。固定commitはD1実装を持ち本番設定もD1で、作業は「D1経路の抽出」になる（調査 `docs/planning/research/01-videoq.md` C1、`design-refinements.md` #8、ADR-005）。本書の分類はこれに従った。
 2. 設計書§26.2は `class-variance-authority`・`clsx`・`tailwind-merge` をoptionalとするが、本書はexcludedとした。importが旧UI（デジタル庁DS由来）に限られ、除去後は参照0になるため（同 C9）。
-3. 設計書§26.2は `@better-auth/oauth-provider` を「auth moduleの必要範囲」とするが、VideoQでの用途はMCP用のOAuth認可サーバで、本Issueのscope（MCPは除外）に従いexcludedとした。`@better-auth/api-key` はoptional。
+3. 設計書§26.2は `@better-auth/oauth-provider` を「auth moduleの必要範囲」とするが、VideoQでの用途はMCP用のOAuth認可サーバで、本Issueのscope（MCPは除外）に従いexcludedとした。そのテーブルを操作するoauth-grantのRepository・契約・テストも同じ理由でexcludedとした（第2.1節）。`@better-auth/api-key` はoptional。
 4. 調査01の1.10はMCP（`@hono/mcp`、`@modelcontextprotocol/sdk`）をoptionalとしていたが、本Issueのscopeに従いexcludedとした。
 5. 設計書に記載の無い依存（`@tanstack/react-query-devtools`、`@vitest/ui`、`jose`、`@hono/node-server`、`@cloudflare/vitest-plugin`、`miniflare`、web optionalDependenciesのnative binary 18件等）も本書で分類した。採否の確定はE38-01。
 
 ## 11. 残余リスク
 
+- 「全体」の行の検査（第2節7.）はファイル単位のimportだけを見る。barrel（例: `db/schema/sqlite/index.ts`）経由で除外対象のシンボルを使う場合はimport先がcore・optionalになるため検出できない。改訂時は「全体」のファイルを除外機能の語（mcp、lti、classroom、postgres、lms、video、course、chat等）で検索して補い、`idempotency-retention-repository.ts`（`mcpIdempotencyRecords`）、`log-path.ts`（講座招待）、`VITE_USE_S3_STORAGE` の3箇所等を分割にした。コメントだけの言及（`middleware/error-handler.ts`・`lib/api-key-policy.ts` のMCP、`lib/auth-error-log.ts`・`db/sql-like.ts` のPostgreSQL）、テストの値（`secret-encryption.test.ts` の `"lti-keys"` というラベル）、VideoQの名称は「全体」のまま残しており、E09-02の改名・コメント整理で扱う。
+- 2026-12-10の改訂では、git操作の制約から `--tree`（git履歴を使わない照合）だけを実行した。第8節の作者以外の寄与は、抽出対象から外れた4ファイルが一覧に含まれないことと、GitHub GraphQLのblame（`-M -C` 相当のコピー検出なし）でCo-authored-byの行が0であることから導いた値で、`git log --follow`・`git blame -M -C` による全件の再計算ではない。cloneのある環境で `--tree` なしの照合を再実行すること。
 - 分類は、ファイル名・import・行数・一部の本文を読んだ判断である。「分割して抽出」の行は、除く部分を理由欄に書いたが、E09-02で実際に切り出すまで独立にbuildできるかは未検証（E09-03のSpikeで確かめる）。
 - `git blame -M -C` と `git log --follow` は、同じリポジトリ内の移動・コピーと名前変更しか追えない。他リポジトリやWebからの貼り付けは、表示が無ければ検出できない（第8.4節の検索は表示のあるものだけを見つける）。
 - `Codex` アカウントがAIエージェント用であること、`原田優輝` が作者本人であることは推測で、確認していない。
@@ -903,7 +937,8 @@ VideoQ内でライセンス表示のあるファイル（`apps/api/src/features/
 
 | 資料 | 参照 |
 |---|---|
-| VideoQ リポジトリ（固定commit） | https://github.com/videoq-jp/videoq/tree/65e242ef48c6c46226ec3aea920aedfa115fe52d （2026-12-09にclone） |
+| VideoQ リポジトリ（固定commit） | https://github.com/videoq-jp/videoq/tree/65e242ef48c6c46226ec3aea920aedfa115fe52d （2026-12-09にclone。2026-12-10の改訂は https://codeload.github.com/videoq-jp/videoq/tar.gz/65e242ef48c6c46226ec3aea920aedfa115fe52d を展開して確認） |
+| oauth-grant 4ファイルのblame | `gh api graphql`（`repository(owner:"videoq-jp",name:"videoq").object(oid:"65e242ef…").blame(path:…)`、2026-12-10） |
 | manifest・lockfile | 固定commitの `package.json`、`apps/*/package.json`、`packages/*/package.json`、`package-lock.json`（lockfileVersion 3） |
 | GitHubのcommitとアカウント種別 | `gh api repos/videoq-jp/videoq/commits/{9b4e39081ffd,a2dbc77760ed,0b668bbe0896,36cf06bf681a,546f77718dfd}`（2026-12-09） |
 | 設計書 | `docs/architecture/katastudio-design-v0.10.md` §5、§26.1〜26.5 |

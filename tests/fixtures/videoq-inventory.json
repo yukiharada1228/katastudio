@@ -681,8 +681,8 @@
    "path": "apps/api/tsconfig.application.json",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "application/domainだけをDOM・Node型無しで型検査する設定（内側の純度の強制）",
+   "extraction": "split",
+   "reason": "application/domainだけをDOM・Node型無しで型検査する設定（内側の純度の強制）。includeに列挙されたVideoQ業務のファイル（`src/features/lti/*`・lms・courses・chat・videos、`src/application/lti-authorization.ts` 等）を除き、設定の形だけを残す",
    "covered_files": 1
   },
   {
@@ -881,8 +881,8 @@
    "path": "apps/api/src/application/creation-idempotency.ts",
    "kind": "file",
    "classification": "optional",
-   "extraction": "whole",
-   "reason": "作成操作の冪等性キーの扱い（D1でのbatch原子性と組み合わせる汎用部品）",
+   "extraction": "split",
+   "reason": "作成操作の冪等性キーの検証と結果判定。action の列挙（`request_video_upload`・`create_youtube_video`・`create_course`）は業務固有のため除き、生成アプリで定義する",
    "covered_files": 1
   },
   {
@@ -929,8 +929,8 @@
    "path": "apps/api/src/application/csv.ts",
    "kind": "file",
    "classification": "optional",
-   "extraction": "whole",
-   "reason": "CSV出力の汎用ヘルパ",
+   "extraction": "split",
+   "reason": "CSVの安全な行生成（数式injection対策・quote）。チャット履歴の列定義（`CHAT_HISTORY_HEADER`・`chatHistoryCsvRow`、excludedの `chat-history.ts` に依存）を除く",
    "covered_files": 1
   },
   {
@@ -1169,8 +1169,8 @@
    "path": "apps/api/src/lib/mail.ts",
    "kind": "file",
    "classification": "optional",
-   "extraction": "whole",
-   "reason": "メール送信（magic link等）。宛先・本文はVideoQ固有の値を持たない汎用部品",
+   "extraction": "split",
+   "reason": "メール送信（transactional）。未確定の `lib/deployment.ts` の `requireFeature(env, \"emailDelivery\")`（edition判定）を除く。editionの要否はE09-02で決める",
    "covered_files": 1
   },
   {
@@ -1218,8 +1218,8 @@
    "kind": "dir",
    "classification": "core",
    "extraction": "whole",
-   "reason": "共通middleware（request-id、logger、cors、security-headers、error-handler）",
-   "covered_files": 5
+   "reason": "共通middleware（request-id、logger、error-handler）。cors・security-headersは個別の行（分割）",
+   "covered_files": 3
   },
   {
    "path": "apps/api/src/middleware/auth.ts",
@@ -1227,6 +1227,22 @@
    "classification": "core",
    "extraction": "split",
    "reason": "session取得・認証要求のmiddleware。MCP（mcp-auth）・Bearer経路を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/middleware/cors.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "CORS（credentials付きのSPA向け許可）。MCPのヘッダ（`Mcp-Session-Id`・`Mcp-Protocol-Version`・`Mcp-Method`・`Mcp-Name`）とMCP/OAuth公開経路（`isMcpProtocolPath`）の分岐を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/middleware/security-headers.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "APIレスポンス共通のセキュリティヘッダ（nosniff、frame埋め込み禁止、Referrer-Policy）。LTI・Classroom経路（`/api/lti/`・`/api/classroom/`）のHTMLだけframe埋め込みを許す分岐を除く",
    "covered_files": 1
   },
   {
@@ -1249,8 +1265,8 @@
    "path": "apps/api/src/shared/log-path.ts",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "ログに出すpathの正規化",
+   "extraction": "split",
+   "reason": "ログに出すpathの正規化（tokenを含むsegmentの伏せ字）。講座招待（`/course-invitations/`）のパターンを除き、Better Authのreset-password・verify-emailを残す",
    "covered_files": 1
   },
   {
@@ -1273,8 +1289,8 @@
    "path": "apps/api/src/shared/csv.ts",
    "kind": "file",
    "classification": "optional",
-   "extraction": "whole",
-   "reason": "CSVの汎用ヘルパ",
+   "extraction": "split",
+   "reason": "CSVのstreaming出力の形。チャット履歴export（`streamChatHistoryCsv`、excludedの `chat-repository.ts` に依存）を除き、`csvRow` の再exportだけを残す",
    "covered_files": 1
   },
   {
@@ -1394,7 +1410,7 @@
    "kind": "file",
    "classification": "core",
    "extraction": "split",
-   "reason": "Better AuthのSQLiteテーブル（user/session/account/verification等）。apikey・jwks・oauth*はoptional/除外、modern.tsへの参照は分割時に切り離す",
+   "reason": "Better AuthのSQLiteテーブル（user/session/account/verification等）。apikey・jwksはoptional、oauth*（MCP用OAuth認可サーバのテーブル）は除外、modern.tsへの参照は分割時に切り離す",
    "covered_files": 1
   },
   {
@@ -1473,8 +1489,8 @@
    "path": "apps/api/src/persistence/auth.ts",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "リクエスト毎のBetter Authインスタンス生成（withAuth）",
+   "extraction": "split",
+   "reason": "Better Authの永続化をbackend別に選ぶcomposition。PostgreSQL分岐（`db/pool`・`postgres/auth` の動的import）を除き、D1分岐だけを残す",
    "covered_files": 1
   },
   {
@@ -1482,7 +1498,7 @@
    "kind": "file",
    "classification": "core",
    "extraction": "split",
-   "reason": "Better Auth drizzle adapter（provider sqlite、transaction false）。oauth-grant上書きはoptional",
+   "reason": "Better Auth drizzle adapter（provider sqlite、transaction false）。oauth-grant上書き（MCP用OAuth認可サーバ）は除く",
    "covered_files": 1
   },
   {
@@ -1504,9 +1520,9 @@
   {
    "path": "apps/api/src/persistence/d1/oauth-grant-repository.ts",
    "kind": "file",
-   "classification": "optional",
-   "extraction": "whole",
-   "reason": "OAuth grant削除をD1 batchで原子的に行うRepository（auth moduleでtransaction false時の補償）",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "MCP用OAuth認可サーバのgrant取り消し。provider pluginが定義する `oauthConsent`・`oauthAccessToken`・`oauthRefreshToken` を削除する（MCPは除外対象）",
    "covered_files": 1
   },
   {
@@ -1537,16 +1553,16 @@
    "path": "apps/api/src/persistence/d1/idempotency-retention-repository.ts",
    "kind": "file",
    "classification": "optional",
-   "extraction": "whole",
-   "reason": "冪等性レコードの保持期間管理",
+   "extraction": "split",
+   "reason": "冪等性レコードの保持期間管理（期限切れの有界削除）。対象テーブル `mcpIdempotencyRecords`（excludedの `db/schema/sqlite/modern.ts`、MCP作成ツール用）を、抽出後に定義する冪等性テーブルへ差し替える",
    "covered_files": 1
   },
   {
    "path": "apps/api/src/persistence/contracts/user-repository.ts",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "ユーザーRepository Port",
+   "extraction": "split",
+   "reason": "利用者Repository Port。`CurrentUser` をexcludedの `application/account-summary.ts`（video_count・upload quota等を持つ）からimport・re-exportしているため、その型を除き汎用の利用者型を新たに定義する",
    "covered_files": 1
   },
   {
@@ -1560,9 +1576,9 @@
   {
    "path": "apps/api/src/persistence/contracts/oauth-grant-repository.ts",
    "kind": "file",
-   "classification": "optional",
-   "extraction": "whole",
-   "reason": "OAuth grant Repository Port",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "MCP用OAuth認可サーバ（`@better-auth/oauth-provider`）のgrant取り消しPort（MCPは除外対象）",
    "covered_files": 1
   },
   {
@@ -1697,8 +1713,8 @@
    "path": "apps/api/test/log-path.test.ts",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "log-pathのテスト",
+   "extraction": "split",
+   "reason": "log-pathのテスト。動画・講座・講座招待のpathを使う例を除く",
    "covered_files": 1
   },
   {
@@ -1848,17 +1864,17 @@
   {
    "path": "apps/api/test/oauth-grant.integration.test.ts",
    "kind": "file",
-   "classification": "optional",
-   "extraction": "split",
-   "reason": "OAuth grant Repositoryの統合テスト",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "MCP用OAuth grant Repositoryの統合テスト（MCPは除外対象）",
    "covered_files": 1
   },
   {
    "path": "apps/api/test/persistence/contracts/oauth-grant.contract.ts",
    "kind": "file",
-   "classification": "optional",
-   "extraction": "whole",
-   "reason": "OAuth grant Repositoryの契約定義",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "MCP用OAuth grant Repositoryの契約定義（MCPは除外対象。excludedの `test/helpers/login-fixture.ts` にも依存）",
    "covered_files": 1
   },
   {
@@ -1953,8 +1969,8 @@
    "path": "apps/api/test/billing-redirects.test.ts",
    "kind": "file",
    "classification": "optional",
-   "extraction": "whole",
-   "reason": "billing redirectのテスト",
+   "extraction": "split",
+   "reason": "課金のredirect先検証のテスト。excludedの `repositories/billing-repository.ts` のimport・mockと、動画・storage・文字起こしのquota fixtureを除く",
    "covered_files": 1
   },
   {
@@ -2041,8 +2057,8 @@
    "path": "apps/web/.storybook/vite.config.ts",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "Storybook用のVite設定",
+   "extraction": "split",
+   "reason": "Storybook用のVite設定。`VITE_USE_S3_STORAGE`（動画storage）のdefineを除く",
    "covered_files": 1
   },
   {
@@ -2305,8 +2321,8 @@
    "path": "apps/web/vitest.unit.config.ts",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "unit（jsdom + Testing Library）設定",
+   "extraction": "split",
+   "reason": "unit（jsdom + Testing Library）設定。`VITE_USE_S3_STORAGE`（動画storage）の環境変数を除く",
    "covered_files": 1
   },
   {
@@ -2321,8 +2337,8 @@
    "path": "apps/web/vitest.setup.ts",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "jest-dom等のsetup",
+   "extraction": "split",
+   "reason": "unitテストのsetup（jest-dom・QueryClient・FeedbackProvider・react-router等のmock）。excludedのi18n翻訳JSON（`src/i18n/locales/`）のimport、`AppNav`・`lib/i18n`・`lib/api`（動画URL・チャット・アップロード関数）のmockを除く",
    "covered_files": 1
   },
   {
@@ -2401,8 +2417,8 @@
    "path": "apps/web/src/env.d.ts",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "Viteの環境変数型",
+   "extraction": "split",
+   "reason": "Viteの環境変数型。`VITE_USE_S3_STORAGE`（動画storage）と `VITE_DEPLOYMENT_EDITION`（edition、未確定）を除く",
    "covered_files": 1
   },
   {
@@ -2633,8 +2649,8 @@
    "path": "apps/web/src/lib/document-logout.test.tsx",
    "kind": "file",
    "classification": "core",
-   "extraction": "whole",
-   "reason": "document-logoutのテスト",
+   "extraction": "split",
+   "reason": "document-logoutのテスト。excludedの `DocumentNavigation`（文書・料金ページのnavigation）を描画する検証を除く",
    "covered_files": 1
   },
   {
@@ -6126,7 +6142,7 @@
    "yukiharada1228"
   ],
   "scope": "core・optionalのパスに含まれる全ファイル（git log --follow）",
-  "files_examined": 239,
+  "files_examined": 235,
   "non_author_commits": [
    {
     "name": "Codex",
@@ -7213,8 +7229,8 @@
   ],
   "blame": {
    "command": "git blame -M -C --line-porcelain <commit> -- <file>（author行の名前のみ集計）",
-   "files_examined": 239,
-   "total_lines": 15788,
+   "files_examined": 235,
+   "total_lines": 15511,
    "lines_in_commits_with_coauthor_trailers": 2768,
    "files_with_coauthor_trailer_lines": 79,
    "files_with_non_author_lines": [
@@ -7685,9 +7701,9 @@
   "third_party_notice_scan": {
    "pattern": "copyright|@license|spdx-license|licensed under|license:|\\(c\\) ?\\d{4}|all rights reserved|adapted from|ported from|based on .*https?://|taken from|stackoverflow\\.com|gist\\.github",
    "flags": "i",
-   "files_scanned": 239,
+   "files_scanned": 235,
    "hits": []
   },
-  "files_without_non_author_lines": 214
+  "files_without_non_author_lines": 210
  }
 }
