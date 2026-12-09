@@ -4819,7 +4819,8 @@
   "requirement_acceptance_refs": [
    "ST-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#299",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -4838,14 +4839,13 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
    "area:framework",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -5011,7 +5011,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -5019,7 +5019,7 @@
    "area:database",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -7471,7 +7471,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -7480,7 +7480,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -10013,7 +10013,9 @@
    "DB-03-AT",
    "DB-06-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "conditional",
+  "delivered_by": "#298",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -10036,7 +10038,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -10044,8 +10046,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:conditional"
   ]
  },
  {
@@ -10185,7 +10187,9 @@
    "DB-04-AT",
    "PER-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "conditional",
+  "delivered_by": "#300",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -10208,7 +10212,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -10216,8 +10220,8 @@
    "area:sandbox",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:conditional"
   ]
  },
  {
@@ -10488,7 +10492,9 @@
   "design_refs": [
    "§9.1"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（E26-04）: drizzle-kit 1.0.0-rc.6 は参照される表の再構築を `PRAGMA foreign_keys=OFF`＋`__new_X`＋DROP＋RENAME で生成し、D1のローカル適用で子行が黙って消える（CASCADE）か値が変わる（SET NULL）。E26-02はE27-01（危険判定）に依存しない保守的な暫定措置だけを持つ: db:generate が生成した migration.sql に `DROP TABLE`・`__new_` 表の作成・`PRAGMA foreign_keys=OFF`・`REPLACE`（`INSERT OR REPLACE`／`UPDATE OR REPLACE` を含む）・`DELETE` のいずれかがあれば、FKの有無を問わず全て「自動適用しない」と表示し、db:migrate:local は明示の指定なしには適用しない。spikes/ のコードは本体へ持ち込まず、この単純な文字列検査を starter 側に書く。FKグラフによる精密な判定（safe／requires_trial）はE27-01がこの検査を置き換える。書換え先は docs/spikes/E26-04.md の安全手順（R2）"
+  ],
   "title": "生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local）",
   "summary": "生成アプリの標準script（db:generate、db:check、db:status、db:migrate:local の基本経路）を実装し、Drizzle schemaの変更からSQLを生成してローカルD1へ適用し、履歴と差分を出力できるようにする。",
   "adr_related": [],
@@ -10809,7 +10815,9 @@
   "design_refs": [
    "§9.1"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（E26-04）: データ保持検査は表ごとの行数だけでなく主キー集合と全列の値、`pragma_foreign_key_list` の定義、`pragma_foreign_key_check` を前後比較する（SET NULL では行数が変わらず値だけが変わり、foreign_key_check も空のままだった）。fixtureには CASCADE の孫、自己参照、複合FK、SET NULL、RESTRICT の親を含める（spikes/e26-04/run.mjs）"
+  ],
   "title": "db:verify（空DB再構築・旧版upgrade・データ保持）と db:seed",
   "summary": "migration品質を検証する db:verify（一時DBでの空DB再構築、旧版fixtureからのupgrade、制約とデータ保持の検査）と、開発専用の再実行可能な合成データ投入 db:seed を実装する。",
   "adr_related": [],
@@ -10970,7 +10978,9 @@
   "design_refs": [
    "§9.1"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（E26-04、docs/spikes/E26-04.md）: 次を「危険」として規則化する（参照実装 spikes/e26-04/lib/detect.mjs とその単体テスト）。DROP_FK_PARENT＝他の表（行が残り得るもの）から参照される表の DROP TABLE（Drizzleの再構築 `__new_X`→DROP X→RENAME を含む。参照動作が CASCADE なら子行の削除、SET NULL なら値の変更、RESTRICT／NO ACTION なら失敗。自己参照FKでは `__new_X` 自身が子になり行が消える）／DELETE_FK_PARENT／DELETE_WITHOUT_BACKUP／DEFER_OFF（`PRAGMA defer_foreign_keys=OFF` は違反を捨てる）／REPLACE_FK_PARENT＝参照される表への `REPLACE INTO`・`INSERT OR REPLACE`・`UPDATE OR REPLACE`（置換で消える行に ON DELETE 動作が走る。ローカルD1で posts_c 3→1 を実測、spikes/e26-04/results/replace-probe.json）。表名は `main.` 付きも同じ表として扱い、他のschemaは判断不能。認識できない文（`WITH … DELETE`、`RETURNING`、VACUUM、仮想表など）と、参照される表の UPDATE／upsert（ON UPDATE 動作は未モデル化）は安全ではなく判断不能とする。既知の未対応: 表定義の `ON CONFLICT REPLACE` 句による暗黙のREPLACE、トリガー内の文（トリガーは判断不能）。`PRAGMA foreign_keys=OFF` はD1のmigration内で無効なので安全の根拠にしない。親表の改名→DROP（legacy_alter_table=ONでも子のFKが改名先へ書き換わる）も危険。判定は文ごとにFKグラフ（直前のsnapshot.json）を更新して行う。E26-04の安全手順（退避→空にする→再構築→復元、defer_foreign_keys=ON、pragma_foreign_key_check と行数のCHECKガード）に一致するものは requires_trial とし、複製への試験適用で行・主キー・値の保持を確認できた場合だけ安全とする"
+  ],
   "title": "危険migration判定（SQL構文解析・schema差分・一時DB試験）",
   "summary": "生成されたmigrationを、SQL構文解析・schema差分・一時DBでの試験適用により 安全／危険／判断不能 に分類し、危険または判断不能の場合は理由とデータへの影響を出力して管理された適用経路を停止する。",
   "adr_related": [],

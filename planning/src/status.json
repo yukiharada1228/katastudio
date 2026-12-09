@@ -80,5 +80,19 @@
   "status": "done",
   "outcome": "conditional",
   "pr": "#296"
+ },
+ "E26-04": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#298"
+ },
+ "E26-05": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#300"
+ },
+ "E09-01": {
+  "status": "done",
+  "pr": "#299"
  }
 }

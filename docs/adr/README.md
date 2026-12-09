@@ -22,7 +22,7 @@
 | [ADR-014](ADR-014.md) | グラフrevisionとID | proposed | E13-01 | AN-01 |
 | [ADR-015](ADR-015.md) | 権限スキップ採否 | proposed | E06-03 | SEC-01 |
 | [ADR-016](ADR-016.md) | Drizzle／Wranglerの固定版・生成物配置・適用履歴 | accepted | E26-03 | DB-01, DB-02, DB-06 |
-| [ADR-017](ADR-017.md) | DBバックアップ・復元・本番expand／contract | proposed | E26-05, E27-02 | DB-03, DB-04 |
+| [ADR-017](ADR-017.md) | DBバックアップ・復元・本番expand／contract | accepted | E26-05, E27-02 | DB-03, DB-04 |
 | [ADR-018](ADR-018.md) | 全Skill同期・ライセンス・発見制限と更新方式 | proposed | E01-08, E12-02, E12-01 | AG-03, AG-04, INIT-03 |
 | [ADR-019](ADR-019.md) | Drizzle必須・生SQL例外・永続化依存境界・静的検査の限界 | proposed | E29-07 | DB-08, DB-09, DB-10, DB-13 |
 | [ADR-020](ADR-020.md) | Better Auth Google OAuth・session・三認証境界 | deferred | E05-S01 | AUTH-01, AUTH-04 |
