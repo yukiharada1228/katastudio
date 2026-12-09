@@ -1,0 +1,939 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.1.0",
+  "revision": "sha256:5cfc891066c81afde4f24f39b4ff28329a2066a9f4b95a7a18f326e27f7b4d59",
+  "verifiedRevision": "sha256:5cfc891066c81afde4f24f39b4ff28329a2066a9f4b95a7a18f326e27f7b4d59",
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 10,
+    "filesFailed": 0,
+    "filesSkipped": 1,
+    "filesTotal": 11
+  },
+  "files": [
+    {
+      "lineCount": 22,
+      "path": "apps/api/src/adapters/drizzle-todo-repository.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 16,
+      "path": "apps/api/src/adapters/memory-todo-repository.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 25,
+      "path": "apps/api/src/db/schema.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 8,
+      "path": "apps/api/src/ports/todo-repository.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 30,
+      "path": "apps/api/src/trpc/routers/todo.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 18,
+      "path": "apps/api/src/use-cases/create-todo.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 20,
+      "path": "apps/web/src/TodoList.tsx",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": null,
+      "path": "apps/web/src/a.css",
+      "status": "skipped"
+    },
+    {
+      "lineCount": 15,
+      "path": "apps/web/src/client.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 12,
+      "path": "apps/web/src/main.tsx",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "apps/web/src/side.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "exported": true,
+        "framework": "react"
+      },
+      "id": "component:apps/web/src/TodoList.tsx#TodoList",
+      "kind": "component",
+      "label": "TodoList",
+      "path": "apps/web/src/TodoList.tsx",
+      "qualifiedName": "TodoList",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "apps/web/src/TodoList.tsx",
+          "range": {
+            "endLine": 5,
+            "startLine": 5
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "todo_id",
+        "dataType": "integer",
+        "notNull": null,
+        "primaryKey": null,
+        "unique": null
+      },
+      "id": "db-column:apps/api/src/db/schema.ts#notes.todoId",
+      "kind": "db-column",
+      "label": "notes.todoId",
+      "path": "apps/api/src/db/schema.ts",
+      "qualifiedName": "notes.todoId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 16,
+            "startLine": 16
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": null
+      },
+      "id": "db-column:apps/api/src/db/schema.ts#todos.id",
+      "kind": "db-column",
+      "label": "todos.id",
+      "path": "apps/api/src/db/schema.ts",
+      "qualifiedName": "todos.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 5,
+            "startLine": 5
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "title",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:apps/api/src/db/schema.ts#todos.title",
+      "kind": "db-column",
+      "label": "todos.title",
+      "path": "apps/api/src/db/schema.ts",
+      "qualifiedName": "todos.title",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 6,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "notes"
+      },
+      "id": "db-table:apps/api/src/db/schema.ts#notes",
+      "kind": "db-table",
+      "label": "notes",
+      "path": "apps/api/src/db/schema.ts",
+      "qualifiedName": "notes",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 14,
+            "startLine": 14
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "todos"
+      },
+      "id": "db-table:apps/api/src/db/schema.ts#todos",
+      "kind": "db-table",
+      "label": "todos",
+      "path": "apps/api/src/db/schema.ts",
+      "qualifiedName": "todos",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 4,
+            "startLine": 4
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "ecosystem": "npm",
+        "packageName": "@trpc/client"
+      },
+      "id": "external:npm/@trpc/client",
+      "kind": "external",
+      "label": "@trpc/client",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "ecosystem": "npm",
+        "packageName": "react"
+      },
+      "id": "external:npm/react",
+      "kind": "external",
+      "label": "react",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/api/src/adapters/drizzle-todo-repository.ts",
+      "kind": "file",
+      "label": "drizzle-todo-repository.ts",
+      "path": "apps/api/src/adapters/drizzle-todo-repository.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/api/src/adapters/memory-todo-repository.ts",
+      "kind": "file",
+      "label": "memory-todo-repository.ts",
+      "path": "apps/api/src/adapters/memory-todo-repository.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/api/src/db/schema.ts",
+      "kind": "file",
+      "label": "schema.ts",
+      "path": "apps/api/src/db/schema.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/api/src/ports/todo-repository.ts",
+      "kind": "file",
+      "label": "todo-repository.ts",
+      "path": "apps/api/src/ports/todo-repository.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/api/src/trpc/routers/todo.ts",
+      "kind": "file",
+      "label": "todo.ts",
+      "path": "apps/api/src/trpc/routers/todo.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/api/src/use-cases/create-todo.ts",
+      "kind": "file",
+      "label": "create-todo.ts",
+      "path": "apps/api/src/use-cases/create-todo.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "tsx"
+      },
+      "id": "file:apps/web/src/TodoList.tsx",
+      "kind": "file",
+      "label": "TodoList.tsx",
+      "path": "apps/web/src/TodoList.tsx",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "css"
+      },
+      "id": "file:apps/web/src/a.css",
+      "kind": "file",
+      "label": "a.css",
+      "path": "apps/web/src/a.css",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/web/src/client.ts",
+      "kind": "file",
+      "label": "client.ts",
+      "path": "apps/web/src/client.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "tsx"
+      },
+      "id": "file:apps/web/src/main.tsx",
+      "kind": "file",
+      "label": "main.tsx",
+      "path": "apps/web/src/main.tsx",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/web/src/side.ts",
+      "kind": "file",
+      "label": "side.ts",
+      "path": "apps/web/src/side.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "exported": true,
+        "symbolKind": "class"
+      },
+      "id": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value",
+      "kind": "symbol",
+      "label": "DrizzleTodoRepository",
+      "path": "apps/api/src/adapters/drizzle-todo-repository.ts",
+      "qualifiedName": "DrizzleTodoRepository",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "apps/api/src/adapters/drizzle-todo-repository.ts",
+          "range": {
+            "endLine": 7,
+            "startLine": 7
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "exported": true,
+        "symbolKind": "class"
+      },
+      "id": "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository#value",
+      "kind": "symbol",
+      "label": "MemoryTodoRepository",
+      "path": "apps/api/src/adapters/memory-todo-repository.ts",
+      "qualifiedName": "MemoryTodoRepository",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "apps/api/src/adapters/memory-todo-repository.ts",
+          "range": {
+            "endLine": 4,
+            "startLine": 4
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "exported": true,
+        "symbolKind": "interface"
+      },
+      "id": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type",
+      "kind": "symbol",
+      "label": "TodoRepository",
+      "path": "apps/api/src/ports/todo-repository.ts",
+      "qualifiedName": "TodoRepository",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "apps/api/src/ports/todo-repository.ts",
+          "range": {
+            "endLine": 3,
+            "startLine": 3
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "exported": true,
+        "symbolKind": "function"
+      },
+      "id": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value",
+      "kind": "symbol",
+      "label": "createTodo",
+      "path": "apps/api/src/use-cases/create-todo.ts",
+      "qualifiedName": "createTodo",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "apps/api/src/use-cases/create-todo.ts",
+          "range": {
+            "endLine": 6,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "procedurePath": "todo.create",
+        "procedureType": "mutation"
+      },
+      "id": "trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create",
+      "kind": "trpc-procedure",
+      "label": "todo.create",
+      "path": "apps/api/src/trpc/routers/todo.ts",
+      "qualifiedName": "todoRouter.create",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "apps/api/src/trpc/routers/todo.ts",
+          "range": {
+            "endLine": 12,
+            "startLine": 12
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "callType": "mutation"
+      },
+      "evidence": [
+        {
+          "kind": "call-expression",
+          "path": "apps/web/src/TodoList.tsx",
+          "range": {
+            "endLine": 9,
+            "startLine": 9
+          },
+          "symbol": "client.todo.create.mutate"
+        }
+      ],
+      "from": "component:apps/web/src/TodoList.tsx#TodoList",
+      "id": "calls-procedure|component:apps/web/src/TodoList.tsx#TodoList|trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create",
+      "kind": "calls-procedure",
+      "resolutionStatus": "resolved",
+      "to": "trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create"
+    },
+    {
+      "attributes": {
+        "callType": null
+      },
+      "evidence": [
+        {
+          "kind": "call-expression",
+          "path": "apps/web/src/client.ts",
+          "range": {
+            "endLine": 11,
+            "startLine": 11
+          },
+          "symbol": "client[name].mutate"
+        }
+      ],
+      "from": "file:apps/web/src/client.ts",
+      "id": "calls-procedure|file:apps/web/src/client.ts|?unknown:#client[name].mutate",
+      "kind": "calls-procedure",
+      "reason": "needs-type-information",
+      "resolutionStatus": "unknown",
+      "target": {
+        "symbol": "client[name].mutate"
+      },
+      "to": null
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 16,
+            "startLine": 16
+          }
+        }
+      ],
+      "from": "db-table:apps/api/src/db/schema.ts#notes",
+      "id": "contains|db-table:apps/api/src/db/schema.ts#notes|db-column:apps/api/src/db/schema.ts#notes.todoId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:apps/api/src/db/schema.ts#notes.todoId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 5,
+            "startLine": 5
+          }
+        }
+      ],
+      "from": "db-table:apps/api/src/db/schema.ts#todos",
+      "id": "contains|db-table:apps/api/src/db/schema.ts#todos|db-column:apps/api/src/db/schema.ts#todos.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:apps/api/src/db/schema.ts#todos.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 6,
+            "startLine": 6
+          }
+        }
+      ],
+      "from": "db-table:apps/api/src/db/schema.ts#todos",
+      "id": "contains|db-table:apps/api/src/db/schema.ts#todos|db-column:apps/api/src/db/schema.ts#todos.title",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:apps/api/src/db/schema.ts#todos.title"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 14,
+            "startLine": 14
+          }
+        }
+      ],
+      "from": "file:apps/api/src/db/schema.ts",
+      "id": "contains|file:apps/api/src/db/schema.ts|db-table:apps/api/src/db/schema.ts#notes",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:apps/api/src/db/schema.ts#notes"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 4,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "file:apps/api/src/db/schema.ts",
+      "id": "contains|file:apps/api/src/db/schema.ts|db-table:apps/api/src/db/schema.ts#todos",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:apps/api/src/db/schema.ts#todos"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "apps/api/src/trpc/routers/todo.ts",
+          "range": {
+            "endLine": 12,
+            "startLine": 12
+          }
+        }
+      ],
+      "from": "file:apps/api/src/trpc/routers/todo.ts",
+      "id": "contains|file:apps/api/src/trpc/routers/todo.ts|trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "apps/web/src/TodoList.tsx",
+          "range": {
+            "endLine": 5,
+            "startLine": 5
+          }
+        }
+      ],
+      "from": "file:apps/web/src/TodoList.tsx",
+      "id": "contains|file:apps/web/src/TodoList.tsx|component:apps/web/src/TodoList.tsx#TodoList",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "component:apps/web/src/TodoList.tsx#TodoList"
+    },
+    {
+      "attributes": {
+        "constraintName": null,
+        "onDelete": "cascade"
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 16,
+            "startLine": 16
+          },
+          "symbol": "todos.id"
+        }
+      ],
+      "from": "db-column:apps/api/src/db/schema.ts#notes.todoId",
+      "id": "foreign-key|db-column:apps/api/src/db/schema.ts#notes.todoId|db-column:apps/api/src/db/schema.ts#todos.id",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:apps/api/src/db/schema.ts#todos.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "apps/api/src/adapters/drizzle-todo-repository.ts",
+          "range": {
+            "endLine": 7,
+            "startLine": 7
+          }
+        }
+      ],
+      "from": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value",
+      "id": "implements|symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value|symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type",
+      "kind": "implements",
+      "resolutionStatus": "resolved",
+      "to": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "apps/api/src/adapters/memory-todo-repository.ts",
+          "range": {
+            "endLine": 4,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository#value",
+      "id": "implements|symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository#value|symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type",
+      "kind": "implements",
+      "resolutionStatus": "resolved",
+      "to": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "react",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/web/src/TodoList.tsx",
+          "range": {
+            "endLine": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:apps/web/src/TodoList.tsx",
+      "id": "imports|file:apps/web/src/TodoList.tsx|external:npm/react",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "external:npm/react"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./client",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/web/src/TodoList.tsx",
+          "range": {
+            "endLine": 2,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:apps/web/src/TodoList.tsx",
+      "id": "imports|file:apps/web/src/TodoList.tsx|file:apps/web/src/client.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/web/src/client.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "@trpc/client",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/web/src/client.ts",
+          "range": {
+            "endLine": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:apps/web/src/client.ts",
+      "id": "imports|file:apps/web/src/client.ts|external:npm/@trpc/client",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "external:npm/@trpc/client"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./missing",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/web/src/main.tsx",
+          "range": {
+            "endLine": 4,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "file:apps/web/src/main.tsx",
+      "id": "imports|file:apps/web/src/main.tsx|?unresolved:./missing#",
+      "kind": "imports",
+      "reason": "module-not-found",
+      "resolutionStatus": "unresolved",
+      "target": {
+        "specifier": "./missing"
+      },
+      "to": null
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./TodoList",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/web/src/main.tsx",
+          "range": {
+            "endLine": 3,
+            "startLine": 3
+          }
+        }
+      ],
+      "from": "file:apps/web/src/main.tsx",
+      "id": "imports|file:apps/web/src/main.tsx|file:apps/web/src/TodoList.tsx",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/web/src/TodoList.tsx"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./a.css",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/web/src/main.tsx",
+          "range": {
+            "endLine": 2,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:apps/web/src/main.tsx",
+      "id": "imports|file:apps/web/src/main.tsx|file:apps/web/src/a.css",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/web/src/a.css"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./side",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/web/src/main.tsx",
+          "range": {
+            "endLine": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:apps/web/src/main.tsx",
+      "id": "imports|file:apps/web/src/main.tsx|file:apps/web/src/side.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/web/src/side.ts"
+    },
+    {
+      "attributes": {},
+      "candidates": [
+        "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value",
+        "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository#value"
+      ],
+      "evidence": [
+        {
+          "kind": "call-expression",
+          "path": "apps/api/src/use-cases/create-todo.ts",
+          "range": {
+            "endLine": 10,
+            "startLine": 10
+          },
+          "symbol": "repository.save"
+        }
+      ],
+      "from": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value",
+      "id": "invokes|symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value|?ambiguous:#repository.save",
+      "kind": "invokes",
+      "reason": "multiple-candidates",
+      "resolutionStatus": "ambiguous",
+      "target": {
+        "symbol": "repository.save"
+      },
+      "to": null
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "call-expression",
+          "path": "apps/api/src/trpc/routers/todo.ts",
+          "range": {
+            "endLine": 14,
+            "startLine": 14
+          },
+          "symbol": "createTodo"
+        }
+      ],
+      "from": "trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create",
+      "id": "invokes|trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create|symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value",
+      "kind": "invokes",
+      "resolutionStatus": "resolved",
+      "to": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value"
+    },
+    {
+      "attributes": {
+        "access": "write"
+      },
+      "evidence": [
+        {
+          "kind": "call-expression",
+          "path": "apps/api/src/adapters/drizzle-todo-repository.ts",
+          "range": {
+            "endLine": 12,
+            "startLine": 12
+          },
+          "symbol": "db.insert(todos)"
+        }
+      ],
+      "from": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value",
+      "id": "references-table|symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value|db-table:apps/api/src/db/schema.ts#todos",
+      "kind": "references-table",
+      "resolutionStatus": "resolved",
+      "to": "db-table:apps/api/src/db/schema.ts#todos"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "graph.columns-not-literal",
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "apps/api/src/db/schema.ts",
+          "range": {
+            "endLine": 18,
+            "startLine": 14
+          },
+          "symbol": "notes"
+        }
+      ],
+      "message": "Columns of table notes are composed with a spread; only the columns written literally are shown.",
+      "relatedIds": [
+        "db-table:apps/api/src/db/schema.ts#notes"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "TS2307",
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/web/src/main.tsx",
+          "range": {
+            "endLine": 4,
+            "startLine": 4
+          }
+        }
+      ],
+      "message": "Cannot find module './missing' or its corresponding type declarations.",
+      "relatedIds": [
+        "imports|file:apps/web/src/main.tsx|?unresolved:./missing#"
+      ],
+      "severity": "error"
+    }
+  ]
+}

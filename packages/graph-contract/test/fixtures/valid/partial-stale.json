@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.1.0",
+  "revision": "sha256:9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+  "verifiedRevision": "sha256:c06b7a1f8344ed54ddb177a1becb47bb349cb63e49a31d365918d1148b16fbf8",
+  "status": "partial",
+  "stale": true,
+  "coverage": {
+    "filesAnalyzed": 2,
+    "filesFailed": 1,
+    "filesSkipped": 0,
+    "filesTotal": 3
+  },
+  "files": [
+    {
+      "lineCount": 9,
+      "path": "src/broken.ts",
+      "status": "failed"
+    },
+    {
+      "lineCount": 4,
+      "path": "src/ok.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 2,
+      "path": "src/日本語 ファイル#1.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/broken.ts",
+      "kind": "file",
+      "label": "broken.ts",
+      "path": "src/broken.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/ok.ts",
+      "kind": "file",
+      "label": "ok.ts",
+      "path": "src/ok.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/日本語%20ファイル%231.ts",
+      "kind": "file",
+      "label": "日本語 ファイル#1.ts",
+      "path": "src/日本語 ファイル#1.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "exported": true,
+        "symbolKind": "function"
+      },
+      "id": "symbol:src/日本語%20ファイル%231.ts#default#value",
+      "kind": "symbol",
+      "label": "default export",
+      "path": "src/日本語 ファイル#1.ts",
+      "qualifiedName": "default",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "src/日本語 ファイル#1.ts",
+          "range": {
+            "endLine": 1,
+            "startLine": 1
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "src/日本語 ファイル#1.ts",
+          "range": {
+            "endLine": 2,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/日本語%20ファイル%231.ts",
+      "id": "contains|file:src/日本語%20ファイル%231.ts|symbol:src/日本語%20ファイル%231.ts#default#value",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "symbol:src/日本語%20ファイル%231.ts#default#value"
+    },
+    {
+      "attributes": {
+        "dynamic": true,
+        "specifier": null,
+        "typeOnly": null
+      },
+      "evidence": [
+        {
+          "kind": "dynamic-import",
+          "path": "src/ok.ts",
+          "range": {
+            "endLine": 3,
+            "startLine": 3
+          },
+          "symbol": "import(name)"
+        }
+      ],
+      "from": "file:src/ok.ts",
+      "id": "imports|file:src/ok.ts|?unknown:#import(name)",
+      "kind": "imports",
+      "reason": "dynamic-expression",
+      "resolutionStatus": "unknown",
+      "target": {
+        "symbol": "import(name)"
+      },
+      "to": null
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./日本語 ファイル#1",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/ok.ts",
+          "range": {
+            "endLine": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/ok.ts",
+      "id": "imports|file:src/ok.ts|file:src/日本語%20ファイル%231.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/日本語%20ファイル%231.ts"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "TS1128",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "src/broken.ts",
+          "range": {
+            "endLine": 5,
+            "startLine": 5
+          }
+        }
+      ],
+      "message": "Declaration or statement expected.",
+      "relatedIds": [],
+      "severity": "error"
+    }
+  ]
+}

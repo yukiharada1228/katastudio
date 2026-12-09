@@ -1,0 +1,485 @@
+{
+  "id collision: two different nodes with the same id": [
+    {
+      "code": "id-collision",
+      "path": [
+        "nodes",
+        19,
+        "id"
+      ],
+      "message": "node file:apps/web/src/side.ts collides with a different node at 18"
+    }
+  ],
+  "dangling edge: to is not a node": [
+    {
+      "code": "dangling-edge",
+      "path": [
+        "edges",
+        18,
+        "to"
+      ],
+      "message": "file:apps/web/src/side.ts is not a node"
+    }
+  ],
+  "dangling edge: from is not a node": [
+    {
+      "code": "dangling-edge",
+      "path": [
+        "edges",
+        15,
+        "from"
+      ],
+      "message": "from file:apps/web/src/main.tsx is not a node"
+    },
+    {
+      "code": "dangling-edge",
+      "path": [
+        "edges",
+        16,
+        "from"
+      ],
+      "message": "from file:apps/web/src/main.tsx is not a node"
+    },
+    {
+      "code": "dangling-edge",
+      "path": [
+        "edges",
+        17,
+        "from"
+      ],
+      "message": "from file:apps/web/src/main.tsx is not a node"
+    },
+    {
+      "code": "dangling-edge",
+      "path": [
+        "edges",
+        18,
+        "from"
+      ],
+      "message": "from file:apps/web/src/main.tsx is not a node"
+    }
+  ],
+  "line out of range": [
+    {
+      "code": "line-out-of-range",
+      "path": [
+        "edges",
+        16,
+        "evidence",
+        0,
+        "range",
+        "endLine"
+      ],
+      "message": "line 13 is beyond apps/web/src/main.tsx (12 lines)"
+    }
+  ],
+  "absolute POSIX path in evidence": [
+    {
+      "code": "absolute-path",
+      "path": [
+        "edges",
+        16,
+        "evidence",
+        0,
+        "path"
+      ],
+      "message": "path must be relative to the project root"
+    }
+  ],
+  "absolute Windows path in a file entry": [
+    {
+      "code": "absolute-path",
+      "path": [
+        "files",
+        0,
+        "path"
+      ],
+      "message": "path must be relative to the project root"
+    }
+  ],
+  "UNC path": [
+    {
+      "code": "absolute-path",
+      "path": [
+        "files",
+        0,
+        "path"
+      ],
+      "message": "path must be relative to the project root"
+    }
+  ],
+  "path traversal": [
+    {
+      "code": "path-traversal",
+      "path": [
+        "nodes",
+        18,
+        "path"
+      ],
+      "message": "path contains a \"..\" segment"
+    }
+  ],
+  "HTML in a label": [
+    {
+      "code": "markup-in-text",
+      "path": [
+        "nodes",
+        18,
+        "label"
+      ],
+      "message": "text must not contain \"<\" or \">\" (no HTML)"
+    }
+  ],
+  "HTML in attributes (import specifier)": [
+    {
+      "code": "schema",
+      "path": [
+        "edges",
+        16,
+        "attributes",
+        "specifier"
+      ],
+      "message": "specifier must not contain line breaks, tabs, quotes, backslash or \"<>\""
+    },
+    {
+      "code": "markup-in-text",
+      "path": [
+        "edges",
+        16,
+        "attributes",
+        "specifier"
+      ],
+      "message": "text must not contain \"<\" or \">\" (no HTML)"
+    }
+  ],
+  "executable URL in attributes": [
+    {
+      "code": "markup-in-text",
+      "path": [
+        "edges",
+        16,
+        "attributes",
+        "specifier"
+      ],
+      "message": "text must not be an executable URL"
+    }
+  ],
+  "arbitrary attribute (html/code field) on a node": [
+    {
+      "code": "unknown-field",
+      "path": [
+        "nodes",
+        18,
+        "attributes"
+      ],
+      "message": "Unrecognized key: \"html\""
+    }
+  ],
+  "executable code as an attribute value (function source)": [
+    {
+      "code": "schema",
+      "path": [
+        "nodes",
+        1,
+        "attributes",
+        "dataType"
+      ],
+      "message": "must be an SQL type name"
+    }
+  ],
+  "unknown node kind": [
+    {
+      "code": "unknown-kind",
+      "path": [
+        "nodes",
+        18,
+        "kind"
+      ],
+      "message": "Invalid discriminator value. Expected 'file' | 'external' | 'symbol' | 'component' | 'trpc-procedure' | 'route' | 'db-table' | 'db-column'"
+    }
+  ],
+  "unknown edge kind": [
+    {
+      "code": "unknown-kind",
+      "path": [
+        "edges",
+        16,
+        "kind"
+      ],
+      "message": "Invalid option: expected one of \"imports\"|\"re-exports\"|\"contains\"|\"calls-procedure\"|\"invokes\"|\"routes-to\"|\"references-table\"|\"foreign-key\"|\"relation\"|\"implements\"|\"state-transition\""
+    }
+  ],
+  "unknown evidence kind": [
+    {
+      "code": "unknown-kind",
+      "path": [
+        "edges",
+        16,
+        "evidence",
+        0,
+        "kind"
+      ],
+      "message": "Invalid option: expected one of \"declaration\"|\"import-declaration\"|\"export-declaration\"|\"dynamic-import\"|\"require-call\"|\"call-expression\"|\"type-reference\"|\"jsx-element\"|\"registration\"|\"schema-declaration\""
+    }
+  ],
+  "layout coordinates are not part of the contract": [
+    {
+      "code": "unknown-field",
+      "path": [
+        "nodes",
+        18
+      ],
+      "message": "Unrecognized keys: \"x\", \"y\""
+    }
+  ],
+  "duplicate node": [
+    {
+      "code": "duplicate-node",
+      "path": [
+        "nodes",
+        19
+      ],
+      "message": "node file:apps/web/src/side.ts appears twice (first at 18)"
+    }
+  ],
+  "duplicate edge": [
+    {
+      "code": "duplicate-edge",
+      "path": [
+        "edges",
+        17
+      ],
+      "message": "edge imports|file:apps/web/src/main.tsx|file:apps/web/src/TodoList.tsx appears twice (first at 16)"
+    }
+  ],
+  "duplicate evidence in one edge": [
+    {
+      "code": "duplicate-evidence",
+      "path": [
+        "edges",
+        16,
+        "evidence",
+        1
+      ],
+      "message": "the same evidence appears twice"
+    }
+  ],
+  "node id not derived by the stable ID rules": [
+    {
+      "code": "id-mismatch",
+      "path": [
+        "nodes",
+        18,
+        "id"
+      ],
+      "message": "id file:apps/web/src/side-renamed.ts should be file:apps/web/src/side.ts"
+    },
+    {
+      "code": "dangling-edge",
+      "path": [
+        "edges",
+        18,
+        "to"
+      ],
+      "message": "file:apps/web/src/side.ts is not a node"
+    }
+  ],
+  "edge id not derived by the stable ID rules": [
+    {
+      "code": "id-mismatch",
+      "path": [
+        "edges",
+        16,
+        "id"
+      ],
+      "message": "id edge-1 should be imports|file:apps/web/src/main.tsx|file:apps/web/src/TodoList.tsx"
+    }
+  ],
+  "case-only collision of file paths": [
+    {
+      "code": "id-case-collision",
+      "path": [
+        "files",
+        11,
+        "path"
+      ],
+      "message": "apps/web/src/Side.ts and apps/web/src/side.ts differ only by case"
+    }
+  ],
+  "fixed edge direction: foreign-key from parent table to child column": [
+    {
+      "code": "edge-direction",
+      "path": [
+        "edges",
+        9,
+        "from"
+      ],
+      "message": "foreign-key cannot start at a db-table node (allowed: db-column)"
+    }
+  ],
+  "fixed edge direction: imports into a symbol": [
+    {
+      "code": "edge-direction",
+      "path": [
+        "edges",
+        16,
+        "to"
+      ],
+      "message": "imports cannot end at a trpc-procedure node (allowed: file, external)"
+    }
+  ],
+  "evidence in a file that is not in files": [
+    {
+      "code": "unknown-file",
+      "path": [
+        "edges",
+        16,
+        "evidence",
+        0,
+        "path"
+      ],
+      "message": "apps/web/src/elsewhere.ts is not in files"
+    }
+  ],
+  "coverage does not match files": [
+    {
+      "code": "coverage-mismatch",
+      "path": [
+        "coverage",
+        "filesAnalyzed"
+      ],
+      "message": "coverage.filesAnalyzed is 9, files say 10"
+    }
+  ],
+  "complete status with a failed file": [
+    {
+      "code": "status-inconsistent",
+      "path": [
+        "status"
+      ],
+      "message": "a complete result has no failed files"
+    }
+  ],
+  "failed status with nodes": [
+    {
+      "code": "status-inconsistent",
+      "path": [
+        "status"
+      ],
+      "message": "a failed result has no nodes or edges (the Studio keeps the last good result, marked stale)"
+    }
+  ],
+  "partial status without a diagnostic": [
+    {
+      "code": "status-inconsistent",
+      "path": [
+        "status"
+      ],
+      "message": "a partial result needs a warning or error diagnostic saying what is missing"
+    }
+  ],
+  "unsupported schema version": [
+    {
+      "code": "unsupported-schema-version",
+      "path": [
+        "schemaVersion"
+      ],
+      "message": "schemaVersion 2 is not supported (supported: 1)"
+    }
+  ],
+  "analyzerVersion without semver": [
+    {
+      "code": "schema",
+      "path": [
+        "analyzerVersion"
+      ],
+      "message": "analyzerVersion must be <package name>@<semver>"
+    }
+  ],
+  "not in canonical order": [
+    {
+      "code": "not-sorted",
+      "path": [
+        "nodes"
+      ],
+      "message": "nodes are not in canonical order (use canonicalizeEnvelope)"
+    }
+  ],
+  "resolved edge with an unresolved reason": [
+    {
+      "code": "unknown-field",
+      "path": [
+        "edges",
+        16
+      ],
+      "message": "Unrecognized key: \"reason\""
+    }
+  ],
+  "unresolved edge that still points at a node": [
+    {
+      "code": "resolution-inconsistent",
+      "path": [
+        "edges",
+        15,
+        "to"
+      ],
+      "message": "Invalid input: expected null, received string"
+    }
+  ],
+  "unknown edge with an unresolved-only reason": [
+    {
+      "code": "resolution-inconsistent",
+      "path": [
+        "edges",
+        1,
+        "reason"
+      ],
+      "message": "Invalid option: expected one of \"needs-type-information\"|\"dynamic-expression\"|\"dynamic-dispatch\"|\"unsupported-syntax\"|\"parse-error\"|\"limit-exceeded\""
+    }
+  ],
+  "ambiguous edge with one candidate": [
+    {
+      "code": "resolution-inconsistent",
+      "path": [
+        "edges",
+        19,
+        "candidates"
+      ],
+      "message": "Too small: expected array to have >=2 items"
+    }
+  ],
+  "diagnostic refers to an element that does not exist": [
+    {
+      "code": "dangling-reference",
+      "path": [
+        "diagnostics",
+        0,
+        "relatedIds",
+        0
+      ],
+      "message": "file:nowhere.ts is not a node or edge"
+    }
+  ],
+  "control character in a label": [
+    {
+      "code": "control-character",
+      "path": [
+        "nodes",
+        18,
+        "label"
+      ],
+      "message": "text contains a control character"
+    }
+  ],
+  "contains edge cannot be unresolved": [
+    {
+      "code": "resolution-inconsistent",
+      "path": [
+        "edges",
+        2,
+        "resolutionStatus"
+      ],
+      "message": "contains edges are always resolved"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.1.0",
+  "revision": "sha256:2e1cfa82b035c26cbbbdae632cea070514eb8b773f616aaeaf668e2f0be8f10d",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 0,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 0
+  },
+  "files": [],
+  "nodes": [],
+  "edges": [],
+  "diagnostics": []
+}
