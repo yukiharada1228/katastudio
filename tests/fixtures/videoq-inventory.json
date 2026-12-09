@@ -1,0 +1,7693 @@
+{
+ "schema_version": 1,
+ "issue": "E09-01",
+ "source": {
+  "repository": "https://github.com/videoq-jp/videoq",
+  "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+  "commit_date": "2026-12-07T02:52:55Z",
+  "retrieved": "2026-12-09",
+  "tracked_files": 4670,
+  "history_commits": 4578
+ },
+ "classifications": {
+  "core": "初期スターターへ抽出する汎用基盤",
+  "optional": "任意moduleとして必要時に抽出する汎用部品",
+  "excluded": "抽出しない（業務固有・PostgreSQL経路・デジタル庁DS由来・運用・生成物など）",
+  "undetermined": "未確定。判断材料が足りないため抽出対象に含めない"
+ },
+ "extraction_modes": {
+  "whole": "ファイル（ディレクトリ）全体を抽出",
+  "split": "汎用部分と業務固有部分が混在するため分割して抽出",
+  "none": "抽出しない"
+ },
+ "paths": [
+  {
+   "path": ".dockerignore",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのコンテナ運用設定（オンプレ・Python worker向け）",
+   "covered_files": 1
+  },
+  {
+   "path": ".env.example",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ運用の環境変数一覧（動画・RAG・PostgreSQL・LTI等を含む）。生成アプリでは新規に定義する",
+   "covered_files": 1
+  },
+  {
+   "path": ".github/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQの運用CI・依存自動化・デプロイ・Moodle/オンプレ検証。CI手順は参照のみで、KataStudioのCIは別途設計する",
+   "covered_files": 472
+  },
+  {
+   "path": ".github/workflows/ci.yml",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "主CI。hono-test・frontend-*ジョブの手順（npm ci --ignore-scripts、typecheck、lint、test、workers test、build）だけを参照・分割して取り込む。動画・Python・Terraform等のジョブは除外",
+   "covered_files": 1
+  },
+  {
+   "path": ".gitignore",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ固有の無視パターン（Python・Terraform・動画成果物等）。生成アプリでは新規作成する",
+   "covered_files": 1
+  },
+  {
+   "path": ".gitmodules",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "whisper.cpp submoduleの定義（推論、除外対象）",
+   "covered_files": 1
+  },
+  {
+   "path": ".node-version",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Node.jsの版固定（26.14.0）。生成アプリの実行環境の版固定の前例",
+   "covered_files": 1
+  },
+  {
+   "path": ".nvmrc",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": ".node-versionと同じNode.jsの版固定",
+   "covered_files": 1
+  },
+  {
+   "path": ".python-version",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Python worker・推論用のPython版固定（除外対象）。生成アプリのPython版はKataStudio側で別途決める",
+   "covered_files": 1
+  },
+  {
+   "path": "Caddyfile.dev",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのローカル開発用リバースプロキシ（オンプレ・PostgreSQL構成）",
+   "covered_files": 1
+  },
+  {
+   "path": "LICENSE",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのPolyForm Noncommercial 1.0.0。抽出物はMITで提供されるため持ち込まない（docs/legal/third-party-licenses.md §2.1）",
+   "covered_files": 1
+  },
+  {
+   "path": "README.md",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ製品の説明",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/README.md",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのapps構成の説明",
+   "covered_files": 1
+  },
+  {
+   "path": "artifacts/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQの計測・検証成果物",
+   "covered_files": 417
+  },
+  {
+   "path": "assets/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのブランド資産（ロゴ等。商標）",
+   "covered_files": 7
+  },
+  {
+   "path": "charts/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Helm chart（オンプレ・推論の運用）",
+   "covered_files": 46
+  },
+  {
+   "path": "docker-compose.yml",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレ・PostgreSQL構成のローカル環境",
+   "covered_files": 1
+  },
+  {
+   "path": "docs/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQの設計・運用文書。事実確認の参照にのみ使い、複製しない",
+   "covered_files": 577
+  },
+  {
+   "path": "eslint.shared.mjs",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "共有ESLint flat config（@eslint/js + typescript-eslint型情報ルール + react-hooks）。業務依存なし",
+   "covered_files": 1
+  },
+  {
+   "path": "infra/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Terraform・Ansible・DB保守等のVideoQ運用インフラ",
+   "covered_files": 203
+  },
+  {
+   "path": "package-lock.json",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "解決版の照合に使う証跡（本書の差分表）。生成アプリのlockfileは抽出後の依存で再生成する",
+   "covered_files": 1
+  },
+  {
+   "path": "package.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "workspaces・devDependencies（native TypeScript 7 + TypeScript 6 alias）・overrides（typescript: $typescript等）を分割して抽出。apps/docs・apps/demo-video・docusaurus/mermaid/sockjs/serve-handler由来のoverridesは除外",
+   "covered_files": 1
+  },
+  {
+   "path": "scripts/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQの運用スクリプト（brand、gitops、gpu、onprem）",
+   "covered_files": 54
+  },
+  {
+   "path": "scripts/test-eslint.mjs",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "native tsc とTypeScript 6 API・型情報lintルールが実際に動くことを確かめるprobe。業務依存なし",
+   "covered_files": 1
+  },
+  {
+   "path": "whisper.cpp",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "ggml-org/whisper.cppのsubmodule（推論、除外対象）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/demo-video/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Remotionによる宣伝動画制作（Remotion独自ライセンス）。動画固有",
+   "covered_files": 73
+  },
+  {
+   "path": "apps/docs/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Docusaurusの製品文書サイト",
+   "covered_files": 70
+  },
+  {
+   "path": "apps/inference/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "推論サーバ（whisper、whispercpp、llamacpp、vllm）。動画・RAG固有",
+   "covered_files": 73
+  },
+  {
+   "path": "apps/security/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "OpenSSL等のセキュリティパッチ管理（推論・worker用コンテナ）",
+   "covered_files": 16
+  },
+  {
+   "path": "apps/worker/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Python worker（SQS/Lambda、psycopgで直接DBアクセス、OpenAI）。動画・RAG固有",
+   "covered_files": 174
+  },
+  {
+   "path": "packages/domain/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQの共有カーネル。大半が動画・チャット・講座固有",
+   "covered_files": 17
+  },
+  {
+   "path": "packages/domain/package.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "ワークスペース共有カーネルのmanifestの形（依存ゼロ、exports）。名前@videoq/domainは改名する",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/domain/tsconfig.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "共有カーネルの型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/domain/tsconfig.eslint.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "共有カーネルのlint用型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/domain/eslint.config.mjs",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "共有カーネルのESLint設定（eslint.shared.mjsを利用）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/domain/src/text-value.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "文字列値オブジェクトの汎用ヘルパ（業務語彙なし）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/domain/src/deployment.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "cloud/onpremのedition判定。KataStudioの生成アプリにeditionの概念が要るか未決定（E09-02で判断）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/domain/src/share-slug.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "共有リンクのslug検証。共有リンク機能を持つ生成アプリ向けの任意部品",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/domain/src/billing-catalog.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing moduleの料金カタログ。VideoQのプラン定義（業務値）を除き形だけ取り込む",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "tRPC契約パッケージのうちVideoQ業務の手続き・schema",
+   "covered_files": 29
+  },
+  {
+   "path": "packages/trpc/package.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "契約パッケージのmanifestの形（runtime依存は@trpc/server・zod・共有カーネルのみ）。名前@videoq/trpcは改名する",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/tsconfig.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "契約パッケージの型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/tsconfig.eslint.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "契約パッケージのlint用型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/eslint.config.mjs",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "契約パッケージのESLint設定",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/init.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "initTRPCとerrorFormatter（ApplicationErrorをapplicationCodeへ写す）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/context.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "TrpcContext型とctx.call注入の形。VideoQの手続き名の型は除く",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/router.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "appRouterの組立の形。VideoQ業務のrouter群は除く",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/index.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "公開exportの形。業務schemaのexportは除く",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/schema.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "汎用のZod入出力部品。業務schemaは除く",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/text-value.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "文字列入力のZod部品（業務語彙なし）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/resource-id.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "リソースID入力のZod部品（業務語彙なし）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/transport-limits.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "httpBatchLink等の転送上限の共有定数",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/routers/account.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "アカウント手続き（auth module）。VideoQ固有の項目を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/routers/admin.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "管理者向けユーザー管理手続き（admin module）。VideoQの利用枠・フラグを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/routers/billing.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing module（Stripe）の手続き",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/inputs/account.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "アカウント手続きの入力schema（auth module）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/inputs/admin.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "管理者手続きの入力schema（admin module）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/inputs/billing.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing手続きの入力schema",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/inputs/index.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "入力schemaの集約export。業務schemaと汎用schemaの境界をE09-02で決める",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/admin-user-limits.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "管理者ユーザー一覧の上限定数（admin module）",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/public-demo.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ公開デモの定数（lib/rate-limitが参照するため分割時に切り離す）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ API固有",
+   "covered_files": 0
+  },
+  {
+   "path": "apps/api/.dev.vars.example",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "ローカル秘密値の雛形。Better Auth・Google OAuth等の汎用変数のみ取り込み、動画・RAG・LTI・PostgreSQLの変数は除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/Dockerfile",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレ（Node・PostgreSQL）用コンテナ",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/Dockerfile.local",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレのローカル用コンテナ",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/drizzle/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "PostgreSQL経路のmigration（72 SQL + snapshot）。D1経路のみを扱うため抽出しない",
+   "covered_files": 139
+  },
+  {
+   "path": "apps/api/drizzle.config.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "PostgreSQL経路のDrizzle Kit設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/drizzle-d1/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "D1経路のmigration（VideoQ業務schemaの26 migration + meta）。生成アプリでは抽出したschemaからdrizzle-kit generateで作り直す",
+   "covered_files": 53
+  },
+  {
+   "path": "apps/api/drizzle.d1.config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "D1経路のDrizzle Kit設定（dialect sqlite、out drizzle-d1）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/eslint.config.mjs",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "レイヤー境界のno-restricted-imports allowlist（domain/application/persistence/featuresの依存方向）。VideoQのcontext名と業務例外を除いて分割抽出",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/package.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "API workspaceのmanifest。hono・tRPC・drizzle・better-auth・wrangler・vitest等の汎用依存とscript（typecheck、test:workers、db:d1:*）のみ取り込む",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/prototype/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "DB無しprototypeのVideoQ業務シナリオデータ",
+   "covered_files": 2
+  },
+  {
+   "path": "apps/api/scripts/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "PostgreSQL migration・PG→D1移行・受入試験・運用のスクリプト",
+   "covered_files": 130
+  },
+  {
+   "path": "apps/api/scripts/scaffold-use-case.mjs",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "use case雛形生成（contracts/service/composition/fixture/回帰テストを生成）。生成CLIの前例。出力テンプレートのVideoQ固有部分を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/scripts/run-use-case.mjs",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "use caseをprototype runtimeで実行する補助。生成CLIの前例",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/scripts/check-migrations.mjs",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "migration検査。PostgreSQL・D1のどちら（または両方）を対象とするかを読み切っていない",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/security/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "APIコンテナのSBOM・脆弱性例外（オンプレ）",
+   "covered_files": 2
+  },
+  {
+   "path": "apps/api/skills/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ開発用のAgent Skill",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/r2-cors.production.json",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "本番R2のCORS設定（本番識別子を含む）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/README.md",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ APIの説明",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/.gitignore",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ API固有の無視パターン",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/tsconfig.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "API workspaceの型検査設定。PG・オンプレ用のpathを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/tsconfig.application.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "application/domainだけをDOM・Node型無しで型検査する設定（内側の純度の強制）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/tsconfig.eslint.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "lint用型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/tsconfig.acceptance.json",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ受入試験スクリプト用",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/tsconfig.d1-tools.json",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "PG→D1移行ツール用",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/type-tests/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ業務モデルの型テスト",
+   "covered_files": 4
+  },
+  {
+   "path": "apps/api/type-tests/use-case-bus.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "use-case-busの型テスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/vitest.config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Node上のunitテスト設定。PostgreSQL統合テスト用の設定を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/vitest.workers.config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "@cloudflare/vitest-plugin（workerd/Miniflare）でD1 migrationを適用して契約テストを走らせる設定。VideoQのbinding（Vectorize・Queue・DO等）を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/vitest.ownership.config.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのdomain rule ownership検査用",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/worker-configuration.d.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "wrangler typesの生成物（Cloudflare/MicrosoftのApache-2.0ヘッダーを含む）。生成アプリ側で再生成する",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/wrangler.jsonc",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Workers設定の構造（D1 binding DB、migrations_dir drizzle-d1、PERSISTENCE_BACKEND）。本番ID・route・R2・Vectorize・Queue・DO・Workflowsは除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/wrangler.d1-edge-benchmark.jsonc",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "D1性能計測用（本番識別子を含む）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/wrangler.d1-edge-benchmark-replica.jsonc",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "D1性能計測用",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/wrangler.d1-edge-benchmark-tokyo.jsonc",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "D1性能計測用",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/wrangler.d1-staging.jsonc",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのD1 staging環境",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/wrangler.d1-staging.v1.jsonc",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのD1 staging環境",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/wrangler.d1-staging.v2.jsonc",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのD1 staging環境",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/wrangler.d1-visual-staging.jsonc",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQの画像検索staging環境",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "動画・RAG・LMS等のVideoQ業務固有",
+   "covered_files": 396
+  },
+  {
+   "path": "apps/api/src/app.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Honoの組立（共通middleware、/api/trpc、health、onError）。動画・chat・MCP・LTI・LMS・billingのroute登録を除いて分割抽出",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/index.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Workers entry（fetch）。Queue・scheduled・Durable Object・Workflowのexportを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/types/bindings.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Workers bindingの型。pg・LTI・RAG用のbindingを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/errors.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "ApplicationErrorとFailureKind（業務依存なし）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/use-case-bus.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "型付きuse case registryによるdispatch（業務依存なし）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/scenario.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "prototype/テスト用のシナリオ型（業務依存なし）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/creation-idempotency.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "作成操作の冪等性キーの扱い（D1でのbatch原子性と組み合わせる汎用部品）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/user-id.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "ユーザーIDの正規化（auth module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/identity/google-account.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Googleアカウント連携の規則（Better Auth Google social loginに使う）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/identity/account-registration.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "アカウント登録の規則（auth module）。VideoQのsignup quota連携を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/identity/oauth-consent.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "MCP用OAuth認可サーバの同意（MCPは除外対象）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/identity/username.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "username pluginの規則（auth module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/application/csv.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "CSV出力の汎用ヘルパ",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/domain/billing/",
+   "kind": "dir",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing module（Stripe）の業務規則。VideoQの利用枠（AI消費・signup quota）の部分を除く",
+   "covered_files": 3
+  },
+  {
+   "path": "apps/api/src/domain/billing/ai-consumption.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "AI回答の消費量（RAG固有）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/domain/billing/quota-policy.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "動画・AIの利用枠（VideoQ固有）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/domain/billing/signup-quota.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのsignup枠",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/domain/identity/",
+   "kind": "dir",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "認証周りの業務規則（auth module）",
+   "covered_files": 3
+  },
+  {
+   "path": "apps/api/src/domain/identity/google-account.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Googleアカウント連携の業務規則（core authで使う）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/domain/identity/oauth-consent.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "MCP用OAuth同意（除外対象）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/domain/operations/",
+   "kind": "dir",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "job・retention・throttle・maintenanceの運用規則。動画処理jobと汎用job基盤が混在し、汎用部分の切り出し可否を判断していない",
+   "covered_files": 10
+  },
+  {
+   "path": "apps/api/src/durable-objects/rate-limiter.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "Durable Objectによるレート制限（rate limit module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/features/health/",
+   "kind": "dir",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "health/ready route",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/features/account/",
+   "kind": "dir",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "アカウント管理service（auth module）。動画・利用枠の集計を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/features/admin/",
+   "kind": "dir",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "管理者のユーザー管理（admin module）。onprem-users.tsは除外",
+   "covered_files": 2
+  },
+  {
+   "path": "apps/api/src/features/admin/onprem-users.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレのユーザー作成",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/features/billing/",
+   "kind": "dir",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing module（Stripe checkout・webhook）。AIのcost ledgerを除く",
+   "covered_files": 8
+  },
+  {
+   "path": "apps/api/src/features/billing/cost-ledger.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "AI回答のコスト台帳（RAG固有）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/integrations/generated/",
+   "kind": "dir",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "use case registry（scaffold-use-caseの出力先）。VideoQのuse case登録を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/integrations/prototype/",
+   "kind": "dir",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "DB・binding無しでtRPC手続きを起動するprototype composition（生成CLIの前例）",
+   "covered_files": 2
+  },
+  {
+   "path": "apps/api/src/integrations/billing.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing moduleのcomposition",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/integrations/stripe-gateway.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "Stripe SDKのadapter（billing module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/integrations/account-billing-deletion.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "アカウント削除時のbilling後始末（billing module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/integrations/account-credentials.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "アカウント資格情報のcomposition（auth module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/integrations/admin.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "admin moduleのcomposition",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/integrations/operational-policy/",
+   "kind": "dir",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "運用ポリシーの観測・通知。domain/operationsと同じく汎用部分の切り出し可否が未判断",
+   "covered_files": 2
+  },
+  {
+   "path": "apps/api/src/lib/auth.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Better Auth組立（createAuthWithPersistence）。core はGoogle social login + drizzle adapterのみ。magicLink・username・apiKey・admin・jwtはoptional、oauthProvider（MCP用）とdomain/lms参照は除外",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/auth-error-log.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "認証エラーのログ整形",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/auth-access.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "Bearer/JWT等によるアクセス判定。LMS resource-access・MCP用oauthProviderの部分を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/auth-security.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "admin・管理操作の認可補助。LMS・MCP同意の部分を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/api-key-policy.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "api-key pluginの設定値（auth module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/deployment.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "edition判定（packages/domain/src/deployment.tsと同じく未決定）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/mail.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "メール送信（magic link等）。宛先・本文はVideoQ固有の値を持たない汎用部品",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/rate-limit.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "レート制限（rate limit module）。公開デモ用の定数参照を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/rate-limit-history.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "レート制限の履歴計算（rate limit module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/request-timeout.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "外部fetchのtimeout補助",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/secret-encryption.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "利用者の秘密値の暗号化保存",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/lib/url.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "URL組立の汎用補助",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/middleware/",
+   "kind": "dir",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "共通middleware（request-id、logger、cors、security-headers、error-handler）",
+   "covered_files": 5
+  },
+  {
+   "path": "apps/api/src/middleware/auth.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "session取得・認証要求のmiddleware。MCP（mcp-auth）・Bearer経路を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/middleware/upload-session-auth.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "動画アップロードsession（動画固有）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/shared/errors.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "HTTPエラーとZodエラーの共通表現",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/shared/log-path.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "ログに出すpathの正規化",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/shared/datetime.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "日時の汎用ヘルパ",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/shared/crypto.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "乱数・ハッシュの汎用ヘルパ",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/shared/csv.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "CSVの汎用ヘルパ",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/trpc/context.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "リクエスト毎にhandlerを束ねてTrpcContext.callへ注入する形。VideoQ業務handlerの登録を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/trpc/handlers/shared.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "handler共通部品（認証済みユーザー取得、エラー写像）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/trpc/handlers/account.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "account手続きのhandler（auth module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/trpc/handlers/admin.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "admin手続きのhandler（admin module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/trpc/handlers/billing.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing手続きのhandler",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/runtime/prototype.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "DB無しprototype runtimeのentry（生成CLIの前例）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/runtime/prototype-app.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "prototype runtimeのHono組立",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/db/d1/",
+   "kind": "dir",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "D1経路の接続（drizzle(database)）とbatch等のquery builder補助",
+   "covered_files": 2
+  },
+  {
+   "path": "apps/api/src/db/errors.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "DB制約違反の判定補助（Drizzleのみに依存）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/db/materialized-cte.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "db/d1/query-builders.tsが参照するCTE補助（Drizzleのみに依存）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/db/sql-like.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "LIKEパターンのescape（検索を持つ生成アプリ向け）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/db/schema/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "PostgreSQL経路のDrizzle schema（pgTable）",
+   "covered_files": 6
+  },
+  {
+   "path": "apps/api/src/db/schema/sqlite/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "D1経路のVideoQ業務テーブル（動画・RAG・LMS・scene index等）",
+   "covered_files": 10
+  },
+  {
+   "path": "apps/api/src/db/schema/sqlite/columns.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "D1経路の共通column型（customType）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/db/schema/sqlite/better-auth.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Better AuthのSQLiteテーブル（user/session/account/verification等）。apikey・jwks・oauth*はoptional/除外、modern.tsへの参照は分割時に切り離す",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/db/schema/sqlite/index.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "D1 schemaの集約export。業務テーブルのexportを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/db/schema/sqlite/mutation-receipts.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "冪等性レコード（mutation receipt）のテーブル。D1の原子性パターンで使う",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ業務のRepositoryと、PostgreSQLへ写すpolicy SQL",
+   "covered_files": 25
+  },
+  {
+   "path": "apps/api/src/persistence/postgres/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "PostgreSQL経路のRepository実装（抽出しない）",
+   "covered_files": 64
+  },
+  {
+   "path": "apps/api/src/persistence/d1/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "D1経路のVideoQ業務Repository（動画・RAG・LMS等）",
+   "covered_files": 69
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ業務のRepository Port",
+   "covered_files": 57
+  },
+  {
+   "path": "apps/api/src/persistence/memory/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "prototype用のin-memory course Repository（VideoQ業務）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/backend.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "PERSISTENCE_BACKENDの判定。PostgreSQL・onprem分岐を除きD1のみにする",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/factory.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "backend判定 + 動的importでAdapterを生成するcompositionの形。業務Repositoryの生成を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/auth.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "リクエスト毎のBetter Authインスタンス生成（withAuth）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/d1/auth.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Better Auth drizzle adapter（provider sqlite、transaction false）。oauth-grant上書きはoptional",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/d1/user-repository.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "D1のユーザーRepository。account-summary（動画・利用枠の集計）参照を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/d1/user-secrets.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "利用者の秘密値のD1保存（secret-encryptionと組で使う）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/d1/oauth-grant-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "OAuth grant削除をD1 batchで原子的に行うRepository（auth moduleでtransaction false時の補償）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/d1/billing-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing moduleのD1 Repository",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "admin moduleのD1 Repository",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/d1/credential-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "資格情報のD1 Repository（auth module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/d1/idempotency-retention-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "冪等性レコードの保持期間管理",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/user-repository.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "ユーザーRepository Port",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/user-secrets.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "秘密値Repository Port",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/oauth-grant-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "OAuth grant Repository Port",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/billing-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing Repository Port",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/admin-user-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "admin Repository Port",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/credential-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "資格情報Repository Port",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/creation-idempotency.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "作成冪等性のPort",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/contracts/idempotency-retention-repository.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "冪等性レコード保持のPort",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/billing-policy-sql.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing規則のSQL写像（billing module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/persistence/admin-policy-sql.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "admin規則のSQL写像（admin module）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/src/repositories/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "旧Repository層の残存。新規の抽出はpersistence/contracts・d1を正とする",
+   "covered_files": 23
+  },
+  {
+   "path": "apps/api/test/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ業務・PostgreSQL・移行運用のテスト",
+   "covered_files": 593
+  },
+  {
+   "path": "apps/api/test/use-case-bus.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "use-case-busのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/error-handler.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "error-handler middlewareのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/health.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "health routeのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/shared/errors.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "shared/errorsのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/architecture-boundaries.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "レイヤー境界の検査テスト。VideoQのcontext一覧を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/auth-google.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Google social loginのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/better-auth-schema.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Better Auth schemaとDrizzle schemaの整合テスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/log-path.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "log-pathのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/persistence/backend.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "backend判定のテスト（D1のみにする）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/persistence/d1-fixture.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "workerd上でD1 migrationを適用する契約テスト用fixture",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/workers/env.d.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "workers test環境の型",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/workers/tsconfig.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "workers testの型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/workers/worker.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "workers test用のentry",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/helpers/auth.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "認証テスト補助。VideoQ業務fixtureへの依存の有無を読み切っていない",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/helpers/trpc.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "tRPCテスト補助。同上",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/helpers/persistence-error.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "永続化エラーのテスト補助。同上",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/setup.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "テストsetup。PostgreSQL統合テスト向けの処理を含むか読み切っていない",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/scaffold-use-case.test.mjs",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "scaffold-use-caseのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/prototype.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "prototype runtimeのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/mail.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "mailのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/secret-encryption.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "secret-encryptionのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/rate-limit.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "rate limitのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/rate-limit-contract.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "rate limitの契約テスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/contracts/rate-limit.contract.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "rate limitの契約定義",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/workers/rate-limit-contract.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "rate limitのworkerd契約テスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/workers/durable-objects.test.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "Durable Objectのテスト。rate-limiter以外（chat-execution、task-scheduler）との分離可否を読み切っていない",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/oauth-grant.integration.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "OAuth grant Repositoryの統合テスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/persistence/contracts/oauth-grant.contract.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "OAuth grant Repositoryの契約定義",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/persistence/contracts/credential.contract.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "資格情報Repositoryの契約定義",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/persistence/contracts/user-secrets.contract.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "秘密値Repositoryの契約定義",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/persistence/billing.integration.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing Repositoryの統合テスト（D1/PGの対のうちD1側）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/persistence/admin-users.integration.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "admin Repositoryの統合テスト（D1側）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/persistence/idempotency-retention.integration.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "冪等性保持の統合テスト（D1側）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/billing-catalog.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing catalogのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/billing-routes.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "billing routeのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/billing-webhook.integration.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "Stripe webhookの統合テスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/billing-stripe-sdk.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "Stripe SDK adapterのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/billing-subscription-policy.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "subscription規則のテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/billing-state-policy.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "billing state規則のテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/billing-redirects.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "billing redirectのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/username-policy.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "username規則のテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/google-account-policy.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Googleアカウント規則のテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/account-registration.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "アカウント登録のテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/api/test/admin-role-policy.test.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "admin role規則のテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ web固有",
+   "covered_files": 0
+  },
+  {
+   "path": "apps/web/.env.production",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ本番の公開設定値",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/.gitignore",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ web固有の無視パターン",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/.storybook/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Storybookのmock・fixture（VideoQ業務データ）",
+   "covered_files": 23
+  },
+  {
+   "path": "apps/web/.storybook/main.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Storybook設定（react-vite、addon docs/a11y/vitest、msw-storybook-addon、telemetry無効）。デジタル庁テーマ・VideoQ固有addon設定を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/.storybook/preview.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Storybook preview（MSW初期化・Provider）。デジタル庁CSS・VideoQ mockを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/.storybook/vite.config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Storybook用のVite設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/.storybook/public/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "msw initの生成物（mockServiceWorker.js）。生成アプリで再生成する",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/Dockerfile",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレ（nginx）用コンテナ",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/Dockerfile.dev",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレ開発用コンテナ",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/NOTICE",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "デジタル庁デザインシステム由来部品の告知（デジタル庁DS由来物は継承しない）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/THIRD_PARTY_LICENSES.md",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "デジタル庁デザインシステム由来部品のライセンス表示（同上）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/components.json",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "shadcn設定（デジタル庁DSレジストリ同期用）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/README.md",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ webの説明",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/STORYBOOK.md",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのStorybook運用文書",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/deployment-aliases.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "cloud/onpremのbuild alias。editionの扱い（deployment.ts）と同じく未決定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/eslint.config.js",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "web workspaceのESLint設定（src/applicationの依存制限を含む）。デジタル庁UI向け例外を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/index.html",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "SPAのHTML。VideoQのmeta・OGP・analyticsを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/index.onprem.html",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレ用HTML",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/javascript-budgets.json",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "バンドル予算。値はVideoQのchunk構成に依存するため形だけ取り込む",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/nginx.conf",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレ配信設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/package.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "web workspaceのmanifest。core/optionalに分類した依存とscriptのみ。Radix・cva・tailwind-merge・mediabunny・ui:sync等を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/postcss.config.mjs",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Tailwind 4（@tailwindcss/postcss）設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/public/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのアイコン・OG画像・デモ動画・mediabunnyの告知",
+   "covered_files": 30
+  },
+  {
+   "path": "apps/web/scripts/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "SEO・prerender・nginx・性能計測・デジタル庁UI同期",
+   "covered_files": 23
+  },
+  {
+   "path": "apps/web/scripts/csp-audit.mjs",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "build成果物のCSP監査",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/scripts/test-csp-audit.mjs",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "CSP監査のテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/scripts/javascript-budget.mjs",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "バンドル予算の検査",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/scripts/test-javascript-budget.mjs",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "バンドル予算検査のテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/scripts/install-storybook-browser.mjs",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Storybook browser test用のPlaywright browser導入補助",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/security/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "webコンテナのSBOM・脆弱性例外",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/tsconfig.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "web workspaceの型検査設定（project references）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/tsconfig.app.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "アプリの型検査設定。@/ alias等",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/tsconfig.application.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "src/applicationをDOM無しで型検査する設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/tsconfig.eslint.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "lint用型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/tsconfig.node.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Vite等の設定ファイル用の型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/tsconfig.storybook.json",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Storybook用の型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/vite.config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Vite設定（plugin-react-swc、/api proxy、manualChunks）。onprem HTML差替・deploymentAliases・prerenderを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/vitest.config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Vitest projects（unit + storybook）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/vitest.unit.config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "unit（jsdom + Testing Library）設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/vitest.storybook.config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Storybook browser test（@vitest/browser-playwright）設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/vitest.setup.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "jest-dom等のsetup",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/worker/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "配信WorkerのうちLP計測・LP media（マーケ固有）",
+   "covered_files": 2
+  },
+  {
+   "path": "apps/web/worker/index.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "Workers Static Assetsの配信Worker（run_worker_first）。SEO・legal・LPの処理を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/worker/env.d.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "配信Workerの型",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/worker/tsconfig.json",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "配信Workerの型検査設定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/wrangler.jsonc",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "split",
+   "reason": "配信Workerの設定。route・本番識別子を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQ業務画面（動画・チャット・LP・SEO・Moodle等）",
+   "covered_files": 353
+  },
+  {
+   "path": "apps/web/src/main.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "React entry（BrowserRouter、QueryClient devtools）。MeasuredRoot（性能計測）を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/AppRoot.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Provider構成（i18n、AuthProvider、FeedbackProvider）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/App.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "React Router declarative mode（Routes + lazy）の構成。VideoQのページ・SEO・deployment分岐を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/env.d.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Viteの環境変数型",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/index.css",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Tailwind 4・tw-animate-cssのimport。デジタル庁CSS（styles/digital-*）のimportを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/styles/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "デジタル庁デザインシステムのCSS・トークン、LP・料金ページのCSS（継承しない）",
+   "covered_files": 6
+  },
+  {
+   "path": "apps/web/src/components/ui/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "デジタル庁デザインシステム由来のshadcn形式UI部品（継承しない。Astryxで置き換え）",
+   "covered_files": 31
+  },
+  {
+   "path": "apps/web/src/lib/digital-agency/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "デジタル庁DS用のclass結合（extendTailwindMerge）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/components/auth/AuthProvider.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "セッション切替時にQueryClientを丸ごと差し替えるProvider。SEO・lib/api（動画等を含む）参照を除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/components/auth/__tests__/AuthProvider.test.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "AuthProviderのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/components/common/FeedbackProvider.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "通知・確認dialogのProviderの挙動。表示はデジタル庁UI（components/ui、cn）に依存するためAstryxで作り直し、挙動だけを分割抽出",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/components/common/feedback.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "Feedback contextの型とhook",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/components/common/__tests__/FeedbackProvider.test.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "FeedbackProviderの挙動テスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/hooks/useAuth.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "認証状態のhook。lib/api（動画等を含む）からauth部分だけを使う形に分割",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/hooks/useAuthForm.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "useState + FormData + useMutationのフォーム補助",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/hooks/useInfiniteScroll.ts",
+   "kind": "file",
+   "classification": "optional",
+   "extraction": "whole",
+   "reason": "無限スクロールのhook",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/i18n/config.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "i18next初期化（ja既定、静的import）。VideoQの翻訳リソースは除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/trpc.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "createTRPCOptionsProxy + httpBatchLink/splitLink + unauthorizedLink。@videoq/trpcの名前を改める",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/queryClient.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "appQueryClientとreplaceAppQueryClient（既定retry false等）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/cacheInvalidation.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "cancelQueries→invalidateQueriesの規約。VideoQ手続きのkeyを除く",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/jsonFetch.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "非RPCのJSON fetchラッパ（Accept-Language付与）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/api-error.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "TRPCClientErrorからapplicationCodeを取り出す",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/apiConfig.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "API base URL",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/auth-client.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "better-auth/react client。core はGoogle social loginのみ、api-key等のpluginはoptional、oauthProvider（MCP用）は除外",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/authSession.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "session取得",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/session-events.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "401等のsessionイベント",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/authRedirect.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "ログイン後のredirect先の検証",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/authConfig.ts",
+   "kind": "file",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "認証方式の表示設定。deployment（edition）判定に依存するため未決定",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/oauthResume.ts",
+   "kind": "file",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "MCP用OAuth認可フローの再開（MCPは除外対象）",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/document-logout.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "ログアウト時の文書遷移",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/utils/errorHandling.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "エラーメッセージの取り出し",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/utils/__tests__/errorHandling.test.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "errorHandlingのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/document-logout.test.tsx",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "whole",
+   "reason": "document-logoutのテスト",
+   "covered_files": 1
+  },
+  {
+   "path": "apps/web/src/lib/__tests__/",
+   "kind": "dir",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "web libのテスト群。core対象（trpc・queryClient・cacheInvalidation等）と業務テストが混在し、ファイル単位の振り分けをしていない",
+   "covered_files": 37
+  },
+  {
+   "path": "apps/web/src/hooks/__tests__/",
+   "kind": "dir",
+   "classification": "undetermined",
+   "extraction": "none",
+   "reason": "hooksのテスト群。useAuth等の汎用hookと業務hookのテストが混在し、ファイル単位の振り分けをしていない",
+   "covered_files": 22
+  },
+  {
+   "path": "apps/web/src/application/",
+   "kind": "dir",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "React非依存の業務workflow（動画・チャット・講座等）。構造（DOM無し型検査）の前例のみtsconfig.application.jsonで継承",
+   "covered_files": 25
+  }
+ ],
+ "packages": [
+  {
+   "path": "package.json",
+   "name": "videoq (root)",
+   "manager": "npm workspaces root",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "devDependencies・overrides・engines・workspacesの型。docs・demo-video関連の設定を除く"
+  },
+  {
+   "path": "apps/api",
+   "name": "@videoq/api",
+   "manager": "npm workspace",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "Hono + tRPC + D1(Drizzle) + Better AuthのAPI。D1経路と汎用基盤だけを分割抽出し、動画・RAG・LMS・LTI・MCP・PostgreSQL経路は除外"
+  },
+  {
+   "path": "apps/web",
+   "name": "@videoq/web",
+   "manager": "npm workspace",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "React + React Router + TanStack Query + tRPCのSPA。統合方式と品質基盤だけを分割抽出し、業務画面・デジタル庁DS由来物は除外"
+  },
+  {
+   "path": "packages/domain",
+   "name": "@videoq/domain",
+   "manager": "npm workspace",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "共有カーネルの形と汎用ファイルのみ（大半は業務固有で除外）。改名する"
+  },
+  {
+   "path": "packages/trpc",
+   "name": "@videoq/trpc",
+   "manager": "npm workspace",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "契約パッケージ（router + Zod入出力 + ctx.call）の構造のみ。手続きはVideoQ業務のため作り直す。改名する"
+  },
+  {
+   "path": "apps/docs",
+   "name": "@videoq/docs",
+   "manager": "npm workspace",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Docusaurus文書サイト"
+  },
+  {
+   "path": "apps/demo-video",
+   "name": "@videoq/demo-video",
+   "manager": "npm workspace",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Remotionによる宣伝動画（動画固有、Remotion独自ライセンス）"
+  },
+  {
+   "path": ".github/deploy-tools",
+   "name": ".github/deploy-tools/package.json",
+   "manager": "npm (workspace外)",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQのデプロイ補助ツール（npm、workspace外）"
+  },
+  {
+   "path": ".github/operations-tools",
+   "name": ".github/operations-tools/package.json",
+   "manager": "npm (workspace外)",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "VideoQの運用補助ツール（npm、workspace外）"
+  },
+  {
+   "path": ".github/runtime-tools",
+   "name": ".github/runtime-tools/package.json",
+   "manager": "npm (workspace外)",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "runtime更新の補助ツール（npm、workspace外）"
+  },
+  {
+   "path": ".github/runtime-tools",
+   "name": ".github/runtime-tools/requirements.txt",
+   "manager": "pip/uv",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "runtime更新の補助ツール（Python）"
+  },
+  {
+   "path": "infra/db-maintenance/runtime",
+   "name": "infra/db-maintenance/runtime/package.json",
+   "manager": "npm (workspace外)",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "PostgreSQL保守runtime（npm、workspace外）"
+  },
+  {
+   "path": "infra/ansible",
+   "name": "infra/ansible/requirements.txt",
+   "manager": "pip/uv",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレ構築（Ansible、Python）"
+  },
+  {
+   "path": "infra/scripts",
+   "name": "infra/scripts/requirements.txt",
+   "manager": "pip/uv",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "インフラ補助（Python）"
+  },
+  {
+   "path": "scripts/onprem",
+   "name": "scripts/onprem/requirements-verify.txt",
+   "manager": "pip/uv",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "オンプレ検証（Python）"
+  },
+  {
+   "path": "apps/worker",
+   "name": "apps/worker/pyproject.toml",
+   "manager": "pip/uv",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "Python worker（psycopg、openai、boto3等。uv.lockあり）"
+  },
+  {
+   "path": "apps/inference/whisper",
+   "name": "apps/inference/whisper/pyproject.toml",
+   "manager": "pip/uv",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "whisper推論（fastapi、uvicorn等。uv.lockあり）"
+  },
+  {
+   "path": "whisper.cpp",
+   "name": "ggml-org/whisper.cpp (git submodule)",
+   "manager": "git submodule",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "推論（動画の文字起こし）"
+  }
+ ],
+ "dependencies": [
+  {
+   "name": "jsdom",
+   "classification": "core",
+   "reason": "unitテストのDOM環境（設計書§26.4）",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "^31.0.1",
+     "resolved": "31.0.1"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^31.0.1",
+     "resolved": "31.0.1"
+    }
+   ],
+   "lockfile_versions": [
+    "31.0.1"
+   ]
+  },
+  {
+   "name": "typescript",
+   "classification": "core",
+   "reason": "TypeScript 6 API（npm:@typescript/typescript6）のalias。ESLint・typescript-eslint等が使う（§26.4）",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "npm:@typescript/typescript6@^6.0.2",
+     "resolved": "6.0.2"
+    },
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "npm:@typescript/typescript6@^6.0.2",
+     "resolved": "6.0.2"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "npm:@typescript/typescript6@^6.0.2",
+     "resolved": "6.0.2"
+    },
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "devDependencies",
+     "range": "npm:@typescript/typescript6@^6.0.2",
+     "resolved": "6.0.2"
+    },
+    {
+     "manifest": "apps/demo-video/package.json",
+     "section": "devDependencies",
+     "range": "npm:@typescript/typescript6@^6.0.2",
+     "resolved": "6.0.2"
+    },
+    {
+     "manifest": "packages/trpc/package.json",
+     "section": "devDependencies",
+     "range": "npm:@typescript/typescript6@^6.0.2",
+     "resolved": "6.0.2"
+    }
+   ],
+   "lockfile_versions": [
+    "6.0.2"
+   ]
+  },
+  {
+   "name": "undici",
+   "classification": "excluded",
+   "reason": "importはruntime/llm-transport.ts（Node上のLLM通信）とそのテストのみ。RAG・オンプレ固有",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "^8.13.1",
+     "resolved": "8.13.1"
+    },
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "8.13.1",
+     "resolved": "8.13.1"
+    }
+   ],
+   "lockfile_versions": [
+    "7.30.1",
+    "7.30.2",
+    "8.13.1"
+   ]
+  },
+  {
+   "name": "@typescript/native",
+   "classification": "core",
+   "reason": "native TypeScript 7（npm:typescript）。tscの実体（§26.4）",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "npm:typescript@^7.0.2",
+     "resolved": "7.0.2"
+    },
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "npm:typescript@^7.0.2",
+     "resolved": "7.0.2"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "npm:typescript@^7.0.2",
+     "resolved": "7.0.2"
+    },
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "devDependencies",
+     "range": "npm:typescript@^7.0.2",
+     "resolved": "7.0.2"
+    },
+    {
+     "manifest": "apps/demo-video/package.json",
+     "section": "devDependencies",
+     "range": "npm:typescript@^7.0.2",
+     "resolved": "7.0.2"
+    },
+    {
+     "manifest": "packages/trpc/package.json",
+     "section": "devDependencies",
+     "range": "npm:typescript@^7.0.2",
+     "resolved": "7.0.2"
+    }
+   ],
+   "lockfile_versions": [
+    "7.0.2"
+   ]
+  },
+  {
+   "name": "eslint",
+   "classification": "core",
+   "reason": "lint（§26.4）",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "^10.15.0",
+     "resolved": "10.15.0"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^10.15.0",
+     "resolved": "10.15.0"
+    }
+   ],
+   "lockfile_versions": [
+    "10.15.0"
+   ]
+  },
+  {
+   "name": "@eslint/js",
+   "classification": "core",
+   "reason": "ESLint recommended設定",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "^10.0.1",
+     "resolved": "10.0.1"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^10.0.1",
+     "resolved": "10.0.1"
+    }
+   ],
+   "lockfile_versions": [
+    "10.0.1"
+   ]
+  },
+  {
+   "name": "typescript-eslint",
+   "classification": "core",
+   "reason": "型情報lint（§26.4）",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "^8.73.0",
+     "resolved": "8.73.0"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^8.73.0",
+     "resolved": "8.73.0"
+    }
+   ],
+   "lockfile_versions": [
+    "8.73.0"
+   ]
+  },
+  {
+   "name": "globals",
+   "classification": "core",
+   "reason": "ESLintのglobals定義",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "^17.14.0",
+     "resolved": "17.14.0"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^17.14.0",
+     "resolved": "17.14.0"
+    }
+   ],
+   "lockfile_versions": [
+    "17.14.0"
+   ]
+  },
+  {
+   "name": "eslint-plugin-react-hooks",
+   "classification": "core",
+   "reason": "React hooksのlint（§26.4）",
+   "declared": [
+    {
+     "manifest": "package.json",
+     "section": "devDependencies",
+     "range": "^7.1.1",
+     "resolved": "7.1.1"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^7.1.1",
+     "resolved": "7.1.1"
+    }
+   ],
+   "lockfile_versions": [
+    "7.1.1"
+   ]
+  },
+  {
+   "name": "@better-auth/api-key",
+   "classification": "optional",
+   "reason": "Better Auth api-key plugin（auth module）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.7.29",
+     "resolved": "1.7.29"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^1.7.29",
+     "resolved": "1.7.29"
+    }
+   ],
+   "lockfile_versions": [
+    "1.7.29"
+   ]
+  },
+  {
+   "name": "@better-auth/drizzle-adapter",
+   "classification": "core",
+   "reason": "Better AuthとDrizzle（sqlite、transaction false）の接続（§26.5）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.7.18",
+     "resolved": "1.7.29"
+    }
+   ],
+   "lockfile_versions": [
+    "1.7.29"
+   ]
+  },
+  {
+   "name": "@better-auth/oauth-provider",
+   "classification": "excluded",
+   "reason": "MCP用OAuth認可サーバのplugin（MCPは除外対象）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.7.29",
+     "resolved": "1.7.29"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^1.7.29",
+     "resolved": "1.7.29"
+    }
+   ],
+   "lockfile_versions": [
+    "1.7.29"
+   ]
+  },
+  {
+   "name": "@hono/mcp",
+   "classification": "excluded",
+   "reason": "MCP server（除外対象）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^0.3.5",
+     "resolved": "0.3.5"
+    }
+   ],
+   "lockfile_versions": [
+    "0.3.5"
+   ]
+  },
+  {
+   "name": "@hono/node-server",
+   "classification": "optional",
+   "reason": "DB無しprototype runtime（runtime/prototype.ts、optional）をNodeで起動する。オンプレ用途（runtime/node.ts）は除外",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^2.1.8",
+     "resolved": "2.1.11"
+    }
+   ],
+   "lockfile_versions": [
+    "2.1.11"
+   ]
+  },
+  {
+   "name": "@hono/trpc-server",
+   "classification": "core",
+   "reason": "HonoへtRPCを載せる（§26.5）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^0.4.2",
+     "resolved": "0.4.2"
+    }
+   ],
+   "lockfile_versions": [
+    "0.4.2"
+   ]
+  },
+  {
+   "name": "@langchain/core",
+   "classification": "excluded",
+   "reason": "LangChain系（RAG固有。§26.5でcoreへ導入しない）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.5.1",
+     "resolved": "1.5.1"
+    }
+   ],
+   "lockfile_versions": [
+    "1.5.1"
+   ]
+  },
+  {
+   "name": "@langchain/langgraph",
+   "classification": "excluded",
+   "reason": "LangChain系（RAG固有）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.7.5",
+     "resolved": "1.7.5"
+    }
+   ],
+   "lockfile_versions": [
+    "1.7.5"
+   ]
+  },
+  {
+   "name": "@langchain/langgraph-checkpoint",
+   "classification": "excluded",
+   "reason": "LangChain系（RAG固有）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.2.3",
+     "resolved": "1.2.3"
+    }
+   ],
+   "lockfile_versions": [
+    "1.2.3"
+   ]
+  },
+  {
+   "name": "@langchain/langgraph-checkpoint-postgres",
+   "classification": "excluded",
+   "reason": "LangChain系かつPostgreSQL（除外対象）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.1.3",
+     "resolved": "1.1.4"
+    }
+   ],
+   "lockfile_versions": [
+    "1.1.4"
+   ]
+  },
+  {
+   "name": "@langchain/openai",
+   "classification": "excluded",
+   "reason": "LangChain系・OpenAI（除外対象）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.8.5",
+     "resolved": "1.8.5"
+    }
+   ],
+   "lockfile_versions": [
+    "1.8.5"
+   ]
+  },
+  {
+   "name": "@modelcontextprotocol/sdk",
+   "classification": "excluded",
+   "reason": "MCP（除外対象）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.32.2",
+     "resolved": "1.32.2"
+    }
+   ],
+   "lockfile_versions": [
+    "1.32.2"
+   ]
+  },
+  {
+   "name": "@trpc/server",
+   "classification": "core",
+   "reason": "tRPC server（§26.2/26.5）。webは型importのみで使う",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^11.32.2",
+     "resolved": "11.32.2"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^11.32.2",
+     "resolved": "11.32.2"
+    },
+    {
+     "manifest": "packages/trpc/package.json",
+     "section": "dependencies",
+     "range": "^11.32.2",
+     "resolved": "11.32.2"
+    }
+   ],
+   "lockfile_versions": [
+    "11.32.2"
+   ]
+  },
+  {
+   "name": "@videoq-jp/langchainjs-cloudflare",
+   "classification": "excluded",
+   "reason": "LangChain系（RAG固有）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^0.1.3",
+     "resolved": "0.1.3"
+    }
+   ],
+   "lockfile_versions": [
+    "0.1.3"
+   ]
+  },
+  {
+   "name": "@videoq-jp/langchainjs-postgres",
+   "classification": "excluded",
+   "reason": "LangChain系かつPostgreSQL（除外対象）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^0.3.3",
+     "resolved": "0.3.3"
+    }
+   ],
+   "lockfile_versions": [
+    "0.3.3"
+   ]
+  },
+  {
+   "name": "@videoq/domain",
+   "classification": "core",
+   "reason": "workspace内の共有カーネル（link）。汎用部分のみ抽出し改名する（§26.2 Internal）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "0.1.0",
+     "resolved": "link:packages/domain"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "0.1.0",
+     "resolved": "link:packages/domain"
+    },
+    {
+     "manifest": "packages/trpc/package.json",
+     "section": "dependencies",
+     "range": "0.1.0",
+     "resolved": "link:packages/domain"
+    }
+   ],
+   "lockfile_versions": []
+  },
+  {
+   "name": "@videoq/trpc",
+   "classification": "core",
+   "reason": "workspace内の契約パッケージ（link）。構造のみ抽出し改名する（§26.2 Internal）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "0.1.0",
+     "resolved": "link:packages/trpc"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "0.1.0",
+     "resolved": "link:packages/trpc"
+    }
+   ],
+   "lockfile_versions": []
+  },
+  {
+   "name": "aws4fetch",
+   "classification": "excluded",
+   "reason": "S3/SQS署名（動画アップロード・worker連携）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.0.20",
+     "resolved": "1.0.20"
+    }
+   ],
+   "lockfile_versions": [
+    "1.0.20"
+   ]
+  },
+  {
+   "name": "better-auth",
+   "classification": "core",
+   "reason": "認証（§26.2/26.5）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.7.25",
+     "resolved": "1.7.29"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^1.7.7",
+     "resolved": "1.7.29"
+    }
+   ],
+   "lockfile_versions": [
+    "1.7.29"
+   ]
+  },
+  {
+   "name": "drizzle-orm",
+   "classification": "core",
+   "reason": "ORM（§26.5）。D1経路で使う",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^0.45.4",
+     "resolved": "0.45.4"
+    }
+   ],
+   "lockfile_versions": [
+    "0.45.4"
+   ]
+  },
+  {
+   "name": "hono",
+   "classification": "core",
+   "reason": "HTTP framework（§26.5）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^4.13.19",
+     "resolved": "4.13.21"
+    }
+   ],
+   "lockfile_versions": [
+    "4.13.21"
+   ]
+  },
+  {
+   "name": "jose",
+   "classification": "optional",
+   "reason": "JWTの解析。importの大半はLTI・LMS連携（除外）だが、lib/auth-access.ts（optional）とtest/auth-google.test.ts（core、分割）も使う",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^6.2.18",
+     "resolved": "6.2.18"
+    }
+   ],
+   "lockfile_versions": [
+    "6.2.18"
+   ]
+  },
+  {
+   "name": "js-tiktoken",
+   "classification": "excluded",
+   "reason": "LLMのtoken計数（RAG固有）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "1.0.21",
+     "resolved": "1.0.21"
+    }
+   ],
+   "lockfile_versions": [
+    "1.0.21"
+   ]
+  },
+  {
+   "name": "langchain",
+   "classification": "excluded",
+   "reason": "LangChain系（RAG固有）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^1.6.8",
+     "resolved": "1.6.8"
+    }
+   ],
+   "lockfile_versions": [
+    "1.6.8"
+   ]
+  },
+  {
+   "name": "langsmith",
+   "classification": "excluded",
+   "reason": "LangChainの計測（RAG固有）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "0.13.1",
+     "resolved": "0.13.1"
+    }
+   ],
+   "lockfile_versions": [
+    "0.13.1"
+   ]
+  },
+  {
+   "name": "openai",
+   "classification": "excluded",
+   "reason": "OpenAI SDK（除外対象）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^7.62.0",
+     "resolved": "7.62.0"
+    }
+   ],
+   "lockfile_versions": [
+    "7.62.0"
+   ]
+  },
+  {
+   "name": "pg",
+   "classification": "excluded",
+   "reason": "PostgreSQL client（PostgreSQL経路は抽出しない）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^8.23.1",
+     "resolved": "8.23.1"
+    }
+   ],
+   "lockfile_versions": [
+    "8.23.1"
+   ]
+  },
+  {
+   "name": "stripe",
+   "classification": "optional",
+   "reason": "billing module（§26.5「必要時追加」）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^23.2.0",
+     "resolved": "23.2.0"
+    }
+   ],
+   "lockfile_versions": [
+    "23.2.0"
+   ]
+  },
+  {
+   "name": "zod",
+   "classification": "core",
+   "reason": "入出力schema（§26.5）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "dependencies",
+     "range": "^4.6.7",
+     "resolved": "4.6.7"
+    },
+    {
+     "manifest": "packages/trpc/package.json",
+     "section": "dependencies",
+     "range": "^4.6.5",
+     "resolved": "4.6.7"
+    }
+   ],
+   "lockfile_versions": [
+    "4.6.7"
+   ]
+  },
+  {
+   "name": "@cloudflare/vitest-plugin",
+   "classification": "core",
+   "reason": "workerd/Miniflare上のD1契約テスト",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^1.9.0",
+     "resolved": "1.9.0"
+    }
+   ],
+   "lockfile_versions": [
+    "1.9.0"
+   ]
+  },
+  {
+   "name": "@cloudflare/workers-types",
+   "classification": "core",
+   "reason": "Workersの型",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^5.20261123.1",
+     "resolved": "5.20261129.1"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "5.20261129.1",
+     "resolved": "5.20261129.1"
+    }
+   ],
+   "lockfile_versions": [
+    "5.20261129.1"
+   ]
+  },
+  {
+   "name": "@types/node",
+   "classification": "core",
+   "reason": "Node.jsの型（設定ファイル・script用）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^26.6.6",
+     "resolved": "26.6.6"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^26.6.6",
+     "resolved": "26.6.6"
+    },
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "devDependencies",
+     "range": "^26.6.6",
+     "resolved": "26.6.6"
+    }
+   ],
+   "lockfile_versions": [
+    "17.0.45",
+    "18.19.130",
+    "26.5.1",
+    "26.6.6"
+   ]
+  },
+  {
+   "name": "@types/pg",
+   "classification": "excluded",
+   "reason": "pgの型（PostgreSQL経路）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^8.23.1",
+     "resolved": "8.23.1"
+    }
+   ],
+   "lockfile_versions": [
+    "8.23.1"
+   ]
+  },
+  {
+   "name": "dotenv",
+   "classification": "excluded",
+   "reason": "apps/apiのscript（PG migration・移行運用）用",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^18.0.10",
+     "resolved": "18.0.10"
+    }
+   ],
+   "lockfile_versions": [
+    "16.3.1",
+    "17.3.1",
+    "18.0.10"
+   ]
+  },
+  {
+   "name": "drizzle-kit",
+   "classification": "core",
+   "reason": "migration生成（§26.5）。D1経路はdrizzle.d1.config.tsで使う",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^0.31.11",
+     "resolved": "0.31.11"
+    }
+   ],
+   "lockfile_versions": [
+    "0.31.11"
+   ]
+  },
+  {
+   "name": "esbuild",
+   "classification": "excluded",
+   "reason": "apps/apiのNode build（オンプレ、scripts/build-node.mjs）用",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^0.28.2",
+     "resolved": "0.28.2"
+    }
+   ],
+   "lockfile_versions": [
+    "0.25.12",
+    "0.28.1",
+    "0.28.2"
+   ]
+  },
+  {
+   "name": "miniflare",
+   "classification": "core",
+   "reason": "D1契約テストのfixture（test/persistence/d1-fixture.ts）が直接importする。lockfileにはwrangler 2版・api直接依存の計3版が共存",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^5.20261101.0-beta",
+     "resolved": "5.20261101.0-beta"
+    }
+   ],
+   "lockfile_versions": [
+    "5.20261101.0-beta",
+    "5.20261119.0-beta",
+    "5.20261127.1-beta"
+   ]
+  },
+  {
+   "name": "playwright",
+   "classification": "core",
+   "reason": "Vitest browser provider（Storybook test）で使う。E2Eスイートは無い（§26.4、調査01のC3）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^1.65.1",
+     "resolved": "1.65.1"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^1.65.1",
+     "resolved": "1.65.1"
+    }
+   ],
+   "lockfile_versions": [
+    "1.64.0",
+    "1.65.1"
+   ]
+  },
+  {
+   "name": "tsx",
+   "classification": "excluded",
+   "reason": "apps/apiのTypeScript script（PG migration・移行運用）の実行用",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^4.23.15",
+     "resolved": "4.23.15"
+    }
+   ],
+   "lockfile_versions": [
+    "4.23.13",
+    "4.23.15"
+   ]
+  },
+  {
+   "name": "vite",
+   "classification": "core",
+   "reason": "build（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^8.3.8",
+     "resolved": "8.3.8"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^8.3.8",
+     "resolved": "8.3.8"
+    }
+   ],
+   "lockfile_versions": [
+    "8.3.4",
+    "8.3.8"
+   ]
+  },
+  {
+   "name": "vitest",
+   "classification": "core",
+   "reason": "test runner（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^5.0.5",
+     "resolved": "5.0.5"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^5.0.5",
+     "resolved": "5.0.5"
+    }
+   ],
+   "lockfile_versions": [
+    "5.0.5"
+   ]
+  },
+  {
+   "name": "wrangler",
+   "classification": "core",
+   "reason": "Workers・ローカルD1（§26.5）",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^4.166.0",
+     "resolved": "4.166.0"
+    },
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "4.169.1",
+     "resolved": "4.169.1"
+    },
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "devDependencies",
+     "range": "^4.166.0",
+     "resolved": "4.166.0"
+    }
+   ],
+   "lockfile_versions": [
+    "4.166.0",
+    "4.169.1"
+   ]
+  },
+  {
+   "name": "yaml",
+   "classification": "excluded",
+   "reason": "apps/apiのscript（受入試験・運用）でYAMLを読むため",
+   "declared": [
+    {
+     "manifest": "apps/api/package.json",
+     "section": "devDependencies",
+     "range": "^2.9.1",
+     "resolved": "2.9.1"
+    }
+   ],
+   "lockfile_versions": [
+    "2.9.1"
+   ]
+  },
+  {
+   "name": "@dnd-kit/core",
+   "classification": "optional",
+   "reason": "drag and drop（§26.2 optional）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^6.3.1",
+     "resolved": "6.3.1"
+    }
+   ],
+   "lockfile_versions": [
+    "6.3.1"
+   ]
+  },
+  {
+   "name": "@dnd-kit/sortable",
+   "classification": "optional",
+   "reason": "drag and drop（§26.2 optional）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^10.0.0",
+     "resolved": "10.0.0"
+    }
+   ],
+   "lockfile_versions": [
+    "10.0.0"
+   ]
+  },
+  {
+   "name": "@dnd-kit/utilities",
+   "classification": "optional",
+   "reason": "drag and drop（§26.2 optional）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^3.2.2",
+     "resolved": "3.2.2"
+    }
+   ],
+   "lockfile_versions": [
+    "3.2.2"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-checkbox",
+   "classification": "excluded",
+   "reason": "デジタル庁DS由来のcomponents/uiだけが使う（§26.2 excluded）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^1.4.1",
+     "resolved": "1.4.1"
+    }
+   ],
+   "lockfile_versions": [
+    "1.4.1"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-select",
+   "classification": "excluded",
+   "reason": "デジタル庁DS由来のcomponents/uiだけが使う",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^2.4.1",
+     "resolved": "2.4.1"
+    }
+   ],
+   "lockfile_versions": [
+    "2.4.1"
+   ]
+  },
+  {
+   "name": "@radix-ui/react-slot",
+   "classification": "excluded",
+   "reason": "デジタル庁DS由来のcomponents/uiだけが使う",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^1.2.3",
+     "resolved": "1.5.0"
+    }
+   ],
+   "lockfile_versions": [
+    "1.5.0"
+   ]
+  },
+  {
+   "name": "@tanstack/react-query",
+   "classification": "core",
+   "reason": "server state（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^5.108.3",
+     "resolved": "5.108.3"
+    }
+   ],
+   "lockfile_versions": [
+    "5.108.3"
+   ]
+  },
+  {
+   "name": "@trpc/client",
+   "classification": "core",
+   "reason": "tRPC client（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^11.32.2",
+     "resolved": "11.32.2"
+    }
+   ],
+   "lockfile_versions": [
+    "11.32.2"
+   ]
+  },
+  {
+   "name": "@trpc/tanstack-react-query",
+   "classification": "core",
+   "reason": "tRPCとTanStack Queryの統合（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "11.32.2",
+     "resolved": "11.32.2"
+    }
+   ],
+   "lockfile_versions": [
+    "11.32.2"
+   ]
+  },
+  {
+   "name": "class-variance-authority",
+   "classification": "excluded",
+   "reason": "importはcomponents/ui（デジタル庁DS由来）のみ。§26.2はoptionalだが、旧UI除去後は参照0（調査01のC9）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^0.7.1",
+     "resolved": "0.7.1"
+    }
+   ],
+   "lockfile_versions": [
+    "0.7.1"
+   ]
+  },
+  {
+   "name": "clsx",
+   "classification": "excluded",
+   "reason": "importはlib/digital-agency/cn.ts経由のみ。§26.2はoptionalだが、旧UI除去後は参照0（調査01のC9）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^2.1.1",
+     "resolved": "2.1.1"
+    }
+   ],
+   "lockfile_versions": [
+    "2.1.1"
+   ]
+  },
+  {
+   "name": "eventsource-parser",
+   "classification": "optional",
+   "reason": "SSE（§26.2 optional）。VideoQではchat streamで使用",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "4.1.3",
+     "resolved": "4.1.3"
+    }
+   ],
+   "lockfile_versions": [
+    "3.1.0",
+    "4.1.3"
+   ]
+  },
+  {
+   "name": "i18next",
+   "classification": "core",
+   "reason": "i18n（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^27.2.4",
+     "resolved": "27.2.4"
+    }
+   ],
+   "lockfile_versions": [
+    "27.2.4"
+   ]
+  },
+  {
+   "name": "katex",
+   "classification": "optional",
+   "reason": "数式表示（§26.2 optional）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^0.19.1",
+     "resolved": "0.19.1"
+    }
+   ],
+   "lockfile_versions": [
+    "0.18.10",
+    "0.19.1"
+   ]
+  },
+  {
+   "name": "lucide-react",
+   "classification": "core",
+   "reason": "icon（§26.2 core）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^1.77.0",
+     "resolved": "1.77.0"
+    }
+   ],
+   "lockfile_versions": [
+    "1.77.0"
+   ]
+  },
+  {
+   "name": "mediabunny",
+   "classification": "excluded",
+   "reason": "動画処理（MPL-2.0。§26.2 excluded）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^1.66.2",
+     "resolved": "1.66.2"
+    }
+   ],
+   "lockfile_versions": [
+    "1.66.0",
+    "1.66.2"
+   ]
+  },
+  {
+   "name": "react",
+   "classification": "core",
+   "reason": "UI（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "19.3.1",
+     "resolved": "19.3.1"
+    },
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "dependencies",
+     "range": "^19.3.1",
+     "resolved": "19.3.1"
+    },
+    {
+     "manifest": "apps/demo-video/package.json",
+     "section": "dependencies",
+     "range": "^19.3.1",
+     "resolved": "19.3.1"
+    }
+   ],
+   "lockfile_versions": [
+    "19.3.1"
+   ]
+  },
+  {
+   "name": "react-dom",
+   "classification": "core",
+   "reason": "UI（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "19.3.1",
+     "resolved": "19.3.1"
+    },
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "dependencies",
+     "range": "^19.3.1",
+     "resolved": "19.3.1"
+    },
+    {
+     "manifest": "apps/demo-video/package.json",
+     "section": "dependencies",
+     "range": "^19.3.1",
+     "resolved": "19.3.1"
+    }
+   ],
+   "lockfile_versions": [
+    "19.3.1"
+   ]
+  },
+  {
+   "name": "react-i18next",
+   "classification": "core",
+   "reason": "i18n（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^18.0.3",
+     "resolved": "18.0.3"
+    }
+   ],
+   "lockfile_versions": [
+    "18.0.3"
+   ]
+  },
+  {
+   "name": "react-markdown",
+   "classification": "optional",
+   "reason": "Markdown表示（§26.2 optional）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^10.1.0",
+     "resolved": "10.1.0"
+    }
+   ],
+   "lockfile_versions": [
+    "10.1.0"
+   ]
+  },
+  {
+   "name": "react-router",
+   "classification": "core",
+   "reason": "Router（§26.2。declarative modeで使用）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "8.5.3",
+     "resolved": "8.5.3"
+    }
+   ],
+   "lockfile_versions": [
+    "5.3.4",
+    "8.5.3"
+   ]
+  },
+  {
+   "name": "recharts",
+   "classification": "optional",
+   "reason": "chart（§26.2 optional）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^3.11.0",
+     "resolved": "3.11.0"
+    }
+   ],
+   "lockfile_versions": [
+    "3.11.0"
+   ]
+  },
+  {
+   "name": "remark-cjk-friendly",
+   "classification": "optional",
+   "reason": "Markdown（§26.2 optional）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^2.3.4",
+     "resolved": "2.3.4"
+    }
+   ],
+   "lockfile_versions": [
+    "2.3.4"
+   ]
+  },
+  {
+   "name": "remark-gfm",
+   "classification": "optional",
+   "reason": "Markdown（§26.2 optional）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^4.0.1",
+     "resolved": "4.0.1"
+    }
+   ],
+   "lockfile_versions": [
+    "4.0.1"
+   ]
+  },
+  {
+   "name": "tailwind-merge",
+   "classification": "excluded",
+   "reason": "importはlib/digital-agency/cn.tsのみ。§26.2はoptionalだが、旧UI除去後は参照0（調査01のC9）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "dependencies",
+     "range": "^3.7.1",
+     "resolved": "3.7.1"
+    }
+   ],
+   "lockfile_versions": [
+    "3.7.1"
+   ]
+  },
+  {
+   "name": "@storybook/addon-a11y",
+   "classification": "core",
+   "reason": "Storybook（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^10.6.9",
+     "resolved": "10.6.9"
+    }
+   ],
+   "lockfile_versions": [
+    "10.6.9"
+   ]
+  },
+  {
+   "name": "@storybook/addon-docs",
+   "classification": "core",
+   "reason": "Storybook（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^10.6.9",
+     "resolved": "10.6.9"
+    }
+   ],
+   "lockfile_versions": [
+    "10.6.9"
+   ]
+  },
+  {
+   "name": "@storybook/addon-vitest",
+   "classification": "core",
+   "reason": "Storybook test（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^10.6.9",
+     "resolved": "10.6.9"
+    }
+   ],
+   "lockfile_versions": [
+    "10.6.9"
+   ]
+  },
+  {
+   "name": "@storybook/react-vite",
+   "classification": "core",
+   "reason": "Storybook（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^10.6.9",
+     "resolved": "10.6.9"
+    }
+   ],
+   "lockfile_versions": [
+    "10.6.9"
+   ]
+  },
+  {
+   "name": "@tailwindcss/postcss",
+   "classification": "core",
+   "reason": "Tailwind 4（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^4.3.5",
+     "resolved": "4.3.5"
+    }
+   ],
+   "lockfile_versions": [
+    "4.3.5"
+   ]
+  },
+  {
+   "name": "@tanstack/react-query-devtools",
+   "classification": "optional",
+   "reason": "Query devtools（設計書に記載なし。開発時のみ）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^5.108.3",
+     "resolved": "5.108.3"
+    }
+   ],
+   "lockfile_versions": [
+    "5.108.3"
+   ]
+  },
+  {
+   "name": "@testing-library/jest-dom",
+   "classification": "core",
+   "reason": "Testing Library（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^7.0.1",
+     "resolved": "7.0.1"
+    }
+   ],
+   "lockfile_versions": [
+    "6.9.1",
+    "7.0.1"
+   ]
+  },
+  {
+   "name": "@testing-library/react",
+   "classification": "core",
+   "reason": "Testing Library（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^16.3.3",
+     "resolved": "16.3.3"
+    }
+   ],
+   "lockfile_versions": [
+    "16.3.3"
+   ]
+  },
+  {
+   "name": "@testing-library/user-event",
+   "classification": "core",
+   "reason": "Testing Library（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^14.6.12",
+     "resolved": "14.6.13"
+    }
+   ],
+   "lockfile_versions": [
+    "14.6.13"
+   ]
+  },
+  {
+   "name": "@types/react",
+   "classification": "core",
+   "reason": "Reactの型",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^19.2.5",
+     "resolved": "19.3.0"
+    }
+   ],
+   "lockfile_versions": [
+    "19.3.0"
+   ]
+  },
+  {
+   "name": "@types/react-dom",
+   "classification": "core",
+   "reason": "React DOMの型",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^19.3.0",
+     "resolved": "19.3.0"
+    }
+   ],
+   "lockfile_versions": [
+    "19.3.0"
+   ]
+  },
+  {
+   "name": "@vitejs/plugin-react-swc",
+   "classification": "core",
+   "reason": "Vite React plugin（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^4.3.3",
+     "resolved": "4.3.3"
+    }
+   ],
+   "lockfile_versions": [
+    "4.3.3"
+   ]
+  },
+  {
+   "name": "@vitest/browser",
+   "classification": "core",
+   "reason": "Vitest browser mode（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^5.0.5",
+     "resolved": "5.0.5"
+    }
+   ],
+   "lockfile_versions": [
+    "5.0.5"
+   ]
+  },
+  {
+   "name": "@vitest/browser-playwright",
+   "classification": "core",
+   "reason": "Vitest browser provider（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^5.0.5",
+     "resolved": "5.0.5"
+    }
+   ],
+   "lockfile_versions": [
+    "5.0.5"
+   ]
+  },
+  {
+   "name": "@vitest/coverage-v8",
+   "classification": "core",
+   "reason": "coverage（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^5.0.5",
+     "resolved": "5.0.5"
+    }
+   ],
+   "lockfile_versions": [
+    "5.0.5"
+   ]
+  },
+  {
+   "name": "@vitest/ui",
+   "classification": "optional",
+   "reason": "Vitest UI（設計書に記載なし。開発時のみ）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^5.0.5",
+     "resolved": "5.0.5"
+    }
+   ],
+   "lockfile_versions": [
+    "5.0.5"
+   ]
+  },
+  {
+   "name": "acorn",
+   "classification": "excluded",
+   "reason": "importはscripts/retain-versioned-assets.mjs（VideoQ配信の旧asset保持）とそのテストのみ",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "8.18.0",
+     "resolved": "8.18.0"
+    }
+   ],
+   "lockfile_versions": [
+    "8.18.0"
+   ]
+  },
+  {
+   "name": "eslint-plugin-react-refresh",
+   "classification": "core",
+   "reason": "Vite HMRのlint（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^0.5.8",
+     "resolved": "0.5.8"
+    }
+   ],
+   "lockfile_versions": [
+    "0.5.8"
+   ]
+  },
+  {
+   "name": "msw",
+   "classification": "core",
+   "reason": "Storybookのmock（§26.4）。VideoQではStorybook専用",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^3.0.6",
+     "resolved": "3.0.8"
+    }
+   ],
+   "lockfile_versions": [
+    "3.0.8"
+   ]
+  },
+  {
+   "name": "msw-storybook-addon",
+   "classification": "core",
+   "reason": "StorybookとMSWの統合（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^3.0.3",
+     "resolved": "3.0.3"
+    }
+   ],
+   "lockfile_versions": [
+    "3.0.3"
+   ]
+  },
+  {
+   "name": "parse5",
+   "classification": "optional",
+   "reason": "HTML解析。importはscripts/javascript-budget.mjs（optional）と、除外対象のhtml-text.mjs・public-document.mjs",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "8.1.1",
+     "resolved": "8.1.1"
+    }
+   ],
+   "lockfile_versions": [
+    "7.3.0",
+    "8.1.1"
+   ]
+  },
+  {
+   "name": "storybook",
+   "classification": "core",
+   "reason": "Storybook（§26.4）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^10.6.1",
+     "resolved": "10.6.9"
+    }
+   ],
+   "lockfile_versions": [
+    "10.6.9"
+   ]
+  },
+  {
+   "name": "tailwindcss",
+   "classification": "core",
+   "reason": "styling（§26.2）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^4.1.18",
+     "resolved": "4.3.5"
+    }
+   ],
+   "lockfile_versions": [
+    "4.3.5"
+   ]
+  },
+  {
+   "name": "tw-animate-css",
+   "classification": "core",
+   "reason": "CSS animation（§26.2 core）",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "devDependencies",
+     "range": "^1.4.0",
+     "resolved": "1.4.0"
+    }
+   ],
+   "lockfile_versions": [
+    "1.4.0"
+   ]
+  },
+  {
+   "name": "@esbuild/linux-arm64",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "0.28.2",
+     "resolved": "0.28.2"
+    }
+   ],
+   "lockfile_versions": [
+    "0.25.12",
+    "0.28.1",
+    "0.28.2"
+   ]
+  },
+  {
+   "name": "@esbuild/linux-x64",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "0.28.2",
+     "resolved": "0.28.2"
+    }
+   ],
+   "lockfile_versions": [
+    "0.25.12",
+    "0.28.1",
+    "0.28.2"
+   ]
+  },
+  {
+   "name": "@rollup/rollup-linux-arm64-gnu",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "4.68.8",
+     "resolved": "4.68.8"
+    }
+   ],
+   "lockfile_versions": [
+    "4.68.8"
+   ]
+  },
+  {
+   "name": "@rollup/rollup-linux-arm64-musl",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "4.68.8",
+     "resolved": "4.68.8"
+    }
+   ],
+   "lockfile_versions": [
+    "4.68.8"
+   ]
+  },
+  {
+   "name": "@rollup/rollup-linux-x64-gnu",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "4.68.8",
+     "resolved": "4.68.8"
+    }
+   ],
+   "lockfile_versions": [
+    "4.68.8"
+   ]
+  },
+  {
+   "name": "@rollup/rollup-linux-x64-musl",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "4.68.8",
+     "resolved": "4.68.8"
+    }
+   ],
+   "lockfile_versions": [
+    "4.68.8"
+   ]
+  },
+  {
+   "name": "@swc/core-linux-arm64-gnu",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "1.16.22",
+     "resolved": "1.16.22"
+    }
+   ],
+   "lockfile_versions": [
+    "1.16.13",
+    "1.16.22"
+   ]
+  },
+  {
+   "name": "@swc/core-linux-arm64-musl",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "1.16.22",
+     "resolved": "1.16.22"
+    }
+   ],
+   "lockfile_versions": [
+    "1.16.13",
+    "1.16.22"
+   ]
+  },
+  {
+   "name": "@swc/core-linux-x64-gnu",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "1.16.22",
+     "resolved": "1.16.22"
+    }
+   ],
+   "lockfile_versions": [
+    "1.16.13",
+    "1.16.22"
+   ]
+  },
+  {
+   "name": "@swc/core-linux-x64-musl",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "1.16.22",
+     "resolved": "1.16.22"
+    }
+   ],
+   "lockfile_versions": [
+    "1.16.13",
+    "1.16.22"
+   ]
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-arm64-gnu",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "4.3.5",
+     "resolved": "4.3.5"
+    }
+   ],
+   "lockfile_versions": [
+    "4.3.5"
+   ]
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-arm64-musl",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "4.3.5",
+     "resolved": "4.3.5"
+    }
+   ],
+   "lockfile_versions": [
+    "4.3.5"
+   ]
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-x64-gnu",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "4.3.5",
+     "resolved": "4.3.5"
+    }
+   ],
+   "lockfile_versions": [
+    "4.3.5"
+   ]
+  },
+  {
+   "name": "@tailwindcss/oxide-linux-x64-musl",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "4.3.5",
+     "resolved": "4.3.5"
+    }
+   ],
+   "lockfile_versions": [
+    "4.3.5"
+   ]
+  },
+  {
+   "name": "lightningcss-linux-arm64-gnu",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "1.33.0",
+     "resolved": "1.33.0"
+    }
+   ],
+   "lockfile_versions": [
+    "1.33.0"
+   ]
+  },
+  {
+   "name": "lightningcss-linux-arm64-musl",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "1.33.0",
+     "resolved": "1.33.0"
+    }
+   ],
+   "lockfile_versions": [
+    "1.33.0"
+   ]
+  },
+  {
+   "name": "lightningcss-linux-x64-gnu",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "1.33.0",
+     "resolved": "1.33.0"
+    }
+   ],
+   "lockfile_versions": [
+    "1.33.0"
+   ]
+  },
+  {
+   "name": "lightningcss-linux-x64-musl",
+   "classification": "optional",
+   "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+   "declared": [
+    {
+     "manifest": "apps/web/package.json",
+     "section": "optionalDependencies",
+     "range": "1.33.0",
+     "resolved": "1.33.0"
+    }
+   ],
+   "lockfile_versions": [
+    "1.33.0"
+   ]
+  },
+  {
+   "name": "@docusaurus/core",
+   "classification": "excluded",
+   "reason": "apps/docs（文書サイト）",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "dependencies",
+     "range": "3.10.2",
+     "resolved": "3.10.2"
+    }
+   ],
+   "lockfile_versions": [
+    "3.10.2"
+   ]
+  },
+  {
+   "name": "@docusaurus/preset-classic",
+   "classification": "excluded",
+   "reason": "apps/docs",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "dependencies",
+     "range": "3.10.2",
+     "resolved": "3.10.2"
+    }
+   ],
+   "lockfile_versions": [
+    "3.10.2"
+   ]
+  },
+  {
+   "name": "@docusaurus/theme-mermaid",
+   "classification": "excluded",
+   "reason": "apps/docs",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "dependencies",
+     "range": "3.10.2",
+     "resolved": "3.10.2"
+    }
+   ],
+   "lockfile_versions": [
+    "3.10.2"
+   ]
+  },
+  {
+   "name": "@easyops-cn/docusaurus-search-local",
+   "classification": "excluded",
+   "reason": "apps/docs",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "dependencies",
+     "range": "0.55.3",
+     "resolved": "0.55.3"
+    }
+   ],
+   "lockfile_versions": [
+    "0.55.3"
+   ]
+  },
+  {
+   "name": "@mdx-js/react",
+   "classification": "excluded",
+   "reason": "apps/docs",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "dependencies",
+     "range": "^3.0.1",
+     "resolved": "3.1.1"
+    }
+   ],
+   "lockfile_versions": [
+    "3.1.1"
+   ]
+  },
+  {
+   "name": "@mermaid-js/layout-elk",
+   "classification": "excluded",
+   "reason": "apps/docs（elkjs EPL-2.0を含む）",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "dependencies",
+     "range": "0.1.9",
+     "resolved": "0.1.9"
+    }
+   ],
+   "lockfile_versions": [
+    "0.1.9"
+   ]
+  },
+  {
+   "name": "@docusaurus/module-type-aliases",
+   "classification": "excluded",
+   "reason": "apps/docs",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "devDependencies",
+     "range": "3.10.2",
+     "resolved": "3.10.2"
+    }
+   ],
+   "lockfile_versions": [
+    "3.10.2"
+   ]
+  },
+  {
+   "name": "@docusaurus/plugin-content-docs",
+   "classification": "excluded",
+   "reason": "apps/docs",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "devDependencies",
+     "range": "3.10.2",
+     "resolved": "3.10.2"
+    }
+   ],
+   "lockfile_versions": [
+    "3.10.2"
+   ]
+  },
+  {
+   "name": "@docusaurus/tsconfig",
+   "classification": "excluded",
+   "reason": "apps/docs",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "devDependencies",
+     "range": "3.10.2",
+     "resolved": "3.10.2"
+    }
+   ],
+   "lockfile_versions": [
+    "3.10.2"
+   ]
+  },
+  {
+   "name": "@docusaurus/types",
+   "classification": "excluded",
+   "reason": "apps/docs",
+   "declared": [
+    {
+     "manifest": "apps/docs/package.json",
+     "section": "devDependencies",
+     "range": "3.10.2",
+     "resolved": "3.10.2"
+    }
+   ],
+   "lockfile_versions": [
+    "3.10.2"
+   ]
+  },
+  {
+   "name": "@remotion/bundler",
+   "classification": "excluded",
+   "reason": "apps/demo-video（Remotion独自ライセンス）",
+   "declared": [
+    {
+     "manifest": "apps/demo-video/package.json",
+     "section": "dependencies",
+     "range": "4.0.547",
+     "resolved": "4.0.547"
+    }
+   ],
+   "lockfile_versions": [
+    "4.0.547"
+   ]
+  },
+  {
+   "name": "@remotion/cli",
+   "classification": "excluded",
+   "reason": "apps/demo-video",
+   "declared": [
+    {
+     "manifest": "apps/demo-video/package.json",
+     "section": "dependencies",
+     "range": "4.0.547",
+     "resolved": "4.0.547"
+    }
+   ],
+   "lockfile_versions": [
+    "4.0.547"
+   ]
+  },
+  {
+   "name": "@remotion/renderer",
+   "classification": "excluded",
+   "reason": "apps/demo-video",
+   "declared": [
+    {
+     "manifest": "apps/demo-video/package.json",
+     "section": "dependencies",
+     "range": "4.0.547",
+     "resolved": "4.0.547"
+    }
+   ],
+   "lockfile_versions": [
+    "4.0.547"
+   ]
+  },
+  {
+   "name": "remotion",
+   "classification": "excluded",
+   "reason": "apps/demo-video",
+   "declared": [
+    {
+     "manifest": "apps/demo-video/package.json",
+     "section": "dependencies",
+     "range": "4.0.547",
+     "resolved": "4.0.547"
+    }
+   ],
+   "lockfile_versions": [
+    "4.0.547"
+   ]
+  }
+ ],
+ "version_diffs": [
+  {
+   "section": "26.2",
+   "name": "react",
+   "manifest": "apps/web/package.json",
+   "design_declared": "19.3.1",
+   "manifest_declared": "19.3.1",
+   "resolved": "19.3.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "react-dom",
+   "manifest": "apps/web/package.json",
+   "design_declared": "19.3.1",
+   "manifest_declared": "19.3.1",
+   "resolved": "19.3.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "react-router",
+   "manifest": "apps/web/package.json",
+   "design_declared": "8.5.3",
+   "manifest_declared": "8.5.3",
+   "resolved": "8.5.3",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@tanstack/react-query",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^5.108.3",
+   "manifest_declared": "^5.108.3",
+   "resolved": "5.108.3",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@trpc/client",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^11.32.2",
+   "manifest_declared": "^11.32.2",
+   "resolved": "11.32.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@trpc/server",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^11.32.2",
+   "manifest_declared": "^11.32.2",
+   "resolved": "11.32.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@trpc/tanstack-react-query",
+   "manifest": "apps/web/package.json",
+   "design_declared": "11.32.2",
+   "manifest_declared": "11.32.2",
+   "resolved": "11.32.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "vite",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^8.3.8",
+   "manifest_declared": "^8.3.8",
+   "resolved": "8.3.8",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@vitejs/plugin-react-swc",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^4.3.3",
+   "manifest_declared": "^4.3.3",
+   "resolved": "4.3.3",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "tailwindcss",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^4.1.18",
+   "manifest_declared": "^4.1.18",
+   "resolved": "4.3.5",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@tailwindcss/postcss",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^4.3.5",
+   "manifest_declared": "^4.3.5",
+   "resolved": "4.3.5",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@radix-ui/react-checkbox",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.4.1",
+   "manifest_declared": "^1.4.1",
+   "resolved": "1.4.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@radix-ui/react-select",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^2.4.1",
+   "manifest_declared": "^2.4.1",
+   "resolved": "2.4.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@radix-ui/react-slot",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.2.3",
+   "manifest_declared": "^1.2.3",
+   "resolved": "1.5.0",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "class-variance-authority",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^0.7.1",
+   "manifest_declared": "^0.7.1",
+   "resolved": "0.7.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "clsx",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^2.1.1",
+   "manifest_declared": "^2.1.1",
+   "resolved": "2.1.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "tailwind-merge",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^3.7.1",
+   "manifest_declared": "^3.7.1",
+   "resolved": "3.7.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "lucide-react",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.77.0",
+   "manifest_declared": "^1.77.0",
+   "resolved": "1.77.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "tw-animate-css",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.4.0",
+   "manifest_declared": "^1.4.0",
+   "resolved": "1.4.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "i18next",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^27.2.4",
+   "manifest_declared": "^27.2.4",
+   "resolved": "27.2.4",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "react-i18next",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^18.0.3",
+   "manifest_declared": "^18.0.3",
+   "resolved": "18.0.3",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "recharts",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^3.11.0",
+   "manifest_declared": "^3.11.0",
+   "resolved": "3.11.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@dnd-kit/core",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^6.3.1",
+   "manifest_declared": "^6.3.1",
+   "resolved": "6.3.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@dnd-kit/sortable",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^10.0.0",
+   "manifest_declared": "^10.0.0",
+   "resolved": "10.0.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@dnd-kit/utilities",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^3.2.2",
+   "manifest_declared": "^3.2.2",
+   "resolved": "3.2.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "react-markdown",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^10.1.0",
+   "manifest_declared": "^10.1.0",
+   "resolved": "10.1.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "remark-gfm",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^4.0.1",
+   "manifest_declared": "^4.0.1",
+   "resolved": "4.0.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "remark-cjk-friendly",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^2.3.4",
+   "manifest_declared": "^2.3.4",
+   "resolved": "2.3.4",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "katex",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^0.19.1",
+   "manifest_declared": "^0.19.1",
+   "resolved": "0.19.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "eventsource-parser",
+   "manifest": "apps/web/package.json",
+   "design_declared": "4.1.3",
+   "manifest_declared": "4.1.3",
+   "resolved": "4.1.3",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "better-auth",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.7.7",
+   "manifest_declared": "^1.7.7",
+   "resolved": "1.7.29",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@better-auth/api-key",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.7.29",
+   "manifest_declared": "^1.7.29",
+   "resolved": "1.7.29",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@better-auth/oauth-provider",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.7.29",
+   "manifest_declared": "^1.7.29",
+   "resolved": "1.7.29",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "mediabunny",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.66.2",
+   "manifest_declared": "^1.66.2",
+   "resolved": "1.66.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@videoq/domain",
+   "manifest": "apps/web/package.json",
+   "design_declared": "0.1.0",
+   "manifest_declared": "0.1.0",
+   "resolved": "link:packages/domain",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.2",
+   "name": "@videoq/trpc",
+   "manifest": "apps/web/package.json",
+   "design_declared": "0.1.0",
+   "manifest_declared": "0.1.0",
+   "resolved": "link:packages/trpc",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@typescript/native",
+   "manifest": "package.json",
+   "design_declared": "npm:typescript@^7.0.2",
+   "manifest_declared": "npm:typescript@^7.0.2",
+   "resolved": "7.0.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "typescript",
+   "manifest": "package.json",
+   "design_declared": "npm:@typescript/typescript6@^6.0.2",
+   "manifest_declared": "npm:@typescript/typescript6@^6.0.2",
+   "resolved": "6.0.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "eslint",
+   "manifest": "package.json",
+   "design_declared": "^10.15.0",
+   "manifest_declared": "^10.15.0",
+   "resolved": "10.15.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "typescript-eslint",
+   "manifest": "package.json",
+   "design_declared": "^8.73.0",
+   "manifest_declared": "^8.73.0",
+   "resolved": "8.73.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "eslint-plugin-react-hooks",
+   "manifest": "package.json",
+   "design_declared": "^7.1.1",
+   "manifest_declared": "^7.1.1",
+   "resolved": "7.1.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "eslint-plugin-react-refresh",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^0.5.8",
+   "manifest_declared": "^0.5.8",
+   "resolved": "0.5.8",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "vitest",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^5.0.5",
+   "manifest_declared": "^5.0.5",
+   "resolved": "5.0.5",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@vitest/browser",
+   "manifest": "apps/web/package.json",
+   "design_declared": null,
+   "manifest_declared": "^5.0.5",
+   "resolved": "5.0.5",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": "設計書に版の記載なし"
+  },
+  {
+   "section": "26.4",
+   "name": "@vitest/browser-playwright",
+   "manifest": "apps/web/package.json",
+   "design_declared": null,
+   "manifest_declared": "^5.0.5",
+   "resolved": "5.0.5",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": "設計書に版の記載なし"
+  },
+  {
+   "section": "26.4",
+   "name": "@vitest/coverage-v8",
+   "manifest": "apps/web/package.json",
+   "design_declared": null,
+   "manifest_declared": "^5.0.5",
+   "resolved": "5.0.5",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": "設計書に版の記載なし"
+  },
+  {
+   "section": "26.4",
+   "name": "playwright",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^1.65.1",
+   "manifest_declared": "^1.65.1",
+   "resolved": "1.65.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@testing-library/react",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^16.3.3",
+   "manifest_declared": "^16.3.3",
+   "resolved": "16.3.3",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@testing-library/jest-dom",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^7.0.1",
+   "manifest_declared": "^7.0.1",
+   "resolved": "7.0.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@testing-library/user-event",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^14.6.12",
+   "manifest_declared": "^14.6.12",
+   "resolved": "14.6.13",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "jsdom",
+   "manifest": "package.json",
+   "design_declared": "^31.0.1",
+   "manifest_declared": "^31.0.1",
+   "resolved": "31.0.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "msw",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^3.0.6",
+   "manifest_declared": "^3.0.6",
+   "resolved": "3.0.8",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "storybook",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^10.6.1",
+   "manifest_declared": "^10.6.1",
+   "resolved": "10.6.9",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@storybook/react-vite",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^10.6.9",
+   "manifest_declared": "^10.6.9",
+   "resolved": "10.6.9",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@storybook/addon-a11y",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^10.6.9",
+   "manifest_declared": "^10.6.9",
+   "resolved": "10.6.9",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@storybook/addon-docs",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^10.6.9",
+   "manifest_declared": "^10.6.9",
+   "resolved": "10.6.9",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "@storybook/addon-vitest",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^10.6.9",
+   "manifest_declared": "^10.6.9",
+   "resolved": "10.6.9",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.4",
+   "name": "msw-storybook-addon",
+   "manifest": "apps/web/package.json",
+   "design_declared": "^3.0.3",
+   "manifest_declared": "^3.0.3",
+   "resolved": "3.0.3",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "hono",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^4.13.19",
+   "manifest_declared": "^4.13.19",
+   "resolved": "4.13.21",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "@hono/trpc-server",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^0.4.2",
+   "manifest_declared": "^0.4.2",
+   "resolved": "0.4.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "@trpc/server",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^11.32.2",
+   "manifest_declared": "^11.32.2",
+   "resolved": "11.32.2",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "zod",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^4.6.7",
+   "manifest_declared": "^4.6.7",
+   "resolved": "4.6.7",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "zod",
+   "manifest": "packages/trpc/package.json",
+   "design_declared": "^4.6.5",
+   "manifest_declared": "^4.6.5",
+   "resolved": "4.6.7",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "drizzle-orm",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^0.45.4",
+   "manifest_declared": "^0.45.4",
+   "resolved": "0.45.4",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "drizzle-kit",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^0.31.11",
+   "manifest_declared": "^0.31.11",
+   "resolved": "0.31.11",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "better-auth",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^1.7.25",
+   "manifest_declared": "^1.7.25",
+   "resolved": "1.7.29",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "@better-auth/drizzle-adapter",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^1.7.18",
+   "manifest_declared": "^1.7.18",
+   "resolved": "1.7.29",
+   "declared_differs": false,
+   "resolved_differs": true,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "wrangler",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^4.166.0",
+   "manifest_declared": "^4.166.0",
+   "resolved": "4.166.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "wrangler",
+   "manifest": "apps/web/package.json",
+   "design_declared": "4.169.1",
+   "manifest_declared": "4.169.1",
+   "resolved": "4.169.1",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  },
+  {
+   "section": "26.5",
+   "name": "stripe",
+   "manifest": "apps/api/package.json",
+   "design_declared": "^23.2.0",
+   "manifest_declared": "^23.2.0",
+   "resolved": "23.2.0",
+   "declared_differs": false,
+   "resolved_differs": false,
+   "note": ""
+  }
+ ],
+ "multiple_versions": [
+  {
+   "name": "undici",
+   "versions": [
+    "7.30.1",
+    "7.30.2",
+    "8.13.1"
+   ]
+  },
+  {
+   "name": "@types/node",
+   "versions": [
+    "17.0.45",
+    "18.19.130",
+    "26.5.1",
+    "26.6.6"
+   ]
+  },
+  {
+   "name": "dotenv",
+   "versions": [
+    "16.3.1",
+    "17.3.1",
+    "18.0.10"
+   ]
+  },
+  {
+   "name": "esbuild",
+   "versions": [
+    "0.25.12",
+    "0.28.1",
+    "0.28.2"
+   ]
+  },
+  {
+   "name": "miniflare",
+   "versions": [
+    "5.20261101.0-beta",
+    "5.20261119.0-beta",
+    "5.20261127.1-beta"
+   ]
+  },
+  {
+   "name": "playwright",
+   "versions": [
+    "1.64.0",
+    "1.65.1"
+   ]
+  },
+  {
+   "name": "tsx",
+   "versions": [
+    "4.23.13",
+    "4.23.15"
+   ]
+  },
+  {
+   "name": "vite",
+   "versions": [
+    "8.3.4",
+    "8.3.8"
+   ]
+  },
+  {
+   "name": "wrangler",
+   "versions": [
+    "4.166.0",
+    "4.169.1"
+   ]
+  },
+  {
+   "name": "eventsource-parser",
+   "versions": [
+    "3.1.0",
+    "4.1.3"
+   ]
+  },
+  {
+   "name": "katex",
+   "versions": [
+    "0.18.10",
+    "0.19.1"
+   ]
+  },
+  {
+   "name": "mediabunny",
+   "versions": [
+    "1.66.0",
+    "1.66.2"
+   ]
+  },
+  {
+   "name": "react-router",
+   "versions": [
+    "5.3.4",
+    "8.5.3"
+   ]
+  },
+  {
+   "name": "@testing-library/jest-dom",
+   "versions": [
+    "6.9.1",
+    "7.0.1"
+   ]
+  },
+  {
+   "name": "parse5",
+   "versions": [
+    "7.3.0",
+    "8.1.1"
+   ]
+  },
+  {
+   "name": "@esbuild/linux-arm64",
+   "versions": [
+    "0.25.12",
+    "0.28.1",
+    "0.28.2"
+   ]
+  },
+  {
+   "name": "@esbuild/linux-x64",
+   "versions": [
+    "0.25.12",
+    "0.28.1",
+    "0.28.2"
+   ]
+  },
+  {
+   "name": "@swc/core-linux-arm64-gnu",
+   "versions": [
+    "1.16.13",
+    "1.16.22"
+   ]
+  },
+  {
+   "name": "@swc/core-linux-arm64-musl",
+   "versions": [
+    "1.16.13",
+    "1.16.22"
+   ]
+  },
+  {
+   "name": "@swc/core-linux-x64-gnu",
+   "versions": [
+    "1.16.13",
+    "1.16.22"
+   ]
+  },
+  {
+   "name": "@swc/core-linux-x64-musl",
+   "versions": [
+    "1.16.13",
+    "1.16.22"
+   ]
+  }
+ ],
+ "contributors": {
+  "author_identities": [
+   "Yuki Harada",
+   "yukiharada1228"
+  ],
+  "scope": "core・optionalのパスに含まれる全ファイル（git log --follow）",
+  "files_examined": 239,
+  "non_author_commits": [
+   {
+    "name": "Codex",
+    "kind": "ai_agent_account",
+    "commits": [
+     {
+      "sha": "0160a4d46d3bcd9a59511953c87d572faaaa4b06",
+      "files": [
+       "apps/api/.dev.vars.example",
+       "apps/api/package.json",
+       "apps/api/src/types/bindings.ts",
+       "apps/api/wrangler.jsonc"
+      ]
+     },
+     {
+      "sha": "0d29d8604ce7a08dff0fe8f425165717c51dca44",
+      "files": [
+       "apps/web/.storybook/preview.tsx",
+       "apps/web/src/App.tsx"
+      ]
+     },
+     {
+      "sha": "1fc84ae4da332891f1180fe86cdd507c84517116",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "257545ce73470728217213aca476846e0818c279",
+      "files": [
+       "apps/web/src/App.tsx"
+      ]
+     },
+     {
+      "sha": "2c54dbaf611223a6662b351527ebb4272842173c",
+      "files": [
+       "apps/web/worker/index.ts"
+      ]
+     },
+     {
+      "sha": "2e9229ee7a231ee2aa2af554f6c7916967a7d21e",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "5e7d43546b2836c8378c73ab4c11cf76de112456",
+      "files": [
+       ".github/workflows/ci.yml",
+       "apps/api/.dev.vars.example",
+       "apps/api/src/app.ts",
+       "apps/api/src/lib/rate-limit.ts",
+       "apps/api/src/middleware/security-headers.ts",
+       "apps/api/src/types/bindings.ts"
+      ]
+     },
+     {
+      "sha": "66418330bd1cbdbdd95d94c2bf0b985753b7d4b4",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "6f90e70f90af744ed333cf6aa28f2afd086efc7d",
+      "files": [
+       "apps/api/src/lib/rate-limit.ts",
+       "apps/api/src/trpc/context.ts",
+       "packages/trpc/src/index.ts",
+       "packages/trpc/src/router.ts"
+      ]
+     },
+     {
+      "sha": "78c8dc3a8d8a9b774c67e2c8c0b0d62508011c21",
+      "files": [
+       "apps/api/vitest.workers.config.ts"
+      ]
+     },
+     {
+      "sha": "79c01d7ce1af2e80f987549ec1314280851d90f3",
+      "files": [
+       "apps/api/.dev.vars.example",
+       "apps/api/src/lib/secret-encryption.ts",
+       "apps/api/src/types/bindings.ts",
+       "apps/api/test/secret-encryption.test.ts"
+      ]
+     },
+     {
+      "sha": "8b7104a2e7bbb50049643470f6e2ceb159241a2d",
+      "files": [
+       "apps/web/src/App.tsx"
+      ]
+     },
+     {
+      "sha": "a572d8f5a63edae56e0377a62b7e65d1c80b37ad",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "aa06af635a62eef6ba42dee16c67ad35fd8f605d",
+      "files": [
+       ".github/workflows/ci.yml",
+       "apps/web/vitest.storybook.config.ts"
+      ]
+     },
+     {
+      "sha": "adce198410e1b4787b2b5ba7a94766912dadbd11",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "ae98d45b23df431bc928def112b02f8ff82008bb",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "d9ae88995fdb3b9f1383fbcc6126286b10428824",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "e93eb21721aa79b847583e128a1f03d981d0aa2d",
+      "files": [
+       ".github/workflows/ci.yml",
+       "apps/web/src/App.tsx"
+      ]
+     },
+     {
+      "sha": "efef9b86014ccc518f4045f06eb9ecfd97baa53b",
+      "files": [
+       "apps/api/wrangler.jsonc"
+      ]
+     },
+     {
+      "sha": "fafd24caa361b07ff81b74aba9d74aa09e417697",
+      "files": [
+       ".github/workflows/ci.yml",
+       "apps/web/package.json",
+       "apps/web/scripts/csp-audit.mjs",
+       "apps/web/scripts/test-csp-audit.mjs"
+      ]
+     },
+     {
+      "sha": "fe3919374e1867bc86f9c11913be528bd8c7b1a3",
+      "files": [
+       "apps/web/worker/index.ts"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "dependabot[bot]",
+    "kind": "bot",
+    "commits": [
+     {
+      "sha": "036aa5e74464bb4fb8a0e89af504fd93e4b3f6bb",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "06a47b803e7f271ab74b8641d785f78395805ff8",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "079d4b0ab1fd39a362c3a733d30f6139564065fe",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "0a3bb06d75ad156e5d028640e8cd41f1b6ad8601",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "0a8af50546cd74001a9f3450876f5ff95443cbdc",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "0c21d8f4970ff3c17ffe891a2685b333ab0b5b2b",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "0c860ab97407143d48aad8a8b4ca075c408aca0c",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "12b69df82b209523d3a722e06446464c3833f6ef",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "143f34a3eadc6996ee6172160b05417f044dde32",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "package.json"
+      ]
+     },
+     {
+      "sha": "145af1aaddc760717648eadee5f82926e2930b2b",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "1c0ebd566e61ba6458e5bb9eba58529e54333f92",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "1e16f61ee4acc03241b4bb0d5dd0736ceece740a",
+      "files": [
+       "package.json"
+      ]
+     },
+     {
+      "sha": "26f215cd13eb21f4597c1e68eeb945f5021635e8",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "26f7213c8c5224033028c595e045605dd0797732",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "280e40528607b00667b392f2ba42e2503dcbe8d3",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "2bb8d7052918170907a8701e1e69e3a63a9d9cab",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "306c163947ca4e534159ad1d17b474e9fcf8290a",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "33a0b3acb7052cd464ce5612307ef5b39b83a903",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "35ef77800fa31b9325a3ad0a616d3c07c7910cb5",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "375bdce96f2cd5c1e9e59ae38cc71241278d3037",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "38bf5efab088a251547362cd9cc44145ece7ea12",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "3f3bd994fb6aebf103c3fee894de78b6d46c1192",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "41e64d827d7fa7967ab37790e10c85cbb2496acc",
+      "files": [
+       "apps/api/package.json"
+      ]
+     },
+     {
+      "sha": "46de03cc3c743b61e92456396381d13b8abac4ac",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "package.json"
+      ]
+     },
+     {
+      "sha": "567710f945ebb388fc703462188e59e49602dc19",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "57956b3fe27d1921f920b9b554edda4fe909d4ad",
+      "files": [
+       "apps/api/package.json"
+      ]
+     },
+     {
+      "sha": "6a743c34db2c8edff426a7623a9c471c171cca9f",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "73bb3b7fb19ec34cd2f2755f34d7ff5b54b684dc",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "package.json"
+      ]
+     },
+     {
+      "sha": "7419839684c54c92865323a9985c1fa9c4805f9e",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "75f2447d834ab4d539e836aa4357d8175c69a1f1",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "7a97e662973cbe233fc02c8e802cf65c4f0a240c",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "7b1931c95c7a4b53269536280d906f5ef644538f",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "7f2e072c015b06162cab63cd5f7753172cc3c1f4",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "7f95f17bba9d48a2c7c24649b794a5b73fbe7340",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "80ae2484dad2bea133cdf71f88762b36df03ae83",
+      "files": [
+       "apps/web/package.json",
+       "package.json"
+      ]
+     },
+     {
+      "sha": "8d8a29448726570183ca05a289b0b5399d79bdd9",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "8fb33dbabdbff9a6052c11d39ed04fc2b1ca3819",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "93a79742465a31b49a88bcac985d4c827ea4b98b",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "9f57006677ca52f86cb92aabb5386aa310eff94e",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "9f724515cc8f292a4c3f45e337a916b62d6ad9d0",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "a24de88cb3a0fb766314dacaac6711ea339269d7",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "a2d0b4f324c59949cd0e2cb04e2c94463ca764d2",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "ab98d79f9f18fc136eef14a79ebf022b42256bef",
+      "files": [
+       "package.json"
+      ]
+     },
+     {
+      "sha": "ae1b2c4af1514b5952a584b6746682043f267975",
+      "files": [
+       "apps/api/package.json"
+      ]
+     },
+     {
+      "sha": "b159db77c31093519c6aee270b1bb6bbd0a54e7e",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "b1bb57b114eb9960420e280c00f2de04efc2ee7e",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "b2346fba458bde900adf8a31afcc36fff4fc2128",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "b3e940fe9680f003ee2eb50657f00798a759713f",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "b47743de7f8c164720501f4fd3e5bd15670ee8bd",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "b73397aadbab9ffea5844b0defc4447c69cb9794",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "b7eec4d34bc07b3db575b96187409696e010f283",
+      "files": [
+       "apps/api/package.json"
+      ]
+     },
+     {
+      "sha": "bd6060b988de45f1a479d15bed527466824359c7",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "c2028a81822d58ad9d4778862314faed842da8d8",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "c29159df414885b362419bad27d537da06f045de",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "c40fdf560d763924eaea6e02768ef94f02558d3c",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "package.json"
+      ]
+     },
+     {
+      "sha": "c6d13cde426ffda8d41f7465aa426210179d7d60",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "ccbf137b750d1285c1fe3b22a271dc060adb3389",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "cd880f381b7a93702b66b94dba49602445b4de3f",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "cdcac2e66a471cb225b50aa9846823ef6e38a9ad",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "cf193d3163a80aade73ad4f467607226609b5056",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "d47f723b059d1c2faa2eac1a995d12023c0d6848",
+      "files": [
+       "package.json"
+      ]
+     },
+     {
+      "sha": "d648f47ff24a1e71c7f433580ac6050a50343faa",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "d6a38c56378dafea565e182854239a4e372c7934",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "d7fb952bcad6a65bc1ca70890facfc6753bb90c5",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "d8537cc86e403acab33172db6de11d3e796f07ba",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "package.json"
+      ]
+     },
+     {
+      "sha": "d9c96a3d64067b8e78d1686d75e35f905dab1f2e",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "package.json"
+      ]
+     },
+     {
+      "sha": "da855fb1ae377fddef75727f79020c2d7aa7196b",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "dfc55457680b679d94780a9444c5532634857f27",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "package.json"
+      ]
+     },
+     {
+      "sha": "e111665389355330ceb5a6ea83b19dc1ce388188",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "e98e1577e36cae1440fbe3758485c6e1f272d028",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "ebec54b1b981b28d938fdb754f6ca01c6662d54e",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "ec98aab949cdd0c48dfdf50245c1b1d9f376b9cb",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "f1d6dc9ec6e82753a4b5e59e30103f633fea49ba",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "f20104910d778281966e2a5f85fef3f5b8967db7",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json",
+       "packages/trpc/package.json"
+      ]
+     },
+     {
+      "sha": "f487900444c8da45bab7d228bd66595f0c707da3",
+      "files": [
+       ".github/workflows/ci.yml"
+      ]
+     },
+     {
+      "sha": "f8f21a2c549a8a4388d0299142fef49934b20e98",
+      "files": [
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "fb1ca18860d017aba68d2291c23e9180e9e5c6e5",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     },
+     {
+      "sha": "fc855cb6876863d62126dd47cc49ee7d27ec7648",
+      "files": [
+       "apps/api/package.json",
+       "apps/web/package.json"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "videoq-dependency-bot[bot]",
+    "kind": "bot",
+    "commits": [
+     {
+      "sha": "14a0d3317a784ba270b85566277ed0072bddbf9d",
+      "files": [
+       "package.json"
+      ]
+     },
+     {
+      "sha": "2a75f3a9ee9360a706d9dea19b7632dc2c2bd477",
+      "files": [
+       "apps/web/.storybook/vite.config.ts",
+       "apps/web/vite.config.ts"
+      ]
+     },
+     {
+      "sha": "5ea25597fed963c03ddfd47334d8636ab881db64",
+      "files": [
+       ".node-version",
+       ".nvmrc"
+      ]
+     },
+     {
+      "sha": "7a4ff61294b5166c8dc65ba133b5f7a0b93f63b5",
+      "files": [
+       ".node-version",
+       ".nvmrc"
+      ]
+     },
+     {
+      "sha": "e29f9dbc633b5e1a4db90e692e8b8e2cbf326564",
+      "files": [
+       "package.json"
+      ]
+     },
+     {
+      "sha": "fa77f71834808499c1d565e0ba8a2a53a17e3f83",
+      "files": [
+       ".node-version",
+       ".nvmrc"
+      ]
+     }
+    ]
+   }
+  ],
+  "co_author_trailers": [
+   {
+    "name": "Claude Opus 4.5",
+    "commit_count": 1,
+    "file_count": 2,
+    "commits": [
+     "d5274c709a373b8bb4ba13f75ed10df553e77cf9"
+    ],
+    "files": [
+     "apps/web/src/lib/utils/__tests__/errorHandling.test.ts",
+     "apps/web/vitest.setup.ts"
+    ]
+   },
+   {
+    "name": "Claude Opus 4.6",
+    "commit_count": 4,
+    "file_count": 5,
+    "commits": [
+     "445c208af24f4542c6c561b5f230d26137cca9b9",
+     "57aa82bc1540619cbcef1001fd67c2e6f008509c",
+     "85035f66e671f55887dda40555c77ca8db187a0f",
+     "9970311befcfb2d8b3b0e259b31148968670210d"
+    ],
+    "files": [
+     ".github/workflows/ci.yml",
+     "apps/web/package.json",
+     "apps/web/src/hooks/useAuth.ts",
+     "apps/web/src/hooks/useAuthForm.ts",
+     "apps/web/vitest.setup.ts"
+    ]
+   },
+   {
+    "name": "Claude Opus 4.8",
+    "commit_count": 1,
+    "file_count": 1,
+    "commits": [
+     "7d4a67d85735a5fc58a4a64d0cefdc1078382dd2"
+    ],
+    "files": [
+     "apps/web/package.json"
+    ]
+   },
+   {
+    "name": "Claude Opus 5",
+    "commit_count": 3,
+    "file_count": 24,
+    "commits": [
+     "1cbac610c9d40d8d4dcdc832113489d7fada33d7",
+     "488dbe19af6059d32c7cba9728c715520d60a8e1",
+     "999fe9ee8a52ce7f4fafec2668cca3e11f9b4076"
+    ],
+    "files": [
+     ".github/workflows/ci.yml",
+     "apps/api/package.json",
+     "apps/api/src/app.ts",
+     "apps/api/src/durable-objects/rate-limiter.ts",
+     "apps/api/src/features/admin/service.ts",
+     "apps/api/src/index.ts",
+     "apps/api/src/lib/auth.ts",
+     "apps/api/src/lib/mail.ts",
+     "apps/api/src/lib/rate-limit.ts",
+     "apps/api/src/middleware/auth.ts",
+     "apps/api/src/middleware/error-handler.ts",
+     "apps/api/src/middleware/logger.ts",
+     "apps/api/src/middleware/security-headers.ts",
+     "apps/api/src/shared/csv.ts",
+     "apps/api/src/shared/log-path.ts",
+     "apps/api/src/types/bindings.ts",
+     "apps/api/test/log-path.test.ts",
+     "apps/api/test/mail.test.ts",
+     "apps/api/test/rate-limit.test.ts",
+     "apps/api/test/workers/worker.ts",
+     "apps/api/tsconfig.json",
+     "apps/api/wrangler.jsonc",
+     "apps/web/package.json",
+     "apps/web/src/App.tsx"
+    ]
+   },
+   {
+    "name": "Claude Opus 5.5",
+    "commit_count": 7,
+    "file_count": 17,
+    "commits": [
+     "344cb5dbda7a6070e5eb1025e45234d08c3ab79c",
+     "623fe06eb6126aafd32321bab7c05e427e200d15",
+     "8786d6ccaf191c5c1200c4b6bd7e4a5375e00424",
+     "9051a4ae802b459c21cbe0272ac1e96f5fde9728",
+     "97982eff2e88d33c70203374cc140dfff6144b8c",
+     "a3dcb77ec87165d67448a10bb03b559b68e1fde0",
+     "b0d0e90b68dcf1715b51fc605333dbf900f79075"
+    ],
+    "files": [
+     ".github/workflows/ci.yml",
+     "apps/api/.dev.vars.example",
+     "apps/api/src/lib/rate-limit.ts",
+     "apps/api/test/rate-limit.test.ts",
+     "apps/web/index.html",
+     "apps/web/package.json",
+     "apps/web/src/App.tsx",
+     "apps/web/src/AppRoot.tsx",
+     "apps/web/src/components/auth/AuthProvider.tsx",
+     "apps/web/src/i18n/config.ts",
+     "apps/web/src/lib/auth-client.ts",
+     "apps/web/src/main.tsx",
+     "apps/web/vite.config.ts",
+     "apps/web/worker/index.ts",
+     "apps/web/worker/tsconfig.json",
+     "apps/web/wrangler.jsonc",
+     "packages/trpc/package.json"
+    ]
+   },
+   {
+    "name": "Claude Sonnet 4.5",
+    "commit_count": 1,
+    "file_count": 1,
+    "commits": [
+     "f70cb41739d5dc509bf2bb40685887777614391f"
+    ],
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "name": "Claude Sonnet 4.6",
+    "commit_count": 28,
+    "file_count": 14,
+    "commits": [
+     "01da8e7ba9ab92c99d04020fd2cd6248b42e0158",
+     "16afe48b6ce05daf9f0f9ad0d22ab708b0e6fd45",
+     "29512ea7035b9cbc7bcbe275fbb50d1a0b555923",
+     "32162d1d14413d35ade64ef1d1b7755d371e613d",
+     "3c41b58d448beede8cb224170fa2f57377692b15",
+     "3e068e3855e8389c4e9055168482d5388fb0460b",
+     "554e09d6035022150bb6eb9cb7fd69504421e606",
+     "5a7518eb0f220ffca68ab11055a83e41aea85772",
+     "678758c60a5b0ca8e02af49384e88f8769f6385f",
+     "8981d58e7d007c686a1db1cfaa652cdd88d0be47",
+     "8a291199837d6491537e26078186979d6a95584e",
+     "8d2d7a8fc963854a691531164a12a7e5afa6364b",
+     "937c9fd0bd1976ab76c7e7f041026749db96ee31",
+     "9c655797aa733c8dacabfaf52c1c7706f05363b7",
+     "b3051d11f1eabc33bf91878e3f00dfe9f137a2cc",
+     "b4218312271143dcdec41dfb11516665dcfdacb0",
+     "baba8f345967a54b181635fbdb72ca778663a2f4",
+     "bc26b194d77938facc04f52f56a8509992148f07",
+     "c7e36a190e36847975a8d58d8ccf046b3d2b0d79",
+     "c80b1ea769595a2d7fcb64d830f85ea51ca7796d",
+     "cc3602aaef0e8c01edd87d5e43d532d97d6d3c76",
+     "d53fc1fbd7698953b291f481308f1c68d95033d2",
+     "d65a440a7c18dbb25c9bdb8d6d33d230db88c6ef",
+     "e5ce72fe89e1d032e8905a2a206f7b84d96380c5",
+     "e9ebca851f7402646be55b6eca1e10dd291afff8",
+     "ed2ed56388017bb2e7bd036e6da03bf90808737b",
+     "ef23cb4dc256e614b7b7eb514aa1871622ac92fe",
+     "f4a693191507668012562847456c372172ab9b9a"
+    ],
+    "files": [
+     "apps/web/eslint.config.js",
+     "apps/web/index.html",
+     "apps/web/package.json",
+     "apps/web/src/App.tsx",
+     "apps/web/src/components/common/FeedbackProvider.tsx",
+     "apps/web/src/components/common/__tests__/FeedbackProvider.test.tsx",
+     "apps/web/src/components/common/feedback.ts",
+     "apps/web/src/hooks/useAuth.ts",
+     "apps/web/src/index.css",
+     "apps/web/src/main.tsx",
+     "apps/web/tsconfig.json",
+     "apps/web/vite.config.ts",
+     "apps/web/vitest.setup.ts",
+     "apps/web/worker/tsconfig.json"
+    ]
+   },
+   {
+    "name": "Claude Sonnet 5",
+    "commit_count": 1,
+    "file_count": 1,
+    "commits": [
+     "e0295fee4e13c9fdfed345ac179fbcf0dc3c87b2"
+    ],
+    "files": [
+     "apps/api/package.json"
+    ]
+   },
+   {
+    "name": "Codex",
+    "commit_count": 2,
+    "file_count": 1,
+    "commits": [
+     "3a1e36120164c3224bd768be3e3c5c49333bffbd",
+     "431520f483b6d7f5ce72ee2c392535dae09569ed"
+    ],
+    "files": [
+     ".github/workflows/ci.yml"
+    ]
+   },
+   {
+    "name": "Cursor",
+    "commit_count": 42,
+    "file_count": 57,
+    "commits": [
+     "000a5fedb346b0113ecd8c585e9c70e1a8f0cd6e",
+     "02e6a489d7e7286de5836e33196fefdf94ee20c3",
+     "045b7002a6b0019dc9523ba0606bb1fba971cdef",
+     "04906fff99ea8dcb26dd843f5edd80660335bd82",
+     "0cc07ec85ef24645f6320841e4d0bdcbe9ba2ec0",
+     "10c8c16d4f316591a68701e936678bfe133a448d",
+     "2745f72d19e007793e3729eeb02dc0f69fac21dd",
+     "2a0d0f8c06bf3018072de4750440f42fd3a8aa14",
+     "2b66d934282e5eaba49b8d537625400c72d944e6",
+     "2cd48cd9a28bd6aa4b5b12a556227f7532f5826f",
+     "2dadf4bd5460bee8af3afcba174ea48aea35bdcc",
+     "2de03030562c3c63a6c845719893e2c964b58cf5",
+     "34e42cc1555e13e93df90612200d6733beecc511",
+     "3a7de50e7c05262f3997dc9387aeec5b2203abf1",
+     "3e3aa1196b7a541798b0100f6de03703eed9f2c5",
+     "42a60cefef1399a4e8fbc745d4a7795a21623306",
+     "495c3f4f393f7d709c1e17b5eea29fd28355add6",
+     "6ed00af28569ca6a312fe29ab91c977cf7173222",
+     "7e6d026364a6d2fecadc08250ace6bc21f603baa",
+     "840eb106f3b2734cd19ddbc40ebab8558e51ab7a",
+     "85b07c12cc9a31a0acb4e33f5f477874722b08d6",
+     "8a03321a3eb8472534be3c0c460c932ceb7527b9",
+     "9975bd3b97d0333181ac2fe281418e8cbaaf9343",
+     "9c655797aa733c8dacabfaf52c1c7706f05363b7",
+     "9d464ecf173fa10e40123bd8f1f9151dd1772673",
+     "a5333e8c2c8459728a3f8480222cf9ad340166ab",
+     "a6d53a40127734c074ac652b4ca74c00c5c18f53",
+     "ad38253cd1b6b362677685e9cda7cc53fea3a982",
+     "b1f0f160d6cef7a0f8ad4a2e50b3dab883b7ce19",
+     "b2192f0b201c38d88f3593532d64e766f267b5c2",
+     "c2cf2689e0a243978881d04a4de2a814319dad35",
+     "c50975148003e48ab9d988737f4f40a3bb61a9a9",
+     "c51e1a7ed91aa13ff3fef17ae4d4b70d20224330",
+     "c7859750575b015cdbd793cb9e4979468a26bb10",
+     "cc6f9a7dc675d71f21ee9abb0a8e7a2d1a707a23",
+     "d2d6d19073a4623a235e461cd5f5fdcc10a73740",
+     "d4f0ddf176bb671d5fc2551879e9e13ea34c12dc",
+     "dea9f9666e0324caa1c71a00c3dce8b429bb44e8",
+     "eb8051ec6e27c0dee5f6ad0203ffc611bf715e57",
+     "f0e20d2e7e936bd430795a4fbab10e311648aad2",
+     "f1a1ba1e181dad299eebf0d7d9725d4b0350b5f6",
+     "f519b90242981d122ddb8967bb2837c6216b19bf"
+    ],
+    "files": [
+     ".github/workflows/ci.yml",
+     "apps/api/.dev.vars.example",
+     "apps/api/package.json",
+     "apps/api/src/app.ts",
+     "apps/api/src/durable-objects/rate-limiter.ts",
+     "apps/api/src/features/admin/service.ts",
+     "apps/api/src/features/billing/catalog.ts",
+     "apps/api/src/features/billing/routes.ts",
+     "apps/api/src/features/billing/service.ts",
+     "apps/api/src/features/billing/stripe.ts",
+     "apps/api/src/features/health/routes.ts",
+     "apps/api/src/index.ts",
+     "apps/api/src/lib/auth-error-log.ts",
+     "apps/api/src/lib/auth.ts",
+     "apps/api/src/lib/mail.ts",
+     "apps/api/src/lib/rate-limit.ts",
+     "apps/api/src/lib/secret-encryption.ts",
+     "apps/api/src/middleware/auth.ts",
+     "apps/api/src/middleware/cors.ts",
+     "apps/api/src/middleware/error-handler.ts",
+     "apps/api/src/middleware/logger.ts",
+     "apps/api/src/middleware/request-id.ts",
+     "apps/api/src/shared/crypto.ts",
+     "apps/api/src/shared/csv.ts",
+     "apps/api/src/shared/datetime.ts",
+     "apps/api/src/shared/errors.ts",
+     "apps/api/src/shared/log-path.ts",
+     "apps/api/src/types/bindings.ts",
+     "apps/api/test/billing-catalog.test.ts",
+     "apps/api/test/billing-routes.test.ts",
+     "apps/api/test/health.test.ts",
+     "apps/api/test/log-path.test.ts",
+     "apps/api/test/rate-limit.test.ts",
+     "apps/api/test/secret-encryption.test.ts",
+     "apps/api/test/shared/errors.test.ts",
+     "apps/api/tsconfig.json",
+     "apps/api/vitest.config.ts",
+     "apps/api/wrangler.jsonc",
+     "apps/web/index.html",
+     "apps/web/package.json",
+     "apps/web/src/App.tsx",
+     "apps/web/src/components/common/FeedbackProvider.tsx",
+     "apps/web/src/components/common/__tests__/FeedbackProvider.test.tsx",
+     "apps/web/src/hooks/useAuth.ts",
+     "apps/web/src/hooks/useAuthForm.ts",
+     "apps/web/src/i18n/config.ts",
+     "apps/web/src/index.css",
+     "apps/web/src/lib/auth-client.ts",
+     "apps/web/src/lib/authSession.ts",
+     "apps/web/tsconfig.json",
+     "apps/web/vite.config.ts",
+     "apps/web/vitest.config.ts",
+     "apps/web/vitest.setup.ts",
+     "apps/web/worker/index.ts",
+     "apps/web/worker/tsconfig.json",
+     "packages/domain/src/billing-catalog.ts",
+     "packages/domain/src/share-slug.ts"
+    ]
+   },
+   {
+    "name": "dependabot[bot]",
+    "commit_count": 21,
+    "file_count": 4,
+    "commits": [
+     "036aa5e74464bb4fb8a0e89af504fd93e4b3f6bb",
+     "0c21d8f4970ff3c17ffe891a2685b333ab0b5b2b",
+     "12b69df82b209523d3a722e06446464c3833f6ef",
+     "1e16f61ee4acc03241b4bb0d5dd0736ceece740a",
+     "38bf5efab088a251547362cd9cc44145ece7ea12",
+     "3f3bd994fb6aebf103c3fee894de78b6d46c1192",
+     "567710f945ebb388fc703462188e59e49602dc19",
+     "7a97e662973cbe233fc02c8e802cf65c4f0a240c",
+     "7b1931c95c7a4b53269536280d906f5ef644538f",
+     "7f2e072c015b06162cab63cd5f7753172cc3c1f4",
+     "8d8a29448726570183ca05a289b0b5399d79bdd9",
+     "8fb33dbabdbff9a6052c11d39ed04fc2b1ca3819",
+     "a2d0b4f324c59949cd0e2cb04e2c94463ca764d2",
+     "ae1b2c4af1514b5952a584b6746682043f267975",
+     "b73397aadbab9ffea5844b0defc4447c69cb9794",
+     "d47f723b059d1c2faa2eac1a995d12023c0d6848",
+     "d6a38c56378dafea565e182854239a4e372c7934",
+     "d8537cc86e403acab33172db6de11d3e796f07ba",
+     "e98e1577e36cae1440fbe3758485c6e1f272d028",
+     "f1d6dc9ec6e82753a4b5e59e30103f633fea49ba",
+     "fb1ca18860d017aba68d2291c23e9180e9e5c6e5"
+    ],
+    "files": [
+     ".github/workflows/ci.yml",
+     "apps/api/package.json",
+     "apps/web/package.json",
+     "package.json"
+    ]
+   },
+   {
+    "name": "yukiharada1228 (Hermes)",
+    "commit_count": 1,
+    "file_count": 1,
+    "commits": [
+     "0ab81002030572db6b1c5d3f9a3ffbb9f1224685"
+    ],
+    "files": [
+     "package.json"
+    ]
+   }
+  ],
+  "blame": {
+   "command": "git blame -M -C --line-porcelain <commit> -- <file>（author行の名前のみ集計）",
+   "files_examined": 239,
+   "total_lines": 15788,
+   "lines_in_commits_with_coauthor_trailers": 2768,
+   "files_with_coauthor_trailer_lines": 79,
+   "files_with_non_author_lines": [
+    {
+     "file": ".github/workflows/ci.yml",
+     "total_lines": 1184,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 20,
+       "commits": [
+        "1fc84ae4da332891f1180fe86cdd507c84517116",
+        "2e9229ee7a231ee2aa2af554f6c7916967a7d21e",
+        "5e7d43546b2836c8378c73ab4c11cf76de112456",
+        "66418330bd1cbdbdd95d94c2bf0b985753b7d4b4",
+        "aa06af635a62eef6ba42dee16c67ad35fd8f605d",
+        "adce198410e1b4787b2b5ba7a94766912dadbd11",
+        "d9ae88995fdb3b9f1383fbcc6126286b10428824",
+        "e93eb21721aa79b847583e128a1f03d981d0aa2d",
+        "fafd24caa361b07ff81b74aba9d74aa09e417697"
+       ]
+      },
+      {
+       "name": "dependabot[bot]",
+       "kind": "bot",
+       "lines": 82,
+       "commits": [
+        "306c163947ca4e534159ad1d17b474e9fcf8290a",
+        "3f3bd994fb6aebf103c3fee894de78b6d46c1192",
+        "b3e940fe9680f003ee2eb50657f00798a759713f",
+        "ec98aab949cdd0c48dfdf50245c1b1d9f376b9cb",
+        "f487900444c8da45bab7d228bd66595f0c707da3"
+       ]
+      }
+     ]
+    },
+    {
+     "file": ".node-version",
+     "total_lines": 1,
+     "non_author_lines": [
+      {
+       "name": "videoq-dependency-bot[bot]",
+       "kind": "bot",
+       "lines": 1,
+       "commits": [
+        "7a4ff61294b5166c8dc65ba133b5f7a0b93f63b5"
+       ]
+      }
+     ]
+    },
+    {
+     "file": ".nvmrc",
+     "total_lines": 1,
+     "non_author_lines": [
+      {
+       "name": "videoq-dependency-bot[bot]",
+       "kind": "bot",
+       "lines": 1,
+       "commits": [
+        "7a4ff61294b5166c8dc65ba133b5f7a0b93f63b5"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/.dev.vars.example",
+     "total_lines": 88,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 8,
+       "commits": [
+        "0160a4d46d3bcd9a59511953c87d572faaaa4b06",
+        "79c01d7ce1af2e80f987549ec1314280851d90f3"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/package.json",
+     "total_lines": 109,
+     "non_author_lines": [
+      {
+       "name": "dependabot[bot]",
+       "kind": "bot",
+       "lines": 28,
+       "commits": [
+        "143f34a3eadc6996ee6172160b05417f044dde32",
+        "145af1aaddc760717648eadee5f82926e2930b2b",
+        "46de03cc3c743b61e92456396381d13b8abac4ac",
+        "73bb3b7fb19ec34cd2f2755f34d7ff5b54b684dc",
+        "8fb33dbabdbff9a6052c11d39ed04fc2b1ca3819",
+        "9f57006677ca52f86cb92aabb5386aa310eff94e",
+        "9f724515cc8f292a4c3f45e337a916b62d6ad9d0",
+        "b2346fba458bde900adf8a31afcc36fff4fc2128",
+        "c2028a81822d58ad9d4778862314faed842da8d8",
+        "c6d13cde426ffda8d41f7465aa426210179d7d60",
+        "ccbf137b750d1285c1fe3b22a271dc060adb3389",
+        "cdcac2e66a471cb225b50aa9846823ef6e38a9ad",
+        "fc855cb6876863d62126dd47cc49ee7d27ec7648"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/src/app.ts",
+     "total_lines": 159,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 4,
+       "commits": [
+        "5e7d43546b2836c8378c73ab4c11cf76de112456"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/src/lib/secret-encryption.ts",
+     "total_lines": 84,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 37,
+       "commits": [
+        "79c01d7ce1af2e80f987549ec1314280851d90f3"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/src/middleware/security-headers.ts",
+     "total_lines": 23,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 9,
+       "commits": [
+        "5e7d43546b2836c8378c73ab4c11cf76de112456"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/src/trpc/context.ts",
+     "total_lines": 56,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 2,
+       "commits": [
+        "6f90e70f90af744ed333cf6aa28f2afd086efc7d"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/src/types/bindings.ts",
+     "total_lines": 108,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 6,
+       "commits": [
+        "0160a4d46d3bcd9a59511953c87d572faaaa4b06",
+        "5e7d43546b2836c8378c73ab4c11cf76de112456",
+        "79c01d7ce1af2e80f987549ec1314280851d90f3"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/test/secret-encryption.test.ts",
+     "total_lines": 75,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 31,
+       "commits": [
+        "79c01d7ce1af2e80f987549ec1314280851d90f3"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/vitest.workers.config.ts",
+     "total_lines": 58,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 35,
+       "commits": [
+        "78c8dc3a8d8a9b774c67e2c8c0b0d62508011c21"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/api/wrangler.jsonc",
+     "total_lines": 236,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 1,
+       "commits": [
+        "efef9b86014ccc518f4045f06eb9ecfd97baa53b"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/web/.storybook/preview.tsx",
+     "total_lines": 75,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 1,
+       "commits": [
+        "0d29d8604ce7a08dff0fe8f425165717c51dca44"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/web/.storybook/vite.config.ts",
+     "total_lines": 17,
+     "non_author_lines": [
+      {
+       "name": "videoq-dependency-bot[bot]",
+       "kind": "bot",
+       "lines": 3,
+       "commits": [
+        "2a75f3a9ee9360a706d9dea19b7632dc2c2bd477"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/web/package.json",
+     "total_lines": 130,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 2,
+       "commits": [
+        "fafd24caa361b07ff81b74aba9d74aa09e417697"
+       ]
+      },
+      {
+       "name": "dependabot[bot]",
+       "kind": "bot",
+       "lines": 62,
+       "commits": [
+        "0a3bb06d75ad156e5d028640e8cd41f1b6ad8601",
+        "0c860ab97407143d48aad8a8b4ca075c408aca0c",
+        "143f34a3eadc6996ee6172160b05417f044dde32",
+        "145af1aaddc760717648eadee5f82926e2930b2b",
+        "33a0b3acb7052cd464ce5612307ef5b39b83a903",
+        "46de03cc3c743b61e92456396381d13b8abac4ac",
+        "567710f945ebb388fc703462188e59e49602dc19",
+        "73bb3b7fb19ec34cd2f2755f34d7ff5b54b684dc",
+        "75f2447d834ab4d539e836aa4357d8175c69a1f1",
+        "80ae2484dad2bea133cdf71f88762b36df03ae83",
+        "8fb33dbabdbff9a6052c11d39ed04fc2b1ca3819",
+        "9f57006677ca52f86cb92aabb5386aa310eff94e",
+        "9f724515cc8f292a4c3f45e337a916b62d6ad9d0",
+        "b159db77c31093519c6aee270b1bb6bbd0a54e7e",
+        "b2346fba458bde900adf8a31afcc36fff4fc2128",
+        "c2028a81822d58ad9d4778862314faed842da8d8",
+        "c6d13cde426ffda8d41f7465aa426210179d7d60",
+        "cdcac2e66a471cb225b50aa9846823ef6e38a9ad",
+        "d7fb952bcad6a65bc1ca70890facfc6753bb90c5",
+        "dfc55457680b679d94780a9444c5532634857f27",
+        "f8f21a2c549a8a4388d0299142fef49934b20e98",
+        "fc855cb6876863d62126dd47cc49ee7d27ec7648"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/web/scripts/csp-audit.mjs",
+     "total_lines": 84,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 84,
+       "commits": [
+        "e93eb21721aa79b847583e128a1f03d981d0aa2d",
+        "fafd24caa361b07ff81b74aba9d74aa09e417697"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/web/scripts/test-csp-audit.mjs",
+     "total_lines": 41,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 41,
+       "commits": [
+        "fafd24caa361b07ff81b74aba9d74aa09e417697"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/web/src/App.tsx",
+     "total_lines": 145,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 10,
+       "commits": [
+        "0d29d8604ce7a08dff0fe8f425165717c51dca44",
+        "257545ce73470728217213aca476846e0818c279",
+        "8b7104a2e7bbb50049643470f6e2ceb159241a2d",
+        "e93eb21721aa79b847583e128a1f03d981d0aa2d"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/web/vite.config.ts",
+     "total_lines": 95,
+     "non_author_lines": [
+      {
+       "name": "videoq-dependency-bot[bot]",
+       "kind": "bot",
+       "lines": 3,
+       "commits": [
+        "2a75f3a9ee9360a706d9dea19b7632dc2c2bd477"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "apps/web/vitest.storybook.config.ts",
+     "total_lines": 36,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 1,
+       "commits": [
+        "aa06af635a62eef6ba42dee16c67ad35fd8f605d"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "package.json",
+     "total_lines": 86,
+     "non_author_lines": [
+      {
+       "name": "dependabot[bot]",
+       "kind": "bot",
+       "lines": 7,
+       "commits": [
+        "46de03cc3c743b61e92456396381d13b8abac4ac",
+        "73bb3b7fb19ec34cd2f2755f34d7ff5b54b684dc",
+        "80ae2484dad2bea133cdf71f88762b36df03ae83",
+        "ab98d79f9f18fc136eef14a79ebf022b42256bef",
+        "d47f723b059d1c2faa2eac1a995d12023c0d6848"
+       ]
+      },
+      {
+       "name": "videoq-dependency-bot[bot]",
+       "kind": "bot",
+       "lines": 1,
+       "commits": [
+        "e29f9dbc633b5e1a4db90e692e8b8e2cbf326564"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "packages/trpc/package.json",
+     "total_lines": 101,
+     "non_author_lines": [
+      {
+       "name": "dependabot[bot]",
+       "kind": "bot",
+       "lines": 1,
+       "commits": [
+        "c2028a81822d58ad9d4778862314faed842da8d8"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "packages/trpc/src/index.ts",
+     "total_lines": 33,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 2,
+       "commits": [
+        "6f90e70f90af744ed333cf6aa28f2afd086efc7d"
+       ]
+      }
+     ]
+    },
+    {
+     "file": "packages/trpc/src/router.ts",
+     "total_lines": 28,
+     "non_author_lines": [
+      {
+       "name": "Codex",
+       "kind": "ai_agent_account",
+       "lines": 2,
+       "commits": [
+        "6f90e70f90af744ed333cf6aa28f2afd086efc7d"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "other_person_files": [],
+  "ai_agent_account_files": [
+   ".github/workflows/ci.yml",
+   "apps/api/.dev.vars.example",
+   "apps/api/src/app.ts",
+   "apps/api/src/lib/secret-encryption.ts",
+   "apps/api/src/middleware/security-headers.ts",
+   "apps/api/src/trpc/context.ts",
+   "apps/api/src/types/bindings.ts",
+   "apps/api/test/secret-encryption.test.ts",
+   "apps/api/vitest.workers.config.ts",
+   "apps/api/wrangler.jsonc",
+   "apps/web/.storybook/preview.tsx",
+   "apps/web/package.json",
+   "apps/web/scripts/csp-audit.mjs",
+   "apps/web/scripts/test-csp-audit.mjs",
+   "apps/web/src/App.tsx",
+   "apps/web/vitest.storybook.config.ts",
+   "packages/trpc/src/index.ts",
+   "packages/trpc/src/router.ts"
+  ],
+  "bot_files": [
+   ".github/workflows/ci.yml",
+   ".node-version",
+   ".nvmrc",
+   "apps/api/package.json",
+   "apps/web/.storybook/vite.config.ts",
+   "apps/web/package.json",
+   "apps/web/vite.config.ts",
+   "package.json",
+   "packages/trpc/package.json"
+  ],
+  "third_party_notice_scan": {
+   "pattern": "copyright|@license|spdx-license|licensed under|license:|\\(c\\) ?\\d{4}|all rights reserved|adapted from|ported from|based on .*https?://|taken from|stackoverflow\\.com|gist\\.github",
+   "flags": "i",
+   "files_scanned": 239,
+   "hits": []
+  },
+  "files_without_non_author_lines": 214
+ }
+}
