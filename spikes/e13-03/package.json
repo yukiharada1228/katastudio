@@ -1,0 +1,26 @@
+{
+  "name": "spike-e13-03",
+  "private": true,
+  "description": "E13-03 spike: analyzer type engine comparison (TS6 classic API / TS7 native API / oxc). Not a workspace package.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "gen:large": "node gen-large.mjs",
+    "run:all": "node run-all.mjs"
+  },
+  "devDependencies": {
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "@typescript/native71": "npm:typescript@7.1.1-rc",
+    "oxc-parser": "0.162.0",
+    "oxc-resolver": "11.25.0",
+    "@trpc/server": "11.36.8",
+    "@trpc/client": "11.36.8",
+    "hono": "5.0.0",
+    "drizzle-orm": "0.45.4",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "typescript": "$typescript"
+  }
+}

@@ -648,16 +648,23 @@ FIND registry.npmjs.org/-/org/katastudio/package は404「Scope not found」（�
 FIND KATASTUDIOはUSPTO・J-PlatPat・TMviewで0件。KATAは米国でThe Linux Foundation（9類、登録）ほか、日本で登録5866760（09類）ほかが存続
 
 # ADR-052 | Analyzerの型エンジン
+STATUS accepted
+DEC 2026-12-09、E13-03の実測に基づく決定: Aを修正して採用する。P0のAnalyzerは、構文と型の両方をTypeScript 6のclassic Compiler API（typescript@6.0.3、Analyzerパッケージ自身の依存として完全一致で固定し、`npm:typescript@6.0.3` のように利用側の `overrides.typescript` の影響を受けない別名で導入する）から得る。解析対象プロジェクトのTypeScriptは読み込まない。エンジン固有の呼出しは狭いポート（ソースファイル取得、子ノード走査、getSymbolAtLocation、別名の解決、宣言のファイル、型・プロパティ・union・シグネチャ、診断）に閉じ込め、TypeScript 7の新APIへ差し替えられる形にする。oxc（oxc-parser・oxc-resolver）はP0では採用しない。理由: 同じfixture（73項目）でTS6・TS7.0.2・TS7.1.1-rcの3方式は全項目を抽出し出力が完全一致した一方、oxcはtRPCの呼出→procedure、spreadで合成したDrizzleの列、interfaceを要素とする判別可能unionの4項目を型情報なしでは解決できない（unknownとして報告）。TS6は100ファイル規模でp95 0.57秒（macOS）／0.77秒（Linux）で設計書§13の2秒以内を満たし、構文層を別エンジンに分ける利点（速度）より、解決規則が2系統になる不一致の危険が大きい。TS7の新APIは7.0.2では `typescript/unstable/*`、7.1.1-rcでは公開パス名・SyntaxKindの番号（386中28）・ASTの形（implements句の型がExpressionWithTypeArgumentsからTypeReferenceへ）が変わっており、安定版の前提にできない。TS7への移行条件: TypeScript 7.1以降の安定版が `typescript/sync` をunstableでない名前で公開し、spikes/e13-03 の run-all（fixtureと104・504ファイルの合成サンプル、10回×macOS・Linux）でTS6と同一の出力ハッシュを得て、AnalyzerのgoldenテストがTS7で通ること。TS6で解析できない構文を生成アプリが使う必要が生じた場合、またはTS6に修正されない脆弱性が出た場合は、移行を前倒しする。委任に基づく決定（docs/planning/delegation.md）
 CTX TypeScript 7系は従来のCompiler APIを公開しておらず、新APIは未安定。
 OPT A: 構文層はoxc、型層はTypeScript 6系のclassic APIを狭いポート越しに利用
 OPT B: TypeScript 7の新API
 OPT C: 構文層のみ
 CRIT 安定性、決定性、型解決の必要範囲
-REC Spike（E13-03）後に決定。現時点の候補はA。
+REC Aを修正して採用（構文層もTS6のclassic APIを使い、oxcはP0では使わない）。TS7の新APIは安定版で同一出力を確認してから移行する。
 RISK TS6系のサポート終了、TS7との解決結果の差
+RISK TS6はin-processで約300MiBのRSSを使う（E17-01の上限設計で考慮する）
 VER E13-03
 OWN E13-03
 REQ AN-01
+FIND E13-03（2026-12-09、docs/spikes/E13-03.md）: fixture 73項目の抽出率はTS6・TS7.0.2・TS7.1.1-rcが100%（出力のSHA-256が3方式で一致）、oxc 0.162.0が94.5%（残り4項目はunknownとして報告、黙った欠落0）。型エラーと未解決importを含むファイルでも、残りの辺は全方式で抽出できた
+FIND 決定性: 全4方式 × 3入力で、10回（訪問順を昇順・逆順・shuffleで変える）とmacOS 26.5／Debian 12（いずれもarm64、Node 26.13.1）の出力ハッシュが完全一致
+FIND 速度とメモリ（104ファイル、10回のp95＝最大値）: oxc 69ms／31ms、TS6 570ms／770ms、TS7.0.2 229ms／185ms、TS7.1.1-rc 378ms／183ms（macOS／Linux）。RSSはTS6が約300〜340MiB、TS7はNode約75〜100MiBに加えGoの子プロセスが約90〜160MiB
+FIND TS7の新APIは子プロセスのGo `tsc` とstdio上で通信する。NodeHandle.pathは大文字小文字を区別しないFSで小文字化される。7.0.2と7.1.1-rcでSyntaxKindの番号・ASTの形・公開パス名・snapshot作成APIが変わる
 
 # ADR-053 | KataStudio由来パッケージの配布方式
 CTX 生成アプリが依存するkata CLI・検査プラグイン・Analyzer等を、モノレポのworkspaceリンクなしで取得できる必要がある。名称とライセンスが未確定の間はnpm公開できない。
