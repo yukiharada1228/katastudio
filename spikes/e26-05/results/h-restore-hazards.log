@@ -1,0 +1,24 @@
+$ wrangler d1 migrations apply spike --local  -> exit 0 signal null (1145 ms)
+backup taken at: 1000
+writer: {"ok":978,"failed":0,"seconds":1.5,"per_sec":661,"firstError":null} live: {"orders":1978,"items":5934,"counter":1978}
+H1 replaced <db>.sqlite (rename) while dev runs; dev now sees: {"orders":1978,"items":5934,"counter":1978} state: <db>.sqlite=348160 <db>.sqlite-shm=32768 <db>.sqlite-wal=4128272 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+writer after swap: {"ok":652,"failed":0,"seconds":1,"per_sec":666,"firstError":null} dev sees: {"orders":2630,"items":7890,"counter":2630}
+after stop: state <db>.sqlite=348160 <db>.sqlite-shm=32768 <db>.sqlite-wal=4128272 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272 file verify: {"open_error":"Error: database disk image is malformed"}
+$ wrangler d1 execute spike --local --json --command SELECT (SELECT count(*) FROM orders) AS orders, (SELECT count(*) FROM items) AS items, (SELECT n FROM counters WHERE name='orders') AS counter  -> exit 1 signal null (564 ms)
+{
+  "error": {
+    "text": "internal error; reference = 2adhl4dmff5g2af2ivuu74dc"
+  }
+}
+via wrangler after the swap: {"error":"\n{\n  \"error\": {\n    \"text\": \"internal error; reference = 2adhl4dmff5g2af2ivuu74dc\"\n  }\n}\n"}
+$ wrangler d1 migrations apply spike --local  -> exit 0 signal null (965 ms)
+writer: {"ok":1071,"failed":0,"seconds":1.5,"per_sec":725,"firstError":null}
+H2 after SIGKILL: <db>.sqlite=626688 <db>.sqlite-shm=32768 <db>.sqlite-wal=4128272 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+restore that keeps the stale -wal: verify: {"open_error":"Error: database disk image is malformed"} (backup had counter 1000 )
+$ wrangler d1 execute spike --local --json --command SELECT (SELECT count(*) FROM orders) AS orders, (SELECT count(*) FROM items) AS items, (SELECT n FROM counters WHERE name='orders') AS counter  -> exit 1 signal null (506 ms)
+{
+  "error": {
+    "text": "internal error; reference = kla5plvd4khisiub8e491po8"
+  }
+}
+via wrangler: {"error":"\n{\n  \"error\": {\n    \"text\": \"internal error; reference = kla5plvd4khisiub8e491po8\"\n  }\n}\n"}

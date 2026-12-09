@@ -230,6 +230,8 @@ FIND E26-04実測: 手順R2は CASCADE（孫を含む）・SET NULL・RESTRICT�
 FIND E26-04追加実測（spikes/e26-04/probe-replace.mjs、results/replace-probe.json）: ローカルD1のmigrationで CASCADE の親へ `INSERT OR REPLACE`／`REPLACE INTO` を適用すると exit 0 で子が 3→1（UNIQUE列の衝突による置換でも 3→2）、foreign_key_check は空。`UPDATE OR REPLACE` で子を持つ親のキーを付け替えると FK 違反で失敗。`DROP TABLE main.users_c`・`DELETE FROM main.users_c`・`WITH x AS (SELECT 1) DELETE FROM users_c` も子を全削除した
 
 # ADR-017 | DBバックアップ・復元・本番expand／contract
+STATUS accepted
+DEC 2026-12-09、ローカルD1についてBを採用する（SQLite online backup APIを1ステップで実行。VACUUM INTOを代替とする）。Studio（Node）が稼働中のローカルD1ファイル（.wrangler/state/v3/d1/miniflare-D1DatabaseObject/<64hex>.sqlite。フォルダ列挙で1つに特定し、metadata.sqliteを除く）を node:sqlite で読取専用に開き、backup(src, tmp, { rate: 2**31-1 }) で写し、写しを journal_mode=DELETE にする。backupに書込停止は不要。tmp名のまま integrity_check・foreign_key_check・d1_migrations・表ごとの件数・dbDigest v1 を取り、manifest（それらとファイルのsha256・サイズ・wrangler／workerd版）を書いてから rename で完了とする。manifestの無いbackupは不完全とみなす。復元は、作業領域へ展開→manifestと照合→dev停止→<db>.sqlite・-wal・-shmを退避→renameで置換→dev起動→wrangler経由で件数と d1 migrations list --local（未適用0件）を確認し dbDigest を再計算して一致させる（復元時の書込停止は必須）。dbDigest v1 は、_cf_*を除くschema行（type,name順）と、各表（virtual tableは行を含めずshadow tableで数える）の行をrowid順に型付き（INTEGERは64bitのまま、REALはIEEE754の16進、TEXTはJSON、BLOBは16進、NULL）で並べたsha256とし、d1_migrations と sqlite_sequence を含む。A（wrangler d1 export --local）はbackupに使わない。C（停止後のファイルコピー）は採用しない。理由: E26-05の実測（docs/spikes/E26-05.md）で、書込み継続中（約590件/秒）の8回で backup API・VACUUM INTO・sqlite3 .backup・3ファイルのコピーは全回 integrity_check ok かつ不変条件成立だった。復元は方式ごとに1回だけ行い、backup API（1ステップ・100ページずつ）・VACUUM INTO・sqlite3 .backup では wrangler から読んだ件数がbackupと一致した。3ファイルのコピーは復元時に主ファイルだけを置いたため backup の -wal 分を失い、件数が一致しなかった（265220に対し265058）。exportは8回とも表ごとに時点がずれて不整合（FK違反66〜324件）、2^53超の整数をREALに変え、TEXT中のNULで復元不能になり、virtual tableで失敗し、約500MiBでは完了せず dev サーバも応答しなくなり、d1 execute --file による復元は13.8MiBで199秒・約57MiBで600秒後に失敗した。主ファイルだけのコピーはWALの分を失い（dev停止後もWALは残る）、checkpoint中には破損した。backup APIの既定rate（100ページ）は他プロセスの書込みのたびにやり直し、約500MiBでは120秒で終わらなかった。1ステップなら約490MiBを書込み中に1.6〜3.1秒で整合して写せた。条件: (1) ファイル位置はMiniflareの内部仕様のため、wrangler更新時に spikes/e26-05 の phase a・b・g を再実行する。(2) 稼働中のファイルは読取専用でだけ開く。(3) 外部プロセスの読取がworkerdと協調することはmacOSの実測のみのため、Linuxでphase bを再実行する（E30系）。(4) integrity_checkだけでは中断したbackup（巻き戻すと表0個で ok）や途中で切れたdump（終了コード0）を検出できないため、manifest照合を必須とする。(5) 頻繁なbackupでWALが育つ可能性があるため、E41-01でWALサイズを監視し、定期保存の間隔はbackup＋検証の時間を十分に上回る値（数分以上）とする。(6) 本番（リモートD1）のbackupとexpand／contractはADR-050によりホスト版とともにdeferred。(7) node:sqlite による生成アプリのローカルD1への直接アクセス（DatabaseSync、backup()、写しへの PRAGMA journal_mode=DELETE、integrity_check・foreign_key_check、dbDigest・件数のSELECT）は設計書§9.1.1の「直接ドライバ呼出・生SQL」に当たり、本ADRはそれを承認しない。§9.1.1の例外候補（バックアップ・復元・読取専用の検証で、Drizzle・wranglerに同等の整合backup手段が無いため。通常CRUDではない）として、E27-02が実装前にADR-019（E29-07）の例外書式で、理由、対象API（上記に限る）、パラメータ化（値は埋め込まない。識別子はsqlite_schemaから得て二重引用符をエスケープする。任意SQL実行APIを作らない）、権限最小化（稼働中ファイルは読取専用で開き、書込みはtmpの写しだけ）、専用モジュール（Studioのbackup用Infrastructure 1か所）、期限（wrangler／D1に同等手段が出るまで、wrangler更新ごとに再確認）、テスト（E41-02の負例と db:policy の allowlist）を記録し、信頼されたレビュー経路で承認を得る。承認までは本方式を実装しない。E41-01は同じ例外モジュールを使い、別の直接呼出を作らない。委任に基づく決定（docs/planning/delegation.md）
 CTX ローカルD1の整合バックアップ方式と、破壊的変更時の保護、本番の変更手順。
 OPT A: wrangler d1 export --local によるSQLダンプ
 OPT B: SQLite backup API／VACUUM INTO
@@ -237,10 +239,18 @@ OPT C: 書込停止後のファイルコピー
 CRIT 稼働中の整合性、決定的なdigest、復元検証
 REC Spike（E26-05）後に決定。本番はexpand／contractを基本とする。
 RISK テーブル再構築時のCASCADEによるデータ損失
+RISK ローカルD1のファイル位置・WAL運用はMiniflare／workerdの内部仕様で、更新で変わり得る
+RISK 外部プロセスからの読取とworkerdの協調はmacOSの実測のみで、資料の保証が無い
 VER E26-04、E26-05、E27-02
 OWN E26-05, E27-02
 REQ DB-03, DB-04
 FIND D1ではmigration中に foreign_keys を変更できない
+FIND E26-05実測（wrangler 4.167.0、workerd 1.20261123.1、macOS）: ローカルD1は常にWAL。migrations apply直後は主ファイル4096バイトで内容は全て-walにあり、主ファイルだけのコピーは表0個になる。devをSIGINT／SIGKILLで止めても-walは残る
+FIND E26-05実測: 書込み継続中の8回で export --local は0/8整合（別プロセスのMiniflareが表ごとに読む）、backup API（1ステップ）・VACUUM INTO・sqlite3 .backup・3ファイルコピーは8/8、主ファイルのみは整合7回（うち5回は取得時点より古い）＋破損1回。復元は方式ごとに1回で、3ファイルコピーは主ファイルだけを置いたため件数が不一致（-wal分の消失）
+FIND E26-05実測: export→d1 execute --file で 9223372036854775807 がREAL 9.2233720368547758e+18 に、2^53+1 が 2^53 に変わる。TEXT中のNULで復元が失敗する。virtual table（FTS5）を含むDBはexportできない。backup APIは全値を保持（dbDigest一致）
+FIND E26-05実測（約490MiB）: backup API 1ステップ 1.4〜3.1秒、VACUUM INTO 2.6〜12.1秒、export は65〜153秒で失敗しdevが応答しなくなった。rate 100のbackup APIは書込み中に120秒で終わらない。復元（ファイル置換）約1秒、integrity_check等の検証2〜16秒
+FIND E26-05実測: 静止DBで export・backup API・VACUUM INTO はそれぞれ2回のsha256が一致するが、方式間やworkerdが開いた後はファイルsha256が変わる。dbDigest v1は復元後に一致し、1値の変更で変わる
+FIND E26-05実測: dev稼働中に主ファイルをrenameで置換、または残った-walのまま主ファイルを置換すると database disk image is malformed。中断したbackupは読み書きで開くと表0個の空DBになり integrity_check は ok
 FIND E26-04実測: D1ローカルで参照される表を再構築（DROP TABLE）するとCASCADEの子孫行が消え、SET NULLの子は値が変わる（エラーなし）。退避→空にする→再構築→復元の手順R2（ガード付き）は全行を保持した。expand／contract（新列の追加→移行→旧列の廃止）は本Spikeでは実測していない。SQLiteの ALTER TABLE は既存列の制約・型を変更できないため（sqlite.org/lang_altertable.html）、NOT NULL追加・型や制約の変更にはR2が要る。リモートD1での再現は未実施（ADR-050によりE26-08は対象外）
 
 # ADR-018 | 全Skill同期・ライセンス・発見制限と更新方式

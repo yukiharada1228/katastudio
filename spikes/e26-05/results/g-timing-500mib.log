@@ -1,0 +1,40 @@
+$ wrangler d1 migrations apply spike --local  -> exit 0 signal null (4071 ms)
+seeded 1000000 orders / 3000000 items (128 B blob) in 60212 ms; file 489.7 MiB
+verify (integrity_check + counts) 16502 ms: {"integrity":"ok","foreign_key_violations":0,"journal_mode":"wal","migrations":["0001_init.sql"],"orders":1000000,"items":3000000,"counter":1000000,"invariant_ok":true,"bytes":513490944}
+dbDigest 11877 ms: {"digest":"11f80b33114103ff2255a7b8d53a5b161e47707f164440fb235f52329cf0c5b6","rows":4000005}
+dev start 7451 ms
+idle dev, backup-api: {"status":0,"method":"backup-api","pages":125364,"progress_calls":0,"ms":1885,"bytes":513490944}
+  dev still answers: {"orders":1000000,"items":3000000,"counter":1000000}
+idle dev, vacuum-into: {"status":0,"method":"vacuum-into","ms":5418,"bytes":508411904}
+  dev still answers: {"orders":1000000,"items":3000000,"counter":1000000}
+idle dev, sqlite3-cli-backup: {"status":0,"ms":1609,"bytes":513490944}
+  dev still answers: {"orders":1000000,"items":3000000,"counter":1000000}
+$ wrangler d1 export spike --local --output <spike>/work/g-out/export.sql  -> exit 1 signal null (79614 ms)
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Exporting local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To export your remote database, add a --remote flag to your wrangler command.
+🌀 Exporting SQL to <spike>/work/g-out/export.sql...
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mfetch failed[0m
+🪵  Logs were written to "~/Library/Preferences/.wrangler/logs/wrangler-2026-12-09_15-19-15_017.log"
+idle dev, export: {"status":1,"ms":79614,"bytes":null,"err":""}
+  dev unreachable after export EPIPE exit code: null tail: If the routes above don't cover what you need, fetch the full OpenAPI schema (large - use only as a last resort): |   GET http://127.0.0.1:8799/cdn-cgi/local/explorer/api - OpenAPI schema | [wrangler:info] Ready on http://127.0.0.1:8799 | [wrangler:info] GET /stats 200 OK (5035ms) | [wrangler:info] GET /stats 200 OK (4727ms) | [wrangler:info] GET /stats 200 OK (1722ms)
+  dev restarted in 6891 ms
+writing dev, backup-api: {"status":0,"method":"backup-api","pages":125398,"progress_calls":0,"ms":3050,"bytes":513630208} {"integrity":"ok","invariant_ok":true,"counter":1000439,"live_before":1000419,"live_after":1000828}
+writing dev, vacuum-into: {"status":0,"method":"vacuum-into","ms":9548,"bytes":510369792} {"integrity":"ok","invariant_ok":true,"counter":1006297,"live_before":null,"live_after":1009051}
+$ wrangler d1 export spike --local --output <spike>/work/g-out/w-export.sql  -> exit 1 signal null (152661 ms)
+Resource location: local 
+Use --remote if you want to access the remote instance.
+🌀 Exporting local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To export your remote database, add a --remote flag to your wrangler command.
+🌀 Exporting SQL to <spike>/work/g-out/w-export.sql...
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mfetch failed[0m
+🪵  Logs were written to "~/Library/Preferences/.wrangler/logs/wrangler-2026-12-09_15-22-01_831.log"
+writing dev, export: {"status":1,"ms":152661,"bytes":null,"err":""} {"live_before":null,"live_after":1036731}
+writing dev, backup-api-step (rate 100 pages): timeout after 120004 ms 
+writer: {"ok":101042,"failed":0,"seconds":353.6,"per_sec":286,"firstError":null}
+after stop: <db>.sqlite=545640448 <db>.sqlite-shm=1081344 <db>.sqlite-wal=544359152 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+write-stop copy: stop 37 ms + copy 1636 ms + start 1065 ms = downtime 2744 ms
+restore backup-api: file swap 881 ms, verify 1955 ms {"integrity":"ok","orders":1000000,"invariant_ok":true} via wrangler: {"orders":1000000,"items":3000000,"counter":1000000}
+restore vacuum-into: file swap 1039 ms, verify 2125 ms {"integrity":"ok","orders":1000000,"invariant_ok":true} via wrangler: {"orders":1000000,"items":3000000,"counter":1000000}
+export restore at this size: not attempted (see r-dump-restore-scaling.log, b-concurrent.log)

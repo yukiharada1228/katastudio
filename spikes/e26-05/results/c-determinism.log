@@ -1,0 +1,15 @@
+$ wrangler d1 migrations apply spike --local  -> exit 0 signal null (3136 ms)
+writer: {"ok":475,"failed":0,"seconds":2,"per_sec":236,"firstError":null}
+stop dev (SIGINT): 42 ms
+quiescent source (dev stopped): <db>.sqlite=1667072 <db>.sqlite-shm=32768 <db>.sqlite-wal=4136512 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+dbDigest(live): {"digest":"efc468e4e0faf1779e57a63e4bec2ba25ad99377ec47cd6f1b441b05bd03d7fe","rows":21905}
+export {"sha256_equal":true,"sha256_1":"34f951416e5d0469","sha256_2":"34f951416e5d0469"}
+backup-api {"sha256_equal":true,"sha256_1":"604101b17049fa52","sha256_2":"604101b17049fa52","dbDigest_equal_to_live":true}
+vacuum-into {"sha256_equal":true,"sha256_1":"02e68857efddc8c2","sha256_2":"02e68857efddc8c2","dbDigest_equal_to_live":true}
+cp-db {"sha256_equal":true,"sha256_1":"be174359a83b671b","sha256_2":"be174359a83b671b","dbDigest_equal_to_live":false}
+export -> d1 execute --file restore: {"ms":38286,"dbDigest_equal_to_live":true,"rows":21905,"live_rows":21905}
+re-export of restored DB byte-identical to first export: true
+backup-api -> file restore -> after wrangler opened it: dbDigest equal: true file sha equal to backup: false state: <db>.sqlite=1699840 <db>.sqlite-shm=32768 <db>.sqlite-wal=0 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+VACUUM INTO copy: file sha differs from backup-api copy: true dbDigest equal: true
+negative: no-op UPDATE keeps digest: true ; one BLOB changed changes digest: true
+dbDigest time on 1.6 MiB / 21905 rows: 38 ms

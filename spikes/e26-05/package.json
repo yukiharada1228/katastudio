@@ -1,0 +1,10 @@
+{
+  "name": "e26-05-spike-local-d1-backup",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "E26-05 spike: consistent backup/restore of the local D1 (Wrangler/Miniflare) database (not an npm workspace)",
+  "dependencies": {
+    "wrangler": "4.167.0"
+  }
+}

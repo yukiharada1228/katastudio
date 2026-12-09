@@ -1,0 +1,22 @@
+## A1 before any command: (no d1 dir)
+$ wrangler d1 execute spike --local --command SELECT 1  -> exit 0 signal null (961 ms)
+## A2 after `d1 execute --local SELECT 1` (empty DB, no migrations): <db>.sqlite=4096 <db>.sqlite-shm=32768 <db>.sqlite-wal=0 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+D1 file (relative): .wrangler/state/v3/d1/miniflare-D1DatabaseObject/<64hex>.sqlite name: 9ba2b04bf514d9facfd57ed57d849e77241a7adc99d1c1545d06688b43d84248
+verify(empty): {"integrity":"ok","foreign_key_violations":0,"journal_mode":"wal","bytes":4096}
+dbDigest(empty): {"digest":"be1d5bc2a6bfab680ce22203f9a4bc954f5befe916ec71cd849e7e27fe5bd276","rows":0}
+export(empty): {"status":0,"ms":671,"bytes":31} content: "PRAGMA defer_foreign_keys=TRUE;"
+restore(empty dump): {"status":0,"ms":674} digest: {"digest":"be1d5bc2a6bfab680ce22203f9a4bc954f5befe916ec71cd849e7e27fe5bd276","rows":0}
+$ wrangler d1 migrations apply spike --local  -> exit 0 signal null (996 ms)
+## A3 after `d1 migrations apply --local`: <db>.sqlite=4096 <db>.sqlite-shm=32768 <db>.sqlite-wal=61832 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+copy of <db>.sqlite only (no -wal) -> tables: {"n":0} verify: {"integrity":"ok","foreign_key_violations":0,"journal_mode":"wal","bytes":4096}
+live (read-only open, WAL applied) verify: {"integrity":"ok","foreign_key_violations":0,"journal_mode":"wal","migrations":["0001_init.sql"],"orders":0,"items":0,"counter":0,"invariant_ok":true,"bytes":45056}
+## A4 wrangler dev started in 793 ms: <db>.sqlite=4096 <db>.sqlite-shm=32768 <db>.sqlite-wal=61832 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+writer: {"ok":1483,"failed":0,"seconds":3,"per_sec":499,"firstError":null} stats: {"orders":1483,"items":4449,"counter":1483}
+## A5 while dev runs after writes: <db>.sqlite=438272 <db>.sqlite-shm=32768 <db>.sqlite-wal=4132392 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+copy of <db>.sqlite only while dev runs -> verify: {"integrity":"ok","foreign_key_violations":0,"journal_mode":"wal","migrations":["0001_init.sql"],"orders":1315,"items":3945,"counter":1315,"invariant_ok":true,"bytes":438272}
+## A6 stop dev with SIGINT took 13 ms: <db>.sqlite=438272 <db>.sqlite-shm=32768 <db>.sqlite-wal=4132392 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+verify after clean stop: {"integrity":"ok","foreign_key_violations":0,"journal_mode":"wal","migrations":["0001_init.sql"],"orders":1483,"items":4449,"counter":1483,"invariant_ok":true,"bytes":487424}
+writer: {"ok":994,"failed":0,"seconds":2,"per_sec":500,"firstError":null} stats before kill: {"orders":2477,"items":7431,"counter":2477}
+## A7 SIGKILL dev process group took 6 ms: <db>.sqlite=774144 <db>.sqlite-shm=32768 <db>.sqlite-wal=4152992 metadata.sqlite=4096 metadata.sqlite-shm=32768 metadata.sqlite-wal=8272
+copy of <db>.sqlite only after SIGKILL -> verify: {"integrity":"ok","foreign_key_violations":0,"journal_mode":"wal","migrations":["0001_init.sql"],"orders":2439,"items":7317,"counter":2439,"invariant_ok":true,"bytes":774144}
+live after SIGKILL (read-only open replays WAL) verify: {"integrity":"ok","foreign_key_violations":0,"journal_mode":"wal","migrations":["0001_init.sql"],"orders":2477,"items":7431,"counter":2477,"invariant_ok":true,"bytes":786432}

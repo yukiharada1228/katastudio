@@ -1,0 +1,15 @@
+{
+  // Local-only spike config. database_id is a placeholder; nothing here talks to Cloudflare.
+  "name": "e26-05-spike",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "send_metrics": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "spike",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+backup-api-step DIRECT (writes straight to target), killed at 300 ms (SIGKILL): {"bytes":69578752,"open_error":"Error: attempt to write a readonly database","after_rw_open":{"integrity":"ok","schema_objects":0,"bytes_after_rollback":0}}
+backup-api-step temp+rename, killed at 300 ms (SIGKILL): final name absent ; partial left: true
+backup-api-step DIRECT (writes straight to target), killed at 1500 ms (SIGKILL): {"bytes":539422720,"open_error":"Error: attempt to write a readonly database","after_rw_open":{"integrity":"ok","schema_objects":0,"bytes_after_rollback":0}}
+backup-api-step temp+rename, finished before kill: exit 0: final name {"bytes":545685504,"integrity":"ok","foreign_key_violations":0,"journal_mode":"delete","migrations":["0001_init.sql"],"orders":1101042,"items":3303126,"counter":1101042,"invariant_ok":true} ; partial left: false
+wrangler d1 export, killed at 1500 ms (SIGKILL): absent
+wrangler d1 export, killed at 6000 ms (SIGKILL): absent
+wrangler d1 export, killed at 9000 ms (SIGKILL): absent
+restore of a dump truncated at a line boundary (60%): exit 0 {"integrity":"ok","orders":5475,"items":8764,"counter":null,"invariant_ok":false}
