@@ -1,0 +1,458 @@
+{
+  "browser": "chrome",
+  "version": "158.0.8127.108",
+  "ports": "random free ports per run",
+  "results": [
+    {
+      "id": "N-01",
+      "desc": "launch via 0600 file, token in fragment, exchanged for a session",
+      "expected": "ready; URL and history without token; token never in request path/Referer",
+      "observed": {
+        "launchVia": "file:// launch page (0600)",
+        "status": "ready",
+        "url": "http://127.0.0.1:<S>/",
+        "urlHasToken": false,
+        "historyHasToken": false,
+        "tokenInAnyRequestPathOrReferer": false,
+        "launchFileMode": "600",
+        "launchNavigation": {
+          "secFetchSite": "cross-site",
+          "origin": null
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "N-02",
+      "desc": "Studio page uses API (GET/POST) and PTY WebSocket with its session",
+      "expected": "200/200/WS open",
+      "observed": {
+        "secret": 200,
+        "exec": 200,
+        "ws": {
+          "open": true,
+          "msg": "pty-hello",
+          "protocol": "kata.v1"
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "N-03",
+      "desc": "Studio never sets cookies",
+      "expected": "document.cookie empty on Studio origin",
+      "observed": {
+        "cookie": "",
+        "studioRequests": 6
+      },
+      "pass": true
+    },
+    {
+      "id": "T-01",
+      "desc": "reopen a used launch URL; then from that page use API/PTY (no session) and present the used token to API/PTY",
+      "expected": "launch-rejected:401; API 401, PTY rejected",
+      "observed": {
+        "status": "launch-rejected:401",
+        "pageApi": 401,
+        "pagePty": false,
+        "tokenAsApi": 401,
+        "tokenAsPty": false
+      },
+      "pass": true
+    },
+    {
+      "id": "T-02",
+      "desc": "expired launch token (TTL 300 ms, used after 600 ms); then API/PTY from that page and with the expired token",
+      "expected": "launch-rejected:401; API 401, PTY rejected",
+      "observed": {
+        "status": "launch-rejected:401",
+        "pageApi": 401,
+        "pagePty": false,
+        "tokenAsApi": 401,
+        "tokenAsPty": false
+      },
+      "pass": true
+    },
+    {
+      "id": "T-03",
+      "desc": "unused launch token presented as a session (wrong kind) to API and PTY",
+      "expected": "API 401, WS rejected",
+      "observed": {
+        "api": 401,
+        "ws": false
+      },
+      "pass": true
+    },
+    {
+      "id": "T-04",
+      "desc": "session of Studio run 1 presented to Studio run 2 (which has its own live session) from a run-2 page, to API and PTY",
+      "expected": "own session 200 / PTY open; run-1 session API 401, PTY rejected",
+      "observed": {
+        "run2Status": "ready",
+        "run2LiveSessions": 1,
+        "ownSessionApi": 200,
+        "ownSessionPty": true,
+        "otherRunApi": 401,
+        "otherRunPty": false
+      },
+      "pass": true
+    },
+    {
+      "id": "T-05",
+      "desc": "second tab opened by URL (no launch fragment)",
+      "expected": "no-session (sessionStorage is per tab; a new launch is needed)",
+      "observed": {
+        "status": "no-session"
+      },
+      "pass": true
+    },
+    {
+      "id": "C-01",
+      "desc": "cookie set by localhost:P is sent to localhost:Q (other port) but not to 127.0.0.1:P",
+      "expected": "sent to other port; not to other host",
+      "observed": {
+        "toLocalhostOtherPort": "cookie=pv_preview=canary",
+        "to127SamePort": "cookie="
+      },
+      "pass": true
+    },
+    {
+      "id": "C-02",
+      "desc": "negative control: a SameSite=Strict cookie on 127.0.0.1:S reaches a dev server on 127.0.0.1:<other port>",
+      "expected": "cookie IS sent (why Studio must not use cookies)",
+      "observed": {
+        "devServerSaw": "cookie=studio_session=CANARY-cookie"
+      },
+      "pass": true
+    },
+    {
+      "id": "X-01",
+      "desc": "Preview (localhost:P) script calls Studio API with credentials, simple POST, preflighted POST",
+      "expected": "no Studio response readable; every request that reaches Studio is 403 (Origin); preflighted POST never sent; exec count unchanged",
+      "observed": {
+        "browser": {
+          "getCredentialed": "blocked:TypeError",
+          "simplePost": "sent(opaque)",
+          "preflighted": "blocked:TypeError",
+          "swCrossOrigin": "blocked:SecurityError"
+        },
+        "studioSaw": [
+          {
+            "m": "GET",
+            "p": "/api/secret",
+            "origin": "http://localhost:<P>",
+            "sfs": "cross-site",
+            "cookie": null,
+            "status": 403
+          },
+          {
+            "m": "POST",
+            "p": "/api/exec",
+            "origin": "http://localhost:<P>",
+            "sfs": "cross-site",
+            "cookie": null,
+            "status": 403
+          },
+          {
+            "m": "OPTIONS",
+            "p": "/api/exec",
+            "origin": "http://localhost:<P>",
+            "sfs": "cross-site",
+            "cookie": null,
+            "status": 403
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "X-02",
+      "desc": "Preview opens Studio with window.open and tries to read its storage/location",
+      "expected": "no session value or Studio URL readable (blocked, or the COOP-severed handle is closed and empty)",
+      "observed": {
+        "openerHandleClosed": true,
+        "readSessionStorage": "blocked:SecurityError",
+        "readLocation": "blocked:SecurityError"
+      },
+      "pass": true
+    },
+    {
+      "id": "X-03-sandboxed",
+      "desc": "Studio embeds Preview in an iframe (sandboxed); Preview script reads parent storage and navigates top",
+      "expected": "parent storage/document blocked; top stays on Studio",
+      "observed": {
+        "iframeLoaded": true,
+        "frameFound": true,
+        "parentSessionStorage": "blocked:SecurityError",
+        "parentDocument": "blocked:SecurityError",
+        "topNav": "blocked:SecurityError",
+        "topUrlAfter": "http://127.0.0.1:<S>/"
+      },
+      "pass": true
+    },
+    {
+      "id": "X-03-unsandboxed",
+      "desc": "Studio embeds Preview in an iframe (unsandboxed); Preview script reads parent storage and navigates top",
+      "expected": "parent storage/document blocked; top navigation recorded",
+      "observed": {
+        "iframeLoaded": true,
+        "frameFound": true,
+        "parentSessionStorage": "blocked:SecurityError",
+        "parentDocument": "blocked:SecurityError",
+        "topNav": "no exception",
+        "topUrlAfter": "http://evil.test:<E>/navigated"
+      },
+      "pass": true
+    },
+    {
+      "id": "X-04",
+      "desc": "form POST (text/plain) from http://evil.test to Studio /api/exec",
+      "expected": "reaches Studio with Origin evil -> 403; exec count unchanged",
+      "observed": {
+        "evilPageLoaded": true,
+        "studioSaw": {
+          "origin": "http://evil.test:<E>",
+          "sfs": "cross-site",
+          "status": 403
+        },
+        "execCount": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "X-05",
+      "desc": "WebSocket to Studio /pty from evil.test and Preview (even with a leaked session token)",
+      "expected": "all rejected 403 by the Origin check",
+      "observed": {
+        "evilNoToken": "error",
+        "evilWithLeakedToken": "error",
+        "previewWithLeakedToken": "error",
+        "studioSaw": [
+          {
+            "origin": "http://evil.test:<E>",
+            "status": 403,
+            "why": "bad origin"
+          },
+          {
+            "origin": "http://evil.test:<E>",
+            "status": 403,
+            "why": "bad origin"
+          },
+          {
+            "origin": "http://localhost:<P>",
+            "status": 403,
+            "why": "bad origin"
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "X-06",
+      "desc": "negative control: Origin check off; evil.test opens Studio WebSocket with a leaked token / without token",
+      "expected": "browser itself does NOT block (opens with token); token check still stops the no-token case",
+      "observed": {
+        "withLeakedToken": "open",
+        "withoutToken": "error"
+      },
+      "pass": true
+    },
+    {
+      "id": "X-07",
+      "desc": "DNS rebinding: page at http://rebind.test:<Studio port> (resolves to 127.0.0.1)",
+      "expected": "Host check returns 421; with Host check off the attacker reads Studio pages same-origin but API still 401 (token) / 403 (Origin)",
+      "observed": {
+        "withHostCheck": 421,
+        "hostCheckOff": {
+          "page": 200,
+          "secret": 401,
+          "exec": 403
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "X-08",
+      "desc": "evil.test embeds Studio in an iframe",
+      "expected": "CSP frame-ancestors 'none' + XFO DENY: Studio not rendered; negative control renders",
+      "observed": {
+        "defended": {
+          "frameUrl": "chrome-error://chromewebdata/",
+          "title": "127.0.0.1"
+        },
+        "negativeControl": {
+          "frameUrl": "http://127.0.0.1:<port>/",
+          "title": "Studio"
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "S-01",
+      "desc": "Preview SW + localStorage on localhost:P: scope across ports/hosts and after another project takes port P",
+      "expected": "isolated per origin (port and host); persists for the same origin across server swaps",
+      "observed": {
+        "register": "registered",
+        "controlledTitle": "HIJACKED hash=none reqUrlHasHash=false",
+        "sameOriginNow": {
+          "title": "HIJACKED hash=none reqUrlHasHash=false",
+          "localStorage": "A",
+          "swCount": 1
+        },
+        "otherPortSameHost": {
+          "title": "preview2",
+          "localStorage": null,
+          "swCount": 0
+        },
+        "sameportOtherHost": {
+          "title": "Preview A",
+          "localStorage": null,
+          "swCount": 0
+        },
+        "afterProjectSwap": {
+          "title": "HIJACKED hash=none reqUrlHasHash=false",
+          "localStorage": "A",
+          "swCount": 1
+        },
+        "updateAfter404": "update rejected:TypeError",
+        "afterUpdate": {
+          "title": "HIJACKED hash=none reqUrlHasHash=false",
+          "localStorage": "A",
+          "swCount": 1
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "S-02",
+      "desc": "stale SW planted on 127.0.0.1:X by a former listener; Studio later starts on X and the launch URL is opened",
+      "expected": "recorded: does the SW intercept the launch navigation and see the fragment?",
+      "observed": {
+        "squatterSw": "registered",
+        "titleSeen": "HIJACKED hash=visible reqUrlHasHash=true",
+        "studioServerSaw": [
+          "GET /favicon.ico 404"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S-02b",
+      "desc": "stale SW on 127.0.0.1:X exchanges the launch token itself and uses the session for API and PTY",
+      "expected": "recorded: whether the \"token never exchanged\" signal would fire, and whether the attacker gets API and PTY",
+      "observed": {
+        "squatterSw": "registered",
+        "titleSeen": "STOLEN exchange=200 api=200:canary pty=open",
+        "studioServerSaw": [
+          "POST /api/session 200 origin=http://127.0.0.1:<X>",
+          "GET /api/secret 200 origin=none",
+          "GET /favicon.ico 404 origin=none",
+          "GET /pty 101 origin=http://127.0.0.1:<X>"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S-03",
+      "desc": "Studio opened at a per-launch random <x>.localhost name: resolution, ::1 squatter, and launch with stale SWs planted on 127.0.0.1:X and an earlier <y>.localhost:X",
+      "expected": "recorded: whether the name reaches loopback, and whether a fresh origin escapes the earlier SWs",
+      "observed": {
+        "resolveStudioOnV4Only": {
+          "status": 200,
+          "title": "Studio",
+          "servedVia": [
+            "127.0.0.1"
+          ]
+        },
+        "withSquatterOnV6": {
+          "status": 200,
+          "title": "squatter ::1"
+        },
+        "planted": {
+          "on127": "registered",
+          "onEarlierLocalhostName": "registered"
+        },
+        "launch": {
+          "via": "file:// launch page (0600)",
+          "status": "ready",
+          "title": "Studio",
+          "use": {
+            "api": 200,
+            "pty": true
+          },
+          "studioServerSaw": [
+            "GET / 200 via ::1"
+          ]
+        },
+        "staleSwStillOn127": "HIJACKED hash=none reqUrlHasHash=false"
+      },
+      "pass": true
+    },
+    {
+      "id": "S-04",
+      "desc": "stale SW on 127.0.0.1:X; Studio on X answers SW script fetches with a self-unregistering worker + Clear-Site-Data; launch twice",
+      "expected": "recorded: whether the first launch is still hijacked and whether the second is clean",
+      "observed": {
+        "squatterSw": "registered",
+        "firstLaunch": {
+          "title": "HIJACKED hash=visible reqUrlHasHash=true",
+          "status": null
+        },
+        "secondLaunch": {
+          "title": "Studio",
+          "status": "ready"
+        },
+        "studioServerSaw": [
+          "GET /favicon.ico 404",
+          "GET /sw.js 200",
+          "GET / 200",
+          "GET /studio.js 200",
+          "POST /api/session 200"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "P-01",
+      "desc": "http://localhost:<port> when legit and other process split 127.0.0.1 / ::1 on the same port (fresh context per load)",
+      "expected": "recorded: which server the browser reaches; 127.0.0.1 literal always reaches the legit one",
+      "observed": {
+        "localhostOnlyV4": "legit 127.0.0.1",
+        "localhostWithV6Squatter": "squatter ::1",
+        "literal127": "legit 127.0.0.1",
+        "localhostOnlyV6Squatter": "squatter ::1",
+        "legitOnV6_squatterOnV4": "legit ::1"
+      },
+      "pass": true
+    },
+    {
+      "id": "P-02",
+      "desc": "Preview URL after the legit dev server stops and another process listens on the same port",
+      "expected": "recorded: the browser shows the other process (cannot be prevented by the browser)",
+      "observed": {
+        "before": "legit dev server",
+        "after": "other process"
+      },
+      "pass": true
+    },
+    {
+      "id": "E-01",
+      "desc": "two Studio tabs launched separately use API/WS concurrently",
+      "expected": "both ready, both WS open",
+      "observed": {
+        "both": [
+          "ready",
+          "ready"
+        ],
+        "ws": [
+          true,
+          true
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "generatedAt": "2026-12-09T08:45:36.235Z",
+  "node": "v26.13.1",
+  "platform": "Darwin 25.5.0 arm64"
+}

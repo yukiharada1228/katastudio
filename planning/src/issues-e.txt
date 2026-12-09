@@ -273,6 +273,8 @@ TF supervisor自身の再起動後に台帳が実プロセスと再照合され�
 NOTE 2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する
 NOTE 2026-12-09（脅威モデル T-26）: Studio用のポート範囲を予約し、Studioが起動するdevサーバ・Previewにはその範囲を割り当てない（ポート台帳で強制する）
 A Studioが起動するdevサーバ・Preview | ポートを割り当てる | Studio用に予約した範囲のポートが割り当てられない
+NOTE 2026-12-09（E40-03）: ポート範囲の予約はOSが強制しないため、Service Worker対策としては不十分（起動URLの横取りはE19-01の起動ごとの新しいoriginで防ぐ）。PreviewのdevサーバはPの127.0.0.1と::1の両方を確保する（片方だけだと他のプロセスがもう片方を取り、ブラウザのlocalhostがそちらへつながる。P-01）。Previewを `127.0.0.1:P` で開かない。devサーバの停止を検知したらPreviewの表示を止め、再表示の前にlistenしているPIDが自分の子孫であることを確認する（lsof等。TOCTOUが残る軽減策）。同じポートを使う別のプロジェクトにはPreviewのSW・localStorageが残る（S-01）ため、プロジェクトごとにポートを分けるか、切り替え時に利用者へ知らせる
+A 正規のdevサーバが停止した後に、別のプロセスが同じポートでlistenする状況 | Previewを再表示する | 表示せず、停止とポートの持ち主が変わったことを利用者に示す
 NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: ネイティブのWindowsではStudioを起動せず、WSL2の利用を案内する
 
 ## E06-03 | R1 | P0 | security | sandbox,agent,security | critical | par
@@ -686,6 +688,7 @@ A 正規のdevサーバ停止後に台帳外のプロセスが同じポートで
 A IDE・Previewの応答 | ヘッダを検査する | CSP・frame-ancestors・Permissions-Policyが付与されている
 > 中継先は (projectId, generation, 種別) からsupervisorの台帳を引いて決める。リクエストのホスト名から種別とprojectを決定し、パスやクエリで任意のポートを指定できない
 > WSはupgrade時にOriginとセッションを検査し、接続中も定期的にセッションと世代を再検証する
+NOTE 2026-12-09（E40-03、ADR-036・ADR-003）: ローカル実行版ではgatewayを置かず、Previewは中継しない。StudioがPreviewをiframeに入れる場合はsandboxを必須とし、`allow-top-navigation` 系を与えない（sandboxが無いとPreviewのスクリプトがStudioのtopを他サイトへ遷移させた。X-03）。Studioの `frame-src` はPreviewのoriginだけにする。Previewのホスト・bindはE06-02のNOTE（127.0.0.1と::1の両方、127.0.0.1で開かない、停止検知とPIDの確認）に従う
 
 ## E19-00 | R2 | P0 | feature | frontend,agent,ide | high | par
 D E19-02, E19-03, E18-04, E07-01, E30-06
@@ -718,9 +721,9 @@ REF §29.4
 S Studioのローカルサーバ（API・端末〔PTY〕・Previewの案内）を、利用者のPC上の他のプロセスや、ブラウザで開いた他サイトから使われないよう防御する。端末を提供するIssue（E06-02、E19-02、E19-03）より前に完了させる（2026-12-09、ADR-050によりローカル実行版として本文を改訂）。
 + 127.0.0.1のみにbindする（0.0.0.0・LAN側アドレスへのbindを拒否。ポートを指定した場合も同じ）
 + 起動ごとの秘密トークン（十分な長さの乱数）。起動URLのトークンは一度だけ使え、Studio origin内のセッションに交換した後は無効にする（ブラウザ履歴・同期からの再利用を防ぐ）。ブラウザを開く際にトークンをコマンドの引数に含めない（利用者本人だけが読める一時ファイル〔0600〕を開き、そこからStudioへ移る等。同じPCの別ユーザーが `ps` で読めないようにする）。ログ・Referer・Preview側へ漏らさない
-+ Studioは常に `http://127.0.0.1:<port>` で開き、Hostヘッダは 127.0.0.1:<port> 以外を拒否する（DNS rebinding対策。`localhost` や `[::1]` を使わないことで、::1側でのポート横取りを避け、`localhost` で開くPreviewと必ず別originにする）
++ Studioは起動ごとに新しいorigin `http://k<乱数>.localhost:<port>` で開き、127.0.0.1と::1の両方を明示してbindする（どちらか一方でも失敗したら起動URLを開かずに終了する）。Hostヘッダはその名前とポートの組以外を拒否する（DNS rebinding対策）。`localhost` そのもの・`0.0.0.0`・`::` ではbindしない（2026-12-09、E40-03のS-03・PT-12・PT-13により改訂。この方式で負例を再実行し、拒否されない負例があれば `http://127.0.0.1:<port>` に戻し、ADR-036の代替策と利用者の承認に従う）
 + StudioのページはiframeへのEmbeddingを拒否し（CSP frame-ancestors 'none'）、別のwindowからの操作を受けない（Cross-Origin-Opener-Policy）。postMessageを受け付けない
-+ Studioのoriginに残ったService Worker・保存データの影響を受けない（Previewと別originにする上記の方式に加え、起動時の確認）
++ 起動URLのoriginに、以前のコードが残したService Worker・保存データが無いことを保証する（起動ごとの新しいorigin。E40-03のS-02・S-02bで、同じoriginに残ったSWは起動URLの遷移を横取りし、トークンを自分で交換してAPI・PTYを使えた。Studioのコードが動く前に横取りされるため、起動時の確認や「交換されない起動トークンの警告」では防げない）
 + Origin検査（Studio以外のoriginからのAPI・WebSocketを拒否。CSRF対策）。状態を変える操作は独自ヘッダ必須の非単純リクエストとする
 + StudioはCookieを使わない。セッションはStudioのページのメモリまたはsessionStorageに置き、リクエストヘッダで送る（Cookieはポートで分離されず、127.0.0.1の別ポートで動く生成アプリのサーバへ送られるため）
 + PreviewをStudioと別のホスト名・ポートで開き、Studioのトークン・セッション・APIがPreviewのページから使えないこと
@@ -741,6 +744,10 @@ A Studioを起動して全画面を操作する | Studioのプロセスの外部
 A 使用済みの起動URL | もう一度開く | 拒否される
 A 他のoriginのページ | StudioをiframeでEmbeddingする | 表示されない
 A Studioのセッションが有効な状態 | ブラウザから127.0.0.1の別ポート（devサーバ）へリクエストする | Studioの資格情報（Cookie・ヘッダ）が送られていない
+NOTE 2026-12-09（E40-03、docs/spikes/E40-03.md）: セッションはAuthorizationヘッダで、WebSocketでは `Sec-WebSocket-Protocol: kata.v1, kata.session.<session>` で送る（4ブラウザで成立）。`file://` の起動ファイルからの遷移は `Sec-Fetch-Site: cross-site` になるため、トップページのGETだけは許し、APIは許さない。負例の自動化には `spikes/e40-03/run.mjs` のケースと対照を移植する
+NOTE 2026-12-09（E40-03）: 起動ごとの `k<乱数>.localhost` はPreview `localhost:P` と同じsiteになる見込み（推測）。この方式に切り替えた上で、E40-03の負例（X-01〜X-08、T-01〜T-05、N-01〜N-03、E-01、S-02b、S-03）を4ブラウザで再実行する。採れない場合は `127.0.0.1` のまま、Studioのポートを一時ポート範囲から毎回選び、SWのスクリプト取得に削除用のSWと `Clear-Site-Data` を返し（2回目以降だけに効く。Firefoxでは効かなかった）、1回目の横取りが残ることを利用者に承認してもらう
+A 起動ポートと同じ `127.0.0.1:<port>` と以前の起動の名前に、別のプロセスがService Workerを残した状態 | Studioを起動して起動URLを開く | Studioのページが表示され、SWは起動トークンを受け取らない（E40-03 S-03）
+A 127.0.0.1と::1のどちらか一方のポートを他のプロセスが先に取った状態 | Studioを起動する | 起動URLを開かずにエラーで終了する
 
 ## E19-04 | R3 | P0 | test | security,frontend | high | par
 FROM E19-01
@@ -759,6 +766,7 @@ A Preview内の悪意あるスクリプト | 管理API操作・IDE操作・top n
 TN 正規フローが3ブラウザで成功する
 TE 第三者Cookieブロック設定のブラウザ
 TF 特定ブラウザで分離が成立しない場合に当該ブラウザを非対応として記録する
+NOTE 2026-12-09（E40-03）: `spikes/e40-03/` の負例（Service Workerによる起動URLの横取りS-02・S-02b、起動ごとの新しいoriginS-03、localhost・`*.localhost` の解決順P-01、ポート横取りPT-*）を、macOS・Windows・Linuxと、Safari本体を含むブラウザで再実施する。WebKitでのDNS rebinding（X-07）と、別のOSユーザーによる::1・ワイルドカードのbindも試す
 
 // ===== E22 運用 =====
 ## E22-04 | R2 | P0 | feature | observability,backend | high | par
