@@ -1062,10 +1062,18 @@
     "when": "作成リソースを確認する",
     "then": "検証用リソースが停止・削除され、発生費用の概算が記録されている",
     "status": "not_run"
+   },
+   {
+    "id": "E02-01-AT05",
+    "given": "検証で使ったAPIトークン",
+    "when": "権限を確認する",
+    "then": "D1の編集権限を含まず、期限が設定されている",
+    "status": "not_run"
    }
   ],
   "scope": [
-   "Workers Paid環境に検証用Worker＋DO＋コンテナを最小構成でデプロイ（運営者専用、認証付き）",
+   "着手時の準備（docs/operations/prerequisites.md）: Cloudflareのプラン名の確認、請求通知の設定、D1の編集権限を含まない期限つきの検証用APIトークンの作成（このアカウントには他プロジェクトの本番資源があるため）",
+   "Workers Paid環境に検証用Worker＋DO＋コンテナを最小構成でデプロイ（運営者専用、認証付き。資源名は `katastudio-spike-` で始める）",
    "`exec({pty})` と `resize()` によるPTY、WS中継、切断後の再接続（tmux等）、UTF-8、日本語IME、Ctrl-C、フロー制御の要否を実測",
    "公式Claude Code固定版のTUI表示と、未認証状態の初回画面・ログイン案内（URLの表示とコピー、コード貼り付け欄）が中継越しに操作できることの確認。この環境での実ログインは行わない（実ログインの完走はE01-04の回答後にE40-10で行う）",
    "合否基準（着手時にdocs/spikes/E02-01.mdへ記録）: TUIの表示と入力、resize、再接続、IME入力の成立、cold startの許容上限",
@@ -1121,7 +1129,8 @@
    "TUIが表示され、入力・resize・Ctrl-Cが反映され、ログインURLのコピーとコードの貼り付け操作が可能である（実ログインは行わない）",
    "同じ端末セッションへ復帰できるか、できない場合はその制約が記録されている",
    "文字化け・重複なく入力される、または不具合の再現手順が記録されている",
-   "検証用リソースが停止・削除され、発生費用の概算が記録されている"
+   "検証用リソースが停止・削除され、発生費用の概算が記録されている",
+   "D1の編集権限を含まず、期限が設定されている"
   ],
   "acceptance_requirement_ids": [
    "AG-01",
@@ -32150,7 +32159,8 @@
    "LEG-01-AT",
    "OPS-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#276",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -32169,7 +32179,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "needs-decision",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -32178,7 +32188,6 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:needs-decision",
    "plan:managed"
   ]
  },
