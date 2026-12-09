@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- tests mutate untyped JSON on purpose to build invalid envelopes */
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { GraphEnvelopeSchema, canonicalizeEnvelope, makeEdgeId, makeNodeId, type GraphEnvelope } from '../src/index.ts';
+import { GraphEnvelopeSchema, SYMBOL_DECLARATION_SPACE, canonicalizeEnvelope, makeEdgeId, makeNodeId, type GraphEnvelope } from '../src/index.ts';
 
 export const FIXTURES = join(import.meta.dirname, 'fixtures');
 
@@ -81,12 +81,19 @@ export function randomEnvelope(r: Rng): GraphEnvelope {
   for (const f of files) {
     const fileId = makeNodeId({ kind: 'file', path: f.path });
     nodes.push({ id: fileId, kind: 'file', label: f.path.split('/').pop()?.trim() || 'file', path: f.path, sources: [], attributes: { language: 'typescript' } });
-    const symbols = r.int(3);
+    // Same names in different declaration spaces (const Todo + type Todo) and names that differ only by case
+    // (User / user) are valid TypeScript and must validate (ADR-014).
+    const symbols = r.int(5);
+    const taken = new Set<string>();
     for (let i = 0; i < symbols; i++) {
-      const qualifiedName = `fn${i}`;
-      const id = makeNodeId({ kind: 'symbol', path: f.path, qualifiedName });
+      const qualifiedName = r.pick(['Todo', 'todo', 'User', 'user', `fn${i}`]);
+      const symbolKind = r.pick(Object.keys(SYMBOL_DECLARATION_SPACE) as (keyof typeof SYMBOL_DECLARATION_SPACE)[]);
+      const space = SYMBOL_DECLARATION_SPACE[symbolKind];
+      if (taken.has(`${qualifiedName}#${space}`)) continue;
+      taken.add(`${qualifiedName}#${space}`);
+      const id = makeNodeId({ kind: 'symbol', path: f.path, qualifiedName, space });
       const line = 1 + r.int(f.lineCount);
-      nodes.push({ id, kind: 'symbol', label: qualifiedName, path: f.path, qualifiedName, sources: [ev(f.path, line)], attributes: { symbolKind: 'function', exported: r.next() < 0.5 } });
+      nodes.push({ id, kind: 'symbol', label: qualifiedName, path: f.path, qualifiedName, sources: [ev(f.path, line)], attributes: { symbolKind, exported: r.next() < 0.5 } });
       const e = { kind: 'contains', from: fileId, resolutionStatus: 'resolved', to: id, evidence: [ev(f.path, line)], attributes: {} };
       edges.set(makeEdgeId(e), { ...e, id: makeEdgeId(e) });
     }

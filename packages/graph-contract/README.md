@@ -44,11 +44,16 @@ Analyzerは `makeNodeId`／`makeEdgeId` でIDを作り、`canonicalizeEnvelope` 
 |---|---|---|
 | file | `file:<path>` | `file:apps/web/src/main.tsx` |
 | external | `external:<ecosystem>/<package>` | `external:npm/react`、`external:npm/@trpc/client` |
+| symbol | `symbol:<path>#<qualifiedName>#<space>` | `symbol:src/todo.ts#Todo#value`、`symbol:src/todo.ts#Todo#type` |
 | その他のnode | `<kind>:<path>#<qualifiedName>` | `trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create` |
 | resolvedのedge | `<kind>\|<from>\|<to>` | `imports\|file:a.ts\|file:b.ts` |
 | それ以外のedge | `<kind>\|<from>\|?<status>:<specifier>#<symbol>` | `imports\|file:a.ts\|?unresolved:./missing#` |
 
-`<path>`・`<qualifiedName>`・`<specifier>`・`<symbol>` の中の `%`・`#`・`|`・空白・制御文字はUTF-8でパーセントエンコードする。行番号・解析順・レイアウトはIDに入れない。改名するとIDは変わる（ADR-014で受容）。同じ (kind, from, to) の出現は1本のedgeにまとめ、evidenceを並べる。大文字小文字だけが異なるIDやパスは `id-case-collision` で拒否する（大文字小文字を区別しないFSで曖昧になるため）。
+`<path>`・`<qualifiedName>`・`<specifier>`・`<symbol>` の中の `%`・`#`・`|`・空白・制御文字はUTF-8でパーセントエンコードする。行番号・解析順・レイアウトはIDに入れない。改名するとIDは変わる（ADR-014で受容）。同じ (kind, from, to) の出現は1本のedgeにまとめ、evidenceを並べる。
+
+symbolの `<space>` はTypeScriptの宣言空間で、`symbolKind` から決まる（`SYMBOL_DECLARATION_SPACE`: function・class・variable・enum → `value`、interface・type-alias → `type`、namespace → `namespace`）。TypeScriptは同じスコープで同じ名前を宣言空間ごとに1つ宣言できるため（`export const Todo = z.object(...)` と `export type Todo = z.infer<typeof Todo>`、class＋interface、function＋namespace）、qualifiedNameだけではsymbolを特定できない。TypeScriptが1つの空間で併合する宣言（overload、interface同士、namespace同士、enum同士）は1つのnodeにまとめ、sourcesを並べる。symbolKindでなく空間を使うので、`function f` を `const f = () => ...` に書き換えてもIDは変わらない。同じ空間の同名の別宣言（不正なTypeScript）は `id-collision` になる。
+
+大文字小文字だけが異なるパス（`files` のpath、nodeのpath部分、外部パッケージ名）は `id-case-collision` で拒否する（大文字小文字を区別しないFSで曖昧になるため）。qualifiedNameは比較時に大文字小文字を区別する（識別子は区別されるため、`User` と `user` は別のnode）。
 
 ### パス
 
@@ -101,5 +106,6 @@ label・attributes・evidenceの `symbol` は1行で、`<`・`>`・制御文字�
 
 - `test/fixtures/valid/*.json`: golden（正規形のバイト列で固定）。`complete-app.json` は4種のresolutionStatus、外部パッケージ、CSSへの辺を含む。`empty.json`（0件）、`failed.json`、`partial-stale.json`（日本語・空白・`#` を含むファイル名）
 - `test/negative.test.ts`: 負例40件と理由コード。全件の理由・パス・文言を `test/fixtures/invalid-issues.golden.json` で固定（意図した変更のときだけ `UPDATE_GOLDEN=1 npm test` で更新し、差分をレビューする）
-- `test/property.test.ts`: 乱数（seed固定）で作った200個のグラフで、検証の合格、入力順に依らない直列化、8種の破損の拒否、IDの往復を確かめる
+- `test/declaration-spaces.test.ts`: 同名のvalue・type（`const Todo`＋`type Todo`）、class＋interface、function＋namespace、大文字小文字だけが異なるsymbol（`User`・`user`）を受け入れ、同じ空間の同名を `id-collision` で拒否する
+- `test/property.test.ts`: 乱数（seed固定）で作った200個のグラフ（同名で空間の異なるsymbolと大文字小文字だけが異なるsymbolを含む）で、検証の合格、入力順に依らない直列化、8種の破損の拒否、IDの往復を確かめる
 - 上限（ファイル数・ノード数等の `LIMITS`）は契約上の最大値で、解析の時間・メモリの上限はE17-01で決める

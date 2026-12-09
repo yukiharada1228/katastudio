@@ -137,7 +137,9 @@ describe('property: IDs', () => {
       expect(pathProblem(path), path).toBeNull();
       const qualifiedName = r.pick(['a', 'A.b', 'GET /x/:id', 'x#y|z%', '日本']);
       expect(parseNodeId(makeNodeId({ kind: 'file', path }))).toEqual({ kind: 'file', path });
-      expect(parseNodeId(makeNodeId({ kind: 'symbol', path, qualifiedName }))).toEqual({ kind: 'symbol', path, qualifiedName });
+      const space = r.pick(['value', 'type', 'namespace'] as const);
+      expect(parseNodeId(makeNodeId({ kind: 'symbol', path, qualifiedName, space }))).toEqual({ kind: 'symbol', path, qualifiedName, space });
+      expect(parseNodeId(makeNodeId({ kind: 'route', path, qualifiedName }))).toEqual({ kind: 'route', path, qualifiedName });
       expect(makeNodeId({ kind: 'file', path })).not.toMatch(/[\s|]/);
     }
   });

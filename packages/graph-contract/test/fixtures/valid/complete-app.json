@@ -339,7 +339,7 @@
         "exported": true,
         "symbolKind": "class"
       },
-      "id": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository",
+      "id": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value",
       "kind": "symbol",
       "label": "DrizzleTodoRepository",
       "path": "apps/api/src/adapters/drizzle-todo-repository.ts",
@@ -360,7 +360,7 @@
         "exported": true,
         "symbolKind": "class"
       },
-      "id": "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository",
+      "id": "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository#value",
       "kind": "symbol",
       "label": "MemoryTodoRepository",
       "path": "apps/api/src/adapters/memory-todo-repository.ts",
@@ -381,7 +381,7 @@
         "exported": true,
         "symbolKind": "interface"
       },
-      "id": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository",
+      "id": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type",
       "kind": "symbol",
       "label": "TodoRepository",
       "path": "apps/api/src/ports/todo-repository.ts",
@@ -402,7 +402,7 @@
         "exported": true,
         "symbolKind": "function"
       },
-      "id": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo",
+      "id": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value",
       "kind": "symbol",
       "label": "createTodo",
       "path": "apps/api/src/use-cases/create-todo.ts",
@@ -647,11 +647,11 @@
           }
         }
       ],
-      "from": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository",
-      "id": "implements|symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository|symbol:apps/api/src/ports/todo-repository.ts#TodoRepository",
+      "from": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value",
+      "id": "implements|symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value|symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type",
       "kind": "implements",
       "resolutionStatus": "resolved",
-      "to": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository"
+      "to": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type"
     },
     {
       "attributes": {},
@@ -665,11 +665,11 @@
           }
         }
       ],
-      "from": "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository",
-      "id": "implements|symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository|symbol:apps/api/src/ports/todo-repository.ts#TodoRepository",
+      "from": "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository#value",
+      "id": "implements|symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository#value|symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type",
       "kind": "implements",
       "resolutionStatus": "resolved",
-      "to": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository"
+      "to": "symbol:apps/api/src/ports/todo-repository.ts#TodoRepository#type"
     },
     {
       "attributes": {
@@ -832,8 +832,8 @@
     {
       "attributes": {},
       "candidates": [
-        "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository",
-        "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository"
+        "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value",
+        "symbol:apps/api/src/adapters/memory-todo-repository.ts#MemoryTodoRepository#value"
       ],
       "evidence": [
         {
@@ -846,8 +846,8 @@
           "symbol": "repository.save"
         }
       ],
-      "from": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo",
-      "id": "invokes|symbol:apps/api/src/use-cases/create-todo.ts#createTodo|?ambiguous:#repository.save",
+      "from": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value",
+      "id": "invokes|symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value|?ambiguous:#repository.save",
       "kind": "invokes",
       "reason": "multiple-candidates",
       "resolutionStatus": "ambiguous",
@@ -870,10 +870,10 @@
         }
       ],
       "from": "trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create",
-      "id": "invokes|trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create|symbol:apps/api/src/use-cases/create-todo.ts#createTodo",
+      "id": "invokes|trpc-procedure:apps/api/src/trpc/routers/todo.ts#todoRouter.create|symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value",
       "kind": "invokes",
       "resolutionStatus": "resolved",
-      "to": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo"
+      "to": "symbol:apps/api/src/use-cases/create-todo.ts#createTodo#value"
     },
     {
       "attributes": {
@@ -890,8 +890,8 @@
           "symbol": "db.insert(todos)"
         }
       ],
-      "from": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository",
-      "id": "references-table|symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository|db-table:apps/api/src/db/schema.ts#todos",
+      "from": "symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value",
+      "id": "references-table|symbol:apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository#value|db-table:apps/api/src/db/schema.ts#todos",
       "kind": "references-table",
       "resolutionStatus": "resolved",
       "to": "db-table:apps/api/src/db/schema.ts#todos"

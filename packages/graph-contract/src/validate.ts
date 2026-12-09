@@ -1,7 +1,7 @@
 // validateEnvelope: the Zod schemas plus the cross-element rules of §10 / §29.10.
 import type { core } from 'zod';
 import { canonicalizeEnvelope, compareStrings, diagnosticKey, evidenceKey } from './canonical.ts';
-import { makeEdgeId, makeNodeId } from './ids.ts';
+import { SYMBOL_DECLARATION_SPACE, makeEdgeId, makeNodeId } from './ids.ts';
 import { ISSUE_CODES, type ContractIssue, type IssueCode } from './issues.ts';
 import { EDGE_DIRECTIONS, GraphEnvelopeSchema, type Evidence, type GraphEnvelope, type GraphNode, type NodeKind } from './schema.ts';
 import { SUPPORTED_SCHEMA_VERSIONS } from './version.ts';
@@ -30,7 +30,21 @@ function codeOfZodIssue(issue: core.$ZodIssue): IssueCode {
 export function expectedNodeId(n: GraphNode): string {
   if (n.kind === 'external') return makeNodeId({ kind: 'external', ecosystem: n.attributes.ecosystem, packageName: n.attributes.packageName });
   if (n.kind === 'file') return makeNodeId({ kind: 'file', path: n.path });
+  if (n.kind === 'symbol')
+    return makeNodeId({ kind: 'symbol', path: n.path, qualifiedName: n.qualifiedName, space: SYMBOL_DECLARATION_SPACE[n.attributes.symbolKind] });
   return makeNodeId({ kind: n.kind, path: n.path, qualifiedName: n.qualifiedName });
+}
+
+/**
+ * The key under which two node IDs count as a case-only collision. Only the parts that name something on a
+ * case-insensitive file system are folded: the path (and the external package, as PyPI names are case-insensitive).
+ * Qualified names stay case-sensitive because TypeScript/Python identifiers are (`User` and `user` are different).
+ */
+function caseFoldKey(n: GraphNode): string {
+  if (n.kind === 'external') return n.id.toLowerCase();
+  if (n.kind === 'file') return `file:${n.path.toLowerCase()}`;
+  const space = n.kind === 'symbol' ? SYMBOL_DECLARATION_SPACE[n.attributes.symbolKind] : '';
+  return [n.kind, n.path.toLowerCase(), n.qualifiedName, space].join('\u0000');
 }
 
 const stable = (v: unknown): string =>
@@ -109,9 +123,9 @@ function checkSemantics(env: GraphEnvelope): ContractIssue[] {
       if (stable(prev.node) === stable(n)) add('duplicate-node', ['nodes', i], `node ${n.id} appears twice (first at ${prev.index})`);
       else add('id-collision', ['nodes', i, 'id'], `node ${n.id} collides with a different node at ${prev.index}`);
     } else nodes.set(n.id, { node: n, index: i });
-    const lower = n.id.toLowerCase();
+    const lower = caseFoldKey(n);
     const other = lowerIds.get(lower);
-    if (other !== undefined && other !== n.id) add('id-case-collision', ['nodes', i, 'id'], `${n.id} and ${other} differ only by case`);
+    if (other !== undefined && other !== n.id) add('id-case-collision', ['nodes', i, 'id'], `${n.id} and ${other} differ only by the case of the path`);
     lowerIds.set(lower, n.id);
     if ('path' in n) {
       const f = files.get(n.path);

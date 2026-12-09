@@ -64,7 +64,7 @@
         "exported": true,
         "symbolKind": "function"
       },
-      "id": "symbol:src/日本語%20ファイル%231.ts#default",
+      "id": "symbol:src/日本語%20ファイル%231.ts#default#value",
       "kind": "symbol",
       "label": "default export",
       "path": "src/日本語 ファイル#1.ts",
@@ -95,10 +95,10 @@
         }
       ],
       "from": "file:src/日本語%20ファイル%231.ts",
-      "id": "contains|file:src/日本語%20ファイル%231.ts|symbol:src/日本語%20ファイル%231.ts#default",
+      "id": "contains|file:src/日本語%20ファイル%231.ts|symbol:src/日本語%20ファイル%231.ts#default#value",
       "kind": "contains",
       "resolutionStatus": "resolved",
-      "to": "symbol:src/日本語%20ファイル%231.ts#default"
+      "to": "symbol:src/日本語%20ファイル%231.ts#default#value"
     },
     {
       "attributes": {
