@@ -273,6 +273,7 @@ TF supervisor自身の再起動後に台帳が実プロセスと再照合され�
 NOTE 2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する
 NOTE 2026-12-09（脅威モデル T-26）: Studio用のポート範囲を予約し、Studioが起動するdevサーバ・Previewにはその範囲を割り当てない（ポート台帳で強制する）
 A Studioが起動するdevサーバ・Preview | ポートを割り当てる | Studio用に予約した範囲のポートが割り当てられない
+NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: ネイティブのWindowsではStudioを起動せず、WSL2の利用を案内する
 
 ## E06-03 | R1 | P0 | security | sandbox,agent,security | critical | par
 D E06-01, E37-01
@@ -298,6 +299,7 @@ TF managed settingsが読み込めない場合にPTYを起動しない
 TS E40-01の負例スクリプトを本イメージで再実行し結果がADR-033の記載と一致する
 PRE 完了時に人間がプロジェクト設定（.claude/settings.json）の推奨内容を確認して承認する
 NOTE 2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める
+NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 対応OSはmacOS・Linux・WSL2。推奨設定でサンドボックスを有効にし、`sandbox.failIfUnavailable` を有効にする（サンドボックスが使えない環境では、サンドボックスなしで実行せず止める）
 
 ## E06-04 | R2 | P0 | feature | sandbox,backend | high | par
 FROM E06-01
@@ -570,6 +572,7 @@ TE 長いプロジェクト名、100件以上の一覧
 TF 作成の二重送信で同じidempotency keyが使われる
 SF apps/studio-web/package.json, package-lock.json
 > 機能ごとのディレクトリ（features/<name>）とroute定義の自動集約により、後続Issueが共通のroute／エントリファイルを編集しない構成にする
+NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: Studioが開けるのは、Studioで作成したプロジェクトだけとする。作成したプロジェクトの一覧はStudioの管理DB（プロジェクトのフォルダの外）に記録し、プロジェクト内のファイルで判定しない（偽装を防ぐ）。他人のプロジェクトを開く・取り込む機能は持たない（将来の拡張）
 
 ## E18-02 | R2 | P0 | feature | frontend | medium | par
 FROM E18-01
@@ -880,6 +883,7 @@ TE 名前にシェル特殊文字を含むproject
 TF 再試行上限に達した場合にerrorと復旧選択肢が記録される
 > 初期化は段階ごとに「前提の検証→実行→結果の検証→段階の記録」を行う。各段階は成果物のhashや履歴で完了を再判定でき、再試行時は記録ではなく実体を検証して開始位置を決める
 NOTE 2026-12-09（脅威モデル T-21、T-10）: 依存のinstall時のinstall scriptの扱い（`--ignore-scripts` の既定と例外）を定める。他人から受け取ったプロジェクトを初めて開く場合に、そのコード（devサーバ・検査・テスト・Claude Codeのプロジェクト設定）を実行する前の確認を設ける
+NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 初期化したプロジェクトをStudioの管理DBへ登録する。登録の無いフォルダに対しては、devサーバ・検査・テストを起動しない
 
 ## E30-03 | R3 | P0 | feature | backend,sandbox | medium | par
 T 初期Gitコミットと開発環境のreadiness検証

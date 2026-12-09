@@ -32,5 +32,5 @@
 | RISK-026 | high | 起動p95 90秒・解析p95 2秒の目標が未実測 |  | E06-05, E13-03, E17-01 | R0, R1, R2 |
 | RISK-027 | high | localhostで動くStudioのサーバが、ブラウザ経由で他サイトから操作される | CSRF、DNS rebinding、WebSocket hijacking、Previewからの越境（Cookieはポートで分離されない）。端末を持つため、成立するとPC上でシェルを操作される（docs/security/threat-model.md T-01〜T-06、T-08）。 | E19-01, E40-03, E19-04 | R0, R1, R3 |
 | RISK-028 | high | Claude Codeが生成したコードやプロジェクト由来のデータが、利用者の権限でPCに被害を与える | Claude Codeのサンドボックスは既定で無効で、対象もシェルコマンドに限られる。devサーバ・生成アプリはサンドボックスの外で動く（threat-model T-07、T-14、T-15、T-17、T-22）。 | E06-03, E40-01, E20-07, E42-02 | R0, R1, R2 |
-| RISK-029 | medium | 信頼していないプロジェクトを開くと、そのコードや設定が実行される | Studioが起動するdevサーバ・検査、プロジェクトのClaude Code設定（hooks、env、MCP）。親フォルダを信頼済みだと確認なしで実行される。T-10の担当は未確定（threat-model T-10、T-16）。 | E30-02, E06-03, E37-03 | R1, R2 |
+| RISK-029 | medium | 信頼していないプロジェクトを開くと、そのコードや設定が実行される | Studioが起動するdevサーバ・検査、プロジェクトのClaude Code設定（hooks、env、MCP）。2026-12-09決定: Studioで作成したプロジェクトだけを開き、登録の無いフォルダではコードを起動しない（threat-model T-10、T-16、§5）。 | E18-01, E30-02, E06-03, E37-03 | R1, R2 |
 | RISK-030 | high | KataStudioの配布物・公式モジュール・Skills・依存の改竄 | npmパッケージのなりすまし・乗っ取り、install script、上流Skillsへの悪意ある指示の混入（threat-model T-18〜T-21）。 | E32-13, E03-04, E32-01, E12-03 | R1, R4 |

@@ -447,8 +447,9 @@
   "id": "RISK-029",
   "severity": "medium",
   "title": "信頼していないプロジェクトを開くと、そのコードや設定が実行される",
-  "description": "Studioが起動するdevサーバ・検査、プロジェクトのClaude Code設定（hooks、env、MCP）。親フォルダを信頼済みだと確認なしで実行される。T-10の担当は未確定（threat-model T-10、T-16）。",
+  "description": "Studioが起動するdevサーバ・検査、プロジェクトのClaude Code設定（hooks、env、MCP）。2026-12-09決定: Studioで作成したプロジェクトだけを開き、登録の無いフォルダではコードを起動しない（threat-model T-10、T-16、§5）。",
   "mitigation_issues": [
+   "E18-01",
    "E30-02",
    "E06-03",
    "E37-03"
