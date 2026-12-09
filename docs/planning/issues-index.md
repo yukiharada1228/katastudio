@@ -8,15 +8,15 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E01-01 (#45) | R0 | P0 | documentation | critical | para+human | ready | Claude Code利用条件・本人認証・年齢条件の一次資料台帳 | — |
+| E01-01 (#45) | R0 | P0 | documentation | critical | para+human | done | Claude Code利用条件・本人認証・年齢条件の一次資料台帳 | — |
 | E01-02 (#46) | R0 | P0 | documentation | critical | para+human | done | VideoQ・engineering-video-skills・code-server・Astryx等のライセンス台帳 | — |
 | E01-03 (#57) | R0 | P0 | adr | high | para+human | done | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）の確定記録（ADR-049） | E01-02 |
-| E01-04 (#53) | R0 | P0 | adr | critical | para+human | blocked | Anthropicへの提供形態照会と回答に基づくホスティング条件判断（ADR-001） | E01-01 |
+| E01-04 (#53) | R0 | P0 | adr | critical | para+human | needs-decision | Anthropicへの提供形態照会と回答に基づくホスティング条件判断（ADR-001） | E01-01 |
 | E01-05 (#47) | R0 | P0 | documentation | high | para+human | ready | 正式名称・配布識別子（bin名kata、npm scope、GitHub owner、商標）の利用可能性確認 | — |
 | E01-06 (#238) | R3 | P0 | documentation | high | para+human | blocked | 利用規約・プライバシーポリシー・保持期間告知・年齢確認方針の作成と承認 | E41-04 |
 | E01-07 (#48) | R0 | P0 | documentation | critical | para+human | ready | Cloudflare利用条件の台帳（beta条項・第三者コード実行・abuse対応） | — |
 | E01-08 (#58) | R0 | P0 | adr | high | para+human | done | engineering-video-skillsの再配布条件とDRAFT全件既定配置の承認 | E01-02 |
-| E01-09 (#54) | R0 | P0 | documentation | high | para+human | blocked | 個人情報・未成年・年齢確認・保持期間方針の論点整理と初期方針の承認 | E01-01 |
+| E01-09 (#54) | R0 | P0 | documentation | high | para+human | needs-decision | 個人情報・未成年・年齢確認・保持期間方針の論点整理と初期方針の承認 | E01-01 |
 
 ## E02 (#2) Sandbox SDK実地Spikeと実行基盤の決定
 
@@ -143,7 +143,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E12-01 (#63) | R1 | P0 | feature | medium | para | ready | engineering-video-skills全件の同期スクリプトとmanifest・LICENSE同梱 | E01-08 |
-| E12-02 (#55) | R0 | P0 | spike | high | para+human | blocked | Skill発見件数・一覧予算・自動選択の実測Spike | E01-01 |
+| E12-02 (#55) | R0 | P0 | spike | high | para+human | needs-decision | Skill発見件数・一覧予算・自動選択の実測Spike | E01-01 |
 | E12-03 (#69) | R1 | P0 | feature | low | para | blocked | Skill集合のCI検査（ID集合一致・hash・必須参照・重複・秘密・symlink） | E12-01 |
 | E12-04 (#128) | R1 | P0 | feature | medium | para | blocked | Studio固有Skillの命名規約・基盤Skill群・CLAUDE.mdテンプレート | E12-02, E32-01, E09-04 |
 | E12-05 (#140) | R3 | P0 | feature | medium | para | blocked | 上流Skills更新フロー（差分検知・検証・既存プロジェクトへの承認つき更新・復元） | E12-03, E32-05, E12-04 |
@@ -436,7 +436,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E37-01 (#56) | R0 | P0 | spike | high | para+human | blocked | Claude Code Hooks固定版Spike（イベント・診断返却・停止条件・ADR-028） | E01-01 |
+| E37-01 (#56) | R0 | P0 | spike | high | para+human | needs-decision | Claude Code Hooks固定版Spike（イベント・診断返却・停止条件・ADR-028） | E01-01 |
 | E37-06 (#120) | R1 | P0 | feature | low | para | blocked | kata 操作ログ（operationId・コマンド・結果の秘密除去ローカル記録） | E32-05 |
 | E37-02 (#221) | R2 | P0 | feature | medium | para | blocked | CLAUDE.md自律CLI規則とCLI利用Skill（module選択・導入・生成・検証ループ） | E37-06, E36-02, E34-00 |
 | E37-03 (#237) | R2 | P0 | feature | high | para | blocked | Hookによる検査フィードバックと有限修正ループ | E37-02, E36-03 |

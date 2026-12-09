@@ -129,7 +129,8 @@
    "LEG-01-AT",
    "AG-02-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#277",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -148,7 +149,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -157,7 +158,6 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -666,7 +666,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "needs-decision",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -675,7 +675,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:needs-decision",
    "plan:managed"
   ]
  },
@@ -6790,7 +6790,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "needs-decision",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -6799,7 +6799,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:needs-decision",
    "plan:managed"
   ]
  },
@@ -18952,7 +18952,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "needs-decision",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -18960,7 +18960,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:needs-decision",
    "plan:managed"
   ]
  },
@@ -31954,12 +31954,20 @@
     "when": "DOM・表示を検査する",
     "then": "Claude CodeのTUI表示を改変・上書きしていない",
     "status": "not_run"
+   },
+   {
+    "id": "E42-02-AT05",
+    "given": "開発画面の左ペイン",
+    "when": "表示を確認する",
+    "then": "AIと対話していることが常に分かる表示があり、タブ名・機能名に「Claude」「Claude Code」が含まれない",
+    "status": "not_run"
    }
   ],
   "scope": [
    "利用開始前の事前開示と同意UI（Claudeの契約が別途必要、18歳以上、Studioの料金と別であること）",
    "公式ログイン手順の固定の日本語ガイド（ログインURLのコピー、認証コードの貼り付け、英語の初回画面の説明）",
    "補助UI（認証・再接続・停止・コピーできる例文）",
+   "左ペインがAI（Claude Code）であることの明示（Usage Policyの開示義務、docs/legal/claude-terms-ledger.md G-4）。製品名・機能名・タブ名に「Claude」「Claude Code」を使わない（同 T-1）",
    "権限要求の説明（操作内容・対象・影響・費用・取消可否）",
    "利用規約・プライバシーポリシーへのリンク（E01-06の文書）"
   ],
@@ -31999,7 +32007,8 @@
    "事前開示（Claude契約・18歳以上・料金が別）が表示され、同意するまで作成できない",
    "Studioの認証と別であること、契約と年齢条件が必要であることが記載されている",
    "操作内容・対象・影響・取消可否が固定文言で表示される",
-   "Claude CodeのTUI表示を改変・上書きしていない"
+   "Claude CodeのTUI表示を改変・上書きしていない",
+   "AIと対話していることが常に分かる表示があり、タブ名・機能名に「Claude」「Claude Code」が含まれない"
   ],
   "acceptance_requirement_ids": [
    "UX-06",
@@ -32637,7 +32646,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "needs-decision",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -32646,7 +32655,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:needs-decision",
    "plan:managed"
   ]
  },
