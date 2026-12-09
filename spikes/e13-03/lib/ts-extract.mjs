@@ -1,6 +1,8 @@
 // Extraction over a TypeScript-shaped AST + checker. Shared by the TS6 (classic, in-process) and TS7 (native, IPC)
 // adapters; each adapter supplies the engine-specific calls. Static only: the target code is never imported or run.
-import { rel } from './common.mjs';
+import { existsSync, statSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { packageOf, rel } from './common.mjs';
 
 const ROUTE_METHODS = new Set(['get', 'post', 'put', 'delete', 'patch', 'all']);
 const TRPC_OPS = new Set(['query', 'mutate', 'subscribe']);
@@ -31,10 +33,27 @@ export function extractTs(e, root, files) {
       continue;
     }
 
+    const relative = (t) => t.startsWith('./') || t.startsWith('../');
     const resolveSpecifier = (spec) => {
-      const m = e.symbolAt(spec);
-      const d = m ? declFile(m) : null;
-      return d ? d.file : null;
+      let to = null;
+      if (e.resolveModule) {
+        const f = e.resolveModule(spec, sf);
+        to = f ? r(f) : null;
+      } else {
+        // fallback for engines without a resolution call (TS 7.0.2): the declaration of the module symbol. Misses
+        // modules without exports, and maps assets to an ambient `declare module '*.css'` (rejected below).
+        const m = e.symbolAt(spec);
+        const d = m ? declFile(m) : null;
+        to = d && !(relative(spec.text) && d.file.startsWith('external:')) ? d.file : null;
+      }
+      // an external package is named by the specifier (`react`), not by the file TS picked (`@types/react`)
+      if (to && to.startsWith('external:') && !relative(spec.text)) to = `external:${packageOf(spec.text)}`;
+      // a relative import of an existing non-TS file (CSS, images): TS does not resolve it; the file itself is the target
+      if (!to && relative(spec.text)) {
+        const p = resolve(dirname(file), spec.text);
+        if (existsSync(p) && statSync(p).isFile()) to = r(p);
+      }
+      return to;
     };
     const addEdge = (spec, kind, typeOnly) => {
       const to = resolveSpecifier(spec);

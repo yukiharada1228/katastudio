@@ -3,7 +3,7 @@
 // records output hashes (determinism), timings and memory. Writes results/<label>.json.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { arch, platform, release } from 'node:os';
+import { arch, cpus, loadavg, platform, release } from 'node:os';
 import { join } from 'node:path';
 
 const runs = Number(process.argv[2] ?? 10);
@@ -29,8 +29,11 @@ const results = {
     platform: platform(),
     arch: arch(),
     osRelease: release(),
+    cpus: cpus().length,
+    // 1/5/15-minute load average at start and end: other processes on the machine affect the timings
+    loadavgStart: loadavg().map((x) => +x.toFixed(2)),
     node: process.version,
-    versions: Object.fromEntries(['typescript', '@typescript/native', '@typescript/native71', 'oxc-parser', 'oxc-resolver', '@trpc/server', 'hono', 'drizzle-orm', 'zod'].map((p) => [p, JSON.parse(readFileSync(join('node_modules', p, 'package.json'), 'utf8')).version])),
+    versions: Object.fromEntries(['typescript', '@typescript/native', '@typescript/native71', 'oxc-parser', 'oxc-resolver', '@trpc/server', 'hono', 'drizzle-orm', 'zod', 'react', '@types/react', 'vite'].map((p) => [p, JSON.parse(readFileSync(join('node_modules', p, 'package.json'), 'utf8')).version])),
   },
   runs,
   cases: [],
@@ -76,4 +79,5 @@ for (const input of INPUTS) {
     console.log(JSON.stringify({ input: c.input, engine: c.engine, identical: c.identicalOutputs, ms: c.ms, rssMiB: c.rssMiB }));
   }
 }
+results.env.loadavgEnd = loadavg().map((x) => +x.toFixed(2));
 writeFileSync(join('results', `${label}.json`), JSON.stringify(results, null, 1) + '\n');

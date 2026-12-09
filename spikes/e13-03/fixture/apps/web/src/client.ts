@@ -1,7 +1,7 @@
 import { createTRPCClient, httpBatchLink } from '@trpc/client';
 import type { AppRouter } from '@api/trpc/router';
 
-const client = createTRPCClient<AppRouter>({ links: [httpBatchLink({ url: '/trpc' })] });
+export const client = createTRPCClient<AppRouter>({ links: [httpBatchLink({ url: '/trpc' })] });
 
 export async function run() {
   const created = await client.todo.create.mutate({ title: 'hello' });

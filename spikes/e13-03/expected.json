@@ -1,5 +1,5 @@
 {
- "_note": "Hand-reviewed ground truth for fixture/ (each entry checked against the fixture sources). diagnostics/unresolved list what an engine with a type checker must report for the negative file.",
+ "_note": "Hand-reviewed ground truth for fixture/ (each entry checked against the fixture sources). diagnostics/unresolved list what an engine with a type checker must report for the negative file. Web side (main.tsx, TodoList.tsx, side.ts, a.css) added after review of PR #295: side-effect import of a module without exports, CSS import shadowed by vite/client's ambient `declare module '*.css'`, JSX/TSX, tRPC call from a component.",
  "diagnostics": [
   {
    "file": "apps/api/src/negative/broken.ts",
@@ -149,6 +149,27 @@
    "typeOnly": false
   },
   {
+   "from": "apps/web/src/TodoList.tsx",
+   "specifier": "./client",
+   "to": "apps/web/src/client.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/TodoList.tsx",
+   "specifier": "@app/domain",
+   "to": "packages/domain/src/index.ts",
+   "kind": "import",
+   "typeOnly": true
+  },
+  {
+   "from": "apps/web/src/TodoList.tsx",
+   "specifier": "react",
+   "to": "external:react",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
    "from": "apps/web/src/client.ts",
    "specifier": "@api/trpc/router",
    "to": "apps/api/src/trpc/router.ts",
@@ -159,6 +180,27 @@
    "from": "apps/web/src/client.ts",
    "specifier": "@trpc/client",
    "to": "external:@trpc/client",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/main.tsx",
+   "specifier": "./TodoList",
+   "to": "apps/web/src/TodoList.tsx",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/main.tsx",
+   "specifier": "./a.css",
+   "to": "apps/web/src/a.css",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/main.tsx",
+   "specifier": "./side",
+   "to": "apps/web/src/side.ts",
    "kind": "import",
    "typeOnly": false
   },
@@ -412,9 +454,24 @@
    "definedIn": "packages/domain/src/todo/model/todo.ts"
   },
   {
+   "file": "apps/web/src/TodoList.tsx",
+   "name": "Todo",
+   "definedIn": "packages/domain/src/todo/model/todo.ts"
+  },
+  {
+   "file": "apps/web/src/TodoList.tsx",
+   "name": "client",
+   "definedIn": "apps/web/src/client.ts"
+  },
+  {
    "file": "apps/web/src/client.ts",
    "name": "AppRouter",
    "definedIn": "apps/api/src/trpc/router.ts"
+  },
+  {
+   "file": "apps/web/src/main.tsx",
+   "name": "TodoList",
+   "definedIn": "apps/web/src/TodoList.tsx"
   },
   {
    "file": "packages/domain/src/todo/model/todo.ts",
@@ -469,6 +526,12 @@
   }
  ],
  "trpcCalls": [
+  {
+   "file": "apps/web/src/TodoList.tsx",
+   "path": "todo.list",
+   "op": "query",
+   "procedure": "apps/api/src/trpc/routers/todo.ts#list"
+  },
   {
    "file": "apps/web/src/client.ts",
    "path": "todo.create",

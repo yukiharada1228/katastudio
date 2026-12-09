@@ -1,0 +1,163 @@
+{
+ "label": "linux-arm64",
+ "node": "v26.13.1",
+ "npm": "11.20.0",
+ "cases": [
+  {
+   "app": "ts7-with-override",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "7.0.2"
+    },
+    "overrides": {
+     "typescript": "7.0.2"
+    }
+   },
+   "analyzer": "alias",
+   "analyzerDeps": {
+    "ts6": "npm:typescript@6.0.3"
+   },
+   "analyzerLoads": "6.0.3",
+   "analyzerPath": "node_modules/ts6/package.json",
+   "appTypescript": "7.0.2"
+  },
+  {
+   "app": "ts7-with-override",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "7.0.2"
+    },
+    "overrides": {
+     "typescript": "7.0.2"
+    }
+   },
+   "analyzer": "spikeForm",
+   "analyzerDeps": {
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+   },
+   "analyzerLoads": "7.0.2",
+   "analyzerPath": "node_modules/typescript/package.json",
+   "appTypescript": "7.0.2"
+  },
+  {
+   "app": "ts7-with-override",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "7.0.2"
+    },
+    "overrides": {
+     "typescript": "7.0.2"
+    }
+   },
+   "analyzer": "plain",
+   "analyzerDeps": {
+    "typescript": "6.0.3"
+   },
+   "analyzerLoads": "7.0.2",
+   "analyzerPath": "node_modules/typescript/package.json",
+   "appTypescript": "7.0.2"
+  },
+  {
+   "app": "ts6.0.2-no-override",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "6.0.2"
+    },
+    "overrides": null
+   },
+   "analyzer": "alias",
+   "analyzerDeps": {
+    "ts6": "npm:typescript@6.0.3"
+   },
+   "analyzerLoads": "6.0.3",
+   "analyzerPath": "node_modules/ts6/package.json",
+   "appTypescript": "6.0.2"
+  },
+  {
+   "app": "ts6.0.2-no-override",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "6.0.2"
+    },
+    "overrides": null
+   },
+   "analyzer": "spikeForm",
+   "analyzerDeps": {
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+   },
+   "analyzerLoads": "6.0.2",
+   "analyzerPath": "node_modules/typescript/package.json",
+   "appTypescript": "6.0.2"
+  },
+  {
+   "app": "ts6.0.2-no-override",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "6.0.2"
+    },
+    "overrides": null
+   },
+   "analyzer": "plain",
+   "analyzerDeps": {
+    "typescript": "6.0.3"
+   },
+   "analyzerLoads": "6.0.3",
+   "analyzerPath": "node_modules/analyzer/node_modules/typescript/package.json",
+   "appTypescript": "6.0.2"
+  },
+  {
+   "app": "repo-root-form",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "npm:@typescript/typescript6@6.0.2"
+    },
+    "overrides": {
+     "typescript": "$typescript"
+    }
+   },
+   "analyzer": "alias",
+   "analyzerDeps": {
+    "ts6": "npm:typescript@6.0.3"
+   },
+   "analyzerLoads": "6.0.3",
+   "analyzerPath": "node_modules/ts6/package.json",
+   "appTypescript": "6.0.2"
+  },
+  {
+   "app": "repo-root-form",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "npm:@typescript/typescript6@6.0.2"
+    },
+    "overrides": {
+     "typescript": "$typescript"
+    }
+   },
+   "analyzer": "spikeForm",
+   "analyzerDeps": {
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+   },
+   "analyzerLoads": "6.0.3",
+   "analyzerPath": "node_modules/typescript/package.json",
+   "appTypescript": "6.0.2"
+  },
+  {
+   "app": "repo-root-form",
+   "appPackageJson": {
+    "devDependencies": {
+     "typescript": "npm:@typescript/typescript6@6.0.2"
+    },
+    "overrides": {
+     "typescript": "$typescript"
+    }
+   },
+   "analyzer": "plain",
+   "analyzerDeps": {
+    "typescript": "6.0.3"
+   },
+   "analyzerLoads": "6.0.3",
+   "analyzerPath": "node_modules/typescript/package.json",
+   "appTypescript": "6.0.2"
+  }
+ ]
+}

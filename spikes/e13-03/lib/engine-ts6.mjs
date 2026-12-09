@@ -7,6 +7,7 @@ export function createTs6Engine(root) {
   const parsed = ts.getParsedCommandLineOfConfigFile(configPath, {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: (d) => { throw new Error(ts.flattenDiagnosticMessageText(d.messageText, '\n')); } });
   const program = ts.createProgram({ rootNames: parsed.fileNames, options: parsed.options, projectReferences: parsed.projectReferences });
   const checker = program.getTypeChecker();
+  const resolutionCache = ts.createModuleResolutionCache(root, (f) => (ts.sys.useCaseSensitiveFileNames ? f : f.toLowerCase()), parsed.options);
 
   return {
     name: 'ts6',
@@ -16,6 +17,14 @@ export function createTs6Engine(root) {
     forEachChild: (n, cb) => ts.forEachChild(n, (c) => void cb(c)),
     text: (n) => n.getText(),
     symbolAt: (n) => checker.getSymbolAtLocation(n),
+    // Module resolution through the public resolver (same options, same mode as the program), not through the symbol
+    // of the specifier: a module without exports, or a non-TS asset matched by an ambient `declare module '*.css'`,
+    // has no (or the wrong) module symbol.
+    resolveModule(spec, sf) {
+      const mode = ts.getModeForUsageLocation(sf, spec, parsed.options);
+      const m = ts.resolveModuleName(spec.text, sf.fileName, parsed.options, ts.sys, resolutionCache, undefined, mode).resolvedModule;
+      return m ? m.resolvedFileName : null;
+    },
     isAlias: (s) => (s.flags & ts.SymbolFlags.Alias) !== 0,
     aliased: (s) => checker.getAliasedSymbol(s),
     declarations: (s) => (s.declarations ?? []).map((d) => ({ fileName: d.getSourceFile().fileName, node: d })),

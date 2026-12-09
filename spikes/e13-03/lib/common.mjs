@@ -20,8 +20,11 @@ export function ensureWorkspaceLink(root) {
 }
 
 /**
- * Puts a `typescript` package into the target project's node_modules that throws when loaded. The analyzer must use
- * its own pinned engine, never the target project's TypeScript; if it ever loaded this one, extraction would crash.
+ * Puts a `typescript` package into the target project's node_modules that throws when loaded.
+ * Limited check: the engines import `typescript` from spikes/e13-03/lib, and Node resolves that upward from lib/, so
+ * fixture/node_modules is never on the lookup path and this check cannot fail by construction. It only guards against
+ * a resolver that starts from the analyzed project (e.g. `createRequire(root)`). The real C6 test, with the analyzer
+ * installed as a dependency of the app next to the app's own TypeScript and `overrides`, is check-isolation.mjs.
  */
 export function ensurePoisonTypescript(root) {
   const dir = join(root, 'node_modules', 'typescript');
@@ -30,7 +33,7 @@ export function ensurePoisonTypescript(root) {
   writeFileSync(join(dir, 'index.js'), "throw new Error('analyzer loaded the target project typescript');\n");
 }
 
-/** Lists .ts files under root (excluding node_modules), sorted by code unit order for determinism. */
+/** Lists .ts/.tsx files under root (excluding node_modules), sorted by code unit order for determinism. */
 export function listSourceFiles(root) {
   const out = [];
   const walk = (dir) => {
@@ -38,7 +41,7 @@ export function listSourceFiles(root) {
       if (e.name === 'node_modules') continue;
       const p = join(dir, e.name);
       if (e.isDirectory()) walk(p);
-      else if (e.name.endsWith('.ts') && !e.name.endsWith('.d.ts')) out.push(p);
+      else if (/\.tsx?$/.test(e.name) && !e.name.endsWith('.d.ts')) out.push(p);
     }
   };
   walk(root);
@@ -64,6 +67,12 @@ export function rel(root, file) {
   }
   if (r.startsWith('..')) return 'external:?';
   return r;
+}
+
+/** Package name of a bare specifier: `drizzle-orm/sqlite-core` -> `drizzle-orm`, `@trpc/client` -> `@trpc/client`. */
+export function packageOf(spec) {
+  const parts = spec.split('/');
+  return spec.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
 }
 
 const keyOf = (o) => JSON.stringify(o);

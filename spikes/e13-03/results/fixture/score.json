@@ -1,25 +1,26 @@
 {
  "oxc": {
   "edges": {
-   "expected": 32,
-   "matched": 32,
+   "expected": 38,
+   "matched": 38,
    "unknown": [],
    "missing": [],
    "wrong": [],
    "extra": []
   },
   "symbols": {
-   "expected": 22,
-   "matched": 22,
+   "expected": 25,
+   "matched": 25,
    "unknown": [],
    "missing": [],
    "wrong": [],
    "extra": []
   },
   "trpcCalls": {
-   "expected": 2,
+   "expected": 3,
    "matched": 0,
    "unknown": [
+    "[\"apps/web/src/TodoList.tsx\",\"todo.list\",\"query\"]",
     "[\"apps/web/src/client.ts\",\"todo.create\",\"mutate\"]",
     "[\"apps/web/src/client.ts\",\"todo.list\",\"query\"]"
    ],
@@ -80,37 +81,37 @@
    "extra": []
   },
   "_summary": {
-   "matched": 69,
-   "total": 73,
-   "rate": 0.945,
-   "unknownReported": 4,
+   "matched": 78,
+   "total": 83,
+   "rate": 0.94,
+   "unknownReported": 5,
    "silentlyMissing": 0,
    "wrong": 0,
    "extra": 0,
-   "unresolvedRecords": 6,
+   "unresolvedRecords": 7,
    "diagnosticCodes": []
   }
  },
  "ts6": {
   "edges": {
-   "expected": 32,
-   "matched": 32,
+   "expected": 38,
+   "matched": 38,
    "unknown": [],
    "missing": [],
    "wrong": [],
    "extra": []
   },
   "symbols": {
-   "expected": 22,
-   "matched": 22,
+   "expected": 25,
+   "matched": 25,
    "unknown": [],
    "missing": [],
    "wrong": [],
    "extra": []
   },
   "trpcCalls": {
-   "expected": 2,
-   "matched": 2,
+   "expected": 3,
+   "matched": 3,
    "unknown": [],
    "missing": [],
    "wrong": [],
@@ -165,8 +166,8 @@
    "extra": []
   },
   "_summary": {
-   "matched": 73,
-   "total": 73,
+   "matched": 83,
+   "total": 83,
    "rate": 1,
    "unknownReported": 0,
    "silentlyMissing": 0,
@@ -182,24 +183,26 @@
  },
  "ts7-70": {
   "edges": {
-   "expected": 32,
-   "matched": 32,
-   "unknown": [],
+   "expected": 38,
+   "matched": 37,
+   "unknown": [
+    "[\"apps/web/src/main.tsx\",\"./side\",\"import\",false]"
+   ],
    "missing": [],
    "wrong": [],
    "extra": []
   },
   "symbols": {
-   "expected": 22,
-   "matched": 22,
+   "expected": 25,
+   "matched": 25,
    "unknown": [],
    "missing": [],
    "wrong": [],
    "extra": []
   },
   "trpcCalls": {
-   "expected": 2,
-   "matched": 2,
+   "expected": 3,
+   "matched": 3,
    "unknown": [],
    "missing": [],
    "wrong": [],
@@ -254,14 +257,14 @@
    "extra": []
   },
   "_summary": {
-   "matched": 73,
-   "total": 73,
-   "rate": 1,
-   "unknownReported": 0,
+   "matched": 82,
+   "total": 83,
+   "rate": 0.988,
+   "unknownReported": 1,
    "silentlyMissing": 0,
    "wrong": 0,
    "extra": 0,
-   "unresolvedRecords": 2,
+   "unresolvedRecords": 3,
    "diagnosticCodes": [
     2307,
     2322,
@@ -271,24 +274,24 @@
  },
  "ts7-71": {
   "edges": {
-   "expected": 32,
-   "matched": 32,
+   "expected": 38,
+   "matched": 38,
    "unknown": [],
    "missing": [],
    "wrong": [],
    "extra": []
   },
   "symbols": {
-   "expected": 22,
-   "matched": 22,
+   "expected": 25,
+   "matched": 25,
    "unknown": [],
    "missing": [],
    "wrong": [],
    "extra": []
   },
   "trpcCalls": {
-   "expected": 2,
-   "matched": 2,
+   "expected": 3,
+   "matched": 3,
    "unknown": [],
    "missing": [],
    "wrong": [],
@@ -343,8 +346,8 @@
    "extra": []
   },
   "_summary": {
-   "matched": 73,
-   "total": 73,
+   "matched": 83,
+   "total": 83,
    "rate": 1,
    "unknownReported": 0,
    "silentlyMissing": 0,

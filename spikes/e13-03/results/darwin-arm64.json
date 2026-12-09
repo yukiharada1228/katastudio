@@ -4,6 +4,12 @@
   "platform": "darwin",
   "arch": "arm64",
   "osRelease": "25.5.0",
+  "cpus": 10,
+  "loadavgStart": [
+   25.14,
+   16.43,
+   13.97
+  ],
   "node": "v26.13.1",
   "versions": {
    "typescript": "6.0.2",
@@ -14,8 +20,16 @@
    "@trpc/server": "11.36.8",
    "hono": "5.0.0",
    "drizzle-orm": "0.45.4",
-   "zod": "4.6.7"
-  }
+   "zod": "4.6.7",
+   "react": "19.3.1",
+   "@types/react": "19.3.3",
+   "vite": "8.4.0"
+  },
+  "loadavgEnd": [
+   14.29,
+   15,
+   13.61
+  ]
  },
  "runs": 10,
  "cases": [
@@ -26,38 +40,38 @@
     "oxc-parser": "0.162.0",
     "oxc-resolver": "11.25.0"
    },
-   "files": 20,
+   "files": 23,
    "identicalOutputs": true,
    "sha256": [
-    "4cb8e42fc987949320c8ce0922130f97a4a6a8e7f996b1e979894d7a689531f3"
+    "e79657e3174a80f78d20549ab81de6f9b2f44f35fd66996137a2c6aa947037e1"
    ],
    "ms": {
-    "p50": 12.7,
-    "p95": 80.4,
-    "max": 80.4,
-    "setupP50": 5.5,
-    "extractP50": 7.2
+    "p50": 18.8,
+    "p95": 34,
+    "max": 34,
+    "setupP50": 7.4,
+    "extractP50": 11.5
    },
    "rssMiB": {
-    "nodeMax": 72,
+    "nodeMax": 73,
     "childrenMax": 0
    },
    "counts": {
-    "edges": 32,
-    "symbols": 22,
-    "trpcCalls": 2,
+    "edges": 38,
+    "symbols": 25,
+    "trpcCalls": 3,
     "tables": 3,
     "unions": 2,
     "signatures": 3,
     "routes": 5,
     "mounts": 2,
     "portsAdapters": 1,
-    "unresolved": 6,
+    "unresolved": 7,
     "diagnostics": 0,
     "trpcResolved": 0,
     "tablesWithColumns": 2,
-    "symbolsResolved": 21,
-    "edgesResolved": 31
+    "symbolsResolved": 24,
+    "edgesResolved": 37
    },
    "expectedCounts": null
   },
@@ -65,26 +79,26 @@
    "input": "fixture",
    "engine": "ts6",
    "version": "6.0.3",
-   "files": 20,
+   "files": 23,
    "identicalOutputs": true,
    "sha256": [
-    "47932bffd3fe45b01c91ac430133d12df93ee4a0cec3b4011a92b8d8fc1d19e2"
+    "ac9bcfb48c1b58953e626fbf1a4351dec2db81c62cb04fbae0b0b97aebe21266"
    ],
    "ms": {
-    "p50": 533.9,
-    "p95": 786.7,
-    "max": 786.7,
-    "setupP50": 364.5,
-    "extractP50": 168.3
+    "p50": 841,
+    "p95": 997.9,
+    "max": 997.9,
+    "setupP50": 553.6,
+    "extractP50": 269.2
    },
    "rssMiB": {
-    "nodeMax": 317,
+    "nodeMax": 351,
     "childrenMax": 0
    },
    "counts": {
-    "edges": 32,
-    "symbols": 22,
-    "trpcCalls": 2,
+    "edges": 38,
+    "symbols": 25,
+    "trpcCalls": 3,
     "tables": 3,
     "unions": 3,
     "signatures": 3,
@@ -93,10 +107,10 @@
     "portsAdapters": 1,
     "unresolved": 2,
     "diagnostics": 3,
-    "trpcResolved": 2,
+    "trpcResolved": 3,
     "tablesWithColumns": 3,
-    "symbolsResolved": 21,
-    "edgesResolved": 31
+    "symbolsResolved": 24,
+    "edgesResolved": 37
    },
    "expectedCounts": null
   },
@@ -104,38 +118,38 @@
    "input": "fixture",
    "engine": "ts7-70",
    "version": "7.0.2",
-   "files": 20,
+   "files": 23,
    "identicalOutputs": true,
    "sha256": [
-    "47932bffd3fe45b01c91ac430133d12df93ee4a0cec3b4011a92b8d8fc1d19e2"
+    "dcff1658a3430f4a8504d9f779969b32ed1ef10b337a85dfea1142ee23e76fa1"
    ],
    "ms": {
-    "p50": 121.5,
-    "p95": 234.2,
-    "max": 234.2,
-    "setupP50": 53.5,
-    "extractP50": 66.8
+    "p50": 195.5,
+    "p95": 275,
+    "max": 275,
+    "setupP50": 81.5,
+    "extractP50": 113.4
    },
    "rssMiB": {
-    "nodeMax": 73,
-    "childrenMax": 138
+    "nodeMax": 74,
+    "childrenMax": 156
    },
    "counts": {
-    "edges": 32,
-    "symbols": 22,
-    "trpcCalls": 2,
+    "edges": 38,
+    "symbols": 25,
+    "trpcCalls": 3,
     "tables": 3,
     "unions": 3,
     "signatures": 3,
     "routes": 5,
     "mounts": 2,
     "portsAdapters": 1,
-    "unresolved": 2,
+    "unresolved": 3,
     "diagnostics": 3,
-    "trpcResolved": 2,
+    "trpcResolved": 3,
     "tablesWithColumns": 3,
-    "symbolsResolved": 21,
-    "edgesResolved": 31
+    "symbolsResolved": 24,
+    "edgesResolved": 36
    },
    "expectedCounts": null
   },
@@ -143,26 +157,26 @@
    "input": "fixture",
    "engine": "ts7-71",
    "version": "7.1.1-rc",
-   "files": 20,
+   "files": 23,
    "identicalOutputs": true,
    "sha256": [
-    "47932bffd3fe45b01c91ac430133d12df93ee4a0cec3b4011a92b8d8fc1d19e2"
+    "ac9bcfb48c1b58953e626fbf1a4351dec2db81c62cb04fbae0b0b97aebe21266"
    ],
    "ms": {
-    "p50": 104.9,
-    "p95": 249.7,
-    "max": 249.7,
-    "setupP50": 56.4,
-    "extractP50": 49.4
+    "p50": 182.8,
+    "p95": 298.9,
+    "max": 298.9,
+    "setupP50": 83.4,
+    "extractP50": 94.4
    },
    "rssMiB": {
-    "nodeMax": 76,
-    "childrenMax": 112
+    "nodeMax": 77,
+    "childrenMax": 123
    },
    "counts": {
-    "edges": 32,
-    "symbols": 22,
-    "trpcCalls": 2,
+    "edges": 38,
+    "symbols": 25,
+    "trpcCalls": 3,
     "tables": 3,
     "unions": 3,
     "signatures": 3,
@@ -171,10 +185,10 @@
     "portsAdapters": 1,
     "unresolved": 2,
     "diagnostics": 3,
-    "trpcResolved": 2,
+    "trpcResolved": 3,
     "tablesWithColumns": 3,
-    "symbolsResolved": 21,
-    "edgesResolved": 31
+    "symbolsResolved": 24,
+    "edgesResolved": 37
    },
    "expectedCounts": null
   },
@@ -188,21 +202,21 @@
    "files": 104,
    "identicalOutputs": true,
    "sha256": [
-    "e484ed15fddb61e9b1b40e4377c8ae8226d2deac9c970bf92b29f93709a17ecb"
+    "9fd21159f944f94a35acab701d1612a3739095d2a167e3d0b907ff5df5414655"
    ],
    "ms": {
-    "p50": 35.5,
-    "p95": 68.6,
-    "max": 68.6,
-    "setupP50": 5.2,
-    "extractP50": 30.3
+    "p50": 61.6,
+    "p95": 70.6,
+    "max": 70.6,
+    "setupP50": 7.1,
+    "extractP50": 53.6
    },
    "rssMiB": {
     "nodeMax": 79,
     "childrenMax": 0
    },
    "counts": {
-    "edges": 183,
+    "edges": 203,
     "symbols": 151,
     "trpcCalls": 20,
     "tables": 10,
@@ -216,10 +230,10 @@
     "trpcResolved": 0,
     "tablesWithColumns": 10,
     "symbolsResolved": 151,
-    "edgesResolved": 183
+    "edgesResolved": 203
    },
    "expectedCounts": {
-    "files": 103,
+    "files": 104,
     "trpcCalls": 20,
     "tables": 10,
     "unions": 10,
@@ -235,21 +249,21 @@
    "files": 104,
    "identicalOutputs": true,
    "sha256": [
-    "0e42a122f28bc9a5c8d87a9ce498a687313e71e76b3cfba70907db1fe28d00fc"
+    "806a191cc47166dfc78ec4b7f9a49a06109a825e644b6a82001e85ea350b2495"
    ],
    "ms": {
-    "p50": 531.3,
-    "p95": 570.4,
-    "max": 570.4,
-    "setupP50": 373.8,
-    "extractP50": 146.8
+    "p50": 872.7,
+    "p95": 1024.3,
+    "max": 1024.3,
+    "setupP50": 587.2,
+    "extractP50": 269.3
    },
    "rssMiB": {
-    "nodeMax": 301,
+    "nodeMax": 342,
     "childrenMax": 0
    },
    "counts": {
-    "edges": 183,
+    "edges": 203,
     "symbols": 151,
     "trpcCalls": 20,
     "tables": 10,
@@ -263,10 +277,10 @@
     "trpcResolved": 20,
     "tablesWithColumns": 10,
     "symbolsResolved": 151,
-    "edgesResolved": 183
+    "edgesResolved": 203
    },
    "expectedCounts": {
-    "files": 103,
+    "files": 104,
     "trpcCalls": 20,
     "tables": 10,
     "unions": 10,
@@ -282,21 +296,21 @@
    "files": 104,
    "identicalOutputs": true,
    "sha256": [
-    "0e42a122f28bc9a5c8d87a9ce498a687313e71e76b3cfba70907db1fe28d00fc"
+    "806a191cc47166dfc78ec4b7f9a49a06109a825e644b6a82001e85ea350b2495"
    ],
    "ms": {
-    "p50": 141.1,
-    "p95": 229.4,
-    "max": 229.4,
-    "setupP50": 61.6,
-    "extractP50": 80.1
+    "p50": 261,
+    "p95": 318.6,
+    "max": 318.6,
+    "setupP50": 94.8,
+    "extractP50": 158.2
    },
    "rssMiB": {
-    "nodeMax": 78,
-    "childrenMax": 127
+    "nodeMax": 79,
+    "childrenMax": 146
    },
    "counts": {
-    "edges": 183,
+    "edges": 203,
     "symbols": 151,
     "trpcCalls": 20,
     "tables": 10,
@@ -310,10 +324,10 @@
     "trpcResolved": 20,
     "tablesWithColumns": 10,
     "symbolsResolved": 151,
-    "edgesResolved": 183
+    "edgesResolved": 203
    },
    "expectedCounts": {
-    "files": 103,
+    "files": 104,
     "trpcCalls": 20,
     "tables": 10,
     "unions": 10,
@@ -329,21 +343,21 @@
    "files": 104,
    "identicalOutputs": true,
    "sha256": [
-    "0e42a122f28bc9a5c8d87a9ce498a687313e71e76b3cfba70907db1fe28d00fc"
+    "806a191cc47166dfc78ec4b7f9a49a06109a825e644b6a82001e85ea350b2495"
    ],
    "ms": {
-    "p50": 140.4,
-    "p95": 377.5,
-    "max": 377.5,
-    "setupP50": 60.6,
-    "extractP50": 79.5
+    "p50": 273.6,
+    "p95": 395.8,
+    "max": 395.8,
+    "setupP50": 89.7,
+    "extractP50": 167.3
    },
    "rssMiB": {
     "nodeMax": 81,
-    "childrenMax": 103
+    "childrenMax": 118
    },
    "counts": {
-    "edges": 183,
+    "edges": 203,
     "symbols": 151,
     "trpcCalls": 20,
     "tables": 10,
@@ -357,10 +371,10 @@
     "trpcResolved": 20,
     "tablesWithColumns": 10,
     "symbolsResolved": 151,
-    "edgesResolved": 183
+    "edgesResolved": 203
    },
    "expectedCounts": {
-    "files": 103,
+    "files": 104,
     "trpcCalls": 20,
     "tables": 10,
     "unions": 10,
@@ -379,21 +393,21 @@
    "files": 504,
    "identicalOutputs": true,
    "sha256": [
-    "b3d5df354f479b37066241e30e9d7400a26e68ec67bd76b5f9d312accae0b580"
+    "346245da9092288813503927da36ae9b9d6cc17c5b7d8e05943cafa74898ecc3"
    ],
    "ms": {
-    "p50": 165.7,
-    "p95": 235,
-    "max": 235,
-    "setupP50": 5.5,
-    "extractP50": 160.3
+    "p50": 199.9,
+    "p95": 274.8,
+    "max": 274.8,
+    "setupP50": 5.9,
+    "extractP50": 193.9
    },
    "rssMiB": {
-    "nodeMax": 100,
+    "nodeMax": 102,
     "childrenMax": 0
    },
    "counts": {
-    "edges": 903,
+    "edges": 1003,
     "symbols": 751,
     "trpcCalls": 100,
     "tables": 50,
@@ -407,10 +421,10 @@
     "trpcResolved": 0,
     "tablesWithColumns": 50,
     "symbolsResolved": 751,
-    "edgesResolved": 903
+    "edgesResolved": 1003
    },
    "expectedCounts": {
-    "files": 503,
+    "files": 504,
     "trpcCalls": 100,
     "tables": 50,
     "unions": 50,
@@ -426,21 +440,21 @@
    "files": 504,
    "identicalOutputs": true,
    "sha256": [
-    "5e2de64e3db9a54b388bdac952e2ebf70671e0694f26d559c7ac794be833c6f3"
+    "41a53fae803f927074eaa120f132d596abed6afa38ccacdd758b2af77a304047"
    ],
    "ms": {
-    "p50": 771.2,
-    "p95": 798.5,
-    "max": 798.5,
-    "setupP50": 418.9,
-    "extractP50": 343.7
+    "p50": 1007.5,
+    "p95": 1055.9,
+    "max": 1055.9,
+    "setupP50": 497.5,
+    "extractP50": 510.4
    },
    "rssMiB": {
-    "nodeMax": 325,
+    "nodeMax": 363,
     "childrenMax": 0
    },
    "counts": {
-    "edges": 903,
+    "edges": 1003,
     "symbols": 751,
     "trpcCalls": 100,
     "tables": 50,
@@ -454,10 +468,10 @@
     "trpcResolved": 100,
     "tablesWithColumns": 50,
     "symbolsResolved": 751,
-    "edgesResolved": 903
+    "edgesResolved": 1003
    },
    "expectedCounts": {
-    "files": 503,
+    "files": 504,
     "trpcCalls": 100,
     "tables": 50,
     "unions": 50,
@@ -473,21 +487,21 @@
    "files": 504,
    "identicalOutputs": true,
    "sha256": [
-    "5e2de64e3db9a54b388bdac952e2ebf70671e0694f26d559c7ac794be833c6f3"
+    "41a53fae803f927074eaa120f132d596abed6afa38ccacdd758b2af77a304047"
    ],
    "ms": {
-    "p50": 391,
-    "p95": 492.2,
-    "max": 492.2,
-    "setupP50": 91,
-    "extractP50": 300
+    "p50": 413,
+    "p95": 564.3,
+    "max": 564.3,
+    "setupP50": 85.4,
+    "extractP50": 327.9
    },
    "rssMiB": {
-    "nodeMax": 93,
-    "childrenMax": 158
+    "nodeMax": 103,
+    "childrenMax": 175
    },
    "counts": {
-    "edges": 903,
+    "edges": 1003,
     "symbols": 751,
     "trpcCalls": 100,
     "tables": 50,
@@ -501,10 +515,10 @@
     "trpcResolved": 100,
     "tablesWithColumns": 50,
     "symbolsResolved": 751,
-    "edgesResolved": 903
+    "edgesResolved": 1003
    },
    "expectedCounts": {
-    "files": 503,
+    "files": 504,
     "trpcCalls": 100,
     "tables": 50,
     "unions": 50,
@@ -520,21 +534,21 @@
    "files": 504,
    "identicalOutputs": true,
    "sha256": [
-    "5e2de64e3db9a54b388bdac952e2ebf70671e0694f26d559c7ac794be833c6f3"
+    "41a53fae803f927074eaa120f132d596abed6afa38ccacdd758b2af77a304047"
    ],
    "ms": {
-    "p50": 382.1,
-    "p95": 690.3,
-    "max": 690.3,
-    "setupP50": 80.8,
-    "extractP50": 302.1
+    "p50": 445.8,
+    "p95": 554,
+    "max": 554,
+    "setupP50": 85.8,
+    "extractP50": 347.4
    },
    "rssMiB": {
-    "nodeMax": 103,
-    "childrenMax": 127
+    "nodeMax": 104,
+    "childrenMax": 140
    },
    "counts": {
-    "edges": 903,
+    "edges": 1003,
     "symbols": 751,
     "trpcCalls": 100,
     "tables": 50,
@@ -548,10 +562,10 @@
     "trpcResolved": 100,
     "tablesWithColumns": 50,
     "symbolsResolved": 751,
-    "edgesResolved": 903
+    "edgesResolved": 1003
    },
    "expectedCounts": {
-    "files": 503,
+    "files": 504,
     "trpcCalls": 100,
     "tables": 50,
     "unions": 50,

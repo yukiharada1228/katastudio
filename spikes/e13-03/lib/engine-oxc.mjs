@@ -44,7 +44,7 @@ export function extractOxc(root, files) {
     let p = cache.get(file);
     if (!p) {
       const src = readFileSync(file, 'utf8');
-      const res = parseSync(file, src, { lang: 'ts', sourceType: 'module' });
+      const res = parseSync(file, src, { lang: file.endsWith('.tsx') ? 'tsx' : 'ts', sourceType: 'module' });
       p = { src, program: res.program, module: res.module, errors: res.errors };
       cache.set(file, p);
     }

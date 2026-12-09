@@ -29,6 +29,16 @@ export async function createTs7Engine(root, variant) {
     forEachChild: (n, cb) => n.forEachChild((c) => void cb(c)),
     text: (n) => n.getText(),
     symbolAt: (n) => checker.getSymbolAtLocation(n),
+    // 7.1: Program.getResolvedModuleFromModuleSpecifier. 7.0.2 has no module resolution call on Program (its
+    // sync/api.d.ts has neither getResolvedModule nor resolveModuleName), so the extractor falls back to the symbol of
+    // the specifier there.
+    resolveModule:
+      variant === '70'
+        ? undefined
+        : (spec, sf) => {
+            const m = program.getResolvedModuleFromModuleSpecifier(spec, sf.fileName);
+            return m ? m.resolvedFileName : null;
+          },
     isAlias: (s) => (s.flags & SymbolFlags.Alias) !== 0,
     aliased: (s) => checker.getAliasedSymbol(s),
     // NodeHandle.path is a canonical (lower-cased on case-insensitive file systems) path, so resolve to the node and
