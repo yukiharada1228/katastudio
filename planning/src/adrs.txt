@@ -33,17 +33,22 @@ HUM beta依存の受容
 FIND npm @cloudflare/sandbox 1.0.3。境界はコンテナ（microVM）単位のみ
 
 # ADR-003 | PTY・IDE・Previewの中継と認証方式
+STATUS accepted
+DEC 2026-12-09、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではCを採用する。gatewayを置かず、Studioのローカルサーバ（127.0.0.1）がPTYだけをWebSocketで中継する。WebSocketはHostとOriginの一致を必須にし、セッションはSec-WebSocket-Protocol（kata.v1とkata.session.<session>）で渡す（ブラウザのWebSocket APIは任意のヘッダを付けられず、URLに載せると履歴・ログに残るため）。IDE（code-server）は置かない（利用者自身のエディタ。docs/planning/fallback-analysis.md）。Previewは中継せず、localhostのdevサーバをsandbox付きiframe（allow-top-navigationなし）または別タブで直接開く。A・Bはホスト提供（gateway・code-server・別site iframe）専用のため対象外（deferred）とし、ADR-001を改めて決定してホスト提供を再開する場合に再検討する。理由: E40-03の実測で、この方式のPTY接続は正規のStudioページからは成立し、他サイト・Previewからは漏れたセッションを持っていてもOrigin検査で拒否され、使用済み・期限切れ・種別違い（起動トークンをセッションとして提示）・別の起動回のセッションはすべて拒否された（4ブラウザ）。Previewのiframeはsandboxを付けた場合にだけtopの遷移が止まった（付けない場合、ユーザー操作の扱いで遷移した）
 CTX PTY・IDE・Previewを管理プレーンのgateway経由で認証付きに中継する方式。code-serverのCookie認証は別site iframeで使えない。
-OPT A: gatewayが認証を全面的に担い、code-serverは --auth none
-OPT B: code-server内蔵認証を併用
+OPT A: gatewayが認証を全面的に担い、code-serverは --auth none（ホスト提供専用）
+OPT B: code-server内蔵認証を併用（ホスト提供専用）
+OPT C: ローカル: Studioのローカルサーバが固定のPTYだけを中継（Host・Origin検査、Sec-WebSocket-Protocolでセッション）。IDEなし。Previewは中継せずlocalhostのdevサーバを直接開く
 CRIT 別site iframeでの成立、チケットをURLに残さないこと、Origin検査
-REC A。固定サービス種別のみ中継し内蔵port proxyを無効化する。
-RISK 同一コンテナ内からIDEへ無認証で到達できる
-VER E02-02、E40-03、E19-04
+REC C（ローカル実行版）。Aはホスト提供を再開する場合の候補として残す（固定サービス種別のみ中継し内蔵port proxyを無効化する）。
+RISK 同一コンテナ内からIDEへ無認証で到達できる（ホスト提供の場合）
+RISK ローカル: Previewを中継しないため、devサーバのポートを他のプロセスが取ると偽のPreviewが表示される（ADR-036の条件で軽減）
+VER E02-02、E40-03、E19-04、E19-02
 OWN E40-03, E19-02
 REQ SB-05, ED-01, PR-01
 REL ADR-036
 FIND PTY中継はWebSocket Hibernationを使えずDOが常駐する
+FIND E40-03（2026-12-09）: Sec-WebSocket-Protocolでセッションを渡す方式はChromium 159・Chrome 158・Playwright Firefox・WebKitで成立し、サーバが応答で選んだkata.v1だけがブラウザへ返る
 
 # ADR-004 | ソース永続化と秘密除外
 CTX snapshotに秘密を含めず、本人のみが復元・exportできる保存方式。
@@ -431,17 +436,27 @@ OWN E40-05, E40-04
 REQ SEC-03
 
 # ADR-036 | originと接続権限
+STATUS accepted
+DEC 2026-12-09、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではCを採用する。Studioは常に http://127.0.0.1:<port> で開き、Cookieを使わない（起動トークンはURLのfragmentで一度だけ渡し、Studio originのsessionStorageに置いたセッションをAuthorizationヘッダ・WebSocketのSec-WebSocket-Protocolで送る）。全経路でHostを 127.0.0.1:<port> に限定し、状態を変える要求とWebSocketはOriginの一致を必須にし、CSP frame-ancestors 'none'・X-Frame-Options DENY・Cross-Origin-Opener-Policy same-originを付ける。Previewは http://localhost:<別port> とし、Studio内に置く場合はsandbox（allow-top-navigationなし）のiframeにする。A・B（別registrable domain、Partitioned Cookie、gatewayの接続チケット）はホスト提供専用のため対象外（deferred）とし、ADR-001を改めて決定してホスト提供を再開する場合に再検討する。理由: E40-03の実測（Chromium 159.0.8154.6、Chrome 158.0.8127.108、Playwright Firefox・WebKit。docs/spikes/E40-03.md）で、ポートが違ってもCookieは共有される（RFC 6265 §8.5）一方、Cookieを使わずヘッダで送るセッション、Host・Origin検査、frame-ancestors、COOPにより、Preview・他サイトからのAPI・WebSocket・埋め込み・DNS rebindingが4ブラウザすべてで拒否された。条件（後続Issueで実装する）: (1) Studioは127.0.0.1を明示してbindし、bindに失敗したら起動URLを開かずに終了する。(2) Previewのポートは127.0.0.1と::1の両方を、正規のdevサーバ（またはStudioの中継）が確保する（片方だけだと他のプロセスがもう一方を取り、ブラウザのlocalhostがそちらへつながる）。(3) Studioのポートは起動ごとに予約範囲から選び、devサーバ・Previewに割り当てない（同じoriginに残ったService Workerは起動URLのfragmentを読めるため）
 CTX Studio・Preview・IDEの別site分離、Cookie、接続チケット。
-OPT A: 3つの別registrable domain、Partitioned Cookie、一回使用チケット
-OPT B: 同一siteのサブドメイン分離
+OPT A: 3つの別registrable domain、Partitioned Cookie、一回使用チケット（ホスト提供専用）
+OPT B: 同一siteのサブドメイン分離（ホスト提供専用）
+OPT C: ローカル: Studio＝http://127.0.0.1:<port>（Cookieなし、一回使用の起動トークン→sessionStorage＋ヘッダ、Host／Origin検査、frame-ancestors 'none'、COOP）、Preview＝http://localhost:<別port>（sandbox付きiframeまたは別タブ）
 CRIT 管理CookieがPreview／IDEへ送られないこと、第三者Cookie制限下での成立
-REC A。
-RISK ブラウザごとの挙動差、ドメイン費用
-VER E40-03、E19-04
+CRIT ローカル: Preview・他サイトのページからStudioのAPI・PTY・保存データを使えないこと（ブラウザの挙動差に依らない）
+REC C（ローカル実行版）。Aはホスト提供を再開する場合の候補として残す。
+RISK ブラウザごとの挙動差、ドメイン費用（ホスト提供の場合）
+RISK ローカル: 同じoriginに残ったService Worker・保存データ（127.0.0.1:<port>・localhost:<port>）は、後から同じポートで動く別のサーバのページも制御する
+RISK ローカル: Previewのポート横取り（正規のdevサーバ停止後の再bind、::1／127.0.0.1の片側の先取り）はブラウザ側では防げない
+VER E40-03、E19-01、E19-04
 OWN E40-03, E05-G05
 REQ SEC-04
-HUM ドメイン取得
+HUM ドメイン取得（ホスト提供を再開する場合のみ）
 FIND 2階層ワイルドカードは有料証明書が必要
+FIND E40-03（2026-12-09）: localhost:Pで設定したCookieはlocalhost:Qへ送られ、127.0.0.1:Pへは送られない。127.0.0.1:Sに置いたSameSite=StrictのCookieは127.0.0.1の別ポートのdevサーバへ送られた（4ブラウザ）
+FIND E40-03: Previewからのcredentials付きfetch・単純POST・preflight付きPOST、他サイトのフォームPOST・WebSocket（漏れたセッション付きを含む）はOrigin検査で403、DNS rebinding（Chromium・Chrome・Firefox）はHost検査で421、他サイトのiframe埋め込みはframe-ancestors／XFOで表示されない。Origin検査を外すとWebSocketは他サイトから開けた（ブラウザは止めない）
+FIND E40-03: 4ブラウザとも、Service Workerの登録はoriginごと（ポート・ホスト名で分離）だが、同じoriginに別のサーバが来ても残り、/sw.jsが404でも登録は消えない。残ったService Workerは起動URLへの遷移を横取りし、fragment（起動トークン）を読めた
+FIND E40-03: Chromium・Chrome・WebKitはlocalhostを::1優先で、Firefoxは127.0.0.1優先で接続した。Node.jsのlisten('localhost')はこのmacOSで::1だけにbindした
 
 # ADR-037 | module保存manifest
 CTX モジュールごとの保存対象の宣言と整合保存。

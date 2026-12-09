@@ -1,0 +1,16 @@
+{
+  "name": "spike-e40-03",
+  "private": true,
+  "description": "E40-03 spike: localhost origin/cookie separation, CSRF/WebSocket/DNS rebinding, Service Worker persistence, framing and port takeover against a tiny server implementing the E19-01 design",
+  "license": "SEE LICENSE IN ../../LICENSING.md",
+  "type": "module",
+  "scripts": {
+    "browsers": "playwright install chromium firefox webkit",
+    "ports": "node port-takeover.mjs",
+    "browser-suite": "node run.mjs",
+    "all": "node port-takeover.mjs && node run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "generatedAt": "2026-12-09T08:28:35.732Z",
+  "node": "v26.13.1",
+  "platform": "Darwin 25.5.0 arm64",
+  "lanAddressPresent": true,
+  "cases": [
+    {
+      "id": "PT-01 127.0.0.1 then 127.0.0.1",
+      "first": {
+        "host": "127.0.0.1"
+      },
+      "second": {
+        "host": "127.0.0.1"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": false,
+        "code": "EADDRINUSE"
+      },
+      "answers": {
+        "127.0.0.1": "studio",
+        "::1": "error:ECONNREFUSED",
+        "localhost": "studio",
+        "<LAN IPv4>": "error:ECONNREFUSED"
+      },
+      "lsofListeners": "127.0.0.1:53705"
+    },
+    {
+      "id": "PT-02 127.0.0.1 then 127.0.0.1 reusePort",
+      "first": {
+        "host": "127.0.0.1"
+      },
+      "second": {
+        "host": "127.0.0.1",
+        "reusePort": true
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": false,
+        "code": "ENOTSUP"
+      },
+      "answers": {
+        "127.0.0.1": "studio",
+        "::1": "error:ECONNREFUSED",
+        "localhost": "studio",
+        "<LAN IPv4>": "error:ECONNREFUSED"
+      },
+      "lsofListeners": "127.0.0.1:53711"
+    },
+    {
+      "id": "PT-03 127.0.0.1 then 0.0.0.0",
+      "first": {
+        "host": "127.0.0.1"
+      },
+      "second": {
+        "host": "0.0.0.0"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": true
+      },
+      "answers": {
+        "127.0.0.1": "studio",
+        "::1": "error:ECONNREFUSED",
+        "localhost": "studio",
+        "<LAN IPv4>": "other"
+      },
+      "lsofListeners": "127.0.0.1:53717 *:53717"
+    },
+    {
+      "id": "PT-04 0.0.0.0 then 127.0.0.1",
+      "first": {
+        "host": "0.0.0.0"
+      },
+      "second": {
+        "host": "127.0.0.1"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": true
+      },
+      "answers": {
+        "127.0.0.1": "other",
+        "::1": "error:ECONNREFUSED",
+        "localhost": "other",
+        "<LAN IPv4>": "studio"
+      },
+      "lsofListeners": "*:53723 127.0.0.1:53723"
+    },
+    {
+      "id": "PT-05 127.0.0.1 then ::1",
+      "first": {
+        "host": "127.0.0.1"
+      },
+      "second": {
+        "host": "::1"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": true
+      },
+      "answers": {
+        "127.0.0.1": "studio",
+        "::1": "other",
+        "localhost": "other",
+        "<LAN IPv4>": "error:ECONNREFUSED"
+      },
+      "lsofListeners": "127.0.0.1:53729 [::1]:53729"
+    },
+    {
+      "id": "PT-06 127.0.0.1 then :: (dual stack)",
+      "first": {
+        "host": "127.0.0.1"
+      },
+      "second": {
+        "host": "::"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": true
+      },
+      "answers": {
+        "127.0.0.1": "studio",
+        "::1": "other",
+        "localhost": "other",
+        "<LAN IPv4>": "other"
+      },
+      "lsofListeners": "127.0.0.1:53734 *:53734"
+    },
+    {
+      "id": "PT-07 :: (dual stack) then 127.0.0.1",
+      "first": {
+        "host": "::"
+      },
+      "second": {
+        "host": "127.0.0.1"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": true
+      },
+      "answers": {
+        "127.0.0.1": "other",
+        "::1": "studio",
+        "localhost": "studio",
+        "<LAN IPv4>": "studio"
+      },
+      "lsofListeners": "*:53739 127.0.0.1:53739"
+    },
+    {
+      "id": "PT-08 localhost then 127.0.0.1",
+      "first": {
+        "host": "localhost"
+      },
+      "second": {
+        "host": "127.0.0.1"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": true
+      },
+      "answers": {
+        "127.0.0.1": "other",
+        "::1": "studio",
+        "localhost": "studio",
+        "<LAN IPv4>": "error:ECONNREFUSED"
+      },
+      "lsofListeners": "[::1]:53744 127.0.0.1:53744"
+    },
+    {
+      "id": "PT-09 127.0.0.1 then python 0.0.0.0 (no SO_REUSEADDR)",
+      "first": {
+        "host": "127.0.0.1",
+        "by": "node"
+      },
+      "second": {
+        "host": "0.0.0.0",
+        "by": "python3 no SO_REUSEADDR"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": "err 48",
+      "answers": {
+        "127.0.0.1": "studio",
+        "::1": "error:ECONNREFUSED",
+        "localhost": "studio",
+        "<LAN IPv4>": "error:ECONNREFUSED"
+      }
+    },
+    {
+      "id": "PT-10 127.0.0.1 then python 0.0.0.0 (SO_REUSEADDR)",
+      "first": {
+        "host": "127.0.0.1",
+        "by": "node"
+      },
+      "second": {
+        "host": "0.0.0.0",
+        "by": "python3 SO_REUSEADDR"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": "ok",
+      "answers": {
+        "127.0.0.1": "studio",
+        "::1": "error:ECONNREFUSED",
+        "localhost": "studio",
+        "<LAN IPv4>": "error:timeout"
+      }
+    },
+    {
+      "id": "PT-11 127.0.0.1 then python ::1 (no SO_REUSEADDR)",
+      "first": {
+        "host": "127.0.0.1",
+        "by": "node"
+      },
+      "second": {
+        "host": "::1",
+        "by": "python3 no SO_REUSEADDR"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": "ok",
+      "answers": {
+        "127.0.0.1": "studio",
+        "::1": "error:timeout",
+        "localhost": "error:ECONNRESET",
+        "<LAN IPv4>": "error:ECONNREFUSED"
+      }
+    },
+    {
+      "id": "PT-preview-takeover",
+      "before": "legit-dev-server",
+      "rebindAfterClose": {
+        "ok": true
+      },
+      "rebindMs": 0.1,
+      "after": "other-process"
+    },
+    {
+      "id": "PT-studio-port-busy",
+      "studioListen": {
+        "ok": false,
+        "code": "EADDRINUSE"
+      },
+      "expectation": "Studio sees EADDRINUSE and must exit without opening the launch URL"
+    }
+  ]
+}
