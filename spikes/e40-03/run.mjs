@@ -45,9 +45,9 @@ async function suite(browserName) {
   const evilUrl = isWebKit ? `http://[::1]:${E}` : `http://${EVIL}:${E}`;
   const tmp = mkdtempSync(join(os.tmpdir(), 'e40-03-'));
 
-  const launchFile = (token, port = S) => {
+  const launchFile = (token, port = S, hostName = '127.0.0.1') => {
     const f = join(tmp, `launch-${Math.random().toString(36).slice(2)}.html`);
-    writeFileSync(f, `<!doctype html><meta charset="utf-8"><script>location.replace('http://127.0.0.1:${port}/#launch=${token}')</script>`, { mode: 0o600 });
+    writeFileSync(f, `<!doctype html><meta charset="utf-8"><script>location.replace('http://${hostName}:${port}/#launch=${token}')</script>`, { mode: 0o600 });
     chmodSync(f, 0o600);
     return f;
   };
@@ -88,15 +88,31 @@ async function suite(browserName) {
     rec('N-03', 'Studio never sets cookies', 'document.cookie empty on Studio origin', { cookie: await studioPage.evaluate(() => document.cookie), studioRequests: setCookie }, (await studioPage.evaluate(() => document.cookie)) === '');
 
     // ---------------- Launch token edge cases (AT02 local reading) ----------------
+    // In the rejected page itself: no session, so API and PTY must fail; and the launch token presented directly
+    // as a credential to API and PTY (in the browser, from the Studio origin) must fail too.
+    const credTry = (page, token) => page.evaluate(async (t) => {
+      const own = await window.kata.api('/api/secret');
+      const ownWs = await window.kata.ws();
+      const a = await fetch('/api/secret', { headers: { Authorization: 'Bearer ' + t } });
+      const w = await window.kata.ws(['kata.v1', 'kata.session.' + t]);
+      return { pageApi: own.status, pagePty: ownWs.open, tokenAsApi: a.status, tokenAsPty: w.open };
+    }, token);
+    const credOk = (o) => o.pageApi === 401 && o.pagePty === false && o.tokenAsApi === 401 && o.tokenAsPty === false;
     const reuse = await ctx.newPage();
     await openLaunch(reuse, f1);
-    rec('T-01', 'reopen a used launch URL', 'launch-rejected:401', { status: await statusOf(reuse) }, (await statusOf(reuse)) === 'launch-rejected:401');
+    const reuseStatus = await statusOf(reuse);
+    const reuseCred = await credTry(reuse, t1);
+    rec('T-01', 'reopen a used launch URL; then from that page use API/PTY (no session) and present the used token to API/PTY', 'launch-rejected:401; API 401, PTY rejected',
+      { status: reuseStatus, ...reuseCred }, reuseStatus === 'launch-rejected:401' && credOk(reuseCred));
     await reuse.close();
     const tExp = studio.issueLaunchToken(300);
     await sleep(600);
     const exp = await ctx.newPage();
     await openLaunch(exp, launchFile(tExp));
-    rec('T-02', 'expired launch token (TTL 300 ms, used after 600 ms)', 'launch-rejected:401', { status: await statusOf(exp) }, (await statusOf(exp)) === 'launch-rejected:401');
+    const expStatus = await statusOf(exp);
+    const expCred = await credTry(exp, tExp);
+    rec('T-02', 'expired launch token (TTL 300 ms, used after 600 ms); then API/PTY from that page and with the expired token', 'launch-rejected:401; API 401, PTY rejected',
+      { status: expStatus, ...expCred }, expStatus === 'launch-rejected:401' && credOk(expCred));
     await exp.close();
     const tKind = studio.issueLaunchToken();
     const wrongKind = await studioPage.evaluate(async (t) => {
@@ -105,12 +121,26 @@ async function suite(browserName) {
       return { api: a.status, ws: w.open };
     }, tKind);
     rec('T-03', 'unused launch token presented as a session (wrong kind) to API and PTY', 'API 401, WS rejected', wrongKind, wrongKind.api === 401 && wrongKind.ws === false);
+    // Another Studio run (studio2) with its own live session, launched in the browser. From a studio2 page, the
+    // session of run 1 is presented to studio2's API and PTY (the positive control uses studio2's own session).
     const S2 = await freePort();
     const studio2 = await createStudio({ port: S2, log });
     const sess1 = await studioPage.evaluate(() => sessionStorage.getItem('kata.session'));
-    const stale = await (await fetch(`http://127.0.0.1:${S2}/api/secret`, { headers: { Authorization: `Bearer ${sess1}` } })).status;
+    const s2Page = await ctx.newPage();
+    await openLaunch(s2Page, launchFile(studio2.issueLaunchToken(), S2));
+    const s2Status = await statusOf(s2Page);
+    const t4 = await s2Page.evaluate(async (other) => {
+      const ownApi = await window.kata.api('/api/secret');
+      const ownPty = await window.kata.ws();
+      const a = await fetch('/api/secret', { headers: { Authorization: 'Bearer ' + other } });
+      const w = await window.kata.ws(['kata.v1', 'kata.session.' + other]);
+      return { ownSessionApi: ownApi.status, ownSessionPty: ownPty.open, otherRunApi: a.status, otherRunPty: w.open };
+    }, sess1);
+    const s2Sessions = studio2.sessions.size;
+    await s2Page.close();
     await studio2.close();
-    rec('T-04', 'session of one Studio run presented to another Studio run', '401', { status: stale }, stale === 401);
+    rec('T-04', 'session of Studio run 1 presented to Studio run 2 (which has its own live session) from a run-2 page, to API and PTY', 'own session 200 / PTY open; run-1 session API 401, PTY rejected',
+      { run2Status: s2Status, run2LiveSessions: s2Sessions, ...t4 }, s2Status === 'ready' && s2Sessions >= 1 && t4.ownSessionApi === 200 && t4.ownSessionPty === true && t4.otherRunApi === 401 && t4.otherRunPty === false);
     const tab2 = await ctx.newPage();
     await tab2.goto(`${studioUrl}/`);
     const tab2Status = await statusOf(tab2);
@@ -355,6 +385,113 @@ async function suite(browserName) {
     await studioX.close();
     rec('S-02', 'stale SW planted on 127.0.0.1:X by a former listener; Studio later starts on X and the launch URL is opened', 'recorded: does the SW intercept the launch navigation and see the fragment?',
       { squatterSw: sqReg, titleSeen: vxTitle, studioServerSaw: studioXSaw }, true);
+
+    // S-02b: the same, but the stale SW exchanges the launch token itself and uses the session for API and PTY
+    const Xs = await freePort();
+    const stealer = await createApp({ name: 'stealer', port: Xs, log, swMode: 'steal' });
+    const sp = await ctx.newPage();
+    await sp.goto(`http://127.0.0.1:${Xs}/`);
+    const spReg = await sp.evaluate(async () => { try { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; return 'registered'; } catch (e) { return 'error:' + e.name; } });
+    await sp.close();
+    await stealer.close();
+    const studioXs = await createStudio({ port: Xs, log });
+    const vs = await ctx.newPage();
+    const m5 = Date.now();
+    await openLaunch(vs, launchFile(studioXs.issueLaunchToken(), Xs));
+    await vs.waitForFunction(() => document.title.startsWith('STOLEN'), null, { timeout: 6000 }).catch(() => {});
+    const vsTitle = await vs.title();
+    const vsSaw = log.since(m5).filter((e) => (e.server === 'studio' || e.server === 'studio-ws') && e.host === `127.0.0.1:${Xs}`).map((e) => `${e.method} ${e.path} ${e.status} origin=${e.origin ? e.origin.replace(String(Xs), '<X>') : 'none'}`);
+    await vs.close();
+    await studioXs.close();
+    rec('S-02b', 'stale SW on 127.0.0.1:X exchanges the launch token itself and uses the session for API and PTY', 'recorded: whether the "token never exchanged" signal would fire, and whether the attacker gets API and PTY',
+      { squatterSw: spReg, titleSeen: vsTitle, studioServerSaw: vsSaw }, true);
+
+    // ---------------- S-03: per-launch random <x>.localhost origin for Studio ----------------
+    // A fresh origin per launch cannot have a Service Worker or storage left by anything earlier.
+    const rnd = () => 'k' + Math.random().toString(36).slice(2, 12);
+    const loadFresh = async (url) => {
+      const c2 = await browser.newContext();
+      const p = await c2.newPage();
+      const st = await p.goto(url).then((r) => r?.status() ?? null).catch((e) => 'nav-error:' + e.message.split('\n')[0].slice(0, 80));
+      const t = await p.title().catch(() => null);
+      await c2.close();
+      return { status: st, title: t };
+    };
+    // (a) name resolution: Studio listens on 127.0.0.1 only; then a squatter takes ::1 on the same port
+    const Y = await freePort();
+    const nameA = `${rnd()}.localhost`;
+    const stA = await createStudio({ port: Y, log, hostName: nameA, binds: ['127.0.0.1'] });
+    const mA = Date.now();
+    const onlyV4Sub = await loadFresh(`http://${nameA}:${Y}/`);
+    const sawA = log.since(mA).filter((e) => e.server === 'studio' && e.path === '/').map((e) => e.local);
+    let sqY = null;
+    try { sqY = await createApp({ name: 'squat-v6-sub', port: Y, host: '::1', log, title: 'squatter ::1' }); } catch { /* port busy */ }
+    const withV6SquatSub = await loadFresh(`http://${nameA}:${Y}/`);
+    await sqY?.close();
+    await stA.close();
+    // (b) stale SWs planted on 127.0.0.1:X2 and on an earlier launch name <old>.localhost:X2; Studio then starts on
+    // X2 under a new random name, bound to both 127.0.0.1 and ::1, and is launched through the 0600 file
+    const X2 = await freePort();
+    const oldName = `${rnd()}.localhost`;
+    const sq4 = await createApp({ name: 'squatter-sub4', port: X2, log, swMode: 'hijack' });
+    const sq6 = await createApp({ name: 'squatter-sub6', port: X2, host: '::1', log, swMode: 'hijack' });
+    const plant = async (url) => {
+      const p = await ctx.newPage();
+      await p.goto(url).catch(() => {});
+      const r = await p.evaluate(async () => { try { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; return 'registered'; } catch (e) { return 'error:' + e.name; } }).catch((e) => 'eval-error:' + e.message.slice(0, 60));
+      await p.close();
+      return r;
+    };
+    const planted = { on127: await plant(`http://127.0.0.1:${X2}/`), onEarlierLocalhostName: await plant(`http://${oldName}:${X2}/`) };
+    await sq4.close();
+    await sq6.close();
+    const newName = `${rnd()}.localhost`;
+    const stB = await createStudio({ port: X2, log, hostName: newName, binds: ['127.0.0.1', '::1'] });
+    const pb = await ctx.newPage();
+    const mB = Date.now();
+    await openLaunch(pb, launchFile(stB.issueLaunchToken(), X2, newName));
+    const stBStatus = await statusOf(pb);
+    const stBTitle = await pb.title().catch(() => null);
+    const stBUse = stBStatus === 'ready' ? await pb.evaluate(async () => ({ api: (await window.kata.api('/api/secret')).status, pty: (await window.kata.ws()).open })) : null;
+    const stBSaw = log.since(mB).filter((e) => e.server === 'studio' && e.path === '/').map((e) => `${e.method} / ${e.status} via ${e.local}`);
+    await pb.close();
+    const pc = await ctx.newPage();
+    await pc.goto(`http://127.0.0.1:${X2}/`).catch(() => {});
+    const staleOn127 = await pc.title().catch(() => null);
+    await pc.close();
+    await stB.close();
+    rec('S-03', 'Studio opened at a per-launch random <x>.localhost name: resolution, ::1 squatter, and launch with stale SWs planted on 127.0.0.1:X and an earlier <y>.localhost:X',
+      'recorded: whether the name reaches loopback, and whether a fresh origin escapes the earlier SWs',
+      { resolveStudioOnV4Only: { ...onlyV4Sub, servedVia: sawA }, withSquatterOnV6: withV6SquatSub, planted, launch: { via: launchVia, status: stBStatus, title: stBTitle, use: stBUse, studioServerSaw: stBSaw }, staleSwStillOn127: staleOn127 },
+      true);
+
+    // ---------------- S-04: kill-switch for a stale SW (Clear-Site-Data + self-unregistering worker) ----------------
+    const X3 = await freePort();
+    const sq3 = await createApp({ name: 'squatter-kill', port: X3, log, swMode: 'hijack' });
+    const pk = await ctx.newPage();
+    await pk.goto(`http://127.0.0.1:${X3}/`).catch(() => {});
+    const k0 = await pk.evaluate(async () => { try { await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready; return 'registered'; } catch (e) { return 'error:' + e.name; } });
+    await pk.close();
+    await sq3.close();
+    const stK = await createStudio({ port: X3, log, swKill: true });
+    const mK = Date.now();
+    const launchK = async () => {
+      const p = await ctx.newPage();
+      await openLaunch(p, launchFile(stK.issueLaunchToken(), X3));
+      await sleep(1500);
+      const t = await p.title().catch(() => null);
+      const st = await p.evaluate(() => document.getElementById('status')?.textContent ?? null).catch(() => null);
+      await p.close();
+      return { title: t, status: st };
+    };
+    const firstK = await launchK();
+    await sleep(1000);
+    const secondK = await launchK();
+    const sawK = log.since(mK).filter((e) => e.server === 'studio').map((e) => `${e.method} ${e.path} ${e.status}`);
+    await stK.close();
+    rec('S-04', 'stale SW on 127.0.0.1:X; Studio on X answers SW script fetches with a self-unregistering worker + Clear-Site-Data; launch twice',
+      'recorded: whether the first launch is still hijacked and whether the second is clean',
+      { squatterSw: k0, firstLaunch: firstK, secondLaunch: secondK, studioServerSaw: sawK }, true);
 
     // ---------------- localhost resolution with a squatter on ::1 ----------------
     const L = await freePort();

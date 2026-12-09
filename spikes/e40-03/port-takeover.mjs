@@ -118,6 +118,9 @@ const results = {
     await pyPair('PT-09 127.0.0.1 then python 0.0.0.0 (no SO_REUSEADDR)', '127.0.0.1', '0.0.0.0', false),
     await pyPair('PT-10 127.0.0.1 then python 0.0.0.0 (SO_REUSEADDR)', '127.0.0.1', '0.0.0.0', true),
     await pyPair('PT-11 127.0.0.1 then python ::1 (no SO_REUSEADDR)', '127.0.0.1', '::1', false),
+    // S-03 binds Studio to both 127.0.0.1 and ::1: can another process take ::1 after an explicit ::1 bind?
+    await pair('PT-12 ::1 then ::1', { host: '::1' }, { host: '::1' }),
+    await pair('PT-13 ::1 then :: (dual stack)', { host: '::1' }, { host: '::' }),
     await previewTakeover(),
     await studioFailClosed(),
   ],

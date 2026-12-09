@@ -34,7 +34,7 @@ FIND npm @cloudflare/sandbox 1.0.3。境界はコンテナ（microVM）単位の
 
 # ADR-003 | PTY・IDE・Previewの中継と認証方式
 STATUS accepted
-DEC 2026-12-09、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではCを採用する。gatewayを置かず、Studioのローカルサーバ（127.0.0.1）がPTYだけをWebSocketで中継する。WebSocketはHostとOriginの一致を必須にし、セッションはSec-WebSocket-Protocol（kata.v1とkata.session.<session>）で渡す（ブラウザのWebSocket APIは任意のヘッダを付けられず、URLに載せると履歴・ログに残るため）。IDE（code-server）は置かない（利用者自身のエディタ。docs/planning/fallback-analysis.md）。Previewは中継せず、localhostのdevサーバをsandbox付きiframe（allow-top-navigationなし）または別タブで直接開く。A・Bはホスト提供（gateway・code-server・別site iframe）専用のため対象外（deferred）とし、ADR-001を改めて決定してホスト提供を再開する場合に再検討する。理由: E40-03の実測で、この方式のPTY接続は正規のStudioページからは成立し、他サイト・Previewからは漏れたセッションを持っていてもOrigin検査で拒否され、使用済み・期限切れ・種別違い（起動トークンをセッションとして提示）・別の起動回のセッションはすべて拒否された（4ブラウザ）。Previewのiframeはsandboxを付けた場合にだけtopの遷移が止まった（付けない場合、ユーザー操作の扱いで遷移した）
+DEC 2026-12-09、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではCを採用する。gatewayを置かず、Studioのローカルサーバ（127.0.0.1）がPTYだけをWebSocketで中継する。WebSocketはHostとOriginの一致を必須にし、セッションはSec-WebSocket-Protocol（kata.v1とkata.session.<session>）で渡す（ブラウザのWebSocket APIは任意のヘッダを付けられず、URLに載せると履歴・ログに残るため）。IDE（code-server）は置かない（利用者自身のエディタ。docs/planning/fallback-analysis.md）。Previewは中継せず、localhostのdevサーバをsandbox付きiframe（allow-top-navigationなし）または別タブで直接開く。A・Bはホスト提供（gateway・code-server・別site iframe）専用のため対象外（deferred）とし、ADR-001を改めて決定してホスト提供を再開する場合に再検討する。理由: E40-03の実測（Chromium 159・Chrome 158・Playwright Firefox 159・WebKit 27.2）で、この方式のPTY接続は正規のStudioページからは成立し、他サイト・Previewからは漏れたセッションを持っていてもOrigin検査で拒否された。ブラウザ内のStudio originのページから、使用済みの起動トークン、期限切れの起動トークン、種別違い（未使用の起動トークンをセッションとして提示）、別の起動回のセッション（自分の有効なセッションを持つ2つ目のStudioに提示）をPTYとAPIへ提示すると、4ブラウザすべてで拒否された。測ったのはPTYとAPIで、IDE（ローカル版に無い）とPreview（中継しない）への接続は対象外。ただし、Studioのoriginに以前のコードが残したService Workerがあると、起動トークンを横取りされてPTYを使われる（ADR-036の条件(3)で防ぐ）。Previewのiframeはsandboxを付けた場合にだけtopの遷移が止まった（付けない場合、ユーザー操作の扱いで遷移した）
 CTX PTY・IDE・Previewを管理プレーンのgateway経由で認証付きに中継する方式。code-serverのCookie認証は別site iframeで使えない。
 OPT A: gatewayが認証を全面的に担い、code-serverは --auth none（ホスト提供専用）
 OPT B: code-server内蔵認証を併用（ホスト提供専用）
@@ -49,6 +49,7 @@ REQ SB-05, ED-01, PR-01
 REL ADR-036
 FIND PTY中継はWebSocket Hibernationを使えずDOが常駐する
 FIND E40-03（2026-12-09）: Sec-WebSocket-Protocolでセッションを渡す方式はChromium 159・Chrome 158・Playwright Firefox・WebKitで成立し、サーバが応答で選んだkata.v1だけがブラウザへ返る
+FIND E40-03: 使用済み・期限切れ・種別違いの起動トークンと、別の起動回のセッションは、ブラウザ内からPTY・APIへ提示して4ブラウザで拒否された（T-01〜T-04）。同じoriginに残ったService Workerは起動トークンを自分で交換し、APIとPTYを使えた（S-02b）
 
 # ADR-004 | ソース永続化と秘密除外
 CTX snapshotに秘密を含めず、本人のみが復元・exportできる保存方式。
@@ -437,16 +438,17 @@ REQ SEC-03
 
 # ADR-036 | originと接続権限
 STATUS accepted
-DEC 2026-12-09、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではCを採用する。Studioは常に http://127.0.0.1:<port> で開き、Cookieを使わない（起動トークンはURLのfragmentで一度だけ渡し、Studio originのsessionStorageに置いたセッションをAuthorizationヘッダ・WebSocketのSec-WebSocket-Protocolで送る）。全経路でHostを 127.0.0.1:<port> に限定し、状態を変える要求とWebSocketはOriginの一致を必須にし、CSP frame-ancestors 'none'・X-Frame-Options DENY・Cross-Origin-Opener-Policy same-originを付ける。Previewは http://localhost:<別port> とし、Studio内に置く場合はsandbox（allow-top-navigationなし）のiframeにする。A・B（別registrable domain、Partitioned Cookie、gatewayの接続チケット）はホスト提供専用のため対象外（deferred）とし、ADR-001を改めて決定してホスト提供を再開する場合に再検討する。理由: E40-03の実測（Chromium 159.0.8154.6、Chrome 158.0.8127.108、Playwright Firefox・WebKit。docs/spikes/E40-03.md）で、ポートが違ってもCookieは共有される（RFC 6265 §8.5）一方、Cookieを使わずヘッダで送るセッション、Host・Origin検査、frame-ancestors、COOPにより、Preview・他サイトからのAPI・WebSocket・埋め込み・DNS rebindingが4ブラウザすべてで拒否された。条件（後続Issueで実装する）: (1) Studioは127.0.0.1を明示してbindし、bindに失敗したら起動URLを開かずに終了する。(2) Previewのポートは127.0.0.1と::1の両方を、正規のdevサーバ（またはStudioの中継）が確保する（片方だけだと他のプロセスがもう一方を取り、ブラウザのlocalhostがそちらへつながる）。(3) Studioのポートは起動ごとに予約範囲から選び、devサーバ・Previewに割り当てない（同じoriginに残ったService Workerは起動URLのfragmentを読めるため）
+DEC 2026-12-09、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではCを採用する。Studioはloopbackだけで待ち受け、Cookieを使わない（起動トークンはURLのfragmentで一度だけ渡し、Studio originのsessionStorageに置いたセッションをAuthorizationヘッダ・WebSocketのSec-WebSocket-Protocolで送る）。Studioを開く名前は、E40-03で実測した http://127.0.0.1:<port> から、条件(3)により起動ごとの http://k<乱数>.localhost:<port> へ移す。全経路でHostをその名前:<port>に限定し、状態を変える要求とWebSocketはOriginの一致を必須にし、CSP frame-ancestors 'none'・X-Frame-Options DENY・Cross-Origin-Opener-Policy same-originを付ける。Previewは http://localhost:<別port> とし、Studio内に置く場合はsandbox（allow-top-navigationなし）のiframeにする。A・B（別registrable domain、Partitioned Cookie、gatewayの接続チケット）はホスト提供専用のため対象外（deferred）とし、ADR-001を改めて決定してホスト提供を再開する場合に再検討する。理由: E40-03の実測（Chromium 159.0.8154.6、Chrome 158.0.8127.108、Playwright Firefox・WebKit。docs/spikes/E40-03.md）で、ポートが違ってもCookieは共有される（RFC 6265 §8.5）一方、Cookieを使わずヘッダで送るセッション、Host・Origin検査、frame-ancestors、COOPにより、Preview・他サイトからのAPI・WebSocket・埋め込みは4ブラウザすべてで拒否され、DNS rebindingはChromium・Chrome・Firefoxで拒否された（WebKitはホスト名の解決を差し替えられず未実施）。一方、同じoriginに残ったService Workerは起動URLへの遷移を横取りし、起動トークンを自分で交換してAPIとPTYを使えた（4ブラウザ）。SWを残すのに要るのは、そのoriginでスクリプトを実行でき、同一originに中身を決められるJavaScriptのURLがあることで、利用者の権限でコードを実行できる攻撃者に限らない（利用者がStudioの外で同じポートに立てたサーバの第三者スクリプト、127.0.0.1で開いたPreviewの生成アプリ等）。ポート範囲の予約はOSが強制しないため、これだけでは防げない。条件（後続Issueで実装する）: (1) Studioはloopbackのアドレスを明示してbindし、bindに失敗したら起動URLを開かずに終了する。(2) Previewのポートは127.0.0.1と::1の両方を、正規のdevサーバ（またはStudioの中継）が確保する（片方だけだと他のプロセスがもう一方を取り、ブラウザのlocalhostがそちらへつながる）。Previewを127.0.0.1で開かない。(3) 起動URLのoriginに以前のコードが残したService Workerが無いことを保証する。採る方式は、起動ごとに新しいorigin http://k<乱数>.localhost:<port> を使い、127.0.0.1と::1の両方を明示bindし（どちらかが失敗したら終了）、Hostはその名前だけを許すこと（E40-03 S-03で4ブラウザとも古いSWの影響を受けずに起動できた）。この方式ではStudioがPreview localhost:Pと同じsiteになる見込みのため、E19-01はこの方式で負例を4ブラウザで再実行し、拒否されない負例があれば採らない。採れない場合は http://127.0.0.1:<port> のまま、ポートを一時ポート範囲から毎回選び、SWのスクリプト取得に削除用のSWとClear-Site-Dataを返す（2回目以降にしか効かず、Firefoxでは効かなかった）。1回目の横取りが残るため、その場合はこの決定を改めて利用者の承認を得る。「起動トークンが交換されない場合の警告」は、SWが自分で交換するため対策に数えない
 CTX Studio・Preview・IDEの別site分離、Cookie、接続チケット。
 OPT A: 3つの別registrable domain、Partitioned Cookie、一回使用チケット（ホスト提供専用）
 OPT B: 同一siteのサブドメイン分離（ホスト提供専用）
-OPT C: ローカル: Studio＝http://127.0.0.1:<port>（Cookieなし、一回使用の起動トークン→sessionStorage＋ヘッダ、Host／Origin検査、frame-ancestors 'none'、COOP）、Preview＝http://localhost:<別port>（sandbox付きiframeまたは別タブ）
+OPT C: ローカル: Studio＝http://127.0.0.1:<port>、条件(3)により起動ごとの http://k<乱数>.localhost:<port>（Cookieなし、一回使用の起動トークン→sessionStorage＋ヘッダ、Host／Origin検査、frame-ancestors 'none'、COOP）、Preview＝http://localhost:<別port>（sandbox付きiframeまたは別タブ）
 CRIT 管理CookieがPreview／IDEへ送られないこと、第三者Cookie制限下での成立
 CRIT ローカル: Preview・他サイトのページからStudioのAPI・PTY・保存データを使えないこと（ブラウザの挙動差に依らない）
 REC C（ローカル実行版）。Aはホスト提供を再開する場合の候補として残す。
 RISK ブラウザごとの挙動差、ドメイン費用（ホスト提供の場合）
-RISK ローカル: 同じoriginに残ったService Worker・保存データ（127.0.0.1:<port>・localhost:<port>）は、後から同じポートで動く別のサーバのページも制御する
+RISK ローカル: 同じoriginに残ったService Worker・保存データ（127.0.0.1:<port>・localhost:<port>）は、後から同じポートで動く別のサーバのページも制御する。Studioのoriginに残ると起動トークンとPTYを奪われる（条件(3)を満たすまで残る）
+RISK ローカル: 起動ごとの k<乱数>.localhost はPreview localhost:Pと同じsiteになる見込みで、この方式での負例は未実施（E19-01で再実行）
 RISK ローカル: Previewのポート横取り（正規のdevサーバ停止後の再bind、::1／127.0.0.1の片側の先取り）はブラウザ側では防げない
 VER E40-03、E19-01、E19-04
 OWN E40-03, E05-G05
@@ -455,7 +457,9 @@ HUM ドメイン取得（ホスト提供を再開する場合のみ）
 FIND 2階層ワイルドカードは有料証明書が必要
 FIND E40-03（2026-12-09）: localhost:Pで設定したCookieはlocalhost:Qへ送られ、127.0.0.1:Pへは送られない。127.0.0.1:Sに置いたSameSite=StrictのCookieは127.0.0.1の別ポートのdevサーバへ送られた（4ブラウザ）
 FIND E40-03: Previewからのcredentials付きfetch・単純POST・preflight付きPOST、他サイトのフォームPOST・WebSocket（漏れたセッション付きを含む）はOrigin検査で403、DNS rebinding（Chromium・Chrome・Firefox）はHost検査で421、他サイトのiframe埋め込みはframe-ancestors／XFOで表示されない。Origin検査を外すとWebSocketは他サイトから開けた（ブラウザは止めない）
-FIND E40-03: 4ブラウザとも、Service Workerの登録はoriginごと（ポート・ホスト名で分離）だが、同じoriginに別のサーバが来ても残り、/sw.jsが404でも登録は消えない。残ったService Workerは起動URLへの遷移を横取りし、fragment（起動トークン）を読めた
+FIND E40-03: 4ブラウザとも、Service Workerの登録はoriginごと（ポート・ホスト名で分離）だが、同じoriginに別のサーバが来ても残り、/sw.jsが404でも登録は消えない。残ったService Workerは起動URLへの遷移を横取りし、fragment（起動トークン）を読めた。さらに自分で /api/session に交換し（Originは同一originなので通る）、APIとPTYを使えた（S-02b）
+FIND E40-03: 起動ごとの http://k<乱数>.localhost:<port> は4ブラウザともloopbackに解決され、127.0.0.1:Xと以前の名前に残したSWの影響を受けずに起動できた。127.0.0.1だけで待ち受けると、Chromium・Chrome・WebKitは同じポートの::1の別プロセスへつながった（Firefoxは127.0.0.1へ）。::1を明示bindすると他のプロセスは同じ::1:portを取れない（S-03、PT-12、PT-13）
+FIND E40-03: SWのスクリプト取得に削除用のSWとClear-Site-Dataを返しても、1回目の起動は横取りされた。Chromium・Chrome・WebKitは2回目から正規のStudioを表示し、Firefoxは2回目も横取りされた（S-04）
 FIND E40-03: Chromium・Chrome・WebKitはlocalhostを::1優先で、Firefoxは127.0.0.1優先で接続した。Node.jsのlisten('localhost')はこのmacOSで::1だけにbindした
 
 # ADR-037 | module保存manifest

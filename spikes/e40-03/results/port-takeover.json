@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T08:28:35.732Z",
+  "generatedAt": "2026-12-09T08:43:20.132Z",
   "node": "v26.13.1",
   "platform": "Darwin 25.5.0 arm64",
   "lanAddressPresent": true,
@@ -25,7 +25,7 @@
         "localhost": "studio",
         "<LAN IPv4>": "error:ECONNREFUSED"
       },
-      "lsofListeners": "127.0.0.1:53705"
+      "lsofListeners": "127.0.0.1:54660"
     },
     {
       "id": "PT-02 127.0.0.1 then 127.0.0.1 reusePort",
@@ -49,7 +49,7 @@
         "localhost": "studio",
         "<LAN IPv4>": "error:ECONNREFUSED"
       },
-      "lsofListeners": "127.0.0.1:53711"
+      "lsofListeners": "127.0.0.1:54666"
     },
     {
       "id": "PT-03 127.0.0.1 then 0.0.0.0",
@@ -71,7 +71,7 @@
         "localhost": "studio",
         "<LAN IPv4>": "other"
       },
-      "lsofListeners": "127.0.0.1:53717 *:53717"
+      "lsofListeners": "127.0.0.1:54672 *:54672"
     },
     {
       "id": "PT-04 0.0.0.0 then 127.0.0.1",
@@ -93,7 +93,7 @@
         "localhost": "other",
         "<LAN IPv4>": "studio"
       },
-      "lsofListeners": "*:53723 127.0.0.1:53723"
+      "lsofListeners": "*:54678 127.0.0.1:54678"
     },
     {
       "id": "PT-05 127.0.0.1 then ::1",
@@ -115,7 +115,7 @@
         "localhost": "other",
         "<LAN IPv4>": "error:ECONNREFUSED"
       },
-      "lsofListeners": "127.0.0.1:53729 [::1]:53729"
+      "lsofListeners": "127.0.0.1:54684 [::1]:54684"
     },
     {
       "id": "PT-06 127.0.0.1 then :: (dual stack)",
@@ -137,7 +137,7 @@
         "localhost": "other",
         "<LAN IPv4>": "other"
       },
-      "lsofListeners": "127.0.0.1:53734 *:53734"
+      "lsofListeners": "127.0.0.1:54689 *:54689"
     },
     {
       "id": "PT-07 :: (dual stack) then 127.0.0.1",
@@ -159,7 +159,7 @@
         "localhost": "studio",
         "<LAN IPv4>": "studio"
       },
-      "lsofListeners": "*:53739 127.0.0.1:53739"
+      "lsofListeners": "*:54695 127.0.0.1:54695"
     },
     {
       "id": "PT-08 localhost then 127.0.0.1",
@@ -181,7 +181,7 @@
         "localhost": "studio",
         "<LAN IPv4>": "error:ECONNREFUSED"
       },
-      "lsofListeners": "[::1]:53744 127.0.0.1:53744"
+      "lsofListeners": "[::1]:54700 127.0.0.1:54700"
     },
     {
       "id": "PT-09 127.0.0.1 then python 0.0.0.0 (no SO_REUSEADDR)",
@@ -242,9 +242,54 @@
       "answers": {
         "127.0.0.1": "studio",
         "::1": "error:timeout",
-        "localhost": "error:ECONNRESET",
+        "localhost": "error:timeout",
         "<LAN IPv4>": "error:ECONNREFUSED"
       }
+    },
+    {
+      "id": "PT-12 ::1 then ::1",
+      "first": {
+        "host": "::1"
+      },
+      "second": {
+        "host": "::1"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": false,
+        "code": "EADDRINUSE"
+      },
+      "answers": {
+        "127.0.0.1": "error:ECONNREFUSED",
+        "::1": "studio",
+        "localhost": "studio",
+        "<LAN IPv4>": "error:ECONNREFUSED"
+      },
+      "lsofListeners": "[::1]:54724"
+    },
+    {
+      "id": "PT-13 ::1 then :: (dual stack)",
+      "first": {
+        "host": "::1"
+      },
+      "second": {
+        "host": "::"
+      },
+      "firstListen": {
+        "ok": true
+      },
+      "secondListen": {
+        "ok": true
+      },
+      "answers": {
+        "127.0.0.1": "other",
+        "::1": "studio",
+        "localhost": "studio",
+        "<LAN IPv4>": "other"
+      },
+      "lsofListeners": "[::1]:54730 *:54730"
     },
     {
       "id": "PT-preview-takeover",
@@ -252,7 +297,7 @@
       "rebindAfterClose": {
         "ok": true
       },
-      "rebindMs": 0.1,
+      "rebindMs": 0,
       "after": "other-process"
     },
     {

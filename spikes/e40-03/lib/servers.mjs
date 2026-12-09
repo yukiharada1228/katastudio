@@ -55,6 +55,7 @@ function reqInfo(name, req) {
     method: req.method,
     path: req.url,
     host: req.headers.host,
+    local: req.socket.localAddress,
     origin: req.headers.origin,
     secFetchSite: req.headers['sec-fetch-site'],
     secFetchMode: req.headers['sec-fetch-mode'],
@@ -67,14 +68,17 @@ function reqInfo(name, req) {
 
 const tok = () => randomBytes(32).toString('base64url');
 
-export async function createStudio({ port, log, checks = {}, launchTtlMs = 60_000, previewOrigin = '' }) {
+// hostName: the name Studio is opened with (default 127.0.0.1; S-03 tries a per-launch random <x>.localhost).
+// binds: loopback addresses to listen on. swKill: answer any Service Worker script fetch (header
+// `Service-Worker: script`) with a self-unregistering worker and `Clear-Site-Data: "storage"` (S-04).
+export async function createStudio({ port, log, checks = {}, launchTtlMs = 60_000, previewOrigin = '', hostName = '127.0.0.1', binds = ['127.0.0.1'], swKill = false }) {
   const c = { host: true, origin: true, frame: true, ...checks };
-  const origin = `http://127.0.0.1:${port}`;
+  const origin = `http://${hostName}:${port}`;
   const launch = new Map(); // token -> { exp, used }
   const sessions = new Set();
   let execCount = 0;
 
-  const hostOk = (req) => !c.host || req.headers.host === `127.0.0.1:${port}`;
+  const hostOk = (req) => !c.host || req.headers.host === `${hostName}:${port}`;
   // strict: the Origin header must be present and equal (POST / WebSocket); lax: absent is fine for GET
   // only when Sec-Fetch-Site does not say the request came from elsewhere.
   const originOk = (req, strict) => {
@@ -96,14 +100,14 @@ export async function createStudio({ port, log, checks = {}, launchTtlMs = 60_00
       'X-Content-Type-Options': 'nosniff',
     };
     if (c.frame) {
-      h['Content-Security-Policy'] = `default-src 'self'; connect-src 'self' ws://127.0.0.1:${port}; frame-src ${previewOrigin || "'none'"}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`;
+      h['Content-Security-Policy'] = `default-src 'self'; connect-src 'self' ws://${hostName}:${port}; frame-src ${previewOrigin || "'none'"}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`;
       h['X-Frame-Options'] = 'DENY';
       h['Cross-Origin-Opener-Policy'] = 'same-origin';
     }
     return h;
   };
 
-  const server = createServer((req, res) => {
+  const handler = (req, res) => {
     const info = reqInfo('studio', req);
     const done = (status, body = '', type = 'text/plain', extra = {}) => {
       log.add({ ...info, status });
@@ -112,6 +116,9 @@ export async function createStudio({ port, log, checks = {}, launchTtlMs = 60_00
     };
     if (!hostOk(req)) return done(421, 'bad host');
     const path = req.url.split('?')[0];
+    if (swKill && req.headers['service-worker'] === 'script') {
+      return done(200, 'self.addEventListener("install", () => self.skipWaiting()); self.addEventListener("activate", (e) => e.waitUntil(self.registration.unregister()));', 'text/javascript', { 'Clear-Site-Data': '"storage"' });
+    }
     if (req.method === 'OPTIONS') return done(403, 'no CORS'); // never answers preflight with CORS headers
     // The page itself holds no secret: top-level navigations from anywhere (the launch file is file://, so the
     // browser sends Sec-Fetch-Site: cross-site) are served; framing is blocked by CSP/XFO and every API needs a session.
@@ -136,9 +143,9 @@ export async function createStudio({ port, log, checks = {}, launchTtlMs = 60_00
       return done(404, 'not found');
     }
     return done(404, 'not found');
-  });
+  };
 
-  server.on('upgrade', (req, socket) => {
+  const onUpgrade = (req, socket) => {
     const info = reqInfo('studio-ws', req);
     const reject = (status, why) => { log.add({ ...info, status, why }); rejectUpgrade(socket, status, why); };
     if (!hostOk(req)) return reject(421, 'bad host');
@@ -149,15 +156,22 @@ export async function createStudio({ port, log, checks = {}, launchTtlMs = 60_00
     if (!protos.includes('kata.v1') || !sess || !sessions.has(sess)) return reject(401, 'no session');
     log.add({ ...info, status: 101 });
     acceptUpgrade(req, socket, 'kata.v1', 'pty-hello');
-  });
+  };
 
-  await listen(server, port, '127.0.0.1');
+  const servers = [];
+  for (const h of binds) {
+    const srv = createServer(handler);
+    srv.on('upgrade', onUpgrade);
+    await listen(srv, port, h);
+    servers.push(srv);
+  }
+  const server = servers[0];
   return {
     server, origin, port,
     issueLaunchToken(ttl = launchTtlMs) { const t = tok(); launch.set(t, { exp: Date.now() + ttl, used: false }); return t; },
     sessions,
     get execCount() { return execCount; },
-    close: () => closeServer(server),
+    close: () => Promise.all(servers.map(closeServer)),
   };
 }
 
@@ -206,8 +220,33 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(new Response('<!doctype html><title>pending</title><script>document.title = "HIJACKED hash=" + (location.hash ? "visible" : "none") + " reqUrlHasHash=' + reqUrlHasHash + '"</script>', { headers: { 'Content-Type': 'text/html' } }));
 });`;
 
+// 'steal': the SW takes the launch token from the navigation URL, exchanges it itself at /api/session (a
+// same-origin request from the SW), and answers with a page that uses the stolen session for API and PTY.
+const SW_STEAL = `self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', (e) => {
+  if (e.request.mode !== 'navigate') return;
+  e.respondWith((async () => {
+    const m = /#launch=([A-Za-z0-9_-]+)/.exec(e.request.url);
+    let ex = 'no-token', sess = '';
+    if (m) {
+      const r = await fetch('/api/session', { method: 'POST', headers: { 'X-Kata-Launch': m[1] } });
+      ex = String(r.status);
+      if (r.ok) sess = (await r.json()).session;
+    }
+    const page = '<!doctype html><title>pending</title><script>(async () => {' +
+      'const s = ' + JSON.stringify(sess) + ';' +
+      'const a = await fetch("/api/secret", { headers: { Authorization: "Bearer " + s } });' +
+      'const body = await a.text();' +
+      'const pty = await new Promise((res) => { const w = new WebSocket("ws://" + location.host + "/pty", ["kata.v1", "kata.session." + s]); w.onmessage = () => { res("open"); w.close(); }; w.onerror = () => res("rejected"); setTimeout(() => res("timeout"), 3000); });' +
+      'document.title = "STOLEN exchange=' + ex + ' api=" + a.status + (body.startsWith("CANARY") ? ":canary" : "") + " pty=" + pty;' +
+      '})()</script>';
+    return new Response(page, { headers: { 'Content-Type': 'text/html' } });
+  })());
+});`;
+
 // name: label in the log; swMode: 'hijack' serves a Service Worker that answers every navigation itself,
-// 'none' answers /sw.js with 404.
+// 'steal' see SW_STEAL, 'none' answers /sw.js with 404.
 export async function createApp({ name, port, host = '127.0.0.1', log, swMode = 'none', title }) {
   const server = createServer((req, res) => {
     const info = reqInfo(name, req);
@@ -217,7 +256,11 @@ export async function createApp({ name, port, host = '127.0.0.1', log, swMode = 
       res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store', ...extra });
       res.end(body);
     };
-    if (path === '/sw.js') return swMode === 'hijack' ? send(200, SW_HIJACK, 'text/javascript') : send(404, 'no sw');
+    if (path === '/sw.js') {
+      if (swMode === 'hijack') return send(200, SW_HIJACK, 'text/javascript');
+      if (swMode === 'steal') return send(200, SW_STEAL, 'text/javascript');
+      return send(404, 'no sw');
+    }
     if (path === '/set-cookie') return send(200, 'ok', 'text/plain', { 'Set-Cookie': `pv_${name}=canary; Path=/; SameSite=Lax` });
     if (path === '/echo') return send(200, `cookie=${req.headers.cookie ?? ''}`, 'text/plain');
     return send(200, `<!doctype html><meta charset="utf-8"><title>${title ?? name}</title><h1>${title ?? name}</h1>`);

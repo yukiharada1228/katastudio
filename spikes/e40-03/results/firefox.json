@@ -49,19 +49,27 @@
     },
     {
       "id": "T-01",
-      "desc": "reopen a used launch URL",
-      "expected": "launch-rejected:401",
+      "desc": "reopen a used launch URL; then from that page use API/PTY (no session) and present the used token to API/PTY",
+      "expected": "launch-rejected:401; API 401, PTY rejected",
       "observed": {
-        "status": "launch-rejected:401"
+        "status": "launch-rejected:401",
+        "pageApi": 401,
+        "pagePty": false,
+        "tokenAsApi": 401,
+        "tokenAsPty": false
       },
       "pass": true
     },
     {
       "id": "T-02",
-      "desc": "expired launch token (TTL 300 ms, used after 600 ms)",
-      "expected": "launch-rejected:401",
+      "desc": "expired launch token (TTL 300 ms, used after 600 ms); then API/PTY from that page and with the expired token",
+      "expected": "launch-rejected:401; API 401, PTY rejected",
       "observed": {
-        "status": "launch-rejected:401"
+        "status": "launch-rejected:401",
+        "pageApi": 401,
+        "pagePty": false,
+        "tokenAsApi": 401,
+        "tokenAsPty": false
       },
       "pass": true
     },
@@ -77,10 +85,15 @@
     },
     {
       "id": "T-04",
-      "desc": "session of one Studio run presented to another Studio run",
-      "expected": "401",
+      "desc": "session of Studio run 1 presented to Studio run 2 (which has its own live session) from a run-2 page, to API and PTY",
+      "expected": "own session 200 / PTY open; run-1 session API 401, PTY rejected",
       "observed": {
-        "status": 401
+        "run2Status": "ready",
+        "run2LiveSessions": 1,
+        "ownSessionApi": 200,
+        "ownSessionPty": true,
+        "otherRunApi": 401,
+        "otherRunPty": false
       },
       "pass": true
     },
@@ -324,6 +337,77 @@
       "pass": true
     },
     {
+      "id": "S-02b",
+      "desc": "stale SW on 127.0.0.1:X exchanges the launch token itself and uses the session for API and PTY",
+      "expected": "recorded: whether the \"token never exchanged\" signal would fire, and whether the attacker gets API and PTY",
+      "observed": {
+        "squatterSw": "registered",
+        "titleSeen": "STOLEN exchange=200 api=200:canary pty=open",
+        "studioServerSaw": [
+          "POST /api/session 200 origin=http://127.0.0.1:<X>",
+          "GET /api/secret 200 origin=none",
+          "GET /pty 101 origin=http://127.0.0.1:<X>"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S-03",
+      "desc": "Studio opened at a per-launch random <x>.localhost name: resolution, ::1 squatter, and launch with stale SWs planted on 127.0.0.1:X and an earlier <y>.localhost:X",
+      "expected": "recorded: whether the name reaches loopback, and whether a fresh origin escapes the earlier SWs",
+      "observed": {
+        "resolveStudioOnV4Only": {
+          "status": 200,
+          "title": "Studio",
+          "servedVia": [
+            "127.0.0.1"
+          ]
+        },
+        "withSquatterOnV6": {
+          "status": 200,
+          "title": "Studio"
+        },
+        "planted": {
+          "on127": "registered",
+          "onEarlierLocalhostName": "registered"
+        },
+        "launch": {
+          "via": "file:// launch page (0600)",
+          "status": "ready",
+          "title": "Studio",
+          "use": {
+            "api": 200,
+            "pty": true
+          },
+          "studioServerSaw": [
+            "GET / 200 via 127.0.0.1"
+          ]
+        },
+        "staleSwStillOn127": "HIJACKED hash=none reqUrlHasHash=false"
+      },
+      "pass": true
+    },
+    {
+      "id": "S-04",
+      "desc": "stale SW on 127.0.0.1:X; Studio on X answers SW script fetches with a self-unregistering worker + Clear-Site-Data; launch twice",
+      "expected": "recorded: whether the first launch is still hijacked and whether the second is clean",
+      "observed": {
+        "squatterSw": "registered",
+        "firstLaunch": {
+          "title": "HIJACKED hash=visible reqUrlHasHash=true",
+          "status": null
+        },
+        "secondLaunch": {
+          "title": "HIJACKED hash=visible reqUrlHasHash=true",
+          "status": null
+        },
+        "studioServerSaw": [
+          "GET /sw.js 200"
+        ]
+      },
+      "pass": true
+    },
+    {
       "id": "P-01",
       "desc": "http://localhost:<port> when legit and other process split 127.0.0.1 / ::1 on the same port (fresh context per load)",
       "expected": "recorded: which server the browser reaches; 127.0.0.1 literal always reaches the legit one",
@@ -363,7 +447,7 @@
       "pass": true
     }
   ],
-  "generatedAt": "2026-12-09T08:29:55.470Z",
+  "generatedAt": "2026-12-09T08:46:14.238Z",
   "node": "v26.13.1",
   "platform": "Darwin 25.5.0 arm64"
 }
