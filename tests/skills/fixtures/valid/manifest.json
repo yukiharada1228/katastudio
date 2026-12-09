@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "repository": "example/skills-fixture",
+    "url": "https://github.com/example/skills-fixture",
+    "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "license": "MIT (test fixture)",
+    "licenseFile": {
+      "path": "upstream/LICENSE",
+      "sha256": "a37d60a63bba4b0b5af59b7a28ad47c478ad28a52eea16648be5fb47d439fe20",
+      "bytes": 83
+    },
+    "notice": {
+      "path": "upstream/NOTICE.md",
+      "sha256": "eacff6b422138c33f50dd4316b28c8866323461ca488c229c68e977e2809b155",
+      "bytes": 126
+    },
+    "provenance": "Test fixture for packages/skills/bin/verify.mjs (E12-03); not a real upstream copy."
+  },
+  "counts": {
+    "skills": 2,
+    "files": 3,
+    "bytes": 460
+  },
+  "skills": [
+    {
+      "skillId": "alpha-check",
+      "path": "upstream/skills/alpha-check",
+      "draft": false,
+      "files": [
+        {
+          "path": "upstream/skills/alpha-check/SKILL.md",
+          "sha256": "325e92312960cf2c8d671b187287a3422d0b9e5a5c943ee98de5cf3e123106cd",
+          "bytes": 226
+        },
+        {
+          "path": "upstream/skills/alpha-check/references/出典メモ.md",
+          "sha256": "aa34ea87ad314e3d26e640cc5cc794b48b9c4c3dc48eafea3a96a68237fbbf95",
+          "bytes": 85
+        }
+      ]
+    },
+    {
+      "skillId": "beta-minimal",
+      "path": "upstream/skills/beta-minimal",
+      "draft": false,
+      "files": [
+        {
+          "path": "upstream/skills/beta-minimal/SKILL.md",
+          "sha256": "9acacafd8667e84bf28ea22d6369cf2cdd1be443505d25997f5c12795cd2eeb2",
+          "bytes": 149
+        }
+      ]
+    }
+  ]
+}

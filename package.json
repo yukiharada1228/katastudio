@@ -22,7 +22,7 @@
     "check:plan": "python3 planning/validate-plan.py && python3 -m unittest discover -s planning/tests",
     "check": "npm run check:toolchain && npm run typecheck && npm run lint && npm test && npm run build && npm run check:naming && npm run check:license && npm run check:secrets && npm run check:skills && npm run check:plan",
     "check:toolchain": "node scripts/ci/check-toolchain.ts",
-    "check:skills": "node scripts/skills/sync-upstream.ts --check"
+    "check:skills": "node scripts/skills/sync-upstream.ts --check && node packages/skills/bin/verify.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -2,19 +2,22 @@
   "name": "@katastudio/skills",
   "version": "0.0.0",
   "private": true,
-  "description": "Agent Skills shipped with KataStudio-generated apps: the upstream engineering-video-skills (upstream/, its own LICENSE) and the manifest",
+  "description": "Agent Skills shipped with KataStudio-generated apps: the upstream engineering-video-skills (upstream/, its own LICENSE), the manifest and the verifier bin/verify.mjs",
   "license": "MIT",
   "files": [
     "manifest.json",
     "upstream/",
+    "bin/",
     "LICENSE",
     "README.md"
   ],
+  "scripts": {
+    "test": "node bin/verify.mjs"
+  },
   "kata": {
     "skipScripts": {
-      "typecheck": "data only (no TypeScript); the sync script is checked at the repository root",
-      "lint": "data only; upstream files must not be modified",
-      "test": "covered by tests/skills at the repository root and `npm run check:skills`",
+      "typecheck": "no TypeScript: bin/verify.mjs is plain JavaScript so that it runs without a build step; the sync script is checked at the repository root",
+      "lint": "bin/verify.mjs is linted by the root `eslint .`; upstream files must not be modified",
       "build": "nothing to build; files are shipped as they are"
     }
   }
