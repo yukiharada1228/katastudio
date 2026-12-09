@@ -42,3 +42,5 @@ export function listWorkspaces(root: string): Workspace[] {
   }
   return out.sort((a, b) => a.dir.localeCompare(b.dir));
 }
+
+export const at02Probe: number = 'not a number';
