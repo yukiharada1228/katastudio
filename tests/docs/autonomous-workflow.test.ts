@@ -83,14 +83,14 @@ describe('templates', () => {
     for (const s of ['内部ID', 'Acceptance Criteria の結果', 'Required Evidence', 'レビュー担当', '未検証事項・残余リスク']) expect(h, s).toContain(s);
   });
 
-  it('states which rule wins when the generated issue body still asks for human approval', () => {
-    const sec = doc.slice(doc.indexOf('### Issue本文の「人間の承認」との優先順位'), doc.indexOf('## 2.'));
+  it('states how human-approval wording and execution:human-required relate to the delegation', () => {
+    const sec = doc.slice(doc.indexOf('### Issue本文の「人間の承認」と `execution:human-required`'), doc.indexOf('## 2.'));
     expect(sec.length).toBeGreaterThan(0);
-    // The note quotes the stale rules; fail if their wording in the plan sources changes so the note is re-checked.
-    expect(read('planning/src/build.py')).toContain('type:adr・type:security・risk:critical／highのIssueは人間のレビュー承認が必須');
-    expect(read('planning/tools/plan_lib.py')).toContain('（人間の承認を得て accepted にする）');
+    // the generated issue text must point at the delegation (fails if the plan sources drift back)
+    expect(read('planning/src/build.py')).toContain('docs/planning/delegation.md の分担に従う');
+    expect(read('planning/tools/plan_lib.py')).toContain('docs/planning/delegation.md の分担に従って承認し');
     expect(read('planning/validate-plan.py')).toContain('adr/security/critical issue must require human approval');
-    for (const s of ['人間のレビュー承認が必須', '人間の承認を得て accepted にする', 'execution:human-required', '`delegation.md` を優先', '委任された判断', '所有者に残す判断']) expect(sec, s).toContain(s);
+    for (const s of ['execution:human-required', '委任された判断', '所有者に残す判断']) expect(sec, s).toContain(s);
     expect(prTemplate).toContain('autonomous-workflow.md §1');
     expect(adrTemplate).toContain('autonomous-workflow.md` §1');
   });

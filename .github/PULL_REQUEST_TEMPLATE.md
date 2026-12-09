@@ -39,7 +39,7 @@ Closes #<Issue番号>
 
 ## レビュー担当
 
-<!-- 実装者と別の担当（別エージェントまたは人間）。type:adr・type:security・risk:critical／high は docs/planning/delegation.md に従う（Issue本文の「人間のレビュー承認が必須」との優先順位は docs/development/autonomous-workflow.md §1）。 -->
+<!-- 実装者と別の担当（別エージェントまたは人間）。type:adr・type:security・risk:critical／high は docs/planning/delegation.md に従う（`execution:human-required` の読み方は docs/development/autonomous-workflow.md §1）。 -->
 
 - レビュー担当:
 - 指摘と対応（Critical/High は解消済みであること）:

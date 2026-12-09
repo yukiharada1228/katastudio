@@ -12,7 +12,7 @@
 | E01-02 (#46) | R0 | P0 | documentation | critical | para+human | done | VideoQ・engineering-video-skills・code-server・Astryx等のライセンス台帳 | — |
 | E01-03 (#57) | R0 | P0 | adr | high | para+human | done | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）の確定記録（ADR-049） | E01-02 |
 | E01-04 (#53) | R0 | P0 | adr | critical | para+human | done | Anthropicへの提供形態照会と回答に基づくホスティング条件判断（ADR-001） | E01-01 |
-| E01-05 (#47) | R0 | P0 | documentation | high | para+human | ready | 正式名称・配布識別子（bin名kata、npm scope、GitHub owner、商標）の利用可能性確認 | — |
+| E01-05 (#47) | R0 | P0 | documentation | high | para+human | done | 正式名称・配布識別子（bin名kata、npm scope、GitHub owner、商標）の利用可能性確認 | — |
 | E01-06 (#238) | R3 | P0 | documentation | high | para+human | deferred | 利用規約・プライバシーポリシー・保持期間告知・年齢確認方針の作成と承認 | E41-04 |
 | E01-07 (#48) | R0 | P0 | documentation | critical | para+human | done | Cloudflare利用条件の台帳（beta条項・第三者コード実行・abuse対応） | — |
 | E01-08 (#58) | R0 | P0 | adr | high | para+human | done | engineering-video-skillsの再配布条件とDRAFT全件既定配置の承認 | E01-02 |
@@ -39,7 +39,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E03-01 (#50) | R0 | P0 | feature | medium | excl | done | モノレポ初期化・CI・fixture基盤 | — |
-| E03-02 (#59) | R0 | P0 | documentation | low | para | ready | 自律実装ワークフロー規約・ADR運用・Issue/PRテンプレート | E03-01 |
+| E03-02 (#59) | R0 | P0 | documentation | low | para | done | 自律実装ワークフロー規約・ADR運用・Issue/PRテンプレート | E03-01 |
 | E03-03 (#117) | R1 | P0 | feature | high | excl+human | deferred | 隔離テスト用Cloudflare環境・secret管理・費用アラートの整備 | E44-03 |
 | E03-04 (#60) | R1 | P0 | feature | medium | para | ready | 依存供給網の衛生（lockfile検査・install script方針・脆弱性スキャン・SBOM） | E03-01 |
 | E03-05 (#51) | R0 | P0 | documentation | high | para+human | done | 先行する人間の準備（Cloudflare契約・検証予算上限・Google Cloud・運営者Claudeアカウントの利用条件） | — |
@@ -50,7 +50,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E04-01 (#91) | R1 | P0 | feature | medium | para | blocked | ローカルの開発環境ライフサイクルの管理ドメイン（状態機械・冪等性・Port） | E01-01, E01-07, E03-05, E03-02, E02-05 |
+| E04-01 (#91) | R1 | P0 | feature | medium | para | ready | ローカルの開発環境ライフサイクルの管理ドメイン（状態機械・冪等性・Port） | E01-01, E01-07, E03-05, E03-02, E02-05 |
 | E04-02 (#145) | R1 | P0 | feature | high | para | deferred | Workspace coordinator Durable Object（直列化・lease・fencing・alarm） | E26-01, E19-05 |
 | E04-03 (#152) | R1 | P0 | feature | medium | excl | blocked | ローカルStudio API骨格（Hono／tRPC・エラー契約・監査・idempotency） | E26-01, E44-03, E04-02 |
 | E04-04 (#97) | R1 | P0 | feature | medium | para | blocked | 管理API公開契約の先行定義（project・workspace・graph・checksのスキーマとモック） | E13-01, E04-01 |
@@ -109,7 +109,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E09-01 (#66) | R0 | P0 | documentation | high | para | blocked | VideoQ固定commitの抽出inventory（core／optional／excluded分類） | E01-02, E03-02 |
+| E09-01 (#66) | R0 | P0 | documentation | high | para | ready | VideoQ固定commitの抽出inventory（core／optional／excluded分類） | E01-02, E03-02 |
 | E09-03 (#77) | R0 | P0 | spike | high | para | blocked | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
 | E09-02 (#95) | R1 | P0 | refactor | high | excl | blocked | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
 | E09-04 (#114) | R1 | P0 | feature | medium | para | blocked | 生成アプリstarterの最小構成とnpm scripts契約 | E09-05, E10-02, E38-02 |
@@ -144,7 +144,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E12-01 (#63) | R1 | P0 | feature | medium | para | done | engineering-video-skills全件の同期スクリプトとmanifest・LICENSE同梱 | E01-08 |
 | E12-02 (#55) | R0 | P0 | spike | high | para+human | needs-decision | Skill発見件数・一覧予算・自動選択の実測Spike | E01-01 |
-| E12-03 (#69) | R1 | P0 | feature | low | para | ready | Skill集合のCI検査（ID集合一致・hash・必須参照・重複・秘密・symlink） | E12-01 |
+| E12-03 (#69) | R1 | P0 | feature | low | para | done | Skill集合のCI検査（ID集合一致・hash・必須参照・重複・秘密・symlink） | E12-01 |
 | E12-04 (#128) | R1 | P0 | feature | medium | para | blocked | Studio固有Skillの命名規約・基盤Skill群・CLAUDE.mdテンプレート | E12-02, E32-01, E09-04 |
 | E12-05 (#140) | R3 | P0 | feature | medium | para | blocked | 上流Skills更新フロー（差分検知・検証・既存プロジェクトへの承認つき更新・復元） | E12-03, E32-05, E12-04 |
 
@@ -154,7 +154,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E13-03 (#67) | R0 | P0 | spike | high | para | blocked | 解析の型エンジン選定Spike（TypeScript API・oxc・決定性）（ADR-052） | E03-02 |
+| E13-03 (#67) | R0 | P0 | spike | high | para | ready | 解析の型エンジン選定Spike（TypeScript API・oxc・決定性）（ADR-052） | E03-02 |
 | E13-01 (#79) | R1 | P0 | feature | medium | para | blocked | グラフ契約（GraphEnvelope・evidence・resolutionStatus・ID規則・Zod schema） | E13-03 |
 | E13-02 (#90) | R1 | P0 | feature | medium | para | blocked | 決定性ハーネス（revision hash・golden fixture・差分試験） | E13-01 |
 
@@ -290,7 +290,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E26-03 (#68) | R0 | P0 | spike | high | para+human | blocked | Drizzle版選定とWrangler D1 migration適合 Spike（ADR-016） | E03-02 |
+| E26-03 (#68) | R0 | P0 | spike | high | para+human | ready | Drizzle版選定とWrangler D1 migration適合 Spike（ADR-016） | E03-02 |
 | E26-04 (#80) | R0 | P0 | spike | critical | para+human | blocked | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
 | E26-05 (#81) | R0 | P0 | spike | high | para | blocked | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
 | E26-01 (#98) | R1 | P0 | feature | medium | para | blocked | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
@@ -478,9 +478,9 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E40-01 (#74) | R0 | P0 | spike | critical | para+human | blocked | ローカル実行時のClaude Code安全設定（公式sandbox・permissions）とStudioプロセスの権限 Spike | E01-01, E03-05, E03-02, E02-01 |
+| E40-01 (#74) | R0 | P0 | spike | critical | para+human | ready | ローカル実行時のClaude Code安全設定（公式sandbox・permissions）とStudioプロセスの権限 Spike | E01-01, E03-05, E03-02, E02-01 |
 | E40-02 (#75) | R0 | P0 | spike | critical | para+human | deferred | 公式認証方式の必要通信の観測とegress構成の負例 Spike | E02-01 |
-| E40-03 (#82) | R0 | P0 | spike | critical | para+human | blocked | localhostでのorigin・Cookie分離とポート横取り Spike | E01-01, E02-06, E03-05, E03-02, E02-02, E02-03 |
+| E40-03 (#82) | R0 | P0 | spike | critical | para+human | ready | localhostでのorigin・Cookie分離とポート横取り Spike | E01-01, E02-06, E03-05, E03-02, E02-02, E02-03 |
 | E40-05 (#76) | R0 | P0 | spike | high | para+human | deferred | 独立Verification Sandboxの成立性 Spike | E02-01 |
 | E40-06 (#92) | R0 | P0 | adr | critical | para+human | blocked | ローカル版の信頼境界の決定と残余リスク受容（ADR-033／ADR-034の改訂） | E01-07, E40-08, E01-04, E40-01, E40-03, E02-05, E40-09, E40-11, E40-10 |
 | E40-08 (#52) | R0 | P0 | documentation | high | para | done | 脅威モデル（STRIDE）と信頼境界図の作成（ローカル実行版） | — |
