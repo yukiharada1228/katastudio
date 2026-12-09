@@ -220,6 +220,7 @@ TF 解析プロセスのクラッシュ時にfailedとなり再起動する
 A 100ファイル規模のTypeScript fixture | 変更後の解析を20回計測する | p95が記録され、目標（2秒）を超える場合はpartial結果とcoverageが返る
 > 解析はSandbox内の常駐プロセスで行い、結果は管理側からの取得要求に応答する（push時も管理側で契約検証する）。解析中に新しいrevisionが確定した場合は実行中の解析を中断または結果を破棄する
 NOTE E13-03の結果（ADR-052、docs/spikes/E13-03.md §7）: TS6はin-processで約320〜360MiBのRSSを使い、104ファイルで約0.6〜1.0秒（大半がProgram作成）。ファイル数・時間・メモリの上限と、Programの再利用（watch）をここで設計する。合成サンプル以外（実際の生成アプリ、Windows・x64）の計測もここで行う
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: 解析プロセスを子プロセスとして起動する場合は、E06-02の許可リスト方式の環境で起動する
 
 ## E17-02 | R2 | P0 | feature | backend,analyzer | medium | par
 FROM E17-01
@@ -419,6 +420,7 @@ TE 大量ログ時の表示上限
 TF ログ取得失敗時にその旨を表示する
 
 // ===== E42 関連探索・オンボーディング =====
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: Studioが起動する子プロセスは同じユーザーの資格情報ファイルと他プロセスの環境変数を読める（A2・A3）ため、devサーバ・検査の出力に秘密が出る経路がある。表示・保存するログのredactionはこの前提で設計する
 ## E42-01 | R2 | P0 | feature | frontend,analyzer | medium | par
 T 根拠付きの画面間関連探索UI
 R AN-08, AN-09
@@ -463,3 +465,4 @@ TF 文言の翻訳欠落をCIで検出する
 A 開発画面の左ペイン | 表示を確認する | AIと対話していることが常に分かる表示があり、タブ名・機能名に「Claude」「Claude Code」が含まれない
 A 導入時の説明と初回画面 | 文言を確認する | エージェントの操作の責任は利用者にあること（台帳 G-1）、Claude Codeへの入力の扱いはAnthropicの規約と利用者の設定によること（G-3）、Studioは外部へ送信しないことが記載されている
 NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 導入手順と初回画面で次を開示する: 同じPCで動くプログラムはClaudeの資格情報ファイルを読み得ること（Studioは読まない）、プロンプトインジェクションの危険とClaude Codeの承認の仕組み、サンドボックスの推奨、Studioで作成したプロジェクトだけを開けること、プロジェクトを信頼済みの親フォルダの下に置かないこと、対応OS
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: 開示に次を加える: Hooks・MCPサーバ・statusLine・`!` シェルモード・端末・Studioが起動するdevサーバ・テスト・install scriptはサンドボックスの外で利用者の全権限で動くこと、同じユーザーのプログラムは他のプログラムの起動時の環境変数を読めること、Homebrew等で利用者が書ける場所に入れたClaude Codeのバイナリは同じユーザーのプログラムが書き換え得ること（docs/spikes/E40-01.md §11 R-1〜R-3）

@@ -410,6 +410,7 @@ TN 検査の実行と取得が成功する
 TE 同時実行要求
 TF jobのタイムアウトがunknownとして記録される
 > checks.runはworkspace単位で同時1件。Sandbox内で `kata check --json` を起動し、stdoutのJSONを契約検証して保存する。検証に失敗した出力は保存せずunknownとする
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: `kata check` のjobはE06-02の許可リスト方式の環境で起動する（Studioの環境変数・起動トークンを渡さない）
 
 ## E18-05 | R2 | P0 | feature | frontend,ux | medium | par
 D E18-04, E04-04, E42-03
@@ -430,6 +431,7 @@ A アイドル停止の直前 | 開発画面を確認する | 停止予告と、
 TN 各エラーのStoryが表示される
 TE 未知のエラーコードが汎用文言とrequestIdで表示される
 TF カタログの翻訳欠落をCIで検出する
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: Claude Codeの認証状態を資格情報を読まずに知る公式手段は `claude auth status` だが、Studioが実行するとClaude Codeを起動することになるため自動では実行しない。UIの認証案内を常設し、確認したい利用者が端末で自分で `claude auth status --text` を打つ案内にとどめる
 
 ## E42-03 | R1 | P0 | test | ux,frontend | medium | par human
 T モックプロトタイプによる初心者の形成的試験（資格情報を扱わない）

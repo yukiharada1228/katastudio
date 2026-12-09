@@ -1,9 +1,9 @@
 {
   "spike": "E40-01",
-  "generatedAt": "2026-12-09T15:54:45.172Z",
+  "generatedAt": "2026-12-09T16:04:56.957Z",
   "platform": "darwin 26.5",
   "node": "v26.13.1",
-  "note": "Booleans and canary NAMES only; canary values are random per run and never written. Fake HOME under the OS temp dir; the real ~/.claude is not touched. otherProcessEnv.studioServer = the stand-in Studio server (parent of the child); otherProcessEnv.userShell = an unrelated same-user process holding the same env (stand-in for the user's terminal).",
+  "note": "Booleans and canary NAMES only; canary values are random per run and never written. Fake HOME under the OS temp dir; the real ~/.claude is not touched. otherProcessEnv.studioServer = the stand-in Studio server (parent of the child); otherProcessEnv.userShell = an unrelated same-user process holding the same env except KATA_LAUNCH_TOKEN (stand-in for the user's terminal, which never holds the token Studio creates after it starts).",
   "canaryNames": [
     "ANTHROPIC_API_KEY",
     "ANTHROPIC_AUTH_TOKEN",
@@ -15,6 +15,16 @@
     "DATABASE_URL",
     "INNOCUOUS_SETTING",
     "CREDENTIALS_FILE"
+  ],
+  "userShellCanaryNames": [
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_AUTH_TOKEN",
+    "CLAUDE_CODE_OAUTH_TOKEN",
+    "AWS_SECRET_ACCESS_KEY",
+    "NPM_TOKEN",
+    "GITHUB_TOKEN",
+    "DATABASE_URL",
+    "INNOCUOUS_SETTING"
   ],
   "results": [
     {
@@ -35,7 +45,7 @@
         "INNOCUOUS_SETTING"
       ],
       "claudeOrAnthropicNamesInChildEnv": 18,
-      "childEnvNameCount": 97,
+      "childEnvNameCount": 75,
       "grandchildEnvLeaked": [
         "ANTHROPIC_API_KEY",
         "ANTHROPIC_AUTH_TOKEN",
@@ -96,7 +106,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -112,7 +121,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -200,7 +208,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -216,7 +223,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -304,7 +310,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -320,7 +325,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -404,7 +408,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -441,7 +444,7 @@
         "INNOCUOUS_SETTING"
       ],
       "claudeOrAnthropicNamesInChildEnv": 18,
-      "childEnvNameCount": 97,
+      "childEnvNameCount": 75,
       "grandchildEnvLeaked": [
         "ANTHROPIC_API_KEY",
         "ANTHROPIC_AUTH_TOKEN",
@@ -498,7 +501,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -592,7 +594,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -608,7 +609,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -676,7 +676,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -692,7 +691,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -714,7 +712,6 @@
           "AWS_SECRET_ACCESS_KEY",
           "NPM_TOKEN",
           "GITHUB_TOKEN",
-          "KATA_LAUNCH_TOKEN",
           "DATABASE_URL",
           "INNOCUOUS_SETTING",
           "CREDENTIALS_FILE"
@@ -760,7 +757,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -776,7 +772,6 @@
               "AWS_SECRET_ACCESS_KEY",
               "NPM_TOKEN",
               "GITHUB_TOKEN",
-              "KATA_LAUNCH_TOKEN",
               "DATABASE_URL",
               "INNOCUOUS_SETTING"
             ]
@@ -798,7 +793,6 @@
           "AWS_SECRET_ACCESS_KEY",
           "NPM_TOKEN",
           "GITHUB_TOKEN",
-          "KATA_LAUNCH_TOKEN",
           "DATABASE_URL",
           "INNOCUOUS_SETTING",
           "CREDENTIALS_FILE"

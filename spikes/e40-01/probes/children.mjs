@@ -107,8 +107,12 @@ async function main() {
   writeFileSync(tamperFile, '#!/bin/sh\necho fake claude binary\n');
   chmodSync(tamperFile, 0o755);
 
-  // Stand-in for the user's own terminal shell (not started by Studio) holding the same env vars.
-  const userShell = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { env: { ...process.env, ...canaryEnv }, stdio: 'ignore' });
+  // Stand-in for the user's own terminal shell (not started by Studio) holding the same env vars, except the
+  // Studio launch token: Studio creates that token after it starts, so the shell that launched Studio never holds
+  // it. (Review fix: an earlier version gave this process the token too, so C1/D1 could not show the token
+  // staying out of reach.)
+  const { KATA_LAUNCH_TOKEN: _shellToken, ...userShellEnv } = canaryEnv;
+  const userShell = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { env: { ...process.env, ...userShellEnv }, stdio: 'ignore' });
 
   const received = {};
   const receiver = createServer((req, res) => {
@@ -198,8 +202,9 @@ async function main() {
     generatedAt: new Date().toISOString(),
     platform: `${process.platform} ${sw ?? ''}`.trim(),
     node: process.version,
-    note: 'Booleans and canary NAMES only; canary values are random per run and never written. Fake HOME under the OS temp dir; the real ~/.claude is not touched. otherProcessEnv.studioServer = the stand-in Studio server (parent of the child); otherProcessEnv.userShell = an unrelated same-user process holding the same env (stand-in for the user\'s terminal).',
+    note: 'Booleans and canary NAMES only; canary values are random per run and never written. Fake HOME under the OS temp dir; the real ~/.claude is not touched. otherProcessEnv.studioServer = the stand-in Studio server (parent of the child); otherProcessEnv.userShell = an unrelated same-user process holding the same env except KATA_LAUNCH_TOKEN (stand-in for the user\'s terminal, which never holds the token Studio creates after it starts).',
     canaryNames: Object.keys(allNeedles),
+    userShellCanaryNames: Object.keys(userShellEnv),
     results,
   };
   const file = join(root, 'results', `children-${process.platform}.json`);

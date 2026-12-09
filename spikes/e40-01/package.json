@@ -10,6 +10,7 @@
     "probe:children": "node probes/children.mjs",
     "probe:seatbelt": "node probes/seatbelt.mjs",
     "probe:static": "node probes/static-scan.mjs",
-    "all": "node --test test/ && node probes/environment.mjs && node probes/static-scan.mjs && node probes/seatbelt.mjs && node probes/children.mjs"
+    "all": "node --test test/ && node probes/environment.mjs && node probes/static-scan.mjs && node probes/seatbelt.mjs && node probes/children.mjs && node probes/normal-ops.mjs",
+    "probe:normal": "node probes/normal-ops.mjs"
   }
 }

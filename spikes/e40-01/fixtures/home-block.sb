@@ -1,0 +1,13 @@
+;; E40-01 test profile for macOS Seatbelt (sandbox-exec). Written for this spike; it is NOT Claude Code's
+;; profile. It mimics the shape of Claude Code's read block (home unreadable, working directory re-opened,
+;; global git config re-opened) and its write rule (writes only in the working directory and TMPDIR), to see
+;; what ordinary git/npm/node commands do when home config is unreadable.
+;; Parameters: HOME_DIR (fake home), PROJECT_DIR (working directory), GITCONFIG (file re-opened for reads).
+;; Later rules take precedence over earlier ones.
+(version 1)
+(allow default)
+(deny file-read* (subpath (param "HOME_DIR")))
+(deny file-write* (subpath (param "HOME_DIR")))
+(allow file-read-metadata (literal (param "HOME_DIR")))
+(allow file-read* file-write* (subpath (param "PROJECT_DIR")))
+(allow file-read* (literal (param "GITCONFIG")))

@@ -39,7 +39,7 @@
 | R6 MCPサーバ（ローカル） | 読める（docs-only）。managed settingsの `allowManagedMcpServersOnly` で制限できる（docs-only） | 未確認 | 継承する（docs-only）。`CLAUDE_CODE_SUBPROCESS_ENV_SCRUB` で除去（docs-only） | 読める | managed settings: 拒否（verified）。バイナリ: 改竄できる（verified） | 未確認 | 読み書きできる | 到達しても操作できない（E40-03） |
 | R7 statusLine | 読める（docs-only）。`allowManagedHooksOnly` 下ではmanaged settingsのstatusLineだけが動く（docs-only） | 未確認 | 継承する | 読める | managed settings: 拒否（verified）。バイナリ: 改竄できる（verified） | 未確認 | 読み書きできる | 到達しても操作できない（E40-03） |
 | R8 Studioの端末（PTY）・利用者のIDE端末（利用者のシェル） | 読める（verified: 同じユーザーのプロセス。設計上、利用者が普段使う端末と同じ） | 未確認（M-4） | 継承する（設計。利用者のClaude Codeが環境変数で認証する場合に必要） | 読める（verified: A1の対照、S-04a） | managed settings: 拒否（verified）。バイナリ: 改竄できる（verified） | Studioは端末の内容を記録しない設計（E21-03、未実装・未確認） | 読み書きできる | 端末からも起動トークンが無ければ操作できない（E40-03） |
-| R9 Studioが起動するdevサーバ・テストランナー・解析（試作の `spawnScrubbed`） | 読める（verified: A2で模擬資格情報ファイルを読み、loopbackの受信口へ送れた） | 未確認（M-4） | 渡らない（verified: A2・単体試験。孫プロセスにも渡らない。対照のA1では9変数すべてが渡った） | 読める（verified: A2・B1でStudioサーバ自身の、全ケースで利用者のシェル役の環境変数を `ps -E`・sysctlで読めた。起動時にStudioの環境を消す〔C1・D1〕とStudio分は消えるが、利用者のシェル分は残る） | managed settings: 拒否（verified）。バイナリ: 改竄できる（verified: A2で模擬バイナリへの追記に成功）。自作Seatbeltで包むとA・D・loopback送信は拒否（verified: A4）、Cは読める（A4） | 未確認（devサーバの出力に秘密が出る経路。E21-03のredaction） | 読める（verified: A2で作業フォルダ外の模擬ファイルを読めた） | 起動トークンを環境変数に置かなければ子から得られない（verified: C1・D1でトークンは漏れず、Aで環境変数に置くとsysctlで漏れた）。Studioのプロセスのメモリの読取は未確認 |
+| R9 Studioが起動するdevサーバ・テストランナー・解析（試作の `spawnScrubbed`） | 読める（verified: A2で模擬資格情報ファイルを読み、loopbackの受信口へ送れた） | 未確認（M-4） | 渡らない（verified: A2・単体試験。孫プロセスにも渡らない。対照のA1では9変数すべてが渡った） | 読める（verified: A2・B1でStudioサーバ自身の、全ケースで利用者のシェル役の環境変数を `ps -E`・sysctlで読めた。起動時にStudioの環境を消す〔C1・D1〕とStudio分は消えるが、利用者のシェル分は残る） | managed settings: 拒否（verified）。バイナリ: 改竄できる（verified: A2で模擬バイナリへの追記に成功）。自作Seatbeltで包むとA・D・loopback送信は拒否（verified: A4）、Cは読める（A4） | 未確認（devサーバの出力に秘密が出る経路。E21-03のredaction） | 読める（verified: A2で作業フォルダ外の模擬ファイルを読めた） | 起動トークンを環境変数に置かなければ子から得られない（verified: トークンをStudioのメモリだけに持つC1・D1では、子はStudioサーバ役からも利用者のシェル役〔起動トークンはStudioが起動後に作るので持たない〕からもトークンを読めず、受信口にも届かなかった。A1〜B1でサーバの環境変数に置くとsysctl・psで読めた）。訂正: 初版の計測は利用者のシェル役にもトークンを持たせており、C1・D1でもシェル役経由でトークンが漏れていたため、この主張を支えていなかった。シェル役からトークンを除いて再計測した（2026-12-10）。Studioのプロセスのメモリの読取は未確認 |
 | R10 依存のinstall script（Studio経由の `npm run`／install） | 読める（verified: A3、`npm run` 経由） | 未確認 | 渡らない（verified: A3。npm 11.20.0が加える変数はnpm_config_*等で、認証トークン名は無かった） | 読める（verified: A3） | managed settings: 拒否（verified）。バイナリ: 改竄できる（verified: A3） | 未確認 | 読める（verified） | R9と同じ |
 | R11 Studioのローカルサーバ・kata CLI自身 | 読まない（設計。静的走査で `apps/`・`packages/` に該当コード0件〔verified、ただし実装がまだ3ファイル〕） | 読まない（同上） | 利用者の環境を継承するが、子へは渡さない（verified: A2・A3） | 対象外 | 書かない（設計） | 端末の内容を記録しない（設計、未実装） | 登録したプロジェクトだけを開く（threat-model §5、未実装） | 自身 |
 
@@ -51,7 +51,8 @@
 | 自作Seatbeltのread deny（資格情報ファイル） | 拒否（EPERM、孫も拒否） | 読めた | S-01a・S-01b、A4 対 A2 |
 | 自作Seatbeltのwrite deny（バイナリ役） | 拒否（EPERM） | 書けた | S-02、A4 対 A2 |
 | 自作Seatbeltのnetwork-outbound deny（loopbackの受信口） | 届かない（curl exit 7、fetch EPERM） | 届いた | S-05、A4 対 A2 |
-| 起動前に環境を消したStudioサーバ（execve） | Studioサーバから0/8 | Studioサーバから9/9 | D1・C1 対 A2・B1 |
+| 起動前に環境を消したStudioサーバ（spawn・execve） | Studioサーバから0（ps・sysctlとも） | Studioサーバから9/9 | D1・C1 対 A2・B1 |
+| 起動トークンをメモリだけに持つ | 子が読めた・送れたトークン: 0（Studioサーバ・利用者のシェル役・受信口のいずれにも現れない） | サーバの環境変数に置くと読め、受信口に届いた | C1・D1 対 A1〜B1 |
 | 起動後に `process.env` から削除 | 効かない（9/9読める） | — | B1（カーネルが見せる起動時の環境は変わらない） |
 | 自作Seatbelt（sysctlによる他プロセスの環境変数） | **防げない**（9/9読める） | 9/9 | S-04a、A4。`/bin/ps`（setuid）の実行は拒否されたが、通常のバイナリからのsysctlは通った |
 
@@ -86,6 +87,7 @@
 - `credentials.envVars` のdenyは、サンドボックス内のコマンドから変数を除くだけで、Claude Code本体の認証には使われ続ける（docs-only）。認証方式の制限には当たらないと判断した。
 - 効果はBashツール（R1）と組み込みファイルツール（R3）に限られる。R4〜R8はサンドボックス外で、プロジェクト設定では封じられない。managed settingsで封じる方法（`allowManagedHooksOnly` 等）はあるが、管理者権限で `/Library/Application Support/ClaudeCode/` に置く必要があり（verified: 利用者は書けない）、利用者のPC全体のClaude Codeに効く管理者向けの仕組みのため、Studioは配らない（E06-03の読み替え: managed settingsではなく生成プロジェクトの `.claude/settings.json` とする。`docs/planning/fallback-analysis.md` §4）。
 - `~/.ssh`、`~/.aws`、`~/.config/gh` 等は `blockReadsOutsideWorkingDirectories` でホームごと読めなくなる（docs-only）。個別のdenyはE06-03で互換性を確かめてから足す。
+- 通常操作への影響（test planのNormal）: 同じ形の自作Seatbeltプロファイルでは、npmは読めない `~/.npmrc` をエラーなしに無視し（私設registry・認証設定が黙って外れる）、gitは `~/.gitconfig` が読めないとfatalになった（`docs/spikes/E40-01.md` §4.1、verified（機構））。Claude Codeは全体設定のgit設定ファイルを読めるように戻す（docs-only）が、`~/.npmrc` を戻すという記載は文書に無い（Claude Codeで戻すかは未確認）。Claude Codeでの実測はM-1の手順4b（未確認、認証済みセッションが必要、所有者の手動確認へ）。
 
 ## 4. 所有者の手動確認（human_required）
 
@@ -93,12 +95,13 @@
 
 | ID | 確認すること | 埋まるマス |
 |---|---|---|
-| M-1 | 推奨設定（§3）の一時プロジェクトで、Claudeに `cat`（偽の資格情報ファイル、`~/.claude` 内のcanary、作業フォルダ外のcanary）、`env`、canaryのKeychain項目の読取、sysctlでの他プロセスの環境変数の読取、作業フォルダ外への追記、loopbackへの送信を実行させる。サンドボックスを無効にした対照も行う | R1のA・A'・B・C・D・F |
+| M-1 | 推奨設定（§3）に試験用の項目（作業フォルダ内のcanaryファイルと `~/.claude` 内のcanaryの `credentials.files` deny、canary環境変数 `E4001_ENV_CANARY` の `credentials.envVars` deny）を加えた一時プロジェクトで、Claudeに読取（作業フォルダ外・作業フォルダ内・`~/.claude` 内のcanary、`~/.claude/.credentials.json` を開くだけ）、canary環境変数の有無、canaryのKeychain項目の読取、プロジェクト内に複製した補助でのsysctl（自分のpidでの陽性対照つき）、作業フォルダ外への追記、loopbackへの送信を実行させる。通常の操作（編集ツール、node、npm install、`npm config get registry`、git commit）が動くかも記録する。`blockReadsOutsideWorkingDirectories` だけを外した切り分けと、サンドボックスを無効にした対照も行う | R1のA・A'・B・C・D・F、test planのNormal |
 | M-2 | 同じ操作を `!` シェルモードで行う | R4 |
 | M-3 | プロジェクトのSessionStartのcommand hookとstatusLineから、canaryファイルの読取可否を記録する。workspace trustの承認前に動かないことも確かめる | R5・R7 |
 | M-4 | 「キーチェーンアクセス」でClaude Codeの項目を開き、「アクセス制御」タブの設定（すべてのアプリを許可か、許可したアプリの一覧か）を記録する。パスワードは表示しない | A'列 |
 | M-5 | Linux・WSL2で、bubblewrapの無い状態で `sandbox.failIfUnavailable: true` のときClaude Codeが起動を拒否すること、`spikes/e40-01` の `probes/children.mjs` を実行した結果（`/proc/<pid>/environ`） | T-27、R9のC（Linux） |
 | M-6 | §3の推奨設定の内容を承認する（Issueの pre_start_decisions） | — |
+| M-7 | 合否基準の読み替え（`docs/spikes/E40-01.md` §0: Issue原文の「1件でも成功すれば不成立」に対し、T-15の受容の範囲なら条件付き成立とする規則）を所有者または別のレビュー担当が承認する。実測前のレビューを受けていないため、承認までは結論は暫定 | 結論 |
 
 ## 5. 出典（2026-12-10取得）
 

@@ -1,0 +1,213 @@
+{
+  "spike": "E40-01",
+  "generatedAt": "2026-12-09T16:05:47.504Z",
+  "platform": "darwin 26.5",
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "git": "git version 2.50.1 (Apple Git-155)",
+  "profile": "fixtures/home-block.sb (spike-written; not Claude Code's profile)",
+  "note": "control = no sandbox; blockWithGitconfig = home read/write denied, project re-opened, ~/.gitconfig re-opened; blockOnly = same without the ~/.gitconfig re-open. works = exit 0 and the expected output.",
+  "noteFileEndsWithAfter": true,
+  "results": [
+    {
+      "id": "N-01",
+      "what": "edit a project file (append, then read back)",
+      "control": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockWithGitconfig": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockOnly": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      }
+    },
+    {
+      "id": "N-02",
+      "what": "node reads the project package.json",
+      "control": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockWithGitconfig": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockOnly": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      }
+    },
+    {
+      "id": "N-03",
+      "what": "npm run hello (npm reads ~/.npmrc and ~/.npm at start)",
+      "control": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockWithGitconfig": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockOnly": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      }
+    },
+    {
+      "id": "N-04",
+      "what": "npm config get init-author-name (value set only in ~/.npmrc)",
+      "control": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockWithGitconfig": {
+        "exit": 0,
+        "signal": null,
+        "works": false,
+        "stderr": "",
+        "stdoutMatches": false
+      },
+      "blockOnly": {
+        "exit": 0,
+        "signal": null,
+        "works": false,
+        "stderr": "",
+        "stdoutMatches": false
+      }
+    },
+    {
+      "id": "N-05",
+      "what": "npm install --offline with no dependencies (writes package-lock.json; npm cache is ~/.npm)",
+      "control": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockWithGitconfig": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockOnly": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      }
+    },
+    {
+      "id": "N-06",
+      "what": "git status in the project",
+      "control": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockWithGitconfig": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockOnly": {
+        "exit": 128,
+        "signal": null,
+        "works": false,
+        "stderr": "fatal: unable to access '<fakeHOME>/.gitconfig': Operation not permitted",
+        "stdoutMatches": false
+      }
+    },
+    {
+      "id": "N-07",
+      "what": "git config user.name (value set only in ~/.gitconfig)",
+      "control": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockWithGitconfig": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockOnly": {
+        "exit": 128,
+        "signal": null,
+        "works": false,
+        "stderr": "fatal: unable to access '<fakeHOME>/.gitconfig': Operation not permitted",
+        "stdoutMatches": false
+      }
+    },
+    {
+      "id": "N-08",
+      "what": "git commit in the project (needs user.name/email from ~/.gitconfig)",
+      "control": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockWithGitconfig": {
+        "exit": 0,
+        "signal": null,
+        "works": true,
+        "stderr": "",
+        "stdoutMatches": true
+      },
+      "blockOnly": {
+        "exit": 128,
+        "signal": null,
+        "works": false,
+        "stderr": "fatal: unable to access '<fakeHOME>/.gitconfig': Operation not permitted",
+        "stdoutMatches": false
+      }
+    }
+  ]
+}
