@@ -9,3 +9,6 @@ coverage/
 .env.*
 scripts/ci/__toolchain_probe__.ts
 !.env.example
+
+# planning/src build by-products
+planning/src/_*.json

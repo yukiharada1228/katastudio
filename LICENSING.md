@@ -4,16 +4,16 @@
 
 ## 要点
 
-- **Studio本体**（管理プレーン、Studio UI、Sandboxイメージ）は [PolyForm Noncommercial License 1.0.0](LICENSE)（非商用目的に限る）。
+- **Studio本体**（利用者のPCで動くStudioの画面とローカルサーバ。ADR-050）は [PolyForm Noncommercial License 1.0.0](LICENSE)（非商用目的に限る）。
 - **生成アプリに入るもの、および生成アプリが依存するもの**（テンプレート、`kata` CLI、公式モジュール、検査ツール、Analyzer等）は [MIT License](LICENSE-MIT)。**KataStudio由来の部分はMITのため、生成したアプリの商用利用を妨げない。** ただし、生成アプリが含む・依存する第三者資産（npm依存、上流Skillの第三者資料、利用者が追加するもの等）は、それぞれのライセンスに従う。
 - 下表に無いパスは、ルートの `LICENSE`（PolyForm Noncommercial）に従う。
-- パスは計画時点の予定であり、現時点で実装は存在しない。各パッケージの作成時に、パッケージごとの `LICENSE` と `package.json` の `license` を下表に合わせる（Issue E03-01でCI検査を追加する）。
+- パスは計画時点の予定。パッケージを作るときは、先に下表へパスを追加し、パッケージごとの `LICENSE` と `package.json` の `license` を合わせる。`npm run check:license`（CI）が、表に無いパッケージ、`license` の不一致、MIT対象からPolyForm対象への依存を拒否する。
 
 ## パス別の区分
 
 | 区分 | ライセンス | パス |
 |---|---|---|
-| Studio本体 | PolyForm Noncommercial 1.0.0 | `apps/studio-web`、`apps/control-api`、`packages/control-domain`、`packages/control-application`、`packages/control-adapters`、`packages/control-contracts`、`packages/studio-ui`、`packages/graph-ui`、`sandbox/`（supervisor、verifier、runner、イメージ定義を含む） |
+| Studio本体 | PolyForm Noncommercial 1.0.0 | `apps/studio-web`、`packages/studio-server`（ローカルサーバ。E19-01、E04-03）、`apps/control-api`、`packages/control-domain`、`packages/control-application`、`packages/control-adapters`、`packages/control-contracts`、`packages/studio-ui`、`packages/graph-ui`、`sandbox/`（supervisor、verifier、runner、イメージ定義を含む。ホスト提供専用のため現在は作らない） |
 | 生成アプリに入るもの | MIT | `packages/starter`（生成アプリのテンプレート一式。`CLAUDE.md`、`.claude/` 設定を含む）、`packages/starter-python`、`packages/starter-ui`、`packages/design-tokens`、`packages/module-registry`（公式モジュールの配置物）、`packages/skills`（Studio固有Skill `studio/`、`manifest.json`、生成アプリのCIでも使う検査器 `bin/`）、`kata generate` が生成するコード |
 | 生成アプリが依存するもの | MIT | `packages/cli`（`kata`）、`packages/module-engine`、`packages/eslint-plugin-kata`、`packages/analyzer-core`、`packages/analyzer-ts`、`packages/analyzer-db`、`packages/analyzer-python`、`packages/graph-contract` |
 | 上流Skill（第三者資産の同梱） | 上流のライセンスのまま（原著部分はMIT。上流LICENSEの追記により、referencesに含まれる第三者資料はMITの対象外。再ライセンスしない） | `packages/skills/upstream`（engineering-video-skills の固定commitの全件。上流の `LICENSE` を同梱。referencesの再配布条件はIssue E01-08） |
@@ -43,7 +43,7 @@ VideoQ（PolyForm Noncommercial 1.0.0）から抽出してMIT対象へ含める�
 | Astryx（MIT）、Figtree（OFL-1.1） | 生成アプリの依存として利用できる。同梱する場合はAstryxのLICENSEと配色の第三者表示、FigtreeのOFLを保持 |
 | npm・PyPIの依存（Drizzle、Better Auth、Hono、tRPC、Zod、React、StyleX、FastAPI等） | 未決。生成アプリの依存として参照するが、原文の照合（Issue E38-01）までは同梱・再配布を保留する。メタデータ上はいずれも許容的ライセンス |
 | ELK.js（EPL-2.0 OR GPL-3.0-or-later） | 採用しない（`@dagrejs/dagre`、MITに変更） |
-| Claude Code | 生成アプリには含めない（Sandboxイメージ側。Anthropicの条件に従う） |
+| Claude Code | KataStudioにも生成アプリにも同梱しない。利用者が公式の手順で導入する（ADR-050） |
 
 ## 著作権表示
 

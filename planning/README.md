@@ -1,6 +1,6 @@
 # KataStudio 開発計画（機械可読）
 
-設計書 `docs/architecture/katastudio-design-v0.10.md`（第29節・第30節が規範）に基づく計画。**このフォルダのJSONが計画の正本**で、GitHub上のMilestone・Parent Issue・Sub-issue・Label・ネイティブ依存関係はここから生成・同期する。
+設計書 `docs/architecture/katastudio-design-v0.10.md`（第29節・第30節が規範）に基づく計画。**このフォルダのJSONが計画の正本**で、GitHub上のMilestone・Parent Issue・Sub-issue・Label・ネイティブ依存関係はここから生成・同期する。JSONは `planning/src/` の生成元から `planning/src/build.py` で生成する（手で編集しない。`planning/src/README.md`）。
 
 > この計画は実装計画であり、プロダクトは未実装。`validate-plan.py` のPASSは構造的整合のみを意味し、実装・セキュリティ・外部仕様の検証を意味しない。受入試験は全て `not_run`。
 
@@ -51,7 +51,7 @@ python3 planning/tools/github_sync.py --verify    # 再取得して計画と照�
 - `status:blocked`: 未完了のblocked-by依存がある。
 - `status:deferred`: 対象外。ローカル実行を本線とする決定（ADR-050）により、ホスト提供専用の作業として保留した（GitHubでは not planned として閉じる。削除しない）。対象外のIssueは依存の解消済みとして扱い、それに依存していたIssueは手前の対象外でないIssueへ依存を張り替える（`planning/validate-plan.py` が検査する）。読み替えて継続するIssueは `local_adaptation` を持ち、着手時に本文を改訂する。一覧は `docs/planning/fallback-analysis.md`。
 
-依存の正本はGitHubネイティブのIssue依存関係と `dependencies.json`。Issueを閉じたら、依存が解消されたIssueのstatusラベルを更新する（自動化はE44-01で実装予定。それまでは `issues.json` の `status` を `done` にして再同期する）。
+依存の正本はGitHubネイティブのIssue依存関係と `dependencies.json`。Issueを閉じたら、依存が解消されたIssueのstatusラベルを更新する（自動化はE44-01で実装予定。それまでは `planning/src/status.json` に追記して再生成・再同期する）。
 
 ## 自律実装フロー（今回は実行しない）
 

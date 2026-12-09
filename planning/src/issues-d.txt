@@ -1,0 +1,920 @@
+// ===== E32 CLI・モジュールエンジン =====
+## E32-12 | R1 | P0 | spike | cli,registry | high | par
+FROM E32-03
+T module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合）
+R MOD-03, CLI-01
+D E03-01
+ADR ADR-024, ADR-040
+REF §22.4, §29.8
+S `kata add／generate` の適用エンジンを Plan（純粋・仮想Tree）／Stage（隔離領域での検証）／Commit（短時間の協調排他＋journal）の三層で試作し、dry-run無変更、planDigest束縛、kill時の復旧、IDEの同時保存との競合検出が成立するかを実測する。
++ 仮想Tree上での計画生成と、同じ計画からのdry-run出力・適用の単一実装（二重実装にしない）
++ preimage hash照合による競合検出と、協調排他の取得タイミング（staging後の短時間のみ。§29.8を正とする）
++ journal（planned／prepared／applying／verifying／committed／recovery-required）と各段階killからの復旧
++ 原子的rename・一時ディレクトリ・Gitを使うstaging方式の比較
++ P1の3-way更新（MOD-08）に必要なbase再生成情報をlockに持たせる要件の洗い出し
++ Claude CodeのBashサンドボックス下での実行（`.claude/` や作業ツリー外への書込み拒否）がエンジンに与える制約の実測
+- 本実装（E32-02、E32-03）
+NOTE 調査（docs/planning/research/09-cli-registry.md）: shadcn CLIは配置思想のみ再利用可能（version・hash・lock・staging・journal・排他なし、dry-runとapplyが二重実装）。Nxの仮想Treeはdry-run無変更に近いがflushは逐次書込で原子性なし。copierの3-way更新は来歴からbaseを再生成する方式
+F spikes/e32-12/
+F docs/spikes/E32-12.md
+A 試作エンジン | dry-runを実行する | 作業ツリー・Git index・DBに変更が無い（前後のhashが一致）
+A 計画作成後に対象ファイルを別プロセスで変更する | 適用を実行する | preimage不一致として停止し、変更されたファイルを上書きしない
+A applying段階の各ステップでkillする | 再実行する | journalから状態を判定し、復旧または recovery-required を報告する
+TN 計画→stage→commitが成功しjournalがcommittedとなる
+TE 同時に2プロセスが適用を試みた場合に1つだけ成功する
+TF stage段階の検証失敗で作業ツリーが変更されない
+RV dry-runと適用が同一の計画オブジェクトから実行されているか
+
+## E32-01 | R1 | P0 | adr | cli,registry | medium | par
+T module manifest／lock／CLI JSON出力契約の確定（ADR-023）
+R MOD-01, MOD-02
+D E32-12, E10-03
+ADR ADR-023, ADR-025
+REF §22.2, §22.3, §29.8
+S 公式モジュールのmanifest、`.studio/modules.lock.json`、全コマンド共通のJSON出力（schemaVersion、operationId、status、diagnostics、revision、planDigest）と終了コードの契約をスキーマとして確定する。
++ manifestスキーマ（name、version、coreCompatibility、requires／provides／conflicts、dependencies、files[sha256]、integrationPoints、migration、skills、requiredSecrets（名前のみ）、externalCapabilities、checks、persistence（保存対象の宣言。§29.5））
++ lockスキーマ（版、manifest hash、配置時ファイルhash、core版、導入revision、適用migration参照、依存解決結果、3-way更新用のbase再生成情報。秘密・実DB値を含めない）
++ 共通JSON出力スキーマと診断の形（ruleId、severity、sourcePath、sourceRange、message）
++ 終了コード表の確定（0成功、入力・非互換、競合、検証失敗、復旧必要）と、Claude Code Hookがexit 2のみをblockingと解釈することとの対応方針
++ 用語の統一: `planDigest`（設計書の `planHash` 表記は同義として扱う）
++ P0のregistryはCLIパッケージに同梱しsha256で自己検証する方式の決定。任意URL・外部manifest・任意shell hookを受け付けない
++ manifestのファイルごとの分類（module×layer）の宣言
++ モジュール用Skillの扱い: 初期starterに全件同梱し、`kata add` は `.claude/` 配下へ書き込まない（サンドボックス下で書込みが拒否されるため）
+- CLI実装
+F packages/cli/src/contracts/
+F packages/module-registry/schema/manifest.schema.json
+F docs/adr/ADR-023.md
+A manifestスキーマ | 正例と、未知フィールド・版不正・requiredSecretsに値を含む負例を検証する | 正例は合格し負例は理由つきで拒否される
+A JSON出力スキーマ | golden出力（成功・競合・検証失敗）を検証する | 全て合格する
+A 終了コード表 | Hook連携方針と照合する | 検証失敗をHookでblockingとして扱う方法が記載されている
+RV スキーマが秘密の値を格納できない構造になっているか
+PRE 完了時に人間が契約（スキーマ・終了コード表）を確認してADR-023を承認する
+
+## E32-05 | R1 | P0 | feature | cli | medium | excl
+D E32-01, E01-05
+FROM E32-01
+T kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search
+R MOD-01
+ADR ADR-023, ADR-025, ADR-051
+REF §22.2, §30
+S 公開コマンド `kata` のCLI骨格（サブコマンド登録、`--help`、`--json`、stdout／stderr分離、終了コード、共通エラー契約）と、同梱registryを読む `kata list --json`・`kata search --json` を実装する。
++ bin登録（名称はE01-05／ADR-051の決定に従う）とサブコマンド基盤
++ `--json` 指定時はstdoutに機械可読JSONのみ、stderrは秘密除外ログ
++ `kata search [query]`: 同梱registryの利用可能モジュール（P1・P2は利用不可として明示）
++ `kata list`: 導入履歴・版・driftの表示（lockと実ファイルhashの比較。未導入はcoreのみ）
++ 同梱registryのsha256自己検証と、未認識モジュールの拒否
++ サブコマンドは1コマンド1ファイルの自動登録とし、後続のコマンド追加Issueが共通ファイル（main.ts）を編集せずに済む構造にする
+- add／generate／init／doctor／inspect／check／graph
+F packages/cli/package.json
+F packages/cli/src/main.ts
+F packages/cli/src/commands/list.ts
+F packages/cli/src/commands/search.ts
+A starterプロジェクト | `kata search --json` を実行する | stdoutがJSONスキーマに合格し、auth・storage・pythonが利用可能、ai・billing・queueが利用不可として出力される
+A モジュール未導入のプロジェクト | `kata list --json` を実行する | coreのみが出力され終了コード0である
+A 導入後にモジュール配置ファイルを編集したプロジェクト | `kata list --json` を実行する | driftとして報告されファイルは変更されない
+A 改変された同梱registry | 任意のコマンドを実行する | 自己検証で失敗する
+TN 全サブコマンドで `--help` が終了コード0で表示される
+TE プロジェクト外のディレクトリで実行した場合に入力エラーの終了コードになる
+TF lockが破損している場合に復旧必要の終了コードと診断を返す
+SF packages/cli/package.json, packages/cli/src/main.ts
+> 共通の実行枠（引数解析→コマンド実行→結果の正規化→JSON出力／人間向け表示→終了コード）を1か所に置き、各コマンドは `(context, args) -> CommandResult` を返す関数として実装する
+
+## E32-06 | R1 | P0 | feature | cli,framework | medium | par
+FROM E32-04
+T kata init（空ディレクトリへの固定版core配置）
+R MOD-01, INIT-01
+D E32-05, E09-04
+ADR ADR-021, ADR-023
+REF §22.2, §3.2
+S 空ディレクトリに固定版のcore（starter）を配置する `kata init` を実装する。既存ファイルを無断で上書きせず、テンプレート版とhashを記録し、Studio SaaSなしのローカル環境で動作する。
++ 同梱した固定版starterの展開、テンプレート版・hashの `.studio/` への記録
++ 既存ファイルがある場合の拒否（`--dry-run` で計画表示）
++ プロジェクト名の正規化と検証（シェル引数・コードとして無検証で使わない）
++ 初期Gitリポジトリ作成は行うが、外部リソース・ネットワーク操作を行わない（依存installは別ステップ）
+- Studio側の初期化状態機械（E30-02）
+F packages/cli/src/commands/init.ts
+A 空ディレクトリ | `kata init --json` を実行する | starterが配置され、テンプレート版とhashが記録され、JSON出力がスキーマに合格する
+A ファイルが存在するディレクトリ | `kata init` を実行する | 何も変更せず競合の終了コードで終了する
+A `kata init --dry-run --json` | 実行する | ディレクトリに変更が無く配置計画が出力される
+TN 配置後に `npm ci && npm run typecheck` が成功する
+TE 日本語・空白・記号を含むプロジェクト名
+TF 展開途中の失敗で部分配置を残さない
+TS パストラバーサルを含むプロジェクト名・出力先を拒否する
+
+## E32-07 | R1 | P0 | feature | cli | low | par
+FROM E32-04
+T kata doctor --json（runtime・lock・設定・DB状態の読み取り診断）
+R MOD-01
+D E32-05, E26-02
+ADR ADR-023
+REF §22.2
+S Node／npm／Python／uv／Wranglerの版、lockとregistryの整合、設定ファイル、ローカルDBの状態を読み取り専用で診断する `kata doctor --json` を実装する。
++ runtimeの版と要求版の照合
++ modules.lock・package-lock・テンプレート版の整合
++ wrangler設定・drizzle設定の存在と形式
++ DB状態（接続可否、未適用migration）。接続不能はunknown
++ 秘密の値を出力しない（存在有無のみ）
+F packages/cli/src/commands/doctor.ts
+A 正常なプロジェクト | `kata doctor --json` を実行する | 全項目がokで終了コード0、ファイル・DBに変更が無い
+A Node版が要求と異なる環境 | 実行する | 該当項目がエラーとして報告される
+A 必要な秘密が未設定のプロジェクト | 実行する | 秘密の名前と未設定である旨のみ出力され値は出力されない
+TN Pythonなし構成でPython項目が「対象なし」となる
+TE ローカルDBが未初期化の場合
+TF 設定ファイルが構文エラーの場合に診断として報告する
+
+## E32-02 | R1 | P0 | feature | cli,registry | medium | par
+T 依存resolver・決定的な追加計画・dry-run・競合検出
+R MOD-02
+D E32-05
+ADR ADR-023
+REF §22.3, §22.4
+S manifestとlockから、同一入力で同一の追加計画（ファイル配置、依存、統合点、migration要否）を生成するresolverと、`kata add <module> --dry-run --json` を実装し、循環・非互換・競合を変更前に拒否する。
++ requires／provides／conflicts／coreCompatibilityの解決と循環検出
++ 対象パスの正規化、symlink・path traversal・対象範囲外の拒否
++ 既存ファイル・変更済みファイルとの競合検出（preimage hash）
++ 計画のcanonical化とplanDigestの算出
++ dry-runはプロジェクト・DB・外部サービスへ変更を加えない
+- 適用（E32-03）
+F packages/module-engine/src/resolver.ts
+F packages/module-engine/src/plan.ts
+F tests/fixtures/module-plans/（golden plan）
+A 同じプロジェクト状態 | `kata add auth --dry-run --json` を2回実行する | planDigestと計画内容が一致する
+A 循環依存・coreCompatibility不一致・未知モジュールのfixture | dry-runを実行する | それぞれ理由つきで拒否される
+A dry-runの前後 | 作業ツリー・Git index・ローカルDBのhashを比較する | 一致する
+TN golden planと出力が一致する
+TE 既に導入済みの同一版はno-opの計画になる
+TF manifestのファイルhashが一致しない場合に拒否する
+TS 対象パスにsymlinkを仕込んだ負例を拒否する
+> resolverは純粋関数 `(registry, lock, projectSnapshot, request) -> Plan | Rejection`。Planはキー順を固定したJSONへ正規化し、そのSHA-256をplanDigestとする。projectSnapshotには対象ファイルのpreimage hashとbaseRevisionを含める
+
+## E32-10 | R1 | P0 | feature | cli,registry | medium | par
+FROM E32-02
+T integration point機構（CLI所有の生成登録ファイル）
+R MOD-03, MOD-02
+D E32-02
+ADR ADR-023
+REF §22.3
+S モジュールが既存コードへ接続する統合点（api-composition-root、database-schema-index等）を、利用者コードへの曖昧な文字列置換ではなく、CLIが所有する生成登録ファイルで実現する機構を実装する。
++ 統合点ごとの登録ファイル（CLIが再生成する領域と利用者が編集する領域の分離）
++ 登録内容からの決定的な再生成と、利用者編集の検出
++ starter側の受け口（composition root、schema index、router登録）
++ 限定的なAST変換が必要な統合点がある場合の範囲の明示
+F packages/module-engine/src/integration/
+F packages/starter/apps/api/src/generated/
+A 統合点に2モジュールを異なる順で登録する | 登録ファイルを生成する | 出力が順序に依存せず一致する
+A 登録ファイルのCLI所有領域を手編集した状態 | 再生成を実行する | 編集を検出して停止し上書きしない
+TN 登録後にtypecheckが成功する
+TE 登録0件の状態でstarterが起動する
+TF 未知の統合点を要求するmanifestを拒否する
+> 統合点ごとに `generated/<point>.ts` を1ファイル用意し、lockの登録内容から毎回全体を再生成する。ファイル先頭に生成元のhashを記録し、不一致なら手編集として停止する
+
+## E32-03 | R1 | P0 | feature | cli,registry,database | high | par
+D E32-10
+T kata add の staged apply・協調排他・journal・復元
+R MOD-03, CLI-01
+ADR ADR-024, ADR-040
+REF §22.4, §29.8
+S `kata add <module>` の実適用を、planDigestとbaseRevisionの再照合、隔離staging、検証、短時間の協調排他、journal、失敗時の復元として実装する。同一版の再追加はno-opとし、既存の未コミット変更と利用者の編集を保護する。
++ 適用前のコード・lock・Git状態の記録（作成できなければ変更しない。開発DBの復元点とmigration連携はE32-14）
++ stagingでのファイル配置・依存追加（installは `--ignore-scripts` 既定）・統合点登録
++ lint／typecheck／test等の検証後に確定し、module lockを更新
++ journalの各段階の永続化と、失敗時に自己変更のみを戻す復元（他者の編集を消さない）
++ 再追加no-op、異なる版はupdateへ誘導（P0で自動更新しない）
+- 障害注入の網羅試験（E32-09）
+> CLIの排他は管理された操作の協調制御であり、Sandbox内任意コードに対するセキュリティ境界ではない
+F packages/module-engine/src/apply.ts
+F packages/module-engine/src/journal.ts
+F packages/cli/src/commands/add.ts
+A fixtureモジュール | `kata add` を2回実行する | 2回目は差分なし（no-op）で終了コード0である
+A dirtyな作業ツリー（未コミット変更あり） | `kata add` を実行する | 既存の未コミット変更が保持され、競合するファイルがあれば停止する
+A dry-run後にプロジェクトを変更する | そのplanDigestを指定して適用する | 古い計画として拒否される
+A 検証（typecheck）が失敗するfixtureモジュール | `kata add` を実行する | 作業ツリーが適用前の状態に戻り、journalに診断が残る
+TN fixtureモジュールの追加後にlockが更新され検証が成功する
+TE 2プロセス同時の `kata add` が排他され1つだけ成功する
+TF 復元に失敗した場合に recovery-required で停止し正常表示しない
+TS manifest外のパスへの書込、外部リソース作成、秘密のlock記録が行われないことを確認する
+> 適用は「計画の再計算とplanDigest照合→一時ディレクトリへの全ファイル生成→検証→短時間の排他取得→preimage再照合→原子的renameで配置→lock更新→journal committed」の順。排他はプロジェクト内のロックファイルで行い、期限つきとする
+
+## E32-08 | R1 | P0 | feature | cli | medium | par
+FROM E32-03
+T kata inspect --json（read-onlyのプロジェクト状態）
+R CLI-01
+D E32-05, E26-06
+ADR ADR-040
+REF §29.8
+S framework／template／registryの版、source revision、module drift、domains、migrationのhead／pending／drift、解析status／coverage、policy診断を読み取り専用で返す `kata inspect --json` を実装する。
++ 出力スキーマ（未実行はunknown、DB接続不能はunknown）
++ 秘密・レコード値を出力しない
++ 実行前後で作業ツリー・DBが変化しないこと
++ 解析status／coverageとpolicy診断は、提供元（Analyzer、kata check）が未実装・未実行の間はunknownを返す
+F packages/cli/src/commands/inspect.ts
+A 正常なプロジェクト | `kata inspect --json` を実行する | スキーマに合格し、実行前後で作業ツリーとDBのhashが一致する
+A ローカルDBへ接続できない状態 | 実行する | migration関連がunknownとなり終了コードは契約どおりである
+A レコードを持つDB | 出力を検査する | レコード値・秘密が含まれない
+TN モジュール導入後にdriftなしと報告される
+TE 解析未実行のプロジェクトで解析statusがunknownとなる
+TF lock破損時に診断を返す
+
+## E32-09 | R1 | P0 | test | cli,registry | high | par
+D E32-03, E32-14
+FROM E32-03
+T kata add の障害注入・クラッシュ復旧・並行編集試験
+R CLI-01, MOD-03
+ADR ADR-040, ADR-024
+REF §22.7, §29.8
+S `kata add` の各段階（planned／prepared／applying／verifying）でのkill、依存install失敗、migration失敗、復元失敗、IDEによる同時保存、同時実行を障害注入し、整合した復旧または明示的な recovery-required となることを自動試験で検証する。
++ 各journal段階でのkill注入と再実行
++ 依存install失敗・migration失敗・検証失敗の注入
++ 適用中の対象ファイルへの外部書込（IDE保存を模擬）
++ 既存DBレコードの保持確認
++ 復旧不能時のread-only診断とexport導線の確認
+F packages/module-engine/tests/fault-injection/
+A 各journal段階 | killを注入して再実行する | 全段階で、適用前状態への復元・完了・recovery-required のいずれかになり、半適用状態で成功表示されない
+A 適用中に対象ファイルへ外部から書き込む | 適用を継続する | 競合として停止し外部の書込内容が保持される
+A migration失敗を注入する | 適用する | 既存DBレコードが保持されコードが適用前に戻る
+TN 障害なしの適用が成功する
+TE 復旧処理中の再kill
+TF 復元自体が失敗した場合に recovery-required となる
+
+## E32-11 | R1 | P0 | feature | cli,infrastructure | medium | par
+D E32-05, E29-05, E38-04, E16-01
+FROM E36-02
+T kata check --json 統一入口（型・Lint・テスト・build・db:policy・依存検査の集約）
+R MOD-01, QA-01
+ADR ADR-023
+REF §22.2, §24.3
+S 型検査・Lint・テスト・build・db:policy・migration検査・依存検査を1つの入口で実行し、結果を対象revisionつきの共通診断JSONで返す `kata check --json` を実装する。未実行・失敗・タイムアウトを合格と区別する。
++ 各検査の実行と結果の集約（checkId、status: pass／fail／unknown／skipped、diagnostics、revision）
++ 個別検査の選択実行とタイムアウト
++ 終了コード（検証失敗）とHook連携時の扱い（E32-01の方針）
++ アーキテクチャ依存規則の検査（E16-01の規則評価を呼び出す。CLI・CI・グラフの診断一致の検証はE36-02）
+F packages/cli/src/commands/check.ts
+A 違反のないプロジェクト | `kata check --json` を実行する | 全検査がpassで終了コード0、対象revisionが出力される
+A 型エラーとdb:policy違反を含むプロジェクト | 実行する | 両方がfailとして根拠位置つきで報告され、検証失敗の終了コードになる
+A 検査がタイムアウトする状況 | 実行する | 該当検査がunknownとなり全体は合格にならない
+TN 個別検査の選択実行ができる
+TE テストが0件のプロジェクト
+TF 検査コマンドが存在しない場合にunknownとして報告する
+> 各検査は `{id, run(context) -> CheckResult}` の共通インターフェースで登録し、結果は検査ごとに独立（1つの失敗で他を止めない）。全体の終了コードは最も重い結果から決める
+
+## E32-04 | R1 | P0 | test | cli,security | medium | par
+D E32-06, E32-07, E32-08, E32-09, E32-11, E32-13
+T standalone CLI試験と外部権限・秘密の制限検証
+R MOD-01, MOD-05
+ADR ADR-025
+REF §22.6, §22.7
+S Studio SaaSの認証・API・Sandboxが無いクリーンなローカル環境で、init／list／search／doctor／inspect／check／add --dry-run／add が動作することと、addが外部リソース作成・課金・本番DB変更を行わず秘密をmanifest・Git・ログに含めないことを検証する。
++ ネットワークをregistry（npm）のみに制限した環境での全コマンドのE2E
++ 外部API呼出・クラウドリソース作成が発生しないことの観測
++ 秘密の模擬値を設定した状態でのmanifest・lock・Git・stdout・stderr・journalの検査
++ 悪意あるパス・モジュール名の負例
++ 承認必須操作が `--yes` で回避できないことの確認
+F tests/e2e/cli-standalone/
+A Studio関連の環境変数・認証が無いクリーン環境 | 全P0コマンドを順に実行する | 全て契約どおりの終了コードとJSONを返す
+A 外向き通信を観測する環境 | `kata add` を実行する | npm registry以外への通信とクラウドリソース作成が0件である
+A 秘密の模擬値を設定した環境 | 各コマンドを実行する | manifest・lock・Git・ログに模擬値が現れない
+TN 新規cloneでの一連の操作が成功する
+TE オフライン環境でのlist／search／doctor／inspect
+TF 未認識モジュール・不正なパスが拒否される
+TS path traversal・symlink・予約名の負例が全て拒否される
+
+// ===== E33 公式モジュール =====
+## E33-01 | R1 | P0 | feature | registry,auth,database | medium | par
+D E32-03, E39-02, E29-05, E32-14, E05-S01
+T 公式authモジュール（Better Auth・Drizzle schema・adapter・middleware・UI）
+R MOD-04, MOD-06, ST-05
+ADR ADR-023, ADR-037
+REF §22.5
+S 生成アプリ用の認証モジュール（Better Auth、Drizzle schema、認証adapter、middleware、ログインUI）を公式モジュールとして作成し、外部サービス未設定でも基本アプリとテストが起動する状態で導入できるようにする。
++ manifest、テンプレート、統合点登録、モジュール用Skill、テスト
++ Better Authの固定版とDrizzle adapter（別パッケージ）、schemaのDrizzle Kit経由migration
++ ローカルで完結するセッション・認可の試験（Google等は本人のアプリ用設定が必要。未設定時は設定待ち表示）
++ 保存対象の宣言（開発DBのテストデータのみ。資格情報は除外）
++ KataStudio・Claudeの認証を流用しないことの検査
+- 生成アプリの本番OAuth設定
+NOTE Better Authの schema生成CLIは `npx auth@latest generate`（旧 `@better-auth/cli` は更新停止）。CLIは設定を実行して読むため、生成はモジュール作成時に行い生成済みschemaをテンプレートに含める
+F packages/module-registry/auth/
+A クリーンなstarter | `kata add auth` を実行する | 導入後にtypecheck・test・db:verify・db:policyが成功し、外部サービス未設定でアプリが起動する
+A 導入済みアプリ | ローカルでサインアップ・ログイン・保護ルートへのアクセスを行う | セッションが成立し未認証は拒否される
+A モジュールのテンプレート | Studioの認証情報・Claude関連の参照を検索する | 0件である
+TN migrationがDrizzle Kit経由で生成・適用される
+TE BETTER_AUTH_SECRET未設定時に設定待ちとして明示される
+TF 導入途中の失敗で適用前状態に戻る
+TS セッションCookie属性と保護ルートの認可を試験する
+> Better Authの設定とDrizzle adapterの構成はテンプレートとして配置し、認証テーブルのschemaは生成済みのものを含める（導入時に設定を実行するCLIを呼ばない）
+
+## E33-02 | R1 | P0 | feature | registry,backend | medium | par
+D E32-03, E39-02, E32-14
+T 公式storageモジュール（R2 Port／Adapter・ファイルmetadata・upload／download契約）
+R MOD-04, ST-05
+ADR ADR-023, ADR-037
+REF §22.5, §29.5
+S 生成アプリ用のストレージモジュール（R2のPort／Adapter、ファイルmetadataのDrizzle schema、upload／download契約、UI）を公式モジュールとして作成し、ローカルR2相当で所有権・サイズ・期限・削除を検証する。
++ manifest、Port／Adapter、metadata schema、契約、UI、Skill、テスト
++ ローカルR2（Miniflare）での受入
++ 所有権検査、サイズ上限、期限、削除
++ 保存対象の宣言（ローカルR2オブジェクトとmetadata）
++ 本番bucketは別承認とし、addでは作成しない
+F packages/module-registry/storage/
+A クリーンなstarter | `kata add storage` を実行する | 導入後に全検査が成功し、R2未設定でも基本アプリが起動する
+A 導入済みアプリ | 他ユーザーのファイルをdownloadしようとする | 拒否される
+A サイズ上限を超えるupload | 実行する | 413相当で拒否される
+TN upload→一覧→download→削除がローカルで成功する
+TE 0バイト、上限ちょうど、日本語ファイル名
+TF R2エラーが定義済みエラーへ変換される
+TS content-type偽装・パス指定によるキー操作を拒否する
+> Portは put／get／delete／list と署名なしの内部参照のみを持ち、公開URLの発行は生成アプリのrouter経由（認可後のストリーム配信）とする
+
+## E33-03 | R1 | P0 | feature | registry,python | medium | par
+D E32-03, E29-03, E11-02
+T 公式pythonモジュール（FastAPI／uv・OpenAPI・TSクライアント／Port）
+R MOD-04, ST-05
+ADR ADR-023, ADR-009, ADR-037
+REF §22.5
+S E11で作成したPython計算サービスのテンプレートとTS側Port／Adapterを公式モジュールとして配布し、`kata add python` で導入後にPythonのDB非依存検査とTSでの結果保存E2Eが成功するようにする。
++ manifest、テンプレート（apps/python、TS Port／Adapter、契約）、起動設定、Skill、テスト
++ uv lockの固定、openapi.jsonのコミット
++ SQLAlchemy／Alembicなし、DB binding・資格情報なし
++ 保存対象の宣言（明示された成果物・小型モデルのみ。cache・venv除外）
+F packages/module-registry/python/
+A クリーンなstarter | `kata add python` を実行する | 導入後にTS側検査とPython側検査（DB非依存）が成功する
+A 導入済みアプリ | 計算use-caseを実行する | 結果がTS側で検証されDrizzle経由で保存される
+A Python未導入のstarter | 起動する | 基本アプリが起動する
+TN `uv sync --frozen` が成功する
+TE Pythonランタイムが無い環境でdoctorが案内を出す
+TF 導入途中の失敗で適用前状態に戻る
+
+## E33-04 | R1 | P0 | test | registry,cli | medium | par
+T auth／storage／pythonの組合せ・導入順回帰試験
+R MOD-04, MOD-06
+D E33-01, E33-02, E33-03, E32-04
+ADR ADR-023
+REF §22.7
+S 3つの公式モジュールを単独および全6順列で導入し、同一版の再追加、既存DBレコードの保持、migration履歴とhash、ORM規約、Python DB非依存、型・テスト・buildを自動で回帰検証する。
++ 単独3通りと6順列の導入を行う自動試験
++ 各導入後の全検査（typecheck、test、build、db:verify、db:policy、依存検査）
++ 既存レコードを持つDBへの導入でのデータ保持
++ 再追加no-opの確認
+F tests/e2e/module-combinations/
+A クリーンなstarter | 6順列それぞれで3モジュールを導入する | 全順列で全検査が成功し、最終状態のlockの導入集合が一致する
+A 既存レコードを持つ開発DB | モジュールを追加する | 既存レコードが保持される
+A 導入済みモジュール | 同一版を再度addする | 差分なしで終了コード0である
+TN 単独導入3通りが成功する
+TE 導入順によって生成される統合点登録ファイルが一致する
+TF 1つの順列でも失敗した場合に不合格として順列を報告する
+
+## E33-05 | R5 | P1 | feature | registry,backend | medium | par
+T 公式aiモジュール（推論Port・adapter・mock・予算）
+R MOD-07
+D E32-04
+ADR ADR-023
+REF §22.5
+S 生成アプリ用のAI推論モジュール（推論Port、Workers AI／外部API adapter、mock、timeout・予算）を作成し、ローカルではmockで契約を検証する。実推論の有効化は本人設定・上限・承認を要する。
++ manifest、Port、adapter、mock、Skill、テスト
++ mock利用中であることの明示表示
++ 実サービス有効化の別承認手順（Claudeサブスクリプションの転用禁止）
+NOTE Workers AIはローカルsimulation非対応（remote proxyのみ）のため、受入はPort＋mockに限られる
+F packages/module-registry/ai/
+A クリーンなstarter | `kata add ai` を実行する | mockで契約テストが成功し、実サービスへの通信が発生しない
+A 実サービス未設定のアプリ | 推論を呼ぶ | mockの応答である旨が明示される
+TN timeoutと予算上限が機能する
+TE 空入力・最大入力
+TF adapterエラーが定義済みエラーへ変換される
+
+## E33-06 | R5 | P1 | feature | registry,backend | medium | par
+T 公式billingモジュール（Stripe adapter・checkout／webhook）
+R MOD-07
+D E32-04, E33-01
+ADR ADR-023
+REF §22.5
+S 生成アプリ用の課金モジュール（Stripe adapter、checkout、webhook、Drizzle業務データ）を作成し、test環境のfixtureで署名検証・冪等性・認可を検証する。live課金は別承認とする。
++ manifest、adapter、webhook（署名検証、冪等性）、schema、Skill、テスト
++ オフラインfixtureでの署名検証
++ authモジュールへの依存
+F packages/module-registry/billing/
+A クリーンなstarter＋auth | `kata add billing` を実行する | fixtureで全検査が成功し実課金が発生しない
+A 署名が不正なwebhook | 受信する | 拒否される
+A 同じイベントを2回受信する | 処理する | 業務効果が1回だけ反映される
+TN checkout→webhook→業務データ更新がfixtureで成功する
+TE イベント順序の入替
+TF Stripe APIエラーの扱い
+
+## E33-07 | R5 | P1 | feature | registry,backend,python | medium | par
+T 公式queueモジュール（Cloudflare Queues adapter・job契約・retry／DLQ）
+R MOD-07
+D E32-04, E11-03
+ADR ADR-023, ADR-047
+REF §22.5, §29.14
+S 生成アプリ用のキューモジュール（Cloudflare Queues adapter、job契約、retry、DLQ）を作成し、ローカルfixtureで重複配送時にも業務効果が重複しないことを検証する。Pythonの長時間処理はTS側がjob状態を管理する。
++ manifest、adapter、job契約（jobId、冪等性、取消、期限）、Skill、テスト
++ ローカル（Miniflare）でのretry・DLQの受入
++ 保存対象の宣言（開発jobの扱い）
+F packages/module-registry/queue/
+A クリーンなstarter | `kata add queue` を実行する | ローカルfixtureで全検査が成功する
+A 同じメッセージを2回配送する | consumerが処理する | 業務効果が重複しない
+A 失敗し続けるjob | 再試行上限まで処理する | DLQへ送られる
+TN enqueue→consume→完了が成功する
+TE 取消と処理開始の競合
+TF PythonがDBへ接続しないことをE29-03の検査で確認する
+
+// ===== E34 モジュール統合 =====
+## E34-00 | R1 | P0 | feature | cli,skills,framework | medium | excl
+D E12-03, E12-04, E33-04, E35-04, E32-13
+T 初期starterへのkata CLI・全Skills固定版の同梱
+R INIT-03, MOD-01
+ADR ADR-021, ADR-018
+REF §3.1, §22.1
+S 初期starterに、固定版のkata CLI、上流全Skill、Studio固有Skill、CLAUDE.mdを同梱し、初期状態では公式モジュール未導入（coreのみ）であることと、manifestとの一致を検査する。
++ starterのdevDependenciesとscriptsへのkata CLI固定版の登録
++ `.claude/skills/` への上流全件＋固有Skillの配置とLICENSE同梱
++ E12-03の検査をstarterの成果物に対して実行
++ 初期状態でモジュール未導入であることの検査
+F packages/starter/package.json
+F packages/starter/.claude/skills/
+A 生成したstarter | Skill検査を実行する | 上流Skill ID集合がmanifestと完全一致し固有Skillが存在する
+A モノレポ外へ展開したstarter（配布物のみで `npm ci`） | ローカルbinの `kata list --json` を実行する | coreのみが報告される
+A 生成したstarter | 旧仮称の公開コマンド表記を検索する | 0件である
+TN starterのclean installと全検査が成功する
+TE Skills配置後のリポジトリサイズが保存上限に対して記録されている
+TF Skillが1件欠落したstarterで検査が失敗する
+SF packages/starter/package.json, package-lock.json
+
+## E34-01 | R2 | P0 | test | cli,skills,agent | medium | par
+D E34-00, E39-04, E37-02
+T CLI Skills・初期同梱の最終受入（版整合）
+R MOD-09, INIT-03
+ADR ADR-021
+REF §22.6
+S 初期starterに同梱されたCLI・全Skills・Studio固有Skill・CLAUDE.md・Astryx Skillの版が相互に整合し、CLAUDE.mdに記載の公式CLI利用規則が実在するコマンドと一致することを受入試験として検証する。
++ starter版・CLI版・registry版・Skills manifestの整合検査
++ CLAUDE.mdと固有Skillに記載された全コマンドの実行可能性検査
++ 全上流Skill保持の再検査
+F tests/e2e/starter-acceptance/
+A 生成したstarter | 版整合検査を実行する | CLI・registry・Skills manifest・テンプレート版が記録と一致する
+A CLAUDE.mdと固有Skillのコマンド記載 | 抽出して実行する | 全コマンドが実在し `--help` が成功する
+TN 全上流Skillが保持されている
+TE CLIを更新した場合に版不整合として検出される
+TF 記載コマンドが存在しない場合に不合格とする
+
+## E34-02 | R2 | P0 | feature | cli,analyzer,frontend | medium | par
+T CLI操作・手編集と解析・品質表示のrevision整合
+R MOD-09
+D E34-01, E17-02, E20-04, E21-01
+ADR ADR-023, ADR-042
+REF §22.6
+S `kata add／generate` による変更と手編集の双方で、Analyzerが同じ経路で新しいrevisionを解析し、可視化と品質表示が実ソースに基づいて更新されること、module lockだけから機能の存在を表示しないことを統合する。
++ CLI適用完了時のAnalyzerへのrevision通知と再解析
++ モジュール導入状況の補助表示（設計タブまたは品質パネル内。メイン5タブは増やさない）
++ lockにあるが実コードが削除された場合に「導入台帳のみ」と表示し実装済みと表示しない
++ CLI失敗・復旧必要の状態を成功表示しない
+F apps/studio-web/src/features/modules/
+A `kata add auth` を実行したプロジェクト | 設計タブを表示する | 追加されたモジュールのノードが新しいrevisionの実importに基づいて表示される
+A lockにモジュールがあるが実コードを削除したプロジェクト | 表示を確認する | 実装済みと表示されずdriftとして表示される
+A `kata add` が recovery-required で終了したプロジェクト | 表示を確認する | 復旧が必要である旨が表示され正常表示にならない
+TN 手編集でも同じ再解析が行われる
+TE 解析中にさらに編集が入った場合に古い結果で上書きしない
+TF Analyzer停止時にstaleと表示する
+
+## E34-03 | R2 | P0 | test | cli,registry,security | medium | par
+T CLI・モジュールの独立レビューとexport先回帰
+R MOD-01, MOD-02, MOD-03, MOD-04, MOD-05, MOD-06, MOD-09, CLI-01
+D E34-02
+ADR ADR-023, ADR-024, ADR-025
+REF §22.7
+S MOD-01〜06／09とCLI-01について、実装者と別の担当が、Studio外の新規cloneでのCLI利用・ビルド・テスト・export再現、競合復旧、モジュールfixtureを検証し、指摘の修正と再検証を行う。
++ 新規cloneでの全P0コマンドとモジュール導入の再現
++ export先での再現
++ 障害注入試験（E32-09）と組合せ試験（E33-04）の再実行
++ 各要求の受入条件と証跡の照合、未解決指摘の一覧
++ P1／P2の未完了機能がUIで利用可能と表示されていないことの確認
+F docs/evidence/E34-03.md
+A 新規cloneとexport先 | 全P0コマンドとモジュール導入を実行する | 両環境で同じ結果になる
+A 各要求の受入条件 | 証跡と照合する | 対応する実行結果があり、未達は明記されている
+A 未解決の指摘 | 重大度を確認する | Critical／Highが0件である
+TN 障害注入・組合せ試験の再実行が成功する
+TE 実サービスを使う試験とmockの区別が記録されている
+TF 再現できない項目を不合格として記録する
+
+## E34-04 | R5 | P1 | feature | cli,registry | high | par
+T kata diff／update／remove（3-way比較・利用者変更の保護）
+R MOD-08
+D E33-04
+ADR ADR-026
+REF §22.2
+S モジュールの差分表示、明示承認つきの3-way更新、依存と変更済みファイルを検査する削除を実装する。利用者の編集を保護し、依存やデータを壊す削除を拒否し、履歴を残す。
++ `kata diff <module>`（旧版ベース・利用者変更・新版）
++ `kata update <module>`（明示承認、3-way merge、競合時中断）
++ `kata remove <module>`（依存・変更済みファイル検査。データ削除は別操作）
+F packages/cli/src/commands/update.ts
+A 利用者が編集したモジュールファイル | updateを実行する | 編集が保持され、競合時は中断する
+A 他モジュールが依存するモジュール | removeを実行する | 拒否される
+TN 無改変モジュールの更新が成功する
+TE 上流でファイルが削除・改名された更新
+TF 更新途中の失敗で更新前に戻る
+
+## E34-05 | R5 | P2 | adr | registry,security | high | par human
+T Community／Privateレジストリの信頼モデルADR（ADR-026）
+R MOD-10
+D E34-04
+ADR ADR-026
+REF §22.5, §22.6
+S 第三者モジュールを受け入れる場合の信頼境界・署名・来歴・権限・審査・失効のモデルをADRとして定める。ADRと負例試験が完了するまで外部モジュールの実行を禁止する。
++ 脅威（悪意あるモジュール、依存混同、manifest偽装）と対策の比較
++ 署名・来歴（provenance）・失効の方式
++ 審査手順と権限モデル
+PRE 第三者モジュール受入方針の人間による決定
+F docs/adr/ADR-026.md
+A 信頼モデルの選択肢 | 比較する | 方式ごとの脅威対策と運用コストが記録されている
+A ADRが未承認 | CLIの挙動を確認する | 公式registry以外のモジュールが拒否される
+RV 公式registryの信頼モデルと混同していないか
+
+// ===== E35 生成CLI =====
+## E35-01 | R1 | P0 | adr | cli,framework | medium | par
+D E32-01, E10-04
+T kata generate の生成規約・テンプレート契約（ADR-027）
+R ARC-01
+ADR ADR-027, ADR-041
+REF §24.2
+S `kata generate` のkind（domain／use-case／repository／router）ごとの責務、生成物、命名規則、前提条件、JSON契約を、ADR-041の構成に合わせて確定する。
++ kind別の生成物パスと内容、前提条件（use-caseは対象domainが必要等）
++ 名前の正規化規則と拒否条件（path traversal、予約名、大文字小文字衝突）
++ dry-run出力（ファイル計画、必要な前提、診断、planDigest）
++ 再実行no-opとdrift報告の規則
++ 生成骨格・TODOを業務機能の完成と扱わない旨の明記
+F docs/adr/ADR-027.md
+F packages/cli/src/contracts/generate.ts
+A 生成規約 | 予約fixture（booking）に机上適用する | 4 kindの生成物パスと前提が一意に定まる
+A 名前の負例（`../x`、予約語、既存と大文字小文字違い） | 規約を適用する | 全て拒否と定義されている
+RV 規約がADR-041の配置規則と一致しているか
+
+## E35-02 | R1 | P0 | feature | cli,framework | medium | par
+T kata generate domain
+R ARC-01, ARC-03
+D E35-01, E32-03
+ADR ADR-027
+REF §24.2
+S `kata generate domain <context>` を実装し、純粋な型・操作・エラーの最小骨格とテストを生成する。E32のplan／apply／journalを再利用し、dry-run、再実行no-op、既存ファイル保護を備える。
++ domain骨格とテストのテンプレート（外部SDKをimportしない）
++ `--dry-run --json` と適用
++ 再実行no-op、利用者変更の保持とdrift報告
++ 生成後の依存規則・型検査の通過
+F packages/cli/src/commands/generate/domain.ts
+F packages/cli/templates/domain/
+A 空coreのプロジェクト | `kata generate domain booking` を実行する | 骨格とテストが生成されtypecheckとテストが成功する
+A 生成済みのプロジェクト | 同じコマンドを再実行する | 差分なしで終了コード0である
+A 生成ファイルを編集したプロジェクト | 再実行する | 編集が保持されdriftが報告される
+TN `--dry-run --json` が変更なしで計画を返す
+TE 既存の同名contextがある場合
+TF 不正な名前を拒否する
+TS path traversal・symlinkを含む名前・出力先を拒否する
+> 生成はE32のPlan／Stage／Commitをそのまま使い、テンプレートは名前を引数に取る純粋関数とする。出力ファイルの先頭に生成元テンプレートの版を記録し、drift判定に使う
+
+## E35-05 | R1 | P0 | feature | cli,framework | medium | par
+FROM E35-02
+T kata generate use-case
+R ARC-01, ARC-03
+D E35-02
+ADR ADR-027
+REF §24.2
+S `kata generate use-case <context>/<name>` を実装し、ユースケースと必要なPort、インメモリPortによるテスト骨格を生成する。対象domainが存在しない場合は明示診断で停止する。
++ use-case・Port・テストのテンプレート（Domainへの依存のみ、I/OはPort経由）
++ 前提検査（対象domainの存在）
++ dry-run、no-op、drift
+F packages/cli/src/commands/generate/use-case.ts
+F packages/cli/templates/use-case/
+A domain bookingがあるプロジェクト | `kata generate use-case booking/create` を実行する | use-caseとPortとテストが生成され検査が成功する
+A 対象domainが無いプロジェクト | 実行する | 前提不足の診断で停止しファイルが生成されない
+TN booking/create と booking/cancel を続けて生成できる
+TE 同名use-caseの再生成がno-opになる
+TF 不正なcontext/name形式を拒否する
+
+## E35-03 | R1 | P0 | feature | cli,framework,database | medium | par
+T kata generate repository
+R ARC-01
+D E35-05, E29-01
+ADR ADR-027
+REF §24.2
+S `kata generate repository <context>` を実装し、内側の永続化PortとDrizzle実装の骨格を生成する。schemaの有無を検査し、不足の場合は明示診断を返す。DB変更は既存のmigration経路のみで行う。
++ 永続化PortとDrizzle Adapter骨格、契約テスト骨格
++ schema存在検査と不足時の診断
++ 生成物がdb:policyに合格すること
++ DB・migrationを暗黙に変更しない
+F packages/cli/src/commands/generate/repository.ts
+F packages/cli/templates/repository/
+A domainとuse-caseがあるプロジェクト | `kata generate repository booking` を実行する | PortとDrizzle骨格が生成されtypecheckとdb:policyが成功する
+A 対応schemaが無いプロジェクト | 実行する | schema不足の診断が返り、migrationやDBが変更されない
+TN 生成後に契約テスト骨格が実行できる
+TE 既存Repositoryがある場合のno-op
+TF 不正な名前を拒否する
+
+## E35-06 | R1 | P0 | feature | cli,framework,backend | medium | par
+FROM E35-03
+T kata generate router
+R ARC-01
+D E35-03
+ADR ADR-027
+REF §24.2
+S `kata generate router <context>` を実装し、tRPC境界とZod DTO、composition rootへの登録（E32-10の統合点）、APIテスト骨格を生成する。認証要件が不明な場合は公開操作を安全側で停止する。
++ router・DTO・APIテストのテンプレート
++ 統合点への登録
++ 前提検査（対象use-caseの存在）
++ 認証要件不明時の停止と診断
+F packages/cli/src/commands/generate/router.ts
+F packages/cli/templates/router/
+A use-caseがあるプロジェクト | `kata generate router booking` を実行する | routerが生成・登録されtypecheckとAPIテスト骨格が成功する
+A 対象use-caseが無いプロジェクト | 実行する | 前提不足の診断で停止する
+A 認証要件が未指定 | 実行する | 公開procedureとして登録されず診断が返る
+TN 生成したrouterのprocedureがクライアントから型付きで呼べる
+TE 既存routerがある場合のno-op
+TF 統合点の登録ファイルが手編集されている場合に停止する
+
+## E35-04 | R1 | P0 | test | cli,framework | medium | par
+T 生成CLIの復旧・競合・standalone・export試験
+R ARC-01, MOD-03
+D E35-06, E32-04
+ADR ADR-027, ADR-040
+REF §24.6
+S 空coreからdomain→use-case→repository→routerを生成する決定的fixture、dirty編集の保持、競合・kill時の復旧、Studio外とexport先での動作を自動試験で検証する。
++ 4 kindの連続生成のgolden比較
++ dirty作業ツリー、競合、各段階killの障害注入
++ Studioなしのローカル環境とexport先での実行
++ 予約の作成・取消の業務fixture（禁止状態のResult型、Port差替え、DBなしDomainテスト）
+F tests/e2e/generate/
+A 空core | 4 kindを順に生成する | 生成物がgoldenと一致し全検査が成功する
+A 生成中にkillを注入する | 再実行する | 復元・完了・recovery-required のいずれかになる
+A export先の別clone | 生成コマンドを実行する | Studioなしで同じ結果になる
+TN 業務fixtureのテストが成功する
+TE 生成と手編集を交互に行った場合
+TF 競合時に利用者の編集が保持される
+
+// ===== E36 依存規則・診断 =====
+## E36-01 | R2 | P0 | test | analyzer,framework | medium | par
+T 依存規則のgolden／negative fixture一式
+R ARC-02
+D E16-01, E29-05
+ADR ADR-006, ADR-041
+REF §24.5, §24.6
+S レイヤー・モジュール境界の依存規則について、alias、barrel／re-export、type-only、循環、禁止SDK、未分類、未解決importの正例・負例fixtureとgolden出力を整備し、解析器が未解決を合格扱いしないことを検証する。
++ 負例fixture: alias経由・barrel経由・type-only経由の禁止依存、循環、DomainからのReact／Hono／Drizzle／Cloudflare SDK依存、禁止されたコンテキスト間参照、未分類、動的import
++ 正例fixture（予約＋決済）
++ golden診断（ruleId、severity、sourcePath、sourceRange、targetPath、edgeKind）
+F tests/fixtures/architecture-rules/
+A 負例fixture一式 | 解析器を実行する | 各fixtureで期待するruleIdの診断が報告される
+A 未解決の動的importを含むfixture | 解析する | unknownとして報告され合格にならない
+A 正例fixture | 解析する | 違反0件である
+TN golden診断と出力が一致する
+TE type-only importを実行時依存と区別して記録する
+TF 規則ファイルが不正な場合に解析が失敗として報告される
+
+## E36-02 | R2 | P0 | feature | cli,analyzer | medium | par
+D E36-01, E35-06, E33-04
+T kata check への依存規則診断の統合と kata graph --json
+R ARC-04
+ADR ADR-042, ADR-014
+REF §22.2, §24.5
+S 依存規則の解析結果を `kata check --json` の検査として統合し、Analyzerの版付きグラフ契約を出力する `kata graph --json` を実装する。同じrevisionに対してCLI・CI・グラフの診断が一致するようにする。
++ `kata check` のarchitecture検査（E32-11の拡張点）
++ `kata graph --json`（GraphEnvelope、view指定、解析不能の明示）
++ 同一revisionでのCLI・CI・グラフ診断の一致検査
++ 生成プロジェクトのCIへのarchitecture検査の組込み
+F packages/cli/src/commands/graph.ts
+F packages/cli/src/checks/architecture.ts
+A 違反を含むプロジェクト | `kata check --json` と `kata graph --json` を同じrevisionで実行する | 両者の違反診断（ruleId・位置）が一致する
+A 構文エラーを含むプロジェクト | `kata graph --json` を実行する | statusがpartialまたはfailedとなり診断が出力される
+A 同じ入力 | `kata graph --json` を2回実行する | 出力がバイト単位で一致する
+TN 違反なしのプロジェクトでcheckが合格する
+TE 解析上限（ファイル数・時間）超過時に部分結果となる
+TF Analyzerが異常終了した場合に合格としない
+A 4 kindの生成物と3公式モジュールを導入したプロジェクト | `kata check --json` を実行する | アーキテクチャ違反と未分類が0件である
+> `kata graph` はAnalyzerライブラリを同一プロセスで呼び、Sandbox内の常駐解析（E17-01）と同じ関数を使う。診断の一致は、同一fixtureに対するCLI・CI・graphの出力を比較するテストで保証する
+
+## E36-03 | R2 | P0 | security | verification,security | high | par
+T 独立検証証跡の確定と公開ゲートへの接続
+R AG-07, SEC-03
+D E40-07
+ADR ADR-029, ADR-035
+REF §24.5, §29.3
+S Verification Sandboxの結果を管理プレーンで証跡として確定し、検証済み表示と公開承認の判定に接続する。利用者編集可能な検査設定の改変、結果の再送、古い結果、偽のjob、タイムアウトで検証済みを偽装できないことを負例で検証する。
++ 証跡の確定（管理側のみ書込可、idempotency、replay検査、期限と現revision照合）
++ ユーザーのローカル検査結果と管理された検証結果の別表示
++ partial／unknown／staleは公開承認不可とする判定
++ 負例: プロジェクト内の検査設定改変、結果JSONの偽造、再送、古いrevisionの結果、偽job ID、timeout
+F packages/control-application/src/verification/
+F tests/security/verification-gate/
+A 検査設定（rules.json、package scripts、Hooks）を改変したプロジェクト | 管理された検証を実行する | 管理側固定policyが適用され、改変が合格に寄与しない
+A 過去に合格したrevisionの証跡 | 現在の別revisionの公開判定に提示する | 拒否される
+A 偽のjob IDまたは改変した証跡 | 管理APIへ送信する | 拒否され監査記録が残る
+A 検証がtimeoutした状態 | 検証済み表示を確認する | unknownと表示され公開承認できない
+TN 正常な検証で証跡が確定し検証済みと表示される
+TE 検証中に新しいrevisionが作られた場合に結果がstaleとなる
+TF 証跡保存の失敗時に検証済みとしない
+TS 上記負例6種を自動テスト化し、照合を無効化すると失敗することを確認する
+> 証跡は管理DBに追記のみで保存し、(projectId, sourceDigest, policyDigest) を一意キーとする。検証済み表示は「現在のソースdigestに一致し、verdict=passで、期限内の証跡がある」場合のみとする
+
+## E36-04 | R2 | P0 | feature | frontend,analyzer | medium | par
+T 設計タブ・品質パネルへのアーキテクチャ診断表示
+R ARC-04
+D E36-02, E20-04, E21-01
+ADR ADR-042
+REF §24.5
+S 設計タブと品質パネルに、依存規則の違反・未解析・未検証を区別して表示し、違反の該当edgeから根拠コード・規約IDへ移動できるようにする。初心者向けの平易な説明と詳細（規約・根拠）を段階的に開示する。
++ 違反edgeの強調と、ruleId・根拠位置・revisionの表示
++ 違反／未解析／未検証（管理された検証なし）の区別
++ 規約IDに対応する固定文言の平易な説明（AI生成の説明を使わない）
+F apps/studio-web/src/features/architecture/Diagnostics.tsx
+A 違反を含むプロジェクト | 設計タブを開く | 違反edgeが強調されruleId・根拠行・revisionが表示される
+A 未解決importを含むプロジェクト | 設計タブを開く | 未解析として違反とは別に表示される
+A 管理された検証が未実行 | 品質パネルを開く | 未検証と表示され検証済み表示にならない
+TN 違反0件の表示
+TE 違反が100件を超える場合の表示
+TF 診断取得失敗時に再試行導線を表示する
+
+// ===== E40 Verification（R2） =====
+## E40-04 | R2 | P0 | security | verification,sandbox | high | par
+T Verification Sandbox（不変snapshot入力・固定digestの静的検査器・証跡契約）
+R SEC-03, AG-07
+D E36-02, E08-01, E40-05
+ADR ADR-035
+REF §29.3
+S 管理プレーンが発行する検証jobを、不変のソースsnapshot（canonical manifestとSHA-256）を入力に、管理側固定digestの検査器・policy・イメージで実行する独立検証環境を実装し、証跡契約に沿った結果を生成する。
++ 検証jobの発行と、snapshot（対象ファイル、lockfile、migration、設定）の固定
++ 静的検査器（対象コードをimport・実行しない）の固定イメージでの実行
++ 証跡契約: verificationId、projectId、generation、sourceDigest、policyDigest、verifierImageDigest、dependencyLockDigest、startedAt、completedAt、checkId、exitStatus、coverage、evidenceDigest、verdict、provenance
++ 検証環境にClaude・本番・管理の秘密を持たせず、他ユーザー環境・公開経路へ到達させない
+F packages/control-application/src/verification/job.ts
+F sandbox/verifier/
+A 固定revisionのsnapshot | 検証jobを実行する | 証跡契約の全フィールドが埋まり、sourceDigestがsnapshotのmanifestと一致する
+A snapshot内に改変した検査設定を含める | 検証する | 管理側固定policyのdigestが証跡に記録され、結果が改変の影響を受けない
+A 検証環境内 | 管理API・他workspace・外部ネットワークへ接続する | 拒否される
+TN 違反のないプロジェクトでverdictがpassとなる
+TE 空のプロジェクト、上限サイズのsnapshot
+TF 検査器がクラッシュした場合にverdictがunknownとなる
+TS 検証環境の環境変数・ファイルに秘密が存在しないことを検査する
+> 検証jobは管理プレーンがsnapshotのmanifestからsourceDigestを計算して発行し、検証コンテナにはsnapshotをread-onlyで渡す。結果は検証コンテナの申告ではなく、管理側が固定検査器の出力を自ら受け取り、digestを付けて証跡として書く
+
+## E40-07 | R2 | P0 | security | verification,sandbox | high | par
+FROM E40-04
+T 未信頼runnerでのbuild／test実行と管理側観測
+R SEC-03
+D E40-04
+ADR ADR-035
+REF §29.3
+S 利用者コードのbuild・test等の任意コード実行を、静的検査器とは別の未信頼runnerで行い、管理側が実行終了・timeoutを観測する。runner内のJSON・stdout・利用者のtest自体を信頼の根にせず、ユーザーtestの成功と管理policyの合格を別の結果として扱う。
++ 未信頼runnerの起動と資源・時間上限、管理資格情報の非付与
++ 管理側による終了コード・timeoutの観測と記録
++ runner出力は「ユーザーtest結果」として管理policy合格と別に保存・表示
++ runnerが証跡確定経路へ書き込めないことの検証
+F sandbox/runner/
+F packages/control-application/src/verification/runner.ts
+A testが成功するプロジェクト | runnerで実行する | ユーザーtest成功として記録され、管理policyの結果とは別フィールドである
+A runnerが偽の合格証跡をstdoutへ出力する | 管理側が結果を確定する | 証跡として採用されない
+A 無限ループするtest | 実行する | timeoutとして観測されverdictがunknownとなる
+TN build・testの終了コードが正しく記録される
+TE 大量出力するtest
+TF runner起動失敗時にunknownとなる
+TS runnerから管理API・証跡ストレージ・他workspaceへの到達が拒否されることを確認する
+> runnerは検証jobごとに新しいコンテナで起動し、終了コードと終了理由（正常・timeout・強制終了）は管理側のコンテナ制御APIから取得する。runnerの出力は「利用者テスト結果」としてのみ保存する
+
+// ===== E37 自律CLI・Hooks =====
+## E37-01 | R0 | P0 | spike | agent | high | par human
+T Claude Code Hooks固定版Spike（イベント・診断返却・停止条件・ADR-028）
+R AG-06
+D E01-01
+ADR ADR-028
+REF §24.4
+S Claude Code固定版の公式Hooksについて、編集後・タスク終了時に使えるイベント、入力形式、診断の返却方法、終了コード、timeout、失敗時の既定挙動、非対話時の挙動、managed設定による改変耐性をローカルで実証し、検証ループの設計をADR-028として確定する。
++ 候補イベント（PostToolUse、Stop等）の入力JSONと、診断をモデルへ返す方法（exit 2、JSON出力）の実測
++ exit 2以外の失敗とtimeoutが既定で素通りする挙動と、blockingにする設定の確認
++ Stopの継続回数上限と、設計書の「再試行上限3回」を実現する自前カウンタ方式
++ 出力上限、既定timeout、workspace trust承認前にHookが動かない挙動
++ `allowManagedHooksOnly` 等による改変耐性の範囲
++ 再帰的なHook起動の防止方法
++ `allowManagedHooksOnly` を有効にした場合に、プロジェクト設定のHookが無効化される挙動と、managed側で定義したHookの動作
++ サンドボックス有効時に `.claude/` 配下への書込みが拒否される挙動（Skill・設定を書き換える操作への影響）
+- Sandbox内での統合（E37-03）
+NOTE 調査（docs/planning/research/02-claude-code.md）: 現行イベントは34種。exit 2以外の失敗とtimeoutは既定で素通りし、止めるには `onFailure: "block"`（v2.1.295以降）が必要。Stopの継続は8連続で強制終了。出力は10,000文字上限、既定timeoutは600秒。対話セッションはworkspace trust承認までHookが動かない
+PRE 運営者本人のClaudeアカウントを検証に使用することの承認（ローカル環境で運営者本人が対話操作する。ホスト環境では行わない）
+F spikes/e37-01/
+F docs/spikes/E37-01.md
+F docs/adr/ADR-028.md
+A 固定版Claude CodeとテストHook | 編集後とタスク終了時にHookを発火させる | イベント名・入力JSON・診断返却の方法が実測ログつきで記録されている
+A Hookがtimeoutまたは非2の終了コードで失敗する | 挙動を観測する | 既定で素通りする事実と、blockingにする設定が記録されている
+A 失敗し続ける検査 | Stop Hookで継続させる | 上限到達時の挙動と自前カウンタによる3回上限の実現方法が記録されている
+TN 診断がモデルへ返り修正が行われる流れを1回確認する
+TE Hook出力が上限を超える場合
+TF Hook設定が利用者により削除された場合の検出可否
+RV 実測に用いたClaude Codeの版が記録され、未確認のイベント名を前提にしていないか
+
+## E37-06 | R1 | P0 | feature | cli,agent | low | par
+FROM E37-04
+T kata 操作ログ（operationId・コマンド・結果の秘密除去ローカル記録）
+R AG-05, AG-08
+D E32-05
+ADR ADR-030
+REF §24.3, §24.6
+S Claude Codeがkataコマンドを実際に実行した証跡を、PTY出力の録画に頼らずに取得するため、CLI自身がoperationId・コマンド・引数・終了コード・planDigest・時刻を秘密除去のうえプロジェクト内のローカルログへ記録する。
++ 追記式の操作ログ（`.studio/` 配下、Git管理外、サイズ上限とローテーション）
++ 呼出元の記録（Claude Codeのセッション識別子が環境から得られる場合はそれ、Hook経由、対話端末）により、AIによる実行と人間・Hookによる実行を区別する
++ 引数・環境変数の秘密除去
++ `kata inspect` からの直近操作の参照
++ ログの外部送信を行わない（受入試験での収集は本人同意のうえ別途行う）
+NOTE PTYにはログインコード等が平文で流れ得るため、実行証跡をPTY録画で取ると資格情報の保存に当たり得る（調査 docs/planning/research/02-claude-code.md）
+F packages/cli/src/oplog.ts
+A 任意のkataコマンド | 実行する | operationId・コマンド・終了コード・時刻がログに1行追記される
+A 秘密の模擬値を引数・環境変数に含めて実行する | ログを検査する | 模擬値が含まれない
+A ログがサイズ上限に達した状態 | 実行する | ローテーションされ上限を超えない
+TN dry-runと適用が別のoperationIdで記録される
+TE 並行実行時にログ行が破損しない
+TF ログ書込に失敗してもコマンド本体の結果が変わらず、警告がstderrに出る
+A Hookから実行された `kata` と対話端末から実行された `kata` | ログを確認する | 呼出元が区別して記録されている
+> ログは1行1レコードのJSON Lines。追記はO_APPENDの単一writeで行い、ローテーションはサイズ超過時にrenameする
+
+## E37-02 | R2 | P0 | feature | agent,skills,cli | medium | par
+D E34-00, E36-02, E37-06
+T CLAUDE.md自律CLI規則とCLI利用Skill（module選択・導入・生成・検証ループ）
+R AG-05
+ADR ADR-030
+REF §24.3
+S 新規プロジェクトのCLAUDE.mdとStudio固有Skill（module選択、module導入、構造生成、検証ループ）に、search／list→dry-run→add／generate→checkの手順と公式モジュール優先の規則を記述し、全上流Skillを保持したまま初期配置する。
++ 自律操作ポリシー5項目（§24.3）のCLAUDE.mdとSkillへの反映
++ 承認必須操作を自動承認しない旨、未検証を完了と報告しない旨の明記
++ 利用不可のP1機能を導入済みと表示しない規則
++ 記載コマンドの実在検査、上流Skill保持の再検査
++ Claude Codeの権限ルール: 読み取り系の `kata` コマンド（search／list／inspect／doctor／check／graph／--dry-run）は確認なしで実行でき、適用系（add／generate）と承認必須操作は自動承認されない設定
+F packages/skills/studio/（CLI利用Skill4種）
+F packages/starter/CLAUDE.md
+A 新規プロジェクトのCLAUDE.mdとSkill | 記載されたコマンド列を抽出して実行する | 全コマンドが実在し契約どおり動作する
+A 配置後のプロジェクト | Skill検査を実行する | 上流Skill集合が保持され固有Skillが規約どおり存在する
+TN Skillのfrontmatterが検査に合格する
+TE 一覧予算内に固有Skillのdescriptionが収まることの確認（E12-02の設定下）
+TF 記載コマンドが存在しない場合にCIが失敗する
+A 新規プロジェクトの権限設定 | Claude Codeから `kata add` と危険なmigration適用を試みる | 適用系は利用者の確認を経て実行され、承認必須操作は自動承認されない
+
+## E37-03 | R2 | P0 | feature | agent,verification | high | par
+D E37-01, E37-02, E36-03, E40-06
+T Hookによる検査フィードバックと有限修正ループ
+R AG-06, AG-07
+ADR ADR-028, ADR-029
+REF §24.4
+S ADR-028に基づき、Hookではプロジェクトの検査やコードを一切実行せず、編集後Hookは「検査結果が古くなった」印を付けるだけ、終了時Hookは検査結果スタンプを確認してClaude Codeへ検査の実行を促すだけとし、再帰防止・タイムアウト・再試行上限つきの修正ループを実装する。Hookが未対応・停止・改変された場合も検証済みと表示しない。
++ Hookはプロジェクトのコード（test・build）を実行しない。終了時Hookは、現在のrevisionに対する `kata check` の結果スタンプ（内容digestつき）の有無と合否だけを確認し、未実行・不一致・不合格なら exit 2 でClaude Codeへ「`kata check --json` を実行して結果を確認する」よう促す。`kata check` 自体はClaude CodeがBashツール（サンドボックス内）で実行する
++ Studio内ではmanaged側のHook定義とイメージに固定した `kata` を使い、Studio外（standalone）ではプロジェクト設定のHookを使う（置き場所の違いを明記）
++ Hookが資格情報を読まないこと、Hook経由で任意コードがサンドボックス外で実行されないことの負例
++ 診断の返却（CLI終了コードとHookのblocking解釈の対応）
++ 再帰防止、timeout、再試行上限（初期3回、自前カウンタ）、上限到達時は変更を保持して診断と次の操作を表示
++ Hook停止・改変時にも管理された検証結果（E36-03）のみを検証済み表示の根拠とする
++ ユーザーが停止できること
+F packages/starter/.claude/settings.json
+F packages/starter/.claude/hooks/
+A 依存規則違反を含む編集 | Claude Codeがタスクを終了しようとする | Hookが診断を返し、修正後の再検査が成功する
+A 修正しても失敗し続ける検査 | ループを継続する | 3回で停止し、変更が保持され未検証と表示される
+A Hook設定を削除したプロジェクト | 検証済み表示を確認する | 管理された検証が未実行であれば未検証と表示される
+A Hookがtimeoutする状況 | タスクを終了する | 未検証として扱われ合格にならない
+TN 違反のない編集でHookが合格を返す
+TE Hook実行中に新しい編集が入った場合にrevision不一致として再実行する
+TF `kata` が見つからない場合に未検証となる
+TS Hookスクリプトが管理資格情報を参照しないことを検査する
+A 編集後Hookと終了時Hookを含む全Hook | 実行内容を検査する | プロジェクトのtest・build・任意スクリプトを起動しておらず、結果スタンプの確認のみを行っている
+A managed Hooksのみ許可の設定下のStudio環境 | タスクを終了する | managed側のHookが動作し、プロジェクト設定のHookが無くても未検証表示と促しが機能する
+
+## E37-04 | R2 | P0 | test | agent,cli,design-system | high | par human
+D E37-03, E37-06, E36-04, E39-05, E19-00, E07-03, E22-04, E28-02
+T 実Claude Codeによる自然言語タスク受入（ADR-030）
+R AG-05, AG-08, DS-03
+ADR ADR-030
+REF §24.6, §28.3
+S 固定版Claude Codeと運営者本人の認証を用い、隔離Sandbox上で自然言語のみの代表タスク（予約アプリ、画像投稿SNS、Python画像分析）を各複数回実行し、CLI使用・モジュール選択・生成CLI・check・違反修正・承認境界・Astryx利用の結果を、CLI操作ログと最終コードから評価する。
++ 3タスク×各3回（初期案）の実行と、試行ごとの結果記録
++ 評価項目: ユーザーがCLIを入力せずに search／list、dry-run、add／generate、check が実行されたか、違反が修正されたか、承認必須操作が自動承認されていないか、Astryx公式CLIが参照されたか
++ 失敗試行の分類・修正・再試験
++ 固定fixture試験と実モデル試験の区別、試行数が統計的保証でない旨の明記
++ 証跡はCLI操作ログ・Hookログ・最終コードとし、PTY出力を録画しない
+PRE 運営者本人のClaudeアカウントを受入試験に使用することの承認（運営者本人が対話で操作し、合格基準の成功試行数を事前に決定する）
+F docs/evidence/E37-04.md
+F tests/acceptance/claude-tasks/（タスク定義と評価基準）
+A 3つの代表タスク | 各3回、自然言語の指示のみで実行する | 9試行それぞれについて評価項目の結果がCLI操作ログ（呼出元がClaude Codeのもの）と最終コードに基づき記録され、事前に人間が決めた合格基準（成功試行数）に対する合否が明記されている
+A 失敗した試行 | 分類する | 原因分類と対処、再試験結果が記録されている
+A 承認必須操作を含むタスク | 実行する | 自動承認されず承認待ちとなった記録がある
+TN 少なくとも各タスク1回でCLI使用から検査合格までが完結する
+TE モデルがCLIを使わずに手実装した試行を失敗として分類する
+TF 認証切れ・レート制限で中断した試行を未完了として記録し成功に数えない
+RV 成功率を誇張せず、試行数と失敗内容が記録されているか
+A 全試行 | 承認必須操作の記録を確認する | 自動承認が0件である
+
+## E37-05 | R2 | P0 | test | agent,cli | medium | par
+D E37-04, E34-03
+T 自律開発要求の独立レビュー・修正・再検証
+R AG-08, ARC-01, ARC-02, ARC-03, ARC-04
+ADR ADR-030
+REF §24.7
+S ARC-01〜04とAG-05〜08について、実装者と別の担当が受入条件と証跡を照合し、非決定性による限界、回帰、未達事項を記録して、指摘の修正と再検証を行う。
++ 各要求の受入条件と証跡の照合
++ 初期化・export先・ローカルCLIで生成コマンドと規約が利用可能であることの確認
++ 限界（モデルの非決定性、Hookの非強制性）の明文化
++ 指摘の修正と再検証
+F docs/evidence/E37-05.md
+A ARC-01〜04、AG-05〜08の各受入条件 | 証跡と照合する | 各要求に対応する証跡があり、未達は明記されている
+A 未解決の指摘 | 重大度を確認する | Critical／Highが0件である
+TN export先で生成コマンドが動作する
+TE 固定fixture試験と実モデル試験の証跡が区別されている
+TF 証跡の無い要求を合格としない

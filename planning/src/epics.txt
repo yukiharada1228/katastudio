@@ -1,0 +1,355 @@
+# E01 | 規約・ライセンス・名称・利用者向け文書 | legal
+B 外部提供の前提となる外部条件（Claude Codeの第三者ホスティング条件、年齢条件、第三者資産のライセンス、名称の利用可能性、利用規約・プライバシーポリシー）を一次資料で確認し、人間の判断と承認を記録する。未確認の場合は外部提供を停止する。
+REF §8, §16, §18, §30
++ Claude Code利用条件の台帳化とAnthropicへの照会、VideoQ・Skills・code-server・Astryx等のライセンス台帳、VideoQ利用許諾方式とKataStudio公開ライセンスの決定、名称・bin名の確認、利用者向け文書
+- 法的結論の断定、規約の回避策の検討、npm公開・商標出願の実施
+REL E09・E38（VideoQ抽出）はE01-03の決定に、E40-06（信頼境界の決定）とE05-G01はE01-04の判断に依存する
+REL E24（イベント試用）とE44-02（公開判定）は本Epicの承認記録を前提とする
+DONE 全台帳に一次資料の参照と取得日があり、人間の判断事項に承認者・承認日が記録されている
+DONE 未確認・不可の項目が planning/release-gates.json のNo-Go条件へ反映されている
+
+# E02 | Sandbox SDK実地Spikeと実行基盤の決定 | sandbox, infrastructure
+B Cloudflare Sandbox SDKは1.0で全面的に書き換えられており、設計書が想定したAPI（preview URL発行、session、sleepAfter等）は存在しない。実デプロイでPTY・IDE・Preview・ライフサイクルを実測し、自作が必要な範囲を含めて実行基盤を決定する。
+REF §4, §7, §17, §29.1
++ 固定版SDKの実デプロイ試験基盤、PTY／WS、code-serverの別origin埋め込み、Preview中継とHMR、ライフサイクル・費用の実測、検証用ドメイン、ADR-002
+- 本実装（E06、E19）、資格情報境界・egress・origin分離の検証（E40）
+REL E40の各Spikeは本Epicの試験基盤（E02-01）を利用する
+REL E04・E06・E03-03はE02-05（ADR-002）の決定に依存する
+DONE E02-01〜04の実測結果が docs/spikes/ に記録され、ADR-002が人間の承認つきでacceptedである
+DONE 検証用リソースが停止・削除され費用概算が記録されている
+
+# E03 | 基盤モノレポ・CI・開発規約・テスト環境 | infrastructure
+B 全Issueが前提とするモノレポ、CI、fixture基盤、自律実装ワークフロー規約、隔離テスト環境、依存供給網の衛生を整える。
+REF §5, §14, §15
++ npm workspaces、型検査・Lint・テスト・buildのCI、ADR／Issue／PRテンプレート、自律実装規約、テスト用Cloudflare環境、lockfile検査・SBOM・脆弱性スキャン
+- 個別パッケージの実装、本番環境
+REL ほぼ全Epicの入口。E03-01は多くのIssueの直接・間接の前提となる
+DONE clean cloneでCI全ジョブが成功し、自律実装規約とテンプレートが整備されている
+
+# E04 | 管理ドメイン・Workspace調停・control-api骨格 | backend
+B workspaceのライフサイクルを、純粋な状態機械、Durable Objectによる直列化と世代管理、所有権検査を省略できないAPI骨格として実装する。
+REF §4, §7, §9
++ 状態機械・generation・idempotency・Port、Workspace coordinator DO、control-api骨格とPrincipal契約、エラー契約、監査
+- 実Google認証（E05）、Sandbox実行（E06）、quota（E22）
+REL E26-01（管理DB）、E05、E06-04、E08、E17-02、E21-01、E22が本Epicの契約を利用する
+DONE 状態機械の不変条件テスト、DOの並行操作テスト、Principal無しリクエストの拒否テストが成功している
+
+# E05 | 認証・認可（Google／Better Auth・所有権・接続チケット・三認証分離） | auth, security
+B StudioはGoogleログインを必須とし、全アクセス経路でサーバ由来のユーザーIDによる所有権を検証する。KataStudio・Claude Code・生成アプリの3つの認証境界を混在させない。
+REF §8.1, §9, §29.4
++ Better Auth×Workers×D1のSpike、実Google OAuth、認証schemaとowner scope、接続チケットとgateway側セッション、全経路認可とsession失効、三認証分離の検証
+- 共同編集・招待・組織管理（P2）、パスワード登録、生成アプリ用認証（E33-01）
+REL E04-03のPrincipal契約へ実認証を接続する。E19-01・E30-02・E41-03・E22-01が本Epicに依存する
+DONE AUTH-01〜04の受入試験が実Google OAuthで成功し、認可マトリクスの全経路の負例が拒否されている
+
+# E06 | Sandboxイメージ・supervisor・ライフサイクル制御 | sandbox
+B 公式Claude Code・code-server・開発ツールを版固定で含むイメージと、Sandbox内のプロセス・ポートを管理するsupervisor、管理側のライフサイクル制御を実装する。
+REF §7, §29.1
++ 固定イメージ（署名検証・digest・SBOM）、supervisor、Claude Code managed settingsと資格情報の非永続化、起動・停止・idle判定・停止時保存
+- 実行境界・egressの負例試験（E07）、snapshot（E08）
+REL E40-06（信頼境界の決定）とE02-05（実行基盤の決定）に依存する。E07・E08・E17・E19が本Epicを利用する
+DONE イメージが再現可能にビルドされ、正規のClaude Codeバイナリと版が確認でき、ライフサイクルの冪等性試験が成功している
+
+# E07 | Sandboxセキュリティ（実行境界・egress・資源制限） | security, sandbox
+B 決定した資格情報・実行境界とegress方式を実装し、悪意あるコード・依存・通信に対する負例を自動化する。成立しない場合は外部提供を行わない。
+REF §8, §29.1, §29.2
++ 実行境界の実装と負例、egress制御と負例、資源制限と悪意あるコード試験
+- 境界方式の決定（E40-06）、ブラウザ境界（E19）
+REL E40のSpike・ADRの決定を実装へ移す。E19-00・E40-04・E22が本Epicの成果を前提とする
+DONE ADR-033／034で保護対象とした全経路の負例が自動試験で拒否され、保護を外すと試験が失敗することが確認されている
+
+# E08 | スナップショット・export・Gitチェックポイント | sandbox, backend
+B ソースを明示allowlistで秘密を除外して保存し、本人が復元・持ち帰りできるようにする。
+REF §8, §12
++ private snapshot、認可付きexportとsource-only復元、Gitチェックポイントと復元
+- DB・ストレージを含む整合復元（E41）
+REL E41（整合復元）、E40-04（検証入力）、E21-02（履歴UI）が本Epicを利用する
+DONE snapshotのhash検証・秘密除外・越境拒否・export復元の試験が成功している
+
+# E09 | VideoQ汎用基盤の抽出 | framework
+B VideoQの固定commitから、動画・RAG固有コードとデジタル庁デザインシステムを除いた汎用基盤を抽出し、独立ビルド可能な生成アプリの土台を作る。VideoQは既にD1実装を持つため、作業はD1経路の抽出となる。
+REF §5, §26
++ 抽出inventory、D1経路の最小抽出Spike、汎用API基盤の抽出とCRUD fixture、最小starterとscripts契約
+- VideoQ本体の変更、PostgreSQL経路、Python worker、旧UI
+REL E01-03（利用許諾方式）とE10-01（構成ADR）に依存する。E38・E29・E32・E14が抽出結果を利用する
+DONE VideoQリポジトリなしでstarterがinstall・typecheck・test・buildに成功し、除外対象が0件である
+
+# E10 | アーキテクチャ構成・依存規則・Domain規約 | framework, backend
+B 生成アプリのClean Architecture構成（レイヤー単位／モジュール単位／VideoQ実形）を比較して決定し、依存規則と静的抽出可能な規約をtemplate・CLI・Analyzer・CI・Skillsで共通に使える形にする。
+REF §6, §24.1, §29.9
++ 構成比較ADR、Domain／Application／Adapter境界とcomposition root、rules.jsonスキーマとテンプレート規約、Domain解析規約とKoyuki採否
+- 解析器（E15・E16）、生成CLI（E35）
+REL E09-02・E16・E15・E35・E32-01が本Epicの決定を前提とする
+DONE ADR-041とADR-007がacceptedで、DBなしのDomainテストとAdapter差替えテストが成功している
+
+# E11 | Python計算専用拡張 | python
+B Pythonは任意追加の計算専用サービスとし、業務DB・DB資格情報・ORMを持たせない。TypeScript側が契約検証と永続化を担う。
+REF §6, §6.1, §29.14
++ uv／FastAPIテンプレートとOpenAPI出力、TS側Port／Adapterと結果保存E2E、同期上限・取消・非同期job契約
+- 公式モジュールとしての配布（E33-03）、Queue（E33-07）
+REL E29-03（DB非依存検査）とE33-03（pythonモジュール）が本Epicを利用する
+DONE Pythonあり・なし両構成が起動し、PythonにDB関連の依存・接続情報が無く、計算結果のTS保存E2Eが成功している
+
+# E12 | Agent Skills（上流全件・Studio固有・CLAUDE.md） | skills
+B engineering-video-skillsの固定commitの全Skillを無改変で再現可能に搭載し、Studio固有Skillを別の命名規約で追加する。全件がファイルとして存在することと自動発見されることを区別して実測する。
+REF §11
++ 同期スクリプトとmanifest、発見・予算の実測、CI検査、固有Skillの命名規約とCLAUDE.md、上流更新フロー
+- Skillの選別・削減、上流ファイルの改変
+REL E34-00（starter同梱）、E37-02（CLI利用Skill）、E39-04（Astryx Skill）が本Epicを利用する
+DONE 上流Skill ID集合と配布集合が一致し、欠落・改変・出典欠落をCIが検出する
+
+# E13 | 解析共通グラフ契約と決定性 | analyzer
+B コード由来の可視化の共通契約（版つきグラフ、根拠、解析状態）と、同じ入力から同じ出力を得るための基盤を定める。
+REF §10, §29.10
++ 型エンジン選定Spike、グラフ契約と検証器、revision hashとgolden差分試験
+- 個別の解析器（E14〜E16）
+REL E14・E15・E16・E17・E20が本Epicの契約を利用する
+DONE グラフ契約の正負例検証と、2種のOSでのgolden一致が成功している
+
+# E14 | Data analyzer | analyzer, database
+B Drizzle schemaの静的宣言からER図の情報を抽出し、開発DBの実態との差分を区別して提供する。
+REF §10.1
++ Drizzle schemaの静的解析、introspectionと宣言の差分、読み取り専用のレコード閲覧
+- UI（E20-02、E28）
+REL E20-02、E28-01、E16-03が本Epicを利用する
+DONE 複合FK・制約・schema driftの正負例がgoldenと一致している
+
+# E15 | Domain analyzer | analyzer
+B 明示的な宣言のみから業務型・操作・エラー・状態契約を抽出し、推測で補わない。
+REF §10.2
++ 規約に基づく抽出、遷移候補の導出、未分類の扱い
+- 規約の決定（E10-04）、UI（E20-03）
+REL E20-03とE17-02が本Epicを利用する
+DONE 予約ドメインfixtureの抽出結果がgoldenと一致し、規約外の関数が業務操作として出力されない
+
+# E16 | Architecture analyzer・関連抽出 | analyzer
+B 実importから依存辺を抽出して規則違反を検出し、画面からデータまでの関連を型・AST・明示登録から抽出する。
+REF §10.3, §24.5, §29.10
++ import辺・分類・違反検出、関連抽出器、（P1）Python／OpenAPI横断解析
+- UI（E20-04、E42-01）
+REL E36（規則fixture・CLI統合）、E42-01、E20-04が本Epicを利用する
+DONE alias・re-export・type-only・循環・未解決の正負例がgoldenと一致し、未解決が合格扱いされない
+
+# E17 | Analyzer orchestrationと配信 | analyzer, backend
+B ファイル変更を監視して解析を実行し、編集中・部分・古い・検証済みの状態を区別して管理API経由で配信する。
+REF §10, §29.10
++ watch・debounce・revision競合・上限、graph.get APIと解析状態
+- 個別解析器、UI
+REL E20・E34-02・E30-03・E42-01が本Epicを利用する
+DONE 解析中の変更で古い結果が最新として公開されないことと、契約違反データが配信されないことが試験で確認されている
+
+# E18 | Studio UIシェル・ホーム・split・5タブ・状態表示 | frontend
+B アイデアから始められるホームと、左にClaude Code・右に5タブのワークスペースを持つ開発画面を実装する。独立した「仕組み」タブは設けない。
+REF §3
++ SPAシェルとホーム、splitレイアウト、5タブと状態保持、状態表示コンポーネントと下部パネル枠
+- 実接続（E19）、各タブの内容（E20・E21）
+REL E39-02（Astryx）に依存する。E19・E20・E21・E28・E30-04が本Epicの枠を利用する
+DONE UX-01〜03、UX-05の受入条件がコンポーネントテストとStoryで確認されている
+
+# E19 | 実PTY・IDE・Preview統合とブラウザ境界 | agent, ide, security
+B 未改変のClaude Code（PTY）、code-server、ライブプレビューを、Studioと別originで認証付きに中継して開発画面へ統合する。
+REF §3, §8, §29.4
++ xterm.js端末クライアント、gateway中継、開発画面への統合、認可付きgatewayの本統合、ブラウザ境界の負例E2E
+- 境界方式の検証（E40-03）、チケット実装（E05-G05）
+REL E06-02・E40-03・E05-G03に依存する。E20-05・E30-03・E37-04・E31-01が本Epicを利用する
+DONE 同一workspaceの変更が双方に反映され、別利用者・失効・旧世代のHTTP／WS接続が実ブラウザで拒否されている
+
+# E20 | 可視化UI（データ・ビジネス・設計・ソース移動・段階的開示） | frontend, analyzer
+B 解析結果をデータ・ビジネス・設計の各タブに表示し、ノードから根拠コードへ移動でき、平易な説明から詳細へ段階的に探索できるようにする。
+REF §3, §10
++ グラフUI基盤、データタブ、ビジネスタブ、設計タブ、ソース移動、段階的開示
+- 解析器、migration UI（E28）、関連探索（E42-01）
+REL E13・E17・E18・E19-00に依存する。E28・E36-04・E42-01・E34-02が本Epicを利用する
+DONE AN-02〜04・AN-06・UX-04の受入条件がfixtureプロジェクトで確認され、未解析・staleが区別して表示されている
+
+# E21 | 品質・履歴・ログパネル | frontend, backend
+B 検査の実行結果を対象revisionつきで表示し、チェックポイントからの復元とログ・Sandbox状態の確認を提供する。
+REF §3, §12
++ 品質パネルとchecks API、履歴パネル、ログ・Sandbox状態パネルとredaction
+- 管理された検証結果の確定（E36-03）
+REL E29-08・E36-04・E34-02が品質パネルを利用する
+DONE QA-01・QA-02の受入条件が確認され、秘密がログに含まれないことが試験されている
+
+# E22 | 運用管理（kill switch・quota・メトリクス・runbook） | observability
+B 利用量と予算を個別・全体で管理し、緊急停止が機能するようにする。プラットフォームのハード上限に依存しない。
+REF §12, §13, §29.14
++ kill switchと最小の稼働上限、user／global quotaの予約・確定・補償、メトリクス・費用推定、runbookと演習
+- 利用者への課金（別の承認・契約）
+REL E06-04・E04に依存する。E31-02・E31-04・E41-03が本Epicを利用する
+DONE quota到達とkill switchの動作がテスト環境で実地確認され、runbookの演習記録がある
+
+# E23 | 統合検証・独立セキュリティレビュー | verification, security
+B 固定release候補に対して全P0の統合E2Eと独立セキュリティレビューを行い、指摘の修正と再検証を経て公開判定用の証跡を作る。
+REF §15
++ 全P0統合E2E、独立セキュリティレビュー、指摘の修正・再検証と証跡パッケージ
+- 公開判定そのもの（E44-02）
+REL R3終了判定（E44-06）の後に実施し、E44-02（公開判定）の前提となる
+DONE 未解決のCritical／Highが0件で、全P0要求の結果を含む証跡パッケージがある
+
+# E24 | イベント試用 | legal
+B イベントでの試用は公開判定後に限り、事務局の承認・年齢条件・任意参加・代替ツール・終了後の消去を確認して行う。日程を理由に安全要件を免除しない。
+REF §16
++ 事務局承認、参加条件と代替手段、終了後の削除
+- 公開判定前の提供、強制的な利用
+REL E44-02（公開判定）の後にのみ実施する
+DONE 事務局の承認記録と、終了後の削除記録がある
+
+# E25 | 本番デプロイ・本番migration（P1） | infrastructure, database
+B 生成アプリを利用者所有の環境へ本人の明示承認のうえデプロイし、本番DBへは承認付きの保護された経路でのみmigrationを適用する。
+REF §9.1, §12
++ 独立商用デプロイ、本番DBの承認付きmigration
+- 開発Sandboxの公開用ホスティングへの転用
+REL R4の公開判定後、機能別ゲートG-DEPLOYで提供する
+DONE DP-01・DB-05の受入条件がテストアカウントで確認され、機能別の承認記録がある
+
+# E26 | Migration基盤 | database
+B Drizzle KitとWranglerによるコードファーストのmigrationを、版の決定・生成・適用・履歴検証・品質検証まで整備する。
+REF §9.1
++ Drizzle版選定Spike、FK再構築のデータ保持Spike、ローカルD1 backup方式Spike、管理DB migration、生成アプリのmigrationコマンド、manifestと改変検出、db:verify・db:seed
+- 危険判定・復元点・状態機械（E27）、本番migration（E25-02）
+REL E27・E29・E14・E32-07・E05-G02が本Epicを利用する
+DONE ADR-016がacceptedで、空DB再構築・旧版upgrade・適用済み改変の拒否が自動試験で成功している
+
+# E27 | データ保護（危険判定・復元点・状態機械） | database
+B 危険・不明なmigrationを管理された適用経路で停止し、適用前に開発DBの復元点を作り、途中失敗やdriftから回復できるようにする。
+REF §9.1
++ 危険migration判定、開発DBのbackup／restore、db:migrate:localの状態機械
+- 承認UI（E28-02）、Studio側の整合保存（E41）
+REL E32-03（kata add）、E28、E41-01が本Epicを利用する
+DONE 破壊・不明SQLの停止、backupからの復元、クラッシュ再開、drift検出が自動試験で成功している
+
+# E28 | Dataタブのmigration表示・変更承認UI | frontend, database
+B migrationの状態と履歴をDataタブ内に表示し、危険な変更は差分・失われる情報・復元点を提示して明示承認を求める。
+REF §9.1, §29.12
++ 変更履歴・状態表示、危険変更の承認ダイアログ
+- メインタブの追加
+REL E27-03・E14-02・E20-02に依存する。E42-02が承認UXを試験する
+DONE DB-14の受入条件が確認され、承認なしでは管理経路の適用が行われない
+
+# E29 | ORM強制・DB境界検査 | database, analyzer
+B 通常の永続化をDrizzle ORMに限定し、生SQL・直接driver・ORM境界違反・PythonのDB依存を機械的に検出する。例外は明示的に管理する。
+REF §9.1.1
++ 許容範囲の決定（ADR-019）、標準Repository、禁止API検査器、Python DB非依存検査、SQL例外管理、db:policy統一コマンド、品質パネル表示、独立レビュー
+- 任意コード経路の完全な実行時遮断（隔離・権限試験で扱う）
+REL E09-02・E33・E35-03・E32-11が本Epicの規約を利用する
+DONE DB-08〜13の負例fixtureが検出され、Studioとexport先のCIで同じ違反が失敗する
+
+# E30 | 初期プロジェクトの自動構築 | framework, backend
+B 新規プロジェクトを、版固定のテンプレート・依存・開発DB・全Skills・初期Git・開発環境まで冪等に自動準備し、未完了を成功として表示しない。
+REF §3.1, §3.2
++ versioned starter manifest、初期化状態機械、初期Gitとreadiness、初回体験UI、回帰試験
+- CLI単体のinit（E32-06）
+REL E34-00・E05-G04・E19-01・E17-02に依存する。E31・E42-02が本Epicを利用する
+DONE INIT-01〜04の受入条件が確認され、並行作成・途中停止・再開の回帰試験が成功している
+
+# E31 | マルチテナント統合・永続化・同時利用 | security, auth
+B 複数利用者・複数プロジェクトでの隔離、稼働枠の競合、別端末からの整合復元、段階負荷を検証する。
+REF §8.1, §13, §15
++ 2人×2project隔離試験、稼働枠競合試験、別端末整合復元試験、1→3→10→30人負荷試験、独立レビュー
+- 共同編集・招待（P2）
+REL E30・E19・E22・E41に依存する。R3終了判定（E44-06）の主要な入力となる
+DONE TENANT-01〜03の受入条件が実機証跡つきで確認され、到達した同時利用段階が記録されている
+
+# E32 | kata CLI・モジュールエンジン | cli, registry
+B Studioなしでも動作する公開CLI `kata` と、決定的な計画・dry-run・安全な冪等適用・復旧を備えたモジュールエンジンを実装する。
+REF §22, §29.8, §30
++ エンジン方式Spike、manifest／lock／JSON契約、CLI骨格とlist／search、init、doctor、resolverとdry-run、integration point、staged apply、inspect、障害注入試験、check統一入口、standalone試験
+- 公式モジュール（E33）、生成コマンド（E35）、graph（E36-02）、diff／update／remove（E34-04）
+REL E33・E35・E34・E37が本Epicを利用する
+DONE MOD-01〜03・MOD-05・CLI-01の受入条件が、Studio外のクリーン環境と障害注入試験で確認されている
+
+# E33 | 公式モジュール | registry
+B auth／storage／pythonを必要時に追加できる検証済みの公式モジュールとして提供し、未設定の外部サービスなしで基本アプリが起動するようにする。ai／billing／queueはP1とする。
+REF §22.5
++ auth、storage、python、組合せ回帰、（P1）ai、billing、queue
+- 外部リソースの作成・課金・本番DB変更
+REL E32（エンジン）・E39-02（UI）・E11（Python）・E29（規約）に依存する
+DONE 3モジュールの単独と全6順列の導入回帰が成功している
+
+# E34 | モジュール統合・初期同梱・ライフサイクル | cli, skills
+B CLIと全Skillsを初期starterへ同梱し、CLI操作と手編集の双方で解析・品質表示が実ソースに基づいて更新されるよう統合する。更新・削除・第三者registryはP1／P2とする。
+REF §22.6, §22.7
++ starterへのCLI・全Skills同梱、最終受入、CLI・手編集と解析の整合、独立レビュー、（P1）diff／update／remove、（P2）第三者registry ADR
+- モジュール自体の実装（E33）
+REL E30-01・E37-02・E39-04が本Epicの成果を利用する
+DONE MOD-09の受入条件が確認され、導入台帳だけから実装済みと表示されない
+
+# E35 | クリーンアーキテクチャ生成CLI | cli, framework
+B `kata generate` でdomain／use-case／repository／routerの内向き依存の骨格を決定的に生成し、既存ファイルを上書きしない。
+REF §24.2
++ 生成規約ADR、domain、use-case、repository、router、復旧・standalone試験
+- 業務固有ロジックの実装（Claude Codeと利用者が行う）
+REL E32のplan／apply／journalを再利用する。E34-00・E36-02・E37が本Epicを利用する
+DONE ARC-01の受入条件が決定的fixtureと障害注入で確認されている
+
+# E36 | 依存規則・独立検証・診断 | analyzer, verification
+B レイヤー・モジュール境界の依存規則を決定的に検査し、CLI・CI・グラフで同じ診断を返す。管理された検証結果は利用者が編集可能な設定から独立させる。
+REF §24.5, §29.3
++ 規則のgolden／negative fixture、kata check統合とkata graph、独立証跡と公開ゲート接続、設計タブ・品質パネルへの診断表示
+- 解析器本体（E16）、Verification Sandbox本体（E40-04）
+REL E16・E35・E40に依存する。E37-03が検証結果を利用する
+DONE ARC-02・ARC-04・AG-07の受入条件が確認され、検査設定の改変で検証済み表示を偽装できない
+
+# E37 | Claude Code自律CLI・Hooks・修正ループ | agent
+B 未改変のClaude Codeが自然言語の要求から公式CLIを自律的に利用し、Hooksによる検査フィードバックで有限の修正ループを回せるようにする。毎回のCLI利用は保証せず、観測と評価を行う。
+REF §24.3, §24.4, §24.6
++ Hooks固定版Spike、CLI操作ログ、CLAUDE.md自律CLI規則とSkill、Hook診断ループ、実Claude Code受入、独立レビュー
+- 独自エージェント、認証仲介、PTY出力の録画
+REL E32・E35・E36・E34に依存する。R2終了判定の主要な入力となる
+DONE AG-05・AG-06・AG-08の受入条件が、CLI操作ログに基づく証跡で確認されている
+
+# E38 | VideoQフロントエンド・品質基盤の継承 | frontend, framework
+B VideoQで実際に採用されている汎用のフロントエンド基盤と品質基盤を固定版で継承し、未承認の依存追加を検出する。VideoQに存在しない部分は新設として扱う。
+REF §26
++ 依存inventoryと固定版契約、Router・Query・tRPC統合の抽出、品質基盤の継承、Playwright E2E・MSWの新設、依存検査、更新・脆弱性対応手順、独立再現試験
+- 旧UI（デジタル庁DS）の継承、任意のフロントライブラリの追加
+REL E09に依存する。E39・E33・E16-03が本Epicの成果を利用する
+DONE FE-01〜05の受入条件が、新規プロジェクトとexport先の双方で確認されている
+
+# E39 | Astryxデザインシステム統合・旧UI除外 | design-system, frontend
+B AstryxをStudioと生成アプリの唯一の標準デザインシステムとし、版を固定して、Studio用と生成アプリ用のUIを分離する。
+REF §28, §29.11
++ 採用契約ADR、実ビルドSpike、starter-ui・studio-ui・テーマ契約、Studio画面とモジュールUI統合、CLI連携とSkill、i18n・日本語・IME、a11y・視覚回帰、upgrade runbook
+- デジタル庁DS・shadcn/uiの導入、ユーザー承認なしの別デザインシステムへの切替
+REL E38-01に依存する。E18・E33・E30-01が本Epicの成果を利用する
+DONE DS-01〜05の受入条件が確認され、旧UI由来の依存が0件である
+
+# E40 | 信頼境界・egress・独立実行 | security, sandbox, verification
+B Claude資格情報と任意コード実行の境界、公式認証とegress制御の両立、origin分離、独立検証の成立性を実測し、成立する構成と残余リスクを人間が決定する。成立しない場合は外部提供を行わない。
+REF §29.1, §29.2, §29.3, §29.4
++ 資格情報境界Spike、認証×egress Spike、origin・チケットSpike、Verification Spike、境界・egress・IDE配置の決定、脅威モデル、Verification Sandbox本体と未信頼runner
+- 規約の回避、独自OAuth、資格情報仲介
+REL E02の試験基盤とE01-04の規約判断に依存する。E06・E07・E19・E36-03が本Epicの決定を利用する
+DONE ADR-033・034・035・036がacceptedで、SEC-01〜04の負例の結果が記録されている。不成立の場合はNo-Goが記録されている
+
+# E41 | 整合復元・アカウントライフサイクル | backend, database
+B ソース・Git・DB・ストレージ・成果物を同一manifestで整合して保存・復元し、アカウント停止・削除と保持期間を強制する。
+REF §12.1, §29.5, §29.14
++ モジュール別保存manifestと整合backup、復元と障害注入、アカウント停止・削除、保持期間と孤児清掃
+- ディスク全体snapshot、Claude会話・認証情報の保存
+REL E08・E27・E33に依存する。E30-05・E31-03・E22-03が本Epicを利用する
+DONE PER-01・OPS-04の受入条件が障害注入を含めて確認されている
+
+# E42 | 関連探索・初心者オンボーディング | frontend, ux
+B コードに根拠のある関連を画面間で辿れるようにし、初見の利用者が認証・権限・復旧を理解できる案内を提供する。
+REF §29.10, §29.12
++ 根拠付き関連探索UI、初心者向け案内とユーザー試験
+- 独立した「仕組み」タブ、AI生成の説明ページ
+REL E16-03・E20・E30-04・E28-02に依存する
+DONE AN-08・AN-09・UX-06の受入条件が確認され、ユーザー試験の記録がある
+
+# E43 | 期限付きMVP共有（P1） | sandbox, security
+B 開発Sandboxを直接公開せず、固定revisionから独立した共有専用の実行環境でアプリのみを期限付きで共有する。
+REF §29.13
++ 共有専用実行面、期限・失効・quota・QR、独立レビューと機能別判定
+- 商用デプロイ（E25）
+REL R4の公開判定後、機能別ゲートG-SHAREで提供する
+DONE SHARE-01の受入条件が確認され、機能別の承認記録がある
+
+# E44 | 機械可読計画・段階ゲート・公開判定 | planning
+B 要求・Issue・依存・受入条件を機械可読に管理し、段階ごとの終了判定と外部提供の公開判定を人間が証跡に基づいて行う。
+REF §13, §29.6, §29.7
++ validatorのCI組込みとstatusラベル同期、R0〜R3の終了判定、R4公開判定
+- 条件の免除
+REL 各Milestoneの全P0 Issueが対応する終了判定Issueの前提となる
+DONE 全段階の判定記録に証跡・承認者・日付があり、未達条件がある段階で次へ進んでいない

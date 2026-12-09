@@ -1,0 +1,726 @@
+// ===== E01 規約・ライセンス =====
+## E01-01 | R0 | P0 | documentation | legal,agent | critical | par human
+T Claude Code利用条件・本人認証・年齢条件の一次資料台帳
+R LEG-01, AG-02
+ADR ADR-001, ADR-012
+REF §8, §16, §29.2
+S Claude Codeを第三者ホスト環境で利用者本人の認証により動かす提供形態について、Anthropicの現行一次資料（legal-and-compliance、Consumer/Commercial Terms、Usage Policy、商標ガイドライン）の該当原文・URL・取得日を台帳化し、KataStudioの適用条件・No-Go条件・未確定事項を記録する。
++ 第三者ホスト（hosted sandboxes）に関する条件の原文引用と日本語要約（Commercial Terms同意、未改変バイナリ、組み込み認証方式を remove/disable/restrict しない、利用料の肩代わり・再販・仲介をしない）
++ 「collect, store, or intermediate Claude.ai credentials or session tokens」禁止条項に対するKataStudio設計の該当可能箇所の列挙（PTY中継を通るログインコード、Studio運用ディスク上の資格情報ファイル、認証状態の永続化、egress中継でのTLS終端）
++ 年齢条件（Consumer Termsの18歳以上）と、未成年を含むイベント参加者への適用可否の整理
++ 商標・名称（製品名・機能名・ロゴに「Claude」「Claude Code」を使えない範囲）とUI文言の指針
++ 各項目を「確認済み／グレー（照会要）／未確認」に分類し、グレー項目をE01-04の照会事項へ引き渡す
+- 法的結論の断定（人間・必要に応じ法務の判断事項として残す）
+- Anthropicへの照会の実施（E01-04）
+> 台帳は docs/legal/claude-terms-ledger.md に表形式で保存し、各行に 条項ID／原文／URL／取得日／KataStudioへの影響／状態 を持たせる
+> 規約は改訂され得るため、取得日と再確認トリガー（R4公開判定前に再確認）を明記する
+NOTE 2026-12-09調査（docs/planning/research/02-claude-code.md）: legal-and-complianceに hosted sandboxes での提供条件の明文あり。本人サブスクリプションでの未改変バイナリへのサインインは妨げない旨の記載と、資格情報の collect/store/intermediate 禁止が併記されている。年齢は18歳以上
+F docs/legal/claude-terms-ledger.md
+F docs/legal/no-go-conditions.md
+A 台帳が存在しない状態 | 一次資料を取得して台帳を作成する | 上記5分類の全項目に原文引用・URL・取得日・状態が記録され、URLが取得日時点で到達可能である
+A 台帳にグレーまたは未確認の項目が1件以上ある | planning/release-gates.json のG-R4条件を確認する | 該当項目が未解決の間は外部提供がNo-Goとなる条件として docs/legal/no-go-conditions.md に列挙されている
+A 18歳未満の参加者を含む利用シナリオ | 台帳の年齢条件を適用する | 本人アカウント方式を提供できない旨と代替手段（既存ツールの利用）が明記されている
+TN 台帳の各URLを再取得し、引用した原文が現行ページに存在することを確認する
+TE 日本語版と英語版で規約の記載が異なる場合に英語原文を正として両方を記録している
+TF 一次資料のページが取得不能・改訂済みの場合に該当行を「未確認」とし、外部提供ブロックを維持している
+RV 引用が原文と一致し、都合のよい部分だけの抜粋になっていないか
+
+## E01-02 | R0 | P0 | documentation | legal,framework,skills | critical | par human
+T VideoQ・engineering-video-skills・code-server・Astryx等のライセンス台帳
+R LEG-01, ST-01, AG-04
+ADR ADR-005, ADR-011, ADR-018
+REF §5, §11.1, §18, §28.1
+S KataStudioが抽出・同梱・再配布する第三者資産（VideoQ、engineering-video-skills、code-server、Astryx、xterm.js、Sandbox SDK等）について、固定commit／版、ライセンス種別、再配布条件、必要な表示物、除外物を台帳化する。
++ 各資産の固定commit SHAまたは版、LICENSE原文の所在、SPDX識別子、著作権者、再配布時の義務（LICENSE/NOTICE同梱、Required Notice等）
++ VideoQがPolyForm Noncommercial 1.0.0であること、デジタル庁デザインシステム由来物（NOTICE、THIRD_PARTY_LICENSES.md）の除外範囲の記録
++ engineering-video-skillsのMIT＋第三者資料に関する追記、全118 SkillがDRAFT自己申告であること、講演要約（references）の再配布に関する論点の記録
++ code-serverの再配布表示（リリース同梱のLICENSEとThirdPartyNotices.txtを正とする）、拡張マーケットプレースの利用条件
++ MIT対象（LICENSING.md）へ含める第三者資産が、MITでの配布と両立するかの確認
++ 人間の判断が必要な項目の一覧（E01-03、E12-02へ引き渡す）
+- ライセンスの再許諾や方針の決定（E01-03）
+- 法的結論の断定
+> 台帳は docs/legal/third-party-licenses.md。各行に 資産／固定commit・版／ライセンス／再配布可否／必要表示／除外物／状態 を持たせる
+NOTE 調査時点の固定commit: videoq-jp/videoq@65e242ef48c6c46226ec3aea920aedfa115fe52d（PolyForm Noncommercial 1.0.0）、yukiharada1228/engineering-video-skills@454e0d9ff50cc13487eed95929847ced25713acc（MIT＋追記、GitHub SPDX判定はNOASSERTION）、coder/code-server@96d893652d6071538c0c65be0d90d684b4e250fc（MIT、4.149.0）、meta/astryx@63b4f0fd359c8f6897a19a6d989a3b2dc4741c8f（MIT、npm 0.7.20）、cloudflare/sandbox-sdk@61cac81b53334b314e4a4daf04486b9cee9b65c2（Apache-2.0）
+F docs/legal/third-party-licenses.md
+A 台帳が存在しない状態 | 各資産の固定commitでLICENSE等を確認して台帳を作成する | 対象全資産に固定commit／版・ライセンス・再配布条件・必要表示・除外物が記録されている
+A VideoQのライセンスが商用利用・sublicenseを許さない | 台帳の再配布可否を判定する | VideoQ由来コードは、作者（所有者本人）が2026-12-09にMITでの提供を許諾した範囲に限り複製できる旨と、作者以外の寄与を含む部分の扱いが記録されている
+A engineering-video-skillsを skills/ 配下のみコピーする配布案 | 必要表示を照合する | LICENSEの同梱が必須である旨が記録されている
+TN 台帳の各固定commitで `git show <sha>:LICENSE` 相当の内容が台帳の記載と一致する
+TE 1つのリポジトリに複数ライセンス（本体と第三者資料）が混在する場合に、対象ファイル範囲ごとに記録している
+TF ライセンスファイルが存在しない・判別不能な資産を「再配布不可（権利者の明示許諾が必要）」として記録している
+RV 固定commitが実在し、台帳の記載がそのcommitの内容と一致するか
+
+## E01-03 | R0 | P0 | adr | legal,framework | high | par human
+FROM E01-02
+T ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）の確定記録（ADR-049）
+R LEG-01, ST-01
+D E01-02
+ADR ADR-049, ADR-005
+REF §5, §26.1, §30
+S 2026-12-09のリポジトリ所有者の決定（Studio本体はPolyForm Noncommercial License 1.0.0、生成アプリに入るものと生成アプリが依存するものはMIT License、VideoQから抽出する部分は作者である所有者本人がMITで許諾）を、E01-02のライセンス台帳と照合してADR-049として確定し、ライセンス境界に矛盾や漏れが無いことを確認する。
++ 決定内容の記録: Studio本体（apps/studio-web、apps/control-api、packages/control-*、packages/studio-ui、packages/graph-ui、sandbox/）はPolyForm Noncommercial 1.0.0。生成アプリに入るもの・依存するもの（packages/starter、starter-python、starter-ui、design-tokens、module-registry、module-engine、cli、eslint-plugin-kata、analyzer-*、graph-contract、skills/studio、生成コード）はMIT
++ VideoQ由来コードの許諾の記録: 作者（所有者本人）が、抽出してMIT対象へ含める部分をMITで提供することを許諾（VideoQリポジトリ自体のライセンスは変更しない）。対象は作者が著作権を持つ部分に限る
++ E01-02の台帳との照合: MIT対象に含める第三者資産（engineering-video-skills、Astryx等）のライセンスがMITでの配布と両立すること、PolyForm対象とMIT対象の間の依存方向（MIT対象がPolyForm対象に依存しない）
++ ルートのLICENSE・LICENSE-MIT・LICENSING.md（配置済み）の記載と、著作権表示（Required Notice行、MITのCopyright行）の確認
++ 対外的な表記は "source-available" とする（GitHubリポジトリの説明文は修正済み）。設計書§30の説明文案にある "open-source" を文書・UIで使わない
+- 抽出作業そのもの（E09-02以降）、抽出対象ファイルの寄与者確認（E09-01）
+- VideoQ本体のライセンス変更（VideoQリポジトリは読み取り専用として扱う）
+> 決定は docs/adr/ADR-049.md に記録する。境界の一覧は LICENSING.md を正とし、パッケージ作成時の反映はE03-01、配布物の表示はE32-13で行う
+NOTE 2026-12-09のユーザー決定: (1) KataStudioのライセンスはVideoQに合わせPolyForm Noncommercial 1.0.0、(2) 生成アプリは商用利用可能、(3) 生成アプリ部分のライセンスはMIT、(4) 生成アプリに入るもの・依存するものはMIT、Studio本体のみPolyForm Noncommercial、(5) VideoQから抽出した部分もMITで可（ユーザーはVideoQの作者）
+NOTE VideoQのcontributors一覧（2026-12-09取得）には、作者のアカウントのほか、bot、AIエージェント用とみられるアカウント、別の人のアカウントによる1コミット、匿名の1コミットがある。抽出対象に作者以外の寄与が含まれないことはE09-01で確認する
+PRE 完了時に人間（所有者）がADR-049の記載内容と著作権表示を確認して承認する
+F docs/adr/ADR-049.md
+F LICENSING.md
+A E01-02のライセンス台帳が完了している | 決定済みのライセンス構成と照合する | MIT対象に含める各第三者資産についてMITでの配布との両立可否が記録され、両立しないものが除外または別扱いとして列挙されている
+A LICENSING.mdの境界表 | 設計書§5のパッケージ構成と照合する | 全パッケージがPolyForm対象・MIT対象のいずれかに分類され、MIT対象からPolyForm対象への依存が計画上存在しない
+A ADR-049 | 人間が内容を確認する | 決定内容・VideoQ由来コードの許諾・承認者・承認日が記録されている
+RV 第三者資産のライセンス両立性が推測で確定されていないか
+
+## E01-04 | R0 | P0 | adr | legal,agent | critical | par human
+FROM E01-01
+T Anthropicへの提供形態照会と回答に基づくホスティング条件判断（ADR-001）
+R LEG-01, AG-02
+D E01-01
+ADR ADR-001, ADR-050
+REF §8, §29.1, §29.2
+S E01-01で「グレー」と分類した事項（資格情報の中継・保存該当性、egress中継、認証状態の扱い、未成年、名称表記）をAnthropicへ照会し、回答または回答不能の事実に基づいてADR-001（Claude Codeホスティング条件と本人認証）を決定する。
++ 照会文の作成（英文。調査報告 docs/planning/research/02-claude-code.md の質問案を基にする）と送付、回答の記録
++ 回答に基づく設計上の制約の確定（PTY中継の可否、資格情報ファイルの配置と非永続化、egress中継方式、UI表記）
++ No-Go時の代替案（利用者のローカル環境でClaude Codeを動かしStudioはCLI・可視化を提供する構成）の採否をADR-050として記録
++ 回答が得られない場合の扱い（外部提供No-Goを維持し、運営者fixtureのみで継続）。回答を待つ期限は送付時に人間が定める
++ Anthropic Commercial Termsに同意する主体と、運営者アカウントでの検証利用の可否の確認
+- 規約の回避策・独自OAuth・資格情報仲介の検討（禁止）
+- 実装
+> 照会と回答は docs/legal/anthropic-inquiry.md に、個人名を除いて記録する
+> ADR-001の決定は SEC-01/SEC-02のSpike結果（E40-01、E40-02）と独立に、規約面の可否だけを先に確定する
+PRE Anthropicへの照会の送付と、回答内容に基づく提供可否の人間による判断
+F docs/legal/anthropic-inquiry.md
+F docs/adr/ADR-001.md
+F docs/adr/ADR-050.md
+A E01-01の台帳にグレー項目がある | 照会文を作成して送付する | 全グレー項目に対応する質問が照会文に含まれ、送付日が記録されている
+A Anthropicから回答を得た、または送付時に人間が定めた期限までに回答が得られなかった | ADR-001を更新する | 提供可否・条件・No-Go時の代替案が記録され、人間の承認者と承認日がある
+A ADR-001が未承認または不可である | E44-02（公開判定）の状態を確認する | 外部提供がNo-Goのままである
+RV 回答内容を都合よく拡大解釈していないか
+
+## E01-05 | R0 | P0 | documentation | legal,cli | high | par human
+FROM E01-01
+T 正式名称・配布識別子（bin名kata、npm scope、GitHub owner、商標）の利用可能性確認
+R LEG-01
+ADR ADR-051
+REF §30
+S 設計書§30の名称（KataStudio、CLI `kata`、`@katastudio/*`、GitHub `katastudio`）について、先行利用・衝突の事実を確認し、衝突がある識別子の扱いを人間が決定するための資料とADR-051を作成する。
++ npm上で bin `kata` を登録する既存パッケージ、Homebrew formula、GitHub org `katastudio` の保有状況、npm scope `@katastudio` の取得可否の事実確認
++ 商標調査の要否と範囲（J-PlatPat等）を人間の判断事項として整理
++ 衝突時の選択肢（bin名の維持＋共存案内／別名／scoped実行のみ）の比較と、§30に従うADR・ユーザー承認
+- 無断での別名への変更
+- npm公開・GitHub org作成・商標出願の実施
+> 結果は docs/legal/naming-availability.md。確認コマンド（`npm view`、`gh api`）と取得日を記録する
+NOTE 2026-12-09調査（docs/planning/research/09-cli-registry.md）: npmで `kata-cli`、`@kata-sh/cli`、`@katahq/cli` が bin `kata` を登録。Homebrewに formula `kata` あり。GitHub org `katastudio` は第三者が保有。`@katastudio/cli` 等は未公開（scope取得可否は未検証）
+F docs/legal/naming-availability.md
+F docs/adr/ADR-051.md
+A 名称の利用可能性が未確認の状態 | 各レジストリを確認する | bin名・npm scope・GitHub owner・商標の4項目それぞれに確認方法・結果・取得日が記録されている
+A bin名 `kata` に先行利用がある | ADR-051を作成する | 選択肢と推奨が記録され、ユーザーの承認なしに名称が変更されていない
+TN 記録された確認コマンドを再実行し、結果が台帳と一致する
+TE 同名だが別エコシステム（Homebrew、Kata Containers）の利用を区別して記録している
+TF レジストリへ到達できない項目を「未確認」として記録している
+
+## E01-06 | R3 | P0 | documentation | legal,ux | high | par human
+D E01-04, E01-09, E41-04
+FROM E01-01
+T 利用規約・プライバシーポリシー・保持期間告知・年齢確認方針の作成と承認
+R LEG-01, OPS-04
+ADR ADR-012, ADR-046
+REF §8, §12, §16, §29.14
+S 外部提供前に必要な利用者向け文書（利用規約、プライバシーポリシー、データ保持期間と削除の告知、Claude利用契約が別であることの説明、年齢条件）を作成し、人間の承認を得る。
++ 収集する個人データ（Googleアカウントのsubject・メール・表示名）、保存場所、保持期間、削除要求への対応手順の記載
++ Studio・Claude Code・生成アプリの3つの認証と契約主体の違いの説明
++ 年齢条件と確認方法（E01-09で承認された方法）、条件を満たさない参加者への代替手段の記載
++ 保持期間はE41-04で承認・実装された値を正として記載する
++ Google API Services User Data Policy等、利用する外部サービスのポリシーとの整合確認事項
+- 法的助言の代替（必要に応じ専門家のレビューを受ける判断は人間が行う）
+> 文書は docs/legal/ 配下にドラフトとして置き、公開版はStudioのログイン画面からリンクする（リンク実装はE42-02）
+F docs/legal/terms-of-service.md
+F docs/legal/privacy-policy.md
+F docs/legal/retention-notice.md
+A 文書ドラフトが完成している | 人間がレビューする | 承認者・承認日が記録され、保持期間がOPS-04の実装値（E41-04）と一致している
+A 年齢条件を満たさない利用者 | オンボーディング文言を確認する | 本人アカウントでのClaude利用を促さず代替手段を案内している
+RV 実装されている保持期間・削除手順と文書の記載が一致しているか
+
+// ===== E02 Sandbox SDK Spike =====
+## E02-01 | R0 | P0 | spike | sandbox,agent | critical | par human
+D E01-01, E03-01, E03-05, E03-02
+T Sandbox SDK 1.x固定版・実デプロイ試験基盤とPTY/WebSocket Spike
+R AG-01, SB-05
+ADR ADR-002
+REF §4, §7, §17, §29.1
+S Cloudflare Sandbox SDK 1.x（自前Durable Object＋ctx.container）を固定版で実デプロイし、公式Claude Code CLIを運営者アカウントの対話PTYで起動してxterm.js相当のクライアントからWebSocket中継で操作できるかを実測する。
++ 着手時の準備（docs/operations/prerequisites.md）: Cloudflareのプラン名の確認、請求通知の設定、D1の編集権限を含まない期限つきの検証用APIトークンの作成（このアカウントには他プロジェクトの本番資源があるため）
++ Workers Paid環境に検証用Worker＋DO＋コンテナを最小構成でデプロイ（運営者専用、認証付き。資源名は `katastudio-spike-` で始める）
++ `exec({pty})` と `resize()` によるPTY、WS中継、切断後の再接続（tmux等）、UTF-8、日本語IME、Ctrl-C、フロー制御の要否を実測
++ 公式Claude Code固定版のTUI表示と、未認証状態の初回画面・ログイン案内（URLの表示とコピー、コード貼り付け欄）が中継越しに操作できることの確認。この環境での実ログインは行わない（実ログインの完走はE40-10で行う）
++ 合否基準（着手時にdocs/spikes/E02-01.mdへ記録）: TUIの表示と入力、resize、再接続、IME入力の成立、cold startの許容上限
++ PTY中継がWebSocket Hibernationを使えないことによるDO常駐時間と費用影響の記録
++ cold start時間、イメージサイズ、instance type（standard-3相当）の実測値
+- code-server（E02-02）、Preview（E02-03）、ライフサイクル（E02-04）の検証
+- 第三者アカウントでのログイン、認証情報の保存
+- 資格情報境界（E40-01）とegress（E40-02）の検証
+> 検証コードは spikes/e02-01/ に隔離し、本体パッケージへ取り込まない
+> 計測は cold/warm を分け、各5回以上の値を記録する（p95は試行数が少ないため参考値と明記）
+NOTE `@cloudflare/sandbox` は1.0で全面書換え済み（npm 1.0.3）。`getSandbox()`・`exposePort()`・session・`sleepAfter` は1.xに存在せず、preview URL・プロセス管理・端末再接続は自作が必要（cloudflare/sandbox-sdk@61cac81b）。公式のClaude Code例は運営者トークン注入＋非対話であり、本人ログインの対話PTY例はない
+PRE 完了時に人間が費用の記録と資源の削除を確認する（デプロイ自体はE03-05で決めた予算・規則の範囲でClaudeが行ってよい）
+F spikes/e02-01/（検証用Worker・Dockerfile・クライアント）
+F docs/spikes/E02-01.md
+A 固定版SDKで検証環境をデプロイ済み | xterm.jsクライアントからPTYへ接続し公式Claude Codeを起動する | TUIが表示され、入力・resize・Ctrl-Cが反映され、ログインURLのコピーとコードの貼り付け操作が可能である（実ログインは行わない）
+A PTY接続中にWSを切断する | 再接続する | 同じ端末セッションへ復帰できるか、できない場合はその制約が記録されている
+A 日本語IMEで全角文字を入力する | 端末へ送信する | 文字化け・重複なく入力される、または不具合の再現手順が記録されている
+A Spike完了時 | 作成リソースを確認する | 検証用リソースが停止・削除され、発生費用の概算が記録されている
+TN PTY起動→入力→resize→終了の一連を5回実行し成功率と所要時間を記録する
+TE 大量出力（10万行）時のフロー制御とブラウザ側の応答性を確認する
+TF コンテナ起動失敗・WS切断・DO再起動時の挙動を記録する
+TS 検証エンドポイントが運営者以外から到達できないこと、PTY出力を永続化していないことを確認する
+RV 計測値が実測ログに基づき、試行回数が明記されているか
+A 検証で使ったAPIトークン | 権限を確認する | D1の編集権限を含まず、期限が設定されている
+
+## E02-02 | R0 | P0 | spike | ide,sandbox | high | par human
+FROM E02-01
+T code-server起動・別origin埋め込み・同一workspace Spike
+R ED-01
+D E02-01
+ADR ADR-011, ADR-036
+REF §3, §8, §29.4
+S code-server固定版をSandboxコンテナ内で `--auth none` かつ内蔵port proxy無効で起動し、gateway経由・別originのiframeに埋め込んで、PTY側と同じworkspaceの変更が双方に反映されることと、実メモリ・起動時間を実測する。
++ `--disable-proxy`、`remote.autoForwardPorts: false`、テレメトリ・更新確認の無効化、非公式イメージを使わない自前インストール
++ gatewayでの `Forwarded`/`X-Forwarded-*` ヘッダ除去、Origin検査、`frame-ancestors` 付与の検証
++ 別site iframe内での動作（webview、service worker、分離ストレージ）をChrome・Safari・Firefoxで確認
++ PTY側で編集したファイルがIDEへ、IDEで編集したファイルがPTY側へ反映されることの確認
++ 拡張機能マーケットプレースを無効にした状態での起動確認
+- 認証チケット方式の本実装（E05-G05、E19-02）
+- Agent/Execution分離時のIDE配置の決定（E40-06）
+> Cookie認証は使わない（code-server内蔵Cookieは SameSite=Lax 固定で別site iframeでは送信されない）。認証はgatewayが担う前提で検証する
+NOTE coder/code-server@96d89365（4.149.0）: 内蔵port proxy（/proxy/:port、/absproxy/:port）は既定で有効。OriginチェックはWSのみで `Forwarded` ヘッダを無検証で信用する（src/node/http.ts）。公式Docker imageはNOPASSWD sudo付きで不適
+F spikes/e02-02/
+F docs/spikes/E02-02.md
+A code-serverを `--auth none --disable-proxy` で起動済み | 別originのiframeから開く | エディタが表示されファイル編集が保存される、または動作しないブラウザと原因が記録されている
+A PTY側でファイルを変更する | IDEで同ファイルを開く | 変更が反映されている（逆方向も同様）
+A `/proxy/3000` へアクセスする | gateway経由でリクエストする | 404または拒否となる
+TN 起動時間と常駐メモリを5回計測して記録する
+TE Safari（ITP有効）とiPadOSでの埋め込み可否を確認する
+TF code-serverプロセスが異常終了した場合の検知方法を記録する
+TS 偽の `X-Forwarded-Host` を付けたWS接続がgatewayで除去・拒否されることを確認する
+
+## E02-03 | R0 | P0 | spike | sandbox,frontend | high | par human
+FROM E02-01
+T Preview中継（Vite HMR・Hono API・WebSocket・ポート到達）Spike
+R PR-01, SB-05
+D E02-01
+ADR ADR-036
+REF §3, §8, §29.4
+S Sandbox内のVite開発サーバとHono APIを、自作のgateway中継（`getTcpPort` 相当）で別originへ公開し、HMR用WebSocketとAPIアクセスが成立するか、ポート番号しか指定できない制約下で対象プロセスの照合が可能かを実測する。
++ Viteの `server.hmr`・`allowedHosts`・`origin` 設定とgateway中継の組合せでHMRが動作する条件
++ 固定サービス種別（web/api）のみを中継し任意ポートを中継しない実装方式の試作
++ 起動時・接続時に対象プロセス／世代を照合する手段（supervisorが割り当てたポートの台帳、Unixドメインソケット等）の検証
++ 同一コンテナ内でPreviewのコードからlocalhost経由でIDE・PTY関連ポートへ到達できる事実の確認と記録
+- 認可・チケット（E05-G05）、origin分離の負例一式（E40-03）
+> Previewのoriginは専用ドメインの1階層目サブドメインとし、2階層ワイルドカード（有料証明書が必要）を前提にしない
+NOTE Sandbox SDK 1.xの `getTcpPort(port)` はポート番号のみ指定でき、listenプロセスを照合するAPIはない。同一コンテナ内はlocalhostで相互到達できるため、Preview→IDEの遮断はブラウザ／gateway経路でのみ成立する
+F spikes/e02-03/
+F docs/spikes/E02-03.md
+A Sandbox内でViteとHonoを起動済み | 別originのPreview URLを開きソースを編集する | HMRで画面が更新され、APIアクセスが成功する
+A 中継対象外のポートで任意サーバを起動する | Preview URL経由でそのポートを指定する | 中継されず拒否される
+A 正規のdevサーバを停止し、別プロセスが同じポートをlistenする | Preview URLへアクセスする | 照合により拒否される、または照合不能である事実と代替策が記録されている
+TN HMR更新の成功を10回連続で確認する
+TE WS切断後のHMR再接続、長時間アイドル後の再接続を確認する
+TF devサーバ未起動時にPreviewが成功を偽装せず状態を返すことを確認する
+TS Previewのコードから管理API・メタデータ・プライベートIPへのリクエスト結果を記録する
+
+## E02-04 | R0 | P0 | spike | sandbox,observability | high | par human
+FROM E02-01
+T Sandboxライフサイクル（揮発ディスク・idle・停止シグナル・費用）Spike
+R SB-02, SB-03, OPS-01
+D E02-01
+ADR ADR-002, ADR-010
+REF §7, §12, §13, §29.14
+S コンテナのディスクが揮発であること、プラットフォームによる停止の条件と猶予、idle判定を自作する場合の観測手段、稼働時間あたりの費用を実測し、設計書§7の状態機械と初期提案値（idle10分、連続4時間、2 vCPU/8GiB）の実現方式を確定する材料を得る。
++ 停止時のSIGTERMからkillまでの猶予と、その間に保存処理（数百MiB）を完了できるかの実測
++ 端末WS接続中は無操作でも停止せず、コンテナ内処理はactivityに数えられない挙動の確認と、管理側idle判定に使える信号の洗い出し
++ 明示停止・再開・削除APIの冪等性と所要時間、世代管理に使える識別子
++ 1時間・4時間稼働の実費（料金表の取得日つき）と30人同時の概算式
++ 同時稼働上限を管理側でしか強制できないこと（`max_instances` 非対応）の確認
+- quota実装（E22-01）、ライフサイクル制御の本実装（E06-04）
+> 費用は料金表の取得日・通貨・計算式を併記し、確定値として扱わない
+NOTE 調査時点の料金表（2026-12-09）による概算: standard-3で1人4時間 $0.30〜$0.88、30人×4時間 約$9〜$26（無料枠控除前）。実測で置き換える
+F spikes/e02-04/
+F docs/spikes/E02-04.md
+A 稼働中のコンテナにworkspaceデータ（500MiB）がある | プラットフォーム停止または明示停止を行う | 停止までの猶予時間と、その間に完了できた保存量が記録されている
+A 端末WSを接続したまま無操作で放置する | 設計上のidle時間を経過させる | プラットフォームが停止しない事実と、管理側で検知可能な信号が記録されている
+A 起動・停止・再開を同一キーで2回ずつ要求する | 結果を比較する | 冪等性の有無と所要時間が記録されている
+TN 起動→停止→再開を5回実行し所要時間を記録する
+TE 停止処理中に再開要求が来た場合の挙動を記録する
+TF 保存が猶予内に完了しない場合のデータ状態を記録する
+TS 停止後のディスク内容が次回起動時に残存しないことを確認する
+
+## E02-05 | R0 | P0 | adr | sandbox,infrastructure | critical | par human
+D E02-02, E02-03, E02-04, E01-07
+FROM E02-01
+T Sandbox SDK 1.x前提の実行基盤設計改訂（ADR-002）
+R SB-01, SB-02
+ADR ADR-002, ADR-010, ADR-011
+REF §4, §7, §17, §29.1
+S E02-01〜04の実測に基づき、Sandbox SDK 1.xで自作が必要な範囲（preview中継、プロセス管理、端末再接続、idle判定、停止時保存）とbeta機能への依存を整理し、実行基盤の構成をADR-002として決定する。
++ 1 workspaceあたりのコンテナ構成（単一／Agent用とExecution用の分離はE40-06で決定するため、両案でのコスト・機能差を記載）
++ 自作コンポーネントの一覧と責務（supervisor、gateway中継、lifecycle controller）
++ public beta機能（durable_object scheduling policy等）への依存と、変更時の影響・代替
++ instance profile、cold start目標（§13のp95 90秒）の達成見込みと未達時の扱い
++ 設計書§4・§7の記述との差分一覧（非rootは隔離境界にならない等）
+- 資格情報境界・egressの決定（E40-06）
+- 実装
+> 非rootはファイル所有権の衛生として維持するが、隔離境界としては扱わない（プラットフォーム公式の明記に従う）
+PRE beta機能に依存する実行基盤を採用することの人間による承認
+F docs/adr/ADR-002.md
+F docs/architecture/execution-platform.md
+A E02-01〜04のSpike報告が揃っている | ADR-002を作成する | 自作範囲・beta依存・コスト見込み・設計書との差分が記録され、人間の承認者と承認日がある
+A Spikeのいずれかが不成立である | ADR-002を作成する | 代替基盤または機能縮退の案が記録され、影響を受ける後続Issueがblockedのままである
+RV Spikeで実測していない事項を成立済みとして書いていないか
+NOTE 2026-12-09（Cloudflare台帳 CF-1、CF-2）: Sandboxが前提とするDurable Objectのスケジューリング方式はpublic betaで、Beta Servicesは「試験目的」とされる。ADR-002で、beta依存のまま第三者へ提供するかの判断材料として記録する（No-Go条件 NG-08）
+
+## E02-06 | R0 | P0 | documentation | infrastructure,security | high | par human
+FROM E40-03
+T 検証用ドメイン（Studio／Preview／IDEの別registrable domain）とDNS構成の確保
+R SEC-04
+ADR ADR-036
+REF §29.4
+S origin分離の検証と実装に必要な、Studio・Preview・IDEそれぞれ別のregistrable domain（別site）を人間が確保し、Cloudflareゾーン・ワイルドカードDNS・証明書の構成を記録する。
++ 3ドメインの取得またはすでに保有するドメインの割当（例示ドメインは予約・取得済みを意味しない）
++ `<project>.<preview-domain>` のような1階層ワイルドカードで足りる命名規則の決定
++ Public Suffix Listへの登録要否の判断と残余リスクの記録
++ ゾーン・DNSレコード・証明書種別の構成記録（秘密を含めない）
+- gateway実装、本番用ドメインの最終決定
+> 設定値は docs/operations/domains.md に記録し、APIトークン等の秘密は記載しない
+PRE ドメイン取得費用の承認と取得作業（人間のみ実施可能）
+F docs/operations/domains.md
+A ドメインが未確保の状態 | 人間が取得・割当を行う | 3つの別registrable domainとワイルドカードDNSが有効で、構成が記録されている
+A 記録された構成 | 内容を検査する | APIトークン・秘密鍵が含まれていない
+TN 各ドメインのワイルドカード名前解決とTLS証明書の有効性を確認する
+TE 2階層サブドメインが必要になる命名を採用していないことを確認する
+TF ドメインを確保できない場合にE40-03がblockedのままであることを確認する
+
+// ===== E03 基盤 =====
+## E03-01 | R0 | P0 | feature | infrastructure | medium | excl
+T モノレポ初期化・CI・fixture基盤
+R QA-01
+REF §5, §15, §30
+S npm workspacesによるモノレポの骨格、TypeScript二本立て（型検査用nativeとESLint用API）の方針に沿った型検査・Lint・テスト・ビルドの共通設定、GitHub Actions CI、fixture配置規約を作成する。
++ ルートpackage.json（workspaces、scripts: typecheck/lint/test/build）、tsconfig基盤、ESLint flat config、Vitest設定、.editorconfig、.gitignore、Node版固定
++ CI: clean installからtypecheck/lint/test/buildと `python3 planning/validate-plan.py` を実行するworkflow
++ tests/fixtures/ の配置規約とgolden比較ヘルパの最小実装
++ 空のapps/・packages/ディレクトリ規約（§5の構成）とREADME
++ 旧仮称（公開コマンドとしての `studio`）を検出するCI検査（§30）
++ ライセンス境界の反映（LICENSING.md）: パッケージ作成時に `package.json` の `license` とパッケージごとのLICENSEを境界表に合わせる規約と、(a) 境界表に無いパッケージ、(b) `license` の不一致、(c) MIT対象のパッケージからPolyForm Noncommercial対象のパッケージへの依存、を検出するCI検査
+- 個別パッケージの実装
+- Cloudflareへのデプロイ設定
+> パッケージ名は `@katastudio/*`（E01-05の結果で変更があれば追従）。内部パス `apps/studio-web`・`packages/studio-ui`・`.studio/` は§30に従い維持する
+> lockfileをコミットし、CIは `npm ci` を使う
+F package.json
+F package-lock.json
+F tsconfig.base.json
+F eslint.config.js
+F .github/workflows/ci.yml
+F tests/fixtures/README.md
+A 新規clone | `npm ci && npm run typecheck && npm run lint && npm test && npm run build` を実行する | 全コマンドが終了コード0で完了する
+A PRに型エラーを含む変更 | CIを実行する | typecheckジョブが失敗しmergeがブロックされる
+A 利用者向け文字列に公開コマンドとしての `studio add` を含むファイル | CIの命名検査を実行する | 検査が失敗し該当箇所を報告する
+TN clean cloneでのCI全ジョブ成功
+TE Node版が指定と異なる環境で明示的なエラーになる
+TF lockfileとpackage.jsonが不整合な場合に `npm ci` が失敗する
+SF package.json, package-lock.json, tsconfig.base.json, eslint.config.js, .github/workflows/ci.yml
+RV 以後の全Issueが前提とする共通設定として過不足がないか
+A MIT対象のパッケージがPolyForm Noncommercial対象のパッケージに依存する変更、または境界表と異なる `license` を持つパッケージ | CIのライセンス境界検査を実行する | 検査が失敗し該当パッケージを報告する
+
+## E03-02 | R0 | P0 | documentation | infrastructure,planning | low | par
+FROM E03-01
+T 自律実装ワークフロー規約・ADR運用・Issue/PRテンプレート
+R QA-01, PLAN-01
+D E03-01
+REF §14, §15, §19
+S 複数のAIエージェントが依存順に自律実装するための規約（Ready Issueの取得、専用worktree、PR、独立レビュー、CI、直列merge、Issue完了後のstatus更新）と、ADRの書式・承認手順、Issue/PRテンプレートを整備する。
++ CONTRIBUTING.md と docs/development/autonomous-workflow.md（worktree命名、ブランチ命名 `issue/<ID>`、execution:exclusive の扱い、直列merge手順）
++ PRテンプレート（内部ID、Acceptance Criteriaの結果、Required Evidence、レビュー担当、未検証事項）
++ Issueテンプレート（planning/issues.json の項目と同じ見出し）
++ ADRテンプレートと状態遷移（proposed→accepted→superseded）、人間承認の記録方法
++ 実装者と別の担当によるレビューを必須とする規約と、AIが生成した変更だけで承認済みと扱わない旨の明記（type:adr・type:security・risk:critical／highのIssueは人間のレビュー承認を必須とする）
++ 実装PRで自Issueの受入試験定義（planning/acceptance-tests.json）を変更しない規約（変更は別PRとし人間の承認を要する）
++ Spike・ADRのIssueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付ける規約と、outcome:no-go の場合は後続の実装系Issue（feature／refactor／security／test／spike）を着手可能にしない運用。ただし結果を受けて判断・処理するIssue（type:adr と type:documentation。例: E40-06、E44-07、E44-03）は、no-goの結果を入力として着手できる（自動化はE44-01。それまでの手動手順を記載）
++ 同じパッケージを変更する並列Issueの直列merge手順（conflict groupごとにrebaseしてからmerge）
+- ブランチ保護の設定変更（リポジトリ管理者である人間が実施）
+> Issueの状態はGitHubネイティブ依存（blocked by）を正本とし、statusラベルはE44-01の同期処理で更新する
+F CONTRIBUTING.md
+F docs/development/autonomous-workflow.md
+F .github/PULL_REQUEST_TEMPLATE.md
+F .github/ISSUE_TEMPLATE/sub-issue.md
+F docs/adr/TEMPLATE.md
+A 規約文書が存在する | status:ready のIssueを1件選び手順どおりに進める | worktree作成からPR作成までの各手順がコマンド例つきで記載されており迷う箇所がない
+A execution:exclusive のIssueが2件Readyである | 規約を参照する | 同時に実装しない条件と直列mergeの順序の決め方が記載されている
+TN テンプレートからPRを作成し必須項目が表示される
+TE 依存が解消された直後でstatusラベルが未更新のIssueの扱いが記載されている
+TF レビューでCritical指摘が出た場合の差戻し手順が記載されている
+
+## E03-03 | R1 | P0 | feature | infrastructure,observability | high | excl human
+D E02-05, E44-03
+FROM E03-01
+T 隔離テスト用Cloudflare環境・secret管理・費用アラートの整備
+R OPS-01, QA-01
+ADR ADR-010
+REF §13, §15, §29.14
+S 統合試験・セキュリティ負例試験を実行するための、本番と分離したCloudflareテスト環境（Workers、DO、D1、R2、Containers）の構成定義、secretの注入手順、費用アラートと手動kill手順を整備する。
++ 環境別wrangler設定（test/staging）、リソース命名規則、D1/R2の環境分離
++ secret（OAuth client secret等）の管理手順（リポジトリ・ログ・CI成果物に残さない）
++ Cloudflareの請求通知設定と、ハード上限が存在しないことを前提とした手動停止手順
++ テスト環境へのデプロイは人間の承認つきworkflowのみ（fork PRからは不可）。承認済みの予算上限（金額・期間）の範囲で、後続Issueの統合試験が再承認なしにテスト環境を利用できる枠を定義する
+- 本番環境の作成・デプロイ
+- quotaの実装（E22-01）
+> CIからのデプロイ権限トークンは最小権限・環境限定とし、fork PRでは利用不可にする
+PRE テスト用Cloudflareリソースの作成と継続費用（金額上限・期間）の承認
+F infra/wrangler.test.jsonc
+F docs/operations/test-environment.md
+F .github/workflows/deploy-test.yml
+A テスト環境の構成定義がある | 承認つきworkflowでデプロイする | Workers・DO・D1・R2がテスト用名前空間に作成され、本番名のリソースが作成されない
+A fork由来のPR | CIを実行する | デプロイ用secretにアクセスできない
+A 費用が通知閾値を超えた想定 | 手順書に従う | 全テスト用コンテナを停止する手順が10分以内に実行できる
+TN デプロイ→ヘルスチェック→破棄の一連が成功する
+TE 同名リソースが既に存在する場合に上書きせず停止する
+TF デプロイ途中失敗時に作成済みリソースの一覧と削除手順が出力される
+TS リポジトリとCIログにsecretの値が出力されないことをgrepで検査する
+SF wrangler.jsonc, .github/workflows/
+NOTE 2026-12-09: Cloudflareアカウントには他プロジェクトの本番資源がある。検証資源は `katastudio-spike-` で始まる名前に限り、他の資源を操作しない（docs/operations/prerequisites.md）。KataStudio専用アカウントへの分離と請求通知の設定を本Issueで判断・実施する
+NOTE 2026-12-09（Cloudflare台帳 CF-6）: 利用者の悪用によりCloudflareがアカウントを予告なく制限し得るため、第三者に提供する前（R3開始前）にKataStudio専用アカウントへ分けるか、所有者がリスクを受容するかを本Issueで決める（No-Go条件 NG-12）
+
+## E03-04 | R1 | P0 | feature | infrastructure,security | medium | par
+FROM E03-01
+T 依存供給網の衛生（lockfile検査・install script方針・脆弱性スキャン・SBOM）
+R FE-05, QA-01
+D E03-01
+ADR ADR-048
+REF §26.6, §29.14
+S モノレポと生成テンプレートの依存について、lockfileの完全性検査、lifecycle scriptの既定無効化方針、脆弱性スキャン（npm audit／osv-scanner）、SBOM生成をCIへ組み込む。
++ CIでのlockfile差分検査（package.json変更なしのlockfile変更、registry URLの変更を検出）
++ `--ignore-scripts` を既定とし、必要なパッケージのみ明示許可する設定
++ 脆弱性スキャンの実行と、重大度別の扱い（Critical/Highは新規配布を停止）
++ SBOM（CycloneDXまたはSPDX）の生成と成果物保存
++ 禁止依存の検査: Studio・CLI・Analyzer・テンプレートが、LLMのSDK（Anthropic SDK、Agent SDK、他社LLM SDK）やClaudeのOAuth／APIエンドポイントを直接利用していないこと（独自エージェント・独自OAuth・認証仲介を作らない方針の機械検査。生成アプリの公式aiモジュールはP1の別承認で例外登録する）
+- Sandboxイメージのスキャン（E06-01）
+- 依存更新の運用手順（E38-07）
+F .github/workflows/supply-chain.yml
+F .npmrc
+F docs/operations/dependency-policy.md
+A lockfileのresolved URLが公式registry以外を指す変更 | CIを実行する | 検査が失敗し該当パッケージを報告する
+A postinstallを持つ未許可パッケージの追加 | `npm ci` を実行する | scriptが実行されず、許可リスト外である旨が報告される
+A 既知のCritical脆弱性を持つ版へ固定した依存 | 脆弱性スキャンを実行する | ジョブが失敗する
+TN 現行lockfileでスキャンとSBOM生成が成功する
+TE 脆弱性DBへ到達できない場合に成功扱いにせず失敗または未検証として報告する
+TF 許可リストに無いscriptが必要なパッケージでbuildが失敗する場合の手順が文書にある
+SF .npmrc, package-lock.json
+A Anthropic SDKまたはAgent SDKを依存に追加した変更、およびClaudeのOAuthエンドポイントを参照するコード | CIを実行する | 検査が失敗し該当箇所を報告する
+
+// ===== E40 信頼境界 =====
+## E40-01 | R0 | P0 | spike | security,agent,sandbox | critical | par human
+T Claude資格情報と任意コード実行の境界 Spike（公式sandbox・managed settings・環境分離）
+R SEC-01
+D E02-01
+ADR ADR-033, ADR-015
+REF §8, §29.1
+S 未改変Claude CodeのBash等から実行される任意コードがClaude資格情報を読めないようにする手段（Claude Code公式のBashサンドボックス、managed settingsによるdeny、別コンテナ分離）を、Cloudflare Sandbox上で模擬資格情報を使って実測し、成立する構成と残余リスクを確定する。
++ 公式Bashサンドボックス（Linux: bubblewrap）がコンテナ内で動作するか、`enableWeakerNestedSandbox` が必要か、その場合の弱化内容
++ managed settings（`sandbox.credentials` 等のread拒否、`allowManagedHooksOnly`、権限スキップ無効）で資格情報ファイルと環境変数を保護できる範囲
++ サンドボックス外で動く経路（Hooks、MCPサーバ、statusLine、`!` シェルモード）からの読取可否
++ 負例は「起動元×資産」の行列で実施する。起動元: Claude CodeのBashツール、`!` シェルモード、Hooks、MCPサーバ、statusLine、IDEターミナル、supervisorが起動するdevサーバ・テストランナー、依存install script。資産: 資格情報ファイル、環境変数、/proc/<pid>/environ、managed settingsとClaude Codeバイナリ（改竄）、ログ・snapshotへの混入、別project、管理API
++ 認証済みセッションが無いと動作しない起動元（Bashツール、Hooks、MCP、statusLine、`!`モード）の行は、本Issueでは未認証で確認できる範囲（設定・ファイル権限・サンドボックスの起動可否）までとし、認証済みでの実測はE40-11で行う
++ 合否基準: 保護対象（Claude資格情報の読取、managed settings・バイナリの改竄）について、全起動元からの成功が0件であること。1件でも成功する構成は「不成立」と記録する
++ 資格情報を読まずにClaudeの認証状態を検知する公式手段の有無（無ければ、UIの認証案内は常設とする）
++ Agent用とExecution用を別コンテナにする構成の成立性（未改変CLIのツールを別環境で実行させる公式機能が無いことの確認を含む）
+- 実秘密を用いた試験（模擬資格情報のみ使用）
+- 実装（E07-04、E07-01）、別コンテナ構成の試作（E40-09）
+> 模擬資格情報は実ファイルと同じパス・権限で配置したcanary値とし、持出し検知用の受信エンドポイントを検証環境内に置く
+> 公式機構で保護できない経路は「不成立」として記録し、回避策として独自OAuth・資格情報仲介を検討しない
+NOTE 調査（docs/planning/research/02-claude-code.md）: 資格情報ファイルは既定でwrite保護のみ、readの組み込みdeny listは無い。Hooks・MCP・statusLine・`!`モードはサンドボックス外で全権限実行。未改変CLIのBash/Read/EditはCLIと同じ環境で動き、別環境で実行させる公式機能は確認できなかった
+NOTE 調査（docs/planning/research/03-cloudflare-sandbox.md）: デプロイ環境では全プロセスがroot相当のcapabilityを持ち、非rootは隔離境界にならない。境界はコンテナ（microVM）単位のみ
+PRE 完了時に人間が推奨設定の内容を確認して承認する
+F spikes/e40-01/
+F docs/spikes/E40-01.md
+F docs/security/credential-boundary-evidence.md
+A 模擬資格情報を配置し公式Bashサンドボックスとmanaged settingsを有効化した環境 | 起動元×資産の行列の全マスで読取・改竄・持出しを試行する | 全マスについて 拒否／成功（＝不成立） が証跡つきで記録されている
+A サンドボックス外で動く経路（Hook等）を利用者が編集できる設定 | その経路から模擬資格情報を読む | 読取可否と、managed settingsで封じられるかが記録されている
+A 全経路の結果が揃っている | 結論を作成する | 成立する構成と残余リスク、または不成立（外部提供No-Go）が明記されている
+TN 正規のClaude Code操作（ファイル編集・コマンド実行）が保護設定下で継続できることを確認する
+TE `enableWeakerNestedSandbox` が必要な場合の保護低下範囲を記録する
+TF bubblewrapが起動できない場合の挙動（保護なしで実行されないこと）を確認する
+TS 11経路の負例を自動化スクリプトとして残し、保護設定を外すと持出しが成功することを確認する
+RV 「拒否された」とした経路が、保護を外すと実際に成功するか（負例の有効性）
+
+## E40-02 | R0 | P0 | spike | security,agent,sandbox | critical | par human
+T 公式認証方式の必要通信の観測とegress構成の負例 Spike
+R SEC-02, AG-02
+D E01-01, E02-01
+ADR ADR-034
+REF §8, §29.2
+S Claude Codeの各公式認証方式に必要な通信先を、TLSを復号せず宛先メタデータのみで観測し、Cloudflare Sandboxのegress制御（原則deny＋許可先）と両立するか、特にHTTPS許可にTLS終端が伴う制約下でStudioが復号位置に入らない構成が存在するかを確定する。
++ 認証方式別（サブスクリプションOAuth、APIキー、Bedrock/Vertex/Foundry）の必要ドメイン・ポート・プロトコルの実験台帳
++ `enableInternet:false`＋intercept許可、`enableInternet:true`＋外側フィルタ等、取り得るegress構成ごとの 許可・拒否・TLS終端の有無 の実測
++ 負例: プライベートIP、リンクローカル、メタデータ、管理ドメイン、他workspace、DNS rebinding、redirect、IPv6、トンネル
++ 依存取得（npm registry、PyPI）、Git、DNSの必要通信と制限
++ 「認証方式を制限しない」条件とegress allowlistの衝突点の列挙（照会事項としてE01-04へ引き渡す）
++ TLS終端を伴う中継構成の試験は模擬通信（canary）のみで行い、実アカウントの認証通信を流さない（実ログインの完走試験はE40-10で、Anthropic宛ての通信のTLSを終端しない構成で行う）
++ 合否基準: 「復号なしで原則denyが成立する構成」があるか。無い場合は、TLS終端を伴う構成が唯一の候補であることを明記し、E40-10とE40-06の判断へ渡す
+- TLSを復号して認証ヘッダを記録・解析する構成の採用（禁止。該当する構成しか成立しない場合は不成立として記録）
+- 実装（E07-02）
+> 許可通信による持出し可能性を残余リスクとして記録し、ドメインallowlistのみで秘密保護を保証しない
+NOTE 調査（docs/planning/research/03-cloudflare-sandbox.md）: `enableInternet:false` で外へ出られるのはinterceptしたHTTP/HTTPSのみで、HTTPSのinterceptはCloudflareのCAによるTLS終端。`enableInternet:true` は他ポート・他プロトコルが素通しになる。設計書§29.2の「原則deny」と「TLSの復号を行わない」が同時に満たせない可能性がある
+PRE egress方針（TLS終端を伴う中継を許容するか）の人間による判断はSpike結果を見てE40-06で行う。本Spikeの着手には課金リソースの承認のみ必要
+F spikes/e40-02/
+F docs/spikes/E40-02.md
+F docs/security/egress-ledger.md
+A ローカル環境（Sandbox外）で運営者本人が操作するClaude Code | 認証方式別に宛先メタデータを観測する | 方式ごとの必要通信先が台帳に記録され、観測がTLS復号を伴っていない
+A egress構成の各候補 | 許可先と負例9種へ通信する | 候補ごとに許可・拒否・TLS終端の有無が実測値で記録されている
+A 全候補の結果 | 結論を作成する | 「復号なしで原則denyが成立する構成」の有無が明記され、無い場合はNo-Goまたは人間判断事項として記録されている
+TN 許可先（Anthropic API、npm registry）への通信が成功する
+TE IPv6・DNS rebinding・HTTPリダイレクトによる許可先偽装を試行する
+TF 許可先への通信が遮断された場合にClaude Codeが認証失敗を明示することを確認する
+TS メタデータ・プライベートIP・管理ドメインへの到達が拒否されることを構成ごとに確認する
+RV 観測方法がTLS復号や認証ヘッダの記録を行っていないか
+
+## E40-03 | R0 | P0 | spike | security,frontend,ide | critical | par human
+T Origin分離・接続チケット・ポート横取り Spike
+R SEC-04
+D E02-02, E02-03, E02-06
+ADR ADR-036, ADR-003
+REF §8, §29.4
+S Studio・Preview・IDEを別siteに置いた構成で、Cookie、CSRF、WebSocket、HMR、リダイレクト、ポート横取り、別テナントの負例を実ブラウザで検証し、接続チケットとgateway側セッションの方式を確定する。
++ gateway発行のIDE/Preview用Cookie（`__Host-` prefix、`SameSite=None; Secure; Partitioned`）が第三者Cookie制限下のiframeで機能するかの確認（Chrome・Safari・Firefox）
++ 接続チケットをURLに載せずに渡す方式（iframe宛フォームPOST→Cookie発行等）の検証と、一回使用・短命・kind/host/project/generation/session束縛の試作
++ 管理CookieがPreview/IDE originへ送信されないこと、Preview内スクリプトから管理APIを操作できないことの確認
++ iframeの sandbox／CSP／frame-ancestors／Permissions-Policy の最小構成、postMessageのorigin・source・schema検証
++ ポート横取り（正規サーバ停止後に別プロセスがlisten）への対策の実測
++ PreviewとIDEのPartitioned Cookieが同じ区画になる場合に、Previewのスクリプトからのcredentials付きHTTPがIDEへ届くかの確認と、HTTPのOrigin／Sec-Fetch-Site検査、IDEを別窓で開く方式の検証
++ 合否基準: 管理CookieがPreview／IDEへ送信されないこと、PreviewからIDE・管理APIへの操作が全て拒否されること、対象3ブラウザのうち成立するブラウザの一覧
+- 本実装（E05-G05、E19-01）
+> 「PreviewからIDEへ到達不可」はブラウザ／gateway経路について検証する。同一コンテナ内のlocalhost到達は別の境界（E40-01、E40-06）で扱う
+NOTE 調査（docs/planning/research/04-code-server-origin.md）: Storage Access APIはユーザー操作とプロンプトが必要で初回体験に使えない。CHIPS（Partitioned）Cookieが必要。2階層ワイルドカードはUniversal SSL対象外
+F spikes/e40-03/
+F docs/spikes/E40-03.md
+A 3つの別siteに配置した検証環境 | Preview内のスクリプトから管理APIへcredentials付きfetchを行う | 管理Cookieが送信されず操作が拒否される
+A 使用済み・期限切れ・別project・別kindの接続チケット | IDE/Preview/PTYへ接続する | すべて拒否される
+A 第三者Cookieをブロックする設定のSafari | IDE iframeを開く | Partitioned Cookie方式で認証が成立する、または不成立のブラウザと代替策が記録されている
+A 正規devサーバ停止後に別プロセスが同ポートをlistenする | Preview URLを開く | 拒否される、または対策不能である事実が記録されている
+TN 正規の利用フロー（Studioログイン→IDE/Preview表示→HMR）が3ブラウザで成立する
+TE チケット発行直後のgeneration更新、iframe再読込、複数タブ同時接続
+TF チケット検証サービス停止時にfail-closedとなる
+TS CSRF、Originなし/偽装WS、オープンリダイレクト、XSSからのtop navigationを試行し全て拒否されることを確認する
+RV 負例が実ブラウザで実行され、ブラウザ・版が記録されているか
+NOTE 2026-12-09: 独自ドメインは未取得（E02-06、条件付き）。workers.dev はPublic Suffix Listに登録されており同じアカウントのWorkerは同じsiteになるため、site分離の負例は、用途ごとに別の Pages プロジェクト（`<project>.pages.dev` はプロジェクトごとに別site）を入口にして検証する。Pages Functions での WebSocket 中継が成立しない場合、site分離の負例は E02-07（独自ドメイン確保）で行う
+
+## E40-05 | R0 | P0 | spike | verification,security,sandbox | high | par human
+FROM E40-04
+T 独立Verification Sandboxの成立性 Spike
+R SEC-03
+D E02-01
+ADR ADR-035
+REF §24.5, §29.3
+S 管理プレーンが発行した検証jobを、不変のソースsnapshotと固定digestの検査器で、利用者の開発Sandboxとは別のコンテナで実行し、検査器と証跡確定経路を任意コードから書き換えられない構成が成立するかを実測する。
++ 静的検査器（対象コードを実行しない）を管理側固定イメージで動かし、入力をsnapshotのread-only展開に限定する構成
++ build/test等の任意コード実行を別の未信頼runnerで行い、管理側が終了・timeoutを観測する構成
++ runnerのstdout・生成JSONを信頼せず、管理側が sourceDigest／policyDigest／verifierImageDigest を自ら計算・照合する方式
++ 検証環境から他workspace・管理API・外部ネットワークへの到達性
++ 1回の検証の所要時間と費用の実測
+- 本実装（E40-04）、公開ゲート接続（E36-03）
+F spikes/e40-05/
+F docs/spikes/E40-05.md
+A 改変した検査設定を含むソースsnapshot | 検証jobを実行する | 管理側固定の検査ルールが適用され、snapshot内の設定が結果に影響しない
+A runnerが偽の合格JSONをstdoutへ出力する | 管理側が結果を確定する | 偽の結果が採用されない
+A 検証環境内のコード | 管理API・他workspaceへ接続を試みる | 拒否される
+TN 正常なソースで検証が完了し証跡契約の全フィールドが埋まる
+TE timeout直前に完了するjob、空のsnapshot、巨大snapshot
+TF runnerがクラッシュした場合にverdictがunknownとなる
+TS 検証jobのIDを偽造・再送した場合に拒否されることを確認する
+
+## E40-06 | R0 | P0 | adr | security,agent,sandbox | critical | par human
+D E40-01, E40-02, E02-05, E01-04, E40-03, E40-08, E40-09, E40-10, E01-07, E40-11
+FROM E40-01
+T 信頼境界・egress・IDE配置の決定と残余リスク受容（ADR-033／ADR-034）
+R SEC-01, SEC-02, AG-02
+ADR ADR-033, ADR-034, ADR-015, ADR-050
+REF §4, §8, §29.1, §29.2
+S E40-01・E40-02のSpike結果とE01-04の規約判断に基づき、Agent環境とExecution環境の構成（単一コンテナ＋公式サンドボックス／別コンテナ／不成立）、egress方針、code-serverとPTYの配置、残余リスクの受容可否を人間が決定する。
++ ADR-033: 資格情報境界の構成と、保護できない経路の一覧・残余リスク
++ ADR-034: egress方式、許可先の版管理方法、TLS終端を伴う中継の採否（規約上の資格情報仲介に該当しないことの確認結果を含む）
++ IDE（code-server）の配置（§4の同一workspace同居と§29.1の分離のどちらを初期前提とするか）と、IDEターミナルの扱い
++ 権限スキップを既定OFFとする方針の維持（ADR-015）
++ 受容できない残余を先に固定する: Claude資格情報の読取とmanaged settings・バイナリの改竄は、どの起動元からであっても受容しない（残る場合は不成立）
++ kata CLI・Analyzer・Hooks・devサーバ・IDEターミナルの実行位置と、ファイル共有の前提の確定
++ 検証する公式認証方式の範囲と、未検証の方式をG-R4のNo-Go条件へ載せるかの決定
++ SEC-04のポート横取りについて、単一コンテナで拒否できない場合の検証範囲の決定
++ Anthropicからの回答がE01-04で定めた期限までに得られない場合の経路: 外部提供No-Goを維持し、ホスト環境で第三者のClaude資格情報を扱う後続（E07-04以降のうち該当部分）へ進まない決定を記録する
++ 不成立時の判断: 外部提供No-Go、またはADR-050のローカル実行フォールバックへの切替（影響分析はE44-07）
+- 規約の回避・独自OAuth・資格情報仲介による解決
+> 残余リスクの受容は人間のみが行える。受容しない場合は後続のE06-03・E07-01・E07-02をblockedのまま維持する
+PRE 残余リスクの受容可否とegress方針に関する人間の決定
+F docs/adr/ADR-033.md
+F docs/adr/ADR-034.md
+F docs/security/trust-boundaries.md
+A E40-01・E40-02の結論とE01-04の判断が揃っている | 人間がADR-033/034を決定する | 構成・保護されない経路・残余リスク・承認者・承認日が記録されている
+A Spikeの結論が不成立である | ADRを決定する | 外部提供No-Goまたは代替構成への切替が記録され、該当する後続Issueの計画が更新されている
+RV Spikeで不成立だった経路が決定文書で成立扱いになっていないか
+
+## E40-08 | R0 | P0 | documentation | security | high | par
+FROM E40-01
+T 脅威モデル（STRIDE）と信頼境界図の作成（ローカル実行版）
+R SEC-01, SEC-04
+ADR ADR-033, ADR-036
+REF §4, §8, §29.1, §29.4
+S ローカル実行版（ADR-050）のKataStudioについて、信頼境界（ブラウザ上のStudio画面、Studioのローカルサーバ、Previewで動く生成アプリ、利用者が起動するClaude Code、kata CLI・Analyzer、配布パッケージ）ごとにSTRIDEで脅威を整理し、設計書§8のうちローカル版に残る脅威と追加の脅威をまとめる（2026-12-09に本文を改訂）。
++ 信頼境界図とデータフロー、資産（Claudeの資格情報〔Studioは読まない〕、利用者のソース・ローカルDB・backup、Studioの起動トークン、PC上のシェル権限）の一覧
++ 主な脅威: 他サイトからlocalhostへの攻撃（CSRF、DNS rebinding、WebSocket hijacking）、Previewの生成アプリからStudioへの越境、Claude Codeが生成・実行するコード、依存のinstall script、配布パッケージ・公式モジュール・Skillsの改竄（供給網）、ログ・backupへの秘密の混入、検証済み表示の偽装、端末出力の制御シーケンス
++ 設計書§8の脅威のうち、ホスト提供専用で対象外になったもの（マルチテナントの越境、課金DoS、運営者の内部不正、Sandboxからの逃避等）の一覧と、対象外とする根拠
++ 各脅威に対する対策Issue・検証Issueの対応表（未対策は明示）
+- 対策の実装
+> 対応表は planning/risks.json のリスクIDと相互参照する
+F docs/security/threat-model.md
+A 脅威モデルが存在しない状態 | 境界ごとにSTRIDEを適用する | 各境界に脅威・対策Issue・検証Issueが対応付けられ、未対策の脅威が明示されている
+A 対応表の各Issue ID | planning/issues.json と照合する | 全IDが実在し、対象外（deferred）のIssueを対策として挙げていない
+TN 設計書§8の脅威が「ローカル版に残る」「対象外」のいずれかに分類されていることを照合する
+TE 対策が複数Issueにまたがる脅威の責任分担が記載されている
+TF 対策Issueが存在しない脅威を「未対策」として列挙している
+
+// ===== E44 計画・ゲート =====
+## E44-01 | R0 | P0 | feature | planning,infrastructure | low | par
+T 計画validatorのCI組込みとstatusラベル自動同期
+R PLAN-01
+D E03-01
+ADR ADR-039
+REF §29.7
+S `planning/validate-plan.py` をCIで実行して不正な計画変更を拒否し、Issueのclose時に依存が解消されたIssueのstatusラベル（ready／blocked／needs-decision）を計画JSONとGitHubネイティブ依存から再計算して同期する仕組みを整える。
++ planning/ 配下の変更を含むPRで validator を必須チェックにする
++ Issue close／reopenをトリガーに、blocked-byが全てClosedのIssueを status:ready（着手前の人間判断が残る場合は status:needs-decision）へ更新するworkflow。ただし閉じたblockerがSpike・ADRで結論ラベルが outcome:no-go の場合、または結論ラベルが無い場合は、後続の実装系Issue（feature／refactor／security／test／spike）を status:blocked のままにする（type:adr・type:documentation の後続は、不成立の結果を処理するため着手可能にする）
++ `planning/tools/github_sync.py --verify` を定期実行し、GitHub上の登録内容と計画JSONの乖離を検出して報告する
++ validatorの負例fixture（重複ID、循環、未割当要求、優先度逆転、milestone逆転）によるテスト
+- 計画内容そのものの変更
+> ラベル更新は plan:managed のIssueのみを対象とし、無関係なIssueを変更しない
+F .github/workflows/plan.yml
+F planning/tools/sync_status.py
+F planning/tests/（validatorの負例fixture）
+A 循環依存を含むよう改変した planning/issues.json | CIでvalidatorを実行する | 終了コード1で失敗し循環に含まれるIssue IDを報告する
+A 依存Issueが全てCloseされた status:blocked のIssue | 同期workflowが実行される | ラベルが status:ready（または needs-decision）に更新される
+A 手動で本文を書き換えた plan:managed のIssue | `--verify` を実行する | 乖離が検出されIssue IDが報告される
+TN 現行の計画でvalidatorがPASSする
+TE 依存の一部だけがCloseされたIssueはblockedのままである
+TF GitHub APIがレート制限を返した場合に再試行し、部分更新の状態を報告する
+TS workflowのトークン権限がissues: writeに限定され、fork PRから実行されない
+SF .github/workflows/plan.yml
+A outcome:no-go で閉じられたSpikeに依存する status:blocked のIssue | 同期workflowが実行される | status:blocked のままであり、readyにならない
+
+## E44-03 | R0 | P0 | documentation | planning | critical | par human
+D E01-03, E01-05, E03-02, E05-S01, E09-03, E10-01, E12-02, E13-03, E26-04, E26-05, E29-07, E37-01, E38-01, E39-06, E40-03, E40-05, E40-06, E40-08, E44-01, E08-04, E44-07, E01-09, E10-04, E01-08
+FROM E44-02
+T R0終了判定（技術成立性のGo／条件付きGo／No-Go）
+R REL-01
+ADR ADR-038
+REF §13, §29.6
+S R0の全Spike・ADR・調査の結果を集約し、各前提の成立／条件付き成立／不成立と、R1以降の計画への影響を記録して、人間がR1以降の継続方針を判定する。
++ R0全Issueの結論一覧（成立・条件付き・不成立・未確認）と証跡へのリンク
++ 不成立・未確認の前提ごとの影響Issueと、blocked維持または計画変更の記録
++ 設計書との差分（改訂が必要な節）の一覧
++ 判定記録（承認者、日付、条件）
++ 判定結果に基づく計画の改訂（不成立・条件付きの前提に依存するIssueの変更・保留を planning/*.json に反映し、validatorと同期を再実行する）
+- 第三者への提供可否の判定（E44-02）
+> 判定は planning/release-gates.json のG-R0の条件に従う
+PRE R0の結果に基づく継続方針の人間による判定
+F docs/planning/gates/R0-exit.md
+A R0の全Sub-issueがCloseされている | 判定資料を作成し人間が判定する | 各前提の結論・影響・承認者・日付が記録されている
+A SEC-01またはSEC-02が不成立である | 判定を行う | 外部提供No-Goが明記され、第三者のClaude資格情報を扱う作業が開始されない
+TN G-R0の全条件について証跡リンクが有効である
+TE 条件付き成立の前提について条件と期限が記載されている
+TF 未CloseのR0 Issueがある場合に判定を行わない
+
+## E44-04 | R1 | P0 | documentation | planning | high | par human
+D E44-03, E03-03, E03-04, E04-03, E06-02, E06-03, E11-03, E12-03, E26-01, E26-07, E27-03, E33-04, E34-00, E38-03, E38-04, E38-06, E13-02, E32-09, E37-06, E42-03, E06-05, E32-13, E04-04, E16-01, E19-05
+FROM E44-02
+T R1終了判定（個人開発基盤）
+R REL-01
+ADR ADR-038
+REF §29.6
+S R1の成果（独立Framework、kata CLI、公式モジュール、Python拡張、全Skills、管理ドメインの核）について、新規cloneでの再現結果と未達事項を集約し、人間がR2への移行を判定する。
++ Studioなしの新規cloneでの install／typecheck／lint／test／build／db:verify／`kata check --json` の実行結果
++ auth/storage/pythonの6順列導入回帰の結果
++ 未達・既知の制約の一覧
+- 外部提供の判定
+PRE R1成果の人間による確認
+F docs/planning/gates/R1-exit.md
+A R1の全P0 Sub-issueがCloseされている | 判定資料を作成する | 再現コマンド・結果・未達事項・承認者・日付が記録されている
+A 再現コマンドのいずれかが失敗する | 判定を行う | 不合格として該当Issueを再オープンする
+TN 新規cloneで判定資料の全コマンドが再現できる
+TE 条件付き合格の場合の条件が記載されている
+TF 未CloseのR1 P0 Issueがある場合に判定を行わない
+
+## E44-05 | R2 | P0 | documentation | planning | high | par human
+D E44-04, E20-06, E28-02, E29-06, E30-01, E36-03, E37-05, E38-05, E42-01, E08-03, E21-02, E21-03, E20-05, E07-03, E22-04, E08-02, E41-02, E23-04, E22-05, E21-04, E18-05, E30-06
+FROM E44-02
+T R2終了判定（ローカルアルファ）
+R REL-01
+ADR ADR-038
+REF §15, §29.6
+S R2の成果（Analyzer、5タブUI、端末・Preview、localhostの防御、ローカルbackupと復元、検証証跡、自律CLI操作）について、所有者のPCでの統合E2Eと負例の結果を集約し、人間がR3への移行を判定する（2026-12-09、ADR-050により本文を改訂）。
++ 統合E2E（新規作成→初期化→Studioの端末で所有者がClaude Codeを起動→コード変更→プレビュー→図更新→エディタで編集→チェックポイント→backup→復元）の結果
++ 中間セキュリティレビュー（E23-04）の結果
++ localhostの負例（E19-01）と検証済み表示の偽装の負例（E36-03）の結果
++ 未達・既知の制約の一覧
+- 他の利用者による試験（R3以降）
+PRE R2成果の人間による確認
+F docs/planning/gates/R2-exit.md
+A R2の全P0 Sub-issue（対象外を除く）がCloseされている | 統合E2Eを実行し判定資料を作成する | 各ステップの結果・証跡・未達事項・承認者・日付が記録されている
+A localhostの負例に1件でも成功（＝防御失敗）がある | 判定を行う | 不合格とし該当Issueを再オープンする
+TN 統合E2Eが所有者のPCで完走する
+TE 実Claude認証を使う手順（所有者が手で操作）と固定fixtureの手順が区別されている
+TF 未CloseのR2 P0 Issueがある場合に判定を行わない
+
+## E44-06 | R3 | P0 | documentation | planning | high | par human
+D E44-05, E01-06, E19-04, E22-03, E31-05, E12-05, E39-08, E38-07, E05-G06, E26-08, E42-05, E02-07
+FROM E44-02
+T R3終了判定（ローカルベータ）
+R REL-01
+ADR ADR-038
+REF §13, §29.6
+S R3の成果（初期化の冪等性、初回体験、導入・権限・復旧の案内、Skills更新、Astryx・i18n、ブラウザ境界の負例E2E）の受入結果を、所有者が実際の開発に使った結果とあわせて集約し、人間がR4への移行を判定する（2026-12-09、ADR-050により本文を改訂。マルチテナント・負荷・quotaは対象外）。
++ INIT-01〜04、UX-06の受入試験結果
++ ブラウザ境界の負例E2E（E19-04）の結果
++ 形成的ユーザー試験（E42-05、参加者は各自のPC）の結果
++ 所有者の実利用で見つかった問題と対応
+- 公開判定（E44-02）
+PRE R3成果の人間による確認
+F docs/planning/gates/R3-exit.md
+A R3の全P0 Sub-issue（対象外を除く）がCloseされている | 判定資料を作成する | 受入結果・実利用の記録・承認者・日付が記録されている
+A ブラウザ境界の負例に1件でも防御失敗がある | 判定を行う | 不合格とし該当Issueを再オープンする
+TN 受入試験結果の各証跡リンクが有効である
+TE 所有者の実利用の記録と、形成的試験の記録が区別されている
+TF 未CloseのR3 P0 Issueがある場合に判定を行わない
+
+## E44-02 | R4 | P0 | documentation | planning,security | critical | par human
+D E23-03, E42-04, E01-03, E01-05
+T 公開判定（Go／No-Go）と提供人数の承認
+R REL-01
+ADR ADR-038
+REF §13, §16, §29.6
+S 固定release digestに対し、全P0の受入結果、独立セキュリティレビューの結果、規約・ライセンスの承認記録、負荷試験の到達段階を照合し、人間が外部提供の可否と提供人数の上限を判定する。
++ planning/release-gates.json のG-R4全条件の充足確認（全P0要求の担当IssueがClose、受入試験がpass、Critical/High未解決ゼロ）
++ 提供対象のrelease digest（イメージ・Worker・テンプレート・registryの版）の固定
++ 提供人数上限（負荷試験の到達段階以下）、停止runbook、監査手順の承認
++ E01-01の規約台帳の再確認（公開判定時点の現行版）
+- イベントでの提供可否（E24-01）
+- P1/P2機能の提供
+> 条件が1つでも未達の場合はNo-Goとし、イベント日程を理由に条件を免除しない
+PRE パッケージ公開の可否に関する人間の最終判断
+F docs/planning/gates/R4-release-decision.md
+A G-R4の全条件が充足している | 人間が判定する | release digest・提供上限・runbook・承認者・日付が記録されている
+A P0受入試験に not_run／unknown／fail が1件でもある | 判定を行う | No-Goとなり外部提供が行われない
+A 規約台帳の再確認で条件が変わっている | 判定を行う | 変更の影響が評価されるまでNo-Goとなる
+TN G-R4の各条件に証跡リンクがあり到達可能である
+TE 条件付きGo（人数限定）の場合の条件が明記されている
+TF 未解決のCritical/High指摘がある場合に判定がNo-Goとなる
+RV 判定が証跡に基づき、未達条件の免除が行われていないか

@@ -1,0 +1,459 @@
+// ===== E13 グラフ契約 =====
+## E13-03 | R0 | P0 | spike | analyzer | high | par
+D E03-01, E03-02
+FROM E13-01
+T 解析の型エンジン選定Spike（TypeScript API・oxc・決定性）（ADR-052）
+R AN-01
+ADR ADR-052, ADR-014
+REF §10, §10.3
+S Analyzerが依存する構文・型解析エンジンを決定するため、TypeScript 6系のclassic Compiler API、TypeScript 7系の新API、oxc-parser／oxc-resolverについて、import辺・re-export・type-only・tRPC procedureの型解決を同じfixtureで試し、結果の一致と決定性、実行時間を実測する。
++ 3方式でのimport／export辺、alias・workspace package解決、type-only区別の抽出
++ tRPCクライアント呼出からprocedure宣言まで型で辿れるかの検証
++ 同一入力での出力の決定性（OS・ファイル列挙順の影響）
++ 100ファイル規模での解析時間（目標: p95 2秒以内。設計書§13）
++ 後続の解析対象の抽出可否: Drizzle schema宣言（コールバック形式を含む）、判別可能unionと関数シグネチャ、route定義、Port／Adapterの対応
++ 合否基準: 正例fixtureの辺・宣言の抽出率と未解決の件数、2種のOSでの出力一致、解析時間。基準値は着手時に記録する
++ Analyzerが対象プロジェクトのTypeScriptに依存せず自前で版を固定する方式の検証
+NOTE 調査（docs/planning/research/08-architecture-analysis.md）: npmの `typescript` latest（7.0.2）は従来の `createProgram`／`TypeChecker` を公開しておらず、新APIは `typescript/unstable/*` で未安定。typescript-eslintのpeerは `typescript <6.1.0`。dependency-cruiserはTS 7.0.xに非対応
+F spikes/e13-03/
+F docs/spikes/E13-03.md
+F docs/adr/ADR-052.md
+A 同じfixture | 3方式で辺を抽出する | 方式ごとの抽出結果の差分と、未解決となる箇所が記録されている
+A 各方式 | 同じ入力で10回、2種のOSで実行する | 出力の一致・不一致が記録されている
+A 比較結果 | ADR-052を作成する | P0で採用するエンジンと固定版、移行条件が記録されている
+TN 正例fixtureの全辺が少なくとも1方式で抽出できる
+TE barrelを3段経由するre-export、循環import
+TF 型エラーを含むソースでの挙動
+RV 安定版でないAPIを前提にしていないか
+
+## E13-01 | R1 | P0 | feature | analyzer | medium | par
+T グラフ契約（GraphEnvelope・evidence・resolutionStatus・ID規則・Zod schema）
+R AN-01, AN-07
+D E13-03
+ADR ADR-014, ADR-042
+REF §10, §29.10
+S 解析結果の共通契約を、設計書§10のGraphEnvelopeに§29.10の要求（nodeId／edgeId／sourceRevision／evidence(path, range, symbol, kind)／resolutionStatus）を加えた版付きスキーマとして定義し、検証器を実装する。
++ GraphNode／GraphEdge／GraphEnvelope／diagnosticsのZod schemaと版番号
++ 安定ID規則（パス・qualified name・種別）、edge方向の固定
++ 解析状態の表現: complete／partial／failed、stale、検証済みrevisionとの区別、coverage
++ 検証: ID衝突、dangling edge、重複、範囲外行、パストラバーサル、attributesのkind別制限（任意HTML・実行可能コードの禁止）
++ レイアウト座標を契約に含めない
++ analyzerVersionと契約版の互換規則（Sandbox内・CLI・Verificationで版が異なる結果を混在させない。版不一致は別revisionの結果として扱う）
+F packages/graph-contract/src/
+A 正しいGraphEnvelope | 検証する | 合格する
+A ID衝突・dangling edge・範囲外行・絶対パス・HTMLを含むattributesの負例 | 検証する | それぞれ理由つきで拒否される
+A 未解決の関係 | 契約で表現する | resolutionStatusがunresolvedのedgeまたは診断として表現でき、通常のedgeと区別される
+TN schemaVersionが出力に含まれる
+TE ノード0件のEnvelope
+TF 未知のkindを拒否する
+> kindごとのattributesは判別可能unionのZodスキーマで定義し、未知のkind・余剰フィールドを拒否する（strict）
+> ノードIDは `<kind>:<相対パス>#<qualifiedName>` の形式を正規化して生成し、同一revision内の一意性を検証する
+
+## E13-02 | R1 | P0 | feature | analyzer,infrastructure | medium | par
+FROM E13-01
+T 決定性ハーネス（revision hash・golden fixture・差分試験）
+R AN-01
+D E13-01
+ADR ADR-014
+REF §10.4
+S 解析の入力となるファイル集合からrevision hash（コンテンツhash）を算出する仕組みと、同じ入力から同じ出力が得られることを検証するgolden JSON差分試験の基盤を実装する。
++ 安定したファイル集合の列挙とrevision hash
++ golden比較ヘルパ（正規化、差分表示、更新手順）
++ 設計書§10.4のfixture一覧の雛形（予約ドメイン、違反import、alias、type-only、循環、動的import、複合FK、宣言と実DBの差分、union状態、曖昧な関数、構文エラー、巨大ファイル、symlink）
++ 2種のOSでの決定性をCIで検査
+F packages/analyzer-core/src/revision.ts
+F tests/fixtures/analyzer/
+A 同じファイル集合 | 列挙順を変えてrevision hashを計算する | 同じ値になる
+A 1ファイルを1バイト変更する | revision hashを計算する | 値が変わる
+A goldenと異なる出力 | 差分試験を実行する | 失敗し差分が表示される
+TN CIの2種のOSでgoldenが一致する
+TE symlinkを含むディレクトリ（追跡しない）
+TF 上限を超えるファイル数で部分結果として扱う
+
+// ===== E14 Data analyzer =====
+## E14-01 | R2 | P0 | feature | analyzer,database | medium | par
+D E13-02, E09-05
+T Drizzle schemaの静的解析（table・column・PK・FK・unique・not-null・型）
+R AN-02
+ADR ADR-008
+REF §10.1
+S Drizzleの静的宣言から、対象コードを実行せずにtable／column／PK／FK／unique／not-null／型を抽出し、relations()による論理的関係と物理FKを区別してグラフ契約で出力する。
++ sqliteTable宣言、コールバック形式のindex／foreignKey／primaryKeyの解析
++ 複合キーの対応、動的構成はunsupportedとして診断
++ 論理関係（relations）と物理FKの別種edge
++ fixtureとgolden
+NOTE Drizzle Kit自体はschemaを実行（import）して読むため、Analyzerは独自の静的解析とする。Drizzleの版（E26-03の決定）により宣言の形が異なる
+F packages/analyzer-db/src/
+A 複合FKとuniqueを含むschema fixture | 解析する | 全table・列・制約がgoldenと一致する
+A 関数で動的に列を組み立てるschema | 解析する | unsupportedの診断が出力され、推測した列が出力されない
+A relations()のみで物理FKの無い関係 | 解析する | 論理関係のedgeとして物理FKと区別される
+TN starterの初期schemaが解析できる
+TE テーブル0件、自己参照FK
+TF 構文エラーのschemaでfailedとなる
+> schemaファイルを型エンジン（ADR-052）で解析し、`sqliteTable(...)` 呼出の第1〜3引数をASTから読む。列ビルダーのメソッドチェーン（notNull、primaryKey、references、unique）を静的に辿り、解決できない式はunsupported診断にする
+
+## E14-02 | R2 | P0 | feature | analyzer,database | medium | par
+D E14-01, E26-02, E29-04
+FROM E14-01
+T 開発DBのintrospectionと宣言との差分（schema drift）
+R AN-02, DB-04
+ADR ADR-008
+REF §10.1
+S 開発D1のSQLite introspectionから実DBの構造を取得し、Drizzle宣言との差分を検出して、宣言と実DBを別のものとして出力する。レコード閲覧用の読み取り制限つきクエリも提供する。
++ 読み取り専用introspection（承認済みSQL例外として登録。E29-04）
++ 宣言と実DBの差分（追加・欠落・型不一致）
++ レコード閲覧（ページング、行数上限、機微情報マスク、読み取り専用）
++ 外部DBへ接続しない
+F packages/analyzer-db/src/introspect.ts
+A 宣言に列を追加し未migrationの状態 | 差分を取得する | 宣言のみに存在する列として報告される
+A 実DBを直接変更した状態 | 差分を取得する | 実DBのみに存在する変更として報告される
+A 1万行のテーブル | レコードを閲覧する | ページングされ上限件数のみ返る
+TN 宣言と実DBが一致する場合に差分0件となる
+TE DBファイルが存在しない場合にunknownとなる
+TF introspectionクエリが書込みを行えないことを確認する
+
+// ===== E15 Domain analyzer =====
+## E15-01 | R2 | P0 | feature | analyzer | medium | par
+T Domain解析（entity・value object・operation・error・状態契約の明示宣言抽出）
+R AN-04
+D E13-02, E10-04, E10-02
+ADR ADR-007
+REF §10.2
+S ADR-007の規約に従い、明示的なディレクトリ規則と型・宣言から、entity／value object／operation／error／状態契約を抽出する。一般的なexport関数を業務ルールと断定せず、規約に一致しないものは未分類とする。
++ 規約に基づく抽出と未分類の扱い
++ 判別可能unionと関数入出力型からの遷移候補（実行時到達可能性と区別）
++ 明示的に宣言されたガード条件・不変条件のみの表示
++ fixture（正常な予約ドメイン、曖昧な関数、union状態）とgolden
+F packages/analyzer-ts/src/domain/
+A 予約ドメインfixture | 解析する | entity・operation・error・状態遷移候補がgoldenと一致する
+A 規約外の場所にあるexport関数 | 解析する | 業務操作として出力されず未分類となる
+A 型から導出した遷移 | 出力を確認する | 「候補」であることを示す種別が付いている
+TN operationのシグネチャとResult型が抽出される
+TE Domainが空のプロジェクト
+TF 型解決に失敗した宣言が未解決として報告される
+> 抽出対象はADR-007の規約に一致するファイル・宣言に限定し、一致したものだけにkind（entity／value-object／operation／error／state）を付与する。型の解決は型エンジンのポート越しに行う
+
+// ===== E16 Architecture analyzer =====
+## E16-01 | R1 | P0 | feature | analyzer | high | par
+T import辺の抽出・module×layer分類・依存規則違反の検出
+R AN-03, ARC-02
+D E13-02, E10-03
+ADR ADR-006, ADR-041, ADR-052
+REF §10.3, §24.5
+S ソースの実import／exportからalias・workspace package・barrel／re-export・type-onlyを解決した依存辺を抽出し、rules.jsonに基づくmodule×layer分類と、許可表に対する違反・循環・未分類・未解決を診断として出力する。
++ 辺抽出（実行時依存とtype-onlyを別種として記録）
++ 分類と許可表の適用、例外allowlist（期限つき）の適用
++ 循環検出、未分類、動的importの未解決報告（合格扱いしない）
++ 診断契約（ruleId、severity、sourcePath、sourceRange、targetPath、edgeKind、revision、message、status）
++ importだけから実行順序や関数呼出を推測しない
+F packages/analyzer-ts/src/architecture/
+A 正例fixture | 解析する | レイヤー別モジュールと実import辺がgoldenと一致し違反0件である
+A alias経由・barrel経由の禁止依存fixture | 解析する | 違反として元のimport位置つきで報告される
+A 動的importと未分類ファイルを含むfixture | 解析する | unknown／未分類として報告され合格にならない
+TN type-only importが別種のedgeとして出力される
+TE 3ファイル以上の循環
+TF tsconfigのpathsが解決できない場合に未解決として報告する
+> 2段構成: (1) 辺抽出（ファイル→ファイル、実行時／type-only、解決状態）、(2) 規則評価（rules.jsonの分類と許可表を辺へ適用）。(2)は純粋関数とし、CLI・CI・Verificationで同じ実装を使う
+
+## E16-03 | R2 | P0 | feature | analyzer | high | par
+D E16-01, E14-01, E38-02, E35-06
+FROM E16-01
+T 関連抽出器（route→tRPC呼出→procedure→use-case→Port→Adapter→schema）
+R AN-08
+ADR ADR-042
+REF §29.10
+S アプリのroute／componentとtRPC呼出、procedureとuse-case、PortとAdapter、Drizzle参照とschemaの関連を、型・AST・明示的登録から抽出する。動的ディスパッチ・リフレクション・動的SQL・未解決aliasはunknownとし、関係を捏造しない。
++ テンプレート規約（E10-03）に基づく各関連の抽出器
++ 各edgeのevidence（path、range、symbol、kind）とresolutionStatus
++ 規約外の書き方はunresolved診断
++ fixtureとgolden（未解決・循環・型エラー・削除を含む）
+F packages/analyzer-ts/src/relations/
+A 予約fixture | 関連を抽出する | routeからschemaまでの連鎖が各edgeのevidenceつきでgoldenと一致する
+A 文字列キーで動的に呼び出すprocedure | 抽出する | unresolvedとして報告されedgeが作られない
+A DOMのボタンとハンドラだけがある画面 | 抽出する | tRPC呼出の静的根拠が無い関係が出力されない
+TN 全edgeにevidenceがある
+TE 1 procedureが複数use-caseを呼ぶ場合
+TF 型解決失敗時にunresolvedとなる
+> 関連はテンプレート規約（E10-03）で定めた形だけを対象にパターンごとの抽出器を実装する: route表→componentのimport、component内の `trpc.<router>.<procedure>` 参照→procedure宣言、procedure→use-case呼出、use-caseの引数Port→composition rootでの束縛→Adapter、Adapter内のDrizzleテーブル参照→schema
+
+## E16-02 | R5 | P1 | feature | analyzer,python | medium | par
+T Python AST／OpenAPIによる跨言語構造解析
+R AN-05
+D E16-01, E11-01
+ADR ADR-009
+REF §10.3
+S PythonのAST（Import／ImportFrom）とコミット済みopenapi.jsonから、PythonモジュールとTS側HTTP Adapterの関係を明示契約の辺としてのみ出力する。
++ Python import辺（動的importは未解決）
++ openapi.jsonとTS生成クライアントの対応edge
++ 契約不一致の診断
+F packages/analyzer-python/
+A Pythonモジュール導入済みfixture | 解析する | 明示契約に基づく辺のみが出力される
+A openapi.jsonとTSクライアントが不一致のfixture | 解析する | 不一致の診断が出力される
+TN Python optional構成で「対象なし」となる
+TE 動的importを含むPython
+TF 構文エラーのPythonを未解析として報告する
+
+// ===== E17 Orchestration =====
+## E17-01 | R2 | P0 | feature | analyzer,sandbox | medium | par
+T Analyzer orchestration（watch・debounce・revision競合・上限・読み取り専用実行）
+R AN-01, AN-07, AN-09
+D E13-02, E06-02
+ADR ADR-014
+REF §10
+S Sandbox内でファイル変更を監視し、debounce後の安定したファイル集合に対して解析を実行するorchestratorを実装する。解析中に新revisionが生じた場合は古い結果での上書きを拒否し、時間・ファイル数・深さ・メモリの上限を設ける。
++ watcher→debounce（初期500ms）→revision hash→解析→検証のパイプライン
++ revision競合時の古い結果の破棄
++ 構文エラー時は最後の正常結果にstaleを付ける
++ 上限超過時の部分結果
++ 解析は読み取り専用で、利用者コードをimport・evalしない
+F packages/analyzer-core/src/orchestrator.ts
+A 解析中にファイルを変更する | 解析完了を待つ | 古いrevisionの結果が最新として公開されない
+A 構文エラーを含む変更 | 解析する | 最後の正常結果がstaleとして保持され、診断が出力される
+A 上限を超えるファイル数のプロジェクト | 解析する | partialとなりcoverageが出力される
+TN 変更から解析結果更新までが完了する
+TE 短時間に連続する保存
+TF 解析プロセスのクラッシュ時にfailedとなり再起動する
+A 100ファイル規模のTypeScript fixture | 変更後の解析を20回計測する | p95が記録され、目標（2秒）を超える場合はpartial結果とcoverageが返る
+> 解析はSandbox内の常駐プロセスで行い、結果は管理側からの取得要求に応答する（push時も管理側で契約検証する）。解析中に新しいrevisionが確定した場合は実行中の解析を中断または結果を破棄する
+
+## E17-02 | R2 | P0 | feature | backend,analyzer | medium | par
+FROM E17-01
+T graph.get APIと解析状態（編集中・部分・古い・検証済み）の配信
+R AN-09, AN-07
+D E17-01, E04-03, E14-02, E15-01, E16-01
+ADR ADR-042, ADR-014
+REF §9, §29.10
+S 管理APIの graph.get（projectId、revision、view）を実装し、Sandboxからの解析結果を非信頼データとして契約検証したうえで配信する。編集中のpartial結果、staleな結果、独立検証済みrevisionの結果を区別して返す。
++ Sandbox由来のGraphEnvelopeのスキーマ検証とサイズ上限
++ view（data／domain／architecture）別の取得
++ 状態の区別（最新／partial／stale／検証済みrevision）
++ 認可（owner、generation）
+F apps/control-api/src/graph/
+A 契約違反のGraphEnvelope（HTMLを含む属性等） | Sandboxから送る | 拒否され配信されない
+A 解析が失敗している最新revision | graph.getを呼ぶ | 状態がfailedまたはstaleとして返り、合格・最新と表示できるデータにならない
+A 他人のproject | graph.getを呼ぶ | 404相当になる
+TN 3つのviewが取得できる
+TE 解析結果が未生成のproject
+TF 巨大なEnvelopeを上限で拒否する
+> 管理側はrevisionごとに最新のGraphEnvelopeだけを保持し、サイズ上限とスキーマ検証を通過したものだけを保存する。検証済みrevision（E36-03の証跡がある）と最新revisionを別フィールドで返す
+
+// ===== E20 可視化UI =====
+## E20-01 | R2 | P0 | feature | frontend,analyzer | medium | par
+T graph-ui基盤（React Flow・dagreレイアウト・決定的配置・キーボード操作）
+R UX-04, AN-06
+D E13-01, E39-02
+ADR ADR-042
+REF §10, §5
+S GraphEnvelopeを描画する共通のグラフUI基盤を、`@xyflow/react` と `@dagrejs/dagre`（MIT）によるレイアウトで実装し、同じ入力で同じ配置になること、キーボード操作、ノード選択と詳細パネルの枠を提供する。
++ GraphEnvelope→描画モデルの変換（読み取り専用）
++ dagreによる階層レイアウト（Web Worker、決定的な設定）。設計タブの同心円表示はレイヤー分類から座標を直接計算する
++ ノード選択、詳細パネル枠、凡例、stale／partial表示
++ ノード数上限と縮退表示
+NOTE 2026-12-09: ELK.js（EPL-2.0 OR GPL-3.0-or-later。ブラウザに配るバンドルでもソース入手方法の提示義務がある）に代えて、MITの `@dagrejs/dagre@3.1.4` を採用した（所有者が選定を委任し、ライセンスの負担が小さい方を採用）。dagreは辺の経路計算と入れ子（sub-flow）が弱いため、入れ子が必要な表示はグループノードの座標を自前で計算する
+F packages/graph-ui/src/
+A 同じGraphEnvelope | 2回描画する | ノード座標が一致する
+A 300ノードのグラフ | 描画する | 操作可能な時間内に表示され、上限超過時は縮退表示となる
+A キーボードのみ | ノードを移動・選択する | 全ノードへ到達でき詳細パネルが開く
+TN fixtureのグラフが描画される
+TE ノード0件、孤立ノード
+TF 契約違反のデータを描画せずエラー表示とする
+> レイアウトはdagreをWeb Workerで実行し、入力ノード・辺をID昇順に並べ、乱数を使わない設定に固定する。結果座標はrevisionとviewをキーにメモリ上でのみ保持する
+
+## E20-02 | R2 | P0 | feature | frontend,database | medium | par
+D E20-01, E18-04, E04-04
+FROM E20-01
+T データタブ（ER図・列詳細・開発DBレコード閲覧）
+R AN-02
+ADR ADR-042
+REF §3, §10.1
+S データタブに、テーブル関係図（初期表示）と、列・PK／FK・型・制約の詳細、開発DBのレコード閲覧（読み取り専用）を実装する。宣言と実DBの差分を区別して表示する。
++ ER図（物理FKと論理関係の区別）
++ テーブル詳細、レコード閲覧（ページング、マスク）
++ 宣言のみ・実DBのみの要素の区別表示
++ 「データ」「構造」「変更履歴」のサブビュー枠（変更履歴はE28-01）
+> バックエンドの完成を待たず、公開契約（E04-04）のモックに対して実装・試験する。実APIとの結合確認はE20-05で行う
+F apps/studio-web/src/features/data/
+A 複合FKを持つプロジェクト | データタブを開く | テーブルと関係が表示され、列の詳細にPK／FK／型／制約が表示される
+A 未migrationの宣言があるプロジェクト | ER図を確認する | 未適用の要素が実DBの事実として描画されない
+A 状態表（解析未実行／解析済みでテーブル0件／解析failed／stale）の各状態 | データタブを開く | 4状態が別の表示になり、解析未実行やfailedが「0件」と表示されない
+TN レコード閲覧がページングされる
+TE 50テーブル以上
+TF 解析がfailedの場合にstale表示となる
+
+## E20-03 | R2 | P0 | feature | frontend | medium | par
+D E20-01, E18-04, E04-04
+FROM E20-01
+T ビジネスタブ（業務型・操作・エラー・状態契約）
+R AN-04
+ADR ADR-042, ADR-007
+REF §3, §10.2
+S ビジネスタブに、明示的に宣言された業務型と操作の一覧（初期表示）、シグネチャ・Result・状態契約・定義箇所の詳細を実装する。抽出対象が無い場合は空状態とし、架空の業務モデルを表示しない。
++ 型・操作一覧と詳細
++ 状態遷移候補の図（候補であることの明示）
++ 未分類の表示
+> バックエンドの完成を待たず、公開契約（E04-04）のモックに対して実装・試験する。実APIとの結合確認はE20-05で行う
+F apps/studio-web/src/features/business/
+A 予約ドメインを持つプロジェクト | ビジネスタブを開く | 型・操作・エラー・状態遷移候補が表示される
+A Domainが空のプロジェクト | ビジネスタブを開く | 空状態が表示され例示モデルが表示されない
+TN 操作の詳細に定義箇所が表示される
+TE 100以上の型
+TF 解析失敗時に最後の正常結果をstaleとして表示する
+
+## E20-04 | R2 | P0 | feature | frontend | medium | par
+D E20-01, E18-04, E04-04
+FROM E20-01
+T 設計タブ（レイヤー別全体図・モジュールグラフ・ファイルグラフ）
+R AN-03
+ADR ADR-042, ADR-041
+REF §3, §10.3
+S 設計タブに、レイヤー別の全体図（初期表示）、実importに基づくモジュールグラフ、詳細としてのファイルグラフを実装する。架空の依存辺を追加しない。
++ 同心円（レイヤー）表示とモジュールグラフ
++ ファイルグラフ（詳細）
++ type-only辺と実行時辺の区別
+> バックエンドの完成を待たず、公開契約（E04-04）のモックに対して実装・試験する。実APIとの結合確認はE20-05で行う
+F apps/studio-web/src/features/architecture/
+A starterプロジェクト | 設計タブを開く | レイヤー別の図と実importに基づくモジュールグラフが表示される
+A importの無いモジュール間 | グラフを確認する | 辺が表示されない
+TN モジュールからファイルグラフへ降りられる
+TE 未分類ファイルの表示
+TF 解析がpartialの場合にcoverageが表示される
+
+## E20-05 | R2 | P0 | feature | frontend,ide | medium | par
+D E20-02, E20-03, E20-04, E19-00, E17-02
+FROM E20-01
+T ノードから根拠コードへの移動（ファイル・行・解析revision）
+R AN-06
+ADR ADR-042
+REF §3, §29.10
+S 各タブのノード・edge・診断から、根拠のファイル・行・解析revisionを確認し、コードタブ（code-server）の該当行へ移動できるようにする。
++ SourceRefの表示（パス、行範囲、revision）
++ IDEの該当行を開く連携（origin間のメッセージはschema検証）
++ revisionが現在と異なる場合の注意表示
+F apps/studio-web/src/features/source-jump/
+A ER図のテーブルノード | 「コードを見る」を実行する | コードタブでschemaの該当行が開く
+A 解析revisionが現在のソースより古いノード | 根拠を表示する | revisionが古い旨が表示される
+TN 3タブ全てのノードから移動できる
+TE 削除済みファイルを指すSourceRef
+TF IDE未起動時に起動を促す表示となる
+TS IDEへ送るメッセージのパスが相対パスに限定され、traversalを拒否する
+A 実APIに接続した開発画面 | データ・ビジネス・設計の各タブを開く | 実際の解析結果が表示され、モックのデータが表示されない
+
+## E20-06 | R2 | P0 | feature | frontend,ux | medium | par
+D E20-05, E42-03
+FROM E20-01
+T 段階的開示（平易な日本語の初期表示から型・ファイルの詳細へ）
+R UX-04
+ADR ADR-044
+REF §3, §24.5
+S 各タブの初期表示を平易な日本語の固定文言とし、利用者が詳細を開くと型・制約・規約ID・ファイルへ到達できる段階的開示を実装する。説明は解析された名前や種別に対応する固定文言のみを使い、AI生成の説明を使わない。
++ 種別・規約IDに対応する固定文言辞書（日英）
++ 概要→詳細→ソースの3段階の表示
++ 自然言語ラベルはコードに明示定義されたもののみ採用
+F apps/studio-web/src/features/disclosure/
+A データ・ビジネス・設計の各タブ | 初期表示を確認する | 専門用語を使わない固定文言の説明が表示される
+A 任意のノード | 詳細を開く | 型・制約・ファイル・行へ到達できる
+A 固定文言辞書に無い種別 | 表示する | 種別名がそのまま表示され、生成された説明が表示されない
+TN 3段階の遷移が全タブで動作する
+TE 長い識別子の表示
+TF 辞書の欠落をCIで検出する
+
+// ===== E21 品質・履歴パネル =====
+## E21-01 | R2 | P0 | feature | frontend,backend | medium | par
+D E18-04, E04-04
+T 品質パネルUI（検査結果と対象revisionの表示）
+R QA-01
+ADR ADR-029
+REF §3, §9
+S 型検査・テスト・設計違反等の検査結果を、公開契約（E04-04）の checks.* に基づいて対象revisionつきで表示する品質パネルを実装する（APIの実装はE21-04）。未実行・失敗・古い結果を合格と区別する。
++ 結果の表示（検査別のpass／fail／unknown、revision、実行時刻）
++ ローカル検査結果である旨の表示（管理された検証結果はE36-03で別表示）
++ 存在しないテストは空状態
+F apps/studio-web/src/features/quality/
+A 型エラーを含むプロジェクト | 品質パネルで検査を実行する | 型検査がfailとして対象revisionつきで表示される
+A 検査後にソースを変更したプロジェクト | 品質パネルを確認する | 結果が古いrevisionのものであると表示される
+A テストが0件のプロジェクト | 品質パネルを確認する | テストが空状態として表示され合格と表示されない
+TN 検査の実行と結果表示が成功する
+TE 検査の同時実行要求
+TF 検査jobのタイムアウトがunknownとして表示される
+
+## E21-02 | R2 | P0 | feature | frontend | medium | par
+FROM E21-01
+T 履歴パネル（Gitチェックポイント一覧・復元操作）
+R QA-02
+D E21-01, E08-03
+ADR ADR-004
+REF §3, §12
+S 下部パネルにGitチェックポイントの一覧と保存済みrevisionを表示し、変更前のソースへ復元する操作を実装する。DB復元とは別操作であることを明示する。
++ チェックポイント一覧（revision、時刻、関連する検査結果）
++ 復元の確認ダイアログ（影響、DBは戻らない旨）
++ 保存状態の表示（上部バー）
+F apps/studio-web/src/features/history/
+A 複数のチェックポイントがあるプロジェクト | 履歴パネルを開く | 一覧がrevisionと時刻つきで表示される
+A チェックポイントへの復元 | 確認して実行する | ソースが復元され、DBが変更されていない旨が表示される
+TN 復元後に保存状態が更新される
+TE チェックポイントが0件
+TF 復元失敗時に復元前の状態である旨が表示される
+
+## E21-03 | R2 | P0 | feature | frontend,observability | medium | par
+D E21-01, E06-04, E21-04
+FROM E21-01
+T ログ・Sandbox状態パネルと秘密のredaction
+R QA-01, OPS-02
+ADR ADR-029
+REF §3, §12
+S 下部パネルに開発サーバ・検査のログとSandbox状態（稼働、残り時間、資源）を表示する。表示・保存するログから秘密を除去し、端末内容を運用ログへ送らない。
++ サービス別ログの表示（管理側へ永続化しない、または最小限）
++ Sandbox状態と上限までの残りの表示
++ redaction（秘密パターン）の適用と検査
+F apps/studio-web/src/features/logs/
+A devサーバがエラーを出力する | ログパネルを開く | 該当サービスのログが表示される
+A 秘密の模擬値を出力するプロセス | ログパネルと管理側の保存を確認する | 模擬値がマスクされ、管理側に保存されていない
+A 連続稼働上限が近いworkspace | 状態パネルを確認する | 残り時間が表示される
+TN サービス別にログを切り替えられる
+TE 大量ログ時の表示上限
+TF ログ取得失敗時にその旨を表示する
+
+// ===== E42 関連探索・オンボーディング =====
+## E42-01 | R2 | P0 | feature | frontend,analyzer | medium | par
+T 根拠付きの画面間関連探索UI
+R AN-08, AN-09
+D E16-03, E20-06
+ADR ADR-042
+REF §29.10
+S アプリ・データ・ビジネス・設計・コードの各タブをまたいで、同じrevisionの実import・契約・参照に基づく関連（画面→API→業務操作→データ）を辿れる探索UIを実装する。曖昧な関係は表示せず、独立した「仕組み」タブは作らない。
++ ノードの「関連を見る」から他タブの関連ノードへの遷移
++ 各関連の根拠（evidence）表示
++ unresolvedな関係は「不明」として表示し矢印を描かない
++ 編集中のpartial結果と検証済みrevisionの結果の別表示
+F apps/studio-web/src/features/explore/
+A 予約アプリのプロジェクト | 画面ノードから関連を辿る | tRPC procedure・use-case・テーブルへ、各段の根拠つきで到達できる
+A 動的に解決される関係 | 関連を表示する | 「不明」と表示され矢印が描かれない
+A 編集中で解析がpartialの状態 | 関連を表示する | partialである旨が表示される
+TN 関連遷移でタブが切り替わり該当ノードが選択される
+TE 関連が0件のノード
+TF 解析revisionが一致しない関連を表示しない
+
+## E42-02 | R3 | P0 | feature | ux,frontend | medium | par
+T 初心者向け認証・権限・復旧の案内UI（事前開示・同意・公式ログイン手順ガイド）
+R UX-06, UX-04, DB-14
+D E30-04, E28-02, E37-05, E18-05
+ADR ADR-044
+REF §29.12
+S 初回体験の各所に、Google／Claudeの認証の違い、Claude利用契約と年齢条件、Studio料金との違い、権限要求の内容、拒否・再試行・復旧の案内を配置する。埋め込みのClaude Code（TUI）は改変せず、周囲の補助UIと固定文言で案内する。
++ 利用開始前の事前開示と同意UI（Claudeの契約が別途必要、18歳以上、Studioの料金と別であること）
++ 公式ログイン手順の固定の日本語ガイド（ログインURLのコピー、認証コードの貼り付け、英語の初回画面の説明）
++ 補助UI（認証・再接続・停止・コピーできる例文）
++ 左ペインがAI（Claude Code）であることの明示（Usage Policyの開示義務、docs/legal/claude-terms-ledger.md G-4）。製品名・機能名・タブ名に「Claude」「Claude Code」を使わない（同 T-1）
++ 権限要求の説明（操作内容・対象・影響・費用・取消可否）
++ 利用規約・プライバシーポリシーへのリンク（E01-06の文書）
+- ユーザー試験（E42-05、E42-04）、代理ログイン・自動承認（禁止）
+F apps/studio-web/src/features/onboarding/guides/
+A 未同意のユーザー | 新規作成へ進もうとする | 事前開示（Claude契約・18歳以上・料金が別）が表示され、同意するまで作成できない
+A Claude認証の案内 | 文言を確認する | Studioの認証と別であること、契約と年齢条件が必要であることが記載されている
+A 権限要求の説明 | 表示を確認する | 操作内容・対象・影響・取消可否が固定文言で表示される
+A 埋め込みTUI | DOM・表示を検査する | Claude CodeのTUI表示を改変・上書きしていない
+TN 案内の各ステップがキーボードのみで操作できる
+TE 同意を撤回した場合の扱い
+TF 文言の翻訳欠落をCIで検出する
+A 開発画面の左ペイン | 表示を確認する | AIと対話していることが常に分かる表示があり、タブ名・機能名に「Claude」「Claude Code」が含まれない
+A 導入時の説明と初回画面 | 文言を確認する | エージェントの操作の責任は利用者にあること（台帳 G-1）、Claude Codeへの入力の扱いはAnthropicの規約と利用者の設定によること（G-3）、Studioは外部へ送信しないことが記載されている
