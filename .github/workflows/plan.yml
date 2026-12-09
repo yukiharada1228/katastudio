@@ -1,0 +1,63 @@
+name: plan
+
+# E44-01: keep the status:* labels of plan-managed issues in step with GitHub's live state, and detect drift
+# between GitHub and planning/*.json. The plan JSON itself is updated by hand (planning/src) and re-synced.
+on:
+  issues:
+    types: [closed, reopened, labeled, unlabeled]
+  schedule:
+    - cron: '17 3 * * 1' # weekly drift check (Monday 03:17 UTC)
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'sync-status (dry-run|apply) or verify'
+        required: true
+        default: dry-run
+        type: choice
+        options: [dry-run, apply, verify]
+
+permissions:
+  contents: read
+
+jobs:
+  sync-status:
+    # labeled/unlabeled only matter for outcome:* labels (spike/ADR results)
+    if: ${{ !github.event.repository.fork && ((github.event_name == 'issues' && (github.event.action == 'closed' || github.event.action == 'reopened' || startsWith(github.event.label.name, 'outcome:'))) || (github.event_name == 'workflow_dispatch' && inputs.mode != 'verify')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    concurrency:
+      group: plan-sync-status
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: recompute status labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event_name == 'issues' && 'apply' || inputs.mode }}
+        run: python3 planning/tools/sync_status.py "--$MODE"
+
+  verify:
+    if: ${{ !github.event.repository.fork && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'verify')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: compare GitHub with planning/*.json (fails on drift)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 planning/tools/github_sync.py --verify
+      - name: report
+        if: always()
+        run: |
+          f=planning/github-sync-report.verify.json
+          if [ -f "$f" ]; then python3 -c "import json;r=json.load(open('$f'));print(json.dumps({k:r.get(k) for k in ('status','problems')},ensure_ascii=False,indent=1))"; else echo "no verify report (see the previous step's error)"; fi

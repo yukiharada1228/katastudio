@@ -23,4 +23,4 @@ python3 planning/validate-plan.py --write
 python3 planning/tools/github_sync.py --dry-run   # 反映は --apply、照合は --verify
 ```
 
-Issueを完了したら `status.json` に `{"E03-01": {"status": "done", "pr": "#282"}}` の形で追記して再生成し、GitHubへ同期する（自動化はE44-01）。
+Issueを完了したら `status.json` に `{"E03-01": {"status": "done", "pr": "#282"}}` の形で追記して再生成し、GitHubへ同期する。後続Issueのstatusラベルは、GitHub上でIssueを閉じた時点で `.github/workflows/plan.yml` が先に更新する。

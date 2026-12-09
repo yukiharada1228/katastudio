@@ -48,3 +48,5 @@ jobs:
         run: npm run check:secrets
       - name: plan validation
         run: python3 planning/validate-plan.py
+      - name: plan tool tests (validator negative fixtures, status sync)
+        run: python3 -m unittest discover -s planning/tests
