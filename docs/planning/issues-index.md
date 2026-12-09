@@ -41,7 +41,7 @@
 | E03-01 (#50) | R0 | P0 | feature | medium | excl | done | モノレポ初期化・CI・fixture基盤 | — |
 | E03-02 (#59) | R0 | P0 | documentation | low | para | done | 自律実装ワークフロー規約・ADR運用・Issue/PRテンプレート | E03-01 |
 | E03-03 (#117) | R1 | P0 | feature | high | excl+human | deferred | 隔離テスト用Cloudflare環境・secret管理・費用アラートの整備 | E44-03 |
-| E03-04 (#60) | R1 | P0 | feature | medium | para | ready | 依存供給網の衛生（lockfile検査・install script方針・脆弱性スキャン・SBOM） | E03-01 |
+| E03-04 (#60) | R1 | P0 | feature | medium | para | done | 依存供給網の衛生（lockfile検査・install script方針・脆弱性スキャン・SBOM） | E03-01 |
 | E03-05 (#51) | R0 | P0 | documentation | high | para+human | done | 先行する人間の準備（Cloudflare契約・検証予算上限・Google Cloud・運営者Claudeアカウントの利用条件） | — |
 
 ## E04 (#4) 管理ドメイン・Workspace調停・control-api骨格
@@ -155,8 +155,8 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E13-03 (#67) | R0 | P0 | spike | high | para | done | 解析の型エンジン選定Spike（TypeScript API・oxc・決定性）（ADR-052） | E03-02 |
-| E13-01 (#79) | R1 | P0 | feature | medium | para | ready | グラフ契約（GraphEnvelope・evidence・resolutionStatus・ID規則・Zod schema） | E13-03 |
-| E13-02 (#90) | R1 | P0 | feature | medium | para | blocked | 決定性ハーネス（revision hash・golden fixture・差分試験） | E13-01 |
+| E13-01 (#79) | R1 | P0 | feature | medium | para | done | グラフ契約（GraphEnvelope・evidence・resolutionStatus・ID規則・Zod schema） | E13-03 |
+| E13-02 (#90) | R1 | P0 | feature | medium | para | ready | 決定性ハーネス（revision hash・golden fixture・差分試験） | E13-01 |
 
 ## E14 (#14) Data analyzer
 
