@@ -348,10 +348,13 @@
   "id": "RISK-023",
   "severity": "critical",
   "title": "Cloudflareの利用条件（beta条項・第三者コード実行）が未確認",
-  "description": "beta機能に利用目的の制限があり得る。",
+  "description": "beta機能（Durable Objectのスケジューリング方式）は試験目的。利用者の悪用でアカウントが予告なく制限され得る（同じアカウントのVideoQにも影響）。コンテナでの任意コード実行が「サービスへのアクセスの販売」に当たるか不明（docs/legal/cloudflare-terms-ledger.md）。",
   "mitigation_issues": [
    "E01-07",
-   "E02-05"
+   "E02-05",
+   "E03-03",
+   "E07-03",
+   "E44-02"
   ],
   "milestones": [
    "R0",
