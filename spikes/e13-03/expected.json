@@ -1,0 +1,592 @@
+{
+ "_note": "Hand-reviewed ground truth for fixture/ (each entry checked against the fixture sources). diagnostics/unresolved list what an engine with a type checker must report for the negative file. Web side (main.tsx, TodoList.tsx, side.ts, a.css) added after review of PR #295: side-effect import of a module without exports, CSS import shadowed by vite/client's ambient `declare module '*.css'`, JSX/TSX, tRPC call from a component.",
+ "diagnostics": [
+  {
+   "file": "apps/api/src/negative/broken.ts",
+   "code": 2307
+  },
+  {
+   "file": "apps/api/src/negative/broken.ts",
+   "code": 2322
+  },
+  {
+   "file": "apps/api/src/negative/broken.ts",
+   "code": 2345
+  }
+ ],
+ "edges": [
+  {
+   "from": "apps/api/src/adapters/drizzle-todo-repository.ts",
+   "specifier": "../db/schema",
+   "to": "apps/api/src/db/schema.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/adapters/drizzle-todo-repository.ts",
+   "specifier": "@app/domain",
+   "to": "packages/domain/src/index.ts",
+   "kind": "import",
+   "typeOnly": true
+  },
+  {
+   "from": "apps/api/src/adapters/drizzle-todo-repository.ts",
+   "specifier": "@app/domain/ports",
+   "to": "packages/domain/src/todo/ports.ts",
+   "kind": "import",
+   "typeOnly": true
+  },
+  {
+   "from": "apps/api/src/cycle/a.ts",
+   "specifier": "./b",
+   "to": "apps/api/src/cycle/b.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/cycle/b.ts",
+   "specifier": "./a",
+   "to": "apps/api/src/cycle/a.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/db/notes.ts",
+   "specifier": "drizzle-orm/sqlite-core",
+   "to": "external:drizzle-orm",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/db/schema.ts",
+   "specifier": "drizzle-orm/sqlite-core",
+   "to": "external:drizzle-orm",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/http/app.ts",
+   "specifier": "../adapters/drizzle-todo-repository",
+   "to": "apps/api/src/adapters/drizzle-todo-repository.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/http/app.ts",
+   "specifier": "./lazy",
+   "to": "apps/api/src/http/lazy.ts",
+   "kind": "dynamic",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/http/app.ts",
+   "specifier": "hono",
+   "to": "external:hono",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/negative/broken.ts",
+   "specifier": "./does-not-exist",
+   "to": null,
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/negative/broken.ts",
+   "specifier": "@app/domain",
+   "to": "packages/domain/src/index.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/trpc/init.ts",
+   "specifier": "@trpc/server",
+   "to": "external:@trpc/server",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/trpc/router.ts",
+   "specifier": "./init",
+   "to": "apps/api/src/trpc/init.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/trpc/router.ts",
+   "specifier": "./routers/todo",
+   "to": "apps/api/src/trpc/routers/todo.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/trpc/routers/todo.ts",
+   "specifier": "../init",
+   "to": "apps/api/src/trpc/init.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/trpc/routers/todo.ts",
+   "specifier": "@app/domain",
+   "to": "packages/domain/src/index.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/trpc/routers/todo.ts",
+   "specifier": "zod",
+   "to": "external:zod",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/api/src/usecases/create.ts",
+   "specifier": "@app/domain",
+   "to": "packages/domain/src/index.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/TodoList.tsx",
+   "specifier": "./client",
+   "to": "apps/web/src/client.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/TodoList.tsx",
+   "specifier": "@app/domain",
+   "to": "packages/domain/src/index.ts",
+   "kind": "import",
+   "typeOnly": true
+  },
+  {
+   "from": "apps/web/src/TodoList.tsx",
+   "specifier": "react",
+   "to": "external:react",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/client.ts",
+   "specifier": "@api/trpc/router",
+   "to": "apps/api/src/trpc/router.ts",
+   "kind": "import",
+   "typeOnly": true
+  },
+  {
+   "from": "apps/web/src/client.ts",
+   "specifier": "@trpc/client",
+   "to": "external:@trpc/client",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/main.tsx",
+   "specifier": "./TodoList",
+   "to": "apps/web/src/TodoList.tsx",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/main.tsx",
+   "specifier": "./a.css",
+   "to": "apps/web/src/a.css",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "apps/web/src/main.tsx",
+   "specifier": "./side",
+   "to": "apps/web/src/side.ts",
+   "kind": "import",
+   "typeOnly": false
+  },
+  {
+   "from": "packages/domain/src/index.ts",
+   "specifier": "./ids",
+   "to": "packages/domain/src/ids.ts",
+   "kind": "reexport",
+   "typeOnly": false
+  },
+  {
+   "from": "packages/domain/src/index.ts",
+   "specifier": "./shape",
+   "to": "packages/domain/src/shape.ts",
+   "kind": "reexport",
+   "typeOnly": false
+  },
+  {
+   "from": "packages/domain/src/index.ts",
+   "specifier": "./todo",
+   "to": "packages/domain/src/todo/index.ts",
+   "kind": "reexport",
+   "typeOnly": false
+  },
+  {
+   "from": "packages/domain/src/index.ts",
+   "specifier": "./todo/model/todo",
+   "to": "packages/domain/src/todo/model/todo.ts",
+   "kind": "reexport",
+   "typeOnly": false
+  },
+  {
+   "from": "packages/domain/src/todo/index.ts",
+   "specifier": "./model",
+   "to": "packages/domain/src/todo/model/index.ts",
+   "kind": "reexport",
+   "typeOnly": false
+  },
+  {
+   "from": "packages/domain/src/todo/index.ts",
+   "specifier": "./ports",
+   "to": "packages/domain/src/todo/ports.ts",
+   "kind": "reexport",
+   "typeOnly": true
+  },
+  {
+   "from": "packages/domain/src/todo/model/index.ts",
+   "specifier": "./todo",
+   "to": "packages/domain/src/todo/model/todo.ts",
+   "kind": "reexport",
+   "typeOnly": false
+  },
+  {
+   "from": "packages/domain/src/todo/model/index.ts",
+   "specifier": "./todo",
+   "to": "packages/domain/src/todo/model/todo.ts",
+   "kind": "reexport",
+   "typeOnly": true
+  },
+  {
+   "from": "packages/domain/src/todo/model/todo.ts",
+   "specifier": "../../ids",
+   "to": "packages/domain/src/ids.ts",
+   "kind": "import",
+   "typeOnly": true
+  },
+  {
+   "from": "packages/domain/src/todo/ports.ts",
+   "specifier": "../ids",
+   "to": "packages/domain/src/ids.ts",
+   "kind": "import",
+   "typeOnly": true
+  },
+  {
+   "from": "packages/domain/src/todo/ports.ts",
+   "specifier": "./model/todo",
+   "to": "packages/domain/src/todo/model/todo.ts",
+   "kind": "import",
+   "typeOnly": true
+  }
+ ],
+ "mounts": [
+  {
+   "file": "apps/api/src/http/app.ts",
+   "receiver": "app",
+   "prefix": "/api",
+   "child": "api"
+  },
+  {
+   "file": "apps/api/src/http/app.ts",
+   "receiver": "app",
+   "prefix": "/rpc",
+   "child": "rpcRoutes"
+  }
+ ],
+ "portsAdapters": [
+  {
+   "adapter": "apps/api/src/adapters/drizzle-todo-repository.ts#DrizzleTodoRepository",
+   "port": "packages/domain/src/todo/ports.ts#TodoRepository"
+  }
+ ],
+ "routes": [
+  {
+   "file": "apps/api/src/http/app.ts",
+   "receiver": "api",
+   "method": "GET",
+   "path": "/todos/:id"
+  },
+  {
+   "file": "apps/api/src/http/app.ts",
+   "receiver": "app",
+   "method": "GET",
+   "path": "/health"
+  },
+  {
+   "file": "apps/api/src/http/app.ts",
+   "receiver": "app",
+   "method": "POST",
+   "path": "/todos"
+  },
+  {
+   "file": "apps/api/src/http/app.ts",
+   "receiver": "rpc",
+   "method": "GET",
+   "path": "/a"
+  },
+  {
+   "file": "apps/api/src/http/app.ts",
+   "receiver": "rpc",
+   "method": "POST",
+   "path": "/b"
+  }
+ ],
+ "signatures": [
+  {
+   "file": "packages/domain/src/shape.ts",
+   "name": "area",
+   "params": [
+    "shape: Shape"
+   ],
+   "returns": "number"
+  },
+  {
+   "file": "packages/domain/src/todo/model/todo.ts",
+   "name": "completeTodo",
+   "params": [
+    "todo: Todo",
+    "at: Date"
+   ],
+   "returns": "{ todo: Todo; event: TodoEvent }"
+  },
+  {
+   "file": "packages/domain/src/todo/model/todo.ts",
+   "name": "createTodo",
+   "params": [
+    "id: TodoId",
+    "title: string"
+   ],
+   "returns": "Todo"
+  }
+ ],
+ "symbols": [
+  {
+   "file": "apps/api/src/adapters/drizzle-todo-repository.ts",
+   "name": "Todo",
+   "definedIn": "packages/domain/src/todo/model/todo.ts"
+  },
+  {
+   "file": "apps/api/src/adapters/drizzle-todo-repository.ts",
+   "name": "TodoRepository",
+   "definedIn": "packages/domain/src/todo/ports.ts"
+  },
+  {
+   "file": "apps/api/src/adapters/drizzle-todo-repository.ts",
+   "name": "todos",
+   "definedIn": "apps/api/src/db/schema.ts"
+  },
+  {
+   "file": "apps/api/src/cycle/a.ts",
+   "name": "b",
+   "definedIn": "apps/api/src/cycle/b.ts"
+  },
+  {
+   "file": "apps/api/src/cycle/b.ts",
+   "name": "a",
+   "definedIn": "apps/api/src/cycle/a.ts"
+  },
+  {
+   "file": "apps/api/src/http/app.ts",
+   "name": "DrizzleTodoRepository",
+   "definedIn": "apps/api/src/adapters/drizzle-todo-repository.ts"
+  },
+  {
+   "file": "apps/api/src/negative/broken.ts",
+   "name": "createTodo",
+   "definedIn": "packages/domain/src/todo/model/todo.ts"
+  },
+  {
+   "file": "apps/api/src/negative/broken.ts",
+   "name": "nothing",
+   "definedIn": null
+  },
+  {
+   "file": "apps/api/src/trpc/router.ts",
+   "name": "router",
+   "definedIn": "apps/api/src/trpc/init.ts"
+  },
+  {
+   "file": "apps/api/src/trpc/router.ts",
+   "name": "todoRouter",
+   "definedIn": "apps/api/src/trpc/routers/todo.ts"
+  },
+  {
+   "file": "apps/api/src/trpc/routers/todo.ts",
+   "name": "createTodo",
+   "definedIn": "packages/domain/src/todo/model/todo.ts"
+  },
+  {
+   "file": "apps/api/src/trpc/routers/todo.ts",
+   "name": "ids",
+   "definedIn": "packages/domain/src/ids.ts"
+  },
+  {
+   "file": "apps/api/src/trpc/routers/todo.ts",
+   "name": "publicProcedure",
+   "definedIn": "apps/api/src/trpc/init.ts"
+  },
+  {
+   "file": "apps/api/src/trpc/routers/todo.ts",
+   "name": "router",
+   "definedIn": "apps/api/src/trpc/init.ts"
+  },
+  {
+   "file": "apps/api/src/usecases/create.ts",
+   "name": "Shape",
+   "definedIn": "packages/domain/src/shape.ts"
+  },
+  {
+   "file": "apps/api/src/usecases/create.ts",
+   "name": "area",
+   "definedIn": "packages/domain/src/shape.ts"
+  },
+  {
+   "file": "apps/api/src/usecases/create.ts",
+   "name": "ids",
+   "definedIn": "packages/domain/src/ids.ts"
+  },
+  {
+   "file": "apps/api/src/usecases/create.ts",
+   "name": "makeTodo",
+   "definedIn": "packages/domain/src/todo/model/todo.ts"
+  },
+  {
+   "file": "apps/web/src/TodoList.tsx",
+   "name": "Todo",
+   "definedIn": "packages/domain/src/todo/model/todo.ts"
+  },
+  {
+   "file": "apps/web/src/TodoList.tsx",
+   "name": "client",
+   "definedIn": "apps/web/src/client.ts"
+  },
+  {
+   "file": "apps/web/src/client.ts",
+   "name": "AppRouter",
+   "definedIn": "apps/api/src/trpc/router.ts"
+  },
+  {
+   "file": "apps/web/src/main.tsx",
+   "name": "TodoList",
+   "definedIn": "apps/web/src/TodoList.tsx"
+  },
+  {
+   "file": "packages/domain/src/todo/model/todo.ts",
+   "name": "TodoId",
+   "definedIn": "packages/domain/src/ids.ts"
+  },
+  {
+   "file": "packages/domain/src/todo/ports.ts",
+   "name": "Todo",
+   "definedIn": "packages/domain/src/todo/model/todo.ts"
+  },
+  {
+   "file": "packages/domain/src/todo/ports.ts",
+   "name": "TodoId",
+   "definedIn": "packages/domain/src/ids.ts"
+  }
+ ],
+ "tables": [
+  {
+   "file": "apps/api/src/db/notes.ts",
+   "name": "notes",
+   "sqlName": "notes",
+   "form": "object",
+   "columns": [
+    "body",
+    "createdAt",
+    "id",
+    "updatedAt"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/schema.ts",
+   "name": "todos",
+   "sqlName": "todos",
+   "form": "callback",
+   "columns": [
+    "id",
+    "ownerId",
+    "status",
+    "title"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/schema.ts",
+   "name": "users",
+   "sqlName": "users",
+   "form": "object",
+   "columns": [
+    "email",
+    "id"
+   ]
+  }
+ ],
+ "trpcCalls": [
+  {
+   "file": "apps/web/src/TodoList.tsx",
+   "path": "todo.list",
+   "op": "query",
+   "procedure": "apps/api/src/trpc/routers/todo.ts#list"
+  },
+  {
+   "file": "apps/web/src/client.ts",
+   "path": "todo.create",
+   "op": "mutate",
+   "procedure": "apps/api/src/trpc/routers/todo.ts#create"
+  },
+  {
+   "file": "apps/web/src/client.ts",
+   "path": "todo.list",
+   "op": "query",
+   "procedure": "apps/api/src/trpc/routers/todo.ts#list"
+  }
+ ],
+ "unions": [
+  {
+   "file": "packages/domain/src/shape.ts",
+   "name": "Shape",
+   "discriminant": "kind",
+   "members": [
+    "circle",
+    "square"
+   ]
+  },
+  {
+   "file": "packages/domain/src/todo/model/todo.ts",
+   "name": "TodoEvent",
+   "discriminant": "type",
+   "members": [
+    "completed",
+    "created"
+   ]
+  },
+  {
+   "file": "packages/domain/src/todo/model/todo.ts",
+   "name": "TodoStatus",
+   "discriminant": "kind",
+   "members": [
+    "archived",
+    "done",
+    "open"
+   ]
+  }
+ ],
+ "unresolved": [
+  {
+   "file": "apps/api/src/negative/broken.ts",
+   "what": "module",
+   "name": "./does-not-exist",
+   "reason": "unresolved module"
+  },
+  {
+   "file": "apps/api/src/negative/broken.ts",
+   "what": "symbol",
+   "name": "nothing",
+   "reason": "unresolved module"
+  }
+ ]
+}

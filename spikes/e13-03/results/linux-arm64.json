@@ -1,0 +1,578 @@
+{
+ "label": "linux-arm64",
+ "env": {
+  "platform": "linux",
+  "arch": "arm64",
+  "osRelease": "6.1.0-50-cloud-arm64",
+  "cpus": 4,
+  "loadavgStart": [
+   1.62,
+   0.7,
+   0.26
+  ],
+  "node": "v26.13.1",
+  "versions": {
+   "typescript": "6.0.2",
+   "@typescript/native": "7.0.2",
+   "@typescript/native71": "7.1.1-rc",
+   "oxc-parser": "0.162.0",
+   "oxc-resolver": "11.25.0",
+   "@trpc/server": "11.36.8",
+   "hono": "5.0.0",
+   "drizzle-orm": "0.45.4",
+   "zod": "4.6.7",
+   "react": "19.3.1",
+   "@types/react": "19.3.3",
+   "vite": "8.4.0"
+  },
+  "loadavgEnd": [
+   2.48,
+   1.15,
+   0.46
+  ]
+ },
+ "runs": 10,
+ "cases": [
+  {
+   "input": "fixture",
+   "engine": "oxc",
+   "version": {
+    "oxc-parser": "0.162.0",
+    "oxc-resolver": "11.25.0"
+   },
+   "files": 23,
+   "identicalOutputs": true,
+   "sha256": [
+    "e79657e3174a80f78d20549ab81de6f9b2f44f35fd66996137a2c6aa947037e1"
+   ],
+   "ms": {
+    "p50": 12.1,
+    "p95": 21.1,
+    "max": 21.1,
+    "setupP50": 5.2,
+    "extractP50": 6.8
+   },
+   "rssMiB": {
+    "nodeMax": 80,
+    "childrenMax": 0
+   },
+   "counts": {
+    "edges": 38,
+    "symbols": 25,
+    "trpcCalls": 3,
+    "tables": 3,
+    "unions": 2,
+    "signatures": 3,
+    "routes": 5,
+    "mounts": 2,
+    "portsAdapters": 1,
+    "unresolved": 7,
+    "diagnostics": 0,
+    "trpcResolved": 0,
+    "tablesWithColumns": 2,
+    "symbolsResolved": 24,
+    "edgesResolved": 37
+   },
+   "expectedCounts": null
+  },
+  {
+   "input": "fixture",
+   "engine": "ts6",
+   "version": "6.0.3",
+   "files": 23,
+   "identicalOutputs": true,
+   "sha256": [
+    "ac9bcfb48c1b58953e626fbf1a4351dec2db81c62cb04fbae0b0b97aebe21266"
+   ],
+   "ms": {
+    "p50": 847.1,
+    "p95": 978.8,
+    "max": 978.8,
+    "setupP50": 547.6,
+    "extractP50": 295.2
+   },
+   "rssMiB": {
+    "nodeMax": 361,
+    "childrenMax": 0
+   },
+   "counts": {
+    "edges": 38,
+    "symbols": 25,
+    "trpcCalls": 3,
+    "tables": 3,
+    "unions": 3,
+    "signatures": 3,
+    "routes": 5,
+    "mounts": 2,
+    "portsAdapters": 1,
+    "unresolved": 2,
+    "diagnostics": 3,
+    "trpcResolved": 3,
+    "tablesWithColumns": 3,
+    "symbolsResolved": 24,
+    "edgesResolved": 37
+   },
+   "expectedCounts": null
+  },
+  {
+   "input": "fixture",
+   "engine": "ts7-70",
+   "version": "7.0.2",
+   "files": 23,
+   "identicalOutputs": true,
+   "sha256": [
+    "dcff1658a3430f4a8504d9f779969b32ed1ef10b337a85dfea1142ee23e76fa1"
+   ],
+   "ms": {
+    "p50": 154.3,
+    "p95": 184,
+    "max": 184,
+    "setupP50": 67.2,
+    "extractP50": 86
+   },
+   "rssMiB": {
+    "nodeMax": 71,
+    "childrenMax": 145
+   },
+   "counts": {
+    "edges": 38,
+    "symbols": 25,
+    "trpcCalls": 3,
+    "tables": 3,
+    "unions": 3,
+    "signatures": 3,
+    "routes": 5,
+    "mounts": 2,
+    "portsAdapters": 1,
+    "unresolved": 3,
+    "diagnostics": 3,
+    "trpcResolved": 3,
+    "tablesWithColumns": 3,
+    "symbolsResolved": 24,
+    "edgesResolved": 36
+   },
+   "expectedCounts": null
+  },
+  {
+   "input": "fixture",
+   "engine": "ts7-71",
+   "version": "7.1.1-rc",
+   "files": 23,
+   "identicalOutputs": true,
+   "sha256": [
+    "ac9bcfb48c1b58953e626fbf1a4351dec2db81c62cb04fbae0b0b97aebe21266"
+   ],
+   "ms": {
+    "p50": 121.5,
+    "p95": 200.3,
+    "max": 200.3,
+    "setupP50": 62.9,
+    "extractP50": 59.2
+   },
+   "rssMiB": {
+    "nodeMax": 73,
+    "childrenMax": 107
+   },
+   "counts": {
+    "edges": 38,
+    "symbols": 25,
+    "trpcCalls": 3,
+    "tables": 3,
+    "unions": 3,
+    "signatures": 3,
+    "routes": 5,
+    "mounts": 2,
+    "portsAdapters": 1,
+    "unresolved": 2,
+    "diagnostics": 3,
+    "trpcResolved": 3,
+    "tablesWithColumns": 3,
+    "symbolsResolved": 24,
+    "edgesResolved": 37
+   },
+   "expectedCounts": null
+  },
+  {
+   "input": ".gen/large-10",
+   "engine": "oxc",
+   "version": {
+    "oxc-parser": "0.162.0",
+    "oxc-resolver": "11.25.0"
+   },
+   "files": 104,
+   "identicalOutputs": true,
+   "sha256": [
+    "9fd21159f944f94a35acab701d1612a3739095d2a167e3d0b907ff5df5414655"
+   ],
+   "ms": {
+    "p50": 24.7,
+    "p95": 26.9,
+    "max": 26.9,
+    "setupP50": 4.7,
+    "extractP50": 19.8
+   },
+   "rssMiB": {
+    "nodeMax": 83,
+    "childrenMax": 0
+   },
+   "counts": {
+    "edges": 203,
+    "symbols": 151,
+    "trpcCalls": 20,
+    "tables": 10,
+    "unions": 10,
+    "signatures": 10,
+    "routes": 20,
+    "mounts": 0,
+    "portsAdapters": 10,
+    "unresolved": 20,
+    "diagnostics": 0,
+    "trpcResolved": 0,
+    "tablesWithColumns": 10,
+    "symbolsResolved": 151,
+    "edgesResolved": 203
+   },
+   "expectedCounts": {
+    "files": 104,
+    "trpcCalls": 20,
+    "tables": 10,
+    "unions": 10,
+    "routes": 20,
+    "portsAdapters": 10,
+    "signatures": 10
+   }
+  },
+  {
+   "input": ".gen/large-10",
+   "engine": "ts6",
+   "version": "6.0.3",
+   "files": 104,
+   "identicalOutputs": true,
+   "sha256": [
+    "806a191cc47166dfc78ec4b7f9a49a06109a825e644b6a82001e85ea350b2495"
+   ],
+   "ms": {
+    "p50": 821.4,
+    "p95": 964.4,
+    "max": 964.4,
+    "setupP50": 579.3,
+    "extractP50": 251.7
+   },
+   "rssMiB": {
+    "nodeMax": 325,
+    "childrenMax": 0
+   },
+   "counts": {
+    "edges": 203,
+    "symbols": 151,
+    "trpcCalls": 20,
+    "tables": 10,
+    "unions": 10,
+    "signatures": 10,
+    "routes": 20,
+    "mounts": 0,
+    "portsAdapters": 10,
+    "unresolved": 0,
+    "diagnostics": 0,
+    "trpcResolved": 20,
+    "tablesWithColumns": 10,
+    "symbolsResolved": 151,
+    "edgesResolved": 203
+   },
+   "expectedCounts": {
+    "files": 104,
+    "trpcCalls": 20,
+    "tables": 10,
+    "unions": 10,
+    "routes": 20,
+    "portsAdapters": 10,
+    "signatures": 10
+   }
+  },
+  {
+   "input": ".gen/large-10",
+   "engine": "ts7-70",
+   "version": "7.0.2",
+   "files": 104,
+   "identicalOutputs": true,
+   "sha256": [
+    "806a191cc47166dfc78ec4b7f9a49a06109a825e644b6a82001e85ea350b2495"
+   ],
+   "ms": {
+    "p50": 183,
+    "p95": 277.6,
+    "max": 277.6,
+    "setupP50": 74,
+    "extractP50": 111.1
+   },
+   "rssMiB": {
+    "nodeMax": 81,
+    "childrenMax": 127
+   },
+   "counts": {
+    "edges": 203,
+    "symbols": 151,
+    "trpcCalls": 20,
+    "tables": 10,
+    "unions": 10,
+    "signatures": 10,
+    "routes": 20,
+    "mounts": 0,
+    "portsAdapters": 10,
+    "unresolved": 0,
+    "diagnostics": 0,
+    "trpcResolved": 20,
+    "tablesWithColumns": 10,
+    "symbolsResolved": 151,
+    "edgesResolved": 203
+   },
+   "expectedCounts": {
+    "files": 104,
+    "trpcCalls": 20,
+    "tables": 10,
+    "unions": 10,
+    "routes": 20,
+    "portsAdapters": 10,
+    "signatures": 10
+   }
+  },
+  {
+   "input": ".gen/large-10",
+   "engine": "ts7-71",
+   "version": "7.1.1-rc",
+   "files": 104,
+   "identicalOutputs": true,
+   "sha256": [
+    "806a191cc47166dfc78ec4b7f9a49a06109a825e644b6a82001e85ea350b2495"
+   ],
+   "ms": {
+    "p50": 172.9,
+    "p95": 227.7,
+    "max": 227.7,
+    "setupP50": 66,
+    "extractP50": 106.9
+   },
+   "rssMiB": {
+    "nodeMax": 79,
+    "childrenMax": 107
+   },
+   "counts": {
+    "edges": 203,
+    "symbols": 151,
+    "trpcCalls": 20,
+    "tables": 10,
+    "unions": 10,
+    "signatures": 10,
+    "routes": 20,
+    "mounts": 0,
+    "portsAdapters": 10,
+    "unresolved": 0,
+    "diagnostics": 0,
+    "trpcResolved": 20,
+    "tablesWithColumns": 10,
+    "symbolsResolved": 151,
+    "edgesResolved": 203
+   },
+   "expectedCounts": {
+    "files": 104,
+    "trpcCalls": 20,
+    "tables": 10,
+    "unions": 10,
+    "routes": 20,
+    "portsAdapters": 10,
+    "signatures": 10
+   }
+  },
+  {
+   "input": ".gen/large-50",
+   "engine": "oxc",
+   "version": {
+    "oxc-parser": "0.162.0",
+    "oxc-resolver": "11.25.0"
+   },
+   "files": 504,
+   "identicalOutputs": true,
+   "sha256": [
+    "346245da9092288813503927da36ae9b9d6cc17c5b7d8e05943cafa74898ecc3"
+   ],
+   "ms": {
+    "p50": 114.6,
+    "p95": 147.8,
+    "max": 147.8,
+    "setupP50": 4.9,
+    "extractP50": 108.9
+   },
+   "rssMiB": {
+    "nodeMax": 109,
+    "childrenMax": 0
+   },
+   "counts": {
+    "edges": 1003,
+    "symbols": 751,
+    "trpcCalls": 100,
+    "tables": 50,
+    "unions": 50,
+    "signatures": 50,
+    "routes": 100,
+    "mounts": 0,
+    "portsAdapters": 50,
+    "unresolved": 100,
+    "diagnostics": 0,
+    "trpcResolved": 0,
+    "tablesWithColumns": 50,
+    "symbolsResolved": 751,
+    "edgesResolved": 1003
+   },
+   "expectedCounts": {
+    "files": 504,
+    "trpcCalls": 100,
+    "tables": 50,
+    "unions": 50,
+    "routes": 100,
+    "portsAdapters": 50,
+    "signatures": 50
+   }
+  },
+  {
+   "input": ".gen/large-50",
+   "engine": "ts6",
+   "version": "6.0.3",
+   "files": 504,
+   "identicalOutputs": true,
+   "sha256": [
+    "41a53fae803f927074eaa120f132d596abed6afa38ccacdd758b2af77a304047"
+   ],
+   "ms": {
+    "p50": 1830.6,
+    "p95": 2506.3,
+    "max": 2506.3,
+    "setupP50": 908,
+    "extractP50": 856.9
+   },
+   "rssMiB": {
+    "nodeMax": 359,
+    "childrenMax": 0
+   },
+   "counts": {
+    "edges": 1003,
+    "symbols": 751,
+    "trpcCalls": 100,
+    "tables": 50,
+    "unions": 50,
+    "signatures": 50,
+    "routes": 100,
+    "mounts": 0,
+    "portsAdapters": 50,
+    "unresolved": 0,
+    "diagnostics": 0,
+    "trpcResolved": 100,
+    "tablesWithColumns": 50,
+    "symbolsResolved": 751,
+    "edgesResolved": 1003
+   },
+   "expectedCounts": {
+    "files": 504,
+    "trpcCalls": 100,
+    "tables": 50,
+    "unions": 50,
+    "routes": 100,
+    "portsAdapters": 50,
+    "signatures": 50
+   }
+  },
+  {
+   "input": ".gen/large-50",
+   "engine": "ts7-70",
+   "version": "7.0.2",
+   "files": 504,
+   "identicalOutputs": true,
+   "sha256": [
+    "41a53fae803f927074eaa120f132d596abed6afa38ccacdd758b2af77a304047"
+   ],
+   "ms": {
+    "p50": 1232.7,
+    "p95": 1574.6,
+    "max": 1574.6,
+    "setupP50": 162.9,
+    "extractP50": 975.3
+   },
+   "rssMiB": {
+    "nodeMax": 103,
+    "childrenMax": 175
+   },
+   "counts": {
+    "edges": 1003,
+    "symbols": 751,
+    "trpcCalls": 100,
+    "tables": 50,
+    "unions": 50,
+    "signatures": 50,
+    "routes": 100,
+    "mounts": 0,
+    "portsAdapters": 50,
+    "unresolved": 0,
+    "diagnostics": 0,
+    "trpcResolved": 100,
+    "tablesWithColumns": 50,
+    "symbolsResolved": 751,
+    "edgesResolved": 1003
+   },
+   "expectedCounts": {
+    "files": 504,
+    "trpcCalls": 100,
+    "tables": 50,
+    "unions": 50,
+    "routes": 100,
+    "portsAdapters": 50,
+    "signatures": 50
+   }
+  },
+  {
+   "input": ".gen/large-50",
+   "engine": "ts7-71",
+   "version": "7.1.1-rc",
+   "files": 504,
+   "identicalOutputs": true,
+   "sha256": [
+    "41a53fae803f927074eaa120f132d596abed6afa38ccacdd758b2af77a304047"
+   ],
+   "ms": {
+    "p50": 517.2,
+    "p95": 1492.1,
+    "max": 1492.1,
+    "setupP50": 86.2,
+    "extractP50": 434.9
+   },
+   "rssMiB": {
+    "nodeMax": 100,
+    "childrenMax": 131
+   },
+   "counts": {
+    "edges": 1003,
+    "symbols": 751,
+    "trpcCalls": 100,
+    "tables": 50,
+    "unions": 50,
+    "signatures": 50,
+    "routes": 100,
+    "mounts": 0,
+    "portsAdapters": 50,
+    "unresolved": 0,
+    "diagnostics": 0,
+    "trpcResolved": 100,
+    "tablesWithColumns": 50,
+    "symbolsResolved": 751,
+    "edgesResolved": 1003
+   },
+   "expectedCounts": {
+    "files": 504,
+    "trpcCalls": 100,
+    "tables": 50,
+    "unions": 50,
+    "routes": 100,
+    "portsAdapters": 50,
+    "signatures": 50
+   }
+  }
+ ]
+}

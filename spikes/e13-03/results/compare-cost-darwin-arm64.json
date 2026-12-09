@@ -1,0 +1,62 @@
+{
+ "label": "darwin-arm64",
+ "node": "v26.13.1",
+ "loadavgStart": [
+  12.64,
+  14.62,
+  13.49
+ ],
+ "loadavgEnd": [
+  10.94,
+  14.07,
+  13.33
+ ],
+ "cases": [
+  {
+   "input": "fixture",
+   "engine": "ts6",
+   "runs": 10,
+   "files": {
+    "baseline": 20,
+    "current": 23
+   },
+   "baseline": {
+    "p50": 569.7,
+    "p95": 680.9,
+    "setupP50": 385.9,
+    "extractP50": 180.6,
+    "rssMiBMax": 324
+   },
+   "current": {
+    "p50": 650.4,
+    "p95": 683.6,
+    "setupP50": 441.5,
+    "extractP50": 207.9,
+    "rssMiBMax": 354
+   }
+  },
+  {
+   "input": ".gen/large-10",
+   "engine": "ts6",
+   "runs": 10,
+   "files": {
+    "baseline": 104,
+    "current": 104
+   },
+   "baseline": {
+    "p50": 565.2,
+    "p95": 657.5,
+    "setupP50": 399.8,
+    "extractP50": 165.7,
+    "rssMiBMax": 302
+   },
+   "current": {
+    "p50": 637.1,
+    "p95": 773.2,
+    "setupP50": 441.9,
+    "extractP50": 192.6,
+    "rssMiBMax": 327
+   }
+  }
+ ]
+}

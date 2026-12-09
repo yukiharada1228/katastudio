@@ -48,6 +48,7 @@ TE ノード0件のEnvelope
 TF 未知のkindを拒否する
 > kindごとのattributesは判別可能unionのZodスキーマで定義し、未知のkind・余剰フィールドを拒否する（strict）
 > ノードIDは `<kind>:<相対パス>#<qualifiedName>` の形式を正規化して生成し、同一revision内の一意性を検証する
+NOTE E13-03の結果（docs/spikes/E13-03.md §7、ADR-052）: resolutionStatusは「型情報が要るため解決できない（unknown）」と「モジュールが存在しない（unresolved）」を区別して持つ。Spikeの `unresolved[].reason` が実例。外部パッケージはspecifierのパッケージ名（`react`。`@types/react` でない）で表し、CSS・画像など非TSファイルへの辺も表現できる形にする
 
 ## E13-02 | R1 | P0 | feature | analyzer,infrastructure | medium | par
 FROM E13-01
@@ -69,6 +70,7 @@ A goldenと異なる出力 | 差分試験を実行する | 失敗し差分が表
 TN CIの2種のOSでgoldenが一致する
 TE symlinkを含むディレクトリ（追跡しない）
 TF 上限を超えるファイル数で部分結果として扱う
+NOTE E13-03の結果（docs/spikes/E13-03.md §7）: 正規化（配列のキー順ソート、相対パス、外部パッケージの名前化）と、訪問順を変えた10回の反復・2 OSでのハッシュ比較を spikes/e13-03/run-all.mjs から移す。golden fixtureの叩き台に spikes/e13-03/fixture と expected.json（83項目）を使える。解析するファイル集合は独自の走査でなくtsconfigのProgramから得る（macOSのtarが作る `._*.ts` を走査が拾い、Linuxでだけ出力が変わった実例がある）
 
 // ===== E14 Data analyzer =====
 ## E14-01 | R2 | P0 | feature | analyzer,database | medium | par
@@ -91,6 +93,7 @@ TN starterの初期schemaが解析できる
 TE テーブル0件、自己参照FK
 TF 構文エラーのschemaでfailedとなる
 > schemaファイルを型エンジン（ADR-052）で解析し、`sqliteTable(...)` 呼出の第1〜3引数をASTから読む。列ビルダーのメソッドチェーン（notNull、primaryKey、references、unique）を静的に辿り、解決できない式はunsupported診断にする
+NOTE E13-03の結果（docs/spikes/E13-03.md §7）: 列はtableの型の `$inferSelect` のプロパティから取ると、object形式・コールバック形式・spreadで合成した列を同じ方法で扱える。PK・FK・unique・not-null・relations()は未検証
 
 ## E14-02 | R2 | P0 | feature | analyzer,database | medium | par
 D E14-01, E26-02, E29-04
@@ -154,6 +157,7 @@ TN type-only importが別種のedgeとして出力される
 TE 3ファイル以上の循環
 TF tsconfigのpathsが解決できない場合に未解決として報告する
 > 2段構成: (1) 辺抽出（ファイル→ファイル、実行時／type-only、解決状態）、(2) 規則評価（rules.jsonの分類と許可表を辺へ適用）。(2)は純粋関数とし、CLI・CI・Verificationで同じ実装を使う
+NOTE E13-03の結果（ADR-052、docs/spikes/E13-03.md §7）: モジュール解決は `ts.resolveModuleName`（Programと同じ設定、getModeForUsageLocationの解決モード、ModuleResolutionCache）で行い、module specifierの getSymbolAtLocation は使わない（exportの無いモジュールを未解決とし、CSSを `declare module '*.css'` の外部宣言へ結ぶ誤りを実測した）。TSが解決しない相対パスの既存ファイル（CSS・画像）はそのファイルへの辺とする。inlineの `type` 指定子だけのimportをtypeOnlyとするか（verbatimModuleSyntaxでは副作用importとして残る）をここで決める
 
 ## E16-03 | R2 | P0 | feature | analyzer | high | par
 D E16-01, E14-01, E38-02, E35-06
@@ -215,6 +219,7 @@ TE 短時間に連続する保存
 TF 解析プロセスのクラッシュ時にfailedとなり再起動する
 A 100ファイル規模のTypeScript fixture | 変更後の解析を20回計測する | p95が記録され、目標（2秒）を超える場合はpartial結果とcoverageが返る
 > 解析はSandbox内の常駐プロセスで行い、結果は管理側からの取得要求に応答する（push時も管理側で契約検証する）。解析中に新しいrevisionが確定した場合は実行中の解析を中断または結果を破棄する
+NOTE E13-03の結果（ADR-052、docs/spikes/E13-03.md §7）: TS6はin-processで約320〜360MiBのRSSを使い、104ファイルで約0.6〜1.0秒（大半がProgram作成）。ファイル数・時間・メモリの上限と、Programの再利用（watch）をここで設計する。合成サンプル以外（実際の生成アプリ、Windows・x64）の計測もここで行う
 
 ## E17-02 | R2 | P0 | feature | backend,analyzer | medium | par
 FROM E17-01

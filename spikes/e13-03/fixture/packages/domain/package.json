@@ -1,0 +1,1 @@
+{ "name": "@app/domain", "private": true, "type": "module", "exports": { ".": "./src/index.ts", "./ports": "./src/todo/ports.ts" } }

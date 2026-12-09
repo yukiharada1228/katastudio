@@ -1,0 +1,364 @@
+{
+ "oxc": {
+  "edges": {
+   "expected": 38,
+   "matched": 38,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "symbols": {
+   "expected": 25,
+   "matched": 25,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "trpcCalls": {
+   "expected": 3,
+   "matched": 0,
+   "unknown": [
+    "[\"apps/web/src/TodoList.tsx\",\"todo.list\",\"query\"]",
+    "[\"apps/web/src/client.ts\",\"todo.create\",\"mutate\"]",
+    "[\"apps/web/src/client.ts\",\"todo.list\",\"query\"]"
+   ],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "tables": {
+   "expected": 3,
+   "matched": 2,
+   "unknown": [
+    "[\"apps/api/src/db/notes.ts\",\"notes\"]"
+   ],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "unions": {
+   "expected": 3,
+   "matched": 2,
+   "unknown": [
+    "[\"packages/domain/src/shape.ts\",\"Shape\"]"
+   ],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "signatures": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "routes": {
+   "expected": 5,
+   "matched": 5,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "mounts": {
+   "expected": 2,
+   "matched": 2,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "portsAdapters": {
+   "expected": 1,
+   "matched": 1,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "_summary": {
+   "matched": 78,
+   "total": 83,
+   "rate": 0.94,
+   "unknownReported": 5,
+   "silentlyMissing": 0,
+   "wrong": 0,
+   "extra": 0,
+   "unresolvedRecords": 7,
+   "diagnosticCodes": []
+  }
+ },
+ "ts6": {
+  "edges": {
+   "expected": 38,
+   "matched": 38,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "symbols": {
+   "expected": 25,
+   "matched": 25,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "trpcCalls": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "tables": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "unions": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "signatures": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "routes": {
+   "expected": 5,
+   "matched": 5,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "mounts": {
+   "expected": 2,
+   "matched": 2,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "portsAdapters": {
+   "expected": 1,
+   "matched": 1,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "_summary": {
+   "matched": 83,
+   "total": 83,
+   "rate": 1,
+   "unknownReported": 0,
+   "silentlyMissing": 0,
+   "wrong": 0,
+   "extra": 0,
+   "unresolvedRecords": 2,
+   "diagnosticCodes": [
+    2307,
+    2322,
+    2345
+   ]
+  }
+ },
+ "ts7-70": {
+  "edges": {
+   "expected": 38,
+   "matched": 37,
+   "unknown": [
+    "[\"apps/web/src/main.tsx\",\"./side\",\"import\",false]"
+   ],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "symbols": {
+   "expected": 25,
+   "matched": 25,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "trpcCalls": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "tables": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "unions": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "signatures": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "routes": {
+   "expected": 5,
+   "matched": 5,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "mounts": {
+   "expected": 2,
+   "matched": 2,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "portsAdapters": {
+   "expected": 1,
+   "matched": 1,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "_summary": {
+   "matched": 82,
+   "total": 83,
+   "rate": 0.988,
+   "unknownReported": 1,
+   "silentlyMissing": 0,
+   "wrong": 0,
+   "extra": 0,
+   "unresolvedRecords": 3,
+   "diagnosticCodes": [
+    2307,
+    2322,
+    2345
+   ]
+  }
+ },
+ "ts7-71": {
+  "edges": {
+   "expected": 38,
+   "matched": 38,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "symbols": {
+   "expected": 25,
+   "matched": 25,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "trpcCalls": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "tables": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "unions": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "signatures": {
+   "expected": 3,
+   "matched": 3,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "routes": {
+   "expected": 5,
+   "matched": 5,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "mounts": {
+   "expected": 2,
+   "matched": 2,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "portsAdapters": {
+   "expected": 1,
+   "matched": 1,
+   "unknown": [],
+   "missing": [],
+   "wrong": [],
+   "extra": []
+  },
+  "_summary": {
+   "matched": 83,
+   "total": 83,
+   "rate": 1,
+   "unknownReported": 0,
+   "silentlyMissing": 0,
+   "wrong": 0,
+   "extra": 0,
+   "unresolvedRecords": 2,
+   "diagnosticCodes": [
+    2307,
+    2322,
+    2345
+   ]
+  }
+ }
+}

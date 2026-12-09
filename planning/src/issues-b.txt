@@ -130,6 +130,7 @@ A 3案の比較fixture | 各評価軸で計測・観察する | 評価表が根�
 A 評価表 | 人間が採択する | ADR-041がacceptedとなり、配置規則・公開境界規則・承認者・承認日が記録されている
 A 採択前の状態 | E09-02・E10-02・E10-03の状態を確認する | いずれもblockedのままである
 RV 比較fixtureが3案で同じ業務機能を実装しているか
+NOTE E13-03の結果（ADR-052）: 解析エンジンの前提はTypeScript 6のclassic Compiler API。レイヤー判定に型の情報（tRPCのprocedure、Port／Adapterのimplements）を使ってよい
 
 ## E10-02 | R1 | P0 | feature | framework,backend | medium | par
 D E09-02, E10-03, E10-04
