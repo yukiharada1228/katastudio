@@ -109,8 +109,8 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E09-01 (#66) | R0 | P0 | documentation | high | para | ready | VideoQ固定commitの抽出inventory（core／optional／excluded分類） | E01-02, E03-02 |
-| E09-03 (#77) | R0 | P0 | spike | high | para | blocked | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
+| E09-01 (#66) | R0 | P0 | documentation | high | para | done | VideoQ固定commitの抽出inventory（core／optional／excluded分類） | E01-02, E03-02 |
+| E09-03 (#77) | R0 | P0 | spike | high | para | ready | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
 | E09-02 (#95) | R1 | P0 | refactor | high | excl | blocked | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
 | E09-04 (#114) | R1 | P0 | feature | medium | para | blocked | 生成アプリstarterの最小構成とnpm scripts契約 | E09-05, E10-02, E38-02 |
 | E09-05 (#102) | R1 | P0 | refactor | high | para | blocked | VideoQ D1永続化基盤の抽出とCRUD fixture（schema・Repository） | E09-02 |
@@ -291,8 +291,8 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E26-03 (#68) | R0 | P0 | spike | high | para+human | done | Drizzle版選定とWrangler D1 migration適合 Spike（ADR-016） | E03-02 |
-| E26-04 (#80) | R0 | P0 | spike | critical | para+human | ready | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
-| E26-05 (#81) | R0 | P0 | spike | high | para | ready | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
+| E26-04 (#80) | R0 | P0 | spike | critical | para+human | done | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
+| E26-05 (#81) | R0 | P0 | spike | high | para | done | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
 | E26-01 (#98) | R1 | P0 | feature | medium | para | blocked | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
 | E26-02 (#110) | R1 | P0 | feature | medium | para | blocked | 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local） | E09-05 |
 | E26-06 (#121) | R1 | P0 | feature | medium | para | blocked | migration manifest（ID・順序・SQL hash・ツール版）と適用済み改変の検出 | E26-02 |
@@ -449,7 +449,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E38-01 (#78) | R0 | P0 | adr | medium | para+human | blocked | VideoQ由来依存のinventory・固定版契約（ADR-031） | E09-01 |
+| E38-01 (#78) | R0 | P0 | adr | medium | para+human | ready | VideoQ由来依存のinventory・固定版契約（ADR-031） | E09-01 |
 | E38-02 (#104) | R1 | P0 | refactor | medium | excl | blocked | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
 | E38-03 (#105) | R1 | P0 | refactor | medium | excl | blocked | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
 | E38-06 (#116) | R1 | P0 | feature | medium | para | blocked | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
