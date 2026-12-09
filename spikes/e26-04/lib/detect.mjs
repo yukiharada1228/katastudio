@@ -9,6 +9,11 @@
 //   - DROP TABLE t / DELETE FROM t (no WHERE) is hazardous when another table that may hold rows references t:
 //     SQLite runs an implicit DELETE and applies ON DELETE actions (CASCADE deletes, SET NULL/DEFAULT rewrites,
 //     RESTRICT/NO ACTION fail or leave deferred violations).
+//   - REPLACE INTO t / INSERT OR REPLACE INTO t / UPDATE OR REPLACE t is hazardous in the same way: the REPLACE
+//     conflict resolution deletes the conflicting row and runs ON DELETE actions (measured: results/replace-probe.json).
+//   - Table names may be schema-qualified (`main.t`); any other schema (temp, attached) is unknown.
+//   - Every statement must match a recognised form. A statement that does not (e.g. `WITH ... DELETE`, `DELETE ...
+//     RETURNING`, VACUUM, CREATE VIRTUAL TABLE) is classified unknown, never safe.
 //   - A table is "known empty" only after CREATE TABLE or an unqualified DELETE FROM in this migration; data in the
 //     existing DB is otherwise assumed to exist (the detector never declares a migration safe for data it cannot see).
 // Output: { classification: 'safe' | 'requires_trial' | 'dangerous' | 'unknown', findings[], affectedTables[] }.
@@ -16,7 +21,8 @@
 //   requires_trial  only the guarded backup/empty/rebuild/restore recipe (R2) touches FK parents; apply it to a copy
 //                   of the DB and compare rows before auto-applying (E27-01 / E26-05)
 //   dangerous       at least one hazard (rule codes below); do not auto-apply
-//   unknown         input that the detector cannot analyse (no FK graph, triggers, unparseable SQL, writable_schema)
+//   unknown         input that the detector cannot analyse (no FK graph, triggers, unparseable or unrecognised SQL,
+//                   writable_schema, temp/attached schema, UPDATE/upsert of an FK parent whose ON UPDATE is not modelled)
 
 const BP = '--> statement-breakpoint';
 
@@ -33,12 +39,17 @@ export const RULES = {
   TRIGGER: 'CREATE TRIGGER (statement splitting and DELETE/INSERT side effects are not analysed)',
   UNSAFE_PRAGMA: 'PRAGMA that changes schema semantics (writable_schema / legacy_alter_table / ignore_check_constraints)',
   UNPARSEABLE: 'statement could not be tokenised (unbalanced quote or comment)',
+  REPLACE_FK_PARENT: 'REPLACE conflict resolution on a table referenced by another possibly non-empty table: the replaced row is deleted and ON DELETE actions run',
+  UPDATE_FK_PARENT: 'UPDATE / upsert of a table referenced by another possibly non-empty table: ON UPDATE actions are not analysed',
+  UNRECOGNISED: 'statement form not recognised by the detector (e.g. WITH ... DELETE, RETURNING, VACUUM, virtual table)',
+  OTHER_SCHEMA: 'table qualified with a schema other than main (temp / attached databases are not analysed)',
 };
 
 const SEVERITY = {
   DROP_FK_PARENT: 'dangerous', DELETE_FK_PARENT: 'dangerous', DELETE_WITHOUT_BACKUP: 'dangerous',
   BACKUP_NOT_RESTORED: 'dangerous', NO_DEFER: 'dangerous', NO_FK_GUARD: 'dangerous', DEFER_OFF: 'dangerous',
   FOREIGN_KEYS_OFF_NOOP: 'info', NO_FK_GRAPH: 'unknown', TRIGGER: 'unknown', UNSAFE_PRAGMA: 'unknown', UNPARSEABLE: 'unknown',
+  REPLACE_FK_PARENT: 'dangerous', UPDATE_FK_PARENT: 'unknown', UNRECOGNISED: 'unknown', OTHER_SCHEMA: 'unknown',
 };
 
 // ---------- FK graph loaders ----------
@@ -122,7 +133,15 @@ export function splitStatements(sql) {
   return { statements, errors };
 }
 
-const ID = '(`[^`]+`|"[^"]+"|\\[[^\\]]+\\]|[A-Za-z_][\\w$]*)';
+const ID1 = '(?:`[^`]+`|"[^"]+"|\\[[^\\]]+\\]|[A-Za-z_][\\w$]*)';
+// A table name, optionally schema-qualified (`main`.`t`, main.t). Captured as one group; see splitQ().
+const ID = `(${ID1}(?:\\s*\\.\\s*${ID1})?)`;
+
+/** Splits a possibly qualified name into { schema, name } (both normalised; schema 'main' when absent). */
+function splitQ(q) {
+  const m = new RegExp(`^(${ID1})\\s*\\.\\s*(${ID1})$`).exec(q);
+  return m ? { schema: norm(m[1]), name: norm(m[2]) } : { schema: 'main', name: norm(q) };
+}
 
 function topLevelParts(body) {
   const parts = [];
@@ -147,23 +166,36 @@ function topLevelParts(body) {
 }
 
 function parseCreateTable(st) {
-  const m = new RegExp(`^CREATE\\s+(?:TEMP\\s+|TEMPORARY\\s+)?TABLE\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?${ID}\\s*(\\(|AS\\b)`, 'i').exec(st);
+  const m = new RegExp(`^CREATE\\s+(TEMP\\s+|TEMPORARY\\s+)?TABLE\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?${ID}\\s*(\\(|AS\\b)`, 'i').exec(st);
   if (!m) return null;
-  const table = norm(m[1]);
-  if (/^AS$/i.test(m[2])) {
+  const q = splitQ(m[2]);
+  const table = q.name;
+  const schema = m[1] ? 'temp' : q.schema;
+  if (/^AS$/i.test(m[3])) {
     const src = new RegExp(`\\bFROM\\s+${ID}`, 'i').exec(st);
-    return { table, fks: [], asSelectFrom: src ? norm(src[1]) : null };
+    return { table, schema, fks: [], asSelectFrom: src ? splitQ(src[1]).name : null };
   }
   const body = st.slice(st.indexOf('(') + 1, st.lastIndexOf(')'));
   const fks = [];
-  for (const part of topLevelParts(body)) {
-    const r = new RegExp(`\\bREFERENCES\\s+${ID}`, 'i').exec(part);
-    if (!r) continue;
-    const a = /\bON\s+DELETE\s+(CASCADE|SET\s+NULL|SET\s+DEFAULT|RESTRICT|NO\s+ACTION)/i.exec(part);
-    fks.push({ table, parent: norm(r[1]), onDelete: normAction(a?.[1]) });
-  }
-  return { table, fks };
+  for (const part of topLevelParts(body)) fks.push(...referencesIn(table, part));
+  return { table, schema, fks };
 }
+
+/** FK edges declared in one column / table-constraint definition. */
+function referencesIn(table, part) {
+  const r = new RegExp(`\\bREFERENCES\\s+${ID}`, 'i').exec(part);
+  if (!r) return [];
+  const a = /\bON\s+DELETE\s+(CASCADE|SET\s+NULL|SET\s+DEFAULT|RESTRICT|NO\s+ACTION)/i.exec(part);
+  return [{ table, parent: splitQ(r[1]).name, onDelete: normAction(a?.[1]) }];
+}
+
+// Statement forms that are recognised and cannot change rows of other tables through FK actions.
+const BENIGN = [
+  /^CREATE\s+(?:UNIQUE\s+)?INDEX\b/i,
+  /^DROP\s+(?:INDEX|VIEW|TRIGGER)\b/i,
+  /^CREATE\s+(?:TEMP\s+|TEMPORARY\s+)?VIEW\b/i,
+  /^SELECT\b/i,
+];
 
 // ---------- analysis ----------
 
@@ -190,10 +222,26 @@ export function detect(migrationSql, { fks = null } = {}) {
   let usesRecipe = false;
   const affected = new Set();
 
+  /** Possibly non-empty tables (other than t itself) whose FKs reference t. */
+  const childrenOf = (t) => edges.filter((e) => e.parent === t && e.table !== t && !empty.has(e.table) && !backups.has(e.table));
+  /** Resolves a (possibly qualified) name; returns null after recording OTHER_SCHEMA for temp / attached schemas. */
+  const tableOf = (q, i, st) => {
+    const r = splitQ(q);
+    if (r.schema !== 'main') { add('OTHER_SCHEMA', i, st, { table: `${r.schema}.${r.name}` }); return null; }
+    return r.name;
+  };
+  const hazard = (code, i, st, t, kids) => {
+    add(code, i, st, { table: t, children: kids.map((k) => ({ table: k.table, onDelete: k.onDelete })) });
+    affected.add(t);
+    kids.forEach((k) => affected.add(k.table));
+  };
+
   statements.forEach((st, i) => {
     let m;
-    if ((m = /^PRAGMA\s+(\w+)\s*=\s*['"]?(\w+)['"]?$/i.exec(st))) {
-      const [name, val] = [m[1].toLowerCase(), m[2].toLowerCase()];
+    if ((m = /^PRAGMA\s+(?:\w+\s*\.\s*)?(\w+)\s*(?:=\s*['"]?([\w-]+)['"]?|\(\s*['"]?([\w-]+)['"]?\s*\))?$/i.exec(st))) {
+      const name = m[1].toLowerCase();
+      const val = (m[2] ?? m[3] ?? '').toLowerCase();
+      if (!val) return; // query form (e.g. PRAGMA foreign_key_check): no side effect on rows
       const on = ['on', '1', 'true', 'yes'].includes(val);
       if (name === 'foreign_keys' && !on) add('FOREIGN_KEYS_OFF_NOOP', i, st);
       if (name === 'defer_foreign_keys') {
@@ -205,6 +253,7 @@ export function detect(migrationSql, { fks = null } = {}) {
     if (/^CREATE\s+(TEMP\s+|TEMPORARY\s+)?TRIGGER\b/i.test(st)) { add('TRIGGER', i, st); return; }
     const c = parseCreateTable(st);
     if (c) {
+      if (c.schema !== 'main') { add('OTHER_SCHEMA', i, st, { table: `${c.schema}.${c.table}` }); return; }
       if (c.asSelectFrom && c.table.startsWith('__bak_')) { backups.set(c.table, c.asSelectFrom); usesRecipe = true; }
       if (c.asSelectFrom) dataChanged = true;
       empty.add(c.table);
@@ -212,9 +261,12 @@ export function detect(migrationSql, { fks = null } = {}) {
       if (edges) edges.push(...c.fks);
       return;
     }
+    if (BENIGN.some((re) => re.test(st))) return;
     if (/pragma_foreign_key_check/i.test(st) && /^INSERT\s+INTO\s+\S*guard/i.test(st)) { fkGuard = true; return; }
     if ((m = new RegExp(`^ALTER\\s+TABLE\\s+${ID}\\s+RENAME\\s+TO\\s+${ID}$`, 'i').exec(st))) {
-      const [from, to] = [norm(m[1]), norm(m[2])];
+      const from = tableOf(m[1], i, st);
+      if (from === null) return;
+      const to = splitQ(m[2]).name;
       if (!edges) { add('NO_FK_GRAPH', i, st); return; }
       for (const e of edges) {
         if (e.table === from) e.table = to;
@@ -223,46 +275,64 @@ export function detect(migrationSql, { fks = null } = {}) {
       if (empty.delete(from)) empty.add(to);
       return;
     }
+    if ((m = new RegExp(`^ALTER\\s+TABLE\\s+${ID}\\s+(RENAME|ADD|DROP)\\b(.*)$`, 'is').exec(st))) {
+      // RENAME [COLUMN] a TO b / DROP [COLUMN] c change no rows of other tables; ADD [COLUMN] may add an FK edge.
+      const t = tableOf(m[1], i, st);
+      if (t === null) return;
+      if (/^ADD$/i.test(m[2]) && edges) edges.push(...referencesIn(t, m[3]));
+      return;
+    }
     if ((m = new RegExp(`^DROP\\s+TABLE\\s+(?:IF\\s+EXISTS\\s+)?${ID}$`, 'i').exec(st))) {
-      const t = norm(m[1]);
+      const t = tableOf(m[1], i, st);
+      if (t === null) return;
       dataChanged = true;
       if (!edges) { add('NO_FK_GRAPH', i, st); return; }
-      const kids = edges.filter((e) => e.parent === t && e.table !== t && !empty.has(e.table) && !backups.has(e.table));
-      if (!empty.has(t) && kids.length) {
-        add('DROP_FK_PARENT', i, st, { table: t, children: kids.map((k) => ({ table: k.table, onDelete: k.onDelete })) });
-        affected.add(t);
-        kids.forEach((k) => affected.add(k.table));
-      }
+      const kids = childrenOf(t);
+      if (!empty.has(t) && kids.length) hazard('DROP_FK_PARENT', i, st, t, kids);
       edges = edges.filter((e) => e.table !== t);
       empty.delete(t);
       backups.delete(t);
       return;
     }
-    if ((m = new RegExp(`^DELETE\\s+FROM\\s+${ID}\\s*(WHERE\\b.*)?$`, 'is').exec(st))) {
-      const t = norm(m[1]);
+    if ((m = new RegExp(`^DELETE\\s+FROM\\s+${ID}\\s*(WHERE\\b.*)?$`, 'is').exec(st)) && !/\bRETURNING\b/i.test(m[2] ?? '')) {
+      const t = tableOf(m[1], i, st);
+      if (t === null) return;
       dataChanged = true;
       if (!edges) { add('NO_FK_GRAPH', i, st); return; }
       const backed = [...backups.values()].includes(t);
       if (!backed) { add('DELETE_WITHOUT_BACKUP', i, st, { table: t }); affected.add(t); }
       else deletedWithBackup.add(t);
-      const kids = edges.filter((e) => e.parent === t && e.table !== t && !empty.has(e.table) && !backups.has(e.table));
-      if (kids.length) {
-        add('DELETE_FK_PARENT', i, st, { table: t, children: kids.map((k) => ({ table: k.table, onDelete: k.onDelete })) });
-        affected.add(t);
-        kids.forEach((k) => affected.add(k.table));
-      }
+      const kids = childrenOf(t);
+      if (kids.length) hazard('DELETE_FK_PARENT', i, st, t, kids);
       if (!m[2]) empty.add(t);
       return;
     }
-    if ((m = new RegExp(`^INSERT\\s+(?:OR\\s+\\w+\\s+)?INTO\\s+${ID}`, 'i').exec(st))) {
-      const t = norm(m[1]);
+    if ((m = new RegExp(`^(?:REPLACE|INSERT(?:\\s+OR\\s+(ROLLBACK|ABORT|FAIL|IGNORE|REPLACE))?)\\s+INTO\\s+${ID}`, 'i').exec(st))) {
+      const t = tableOf(m[2], i, st);
+      if (t === null) return;
       dataChanged = true;
+      const replace = /^REPLACE\b/i.test(st) || /^REPLACE$/i.test(m[1] ?? '');
+      const upsert = /\bON\s+CONFLICT\b[^;]*\bDO\s+UPDATE\b/i.test(st);
+      if ((replace || upsert) && !edges) { add('NO_FK_GRAPH', i, st); return; }
+      if (replace || upsert) {
+        const kids = empty.has(t) ? [] : childrenOf(t);
+        if (kids.length) hazard(replace ? 'REPLACE_FK_PARENT' : 'UPDATE_FK_PARENT', i, st, t, kids);
+      }
       empty.delete(t);
       const src = new RegExp(`\\bFROM\\s+${ID}`, 'i').exec(st);
-      if (src && backups.has(norm(src[1])) && backups.get(norm(src[1])) === t) restored.add(t);
+      if (src && backups.has(splitQ(src[1]).name) && backups.get(splitQ(src[1]).name) === t) restored.add(t);
       return;
     }
-    if (/^(UPDATE|REPLACE)\b/i.test(st)) dataChanged = true;
+    if ((m = new RegExp(`^UPDATE(?:\\s+OR\\s+(ROLLBACK|ABORT|FAIL|IGNORE|REPLACE))?\\s+${ID}\\s+SET\\b`, 'i').exec(st))) {
+      const t = tableOf(m[2], i, st);
+      if (t === null) return;
+      dataChanged = true;
+      if (!edges) { add('NO_FK_GRAPH', i, st); return; }
+      const kids = empty.has(t) ? [] : childrenOf(t);
+      if (kids.length) hazard(/^REPLACE$/i.test(m[1] ?? '') ? 'REPLACE_FK_PARENT' : 'UPDATE_FK_PARENT', i, st, t, kids);
+      return;
+    }
+    add('UNRECOGNISED', i, st);
   });
 
   if (usesRecipe) {

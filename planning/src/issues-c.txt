@@ -124,7 +124,7 @@ A `drizzle-kit push` を呼ぶscriptを追加した変更（負例fixture） | C
 TN 空DBから全migrationを適用できる
 TE schema変更なしで db:generate を実行した場合に生成物が増えない
 TF ローカルD1へ接続できない場合に db:status が unknown を報告し成功を偽装しない
-NOTE 2026-12-09（E26-04）: drizzle-kit 1.0.0-rc.6 は参照される表の再構築を `PRAGMA foreign_keys=OFF`＋`__new_X`＋DROP＋RENAME で生成し、D1のローカル適用で子行が黙って消える（CASCADE）か値が変わる（SET NULL）。db:generate は生成直後に spikes/e26-04 の検出規則（E27-01で実装）を実行し、該当するmigrationを自動適用の対象にしない。書換え先は docs/spikes/E26-04.md の安全手順（R2）
+NOTE 2026-12-09（E26-04）: drizzle-kit 1.0.0-rc.6 は参照される表の再構築を `PRAGMA foreign_keys=OFF`＋`__new_X`＋DROP＋RENAME で生成し、D1のローカル適用で子行が黙って消える（CASCADE）か値が変わる（SET NULL）。E26-02はE27-01（危険判定）に依存しない保守的な暫定措置だけを持つ: db:generate が生成した migration.sql に `DROP TABLE`・`__new_` 表の作成・`PRAGMA foreign_keys=OFF`・`REPLACE`（`INSERT OR REPLACE`／`UPDATE OR REPLACE` を含む）・`DELETE` のいずれかがあれば、FKの有無を問わず全て「自動適用しない」と表示し、db:migrate:local は明示の指定なしには適用しない。spikes/ のコードは本体へ持ち込まず、この単純な文字列検査を starter 側に書く。FKグラフによる精密な判定（safe／requires_trial）はE27-01がこの検査を置き換える。書換え先は docs/spikes/E26-04.md の安全手順（R2）
 
 ## E26-06 | R1 | P0 | feature | database,infrastructure | medium | par
 FROM E26-02
@@ -196,7 +196,7 @@ TE SQLiteでテーブル再構築が必要な安全な意図の変更を、デ�
 TF 構文解析に失敗したSQLを安全と分類しない
 A データを持つ開発DBと、そのデータを失わせるmigration | 判定する | 複製への試験適用で行の減少が検出され、危険と分類される
 > SQLはSQLite方言のパーサで文単位に解析し、文種別と対象テーブルから一次分類する。続けてDBの複製へ試験適用し、適用前後のテーブル別行数・主キー集合・制約を比較して最終分類する。解析不能・比較不能は「判断不能」とする
-NOTE 2026-12-09（E26-04、docs/spikes/E26-04.md）: 次を「危険」として規則化する（参照実装 spikes/e26-04/lib/detect.mjs とその単体テスト）。DROP_FK_PARENT＝他の表（行が残り得るもの）から参照される表の DROP TABLE（Drizzleの再構築 `__new_X`→DROP X→RENAME を含む。参照動作が CASCADE なら子行の削除、SET NULL なら値の変更、RESTRICT／NO ACTION なら失敗。自己参照FKでは `__new_X` 自身が子になり行が消える）／DELETE_FK_PARENT／DELETE_WITHOUT_BACKUP／DEFER_OFF（`PRAGMA defer_foreign_keys=OFF` は違反を捨てる）。`PRAGMA foreign_keys=OFF` はD1のmigration内で無効なので安全の根拠にしない。親表の改名→DROP（legacy_alter_table=ONでも子のFKが改名先へ書き換わる）も危険。判定は文ごとにFKグラフ（直前のsnapshot.json）を更新して行う。E26-04の安全手順（退避→空にする→再構築→復元、defer_foreign_keys=ON、pragma_foreign_key_check と行数のCHECKガード）に一致するものは requires_trial とし、複製への試験適用で行・主キー・値の保持を確認できた場合だけ安全とする
+NOTE 2026-12-09（E26-04、docs/spikes/E26-04.md）: 次を「危険」として規則化する（参照実装 spikes/e26-04/lib/detect.mjs とその単体テスト）。DROP_FK_PARENT＝他の表（行が残り得るもの）から参照される表の DROP TABLE（Drizzleの再構築 `__new_X`→DROP X→RENAME を含む。参照動作が CASCADE なら子行の削除、SET NULL なら値の変更、RESTRICT／NO ACTION なら失敗。自己参照FKでは `__new_X` 自身が子になり行が消える）／DELETE_FK_PARENT／DELETE_WITHOUT_BACKUP／DEFER_OFF（`PRAGMA defer_foreign_keys=OFF` は違反を捨てる）／REPLACE_FK_PARENT＝参照される表への `REPLACE INTO`・`INSERT OR REPLACE`・`UPDATE OR REPLACE`（置換で消える行に ON DELETE 動作が走る。ローカルD1で posts_c 3→1 を実測、spikes/e26-04/results/replace-probe.json）。表名は `main.` 付きも同じ表として扱い、他のschemaは判断不能。認識できない文（`WITH … DELETE`、`RETURNING`、VACUUM、仮想表など）と、参照される表の UPDATE／upsert（ON UPDATE 動作は未モデル化）は安全ではなく判断不能とする。既知の未対応: 表定義の `ON CONFLICT REPLACE` 句による暗黙のREPLACE、トリガー内の文（トリガーは判断不能）。`PRAGMA foreign_keys=OFF` はD1のmigration内で無効なので安全の根拠にしない。親表の改名→DROP（legacy_alter_table=ONでも子のFKが改名先へ書き換わる）も危険。判定は文ごとにFKグラフ（直前のsnapshot.json）を更新して行う。E26-04の安全手順（退避→空にする→再構築→復元、defer_foreign_keys=ON、pragma_foreign_key_check と行数のCHECKガード）に一致するものは requires_trial とし、複製への試験適用で行・主キー・値の保持を確認できた場合だけ安全とする
 
 ## E27-02 | R1 | P0 | feature | database | high | par
 FROM E27-01

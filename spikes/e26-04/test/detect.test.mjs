@@ -107,6 +107,50 @@ test('unknown when the FK graph is missing, for triggers, writable_schema and un
   assert.equal(detect("INSERT INTO notes (body) VALUES ('unterminated);", { fks: FKS }).classification, 'unknown');
 });
 
+test('review finding: schema-qualified names, CTE-prefixed DML and REPLACE are never safe', () => {
+  const cls = (sql) => detect(sql, { fks: FKS }).classification;
+  // schema-qualified parent (main.) is resolved to the parent
+  assert.equal(cls('DROP TABLE main.users_c;'), 'dangerous');
+  assert.equal(cls('DROP TABLE `main`.`users_c`;'), 'dangerous');
+  assert.equal(cls('DELETE FROM main.users_c;'), 'dangerous');
+  assert.ok(codes(detect('DROP TABLE main.users_c;', { fks: FKS })).includes('DROP_FK_PARENT'));
+  // other schemas are not analysed
+  assert.equal(cls('DROP TABLE temp.users_c;'), 'unknown');
+  // statement forms the detector does not recognise are unknown, not safe
+  assert.equal(cls('WITH x AS (SELECT 1) DELETE FROM users_c;'), 'unknown');
+  assert.equal(cls('DELETE FROM users_n RETURNING id;'), 'unknown');
+  assert.equal(cls('VACUUM;'), 'unknown');
+  assert.equal(cls('CREATE VIRTUAL TABLE f USING fts5(body);'), 'unknown');
+  // REPLACE conflict resolution on a parent deletes the replaced row and runs ON DELETE (results/replace-probe.json)
+  for (const sql of [
+    "INSERT OR REPLACE INTO users_c VALUES (1, 'x');",
+    "REPLACE INTO `users_c` VALUES (1, 'x');",
+    "REPLACE INTO main.users_c VALUES (1, 'x');",
+    'UPDATE OR REPLACE users_c SET id = 1 WHERE id = 2;',
+  ]) {
+    const r = detect(sql, { fks: FKS });
+    assert.equal(r.classification, 'dangerous', sql);
+    assert.ok(codes(r).includes('REPLACE_FK_PARENT'), sql);
+  }
+  // REPLACE into a child (no table references it) or into a parent created empty in this migration is not a hazard
+  assert.equal(cls("INSERT OR REPLACE INTO comments_c VALUES (1, 1, 'x');"), 'safe');
+  assert.equal(cls('CREATE TABLE `p` (`id` integer PRIMARY KEY);\n--> statement-breakpoint\nCREATE TABLE `k` (`p_id` integer REFERENCES `p`(`id`) ON DELETE CASCADE);\n--> statement-breakpoint\nREPLACE INTO `p` VALUES (1);'), 'safe');
+  // UPDATE / upsert of a referenced table: ON UPDATE actions are not modelled -> unknown
+  assert.equal(cls("UPDATE users_c SET email = 'x' WHERE id = 1;"), 'unknown');
+  assert.equal(cls("INSERT INTO users_c VALUES (1, 'x') ON CONFLICT(id) DO UPDATE SET email = excluded.email;"), 'unknown');
+  // recognised benign forms stay safe
+  for (const sql of [
+    'ALTER TABLE `users_c` RENAME COLUMN `email` TO `mail`;',
+    'ALTER TABLE `notes` DROP COLUMN `body`;',
+    'CREATE UNIQUE INDEX `u` ON `users_c` (`email`);',
+    'DROP INDEX `u`;',
+    "UPDATE notes SET body = 'x';",
+    'PRAGMA foreign_key_check;',
+  ]) assert.equal(cls(sql), 'safe', sql);
+  // ALTER TABLE ADD COLUMN ... REFERENCES adds an edge to the graph
+  assert.equal(cls('ALTER TABLE `notes` ADD `owner` integer REFERENCES `orgs`(`tenant`) ON DELETE CASCADE;\n--> statement-breakpoint\nDROP TABLE `orgs`;'), 'dangerous');
+});
+
 test('no false negative on the measured scenarios: every migration that lost or changed rows is dangerous', { skip: !existsSync(join(GEN, '..', 'results.json')) }, () => {
   const { results } = JSON.parse(readFileSync(join(GEN, '..', 'results.json'), 'utf8'));
   let lossy = 0;
