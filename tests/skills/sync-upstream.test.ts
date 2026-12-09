@@ -1,8 +1,9 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { appendFileSync, cpSync, existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { buildManifest, checkEntry, manifestJson, noticeText, syncUpstream } from '../../scripts/skills/sync-upstream.ts';
+import { buildManifest, checkCommitted, checkEntry, fetchUpstream, manifestJson, noticeText, syncUpstream } from '../../scripts/skills/sync-upstream.ts';
 import { tmpRepo } from '../helpers/tmp-repo.ts';
 
 const REPO = 'example/skills';
@@ -30,7 +31,7 @@ describe('skills upstream sync (E12-01)', () => {
     expect(manifest.skills.map((s) => s.skillId)).toEqual(['alpha', 'beta']);
     expect(diff.added).toEqual(['alpha', 'beta']);
     for (const f of manifest.skills.flatMap((s) => s.files)) {
-      expect(readFileSync(join(out, f.path), 'utf8')).toBe(readFileSync(join(up.dir, f.path.replace(/^upstream\//, '')), 'utf8'));
+      expect(readFileSync(join(out, f.path))).toEqual(readFileSync(join(up.dir, f.path.replace(/^upstream\//, ''))));
     }
     expect(readFileSync(join(out, 'upstream/LICENSE'), 'utf8')).toBe('MIT\n');
     expect(readFileSync(join(out, 'upstream/NOTICE.md'), 'utf8')).toBe(noticeText(REPO, up.commit));
@@ -98,5 +99,44 @@ describe('skills upstream sync (E12-01)', () => {
     expect(m.upstream.commit).toBe(pin.commit);
     expect(m.counts.skills).toBe(118);
     expect(manifestJson(m as never)).toBe(readFileSync('packages/skills/manifest.json', 'utf8')); // stable serialisation
+  });
+
+  it('rejects a source that git could read as an option, and video or caption files', () => {
+    expect(() => fetchUpstream('--upload-pack=touch /tmp/x', 'a'.repeat(40), true)).toThrow(/invalid source/);
+    expect(() => checkEntry({ type: 'blob', blob: 'a'.repeat(40), mode: '100644', path: 'skills/x/clip.vtt' })).toThrow(/video and caption/);
+  });
+
+  it('--check detects hand edits even when the manifest is edited too, extra files, and deleted skills', () => {
+    const up = upstream(base);
+    const g = (...a: string[]) => execFileSync('git', a, { cwd: up.dir, encoding: 'utf8' }).trim();
+    const pin = { repository: REPO, commit: up.commit, skillsTree: g('rev-parse', `${up.commit}:skills`), licenseBlob: g('rev-parse', `${up.commit}:LICENSE`) };
+    const clean = tmpRepo({});
+    syncUpstream({ repository: REPO, commit: up.commit, source: up.dir, skillsDir: clean });
+    expect(checkCommitted(clean, pin)).toEqual([]);
+    const copy = () => { const d = tmpRepo({}); cpSync(clean, d, { recursive: true }); return d; };
+
+    const edited = copy();
+    appendFileSync(join(edited, 'upstream/skills/alpha/SKILL.md'), 'extra');
+    const m = JSON.parse(readFileSync(join(edited, 'manifest.json'), 'utf8')) as { skills: { files: { path: string; sha256: string }[] }[] };
+    const f = m.skills[0]!.files.find((x) => x.path.endsWith('SKILL.md'))!;
+    f.sha256 = createHash('sha256').update(readFileSync(join(edited, f.path))).digest('hex');
+    writeFileSync(join(edited, 'manifest.json'), JSON.stringify(m));
+    expect(checkCommitted(edited, pin).join('\n')).toMatch(/does not match the pinned upstream tree/);
+
+    const extra = copy();
+    writeFileSync(join(extra, 'upstream/skills/alpha/notes.md'), 'x');
+    expect(checkCommitted(extra, pin).join('\n')).toMatch(/notes\.md: not in the manifest/);
+
+    const removed = copy();
+    rmSync(join(removed, 'upstream/skills/beta'), { recursive: true });
+    expect(checkCommitted(removed, pin).join('\n')).toMatch(/does not match the pinned upstream tree/);
+  });
+
+  it('the NOTICE template is the text approved in docs/legal/skills-redistribution.md §4', () => {
+    const doc = readFileSync('docs/legal/skills-redistribution.md', 'utf8');
+    const sec = doc.slice(doc.indexOf('## 4.'), doc.indexOf('## 5.'));
+    const block = /```markdown\n([\s\S]*?)```/.exec(sec)?.[1];
+    const pin = JSON.parse(readFileSync('scripts/skills/upstream.json', 'utf8')) as { repository: string; commit: string };
+    expect(noticeText(pin.repository, pin.commit)).toBe(block);
   });
 });

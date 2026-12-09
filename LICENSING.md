@@ -39,7 +39,7 @@ VideoQ（PolyForm Noncommercial 1.0.0）から抽出してMIT対象へ含める�
 
 | 資産 | MIT対象との関係 |
 |---|---|
-| engineering-video-skills | 原著部分はMITで両立する。referencesに含まれる第三者資料はMITの対象外で、同梱の可否はIssue E01-08で決める（未決）。同梱する場合は上流の `LICENSE`（追記を含む）を同梱する |
+| engineering-video-skills | 原著部分はMITで両立する。referencesに含まれる第三者資料はMITの対象外。E01-08（2026-12-09）で、全118 Skillをreferencesを含めて無改変で同梱し、上流の `LICENSE`（追記を含む）と通知文 `NOTICE.md` を同梱すると決定した（`docs/legal/skills-redistribution.md`、`packages/skills/`） |
 | Astryx（MIT）、Figtree（OFL-1.1） | 生成アプリの依存として利用できる。同梱する場合はAstryxのLICENSEと配色の第三者表示、FigtreeのOFLを保持 |
 | npm・PyPIの依存（Drizzle、Better Auth、Hono、tRPC、Zod、React、StyleX、FastAPI等） | 未決。生成アプリの依存として参照するが、原文の照合（Issue E38-01）までは同梱・再配布を保留する。メタデータ上はいずれも許容的ライセンス |
 | ELK.js（EPL-2.0 OR GPL-3.0-or-later） | 採用しない（`@dagrejs/dagre`、MITに変更） |

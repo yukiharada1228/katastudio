@@ -9,11 +9,11 @@
 // Output is deterministic (sorted, no timestamps). On any failure the previous output is left untouched.
 import { execFileSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-export interface UpstreamPin { repository: string; commit: string }
+export interface UpstreamPin { repository: string; commit: string; skillsTree?: string; licenseBlob?: string }
 export interface ManifestFile { path: string; sha256: string; bytes: number }
 export interface ManifestSkill { skillId: string; path: string; draft: boolean; files: ManifestFile[] }
 export interface Manifest {
@@ -56,18 +56,22 @@ export function checkEntry(e: Entry): void {
   if (e.type !== 'blob') throw new Error(`${e.path}: not a file (${e.type})`);
   if (e.mode === '120000') throw new Error(`${e.path}: symlinks are not allowed`);
   if (e.mode !== '100644') throw new Error(`${e.path}: unexpected file mode ${e.mode} (executables and links are not allowed)`);
+  if (/\.(mp4|webm|mov|mkv|json3|vtt|srt)$/i.test(e.path)) throw new Error(`${e.path}: video and caption files are not distributed`);
   const parts = e.path.split('/');
   if (e.path.startsWith('/') || e.path.includes('\\') || parts.some((p) => p === '' || p === '.' || p === '..') || [...e.path].some((c) => c.charCodeAt(0) < 0x20))
     throw new Error(`${JSON.stringify(e.path)}: unsafe path`);
 }
 
 /** Fetches the pinned commit and returns the distributable files (LICENSE and skills/**) with their content. */
-export function fetchUpstream(source: string, commit: string): Map<string, Buffer> {
+export function fetchUpstream(source: string, commit: string, allowLocal = false): Map<string, Buffer> {
   if (!SHA_RE.test(commit)) throw new Error(`commit must be a full 40-character SHA: ${commit}`);
+  if (source.startsWith('-')) throw new Error(`invalid source: ${source}`);
+  // only https is allowed for real runs; tests pass a local repository with allowLocal
+  const protocols = allowLocal ? ['-c', 'protocol.allow=never', '-c', 'protocol.file.allow=always'] : ['-c', 'protocol.allow=never', '-c', 'protocol.https.allow=always'];
   const work = mkdtempSync(join(tmpdir(), 'kata-skills-'));
   try {
     git(work, ['init', '-q']);
-    git(work, ['fetch', '-q', '--depth', '1', '--no-tags', source, commit]);
+    git(work, [...protocols, 'fetch', '-q', '--depth', '1', '--no-tags', '--end-of-options', source, commit]);
     const fetched = git(work, ['rev-parse', 'FETCH_HEAD^{commit}']).toString().trim();
     if (fetched !== commit) throw new Error(`fetched ${fetched}, expected ${commit}`);
     const out = new Map<string, Buffer>();
@@ -113,6 +117,7 @@ export function buildManifest(repository: string, commit: string, files: Map<str
       if (!files.has(resolved)) throw new Error(`skills/${id}/SKILL.md: link target ${target} is not in the distribution`);
     }
     const paths = (bySkill.get(id) ?? []).sort();
+    if (!paths.some((p) => p.startsWith(`skills/${id}/references/`) && p.endsWith('.md'))) throw new Error(`skills/${id}: references/*.md is missing`);
     skills.push({
       skillId: id,
       path: `upstream/skills/${id}`,
@@ -159,7 +164,7 @@ export function diffManifests(prev: Manifest | null, next: Manifest): SyncResult
 /** Writes packages/skills/{upstream/,manifest.json}. Everything is written to a staging directory first and swapped in. */
 export function syncUpstream(opts: { repository: string; commit: string; source?: string; skillsDir: string }): SyncResult {
   if (!REPO_RE.test(opts.repository)) throw new Error(`invalid repository: ${opts.repository}`);
-  const files = fetchUpstream(opts.source ?? `https://github.com/${opts.repository}`, opts.commit);
+  const files = fetchUpstream(opts.source ?? `https://github.com/${opts.repository}`, opts.commit, opts.source !== undefined);
   const manifest = buildManifest(opts.repository, opts.commit, files);
   const manifestPath = join(opts.skillsDir, 'manifest.json');
   const diff = diffManifests(readManifest(manifestPath), manifest);
@@ -182,7 +187,12 @@ export function syncUpstream(opts: { repository: string; commit: string; source?
   } catch (e) {
     rmSync(staging, { recursive: true, force: true });
     rmSync(`${manifestPath}.tmp-${tag}`, { force: true });
-    if (existsSync(old) && !existsSync(target)) renameSync(old, target);
+    if (existsSync(old)) {
+      // the new upstream/ may already be in place with the old manifest: put the previous tree back
+      if (existsSync(target) && readManifest(manifestPath)?.upstream.commit !== opts.commit) rmSync(target, { recursive: true, force: true });
+      if (!existsSync(target)) renameSync(old, target);
+      else rmSync(old, { recursive: true, force: true });
+    }
     throw e;
   }
   rmSync(old, { recursive: true, force: true });
@@ -190,21 +200,51 @@ export function syncUpstream(opts: { repository: string; commit: string; source?
 }
 
 /** Verifies that the committed files match the manifest and the manifest matches the pin (no network). */
+/** git object id of a directory tree, computed offline (same as `git rev-parse <commit>:<dir>` upstream). */
+export function treeId(dir: string): string {
+  const gitDir = mkdtempSync(join(tmpdir(), 'kata-tree-'));
+  try {
+    execFileSync('git', ['init', '-q', '--bare', gitDir]);
+    const walk = (d: string): string => {
+      const lines: string[] = [];
+      for (const ent of readdirSync(d, { withFileTypes: true })) {
+        const p = join(d, ent.name);
+        if (ent.isSymbolicLink()) throw new Error(`${p}: symlink`);
+        if (ent.isDirectory()) lines.push(`040000 tree ${walk(p)}\t${ent.name}`);
+        else lines.push(`100644 blob ${execFileSync('git', ['--git-dir', gitDir, 'hash-object', '-w', '--', p], { encoding: 'utf8' }).trim()}\t${ent.name}`);
+      }
+      return execFileSync('git', ['--git-dir', gitDir, 'mktree'], { input: lines.join('\n') + '\n', encoding: 'utf8' }).trim();
+    };
+    return walk(dir);
+  } finally {
+    rmSync(gitDir, { recursive: true, force: true });
+  }
+}
+
+/** Verifies the committed copy against the pin (git object IDs of skills/ and LICENSE) and the manifest. No network. */
 export function checkCommitted(skillsDir: string, pin: UpstreamPin): string[] {
   const errors: string[] = [];
   const m = readManifest(join(skillsDir, 'manifest.json'));
   if (!m) return ['packages/skills/manifest.json is missing'];
   if (m.upstream.repository !== pin.repository || m.upstream.commit !== pin.commit) errors.push(`manifest is for ${m.upstream.repository}@${m.upstream.commit}, pinned ${pin.repository}@${pin.commit}`);
+  const up = join(skillsDir, 'upstream');
+  if (pin.skillsTree) {
+    const got = existsSync(join(up, 'skills')) ? treeId(join(up, 'skills')) : 'missing';
+    if (got !== pin.skillsTree) errors.push(`upstream/skills does not match the pinned upstream tree (${got} != ${pin.skillsTree}): files were added, removed or edited`);
+  }
+  if (pin.licenseBlob) {
+    const got = existsSync(join(up, 'LICENSE')) ? execFileSync('git', ['hash-object', '--', join(up, 'LICENSE')], { encoding: 'utf8' }).trim() : 'missing';
+    if (got !== pin.licenseBlob) errors.push('upstream/LICENSE differs from the pinned upstream LICENSE');
+  }
   for (const f of [m.upstream.licenseFile, m.upstream.notice, ...m.skills.flatMap((s) => s.files)]) {
     const p = join(skillsDir, f.path);
     if (!existsSync(p)) errors.push(`${f.path}: missing`);
     else if (sha256(readFileSync(p)) !== f.sha256) errors.push(`${f.path}: sha256 differs from the manifest`);
   }
-  if (sha256(noticeText(pin.repository, pin.commit)) !== m.upstream.notice.sha256) errors.push('NOTICE.md text differs from docs/legal/skills-redistribution.md §4');
+  if (sha256(noticeText(pin.repository, pin.commit)) !== m.upstream.notice.sha256) errors.push('NOTICE.md differs from the notice template');
   const listed = new Set([m.upstream.licenseFile.path, m.upstream.notice.path, ...m.skills.flatMap((s) => s.files.map((f) => f.path))]);
-  const onDisk = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '--', join(skillsDir, 'upstream')], { encoding: 'utf8' })
-    .split('\n').filter(Boolean).map((p) => p.slice(p.indexOf('upstream/')));
-  for (const p of onDisk) if (!listed.has(p)) errors.push(`${p}: not in the manifest (upstream files must not be added or edited by hand)`);
+  const walk = (d: string, rel: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name), `${rel}/${e.name}`) : [`${rel}/${e.name}`]));
+  if (existsSync(up)) for (const p of walk(up, 'upstream')) if (!listed.has(p)) errors.push(`${p}: not in the manifest (upstream files must not be added or edited by hand)`);
   return errors;
 }
 
