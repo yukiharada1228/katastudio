@@ -128,6 +128,7 @@ for k, x in i.items():
 
 DEF = {k for k, x in i.items() if x['status'] == 'deferred'}
 for k, x in r.items():
+    check(x['acceptance'], 'requirement without acceptance', k)
     check(x.get('scope') in ('active', 'deferred'), 'requirement scope must be active or deferred', k)
     if x.get('scope') == 'deferred':
         check(x.get('deferred_reason'), 'deferred requirement needs a reason', k)
@@ -140,6 +141,9 @@ for k, x in r.items():
 for k, x in e.items():
     check(set(x['issue_ids']) == {a for a, y in i.items() if y['epic'] == k}, 'epic reverse', k)
     check(x['issue_ids'], 'epic without sub-issue', k)
+    sts = {i[a]['status'] for a in x['issue_ids'] if a in i}
+    want_st = 'done' if sts == {'done'} else ('deferred' if sts <= {'done', 'deferred'} else 'open')
+    check(x.get('status') == want_st, 'epic status must follow its sub-issues', k, x.get('status'), want_st)
     check(len(x['issue_ids']) <= 100, 'epic exceeds GitHub limit of 100 sub-issues', k)
     for f in ('background', 'scope', 'out_of_scope', 'relations', 'completion', 'design_refs'):
         check(x.get(f), f'epic section empty: {f}', k)
@@ -214,7 +218,7 @@ for k in post_gate_p0:
     check(GATE in anc[k], 'post-gate P0 issue must follow the release gate', k)
 for k, x in r.items():
     if x['priority'] == 'P0' and x.get('scope') != 'deferred':
-        check(set(x['issue_ids']) & pre, 'P0 requirement not connected to the release gate', k)
+        check((set(x['issue_ids']) - DEF) & pre, 'P0 requirement not connected to the release gate', k)
 check(all(i[k]['priority'] == 'P0' for k in pre), 'P1/P2 issue blocks the external release gate', sorted(k for k in pre if i[k]['priority'] != 'P0'))
 for g in gates:
     for k in g.get('required_issues', []):

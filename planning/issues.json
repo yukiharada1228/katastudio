@@ -954,7 +954,7 @@
    "LEG-01-AT",
    "OPS-04-AT"
   ],
-  "deferred_reason": "運営者がサービスを提供しないため、利用規約・プライバシーポリシー・保持期間告知は不要（配布物のライセンスが条件となる）",
+  "deferred_reason": "運営者がサービスを提供せず個人情報を受け取らないため、利用規約・プライバシーポリシー・保持期間告知は不要（配布物のライセンスが条件となる）。利用者への告知（AIの開示、利用者の責任、入力の扱い）はE42-02で扱う",
   "status": "deferred",
   "evidence_required": [
    "commit SHA",
@@ -2797,7 +2797,7 @@
    "不成立の場合は結論を記録し、代替案ADRを起票して後続Issueをblockedのまま維持する"
   ],
   "pre_start_decisions": [
-   "Spike用課金リソースの承認（E02-01と同じ環境を使用）"
+   "完了時に人間が推奨設定の内容を確認して承認する"
   ],
   "design_refs": [
    "§8, §29.1"
@@ -3617,7 +3617,7 @@
   ],
   "test_plan": {
    "normal": [
-    "設計書§8の脅威が全て脅威モデルに含まれることを照合する"
+    "設計書§8の脅威が「ローカル版に残る」「対象外」のいずれかに分類されていることを照合する"
    ],
    "edge": [
     "対策が複数Issueにまたがる脅威の責任分担が記載されている"
@@ -3644,13 +3644,14 @@
     "id": "E40-08-AT02",
     "given": "対応表の各Issue ID",
     "when": "planning/issues.json と照合する",
-    "then": "全IDが実在する",
+    "then": "全IDが実在し、対象外（deferred）のIssueを対策として挙げていない",
     "status": "not_run"
    }
   ],
   "scope": [
-   "信頼境界図とデータフロー、資産（Claude資格情報、Google session、管理DB、R2 snapshot、利用者ソース）の一覧",
-   "追加脅威: 供給網（Sandboxイメージ・公式registry・依存混同）、OAuthログインCSRF・session fixation、WS hijacking、サブドメインtakeover、利用者アプリによるフィッシング・マイニング・スパム送信等のabuse、課金DoS、運営者内部不正、ログ経由漏洩、復元時の権限再検証",
+   "信頼境界図とデータフロー、資産（Claudeの資格情報〔Studioは読まない〕、利用者のソース・ローカルDB・backup、Studioの起動トークン、PC上のシェル権限）の一覧",
+   "主な脅威: 他サイトからlocalhostへの攻撃（CSRF、DNS rebinding、WebSocket hijacking）、Previewの生成アプリからStudioへの越境、Claude Codeが生成・実行するコード、依存のinstall script、配布パッケージ・公式モジュール・Skillsの改竄（供給網）、ログ・backupへの秘密の混入、検証済み表示の偽装、端末出力の制御シーケンス",
+   "設計書§8の脅威のうち、ホスト提供専用で対象外になったもの（マルチテナントの越境、課金DoS、運営者の内部不正、Sandboxからの逃避等）の一覧と、対象外とする根拠",
    "各脅威に対する対策Issue・検証Issueの対応表（未対策は明示）"
   ],
   "out_of_scope": [
@@ -3680,8 +3681,8 @@
    "§4, §8, §29.1, §29.4"
   ],
   "research_notes": [],
-  "title": "脅威モデル（STRIDE）と信頼境界図の作成",
-  "summary": "設計書§8の脅威一覧を、管理プレーン・Agent・Execution・Verification・ブラウザ（Studio/Preview/IDE）・永続化の信頼境界ごとにSTRIDEで整理し、設計書に不足している脅威を追加した脅威モデルを作成する。",
+  "title": "脅威モデル（STRIDE）と信頼境界図の作成（ローカル実行版）",
+  "summary": "ローカル実行版（ADR-050）のKataStudioについて、信頼境界（ブラウザ上のStudio画面、Studioのローカルサーバ、Previewで動く生成アプリ、利用者が起動するClaude Code、kata CLI・Analyzer、配布パッケージ）ごとにSTRIDEで脅威を整理し、設計書§8のうちローカル版に残る脅威と追加の脅威をまとめる（2026-12-09に本文を改訂）。",
   "adr_related": [
    "ADR-033",
    "ADR-036"
@@ -3689,7 +3690,7 @@
   "decides_adrs": [],
   "acceptance": [
    "各境界に脅威・対策Issue・検証Issueが対応付けられ、未対策の脅威が明示されている",
-   "全IDが実在する"
+   "全IDが実在し、対象外（deferred）のIssueを対策として挙げていない"
   ],
   "acceptance_requirement_ids": [
    "SEC-01",
@@ -3699,7 +3700,7 @@
    "SEC-01-AT",
    "SEC-04-AT"
   ],
-  "local_adaptation": "脅威モデルはローカル実行版を対象とする（運営者のSandbox・マルチテナントは対象外）。主な脅威: 他サイトからlocalhostのStudioへの攻撃（CSRF・DNS rebinding・WebSocket）、Previewのアプリから Studio への越境、Claude Codeが生成したコードの実行、配布物の改竄",
+  "local_adaptation": "本文をローカル実行版として改訂済み（2026-12-09）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -4091,9 +4092,8 @@
    "E26-07",
    "E11-03",
    "E42-03",
-   "E04-03",
-   "E06-02",
    "E06-03",
+   "E06-02",
    "E06-05",
    "E34-00"
   ],
@@ -4239,10 +4239,10 @@
   ],
   "depends_on": [
    "E18-05",
+   "E29-06",
    "E08-02",
    "E21-03",
    "E21-02",
-   "E29-06",
    "E41-02",
    "E44-04",
    "E38-05",
@@ -4258,10 +4258,10 @@
   ],
   "test_plan": {
    "normal": [
-    "内部E2Eが運営者アカウントで完走する"
+    "統合E2Eが所有者のPCで完走する"
    ],
    "edge": [
-    "実Claude認証を使う手順と固定fixtureの手順が区別されている"
+    "実Claude認証を使う手順（所有者が手で操作）と固定fixtureの手順が区別されている"
    ],
    "failure": [
     "未CloseのR2 P0 Issueがある場合に判定を行わない"
@@ -4276,27 +4276,27 @@
   "acceptance_tests": [
    {
     "id": "E44-05-AT01",
-    "given": "R2の全P0 Sub-issueがCloseされている",
-    "when": "内部E2Eを実行し判定資料を作成する",
+    "given": "R2の全P0 Sub-issue（対象外を除く）がCloseされている",
+    "when": "統合E2Eを実行し判定資料を作成する",
     "then": "各ステップの結果・証跡・未達事項・承認者・日付が記録されている",
     "status": "not_run"
    },
    {
     "id": "E44-05-AT02",
-    "given": "実行境界の負例に1件でも成功（＝防御失敗）がある",
+    "given": "localhostの負例に1件でも成功（＝防御失敗）がある",
     "when": "判定を行う",
     "then": "不合格とし該当Issueを再オープンする",
     "status": "not_run"
    }
   ],
   "scope": [
-   "内部E2E（テストPrincipalでの新規作成（E30-06）→起動→運営者本人のClaudeログイン→コード変更→プレビュー→図更新→IDE編集→保存→停止→復元→export）の結果",
+   "統合E2E（新規作成→初期化→Studioの端末で所有者がClaude Codeを起動→コード変更→プレビュー→図更新→エディタで編集→チェックポイント→backup→復元）の結果",
    "中間セキュリティレビュー（E23-04）の結果",
-   "独立検証・実行境界・egressの負例結果",
+   "localhostの負例（E19-01）と検証済み表示の偽装の負例（E36-03）の結果",
    "未達・既知の制約の一覧"
   ],
   "out_of_scope": [
-   "複数利用者での検証（R3）",
+   "他の利用者による試験（R3以降）",
    "同じEpicの他Sub-issueの成果物（E44-01, E44-03, E44-04, E44-06, E44-02, E44-07）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
@@ -4323,8 +4323,8 @@
    "§15, §29.6"
   ],
   "research_notes": [],
-  "title": "R2終了判定（内部アルファ）",
-  "summary": "R2の成果（Analyzer、5タブUI、PTY/IDE/Preview、実行境界、snapshot/復元、独立検証、自律CLI操作）について、運営者アカウントでの内部E2Eと負例の結果を集約し、人間がR3への移行を判定する。",
+  "title": "R2終了判定（ローカルアルファ）",
+  "summary": "R2の成果（Analyzer、5タブUI、端末・Preview、localhostの防御、ローカルbackupと復元、検証証跡、自律CLI操作）について、所有者のPCでの統合E2Eと負例の結果を集約し、人間がR3への移行を判定する（2026-12-09、ADR-050により本文を改訂）。",
   "adr_related": [],
   "decides_adrs": [],
   "acceptance": [
@@ -4337,7 +4337,7 @@
   "requirement_acceptance_refs": [
    "REL-01-AT"
   ],
-  "local_adaptation": "R2の判定は運営者アカウントの内部E2Eではなく、所有者のPCでのローカルアルファとする",
+  "local_adaptation": "本文をローカル実行版として改訂済み（2026-12-09）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -4393,6 +4393,7 @@
    "REL-01"
   ],
   "depends_on": [
+   "E02-07",
    "E38-07",
    "E12-05",
    "E39-08",
@@ -4413,7 +4414,7 @@
     "受入試験結果の各証跡リンクが有効である"
    ],
    "edge": [
-    "モックによる負荷結果が実測と区別して記録されている"
+    "所有者の実利用の記録と、形成的試験の記録が区別されている"
    ],
    "failure": [
     "未CloseのR3 P0 Issueがある場合に判定を行わない"
@@ -4428,26 +4429,27 @@
   "acceptance_tests": [
    {
     "id": "E44-06-AT01",
-    "given": "R3の全P0 Sub-issueがCloseされている",
+    "given": "R3の全P0 Sub-issue（対象外を除く）がCloseされている",
     "when": "判定資料を作成する",
-    "then": "受入結果・到達段階・提供上限・承認者・日付が記録されている",
+    "then": "受入結果・実利用の記録・承認者・日付が記録されている",
     "status": "not_run"
    },
    {
     "id": "E44-06-AT02",
-    "given": "30人段階が未達である",
+    "given": "ブラウザ境界の負例に1件でも防御失敗がある",
     "when": "判定を行う",
-    "then": "到達済み段階が提供上限として記録されている",
+    "then": "不合格とし該当Issueを再オープンする",
     "status": "not_run"
    }
   ],
   "scope": [
-   "AUTH-01〜04、INIT-01〜04、TENANT-01〜03、OPS-01〜04の受入試験結果",
-   "段階負荷（1→3→10→30）の到達段階と、未達段階がある場合の提供上限",
-   "実ユーザー試験とモック負荷の区別"
+   "INIT-01〜04、UX-06の受入試験結果",
+   "ブラウザ境界の負例E2E（E19-04）の結果",
+   "形成的ユーザー試験（E42-05、参加者は各自のPC）の結果",
+   "所有者の実利用で見つかった問題と対応"
   ],
   "out_of_scope": [
-   "外部提供の判定（E44-02）",
+   "公開判定（E44-02）",
    "同じEpicの他Sub-issueの成果物（E44-01, E44-03, E44-04, E44-05, E44-02, E44-07）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
@@ -4475,12 +4477,12 @@
   ],
   "research_notes": [],
   "title": "R3終了判定（ローカルベータ）",
-  "summary": "R3の成果（Google認証、全経路認可、三認証分離、初期化、quota、削除・retention、別端末復元、段階負荷）について、テストアカウントでの受入結果と到達した同時利用段階を集約し、人間がR4統合検証への移行を判定する。",
+  "summary": "R3の成果（初期化の冪等性、初回体験、導入・権限・復旧の案内、Skills更新、Astryx・i18n、ブラウザ境界の負例E2E）の受入結果を、所有者が実際の開発に使った結果とあわせて集約し、人間がR4への移行を判定する（2026-12-09、ADR-050により本文を改訂。マルチテナント・負荷・quotaは対象外）。",
   "adr_related": [],
   "decides_adrs": [],
   "acceptance": [
-   "受入結果・到達段階・提供上限・承認者・日付が記録されている",
-   "到達済み段階が提供上限として記録されている"
+   "受入結果・実利用の記録・承認者・日付が記録されている",
+   "不合格とし該当Issueを再オープンする"
   ],
   "acceptance_requirement_ids": [
    "REL-01"
@@ -4488,7 +4490,7 @@
   "requirement_acceptance_refs": [
    "REL-01-AT"
   ],
-  "local_adaptation": "マルチテナント内部検証ではなく、所有者が自分のPCで実際に開発に使うローカルベータの判定とする",
+  "local_adaptation": "本文をローカル実行版として改訂済み（2026-12-09）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -4624,7 +4626,7 @@
    "文書はGit履歴でrevert可能。誤りが判明した場合は訂正履歴を残し、参照しているIssue・ADRを更新する"
   ],
   "pre_start_decisions": [
-   "外部提供の可否と提供人数に関する人間の最終判断"
+   "パッケージ公開の可否に関する人間の最終判断"
   ],
   "design_refs": [
    "§13, §16, §29.6"
@@ -4981,6 +4983,7 @@
    "ST-01-AT",
    "ST-02-AT"
   ],
+  "local_adaptation": "対象外にしたE05-S01が担っていた確認のうち、生成アプリのauthモジュール（E33-01）に必要な範囲（Better AuthがWorkers・D1・Drizzleで動くこと、session）を含める",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -9046,6 +9049,7 @@
    "DS-04-AT",
    "DS-05-AT"
   ],
+  "local_adaptation": "IDE（code-server）に関する画面・契約は対象外",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -16344,9 +16348,9 @@
    "MOD-09"
   ],
   "depends_on": [
-   "E17-02",
    "E20-04",
    "E21-01",
+   "E17-02",
    "E34-01"
   ],
   "adr_refs": [
@@ -18218,9 +18222,8 @@
    "SEC-03"
   ],
   "depends_on": [
-   "E04-03",
-   "E06-02",
    "E06-03",
+   "E06-02",
    "E36-02",
    "E40-07"
   ],
@@ -19552,9 +19555,9 @@
   ],
   "depends_on": [
    "E22-04",
-   "E07-03",
    "E28-02",
    "E36-04",
+   "E07-03",
    "E39-05",
    "E19-00",
    "E37-03"
@@ -19670,6 +19673,7 @@
    "AG-08-AT",
    "DS-03-AT"
   ],
+  "local_adaptation": "隔離Sandboxではなく所有者のPCで、所有者本人がStudioの端末で起動した固定版Claude Codeに自然言語で指示する。Studioや試験スクリプトが、サブスクリプションで認証したClaude Codeを非対話で反復実行（`claude -p` のループ等）しない（台帳 U-2、L-1）。自動化が必要な試験はAPIキーで行う",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -21089,10 +21093,10 @@
    "SB-05"
   ],
   "depends_on": [
+   "E05-G05",
    "E19-02",
    "E21-04",
    "E17-02",
-   "E05-G05",
    "E08-02"
   ],
   "adr_refs": [
@@ -21593,8 +21597,8 @@
   ],
   "depends_on": [
    "E03-04",
-   "E44-03",
-   "E06-01"
+   "E06-01",
+   "E19-01"
   ],
   "adr_refs": [
    "ADR-002"
@@ -21842,7 +21846,7 @@
    "PR単位でrevertできること。ただし防御を外すrevertは同等の代替防御が有効であることを確認してから行う"
   ],
   "pre_start_decisions": [
-   "完了時に人間がmanaged settingsの内容を確認して承認する"
+   "完了時に人間がプロジェクト設定（.claude/settings.json）の推奨内容を確認して承認する"
   ],
   "design_refs": [
    "§8, §29.1"
@@ -21935,7 +21939,6 @@
    "SB-03"
   ],
   "depends_on": [
-   "E04-02",
    "E06-02"
   ],
   "adr_refs": [
@@ -22600,7 +22603,6 @@
    "QA-02"
   ],
   "depends_on": [
-   "E04-03",
    "E06-03",
    "E06-04"
   ],
@@ -22931,9 +22933,8 @@
   ],
   "depends_on": [
    "E27-03",
-   "E04-03",
-   "E06-02",
    "E06-03",
+   "E06-02",
    "E08-01"
   ],
   "adr_refs": [
@@ -23090,11 +23091,10 @@
    "DB-04"
   ],
   "depends_on": [
-   "E04-03",
-   "E06-02",
    "E06-03",
-   "E08-01",
-   "E33-04"
+   "E06-02",
+   "E33-04",
+   "E08-01"
   ],
   "adr_refs": [
    "ADR-037",
@@ -24332,6 +24332,7 @@
   "requirement_acceptance_refs": [
    "UX-05-AT"
   ],
+  "local_adaptation": "Sandboxの起動待ち・停止中は、ローカルの開発プロセス（devサーバ・解析・端末）の状態と読み替える",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -24571,7 +24572,6 @@
    "SB-05"
   ],
   "depends_on": [
-   "E04-03",
    "E06-02"
   ],
   "adr_refs": [
@@ -24766,9 +24766,9 @@
   ],
   "depends_on": [
    "E06-03",
+   "E18-04",
    "E19-02",
    "E19-03",
-   "E18-04",
    "E07-01",
    "E30-01",
    "E30-06"
@@ -24918,20 +24918,19 @@
  {
   "id": "E19-01",
   "epic": "E19",
-  "milestone": "R3",
+  "milestone": "R1",
   "priority": "P0",
   "type": "security",
   "areas": [
    "security",
-   "backend",
-   "frontend"
+   "backend"
   ],
   "risk": "critical",
   "execution": {
    "mode": "parallelizable",
    "human_required": true,
    "conflict_groups": [
-    "apps/control-api"
+    "packages/studio-server"
    ],
    "shared_files": [],
    "review_focus": [
@@ -24944,11 +24943,7 @@
    "SB-05"
   ],
   "depends_on": [
-   "E02-07",
-   "E21-04",
-   "E17-02",
-   "E05-G03",
-   "E19-00"
+   "E04-03"
   ],
   "adr_refs": [
    "ADR-036"
@@ -24956,13 +24951,13 @@
   "split_from": [],
   "test_plan": {
    "normal": [
-    "本人の全面接続が成功する"
+    "正しいトークンを持つStudio画面からの全操作が成功する"
    ],
    "edge": [
-    "複数タブ・複数端末からの同時接続"
+    "localhost・127.0.0.1・::1 の表記の違い、複数タブ"
    ],
    "failure": [
-    "認可コンポーネント障害時にfail-closedとなる"
+    "検査コンポーネントの例外時にfail-closedとなる"
    ],
    "security": [
     "秘密の模擬値（canary）と個人情報が、成果物・ログ・コミット・Issue/PR本文に含まれないことを検査する"
@@ -24974,33 +24969,51 @@
   "acceptance_tests": [
    {
     "id": "E19-01-AT01",
-    "given": "ユーザーAの稼働中workspace",
-    "when": "ユーザーBのセッションでIDE・Preview・PTYへ接続する",
-    "then": "全て拒否される",
+    "given": "Studioのローカルサーバが起動している",
+    "when": "別ホスト名（DNS rebindingを想定）のHostヘッダでAPIを呼ぶ",
+    "then": "拒否される",
     "status": "not_run"
    },
    {
     "id": "E19-01-AT02",
-    "given": "有効な接続中のIDE",
-    "when": "所有者がログアウトする",
-    "then": "接続が切断され以後のリクエストが拒否される",
+    "given": "Studioのローカルサーバが起動している",
+    "when": "他のoriginのページからfetch・WebSocketでAPI・PTYへ接続する",
+    "then": "拒否される",
     "status": "not_run"
    },
    {
     "id": "E19-01-AT03",
-    "given": "チケット無しの直接URLアクセス",
-    "when": "IDE／Preview originへ行う",
+    "given": "トークンを持たないリクエスト",
+    "when": "API・PTY・WebSocketへ送る",
     "then": "拒否される",
+    "status": "not_run"
+   },
+   {
+    "id": "E19-01-AT04",
+    "given": "同じPCのLAN側アドレス",
+    "when": "Studioのポートへ接続する",
+    "then": "接続できない",
+    "status": "not_run"
+   },
+   {
+    "id": "E19-01-AT05",
+    "given": "Previewで開いたページ",
+    "when": "Studioのトークン・Cookie・APIの利用を試みる",
+    "then": "取得・利用できない",
     "status": "not_run"
    }
   ],
   "scope": [
-   "テストPrincipalの除去と実認可への置換",
-   "PTY・IDE・Preview・HMRの全接続でチケット→Cookieセッションを要求",
-   "失効時の切断",
-   "管理CookieをPreview／IDE originへ送らない構成の確認"
+   "127.0.0.1のみにbindする（0.0.0.0・LAN側アドレスへのbindを拒否。ポートを指定した場合も同じ）",
+   "起動ごとの秘密トークン（十分な長さの乱数）。ブラウザへは起動時に開くURL経由で渡し、ログ・履歴・Referer・Preview側へ漏らさない",
+   "Hostヘッダの検査（127.0.0.1:<port>／localhost:<port>／[::1]:<port> 以外を拒否。DNS rebinding対策）",
+   "Origin検査（Studio以外のoriginからのAPI・WebSocketを拒否。CSRF対策）。状態を変える操作は独自ヘッダ必須の非単純リクエストとする",
+   "PreviewをStudioと別のホスト名またはポートで開き、Studioのトークン・Cookie・APIがPreviewのページから使えないこと（Cookieはポートで分離されない点を前提に設計する）",
+   "全API・PTY・ファイル操作への一律適用（ミドルウェア）と、検査を迂回する経路が無いことの確認",
+   "Studioは外部へ送信しない（テレメトリ・クラッシュ報告を持たない）"
   ],
   "out_of_scope": [
+   "Previewで動く生成アプリ自体の安全性（E20-07、E40-08）",
    "同じEpicの他Sub-issueの成果物（E19-03, E19-02, E19-00, E19-04, E19-05）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
@@ -25009,17 +25022,15 @@
    "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
   ],
   "expected_files": [
-   "apps/control-api/src/gateway/"
+   "packages/studio-server/src/security/"
   ],
   "architecture_constraints": [
    "非root・UID・同一Sandbox内の別プロセスを隔離境界とみなさない。成立しない場合は外部提供No-Go（§29.1）",
-   "Domainは純粋、ApplicationはPort経由、具象結合はcomposition rootのみ（§6の許可表）",
-   "サーバ状態はTanStack Query＋tRPCに集約し、ブラウザからDB・サーバ秘密・具象Repositoryへ依存しない（§26.3）"
+   "Domainは純粋、ApplicationはPort経由、具象結合はcomposition rootのみ（§6の許可表）"
   ],
   "security_considerations": [
    "試験は自分の隔離環境でのみ実行し、実秘密の代わりに模擬秘密（canary値）を使用する",
-   "入力はZodで検証し、内部stacktraceと秘密をエラー応答に含めない。副作用のある操作をGETで実行しない",
-   "秘密をURL・Referer・localStorageに残さない。iframe・postMessageは設計書§29.4に従いorigin・source・schemaを検証する"
+   "入力はZodで検証し、内部stacktraceと秘密をエラー応答に含めない。副作用のある操作をGETで実行しない"
   ],
   "rollback": [
    "PR単位でrevertできること。ただし防御を外すrevertは同等の代替防御が有効であることを確認してから行う"
@@ -25032,13 +25043,15 @@
   ],
   "research_notes": [],
   "title": "ローカルサーバの防御（127.0.0.1限定・起動トークン・Host／Origin検査）",
-  "summary": "gateway中継（E19-02）に実認可（Googleセッション、owner、generation、接続チケット、IDE／Preview originのPartitioned Cookie）を統合し、別利用者・失効セッション・旧世代からのHTTP／WS接続が全面で拒否されるようにする。",
+  "summary": "Studioのローカルサーバ（API・端末〔PTY〕・Previewの案内）を、利用者のPC上の他のプロセスや、ブラウザで開いた他サイトから使われないよう防御する。端末を提供するIssue（E06-02、E19-02、E19-03）より前に完了させる（2026-12-09、ADR-050によりローカル実行版として本文を改訂）。",
   "adr_related": [],
   "decides_adrs": [],
   "acceptance": [
-   "全て拒否される",
-   "接続が切断され以後のリクエストが拒否される",
-   "拒否される"
+   "拒否される",
+   "拒否される",
+   "拒否される",
+   "接続できない",
+   "取得・利用できない"
   ],
   "acceptance_requirement_ids": [
    "SEC-04",
@@ -25048,7 +25061,7 @@
    "SEC-04-AT",
    "SB-05-AT"
   ],
-  "local_adaptation": "Studioのローカルサーバを127.0.0.1にのみbindし、起動ごとの秘密トークン、Hostヘッダ検査（DNS rebinding対策）、Origin検査（CSRF・WebSocket）を全API・PTYに適用する",
+  "local_adaptation": "本文をローカル実行版として改訂済み（2026-12-09）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -25075,7 +25088,6 @@
    "type:security",
    "area:security",
    "area:backend",
-   "area:frontend",
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
@@ -26035,9 +26047,8 @@
    "INIT-02"
   ],
   "depends_on": [
-   "E04-03",
-   "E06-02",
    "E05-G02",
+   "E06-02",
    "E30-01",
    "E30-06"
   ],
@@ -26192,8 +26203,8 @@
    "INIT-04"
   ],
   "depends_on": [
-   "E30-02",
-   "E19-01"
+   "E17-02",
+   "E30-02"
   ],
   "adr_refs": [
    "ADR-021"
@@ -26663,8 +26674,8 @@
    "AUTH-03"
   ],
   "depends_on": [
-   "E05-G04",
    "E19-04",
+   "E05-G04",
    "E30-05"
   ],
   "adr_refs": [
@@ -30287,6 +30298,7 @@
    "AN-07-AT",
    "AN-09-AT"
   ],
+  "local_adaptation": "Sandbox内ではなく、利用者のPC上でStudioのローカルサーバが解析を実行する",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -30347,7 +30359,6 @@
   "depends_on": [
    "E15-01",
    "E14-02",
-   "E04-03",
    "E17-01"
   ],
   "adr_refs": [
@@ -31103,10 +31114,10 @@
    "AN-06"
   ],
   "depends_on": [
-   "E17-02",
    "E20-02",
    "E20-03",
    "E20-04",
+   "E17-02",
    "E19-00"
   ],
   "adr_refs": [
@@ -31202,6 +31213,7 @@
   "requirement_acceptance_refs": [
    "AN-06-AT"
   ],
+  "local_adaptation": "code-serverではなく、利用者のエディタで該当ファイル・行を開く（エディタのURLスキームまたは設定した起動コマンド）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -31704,8 +31716,8 @@
    "OPS-02"
   ],
   "depends_on": [
-   "E21-04",
-   "E21-01"
+   "E21-01",
+   "E21-04"
   ],
   "adr_refs": [],
   "split_from": [
@@ -32017,8 +32029,8 @@
    "DB-14"
   ],
   "depends_on": [
-   "E37-05",
-   "E30-04"
+   "E30-04",
+   "E37-05"
   ],
   "adr_refs": [
    "ADR-044"
@@ -32135,7 +32147,7 @@
    "UX-04-AT",
    "DB-14-AT"
   ],
-  "local_adaptation": "Googleログインの案内は不要。Claude Codeの導入とログインは公式の手順を案内し、Studioは資格情報を扱わない",
+  "local_adaptation": "Googleログインの案内は不要。Claude Codeの導入とログインは公式の手順を案内し、Studioは資格情報を扱わない。導入時の説明に、AIと対話していること（台帳 G-4）、エージェントの操作の責任は利用者にあること（G-1）、Claude Codeへの入力の扱いはAnthropicの規約によること（G-3）、Studioは外部へ送信しないことを含める（E01-06を対象外にしたため、これらの告知はここで扱う）",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -34673,6 +34685,7 @@
    "SEC-04-AT",
    "AN-07-AT"
   ],
+  "local_adaptation": "「Sandbox由来データ」は、利用者のプロジェクト（Claude Codeが生成したコードを含む）由来のデータと読み替える。Studio画面での描画防御（CSP・エスケープ）はローカル版でも必要",
   "status": "planned",
   "evidence_required": [
    "commit SHA",
@@ -35051,7 +35064,6 @@
    "SB-02"
   ],
   "depends_on": [
-   "E04-03",
    "E06-04",
    "E30-01"
   ],
@@ -35201,9 +35213,8 @@
    "QA-01"
   ],
   "depends_on": [
-   "E04-03",
-   "E06-02",
    "E32-11",
+   "E06-02",
    "E06-04"
   ],
   "adr_refs": [],
@@ -36323,8 +36334,9 @@
    "DB-14"
   ],
   "depends_on": [
-   "E01-06",
    "E19-04",
+   "E21-04",
+   "E01-06",
    "E30-05",
    "E42-02",
    "E31-01"

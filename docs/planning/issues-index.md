@@ -65,7 +65,7 @@
 | E05-G01 (#161) | R3 | P0 | feature | high | para+human | deferred | 実Google OAuthとBetter Auth設定（ログイン・再ログイン・ログアウト） | E04-03 |
 | E05-G02 (#173) | R3 | P0 | feature | medium | para | deferred | 認証schema（Drizzle）とプロジェクト所有権・owner scope | E26-08, E05-G01 |
 | E05-G05 (#187) | R3 | P0 | security | high | para+human | deferred | 接続チケット（短命・一回使用）とgateway側Partitioned Cookieセッション | E05-G02 |
-| E05-G03 (#202) | R3 | P0 | security | high | para+human | deferred | 全アクセス経路のサーバ側認可とsession失効時の切断 | E19-02, E21-04, E17-02, E05-G05, E08-02 |
+| E05-G03 (#202) | R3 | P0 | security | high | para+human | deferred | 全アクセス経路のサーバ側認可とsession失効時の切断 | E05-G05, E19-02, E21-04, E17-02, E08-02 |
 | E05-G04 (#214) | R3 | P0 | security | high | para+human | deferred | 三認証（KataStudio・Claude Code・生成アプリ）の分離検証 | E05-G03 |
 | E05-G06 (#244) | R3 | P0 | documentation | high | para+human | deferred | Google OAuth本番準備（同意画面の公開・ブランド確認・教育機関アカウントの扱い） | E01-06 |
 
@@ -76,9 +76,9 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E06-01 (#146) | R1 | P0 | feature | high | excl+human | deferred | 固定Sandboxイメージ（ツール版固定・公式Claude Code署名検証・code-server・digest・SBOM） | E03-04, E19-05 |
-| E06-02 (#153) | R1 | P0 | feature | high | para | blocked | ローカルのプロセス管理（devサーバ・ポート台帳・readiness・端末セッション） | E03-04, E44-03, E06-01 |
+| E06-02 (#153) | R1 | P0 | feature | high | para | blocked | ローカルのプロセス管理（devサーバ・ポート台帳・readiness・端末セッション） | E03-04, E06-01, E19-01 |
 | E06-03 (#154) | R1 | P0 | security | critical | para+human | blocked | Claude Codeのプロジェクト設定ベースライン（認証方式を制限しない） | E03-04, E44-03, E06-01 |
-| E06-04 (#163) | R2 | P0 | feature | high | para | deferred | ライフサイクル制御（起動・停止・再開・削除・idle判定・停止時保存フック） | E04-02, E06-02 |
+| E06-04 (#163) | R2 | P0 | feature | high | para | deferred | ライフサイクル制御（起動・停止・再開・削除・idle判定・停止時保存フック） | E06-02 |
 | E06-05 (#164) | R1 | P0 | test | high | para | deferred | 起動・再開時間の実測と依存キャッシュ方式 | E06-02 |
 
 ## E07 (#7) Sandboxセキュリティ（実行境界・egress・資源制限）
@@ -98,9 +98,9 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E08-01 (#176) | R2 | P0 | feature | high | para | deferred | private snapshot（allowlist・hash・symlink拒否・multipart・検証後確定） | E04-03, E06-03, E06-04 |
+| E08-01 (#176) | R2 | P0 | feature | high | para | deferred | private snapshot（allowlist・hash・symlink拒否・multipart・検証後確定） | E06-03, E06-04 |
 | E08-02 (#189) | R2 | P0 | feature | medium | para | deferred | ソースexport（認可付きダウンロード・展開制限）とsource-only復元 | E08-01 |
-| E08-03 (#190) | R2 | P0 | feature | medium | para | blocked | Gitチェックポイントと変更前ソースの復元 | E27-03, E04-03, E06-02, E06-03, E08-01 |
+| E08-03 (#190) | R2 | P0 | feature | medium | para | blocked | Gitチェックポイントと変更前ソースの復元 | E27-03, E06-03, E06-02, E08-01 |
 | E08-04 (#73) | R0 | P0 | spike | high | para+human | deferred | snapshot保存・復元方式Spike（アーカイブ方式・multipart・書込停止・プラットフォーム起因停止） | E02-01 |
 
 ## E09 (#9) VideoQ汎用基盤の抽出
@@ -192,7 +192,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E17-01 (#165) | R2 | P0 | feature | medium | para | blocked | Analyzer orchestration（watch・debounce・revision競合・上限・読み取り専用実行） | E13-02, E06-02 |
-| E17-02 (#179) | R2 | P0 | feature | medium | para | blocked | graph.get APIと解析状態（編集中・部分・古い・検証済み）の配信 | E15-01, E14-02, E04-03, E17-01 |
+| E17-02 (#179) | R2 | P0 | feature | medium | para | blocked | graph.get APIと解析状態（編集中・部分・古い・検証済み）の配信 | E15-01, E14-02, E17-01 |
 
 ## E18 (#18) Studio UIシェル・ホーム・split・5タブ・状態表示
 
@@ -213,9 +213,9 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E19-03 (#167) | R2 | P0 | feature | high | para | blocked | xterm.js端末クライアント（安全設定・フロー制御・再接続・IME） | E18-02, E06-02 |
-| E19-02 (#166) | R2 | P0 | feature | high | para | blocked | PTY・Previewのローカル接続（固定サービス種別・Origin検査） | E04-03, E06-02 |
-| E19-00 (#231) | R2 | P0 | feature | high | para | blocked | PTY・Previewの開発画面への統合 | E06-03, E19-02, E19-03, E18-04, E07-01, E30-01, E30-06 |
-| E19-01 (#240) | R3 | P0 | security | critical | para+human | blocked | ローカルサーバの防御（127.0.0.1限定・起動トークン・Host／Origin検査） | E02-07, E21-04, E17-02, E05-G03, E19-00 |
+| E19-02 (#166) | R2 | P0 | feature | high | para | blocked | PTY・Previewのローカル接続（固定サービス種別・Origin検査） | E06-02 |
+| E19-00 (#231) | R2 | P0 | feature | high | para | blocked | PTY・Previewの開発画面への統合 | E06-03, E18-04, E19-02, E19-03, E07-01, E30-01, E30-06 |
+| E19-01 (#240) | R1 | P0 | security | critical | para+human | blocked | ローカルサーバの防御（127.0.0.1限定・起動トークン・Host／Origin検査） | E04-03 |
 | E19-04 (#245) | R3 | P0 | test | high | para | blocked | ブラウザ境界の負例E2E（他サイト・DNS rebinding・Preview越境） | E19-01 |
 | E19-05 (#132) | R1 | P0 | security | high | para+human | deferred | 内部検証環境の到達制限（運営者のみ到達可能・テストPrincipalの環境限定） | E03-03 |
 
@@ -229,7 +229,7 @@
 | E20-02 (#183) | R2 | P0 | feature | medium | para | blocked | データタブ（ER図・列詳細・開発DBレコード閲覧） | E20-01, E18-04 |
 | E20-03 (#184) | R2 | P0 | feature | medium | para | blocked | ビジネスタブ（業務型・操作・エラー・状態契約） | E20-01, E18-04 |
 | E20-04 (#185) | R2 | P0 | feature | medium | para | blocked | 設計タブ（レイヤー別全体図・モジュールグラフ・ファイルグラフ） | E20-01, E18-04 |
-| E20-05 (#241) | R2 | P0 | feature | medium | para | blocked | ノードから根拠コードへの移動（ファイル・行・解析revision） | E17-02, E20-02, E20-03, E20-04, E19-00 |
+| E20-05 (#241) | R2 | P0 | feature | medium | para | blocked | ノードから根拠コードへの移動（ファイル・行・解析revision） | E20-02, E20-03, E20-04, E17-02, E19-00 |
 | E20-06 (#247) | R2 | P0 | feature | medium | para | blocked | 段階的開示（平易な日本語の初期表示から型・ファイルの詳細へ） | E42-03, E20-05 |
 | E20-07 (#198) | R2 | P0 | security | high | para+human | blocked | Studio originでのSandbox由来データ描画の防御（CSP・エスケープ・負例） | E40-03, E20-01, E21-01 |
 
@@ -241,8 +241,8 @@
 |---|---|---|---|---|---|---|---|---|
 | E21-01 (#186) | R2 | P0 | feature | medium | para | blocked | 品質パネルUI（検査結果と対象revisionの表示） | E18-04 |
 | E21-02 (#203) | R2 | P0 | feature | medium | para | blocked | 履歴パネル（Gitチェックポイント一覧・復元操作） | E21-01, E08-03 |
-| E21-03 (#199) | R2 | P0 | feature | medium | para | blocked | ログ・プロセス状態パネルと秘密のredaction | E21-04, E21-01 |
-| E21-04 (#177) | R2 | P0 | feature | medium | para | blocked | checks.list／run API（ローカルでの kata check 実行job） | E04-03, E06-02, E32-11, E06-04 |
+| E21-03 (#199) | R2 | P0 | feature | medium | para | blocked | ログ・プロセス状態パネルと秘密のredaction | E21-01, E21-04 |
+| E21-04 (#177) | R2 | P0 | feature | medium | para | blocked | checks.list／run API（ローカルでの kata check 実行job） | E32-11, E06-02, E06-04 |
 
 ## E22 (#22) 運用管理（kill switch・quota・メトリクス・runbook）
 
@@ -340,11 +340,11 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E30-01 (#220) | R2 | P0 | feature | medium | para | blocked | versioned starter manifest（template版・hash・全Skills・lock・初期schema） | E34-00 |
-| E30-02 (#232) | R3 | P0 | feature | high | para | blocked | ローカルの初期化状態機械と冪等な準備 | E04-03, E06-02, E05-G02, E30-01, E30-06 |
-| E30-03 (#246) | R3 | P0 | feature | medium | para | blocked | 初期Gitコミットと開発環境のreadiness検証 | E30-02, E19-01 |
+| E30-02 (#232) | R3 | P0 | feature | high | para | blocked | ローカルの初期化状態機械と冪等な準備 | E05-G02, E06-02, E30-01, E30-06 |
+| E30-03 (#246) | R3 | P0 | feature | medium | para | blocked | 初期Gitコミットと開発環境のreadiness検証 | E17-02, E30-02 |
 | E30-04 (#249) | R3 | P0 | feature | medium | para | blocked | 初回体験UI（空一覧→作成→初期化進捗→最小アプリ→Claude Codeの導入・ログイン案内） | E18-05, E30-03 |
 | E30-05 (#251) | R3 | P0 | test | medium | para | blocked | 初期化・再開の回帰試験（並行作成・途中停止・既存上書き防止） | E41-02, E30-04 |
-| E30-06 (#226) | R2 | P0 | feature | medium | para | deferred | 内部検証用の最小プロビジョニング（project作成→テンプレート展開→起動の縦断） | E04-03, E06-04, E30-01 |
+| E30-06 (#226) | R2 | P0 | feature | medium | para | deferred | 内部検証用の最小プロビジョニング（project作成→テンプレート展開→起動の縦断） | E06-04, E30-01 |
 
 ## E31 (#31) マルチテナント統合・永続化・同時利用
 
@@ -352,7 +352,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E31-01 (#254) | R3 | P0 | test | critical | para+human | deferred | 2人×2projectの隔離統合試験 | E05-G04, E19-04, E30-05 |
+| E31-01 (#254) | R3 | P0 | test | critical | para+human | deferred | 2人×2projectの隔離統合試験 | E19-04, E05-G04, E30-05 |
 | E31-02 (#205) | R3 | P0 | test | high | para | deferred | user／global稼働枠の競合試験 | E22-01 |
 | E31-03 (#255) | R3 | P0 | test | high | para | deferred | 本人別・別端末の整合復元試験 | E31-01 |
 | E31-04 (#257) | R3 | P0 | test | high | para+human | deferred | 1→3→10→30人の段階負荷試験 | E22-02, E31-02, E31-03 |
@@ -401,7 +401,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E34-00 (#215) | R1 | P0 | feature | medium | excl | blocked | 初期starterへのkata CLI・全Skills固定版の同梱 | E12-03, E12-04, E33-04, E35-04 |
 | E34-01 (#227) | R2 | P0 | test | medium | para | blocked | CLI Skills・初期同梱の最終受入（版整合） | E37-02, E39-04 |
-| E34-02 (#233) | R2 | P0 | feature | medium | para | blocked | CLI操作・手編集と解析・品質表示のrevision整合 | E17-02, E20-04, E21-01, E34-01 |
+| E34-02 (#233) | R2 | P0 | feature | medium | para | blocked | CLI操作・手編集と解析・品質表示のrevision整合 | E20-04, E21-01, E17-02, E34-01 |
 | E34-03 (#242) | R2 | P0 | test | medium | para | blocked | CLI・モジュールの独立レビューとexport先回帰 | E34-02 |
 | E34-04 (#208) | R5 | P1 | feature | high | para | blocked | kata diff／update／remove（3-way比較・利用者変更の保護） | E33-04 |
 | E34-05 (#216) | R5 | P2 | adr | high | para+human | blocked | Community／Privateレジストリの信頼モデルADR（ADR-026） | E34-04 |
@@ -427,7 +427,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E36-01 (#159) | R2 | P0 | test | medium | para | blocked | 依存規則のgolden／negative fixture一式 | E29-05 |
 | E36-02 (#209) | R2 | P0 | feature | medium | para | blocked | kata check への依存規則診断の統合と kata graph --json | E36-01, E35-06, E33-04 |
-| E36-03 (#229) | R2 | P0 | security | high | para+human | blocked | 検証証跡の確定（Studio側に固定した検査器・revision照合） | E04-03, E06-02, E06-03, E36-02, E40-07 |
+| E36-03 (#229) | R2 | P0 | security | high | para+human | blocked | 検証証跡の確定（Studio側に固定した検査器・revision照合） | E06-03, E06-02, E36-02, E40-07 |
 | E36-04 (#217) | R2 | P0 | feature | medium | para | blocked | 設計タブ・品質パネルへのアーキテクチャ診断表示 | E20-04, E21-01, E36-02 |
 
 ## E37 (#37) Claude Code自律CLI・Hooks・修正ループ
@@ -440,7 +440,7 @@
 | E37-06 (#120) | R1 | P0 | feature | low | para | blocked | kata 操作ログ（operationId・コマンド・結果の秘密除去ローカル記録） | E32-05 |
 | E37-02 (#221) | R2 | P0 | feature | medium | para | blocked | CLAUDE.md自律CLI規則とCLI利用Skill（module選択・導入・生成・検証ループ） | E37-06, E36-02, E34-00 |
 | E37-03 (#237) | R2 | P0 | feature | high | para | blocked | Hookによる検査フィードバックと有限修正ループ | E37-02, E36-03 |
-| E37-04 (#243) | R2 | P0 | test | high | para+human | blocked | 実Claude Codeによる自然言語タスク受入（ADR-030） | E22-04, E07-03, E28-02, E36-04, E39-05, E19-00, E37-03 |
+| E37-04 (#243) | R2 | P0 | test | high | para+human | blocked | 実Claude Codeによる自然言語タスク受入（ADR-030） | E22-04, E28-02, E36-04, E07-03, E39-05, E19-00, E37-03 |
 | E37-05 (#248) | R2 | P0 | test | medium | para | blocked | 自律開発要求の独立レビュー・修正・再検証 | E34-03, E37-04 |
 
 ## E38 (#38) VideoQフロントエンド・品質基盤の継承
@@ -483,7 +483,7 @@
 | E40-03 (#82) | R0 | P0 | spike | critical | para+human | blocked | localhostでのorigin・Cookie分離とポート横取り Spike | E01-01, E02-06, E03-05, E03-02, E02-02, E02-03 |
 | E40-05 (#76) | R0 | P0 | spike | high | para+human | deferred | 独立Verification Sandboxの成立性 Spike | E02-01 |
 | E40-06 (#92) | R0 | P0 | adr | critical | para+human | blocked | ローカル版の信頼境界の決定と残余リスク受容（ADR-033／ADR-034の改訂） | E01-07, E40-08, E01-04, E40-01, E40-03, E02-05, E40-09, E40-11, E40-10 |
-| E40-08 (#52) | R0 | P0 | documentation | high | para | ready | 脅威モデル（STRIDE）と信頼境界図の作成 | — |
+| E40-08 (#52) | R0 | P0 | documentation | high | para | ready | 脅威モデル（STRIDE）と信頼境界図の作成（ローカル実行版） | — |
 | E40-04 (#218) | R2 | P0 | security | high | para+human | deferred | Verification Sandbox（不変snapshot入力・固定digestの静的検査器・証跡契約） | E08-01, E36-02 |
 | E40-07 (#224) | R2 | P0 | security | high | para+human | deferred | 未信頼runnerでのbuild／test実行と管理側観測 | E40-04 |
 | E40-09 (#84) | R0 | P0 | spike | critical | para+human | deferred | Agent／Execution別コンテナ構成の同期・実行契約 試作Spike | E40-01 |
@@ -496,7 +496,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E41-01 (#211) | R2 | P0 | feature | high | para | blocked | モジュール別保存manifestと整合backup（source・Git・DB・ローカルR2・成果物） | E04-03, E06-02, E06-03, E08-01, E33-04 |
+| E41-01 (#211) | R2 | P0 | feature | high | para | blocked | モジュール別保存manifestと整合backup（source・Git・DB・ローカルR2・成果物） | E06-03, E06-02, E33-04, E08-01 |
 | E41-02 (#219) | R2 | P0 | test | high | para | blocked | 整合復元・世代切替と障害注入試験 | E41-01 |
 | E41-03 (#225) | R3 | P0 | feature | high | para | deferred | アカウント停止・削除（session失効・実行停止・削除jobの調停・再露出防止） | E22-01, E05-G03, E41-02 |
 | E41-04 (#230) | R3 | P0 | feature | medium | para+human | deferred | 保持期間の強制・孤児清掃・保持例外の記録 | E41-03 |
@@ -508,10 +508,10 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E42-01 (#250) | R2 | P0 | feature | medium | para | blocked | 根拠付きの画面間関連探索UI | E16-03, E20-06 |
-| E42-02 (#252) | R3 | P0 | feature | medium | para | blocked | 初心者向け導入・権限・復旧の案内UI（Claude Codeの公式導入・ログイン手順ガイド） | E37-05, E30-04 |
+| E42-02 (#252) | R3 | P0 | feature | medium | para | blocked | 初心者向け導入・権限・復旧の案内UI（Claude Codeの公式導入・ログイン手順ガイド） | E30-04, E37-05 |
 | E42-03 (#144) | R1 | P0 | test | medium | para+human | blocked | モックプロトタイプによる初心者の形成的試験（資格情報を扱わない） | E04-04, E39-02 |
 | E42-04 (#263) | R4 | P0 | test | high | para+human | blocked | 実利用者による総括ユーザー試験（本人のClaude認証を含む） | E23-03 |
-| E42-05 (#256) | R3 | P0 | test | high | para+human | blocked | 形成的ユーザー試験（Claude認証の直前まで・参加者データの削除を含む） | E01-06, E19-04, E30-05, E42-02, E31-01 |
+| E42-05 (#256) | R3 | P0 | test | high | para+human | blocked | 形成的ユーザー試験（Claude認証の直前まで・参加者データの削除を含む） | E19-04, E21-04, E01-06, E30-05, E42-02, E31-01 |
 
 ## E43 (#43) 期限付きMVP共有（P1）
 
@@ -531,8 +531,8 @@
 |---|---|---|---|---|---|---|---|---|
 | E44-01 (#62) | R0 | P0 | feature | low | para | blocked | 計画validatorのCI組込みとstatusラベル自動同期 | E03-01 |
 | E44-03 (#106) | R0 | P0 | documentation | critical | para+human | blocked | R0終了判定（技術成立性のGo／条件付きGo／No-Go） | E01-05, E01-09, E12-02, E37-01, E01-08, E44-01, E05-S01, E08-04, E40-05, E26-04, E26-05, E29-07, E10-04, E39-06, E44-07 |
-| E44-04 (#223) | R1 | P0 | documentation | high | para+human | blocked | R1終了判定（個人開発基盤） | E38-06, E37-06, E26-07, E11-03, E42-03, E04-03, E06-02, E06-03, E06-05, E34-00 |
-| E44-05 (#253) | R2 | P0 | documentation | high | para+human | blocked | R2終了判定（内部アルファ） | E18-05, E08-02, E21-03, E21-02, E29-06, E41-02, E44-04, E38-05, E23-04, E37-05, E42-01 |
-| E44-06 (#259) | R3 | P0 | documentation | high | para+human | blocked | R3終了判定（ローカルベータ） | E38-07, E12-05, E39-08, E22-03, E05-G06, E44-05, E42-05, E31-05 |
+| E44-04 (#223) | R1 | P0 | documentation | high | para+human | blocked | R1終了判定（個人開発基盤） | E38-06, E37-06, E26-07, E11-03, E42-03, E06-03, E06-02, E06-05, E34-00 |
+| E44-05 (#253) | R2 | P0 | documentation | high | para+human | blocked | R2終了判定（ローカルアルファ） | E18-05, E29-06, E08-02, E21-03, E21-02, E41-02, E44-04, E38-05, E23-04, E37-05, E42-01 |
+| E44-06 (#259) | R3 | P0 | documentation | high | para+human | blocked | R3終了判定（ローカルベータ） | E02-07, E38-07, E12-05, E39-08, E22-03, E05-G06, E44-05, E42-05, E31-05 |
 | E44-02 (#264) | R4 | P0 | documentation | critical | para+human | blocked | 公開判定（Go／No-Go）とパッケージ配布の承認 | E42-04 |
 | E44-07 (#99) | R0 | P0 | documentation | high | para | done | 不成立時の縮退構成の影響分析（ローカル実行フォールバック等） | E40-06 |

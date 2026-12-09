@@ -8,7 +8,8 @@
 Design:
 - Target repository is taken from `git remote get-url origin` only (never guessed). --repo must match it if given.
 - Identity of a managed issue is the hidden marker `<!-- kata-plan-id: <ID> -->` in its body. Issues without a marker are never touched.
-- Nothing is deleted. An issue is closed only when the plan says so: status done -> closed as completed,
+- No issue, label or milestone is deleted. A native dependency link between two managed issues that the plan no
+  longer contains is removed (links involving unmanaged issues are never touched). An issue is closed only when the plan says so: status done -> closed as completed,
   status deferred (out of scope by ADR-050) -> closed as not planned. An epic is closed when all of its
   sub-issues are done (completed) or done/deferred (not planned). Labels outside the managed prefixes are preserved.
 - Milestones are matched by the number recorded in github-mapping.json first, then by title, so a renamed milestone is updated in place.
@@ -153,7 +154,7 @@ def main():
     nums = {k: v['number'] for b in ('epics', 'issues') for k, v in m[b].items()}
     do = lambda step: (not a.only) or step in a.only
     actions = {'labels_create': [], 'labels_update': [], 'milestones_create': [], 'milestones_update': [], 'epics_create': [], 'issues_create': [],
-               'issues_update': [], 'sub_issue_links_add': [], 'dependency_links_add': [], 'unmanaged_issues_untouched': unmanaged}
+               'issues_update': [], 'sub_issue_links_add': [], 'dependency_links_add': [], 'dependency_links_remove': [], 'unmanaged_issues_untouched': unmanaged}
     apply = mode == 'apply'
 
     # 1. labels
@@ -265,7 +266,18 @@ def main():
         for k in order:
             x = plan['I'][k]
             n = m['issues'][k]['number']
-            cur = {y['number'] for y in gh('GET', f'repos/{repo}/issues/{n}/dependencies/blocked_by?per_page=100', paginate=True)} if (x['depends_on'] or mode == 'verify') else set()
+            live = gh('GET', f'repos/{repo}/issues/{n}/dependencies/blocked_by?per_page=100', paginate=True)
+            cur = {y['number'] for y in live}
+            # a native link between two managed issues that the plan no longer has (e.g. it became transitively
+            # redundant after a re-plan) is removed; links to unmanaged issues are never touched
+            managed_ids = {v['number']: v['id'] for v in m['issues'].values()}
+            want = {m['issues'][d]['number'] for d in x['depends_on']}
+            for y in live:
+                if y['number'] in managed_ids and y['number'] not in want:
+                    actions['dependency_links_remove'].append([next(kk for kk, vv in m['issues'].items() if vv['number'] == y['number']), k])
+                    if apply:
+                        gh('DELETE', f"repos/{repo}/issues/{n}/dependencies/blocked_by/{y['id']}")
+                        cur.discard(y['number'])
             live_dep[k] = cur
             for d in x['depends_on']:
                 if m['issues'][d]['number'] not in cur:
@@ -297,7 +309,7 @@ def main():
         want_dep = sorted([d['blocking'], d['blocked']] for d in plan['dependencies'])
         got_sub = sorted([e, num2id[n]] for e, s in live_sub.items() for n in s if n in num2id)
         got_dep = sorted([num2id[n], k] for k, s in live_dep.items() for n in s if n in num2id)
-        for key in ('labels_create', 'labels_update', 'milestones_create', 'milestones_update', 'epics_create', 'issues_create', 'issues_update'):
+        for key in ('labels_create', 'labels_update', 'milestones_create', 'milestones_update', 'epics_create', 'issues_create', 'issues_update', 'dependency_links_remove'):
             if actions[key]:
                 problems.append({key: actions[key][:20]})
         if got_sub != want_sub:
@@ -309,6 +321,8 @@ def main():
                               'epics_registered': len(m['epics']), 'issues_registered': len(m['issues']),
                               'native_sub_issue_links': len(got_sub), 'native_dependency_links': len(got_dep),
                               'duplicate_markers': dups, 'managed_closed': closed, 'unmanaged_issues': unmanaged}
+        if closed:
+            problems.append({'open_closed_state_mismatch': closed[:20]})
         report['status'] = 'MATCH' if not problems else 'MISMATCH'
         report['problems'] = problems
         m['verification'] = {'at': report['at'], 'status': report['status'], **report['verified']}

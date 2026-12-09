@@ -56,6 +56,6 @@ for e in P['epics']:
 w('docs/planning/issues-index.md', '\n'.join(i))
 w('docs/planning/labels.md', '\n'.join(['# Label設計', '', GEN, '`status:*` は依存関係と着手前の人間判断から計算する（validatorが乖離を拒否）。GitHubネイティブ依存（blocked by）が正本。', '', '| Label | 分類 | 説明 |', '|---|---|---|'] + [f"| `{l['name']}` | {l['group']} | {l['description']} |" for l in P['labels']]))
 w('docs/planning/risks.md', '\n'.join(['# リスク台帳', '', GEN, '| ID | 重大度 | リスク | 説明 | 対応Issue | Milestone |', '|---|---|---|---|---|---|'] + [f"| {r['id']} | {r['severity']} | {r['title']} | {r['description']} | {', '.join(r['mitigation_issues'])} | {', '.join(r['milestones'])} |" for r in risks]))
-hum = [x for x in P['issues'] if x['execution']['human_required']]
+hum = [x for x in P['issues'] if x['execution']['human_required'] and x['status'] != 'deferred']  # deferred issues are listed in docs/planning/fallback-analysis.md
 w('docs/planning/human-decisions.md', '\n'.join(['# 人間の判断・承認・作業が必要なIssue', '', GEN, '| Issue | MS | タイトル | 必要な判断・承認 |', '|---|---|---|---|'] + [f"| {ref(x['id'])} | {x['milestone']} | {x['title']} | {'<br>'.join(x['pre_start_decisions']) or '完了時に人間の作業・承認が必要（本文参照）'} |" for x in hum]))
 print('docs generated')

@@ -1971,20 +1971,22 @@
   "id": "ADR-050",
   "title": "ローカル実行を本線とする提供形態",
   "status": "accepted",
-  "context": "Claude Codeのホスト提供が成立しない場合の代替。",
+  "context": "運営者のサーバでClaude Codeをホスト提供する形（ADR-001のA）は、資格情報の中継・保存、Cloudflare上での第三者コード実行の再販・プロキシ該当性、public beta依存にグレーが残る。所有者はグレーの無い形を求め、利用場所は自分のPCで十分とした",
   "options": [
-   "A: 利用者のローカル環境でClaude Codeを動かし、StudioはCLI・可視化を提供",
-   "B: 外部提供を行わない"
+   "A: 利用者のPCで、利用者が導入したClaude Codeを使い、StudioはlocalhostのUI・CLI・可視化を提供する（本線）",
+   "B: 利用者自身のCloudflareアカウントにStudioをデプロイして使う（セルフホスト）"
   ],
   "criteria": [
-   "規約適合、初心者の導入負担"
+   "規約上のグレーが無いこと、所有者の費用負担が無いこと、初心者の導入負担"
   ],
-  "recommendation": "ADR-001／033／034が不成立の場合にAを検討。",
+  "recommendation": "Aを採用する。Bは、ブラウザがあればどこからでも使いたい要望が出た場合に再検討する。運営者のAPIキーで提供する形（Agent SDK、Lovable型）は、Claudeの利用料を運営者が負担する課金事業になるため採らない",
   "risks": [
-   "クラウドIDEの体験が失われる"
+   "利用者の導入負担（Node.js、Git、Claude Codeの導入）",
+   "localhostのサーバへの他サイトからの攻撃（E19-01で防ぐ）",
+   "ローカル実行の規約上の読み（台帳 L-1）が結論ではないこと"
   ],
   "verification": [
-   "E01-04、E40-06"
+   "docs/planning/fallback-analysis.md、台帳 L-1（ローカル実行の読み）を公開判定（E44-02）で再確認、localhostの負例（E19-01、E19-04）"
   ],
   "owner_issues": [
    "E44-07",
@@ -1995,10 +1997,16 @@
    "AG-02",
    "SEC-01"
   ],
-  "related_adrs": [],
+  "related_adrs": [
+   "ADR-001",
+   "ADR-033",
+   "ADR-034"
+  ],
   "human_approval": "承認者: 所有者（2026-12-09）。発言の記録: 「できれば白で行きたい」、Agent SDKがサブスクの枠で使えるかを確認した後に「自分の PC だけで十分」",
-  "research_findings": [],
-  "decision": "2026-12-09、所有者の決定: Aを採用し、本線とする（ADR-001の改訂）。利用者は自分のPCにKataStudioを導入し、公式手順でインストール・ログインした未改変のClaude Codeを自分の契約で使う。Studioはlocalhostで動き、資格情報を読まない・記録しない。StudioはClaude Codeを同梱・自動インストールせず、認証方式を制限する設定も入れない（Claude Codeは利用者が公式手順で導入し、Studioの端末では利用者が自分で起動する）。運営者のサーバ・Sandbox・ログイン・マルチテナントは対象外とし、該当するIssue・要求は削除せず「対象外（deferred）」として残す（一覧は docs/planning/fallback-analysis.md）。将来ホスト提供を再検討する場合は、対象外のIssueを再開する前にADR-001を改めて決定する",
+  "research_findings": [
+   "Agent SDKは、個人の利用ではサブスクリプションで認証できるが、第三者向けの製品ではAPIキー認証が必要（code.claude.com/docs/en/agent-sdk/overview、2026-12-09確認）"
+  ],
+  "decision": "2026-12-09、所有者の決定: Aを採用し、本線とする（ADR-001の改訂）。利用者は自分のPCにKataStudioを導入し、公式手順でインストール・ログインした未改変のClaude Codeを自分の契約で使う。Studioはlocalhostで動き、資格情報を読まない・記録しない。外部へ送信しない（テレメトリを持たない）。StudioやスクリプトがClaude Codeをサブスクリプションの認証のまま非対話で反復実行しない（台帳 U-2）。StudioはClaude Codeを同梱・自動インストールせず、認証方式を制限する設定も入れない（Claude Codeは利用者が公式手順で導入し、Studioの端末では利用者が自分で起動する）。運営者のサーバ・Sandbox・ログイン・マルチテナントは対象外とし、該当するIssue・要求は削除せず「対象外（deferred）」として残す（一覧は docs/planning/fallback-analysis.md）。将来ホスト提供を再検討する場合は、対象外のIssueを再開する前にADR-001を改めて決定する",
   "decision_issue": "E44-07",
   "referenced_by_issues": [
    "E44-07"
