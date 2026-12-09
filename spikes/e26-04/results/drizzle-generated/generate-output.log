@@ -1,0 +1,8 @@
+$ STEP=1 drizzle-kit generate --name init
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/drizzle.config.ts'
+[✓] Your SQL migration ➜ .work/drizzle/migrations/20261209145027_init/migration.sql 🚀
+
+$ STEP=2 drizzle-kit generate --name not_null --output json
+{"status":"ok","dialect":"sqlite","migration_path":".work/drizzle/migrations/20261209145028_not_null/migration.sql"}
+

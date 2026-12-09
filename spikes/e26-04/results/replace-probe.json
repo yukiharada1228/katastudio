@@ -1,0 +1,142 @@
+{
+  "wrangler": "4.167.0",
+  "results": [
+    {
+      "id": "insert-or-replace",
+      "statement": "INSERT OR REPLACE INTO `users_c` VALUES (1, 'a2@example.test');",
+      "initExit": 0,
+      "applyExit": 0,
+      "applyError": null,
+      "postsBefore": 3,
+      "postsAfter": 1,
+      "usersAfter": 2,
+      "fkCheck": 0,
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "REPLACE_FK_PARENT"
+        ]
+      }
+    },
+    {
+      "id": "replace-into",
+      "statement": "REPLACE INTO `users_c` VALUES (1, 'a3@example.test');",
+      "initExit": 0,
+      "applyExit": 0,
+      "applyError": null,
+      "postsBefore": 3,
+      "postsAfter": 1,
+      "usersAfter": 2,
+      "fkCheck": 0,
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "REPLACE_FK_PARENT"
+        ]
+      }
+    },
+    {
+      "id": "replace-unique-conflict",
+      "statement": "REPLACE INTO `users_c` VALUES (3, 'b@example.test');",
+      "initExit": 0,
+      "applyExit": 0,
+      "applyError": null,
+      "postsBefore": 3,
+      "postsAfter": 2,
+      "usersAfter": 2,
+      "fkCheck": 0,
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "REPLACE_FK_PARENT"
+        ]
+      }
+    },
+    {
+      "id": "update-or-replace",
+      "statement": "UPDATE OR REPLACE `users_c` SET `id` = 1 WHERE `id` = 2;",
+      "initExit": 0,
+      "applyExit": 1,
+      "applyError": "✘ [ERROR] FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_FOREIGNKEY)",
+      "postsBefore": 3,
+      "postsAfter": 3,
+      "usersAfter": 2,
+      "fkCheck": 0,
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "REPLACE_FK_PARENT"
+        ]
+      }
+    },
+    {
+      "id": "qualified-drop",
+      "statement": "DROP TABLE main.users_c;",
+      "initExit": 0,
+      "applyExit": 0,
+      "applyError": null,
+      "postsBefore": 3,
+      "postsAfter": 0,
+      "usersAfter": "error: \"text\": \"no such table: users_c: SQLITE_ERROR\"",
+      "fkCheck": 0,
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "DROP_FK_PARENT"
+        ]
+      }
+    },
+    {
+      "id": "qualified-delete",
+      "statement": "DELETE FROM main.users_c;",
+      "initExit": 0,
+      "applyExit": 0,
+      "applyError": null,
+      "postsBefore": 3,
+      "postsAfter": 0,
+      "usersAfter": 0,
+      "fkCheck": 0,
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "DELETE_WITHOUT_BACKUP",
+          "DELETE_FK_PARENT"
+        ]
+      }
+    },
+    {
+      "id": "cte-delete",
+      "statement": "WITH x AS (SELECT 1) DELETE FROM users_c;",
+      "initExit": 0,
+      "applyExit": 0,
+      "applyError": null,
+      "postsBefore": 3,
+      "postsAfter": 0,
+      "usersAfter": 0,
+      "fkCheck": 0,
+      "detector": {
+        "classification": "unknown",
+        "codes": [
+          "UNRECOGNISED"
+        ]
+      }
+    },
+    {
+      "id": "upsert-do-update",
+      "statement": "INSERT INTO `users_c` VALUES (1, 'a4@example.test') ON CONFLICT(`id`) DO UPDATE SET `email` = excluded.`email`;",
+      "initExit": 0,
+      "applyExit": 0,
+      "applyError": null,
+      "postsBefore": 3,
+      "postsAfter": 3,
+      "usersAfter": 2,
+      "fkCheck": 0,
+      "detector": {
+        "classification": "unknown",
+        "codes": [
+          "UPDATE_FK_PARENT"
+        ]
+      }
+    }
+  ]
+}

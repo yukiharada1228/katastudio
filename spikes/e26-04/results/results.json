@@ -1,0 +1,4906 @@
+{
+  "generatedAt": "2026-12-09T14:51:46.433Z",
+  "seconds": 78,
+  "versions": {
+    "node": "v26.13.1",
+    "wrangler": "4.167.0",
+    "miniflare": "5.20261123.0-beta",
+    "workerd": "1.20261123.1",
+    "drizzleKit": "1.0.0-rc.6",
+    "drizzleOrm": "1.0.0-rc.6"
+  },
+  "probe": {
+    "deferredViolationAtCommit": {
+      "exit": 1,
+      "error": "✘ [ERROR] internal error; reference = ivqt6pa29lpcu2kk3l5mf44k",
+      "after": [
+        [
+          {
+            "n": 0
+          }
+        ],
+        [
+          {
+            "name": "0001_init/migration.sql"
+          }
+        ]
+      ]
+    },
+    "immediateViolationFreshDb": {
+      "exit": 1,
+      "error": "✘ [ERROR] FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_FOREIGNKEY)"
+    },
+    "deferredViolationViaD1Execute": "\"text\": \"internal error; reference = 5bvjg9nbo33ma0olp32l1mm7\" | } | }",
+    "migrationApplyExit": 0,
+    "insideMigration": [
+      {
+        "k": "foreign_keys at start",
+        "v": 1
+      },
+      {
+        "k": "foreign_keys after OFF",
+        "v": 1
+      },
+      {
+        "k": "defer_foreign_keys at start",
+        "v": 0
+      },
+      {
+        "k": "defer_foreign_keys after ON",
+        "v": 1
+      },
+      {
+        "k": "legacy_alter_table after ON",
+        "v": 1
+      },
+      {
+        "k": "pragma_foreign_key_check rows",
+        "v": 0
+      }
+    ],
+    "nextExecuteDefaults": [
+      [
+        {
+          "foreign_keys": 1
+        }
+      ],
+      [
+        {
+          "defer_foreign_keys": 0
+        }
+      ],
+      [
+        {
+          "legacy_alter_table": 0
+        }
+      ]
+    ],
+    "executeForeignKeysOffThenRead": [
+      [],
+      [
+        {
+          "foreign_keys": 1
+        }
+      ]
+    ]
+  },
+  "results": [
+    {
+      "id": "R0-naive-users_c",
+      "parent": "users_c",
+      "recipe": "R0 drizzle-kit output as generated",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 7,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_c"
+        ],
+        "schemaChangedSql": {
+          "users_c": {
+            "before": "CREATE TABLE `users_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_c\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0d-defer-users_c",
+      "parent": "users_c",
+      "recipe": "R0 + PRAGMA defer_foreign_keys=ON first",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 7,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_c"
+        ],
+        "schemaChangedSql": {
+          "users_c": {
+            "before": "CREATE TABLE `users_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_c\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R1-legacy-rename-users_c",
+      "parent": "users_c",
+      "recipe": "R1 legacy_alter_table=ON, rename old away, create, copy, drop old",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "UNSAFE_PRAGMA",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 7,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "posts_c",
+          "users_c"
+        ],
+        "schemaChangedSql": {
+          "posts_c": {
+            "before": "CREATE TABLE `posts_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`user_id` integer NOT NULL,\n\t`title` text NOT NULL,\n\tCONSTRAINT `fk_posts_c_user_id_users_c_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users_c`(`id`) ON DELETE CASCADE\n)",
+            "after": "CREATE TABLE `posts_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`user_id` integer NOT NULL,\n\t`title` text NOT NULL,\n\tCONSTRAINT `fk_posts_c_user_id_users_c_id_fk` FOREIGN KEY (`user_id`) REFERENCES \"__old_users_c\"(`id`) ON DELETE CASCADE\n)"
+          },
+          "users_c": {
+            "before": "CREATE TABLE `users_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE `users_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": false,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R2-safe-users_c",
+      "parent": "users_c",
+      "recipe": "R2 backup -> empty -> rebuild -> restore, defer, FK guard, row guard",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_c"
+        ],
+        "schemaChangedSql": {
+          "users_c": {
+            "before": "CREATE TABLE `users_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_c\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      },
+      "post": {
+        "sql": "DELETE FROM users_c WHERE id = 1;\nSELECT (SELECT count(*) FROM posts_c) AS posts_c, (SELECT count(*) FROM comments_c) AS comments_c;",
+        "ok": true,
+        "results": [
+          [],
+          [
+            {
+              "posts_c": 2,
+              "comments_c": 1
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R0-naive-users_n",
+      "parent": "users_n",
+      "recipe": "R0 drizzle-kit output as generated",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 2,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": [
+              {
+                "pk": "1",
+                "before": {
+                  "id": 1,
+                  "user_id": 1,
+                  "title": "n-p1"
+                },
+                "after": {
+                  "id": 1,
+                  "user_id": null,
+                  "title": "n-p1"
+                }
+              },
+              {
+                "pk": "2",
+                "before": {
+                  "id": 2,
+                  "user_id": 2,
+                  "title": "n-p2"
+                },
+                "after": {
+                  "id": 2,
+                  "user_id": null,
+                  "title": "n-p2"
+                }
+              }
+            ]
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_n"
+        ],
+        "schemaChangedSql": {
+          "users_n": {
+            "before": "CREATE TABLE `users_n` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_n\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0d-defer-users_n",
+      "parent": "users_n",
+      "recipe": "R0 + PRAGMA defer_foreign_keys=ON first",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 2,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": [
+              {
+                "pk": "1",
+                "before": {
+                  "id": 1,
+                  "user_id": 1,
+                  "title": "n-p1"
+                },
+                "after": {
+                  "id": 1,
+                  "user_id": null,
+                  "title": "n-p1"
+                }
+              },
+              {
+                "pk": "2",
+                "before": {
+                  "id": 2,
+                  "user_id": 2,
+                  "title": "n-p2"
+                },
+                "after": {
+                  "id": 2,
+                  "user_id": null,
+                  "title": "n-p2"
+                }
+              }
+            ]
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_n"
+        ],
+        "schemaChangedSql": {
+          "users_n": {
+            "before": "CREATE TABLE `users_n` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_n\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R1-legacy-rename-users_n",
+      "parent": "users_n",
+      "recipe": "R1 legacy_alter_table=ON, rename old away, create, copy, drop old",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "UNSAFE_PRAGMA",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 2,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": [
+              {
+                "pk": "1",
+                "before": {
+                  "id": 1,
+                  "user_id": 1,
+                  "title": "n-p1"
+                },
+                "after": {
+                  "id": 1,
+                  "user_id": null,
+                  "title": "n-p1"
+                }
+              },
+              {
+                "pk": "2",
+                "before": {
+                  "id": 2,
+                  "user_id": 2,
+                  "title": "n-p2"
+                },
+                "after": {
+                  "id": 2,
+                  "user_id": null,
+                  "title": "n-p2"
+                }
+              }
+            ]
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "posts_n",
+          "users_n"
+        ],
+        "schemaChangedSql": {
+          "posts_n": {
+            "before": "CREATE TABLE `posts_n` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`user_id` integer,\n\t`title` text NOT NULL,\n\tCONSTRAINT `fk_posts_n_user_id_users_n_id_fk` FOREIGN KEY (`user_id`) REFERENCES `users_n`(`id`) ON DELETE SET NULL\n)",
+            "after": "CREATE TABLE `posts_n` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`user_id` integer,\n\t`title` text NOT NULL,\n\tCONSTRAINT `fk_posts_n_user_id_users_n_id_fk` FOREIGN KEY (`user_id`) REFERENCES \"__old_users_n\"(`id`) ON DELETE SET NULL\n)"
+          },
+          "users_n": {
+            "before": "CREATE TABLE `users_n` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE `users_n` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": false,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R2-safe-users_n",
+      "parent": "users_n",
+      "recipe": "R2 backup -> empty -> rebuild -> restore, defer, FK guard, row guard",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_n"
+        ],
+        "schemaChangedSql": {
+          "users_n": {
+            "before": "CREATE TABLE `users_n` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_n\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      },
+      "post": {
+        "sql": "DELETE FROM users_n WHERE id = 1;\nSELECT id, user_id FROM posts_n ORDER BY id;",
+        "ok": true,
+        "results": [
+          [],
+          [
+            {
+              "id": 1,
+              "user_id": null
+            },
+            {
+              "id": 2,
+              "user_id": 2
+            },
+            {
+              "id": 3,
+              "user_id": null
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R0-naive-users_r",
+      "parent": "users_r",
+      "recipe": "R0 drizzle-kit output as generated",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0d-defer-users_r",
+      "parent": "users_r",
+      "recipe": "R0 + PRAGMA defer_foreign_keys=ON first",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] internal error; reference = oilv4e1psngh3a9aj255o4sb",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R1-legacy-rename-users_r",
+      "parent": "users_r",
+      "recipe": "R1 legacy_alter_table=ON, rename old away, create, copy, drop old",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "UNSAFE_PRAGMA",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] CHECK constraint failed: violations: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R2-safe-users_r",
+      "parent": "users_r",
+      "recipe": "R2 backup -> empty -> rebuild -> restore, defer, FK guard, row guard",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_r"
+        ],
+        "schemaChangedSql": {
+          "users_r": {
+            "before": "CREATE TABLE `users_r` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_r\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      },
+      "post": {
+        "sql": "SELECT 'restrict-probe' AS k;\nDELETE FROM users_r WHERE id = 1;",
+        "ok": false,
+        "error": "\"text\": \"FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_TRIGGER)\""
+      }
+    },
+    {
+      "id": "R0-naive-users_a",
+      "parent": "users_a",
+      "recipe": "R0 drizzle-kit output as generated",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_FOREIGNKEY)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0d-defer-users_a",
+      "parent": "users_a",
+      "recipe": "R0 + PRAGMA defer_foreign_keys=ON first",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] internal error; reference = 4dbpsku0a96s9f52agnpskq9",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R1-legacy-rename-users_a",
+      "parent": "users_a",
+      "recipe": "R1 legacy_alter_table=ON, rename old away, create, copy, drop old",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "UNSAFE_PRAGMA",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] CHECK constraint failed: violations: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R2-safe-users_a",
+      "parent": "users_a",
+      "recipe": "R2 backup -> empty -> rebuild -> restore, defer, FK guard, row guard",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_a"
+        ],
+        "schemaChangedSql": {
+          "users_a": {
+            "before": "CREATE TABLE `users_a` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_a\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      },
+      "post": {
+        "sql": "INSERT INTO posts_a (id, user_id, title) VALUES (99, 999, 'orphan');",
+        "ok": false,
+        "error": "\"text\": \"FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_FOREIGNKEY)\""
+      }
+    },
+    {
+      "id": "R0-naive-nodes",
+      "parent": "nodes",
+      "recipe": "R0 drizzle-kit output as generated",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 3,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 1,
+            "lostPks": [
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "nodes"
+        ],
+        "schemaChangedSql": {
+          "nodes": {
+            "before": "CREATE TABLE `nodes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`parent_id` integer,\n\t`label` text,\n\tCONSTRAINT `fk_nodes_parent_id_nodes_id_fk` FOREIGN KEY (`parent_id`) REFERENCES `nodes`(`id`) ON DELETE CASCADE\n)",
+            "after": "CREATE TABLE \"nodes\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`parent_id` integer,\n\t`label` text DEFAULT '' NOT NULL,\n\tCONSTRAINT `fk_nodes_parent_id_nodes_id_fk` FOREIGN KEY (`parent_id`) REFERENCES `nodes`(`id`) ON DELETE CASCADE\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0d-defer-nodes",
+      "parent": "nodes",
+      "recipe": "R0 + PRAGMA defer_foreign_keys=ON first",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 3,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 1,
+            "lostPks": [
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "nodes"
+        ],
+        "schemaChangedSql": {
+          "nodes": {
+            "before": "CREATE TABLE `nodes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`parent_id` integer,\n\t`label` text,\n\tCONSTRAINT `fk_nodes_parent_id_nodes_id_fk` FOREIGN KEY (`parent_id`) REFERENCES `nodes`(`id`) ON DELETE CASCADE\n)",
+            "after": "CREATE TABLE \"nodes\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`parent_id` integer,\n\t`label` text DEFAULT '' NOT NULL,\n\tCONSTRAINT `fk_nodes_parent_id_nodes_id_fk` FOREIGN KEY (`parent_id`) REFERENCES `nodes`(`id`) ON DELETE CASCADE\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R1-legacy-rename-nodes",
+      "parent": "nodes",
+      "recipe": "R1 legacy_alter_table=ON, rename old away, create, copy, drop old",
+      "detector": {
+        "classification": "unknown",
+        "codes": [
+          "UNSAFE_PRAGMA"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "nodes"
+        ],
+        "schemaChangedSql": {
+          "nodes": {
+            "before": "CREATE TABLE `nodes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`parent_id` integer,\n\t`label` text,\n\tCONSTRAINT `fk_nodes_parent_id_nodes_id_fk` FOREIGN KEY (`parent_id`) REFERENCES `nodes`(`id`) ON DELETE CASCADE\n)",
+            "after": "CREATE TABLE `nodes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`parent_id` integer,\n\t`label` text DEFAULT '' NOT NULL,\n\tCONSTRAINT `fk_nodes_parent_id_nodes_id_fk` FOREIGN KEY (`parent_id`) REFERENCES `nodes`(`id`) ON DELETE CASCADE\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R2-safe-nodes",
+      "parent": "nodes",
+      "recipe": "R2 backup -> empty -> rebuild -> restore, defer, FK guard, row guard",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "nodes"
+        ],
+        "schemaChangedSql": {
+          "nodes": {
+            "before": "CREATE TABLE `nodes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`parent_id` integer,\n\t`label` text,\n\tCONSTRAINT `fk_nodes_parent_id_nodes_id_fk` FOREIGN KEY (`parent_id`) REFERENCES `nodes`(`id`) ON DELETE CASCADE\n)",
+            "after": "CREATE TABLE \"nodes\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`parent_id` integer,\n\t`label` text DEFAULT '' NOT NULL,\n\tCONSTRAINT `fk_nodes_parent_id_nodes_id_fk` FOREIGN KEY (`parent_id`) REFERENCES `nodes`(`id`) ON DELETE CASCADE\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      },
+      "post": {
+        "sql": "DELETE FROM nodes WHERE id = 2;\nSELECT id FROM nodes ORDER BY id;",
+        "ok": true,
+        "results": [
+          [],
+          [
+            {
+              "id": 1
+            },
+            {
+              "id": 3
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R0-naive-orgs",
+      "parent": "orgs",
+      "recipe": "R0 drizzle-kit output as generated",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 4,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "orgs"
+        ],
+        "schemaChangedSql": {
+          "orgs": {
+            "before": "CREATE TABLE `orgs` (\n\t`tenant` text NOT NULL,\n\t`code` text NOT NULL,\n\t`name` text,\n\tCONSTRAINT `orgs_pk` PRIMARY KEY(`tenant`, `code`)\n)",
+            "after": "CREATE TABLE \"orgs\" (\n\t`tenant` text NOT NULL,\n\t`code` text NOT NULL,\n\t`name` text DEFAULT '' NOT NULL,\n\tCONSTRAINT `orgs_pk` PRIMARY KEY(`tenant`, `code`)\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0d-defer-orgs",
+      "parent": "orgs",
+      "recipe": "R0 + PRAGMA defer_foreign_keys=ON first",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 4,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "orgs"
+        ],
+        "schemaChangedSql": {
+          "orgs": {
+            "before": "CREATE TABLE `orgs` (\n\t`tenant` text NOT NULL,\n\t`code` text NOT NULL,\n\t`name` text,\n\tCONSTRAINT `orgs_pk` PRIMARY KEY(`tenant`, `code`)\n)",
+            "after": "CREATE TABLE \"orgs\" (\n\t`tenant` text NOT NULL,\n\t`code` text NOT NULL,\n\t`name` text DEFAULT '' NOT NULL,\n\tCONSTRAINT `orgs_pk` PRIMARY KEY(`tenant`, `code`)\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R1-legacy-rename-orgs",
+      "parent": "orgs",
+      "recipe": "R1 legacy_alter_table=ON, rename old away, create, copy, drop old",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "UNSAFE_PRAGMA",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 4,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "members",
+          "orgs"
+        ],
+        "schemaChangedSql": {
+          "members": {
+            "before": "CREATE TABLE `members` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`tenant` text NOT NULL,\n\t`org_code` text NOT NULL,\n\t`name` text NOT NULL,\n\tCONSTRAINT `fk_members_tenant_org_code_orgs_tenant_code_fk` FOREIGN KEY (`tenant`,`org_code`) REFERENCES `orgs`(`tenant`,`code`) ON DELETE CASCADE\n)",
+            "after": "CREATE TABLE `members` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`tenant` text NOT NULL,\n\t`org_code` text NOT NULL,\n\t`name` text NOT NULL,\n\tCONSTRAINT `fk_members_tenant_org_code_orgs_tenant_code_fk` FOREIGN KEY (`tenant`,`org_code`) REFERENCES \"__old_orgs\"(`tenant`,`code`) ON DELETE CASCADE\n)"
+          },
+          "orgs": {
+            "before": "CREATE TABLE `orgs` (\n\t`tenant` text NOT NULL,\n\t`code` text NOT NULL,\n\t`name` text,\n\tCONSTRAINT `orgs_pk` PRIMARY KEY(`tenant`, `code`)\n)",
+            "after": "CREATE TABLE `orgs` (\n\t`tenant` text NOT NULL,\n\t`code` text NOT NULL,\n\t`name` text DEFAULT '' NOT NULL,\n\tCONSTRAINT `orgs_pk` PRIMARY KEY(`tenant`, `code`)\n)"
+          }
+        },
+        "fkListSame": false,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R2-safe-orgs",
+      "parent": "orgs",
+      "recipe": "R2 backup -> empty -> rebuild -> restore, defer, FK guard, row guard",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "orgs"
+        ],
+        "schemaChangedSql": {
+          "orgs": {
+            "before": "CREATE TABLE `orgs` (\n\t`tenant` text NOT NULL,\n\t`code` text NOT NULL,\n\t`name` text,\n\tCONSTRAINT `orgs_pk` PRIMARY KEY(`tenant`, `code`)\n)",
+            "after": "CREATE TABLE \"orgs\" (\n\t`tenant` text NOT NULL,\n\t`code` text NOT NULL,\n\t`name` text DEFAULT '' NOT NULL,\n\tCONSTRAINT `orgs_pk` PRIMARY KEY(`tenant`, `code`)\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      },
+      "post": {
+        "sql": "DELETE FROM orgs WHERE tenant = 't1' AND code = 'a';\nSELECT id FROM members ORDER BY id;",
+        "ok": true,
+        "results": [
+          [],
+          [
+            {
+              "id": 3
+            },
+            {
+              "id": 4
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "R0-naive-notes",
+      "parent": "notes",
+      "recipe": "R0 drizzle-kit output as generated",
+      "detector": {
+        "classification": "safe",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "notes"
+        ],
+        "schemaChangedSql": {
+          "notes": {
+            "before": "CREATE TABLE `notes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`body` text\n)",
+            "after": "CREATE TABLE \"notes\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`body` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0d-defer-notes",
+      "parent": "notes",
+      "recipe": "R0 + PRAGMA defer_foreign_keys=ON first",
+      "detector": {
+        "classification": "safe",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "notes"
+        ],
+        "schemaChangedSql": {
+          "notes": {
+            "before": "CREATE TABLE `notes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`body` text\n)",
+            "after": "CREATE TABLE \"notes\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`body` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R1-legacy-rename-notes",
+      "parent": "notes",
+      "recipe": "R1 legacy_alter_table=ON, rename old away, create, copy, drop old",
+      "detector": {
+        "classification": "unknown",
+        "codes": [
+          "UNSAFE_PRAGMA"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "notes"
+        ],
+        "schemaChangedSql": {
+          "notes": {
+            "before": "CREATE TABLE `notes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`body` text\n)",
+            "after": "CREATE TABLE `notes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`body` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R2-safe-notes",
+      "parent": "notes",
+      "recipe": "R2 backup -> empty -> rebuild -> restore, defer, FK guard, row guard",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "notes"
+        ],
+        "schemaChangedSql": {
+          "notes": {
+            "before": "CREATE TABLE `notes` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`body` text\n)",
+            "after": "CREATE TABLE \"notes\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`body` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0do-defer-off-users_a",
+      "parent": "users_a",
+      "recipe": "R0 + defer ON first + defer OFF last (old D1 docs pattern)",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT",
+          "DEFER_OFF"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_a"
+        ],
+        "schemaChangedSql": {
+          "users_a": {
+            "before": "CREATE TABLE `users_a` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_a\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0do-defer-off-users_c",
+      "parent": "users_c",
+      "recipe": "R0 + defer ON first + defer OFF last (old D1 docs pattern)",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT",
+          "DEFER_OFF"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 7,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_c"
+        ],
+        "schemaChangedSql": {
+          "users_c": {
+            "before": "CREATE TABLE `users_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_c\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0g-guard-users_c",
+      "parent": "users_c",
+      "recipe": "R0 + row guard only",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] CHECK constraint failed: after: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "R0g-guard-users_n",
+      "parent": "users_n",
+      "recipe": "R0 + row guard only",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] CHECK constraint failed: after: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "NEG-R2-lost-parent-row-users_c",
+      "parent": "users_c",
+      "recipe": "R2 whose restore drops parent id=1 (has children); row guard OFF, FK guard ON",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] CHECK constraint failed: violations: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "NEG-R2-skip-restore-noguard-users_c",
+      "parent": "users_c",
+      "recipe": "R2 that forgets to restore comments_c; no row guard",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "BACKUP_NOT_RESTORED"
+        ]
+      },
+      "apply": {
+        "exit": 0,
+        "error": null,
+        "recorded": true
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 3,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 0,
+            "lostPks": [
+              "1",
+              "2",
+              "3"
+            ],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [
+          "users_c"
+        ],
+        "schemaChangedSql": {
+          "users_c": {
+            "before": "CREATE TABLE `users_c` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text\n)",
+            "after": "CREATE TABLE \"users_c\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT,\n\t`email` text NOT NULL UNIQUE,\n\t`display_name` text DEFAULT '' NOT NULL\n)"
+          }
+        },
+        "fkListSame": true,
+        "constraintAdded": true,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "NEG-R2-skip-restore-guard-users_c",
+      "parent": "users_c",
+      "recipe": "R2 that forgets to restore comments_c; with row guard",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "BACKUP_NOT_RESTORED"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] CHECK constraint failed: after: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_CHECK)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "FAIL-R2-not-null-midway-users_c",
+      "parent": "users_c",
+      "recipe": "R2 where the restore hits NOT NULL (a NULL display_name exists)",
+      "detector": {
+        "classification": "requires_trial",
+        "codes": []
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] NOT NULL constraint failed: users_c.display_name: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_NOTNULL)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 5,
+            "after": 5,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    },
+    {
+      "id": "FAIL-R0-not-null-midway-users_c",
+      "parent": "users_c",
+      "recipe": "R0 where the copy hits NOT NULL (a NULL display_name exists)",
+      "detector": {
+        "classification": "dangerous",
+        "codes": [
+          "FOREIGN_KEYS_OFF_NOOP",
+          "DROP_FK_PARENT"
+        ]
+      },
+      "apply": {
+        "exit": 1,
+        "error": "✘ [ERROR] NOT NULL constraint failed: __new_users_c.display_name: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_NOTNULL)",
+        "recorded": false
+      },
+      "foreignKeysAfter": 1,
+      "diff": {
+        "lostRows": 0,
+        "changedRows": 0,
+        "tables": {
+          "users_c": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_c": {
+            "before": 5,
+            "after": 5,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "comments_c": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_n": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_n": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_r": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "users_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "posts_a": {
+            "before": 2,
+            "after": 2,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "nodes": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "orgs": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "members": {
+            "before": 4,
+            "after": 4,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          },
+          "notes": {
+            "before": 3,
+            "after": 3,
+            "lostPks": [],
+            "addedPks": [],
+            "changed": []
+          }
+        },
+        "schemaChanged": [],
+        "schemaChangedSql": {},
+        "fkListSame": true,
+        "constraintAdded": false,
+        "fkCheckAfter": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "e26-04-spike-d1-rebuild-fk",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "E26-04 spike: table rebuild vs FK / ON DELETE CASCADE on Wrangler local D1 (not an npm workspace)",
+  "scripts": {
+    "test": "node --test test/detect.test.mjs",
+    "test:d1": "node --test test/recipe.local-d1.test.mjs",
+    "experiments": "node run.mjs",
+    "probe:replace": "node probe-replace.mjs"
+  },
+  "dependencies": {
+    "drizzle-kit": "1.0.0-rc.6",
+    "drizzle-orm": "1.0.0-rc.6",
+    "wrangler": "4.167.0"
+  }
+}
