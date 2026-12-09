@@ -40,8 +40,8 @@ python3 planning/tools/github_sync.py --verify    # 再取得して計画と照�
 
 ## 計画を変更するとき
 
-1. `planning/*.json` を編集する（`issues.json` の `depends_on` と `dependencies.json`、`requirements.json` の `issue_ids` 等の逆参照を一致させる）。
-2. `python3 planning/validate-plan.py --write && python3 planning/tools/gen_docs.py`
+1. `planning/src/` の生成元を編集する（`planning/*.json` を直接編集しない。`planning/src/README.md`）。
+2. `python3 -I planning/src/build.py . && python3 planning/tools/gen_docs.py && python3 planning/validate-plan.py --write`
 3. `python3 planning/tools/github_sync.py --dry-run` で差分を確認し、`--apply`、`--verify`。
 
 ## statusラベルの意味
@@ -53,6 +53,6 @@ python3 planning/tools/github_sync.py --verify    # 再取得して計画と照�
 
 依存の正本はGitHubネイティブのIssue依存関係と `dependencies.json`。Issueを閉じたら、依存が解消されたIssueのstatusラベルを更新する。Issueのclose・reopen時に `.github/workflows/plan.yml` が `planning/tools/sync_status.py` を実行し、GitHub上の状態から後続Issueの `status:*` ラベルを再計算して更新する（E44-01）。計画JSONへの反映は、`planning/src/status.json` に追記して再生成・再同期する。週1回、GitHubと計画JSONの乖離を `github_sync.py --verify` で検査する（乖離があると失敗する）。
 
-## 自律実装フロー（今回は実行しない）
+## 自律実装フロー
 
-Ready Issueの取得 → 専用Git worktree → 実装・テスト → PR → 独立レビュー → 修正・再検証 → CI成功 → 直列merge → Issue完了 → 依存が解消されたIssueを開始。各Sub-issueの「Execution Notes」に、並列可否（`execution:parallelizable`／`exclusive`）、競合しやすい共有ファイル、独立レビューの観点、必要証跡を記載している。
+Ready Issueの取得 → 専用Git worktree → 実装・テスト → PR → 独立レビュー → 修正・再検証 → CI成功 → 直列merge → Issue完了 → 依存が解消されたIssueを開始。各Sub-issueの「Execution Notes」に、並列可否（`execution:parallelizable`／`exclusive`）、競合しやすい共有ファイル、独立レビューの観点、必要証跡を記載している。手順と規約は `docs/development/autonomous-workflow.md`。
