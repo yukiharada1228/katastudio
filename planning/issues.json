@@ -1076,7 +1076,7 @@
    "code-server（E02-02）、Preview（E02-03）、ライフサイクル（E02-04）の検証",
    "第三者アカウントでのログイン、認証情報の保存",
    "資格情報境界（E40-01）とegress（E40-02）の検証",
-   "同じEpicの他Sub-issueの成果物（E02-02, E02-03, E02-04, E02-05, E02-06）",
+   "同じEpicの他Sub-issueの成果物（E02-02, E02-03, E02-04, E02-05, E02-06, E02-07）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -1248,7 +1248,7 @@
   "out_of_scope": [
    "認証チケット方式の本実装（E05-G05、E19-02）",
    "Agent/Execution分離時のIDE配置の決定（E40-06）",
-   "同じEpicの他Sub-issueの成果物（E02-01, E02-03, E02-04, E02-05, E02-06）",
+   "同じEpicの他Sub-issueの成果物（E02-01, E02-03, E02-04, E02-05, E02-06, E02-07）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -1414,7 +1414,7 @@
   ],
   "out_of_scope": [
    "認可・チケット（E05-G05）、origin分離の負例一式（E40-03）",
-   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-04, E02-05, E02-06）",
+   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-04, E02-05, E02-06, E02-07）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -1583,7 +1583,7 @@
   ],
   "out_of_scope": [
    "quota実装（E22-01）、ライフサイクル制御の本実装（E06-04）",
-   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-03, E02-05, E02-06）",
+   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-03, E02-05, E02-06, E02-07）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -1756,7 +1756,7 @@
   "out_of_scope": [
    "資格情報境界・egressの決定（E40-06）",
    "実装",
-   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-03, E02-04, E02-06）",
+   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-03, E02-04, E02-06, E02-07）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -1911,7 +1911,7 @@
   ],
   "out_of_scope": [
    "gateway実装、本番用ドメインの最終決定",
-   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-03, E02-04, E02-05）",
+   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-03, E02-04, E02-05, E02-07）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -1956,7 +1956,8 @@
   "requirement_acceptance_refs": [
    "SEC-04-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#274",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -1975,7 +1976,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "needs-decision",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -1984,7 +1985,6 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:needs-decision",
    "plan:managed"
   ]
  },
@@ -2434,7 +2434,9 @@
   "design_refs": [
    "§13, §15, §29.14"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09: Cloudflareアカウントには他プロジェクトの本番資源がある。検証資源は `katastudio-spike-` で始まる名前に限り、他の資源を操作しない（docs/operations/prerequisites.md）。KataStudio専用アカウントへの分離と請求通知の設定を本Issueで判断・実施する"
+  ],
   "title": "隔離テスト用Cloudflare環境・secret管理・費用アラートの整備",
   "summary": "統合試験・セキュリティ負例試験を実行するための、本番と分離したCloudflareテスト環境（Workers、DO、D1、R2、Containers）の構成定義、secretの注入手順、費用アラートと手動kill手順を整備する。",
   "adr_related": [],
@@ -3137,7 +3139,8 @@
    "§8, §29.4"
   ],
   "research_notes": [
-   "調査（docs/planning/research/04-code-server-origin.md）: Storage Access APIはユーザー操作とプロンプトが必要で初回体験に使えない。CHIPS（Partitioned）Cookieが必要。2階層ワイルドカードはUniversal SSL対象外"
+   "調査（docs/planning/research/04-code-server-origin.md）: Storage Access APIはユーザー操作とプロンプトが必要で初回体験に使えない。CHIPS（Partitioned）Cookieが必要。2階層ワイルドカードはUniversal SSL対象外",
+   "2026-12-09: 独自ドメインは未取得（E02-06、条件付き）。workers.dev はPublic Suffix Listに登録されており同じアカウントのWorkerは同じsiteになるため、site分離の負例は、用途ごとに別の Pages プロジェクト（`<project>.pages.dev` はプロジェクトごとに別site）を入口にして検証する。Pages Functions での WebSocket 中継が成立しない場合、site分離の負例は E02-07（独自ドメイン確保）で行う"
   ],
   "title": "Origin分離・接続チケット・ポート横取り Spike",
   "summary": "Studio・Preview・IDEを別siteに置いた構成で、Cookie、CSRF、WebSocket、HMR、リダイレクト、ポート横取り、別テナントの負例を実ブラウザで検証し、接続チケットとgateway側セッションの方式を確定する。",
@@ -24843,6 +24846,7 @@
    "SB-05"
   ],
   "depends_on": [
+   "E02-07",
    "E05-G03",
    "E19-00"
   ],
@@ -36306,6 +36310,151 @@
    "execution:human-required",
    "risk:high",
    "status:blocked",
+   "plan:managed"
+  ]
+ },
+ {
+  "id": "E02-07",
+  "epic": "E02",
+  "milestone": "R3",
+  "priority": "P0",
+  "type": "documentation",
+  "areas": [
+   "infrastructure",
+   "security"
+  ],
+  "risk": "high",
+  "execution": {
+   "mode": "parallelizable",
+   "human_required": true,
+   "conflict_groups": [],
+   "shared_files": [],
+   "review_focus": [
+    "各事実に一次資料の参照（URL・取得日またはcommit SHA）があるか",
+    "推測と確認済み事実が区別されているか"
+   ]
+  },
+  "requirements": [
+   "SEC-04"
+  ],
+  "depends_on": [],
+  "adr_refs": [],
+  "split_from": [
+   "E40-03"
+  ],
+  "test_plan": {
+   "normal": [
+    "各ドメインのワイルドカード名前解決とTLS証明書の有効性を確認する"
+   ],
+   "edge": [
+    "2階層サブドメインが必要になる命名を採用していないことを確認する"
+   ],
+   "failure": [
+    "ドメインを確保できない場合にE19-01がblockedのままであることを確認する"
+   ],
+   "security": [
+    "秘密の模擬値（canary）と個人情報が、成果物・ログ・コミット・Issue/PR本文に含まれないことを検査する"
+   ],
+   "regression": [
+    "`python3 planning/validate-plan.py` がPASSし、既存のIssue・ADR・設計書との矛盾が生じていない"
+   ]
+  },
+  "acceptance_tests": [
+   {
+    "id": "E02-07-AT01",
+    "given": "ドメインが未確保の状態",
+    "when": "人間が取得・割当を行う",
+    "then": "3つの別registrable domainとワイルドカードDNSが有効で、構成が記録されている",
+    "status": "not_run"
+   },
+   {
+    "id": "E02-07-AT02",
+    "given": "E40-03で未検証として残したsite分離の負例",
+    "when": "確保したドメインで再実行する",
+    "then": "全て拒否される、または不成立のブラウザが記録されている",
+    "status": "not_run"
+   }
+  ],
+  "scope": [
+   "3ドメインの取得（または保有ドメインの割当）と、1階層ワイルドカードで足りる命名規則",
+   "Cloudflareゾーン・DNS・証明書の構成記録（秘密を含めない）",
+   "Public Suffix List 登録の要否の判断と残余リスク",
+   "workers.dev・pages.dev で未検証として残したsite分離の負例の再実行（E40-03の残り）"
+  ],
+  "out_of_scope": [
+   "同じEpicの他Sub-issueの成果物（E02-01, E02-02, E02-03, E02-04, E02-05, E02-06）",
+   "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
+  ],
+  "technical_design": [
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（該当なし（拘束的に参照するADRなし））へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
+  ],
+  "expected_files": [
+   "docs/operations/domains.md"
+  ],
+  "architecture_constraints": [
+   "課金リソースの作成・本番デプロイは人間の承認後のみ。版はlockfile/digestで固定する",
+   "非root・UID・同一Sandbox内の別プロセスを隔離境界とみなさない。成立しない場合は外部提供No-Go（§29.1）"
+  ],
+  "security_considerations": [
+   "CIのsecretをfork PRへ渡さない。課金リソースの作成権限・本番デプロイ権限をCIと自律エージェントに与えない",
+   "試験は自分の隔離環境でのみ実行し、実秘密の代わりに模擬秘密（canary値）を使用する"
+  ],
+  "rollback": [
+   "文書はGit履歴でrevert可能。誤りが判明した場合は訂正履歴を残し、参照しているIssue・ADRを更新する"
+  ],
+  "pre_start_decisions": [
+   "ドメイン取得費用の承認と取得作業（人間のみ実施可能）"
+  ],
+  "design_refs": [
+   "§29.4"
+  ],
+  "research_notes": [],
+  "title": "本番用ドメイン（Studio／Preview／IDEの別registrable domain）の確保と構成",
+  "summary": "R0では Cloudflare が自動で付与するドメイン（workers.dev・pages.dev）で検証した（E02-06）。実利用者を扱う段階の前に、Studio・Preview・IDE それぞれ別の registrable domain を確保し、ワイルドカードDNS・証明書・Public Suffix List 登録の要否を決めて構成を記録する。",
+  "adr_related": [
+   "ADR-036"
+  ],
+  "decides_adrs": [],
+  "acceptance": [
+   "3つの別registrable domainとワイルドカードDNSが有効で、構成が記録されている",
+   "全て拒否される、または不成立のブラウザが記録されている"
+  ],
+  "acceptance_requirement_ids": [
+   "SEC-04"
+  ],
+  "requirement_acceptance_refs": [
+   "SEC-04-AT"
+  ],
+  "status": "planned",
+  "evidence_required": [
+   "commit SHA",
+   "固定版・環境",
+   "実行コマンドと秘密除去済み結果",
+   "負例試験",
+   "残余リスク・未達事項"
+  ],
+  "definition_of_done": [
+   "Acceptance Criteriaの全項目を、記載したGiven/When/Thenのとおり実行し結果をPRに添付した（未実行の項目を成功と記録しない）",
+   "Test Planの5分類（Normal/Edge/Failure/Security/Regression）の各項目が自動テストまたは記録済み手順として存在し、CIが成功している",
+   "Required Evidenceを秘密除去のうえPRまたはdocs/配下に保存した",
+   "実装者と別のレビュー担当がReview Focusに沿ってレビューし、Critical/High指摘が解消されている（type:adr・type:security・risk:critical／highのIssueは人間のレビュー承認が必須。それ以外は別エージェントによるレビューも可）",
+   "自Issueの受入試験定義（planning/acceptance-tests.json）を実装PRで変更していない（変更が必要な場合は別PRで人間の承認を得る）",
+   "Technical DesignがScope以上の具体性を持たない場合、実装の最初のコミットで設計メモ（データ構造・インターフェース・失敗時の挙動）をPRに追加し、レビューを受けてから実装した",
+   "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
+   "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
+   "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
+  ],
+  "plan_state": "needs-decision",
+  "labels": [
+   "priority:P0",
+   "type:documentation",
+   "area:infrastructure",
+   "area:security",
+   "execution:parallelizable",
+   "execution:human-required",
+   "risk:high",
+   "status:needs-decision",
    "plan:managed"
   ]
  }

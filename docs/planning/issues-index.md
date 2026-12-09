@@ -20,7 +20,7 @@
 
 ## E02 (#2) Sandbox SDK実地Spikeと実行基盤の決定
 
-優先 P0 ／ 完了Milestone R0 ／ 要求: AG-01, ED-01, OPS-01, PR-01, SB-01, SB-02, SB-03, SB-05, SEC-04
+優先 P0 ／ 完了Milestone R3 ／ 要求: AG-01, ED-01, OPS-01, PR-01, SB-01, SB-02, SB-03, SB-05, SEC-04
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
@@ -29,7 +29,8 @@
 | E02-03 (#71) | R0 | P0 | spike | high | para+human | blocked | Preview中継（Vite HMR・Hono API・WebSocket・ポート到達）Spike | E02-01 |
 | E02-04 (#72) | R0 | P0 | spike | high | para+human | blocked | Sandboxライフサイクル（揮発ディスク・idle・停止シグナル・費用）Spike | E02-01 |
 | E02-05 (#83) | R0 | P0 | adr | critical | para+human | blocked | Sandbox SDK 1.x前提の実行基盤設計改訂（ADR-002） | E01-07, E02-02, E02-03, E02-04 |
-| E02-06 (#49) | R0 | P0 | documentation | high | para+human | needs-decision | 検証用ドメイン（Studio／Preview／IDEの別registrable domain）とDNS構成の確保 | — |
+| E02-06 (#49) | R0 | P0 | documentation | high | para+human | done | 検証用ドメイン（Studio／Preview／IDEの別registrable domain）とDNS構成の確保 | — |
+| E02-07 | R3 | P0 | documentation | high | para+human | needs-decision | 本番用ドメイン（Studio／Preview／IDEの別registrable domain）の確保と構成 | — |
 
 ## E03 (#3) 基盤モノレポ・CI・開発規約・テスト環境
 
@@ -214,7 +215,7 @@
 | E19-03 (#167) | R2 | P0 | feature | high | para | blocked | xterm.js端末クライアント（安全設定・フロー制御・再接続・IME） | E18-02, E06-02 |
 | E19-02 (#166) | R2 | P0 | feature | high | para | blocked | IDE／Preview／PTYのgateway中継（固定サービス種別・ヘッダ除去・Origin検査） | E04-03, E06-02 |
 | E19-00 (#231) | R2 | P0 | feature | high | para | blocked | PTY・IDE・Previewの開発画面への統合（内部検証用） | E19-02, E19-03, E18-04, E07-01, E30-06 |
-| E19-01 (#240) | R3 | P0 | security | critical | para+human | blocked | 認可付きgatewayとorigin・接続チケットの本統合 | E05-G03, E19-00 |
+| E19-01 (#240) | R3 | P0 | security | critical | para+human | blocked | 認可付きgatewayとorigin・接続チケットの本統合 | E02-07, E05-G03, E19-00 |
 | E19-04 (#245) | R3 | P0 | test | high | para | blocked | ブラウザ境界の負例E2E（実ブラウザ・複数テナント） | E19-01 |
 | E19-05 (#132) | R1 | P0 | security | high | para+human | blocked | 内部検証環境の到達制限（運営者のみ到達可能・テストPrincipalの環境限定） | E03-03 |
 

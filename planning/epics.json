@@ -90,7 +90,8 @@
    "E02-03",
    "E02-04",
    "E02-05",
-   "E02-06"
+   "E02-06",
+   "E02-07"
   ],
   "requirements": [
    "AG-01",
@@ -104,7 +105,7 @@
    "SEC-04"
   ],
   "priority": "P0",
-  "milestone": "R0",
+  "milestone": "R3",
   "adr_refs": [
    "ADR-002",
    "ADR-010",
