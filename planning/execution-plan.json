@@ -650,10 +650,7 @@
   "E40-08",
   "E12-01"
  ],
- "initial_needs_decision": [
-  "E02-06",
-  "E03-05"
- ],
+ "initial_needs_decision": [],
  "human_required": [
   "E01-01",
   "E01-02",

@@ -1956,7 +1956,8 @@
   "requirement_acceptance_refs": [
    "SEC-04-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "(pending)",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -1975,7 +1976,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "needs-decision",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -1984,7 +1985,6 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:needs-decision",
    "plan:managed"
   ]
  },
@@ -2434,7 +2434,9 @@
   "design_refs": [
    "§13, §15, §29.14"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09: Cloudflareアカウントには他プロジェクトの本番資源がある。検証資源は `katastudio-spike-` で始まる名前に限り、他の資源を操作しない（docs/operations/prerequisites.md）。KataStudio専用アカウントへの分離と請求通知の設定を本Issueで判断・実施する"
+  ],
   "title": "隔離テスト用Cloudflare環境・secret管理・費用アラートの整備",
   "summary": "統合試験・セキュリティ負例試験を実行するための、本番と分離したCloudflareテスト環境（Workers、DO、D1、R2、Containers）の構成定義、secretの注入手順、費用アラートと手動kill手順を整備する。",
   "adr_related": [],
@@ -3137,7 +3139,8 @@
    "§8, §29.4"
   ],
   "research_notes": [
-   "調査（docs/planning/research/04-code-server-origin.md）: Storage Access APIはユーザー操作とプロンプトが必要で初回体験に使えない。CHIPS（Partitioned）Cookieが必要。2階層ワイルドカードはUniversal SSL対象外"
+   "調査（docs/planning/research/04-code-server-origin.md）: Storage Access APIはユーザー操作とプロンプトが必要で初回体験に使えない。CHIPS（Partitioned）Cookieが必要。2階層ワイルドカードはUniversal SSL対象外",
+   "2026-12-09: 検証用ドメインは workers.dev（E02-06、条件付き）。workers.dev はPublic Suffix Listに登録されており、同じアカウントのWorkerは同じsiteになるため、site分離に依存する負例（SameSite、Partitioned Cookie等）は独自ドメインの確保まで未検証として残す。origin単位の負例はこの構成で検証する"
   ],
   "title": "Origin分離・接続チケット・ポート横取り Spike",
   "summary": "Studio・Preview・IDEを別siteに置いた構成で、Cookie、CSRF、WebSocket、HMR、リダイレクト、ポート横取り、別テナントの負例を実ブラウザで検証し、接続チケットとgateway側セッションの方式を確定する。",
@@ -24921,7 +24924,8 @@
    "PR単位でrevertできること。ただし防御を外すrevertは同等の代替防御が有効であることを確認してから行う"
   ],
   "pre_start_decisions": [
-   "完了時に人間が負例結果を確認して承認する"
+   "完了時に人間が負例結果を確認して承認する",
+   "Studio・Preview・IDE用に3つの別registrable domainを確保すること（R0はworkers.devで代替したため。docs/operations/domains.md）"
   ],
   "design_refs": [
    "§29.4"
@@ -32146,7 +32150,8 @@
    "LEG-01-AT",
    "OPS-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "(pending)",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -32165,7 +32170,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "needs-decision",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -32174,7 +32179,6 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:needs-decision",
    "plan:managed"
   ]
  },
