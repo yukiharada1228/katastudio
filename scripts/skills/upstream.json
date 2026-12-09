@@ -1,0 +1,8 @@
+{
+  "repository": "yukiharada1228/engineering-video-skills",
+  "commit": "454e0d9ff50cc13487eed95929847ced25713acc",
+  "decidedBy": "E01-08 (docs/legal/skills-redistribution.md), 2026-12-09",
+  "skillsTree": "7a6bb47c8b4242f04b1cc2fa230bc422936e71c7",
+  "licenseBlob": "08f2ef45fc7bc64969b7a861c2178701e5bdddc7",
+  "note": "skillsTree and licenseBlob are the git object IDs of skills/ and LICENSE at the commit; `--check` recomputes them from packages/skills/upstream offline"
+}

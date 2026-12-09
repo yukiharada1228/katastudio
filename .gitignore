@@ -12,3 +12,5 @@ scripts/ci/__toolchain_probe__.ts
 
 # planning/src build by-products
 planning/src/_*.json
+packages/skills/.upstream.*
+packages/skills/manifest.json.tmp-*

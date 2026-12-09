@@ -1,0 +1,21 @@
+{
+  "name": "@katastudio/skills",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agent Skills shipped with KataStudio-generated apps: the upstream engineering-video-skills (upstream/, its own LICENSE) and the manifest",
+  "license": "MIT",
+  "files": [
+    "manifest.json",
+    "upstream/",
+    "LICENSE",
+    "README.md"
+  ],
+  "kata": {
+    "skipScripts": {
+      "typecheck": "data only (no TypeScript); the sync script is checked at the repository root",
+      "lint": "data only; upstream files must not be modified",
+      "test": "covered by tests/skills at the repository root and `npm run check:skills`",
+      "build": "nothing to build; files are shipped as they are"
+    }
+  }
+}

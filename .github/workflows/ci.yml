@@ -46,6 +46,8 @@ jobs:
         run: npm run check:license
       - name: secrets
         run: npm run check:secrets
+      - name: skills (upstream copy matches packages/skills/manifest.json)
+        run: npm run check:skills
       - name: plan validation
         run: python3 planning/validate-plan.py
       - name: plan tool tests (validator negative fixtures, status sync)
