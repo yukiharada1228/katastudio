@@ -97,21 +97,23 @@
  {
   "id": "ADR-003",
   "title": "PTY・IDE・Previewの中継と認証方式",
-  "status": "proposed",
+  "status": "accepted",
   "context": "PTY・IDE・Previewを管理プレーンのgateway経由で認証付きに中継する方式。code-serverのCookie認証は別site iframeで使えない。",
   "options": [
-   "A: gatewayが認証を全面的に担い、code-serverは --auth none",
-   "B: code-server内蔵認証を併用"
+   "A: gatewayが認証を全面的に担い、code-serverは --auth none（ホスト提供専用）",
+   "B: code-server内蔵認証を併用（ホスト提供専用）",
+   "C: ローカル: Studioのローカルサーバが固定のPTYだけを中継（Host・Origin検査、Sec-WebSocket-Protocolでセッション）。IDEなし。Previewは中継せずlocalhostのdevサーバを直接開く"
   ],
   "criteria": [
    "別site iframeでの成立、チケットをURLに残さないこと、Origin検査"
   ],
-  "recommendation": "A。固定サービス種別のみ中継し内蔵port proxyを無効化する。",
+  "recommendation": "C（ローカル実行版）。Aはホスト提供を再開する場合の候補として残す（固定サービス種別のみ中継し内蔵port proxyを無効化する）。",
   "risks": [
-   "同一コンテナ内からIDEへ無認証で到達できる"
+   "同一コンテナ内からIDEへ無認証で到達できる（ホスト提供の場合）",
+   "ローカル: Previewを中継しないため、devサーバのポートを他のプロセスが取ると偽のPreviewが表示される（ADR-036の条件で軽減）"
   ],
   "verification": [
-   "E02-02、E40-03、E19-04"
+   "E02-02、E40-03、E19-04、E19-02"
   ],
   "owner_issues": [
    "E40-03",
@@ -127,8 +129,11 @@
   ],
   "human_approval": "",
   "research_findings": [
-   "PTY中継はWebSocket Hibernationを使えずDOが常駐する"
+   "PTY中継はWebSocket Hibernationを使えずDOが常駐する",
+   "E40-03（2026-12-09）: Sec-WebSocket-Protocolでセッションを渡す方式はChromium 159・Chrome 158・Playwright Firefox・WebKitで成立し、サーバが応答で選んだkata.v1だけがブラウザへ返る",
+   "E40-03: 使用済み・期限切れ・種別違いの起動トークンと、別の起動回のセッションは、ブラウザ内からPTY・APIへ提示して4ブラウザで拒否された（T-01〜T-04）。同じoriginに残ったService Workerは起動トークンを自分で交換し、APIとPTYを使えた（S-02b）"
   ],
+  "decision": "2026-12-09、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではCを採用する。gatewayを置かず、Studioのローカルサーバ（127.0.0.1）がPTYだけをWebSocketで中継する。WebSocketはHostとOriginの一致を必須にし、セッションはSec-WebSocket-Protocol（kata.v1とkata.session.<session>）で渡す（ブラウザのWebSocket APIは任意のヘッダを付けられず、URLに載せると履歴・ログに残るため）。IDE（code-server）は置かない（利用者自身のエディタ。docs/planning/fallback-analysis.md）。Previewは中継せず、localhostのdevサーバをsandbox付きiframe（allow-top-navigationなし）または別タブで直接開く。A・Bはホスト提供（gateway・code-server・別site iframe）専用のため対象外（deferred）とし、ADR-001を改めて決定してホスト提供を再開する場合に再検討する。理由: E40-03の実測（Chromium 159・Chrome 158・Playwright Firefox 159・WebKit 27.2）で、この方式のPTY接続は正規のStudioページからは成立し、他サイト・Previewからは漏れたセッションを持っていてもOrigin検査で拒否された。ブラウザ内のStudio originのページから、使用済みの起動トークン、期限切れの起動トークン、種別違い（未使用の起動トークンをセッションとして提示）、別の起動回のセッション（自分の有効なセッションを持つ2つ目のStudioに提示）をPTYとAPIへ提示すると、4ブラウザすべてで拒否された。測ったのはPTYとAPIで、IDE（ローカル版に無い）とPreview（中継しない）への接続は対象外。ただし、Studioのoriginに以前のコードが残したService Workerがあると、起動トークンを横取りされてPTYを使われる（ADR-036の条件(3)で防ぐ）。Previewのiframeはsandboxを付けた場合にだけtopの遷移が止まった（付けない場合、ユーザー操作の扱いで遷移した）",
   "decision_issue": "E40-03",
   "referenced_by_issues": [
    "E40-03",
@@ -605,7 +610,7 @@
  {
   "id": "ADR-016",
   "title": "Drizzle／Wranglerの固定版・生成物配置・適用履歴",
-  "status": "proposed",
+  "status": "accepted",
   "context": "Drizzleの版により生成物形式が異なる。Wranglerの適用履歴はhashを持たない。",
   "options": [
    "A: 現行安定版（0.45系、VideoQと同じ）",
@@ -614,12 +619,16 @@
   "criteria": [
    "安定性、Wranglerとの適合、VideoQとの差、移行コスト"
   ],
-  "recommendation": "Spike（E26-03）後に人間が決定。migrations_patternで適合させ、自前manifestでhashを保証する。",
+  "recommendation": "B（1.0.0-rc.6を完全固定）。migrations_patternで適合させ、自前manifestでhashと順序を保証する。",
   "risks": [
-   "1.0安定版での再移行"
+   "1.0安定版での再移行",
+   "rcのため1.0.0安定版で生成物形式・hintsの仕様が変わる",
+   "VideoQ（0.45系）との差。relations の import 先（1.0 rcのルートは relations を export しない）と生成物形式の変換が抽出時に必要",
+   "同じ秒の生成による時刻プレフィックスの重複と適用順の反転",
+   "wranglerの既定の外部送信（テレメトリ・更新確認・cf.json取得）。環境変数で止めない起動経路が残るとADR-050に反する"
   ],
   "verification": [
-   "E26-03、E26-06"
+   "E26-03、E26-06、E26-02"
   ],
   "owner_issues": [
    "E26-03"
@@ -630,10 +639,20 @@
    "DB-06"
   ],
   "related_adrs": [],
-  "human_approval": "採用版の承認",
+  "human_approval": "採用版の承認: 委任に基づき実装担当が決定（2026-12-09、docs/planning/delegation.md）。所有者へ報告し、所有者はいつでも覆せる",
   "research_findings": [
-   "wrangler 4.98.0で migrations_pattern 追加。d1_migrationsは id／name／applied_at のみ"
+   "wrangler 4.98.0で migrations_pattern 追加。d1_migrationsは id／name／applied_at のみ",
+   "E26-03実測（wrangler 4.167.0、ローカルD1）: 0.31.11はフラット形式＋meta/_journal.jsonで既定設定のまま適用でき、1.0.0-rc.6は <時刻>_<name>/migration.sql＋snapshot.jsonで migrations_pattern 指定により適用できた。再applyは両版とも「No migrations to apply」",
+   "E26-03実測: d1_migrationsはhash列を持たず、適用済みファイルの改変はWranglerでもdrizzle-kit checkでも検出されない",
+   "E26-03実測: drizzle-kit 0.31.11の列名変更は非TTYで「Interactive prompts require a TTY terminal」となり終了コード0、ファイルを作らない。1.0.0-rc.6は --output json で missing_hints（exit 2）を返し --hints で解決できる",
+   "E26-03実測: 1.0.0-rc.6は同じ秒に生成したmigrationに同じ時刻プレフィックスを付け、Wranglerは同値を名前の辞書順で並べるため生成順と逆に適用した（SQLite生成器は親フォルダの時刻を考慮しない）",
+   "E26-03実測: 途中で失敗したmigrationは1件分の全文が無効になり、先行の成功分は履歴に残る。テーブル再構築（PRAGMA foreign_keys=OFF＋DROP TABLE）はD1で foreign_keys が変わらず、ON DELETE CASCADE の子の行が消えた（両版、エラーなし）",
+   "E26-03実測: D1で db.transaction() は両版とも最初の begin で D1_ERROR になる。db.batch() は途中の UNIQUE／FK 違反で全体が無効になる",
+   "E26-03実測（spikes/e26-03/egress.sh、記録用proxyで全接続を拒否）: 既定の d1 migrations apply --local は sparrow.cloudflare.com（テレメトリ）、registry.npmjs.org（更新確認）、workers.cloudflare.com（Miniflareのcf.json）へ接続した。WRANGLER_SEND_METRICS=false＋WRANGLER_HIDE_BANNER=true＋CLOUDFLARE_CF_FETCH_ENABLED=false で接続0件。send_metrics: false（wrangler.jsonc）でもテレメトリは止まる",
+   "wrangler 4.167.0のソース: 設定が無ければmetrics.jsonに enabled: true を書いて送信する（getMetricsConfig）。バナー以外の updateCheck() 呼び出し3か所は止める環境変数が無い",
+   "@better-auth/drizzle-adapter 1.7.30 の peer（drizzle-orm ^0.45.2 || >=1.0.0-rc.1 <2.0.0）は両版を含む"
   ],
+  "decision": "2026-12-09、Bを採用する。drizzle-orm／drizzle-kit 1.0.0-rc.6 を ^ なしで完全固定し（lockfileをコミット）、wrangler 4.167.0（migrations_patternのため下限4.98.0）の migrations_dir \"migrations\" ＋ migrations_pattern \"migrations/*/migration.sql\" でローカルD1へ適用する。適用履歴はWranglerの d1_migrations とし、Drizzleのmigrator（__drizzle_migrations）と drizzle-kit push は使わない。理由: E26-03の実測（docs/spikes/E26-03.md）で、Wrangler適合・冪等性・migration単位のロールバック・transaction／batchの挙動・d1_migrationsの内容は両版で同じだった。差は非対話での生成で、0.31は列名変更をTTYなしで生成できず、失敗しても終了コード0を返す。KataStudioではClaude Code（非TTY）とkata CLIがmigrationを生成するため、判断が要る差分をexit 2と機械可読な応答で返し --hints で解決できる1.0 rcを選ぶ。0.45を選んでも1.0への移行は後で必ず発生する。条件: (1) 同じ秒の生成で時刻プレフィックスが重複するとWranglerの適用順が生成順と逆になり得るため、E26-02で重複を検出し、E26-06のmanifestで順序を検査する。(2) 適用済みSQLの改変はd1_migrationsでもdrizzle-kit checkでも検出されないため、E26-06のmanifestでhashを検査する。(3) テーブル再構築はCASCADEの子の行をエラーなしに消すため、E26-04で防止策を決めるまで自動適用しない。(4) D1で db.transaction() は必ず失敗するため使わず、複数文の原子性は db.batch() で得る。(5) 1.0.0安定版の公開後2週間以上経ってから spikes/e26-03/run.sh を再実行して更新を判断する。(6) wrangler 4.167.0は既定で利用状況テレメトリ（deviceId付き）を送り、npmへ更新確認し、Miniflareがcf.jsonを取得するため、Studio・kata CLIがwranglerを起動するときは WRANGLER_SEND_METRICS=false・WRANGLER_HIDE_BANNER=true・CLOUDFLARE_CF_FETCH_ENABLED=false を必ず設定し、生成アプリのwrangler.jsoncに \"send_metrics\": false を入れる（ADR-050・T-25）。wrangler telemetry disable は利用者のグローバル設定を変えるので使わない。バナー以外の更新確認（設定の未知フィールド・想定外のエラー・新しすぎるcompatibility_date）は止める手段が無いため、E19-01でT-25の例外として扱いを決め、wranglerの更新時は spikes/e26-03/egress.sh で外部接続ゼロを再確認する。委任に基づく決定（docs/planning/delegation.md）",
   "decision_issue": "E26-03",
   "referenced_by_issues": [
    "E26-03",
@@ -1414,21 +1433,26 @@
  {
   "id": "ADR-036",
   "title": "originと接続権限",
-  "status": "proposed",
+  "status": "accepted",
   "context": "Studio・Preview・IDEの別site分離、Cookie、接続チケット。",
   "options": [
-   "A: 3つの別registrable domain、Partitioned Cookie、一回使用チケット",
-   "B: 同一siteのサブドメイン分離"
+   "A: 3つの別registrable domain、Partitioned Cookie、一回使用チケット（ホスト提供専用）",
+   "B: 同一siteのサブドメイン分離（ホスト提供専用）",
+   "C: ローカル: Studio＝http://127.0.0.1:<port>、条件(3)により起動ごとの http://k<乱数>.localhost:<port>（Cookieなし、一回使用の起動トークン→sessionStorage＋ヘッダ、Host／Origin検査、frame-ancestors 'none'、COOP）、Preview＝http://localhost:<別port>（sandbox付きiframeまたは別タブ）"
   ],
   "criteria": [
-   "管理CookieがPreview／IDEへ送られないこと、第三者Cookie制限下での成立"
+   "管理CookieがPreview／IDEへ送られないこと、第三者Cookie制限下での成立",
+   "ローカル: Preview・他サイトのページからStudioのAPI・PTY・保存データを使えないこと（ブラウザの挙動差に依らない）"
   ],
-  "recommendation": "A。",
+  "recommendation": "C（ローカル実行版）。Aはホスト提供を再開する場合の候補として残す。",
   "risks": [
-   "ブラウザごとの挙動差、ドメイン費用"
+   "ブラウザごとの挙動差、ドメイン費用（ホスト提供の場合）",
+   "ローカル: 同じoriginに残ったService Worker・保存データ（127.0.0.1:<port>・localhost:<port>）は、後から同じポートで動く別のサーバのページも制御する。Studioのoriginに残ると起動トークンとPTYを奪われる（条件(3)を満たすまで残る）",
+   "ローカル: 起動ごとの k<乱数>.localhost はPreview localhost:Pと同じsiteになる見込みで、この方式での負例は未実施（E19-01で再実行）",
+   "ローカル: Previewのポート横取り（正規のdevサーバ停止後の再bind、::1／127.0.0.1の片側の先取り）はブラウザ側では防げない"
   ],
   "verification": [
-   "E40-03、E19-04"
+   "E40-03、E19-01、E19-04"
   ],
   "owner_issues": [
    "E40-03",
@@ -1438,10 +1462,17 @@
    "SEC-04"
   ],
   "related_adrs": [],
-  "human_approval": "ドメイン取得",
+  "human_approval": "ドメイン取得（ホスト提供を再開する場合のみ）",
   "research_findings": [
-   "2階層ワイルドカードは有料証明書が必要"
+   "2階層ワイルドカードは有料証明書が必要",
+   "E40-03（2026-12-09）: localhost:Pで設定したCookieはlocalhost:Qへ送られ、127.0.0.1:Pへは送られない。127.0.0.1:Sに置いたSameSite=StrictのCookieは127.0.0.1の別ポートのdevサーバへ送られた（4ブラウザ）",
+   "E40-03: Previewからのcredentials付きfetch・単純POST・preflight付きPOST、他サイトのフォームPOST・WebSocket（漏れたセッション付きを含む）はOrigin検査で403、DNS rebinding（Chromium・Chrome・Firefox）はHost検査で421、他サイトのiframe埋め込みはframe-ancestors／XFOで表示されない。Origin検査を外すとWebSocketは他サイトから開けた（ブラウザは止めない）",
+   "E40-03: 4ブラウザとも、Service Workerの登録はoriginごと（ポート・ホスト名で分離）だが、同じoriginに別のサーバが来ても残り、/sw.jsが404でも登録は消えない。残ったService Workerは起動URLへの遷移を横取りし、fragment（起動トークン）を読めた。さらに自分で /api/session に交換し（Originは同一originなので通る）、APIとPTYを使えた（S-02b）",
+   "E40-03: 起動ごとの http://k<乱数>.localhost:<port> は4ブラウザともloopbackに解決され、127.0.0.1:Xと以前の名前に残したSWの影響を受けずに起動できた。127.0.0.1だけで待ち受けると、Chromium・Chrome・WebKitは同じポートの::1の別プロセスへつながった（Firefoxは127.0.0.1へ）。::1を明示bindすると他のプロセスは同じ::1:portを取れない（S-03、PT-12、PT-13）",
+   "E40-03: SWのスクリプト取得に削除用のSWとClear-Site-Dataを返しても、1回目の起動は横取りされた。Chromium・Chrome・WebKitは2回目から正規のStudioを表示し、Firefoxは2回目も横取りされた（S-04）",
+   "E40-03: Chromium・Chrome・WebKitはlocalhostを::1優先で、Firefoxは127.0.0.1優先で接続した。Node.jsのlisten('localhost')はこのmacOSで::1だけにbindした"
   ],
+  "decision": "2026-12-09、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではCを採用する。Studioはloopbackだけで待ち受け、Cookieを使わない（起動トークンはURLのfragmentで一度だけ渡し、Studio originのsessionStorageに置いたセッションをAuthorizationヘッダ・WebSocketのSec-WebSocket-Protocolで送る）。Studioを開く名前は、E40-03で実測した http://127.0.0.1:<port> から、条件(3)により起動ごとの http://k<乱数>.localhost:<port> へ移す。全経路でHostをその名前:<port>に限定し、状態を変える要求とWebSocketはOriginの一致を必須にし、CSP frame-ancestors 'none'・X-Frame-Options DENY・Cross-Origin-Opener-Policy same-originを付ける。Previewは http://localhost:<別port> とし、Studio内に置く場合はsandbox（allow-top-navigationなし）のiframeにする。A・B（別registrable domain、Partitioned Cookie、gatewayの接続チケット）はホスト提供専用のため対象外（deferred）とし、ADR-001を改めて決定してホスト提供を再開する場合に再検討する。理由: E40-03の実測（Chromium 159.0.8154.6、Chrome 158.0.8127.108、Playwright Firefox・WebKit。docs/spikes/E40-03.md）で、ポートが違ってもCookieは共有される（RFC 6265 §8.5）一方、Cookieを使わずヘッダで送るセッション、Host・Origin検査、frame-ancestors、COOPにより、Preview・他サイトからのAPI・WebSocket・埋め込みは4ブラウザすべてで拒否され、DNS rebindingはChromium・Chrome・Firefoxで拒否された（WebKitはホスト名の解決を差し替えられず未実施）。一方、同じoriginに残ったService Workerは起動URLへの遷移を横取りし、起動トークンを自分で交換してAPIとPTYを使えた（4ブラウザ）。SWを残すのに要るのは、そのoriginでスクリプトを実行でき、同一originに中身を決められるJavaScriptのURLがあることで、利用者の権限でコードを実行できる攻撃者に限らない（利用者がStudioの外で同じポートに立てたサーバの第三者スクリプト、127.0.0.1で開いたPreviewの生成アプリ等）。ポート範囲の予約はOSが強制しないため、これだけでは防げない。条件（後続Issueで実装する）: (1) Studioはloopbackのアドレスを明示してbindし、bindに失敗したら起動URLを開かずに終了する。(2) Previewのポートは127.0.0.1と::1の両方を、正規のdevサーバ（またはStudioの中継）が確保する（片方だけだと他のプロセスがもう一方を取り、ブラウザのlocalhostがそちらへつながる）。Previewを127.0.0.1で開かない。(3) 起動URLのoriginに以前のコードが残したService Workerが無いことを保証する。採る方式は、起動ごとに新しいorigin http://k<乱数>.localhost:<port> を使い、127.0.0.1と::1の両方を明示bindし（どちらかが失敗したら終了）、Hostはその名前だけを許すこと（E40-03 S-03で4ブラウザとも古いSWの影響を受けずに起動できた）。この方式ではStudioがPreview localhost:Pと同じsiteになる見込みのため、E19-01はこの方式で負例を4ブラウザで再実行し、拒否されない負例があれば採らない。採れない場合は http://127.0.0.1:<port> のまま、ポートを一時ポート範囲から毎回選び、SWのスクリプト取得に削除用のSWとClear-Site-Dataを返す（2回目以降にしか効かず、Firefoxでは効かなかった）。1回目の横取りが残るため、その場合はこの決定を改めて利用者の承認を得る。「起動トークンが交換されない場合の警告」は、SWが自分で交換するため対策に数えない",
   "decision_issue": "E40-03",
   "referenced_by_issues": [
    "E40-03",
@@ -2069,7 +2100,7 @@
  {
   "id": "ADR-052",
   "title": "Analyzerの型エンジン",
-  "status": "proposed",
+  "status": "accepted",
   "context": "TypeScript 7系は従来のCompiler APIを公開しておらず、新APIは未安定。",
   "options": [
    "A: 構文層はoxc、型層はTypeScript 6系のclassic APIを狭いポート越しに利用",
@@ -2079,9 +2110,11 @@
   "criteria": [
    "安定性、決定性、型解決の必要範囲"
   ],
-  "recommendation": "Spike（E13-03）後に決定。現時点の候補はA。",
+  "recommendation": "Aを修正して採用（構文層もTS6のclassic APIを使い、oxcはP0では使わない）。モジュール解決は `ts.resolveModuleName`、エンジンは別名で完全一致に固定する。TS7の新APIは安定版で同一出力を確認してから移行する。",
   "risks": [
-   "TS6系のサポート終了、TS7との解決結果の差"
+   "TS6系のサポート終了、TS7との解決結果の差",
+   "TS6はin-processで約320〜360MiBのRSSを使う（E17-01の上限設計で考慮する）",
+   "速度・メモリは合成サンプルでの値。実際の生成アプリ（テンプレート未作成）、Windows・x64、watchでの再解析は未計測"
   ],
   "verification": [
    "E13-03"
@@ -2094,7 +2127,15 @@
   ],
   "related_adrs": [],
   "human_approval": "",
-  "research_findings": [],
+  "research_findings": [
+   "E13-03（2026-12-09、docs/spikes/E13-03.md）: 拡張fixture 83項目の抽出率はTS6・TS7.1.1-rcが100%（出力のSHA-256が一致）、TS7.0.2が82／83（exportの無いモジュールへの副作用importをunknown）、oxc 0.162.0が78／83（残り5項目はunknownとして報告、黙った欠落・誤り0）。型エラーと未解決importを含むファイルでも、残りの辺は全方式で抽出できた",
+   "初回の実装（module specifierの getSymbolAtLocation で解決、commit 03c809a）は、拡張fixtureでTS6・TS7とも誤り2件（`./a.css` → vite/clientの外部宣言、`react` → `@types/react`）とunknown 1件（`./side`）を出した（spikes/e13-03/results/fixture/before-fix/）。`ts.resolveModuleName` へ替えて解消した",
+   "決定性: 全4方式 × 3入力で、10回（訪問順を昇順・逆順・shuffleで変える）とmacOS 26.5／Debian 12（いずれもarm64、Node 26.13.1）の出力ハッシュが完全一致",
+   "速度とメモリ（104ファイル、10回のp95＝最大値）: oxc 71ms／27ms、TS6 1024ms／964ms、TS7.0.2 319ms／278ms、TS7.1.1-rc 396ms／228ms（macOS／Linux）。macOSは他の処理で負荷平均14〜25（10コア）の状態の値。同じ機械で交互に実行した比較では、TSX・React・vite/clientの型の追加でTS6のp50が565→637ms、RSSが302→327MiBに増えた。RSSはTS6が約325〜360MiB、TS7はNode約70〜105MiBに加えGoの子プロセスが約105〜175MiB",
+   "版の独立（npm 11.20.0、macOS・Linuxで同じ結果）: Analyzerを生成アプリの依存として入れ、アプリ側に typescript@7.0.2 と `overrides.typescript` を置くと、`\"ts6\": \"npm:typescript@6.0.3\"` は6.0.3のまま、`\"typescript\": \"npm:@typescript/typescript6@6.0.2\"` と `\"typescript\": \"6.0.3\"` は7.0.2に置き換わった。アプリが typescript@6.0.2 を直接依存に持つ場合、`@typescript/typescript6` 形式は6.0.2に重複排除された（spikes/e13-03/results/isolation-*.json）",
+   "TS7の新APIは子プロセスのGo `tsc` とstdio上で通信する。NodeHandle.pathは大文字小文字を区別しないFSで小文字化される。7.0.2と7.1.1-rcでSyntaxKindの番号・ASTの形・公開パス名・snapshot作成APIが変わり、Programのモジュール解決（getResolvedModuleFromModuleSpecifier）は7.1.1-rcで初めて公開された"
+  ],
+  "decision": "2026-12-09、E13-03の実測に基づく決定（PR #295のレビュー指摘を受けて再計測・改訂）: Aを修正して採用する。P0のAnalyzerは、構文と型の両方をTypeScript 6のclassic Compiler API（typescript@6.0.3）から得る。エンジンはAnalyzerパッケージ自身の依存として完全一致で固定し、`typescript` 以外の別名（例: `\"ts6\": \"npm:typescript@6.0.3\"`）で導入する。`typescript` の名前や `@typescript/typescript6`（中で `typescript@^6` を参照する）で依存すると、利用側の `overrides.typescript` や同名パッケージの重複排除で別の版に置き換わることをE13-03で確認したため禁止する。解析対象プロジェクトのTypeScriptは読み込まない。モジュール解決は公開APIの `ts.resolveModuleName`（Programと同じ設定・解決モード、ModuleResolutionCacheを使う）で行い、module specifierの `getSymbolAtLocation` は使わない（exportの無いモジュールを未解決と誤り、CSS等を `declare module '*.css'` の外部宣言へ誤って結ぶ）。TSが解決しない相対パスの既存ファイル（CSS・画像）はそのファイルへの辺とし、外部パッケージはspecifierのパッケージ名（`@types/react` でなく `react`）で表す。エンジン固有の呼出しは狭いポート（ソースファイル取得、子ノード走査、モジュール解決、getSymbolAtLocation、別名の解決、宣言のファイル、型・プロパティ・union・シグネチャ、診断）に閉じ込め、TypeScript 7の新APIへ差し替えられる形にする。oxc（oxc-parser・oxc-resolver）はP0では採用しない。理由: 拡張したfixture（83項目。TSX、React、vite/clientの型、exportの無いモジュールの副作用import、CSSのimportを含む）でTS6とTS7.1.1-rcは全項目を抽出し出力が一致し、辺38本はoxcの出力とも一致した。oxcはtRPCの呼出→procedure（3件）、spreadで合成したDrizzleの列、interfaceを要素とする判別可能unionの5項目を型情報なしでは解決できない（unknownとして報告）。TS6は104ファイル（TSXとReactの型を含む）でp95 1.02秒（macOS、負荷の高い共有機）／0.96秒（Linux VM）で設計書§13の2秒以内を満たし、構文層を別エンジンに分ける利点（速度）より、解決規則が2系統になる不一致の危険が大きい。TS7の新APIは7.0.2では `typescript/unstable/*` でProgramにモジュール解決の呼出しが無く、7.1.1-rcでは公開パス名・SyntaxKindの番号（386中28）・ASTの形（implements句の型）が変わっており、安定版の前提にできない。TS7への移行条件: TypeScript 7.1以降の安定版が `typescript/sync` をunstableでない名前で公開し、spikes/e13-03 の run-all（fixtureと104・504ファイルの合成サンプル、10回×macOS・Linux）でTS6と同一の出力ハッシュを得て、AnalyzerのgoldenテストがTS7で通ること。TS6で解析できない構文を生成アプリが使う必要が生じた場合、またはTS6に修正されない脆弱性が出た場合は、移行を前倒しする。合否基準（C1〜C7）は実測の前にレビューを受けておらず、本PRのレビューで初めて確認された（docs/spikes/E13-03.md §1）。委任に基づく決定（docs/planning/delegation.md）",
   "decision_issue": "E13-03",
   "referenced_by_issues": [
    "E13-03",

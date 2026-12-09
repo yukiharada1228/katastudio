@@ -6,7 +6,7 @@
   "epics": 44,
   "issues": 227,
   "edges": 466,
-  "acceptance_tests": 793,
+  "acceptance_tests": 796,
   "labels": 47,
   "adrs": 53,
   "risks": 30,
@@ -45,10 +45,10 @@
     "E03-04",
     "E32-12",
     "E09-01",
-    "E13-03",
-    "E26-03",
     "E40-01",
-    "E40-03",
+    "E13-01",
+    "E26-04",
+    "E26-05",
     "E04-01"
   ],
   "initial_needs_decision": [

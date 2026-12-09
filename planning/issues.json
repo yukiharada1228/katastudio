@@ -3193,7 +3193,9 @@
    "SEC-04-AT"
   ],
   "local_adaptation": "Studio（例: 127.0.0.1）と生成アプリのPreview（例: localhost の別ポート）について、Cookieはポートで分離されないこと、DNS rebinding、他サイトからのlocalhost宛てリクエスト（CSRF・WebSocket）、ポートの先取りを実測する",
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "conditional",
+  "delivered_by": "#296",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -3216,7 +3218,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -3226,8 +3228,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:conditional"
   ]
  },
  {
@@ -5314,7 +5316,8 @@
    "§3.1, §5, §9.1"
   ],
   "research_notes": [
-   "2026-12-09（脅威モデル T-28）: 生成アプリのdevサーバは127.0.0.1にのみbindし、Hostの許可リスト（Viteの allowedHosts 等）とCORSを既定で有効にする"
+   "2026-12-09（脅威モデル T-28）: 生成アプリのdevサーバは127.0.0.1にのみbindし、Hostの許可リスト（Viteの allowedHosts 等）とCORSを既定で有効にする",
+   "2026-12-09（E40-03 PT-08・P-01）: Node.jsの `listen('localhost')` はmacOSで::1だけにbindした。Previewを `http://localhost:<P>` で開く場合、ブラウザは::1優先（Chromium系・WebKit）と127.0.0.1優先（Firefox）に分かれるため、devサーバ（またはStudio）は127.0.0.1:Pと::1:Pの両方を確保する。実際のVite等の既定のbind先を確認する"
   ],
   "title": "生成アプリstarterの最小構成とnpm scripts契約",
   "summary": "新規プロジェクトの初期状態となる最小アプリ（ウェルカム画面、health、最小の型付きAPI、最小schemaと初期migration）と、標準npm scripts（dev／typecheck／lint／test／build／db:*／architecture:check）の契約を定義する。",
@@ -5477,7 +5480,8 @@
    "§5, §6, §29.9"
   ],
   "research_notes": [
-   "VideoQの実構造は設計書§5案とも§29.9案とも一致しない（調査 docs/planning/research/01-videoq.md、08-architecture-analysis.md）。比較は2案でなく3案とする"
+   "VideoQの実構造は設計書§5案とも§29.9案とも一致しない（調査 docs/planning/research/01-videoq.md、08-architecture-analysis.md）。比較は2案でなく3案とする",
+   "E13-03の結果（ADR-052）: 解析エンジンの前提はTypeScript 6のclassic Compiler API。レイヤー判定に型の情報（tRPCのprocedure、Port／Adapterのimplements）を使ってよい"
   ],
   "title": "レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041）",
   "summary": "生成アプリの構成を、(a) レイヤー単位、(b) packages/modules/<domain>/{domain,application,adapters}、(c) VideoQの実形（レイヤー先行＋内部コンテキスト分割）の3案について、予約＋決済fixtureで比較し、採択する構成と公開境界の規則を決定する。",
@@ -9842,7 +9846,9 @@
    "DB-02-AT",
    "DB-06-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "conditional",
+  "delivered_by": "#294",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -9865,7 +9871,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -9873,8 +9879,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:conditional"
   ]
  },
  {
@@ -10030,7 +10036,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -10038,7 +10044,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:critical",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -10202,7 +10208,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -10210,7 +10216,7 @@
    "area:sandbox",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -21659,6 +21665,13 @@
     "when": "ポートを割り当てる",
     "then": "Studio用に予約した範囲のポートが割り当てられない",
     "status": "not_run"
+   },
+   {
+    "id": "E06-02-AT05",
+    "given": "正規のdevサーバが停止した後に、別のプロセスが同じポートでlistenする状況",
+    "when": "Previewを再表示する",
+    "then": "表示せず、停止とポートの持ち主が変わったことを利用者に示す",
+    "status": "not_run"
    }
   ],
   "scope": [
@@ -21697,6 +21710,7 @@
   "research_notes": [
    "2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する",
    "2026-12-09（脅威モデル T-26）: Studio用のポート範囲を予約し、Studioが起動するdevサーバ・Previewにはその範囲を割り当てない（ポート台帳で強制する）",
+   "2026-12-09（E40-03）: ポート範囲の予約はOSが強制しないため、Service Worker対策としては不十分（起動URLの横取りはE19-01の起動ごとの新しいoriginで防ぐ）。PreviewのdevサーバはPの127.0.0.1と::1の両方を確保する（片方だけだと他のプロセスがもう片方を取り、ブラウザのlocalhostがそちらへつながる。P-01）。Previewを `127.0.0.1:P` で開かない。devサーバの停止を検知したらPreviewの表示を止め、再表示の前にlistenしているPIDが自分の子孫であることを確認する（lsof等。TOCTOUが残る軽減策）。同じポートを使う別のプロジェクトにはPreviewのSW・localStorageが残る（S-01）ため、プロジェクトごとにポートを分けるか、切り替え時に利用者へ知らせる",
    "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: ネイティブのWindowsではStudioを起動せず、WSL2の利用を案内する"
   ],
   "title": "ローカルのプロセス管理（devサーバ・ポート台帳・readiness・端末セッション）",
@@ -21707,7 +21721,8 @@
    "サービスごとの状態（ready／starting／failed）が個別に返る",
    "当該サービスがfailedとなり他サービスの状態は維持される",
    "含まれない",
-   "Studio用に予約した範囲のポートが割り当てられない"
+   "Studio用に予約した範囲のポートが割り当てられない",
+   "表示せず、停止とポートの持ち主が変わったことを利用者に示す"
   ],
   "acceptance_requirement_ids": [
    "SB-02",
@@ -24705,7 +24720,9 @@
   "design_refs": [
    "§8, §29.4"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（E40-03、ADR-036・ADR-003）: ローカル実行版ではgatewayを置かず、Previewは中継しない。StudioがPreviewをiframeに入れる場合はsandboxを必須とし、`allow-top-navigation` 系を与えない（sandboxが無いとPreviewのスクリプトがStudioのtopを他サイトへ遷移させた。X-03）。Studioの `frame-src` はPreviewのoriginだけにする。Previewのホスト・bindはE06-02のNOTE（127.0.0.1と::1の両方、127.0.0.1で開かない、停止検知とPIDの確認）に従う"
+  ],
   "title": "PTY・Previewのローカル接続（固定サービス種別・Origin検査）",
   "summary": "管理プレーンのgatewayに、supervisorのポート台帳にある固定サービス種別（pty／ide／web／api）のみを中継するHTTP／WS中継を実装し、転送ヘッダの除去、Origin検査、frame-ancestors等のセキュリティヘッダ付与を行う。",
   "adr_related": [],
@@ -25055,14 +25072,28 @@
     "when": "ブラウザから127.0.0.1の別ポート（devサーバ）へリクエストする",
     "then": "Studioの資格情報（Cookie・ヘッダ）が送られていない",
     "status": "not_run"
+   },
+   {
+    "id": "E19-01-AT10",
+    "given": "起動ポートと同じ `127.0.0.1:<port>` と以前の起動の名前に、別のプロセスがService Workerを残した状態",
+    "when": "Studioを起動して起動URLを開く",
+    "then": "Studioのページが表示され、SWは起動トークンを受け取らない（E40-03 S-03）",
+    "status": "not_run"
+   },
+   {
+    "id": "E19-01-AT11",
+    "given": "127.0.0.1と::1のどちらか一方のポートを他のプロセスが先に取った状態",
+    "when": "Studioを起動する",
+    "then": "起動URLを開かずにエラーで終了する",
+    "status": "not_run"
    }
   ],
   "scope": [
    "127.0.0.1のみにbindする（0.0.0.0・LAN側アドレスへのbindを拒否。ポートを指定した場合も同じ）",
    "起動ごとの秘密トークン（十分な長さの乱数）。起動URLのトークンは一度だけ使え、Studio origin内のセッションに交換した後は無効にする（ブラウザ履歴・同期からの再利用を防ぐ）。ブラウザを開く際にトークンをコマンドの引数に含めない（利用者本人だけが読める一時ファイル〔0600〕を開き、そこからStudioへ移る等。同じPCの別ユーザーが `ps` で読めないようにする）。ログ・Referer・Preview側へ漏らさない",
-   "Studioは常に `http://127.0.0.1:<port>` で開き、Hostヘッダは 127.0.0.1:<port> 以外を拒否する（DNS rebinding対策。`localhost` や `[::1]` を使わないことで、::1側でのポート横取りを避け、`localhost` で開くPreviewと必ず別originにする）",
+   "Studioは起動ごとに新しいorigin `http://k<乱数>.localhost:<port>` で開き、127.0.0.1と::1の両方を明示してbindする（どちらか一方でも失敗したら起動URLを開かずに終了する）。Hostヘッダはその名前とポートの組以外を拒否する（DNS rebinding対策）。`localhost` そのもの・`0.0.0.0`・`::` ではbindしない（2026-12-09、E40-03のS-03・PT-12・PT-13により改訂。この方式で負例を再実行し、拒否されない負例があれば `http://127.0.0.1:<port>` に戻し、ADR-036の代替策と利用者の承認に従う）",
    "StudioのページはiframeへのEmbeddingを拒否し（CSP frame-ancestors 'none'）、別のwindowからの操作を受けない（Cross-Origin-Opener-Policy）。postMessageを受け付けない",
-   "Studioのoriginに残ったService Worker・保存データの影響を受けない（Previewと別originにする上記の方式に加え、起動時の確認）",
+   "起動URLのoriginに、以前のコードが残したService Worker・保存データが無いことを保証する（起動ごとの新しいorigin。E40-03のS-02・S-02bで、同じoriginに残ったSWは起動URLの遷移を横取りし、トークンを自分で交換してAPI・PTYを使えた。Studioのコードが動く前に横取りされるため、起動時の確認や「交換されない起動トークンの警告」では防げない）",
    "Origin検査（Studio以外のoriginからのAPI・WebSocketを拒否。CSRF対策）。状態を変える操作は独自ヘッダ必須の非単純リクエストとする",
    "StudioはCookieを使わない。セッションはStudioのページのメモリまたはsessionStorageに置き、リクエストヘッダで送る（Cookieはポートで分離されず、127.0.0.1の別ポートで動く生成アプリのサーバへ送られるため）",
    "PreviewをStudioと別のホスト名・ポートで開き、Studioのトークン・セッション・APIがPreviewのページから使えないこと",
@@ -25098,7 +25129,10 @@
   "design_refs": [
    "§29.4"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（E40-03、docs/spikes/E40-03.md）: セッションはAuthorizationヘッダで、WebSocketでは `Sec-WebSocket-Protocol: kata.v1, kata.session.<session>` で送る（4ブラウザで成立）。`file://` の起動ファイルからの遷移は `Sec-Fetch-Site: cross-site` になるため、トップページのGETだけは許し、APIは許さない。負例の自動化には `spikes/e40-03/run.mjs` のケースと対照を移植する",
+   "2026-12-09（E40-03）: 起動ごとの `k<乱数>.localhost` はPreview `localhost:P` と同じsiteになる見込み（推測）。この方式に切り替えた上で、E40-03の負例（X-01〜X-08、T-01〜T-05、N-01〜N-03、E-01、S-02b、S-03）を4ブラウザで再実行する。採れない場合は `127.0.0.1` のまま、Studioのポートを一時ポート範囲から毎回選び、SWのスクリプト取得に削除用のSWと `Clear-Site-Data` を返し（2回目以降だけに効く。Firefoxでは効かなかった）、1回目の横取りが残ることを利用者に承認してもらう"
+  ],
   "title": "ローカルサーバの防御（127.0.0.1限定・起動トークン・Host／Origin検査）",
   "summary": "Studioのローカルサーバ（API・端末〔PTY〕・Previewの案内）を、利用者のPC上の他のプロセスや、ブラウザで開いた他サイトから使われないよう防御する。端末を提供するIssue（E06-02、E19-02、E19-03）より前に完了させる（2026-12-09、ADR-050によりローカル実行版として本文を改訂）。",
   "adr_related": [],
@@ -25112,7 +25146,9 @@
    "localhost以外への送信が発生していない（テレメトリ・クラッシュ報告が無い）",
    "拒否される",
    "表示されない",
-   "Studioの資格情報（Cookie・ヘッダ）が送られていない"
+   "Studioの資格情報（Cookie・ヘッダ）が送られていない",
+   "Studioのページが表示され、SWは起動トークンを受け取らない（E40-03 S-03）",
+   "起動URLを開かずにエラーで終了する"
   ],
   "acceptance_requirement_ids": [
    "SEC-04",
@@ -25254,7 +25290,9 @@
   "design_refs": [
    "§15, §29.4"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（E40-03）: `spikes/e40-03/` の負例（Service Workerによる起動URLの横取りS-02・S-02b、起動ごとの新しいoriginS-03、localhost・`*.localhost` の解決順P-01、ポート横取りPT-*）を、macOS・Windows・Linuxと、Safari本体を含むブラウザで再実施する。WebKitでのDNS rebinding（X-07）と、別のOSユーザーによる::1・ワイルドカードのbindも試す"
+  ],
   "title": "ブラウザ境界の負例E2E（他サイト・DNS rebinding・Preview越境）",
   "summary": "実ブラウザ（Chrome・Safari・Firefox）で、Cookie、CSRF、WebSocket、HMR、リダイレクト、ポート横取り、XSS、悪意あるiframe、別テナントの負例を自動E2Eとして実行し、Studio・Preview・IDEのorigin分離を検証する。",
   "adr_related": [],
@@ -28965,7 +29003,9 @@
   "requirement_acceptance_refs": [
    "AN-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "go",
+  "delivered_by": "#295",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -28988,15 +29028,15 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:spike",
    "area:analyzer",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:go"
   ]
  },
  {
@@ -29107,7 +29147,9 @@
   "design_refs": [
    "§10, §29.10"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "E13-03の結果（docs/spikes/E13-03.md §7、ADR-052）: resolutionStatusは「型情報が要るため解決できない（unknown）」と「モジュールが存在しない（unresolved）」を区別して持つ。Spikeの `unresolved[].reason` が実例。外部パッケージはspecifierのパッケージ名（`react`。`@types/react` でない）で表し、CSS・画像など非TSファイルへの辺も表現できる形にする"
+  ],
   "title": "グラフ契約（GraphEnvelope・evidence・resolutionStatus・ID規則・Zod schema）",
   "summary": "解析結果の共通契約を、設計書§10のGraphEnvelopeに§29.10の要求（nodeId／edgeId／sourceRevision／evidence(path, range, symbol, kind)／resolutionStatus）を加えた版付きスキーマとして定義し、検証器を実装する。",
   "adr_related": [],
@@ -29146,14 +29188,14 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:analyzer",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -29265,7 +29307,9 @@
   "design_refs": [
    "§10.4"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "E13-03の結果（docs/spikes/E13-03.md §7）: 正規化（配列のキー順ソート、相対パス、外部パッケージの名前化）と、訪問順を変えた10回の反復・2 OSでのハッシュ比較を spikes/e13-03/run-all.mjs から移す。golden fixtureの叩き台に spikes/e13-03/fixture と expected.json（83項目）を使える。解析するファイル集合は独自の走査でなくtsconfigのProgramから得る（macOSのtarが作る `._*.ts` を走査が拾い、Linuxでだけ出力が変わった実例がある）"
+  ],
   "title": "決定性ハーネス（revision hash・golden fixture・差分試験）",
   "summary": "解析の入力となるファイル集合からrevision hash（コンテンツhash）を算出する仕組みと、同じ入力から同じ出力が得られることを検証するgolden JSON差分試験の基盤を実装する。",
   "adr_related": [],
@@ -29419,7 +29463,8 @@
    "§10.1"
   ],
   "research_notes": [
-   "Drizzle Kit自体はschemaを実行（import）して読むため、Analyzerは独自の静的解析とする。Drizzleの版（E26-03の決定）により宣言の形が異なる"
+   "Drizzle Kit自体はschemaを実行（import）して読むため、Analyzerは独自の静的解析とする。Drizzleの版（E26-03の決定）により宣言の形が異なる",
+   "E13-03の結果（docs/spikes/E13-03.md §7）: 列はtableの型の `$inferSelect` のプロパティから取ると、object形式・コールバック形式・spreadで合成した列を同じ方法で扱える。PK・FK・unique・not-null・relations()は未検証"
   ],
   "title": "Drizzle schemaの静的解析（table・column・PK・FK・unique・not-null・型）",
   "summary": "Drizzleの静的宣言から、対象コードを実行せずにtable／column／PK／FK／unique／not-null／型を抽出し、relations()による論理的関係と物理FKを区別してグラフ契約で出力する。",
@@ -29881,7 +29926,9 @@
   "design_refs": [
    "§10.3, §24.5"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "E13-03の結果（ADR-052、docs/spikes/E13-03.md §7）: モジュール解決は `ts.resolveModuleName`（Programと同じ設定、getModeForUsageLocationの解決モード、ModuleResolutionCache）で行い、module specifierの getSymbolAtLocation は使わない（exportの無いモジュールを未解決とし、CSSを `declare module '*.css'` の外部宣言へ結ぶ誤りを実測した）。TSが解決しない相対パスの既存ファイル（CSS・画像）はそのファイルへの辺とする。inlineの `type` 指定子だけのimportをtypeOnlyとするか（verbatimModuleSyntaxでは副作用importとして残る）をここで決める"
+  ],
   "title": "import辺の抽出・module×layer分類・依存規則違反の検出",
   "summary": "ソースの実import／exportからalias・workspace package・barrel／re-export・type-onlyを解決した依存辺を抽出し、rules.jsonに基づくmodule×layer分類と、許可表に対する違反・循環・未分類・未解決を診断として出力する。",
   "adr_related": [],
@@ -30341,7 +30388,9 @@
   "design_refs": [
    "§10"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "E13-03の結果（ADR-052、docs/spikes/E13-03.md §7）: TS6はin-processで約320〜360MiBのRSSを使い、104ファイルで約0.6〜1.0秒（大半がProgram作成）。ファイル数・時間・メモリの上限と、Programの再利用（watch）をここで設計する。合成サンプル以外（実際の生成アプリ、Windows・x64）の計測もここで行う"
+  ],
   "title": "Analyzer orchestration（watch・debounce・revision競合・上限・読み取り専用実行）",
   "summary": "Sandbox内でファイル変更を監視し、debounce後の安定したファイル集合に対して解析を実行するorchestratorを実装する。解析中に新revisionが生じた場合は古い結果での上書きを拒否し、時間・ファイル数・深さ・メモリの上限を設ける。",
   "adr_related": [],
