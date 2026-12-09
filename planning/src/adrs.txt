@@ -176,6 +176,8 @@ OWN E25-01
 REQ DP-01, DB-05
 
 # ADR-014 | グラフrevisionとID
+STATUS accepted
+DEC 2026-12-10、E13-01の実装に基づく決定: Aを採用する。revisionは解析したファイル集合（作業ツリー、未コミット変更を含む）の内容hashを `sha256:<64桁の小文字16進>` で表し、envelopeの全node・edge・evidenceはその1つのrevisionに属する（evidenceごとにrevisionを持たせない）。ノードIDは `file:<path>`、`external:<ecosystem>/<package>`、`<kind>:<path>#<qualifiedName>`、edgeのIDは `<kind>|<from>|<to>`（resolved以外は `<kind>|<from>|?<status>:<specifier>#<symbol>`）とし、`%`・`#`・`|`・空白・制御文字をパーセントエンコードする。行番号・解析順・レイアウトはIDに入れない。パスはプロジェクト相対のPOSIX形式・NFCに限り、大文字小文字だけが異なるIDとパスは拒否する。レイアウト座標は契約に含めない（strictで余分なフィールドを拒否）。schemaVersionは整数で、受け入れる形かID規則を変えたら必ず増やす（互換の小改訂は設けない）。analyzerVersionは `<パッケージ名>@<semver>`。結果はschemaVersionとrevisionが同じで、同じAnalyzer名が1つの版でだけ現れる場合に限り一緒に表示・統合し、Studio・kata CLI・Verificationで版が異なる結果は別revisionの結果として扱う（`checkCombinable`）。配列は正規順序（UTF-16コード単位の文字列順）でなければ拒否し、同じグラフを同じバイト列で出す。理由: Bは未コミットの編集中の状態を表せない。IDを位置でなく宣言の識別子から作ると、無関係な行の追加でIDが変わらない。パスの区切り文字のエンコードで、空白・`#` を含むファイル名でもIDが一意に戻せる（property testで往復を確認）。大文字小文字の拒否は、E13-03でTS7のNodeHandle.pathが大文字小文字を区別しないFSで小文字化された事実への備え。ファイル集合のhashの計算手順と決定性の検査はE13-02で行う。委任に基づく決定（docs/planning/delegation.md）
 CTX 解析結果のrevision表現とノード・edgeの安定ID。
 OPT A: 作業ツリーのコンテンツhashをrevision、パス・qualified name・種別からID
 OPT B: Git commitをrevision
@@ -185,6 +187,7 @@ RISK 改名でIDが変わる
 VER E13-02
 OWN E13-01
 REQ AN-01
+FIND E13-01（2026-12-10、packages/graph-contract、zod 4.6.7）: 契約を実装し、golden fixture 4件（0件のenvelopeを含む）が正規形のバイト列で往復し、seed固定の乱数グラフ200件で入力順を入れ替えても直列化が一致した。ID衝突・dangling edge・範囲外行・絶対パス・パストラバーサル・HTMLを含むattributes・未知のkind・レイアウト座標を含む負例40件が、それぞれ理由コードつきで拒否された
 
 # ADR-015 | 権限スキップ採否
 CTX Claude Codeの権限スキップ（dangerously skip）の扱い。
@@ -550,6 +553,8 @@ REQ ARC-05
 HUM 採択構成の承認
 
 # ADR-042 | evidence graph
+STATUS accepted
+DEC 2026-12-10、E13-01の実装に基づく決定: Aを採用する。全edgeに `resolutionStatus` と1件以上のevidence（path、range、symbol、kind）を持たせる。resolutionStatusはE13-03の結果に従い4値に分ける: `resolved`（toがこのenvelopeのnode。矢印として描くのはこれだけ）、`unresolved`（対象が存在しない: module-not-found・file-not-found・symbol-not-found・package-not-installed）、`unknown`（存在し得るが静的に決められない: needs-type-information・dynamic-expression・dynamic-dispatch・unsupported-syntax・parse-error・limit-exceeded）、`ambiguous`（候補が複数、candidatesに2件以上）。resolved以外は `to: null` と、元の記述（specifierまたはsymbol）を `target` に持ち、理由は状態ごとに許す値を限る。外部パッケージは状態にせず、specifierのパッケージ名のnode（`external:npm/react`。`@types/react` でない）へのresolvedのedgeで表す。CSS・画像など非TSファイルへのimportは、そのファイルのfile nodeへのresolvedのedgeとする。解析状態はenvelopeの `status`（complete／partial／failed）、`stale`、`verifiedRevision`（最新の独立検証済みrevision。revisionと異なれば別表示）、`coverage`（files と一致）で表す。edgeの方向はkindごとに固定し、許すnode種別の組を検査する（imports: 参照元→参照先、foreign-key: 子→親、state-transition: 入力→出力等）。理由: 未解決を診断だけで持つと、どの関係が欠けているかを画面で示せない。unresolvedとunknownを分けないと「存在しない」と「型が必要」を区別できない（E13-03 §4.1で、初回の実装がexportの無いモジュールを未解決と誤った実例）。外部パッケージを状態にすると、解決済みの外部依存と未解決が混ざる。委任に基づく決定（docs/planning/delegation.md）
 CTX 関連探索のための根拠つきグラフと解析状態の表現。
 OPT A: 全edgeにevidenceとresolutionStatusを持たせる
 OPT B: edgeのみ
@@ -559,6 +564,7 @@ RISK 規約外コードで関連が取れない
 VER E16-03、E42-01
 OWN E13-01, E16-03
 REQ AN-08, AN-09
+FIND E13-01（2026-12-10、packages/graph-contract）: 4種のresolutionStatus、外部パッケージ（react、@trpc/client）、CSSへのresolvedのedgeを含むgolden fixtureが検証に合格した。unresolvedのedgeは `to: null` と `target.specifier`、`reason: module-not-found` で表され、同じ箇所のTS2307診断から `relatedIds` で参照できる。unknownの理由をunresolvedに付ける、unresolvedのedgeにtoを持たせる、候補1件のambiguous、containsの未解決は `resolution-inconsistent` で拒否された
 
 # ADR-043 | UI責務分離
 CTX Studio用UIと生成アプリ用UIの分離。

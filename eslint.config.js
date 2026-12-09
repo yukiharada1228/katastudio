@@ -5,7 +5,7 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['node_modules/**', 'dist/**', 'coverage/**', 'tests/fixtures/**', 'planning/**', 'docs/**', 'spikes/**', '**/*.py'] },
+  { ignores: ['node_modules/**', '**/dist/**', '**/coverage/**', 'tests/fixtures/**', 'planning/**', 'docs/**', 'spikes/**', '**/*.py'] },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   {

@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.1.0",
+  "revision": "sha256:5d28a90f4498a81461efbaf6f628a19d9778390bb5c81a393dd936181cc3d826",
+  "verifiedRevision": "sha256:5cfc891066c81afde4f24f39b4ff28329a2066a9f4b95a7a18f326e27f7b4d59",
+  "status": "failed",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 0,
+    "filesFailed": 1,
+    "filesSkipped": 0,
+    "filesTotal": 1
+  },
+  "files": [
+    {
+      "lineCount": 7,
+      "path": "src/index.ts",
+      "status": "failed"
+    }
+  ],
+  "nodes": [],
+  "edges": [],
+  "diagnostics": [
+    {
+      "code": "analysis.limit-exceeded",
+      "evidence": [],
+      "message": "Analysis stopped: the time limit was exceeded.",
+      "relatedIds": [],
+      "severity": "error"
+    },
+    {
+      "code": "TS1005",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "src/index.ts",
+          "range": {
+            "endLine": 3,
+            "startLine": 3
+          }
+        }
+      ],
+      "message": "';' expected.",
+      "relatedIds": [],
+      "severity": "error"
+    }
+  ]
+}
