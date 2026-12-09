@@ -619,17 +619,33 @@ REL ADR-001, ADR-033, ADR-034
 FIND Agent SDKは、個人の利用ではサブスクリプションで認証できるが、第三者向けの製品ではAPIキー認証が必要（code.claude.com/docs/en/agent-sdk/overview、2026-12-09確認）
 
 # ADR-051 | 配布識別子の衝突対応
-CTX bin名kataに先行利用があり、GitHub org katastudioは第三者が保有する。
-OPT A: bin名を維持し共存を案内
-OPT B: 別のbin名
-OPT C: scoped実行のみ
-CRIT 利用者の混乱、設計書§30の規範（無断変更禁止）
-REC 人間が決定。決定まで設計書の名称を維持する。
-RISK 既存ツールとのPATH衝突
-VER E01-05
+CTX E01-05の机上調査（2026-12-09、docs/legal/naming-availability.md）で、設計書§30の識別子の先行利用を確認した。bin名kata: npmで現行版がbin kataを登録するパッケージを14件確認（AIコーディング支援など近い領域を含む）。Homebrew-coreのformula kataはkataバイナリを導入し、kata initというサブコマンド名まで重なる。unscopedのnpmパッケージkataは第三者が取得済み（binなし）。GitHub owner katastudio（とkata-studio）は第三者のOrganizationが保有する。npm scope @katastudio は公開パッケージ0件で、scope照会は「Scope not found」を返した（取得可否は未検証）。商標: KATASTUDIOと一致する出願・登録はUSPTO・J-PlatPat・TMviewで0件。KATA単体は9類・42類を含む存続中の登録・出願が複数ある（専門家の類否判断は未実施）。名称の変更は所有者の判断（docs/planning/delegation.md）。
+OPT A: bin名kataを維持し、共存を案内する（グローバル導入を前提にしない）
+OPT B: 別のbin名にする（例: katastudio。採否・名称は所有者が決める）
+OPT C: scoped実行のみ（グローバルなkataコマンドを案内せず、npx --no kata／npm scripts等プロジェクト内のbinだけを使う）
+OPT D: GitHub owner: 現在の所有者アカウント配下のリポジトリ名katastudioのまま進める／未使用のorg名（例: katastudiohq、404を確認）を所有者が取得する
+OPT E: npm scope: 公開判定（E44-02）の時点で所有者が@katastudioの取得を試みる／取得できなければ別scope
+CRIT 利用者の混乱（PATH上の同名コマンド、AIコーディング支援領域の同名ツール）
+CRIT 供給網の安全性（非対話環境のnpxは--yesを仮定するため、ローカルに無いとunscopedの第三者パッケージkataを取得し得る）
+CRIT 設計書§30の規範（無断で別名へ変更しない）と、公開前に識別子を確定できること
+CRIT 商標上のリスクを専門家なしで断定しないこと
+REC 推奨（所有者の承認待ち。承認まで設計書の名称を維持し、何も変更しない）: bin名はA＋Cの組合せ。kataを維持するが、KataStudioのCLIはプロジェクトのdevDependencyとしてのみ配布し（ADR-053）、利用者向け文書・CLAUDE.md・Skillsでは素のnpx kataではなくnpx --no kata またはnpm scripts経由で呼ぶ。グローバル導入は案内しない。Homebrewのkata等と同時に使う利用者がいるため、kata --versionの出力でKataStudioであることを判別できるようにする。Bは、公開判定（E44-02）までに利用者試験で混乱が観測された場合、または商標調査で問題が示された場合に所有者が再検討する。GitHub ownerは、公開判定まで現在のリポジトリのまま進め、org名は所有者が公開時に決める（katastudioは取得できない）。npm scopeは公開判定の時点で所有者が取得を試みる。商標は、OSS公開前に専門家調査を依頼するかを所有者が決める（費用が発生する）。
+RISK 既存ツールとのPATH衝突（brew install kataの利用者がkata initを実行すると別ツールが動く）
+RISK npx kataが第三者のunscopedパッケージkataを確認なしに取得する
+RISK @katastudio scopeを公開前に第三者に取得される
+RISK KATAの既存商標（9類・42類）との関係が専門家の判断で問題とされる
+VER E01-05の台帳（docs/legal/naming-availability.md）の再実行
+VER E32-13のモノレポ外install検証でnpx --no kataがローカルのbinを使うことを確認
+VER 公開判定（E44-02）の直前に台帳を再取得
 OWN E01-05
 REQ LEG-01
-HUM 名称の決定
+REL ADR-053
+HUM 名称（bin名・GitHub owner・npm scope）の決定と、商標の専門家調査を依頼するか。所有者の承認まで名称を変更しない
+FIND npm: bin kataを登録する現行版14件（kata-cli、@kata-sh/cli、@kata-sh/orc、@katahq/cli、@codevibesmatter/kata、kata-wm、@katajs-framework/core ほか）。unscoped kataは第三者がAGPL-3.0で取得済み（binなし）
+FIND Homebrew-core formula kata（kenn-io/kata、homebrew-core@8f318628）はkataバイナリとkata initを提供
+FIND GitHub org katastudio（2022作成、活動中）とkata-studio（2026作成）は第三者が保有
+FIND registry.npmjs.org/-/org/katastudio/package は404「Scope not found」（既存scopeは200）。取得可否は未検証
+FIND KATASTUDIOはUSPTO・J-PlatPat・TMviewで0件。KATAは米国でThe Linux Foundation（9類、登録）ほか、日本で登録5866760（09類）ほかが存続
 
 # ADR-052 | Analyzerの型エンジン
 CTX TypeScript 7系は従来のCompiler APIを公開しておらず、新APIは未安定。
