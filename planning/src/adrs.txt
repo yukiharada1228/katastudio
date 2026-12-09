@@ -192,17 +192,29 @@ OWN E06-03
 REQ SEC-01
 
 # ADR-016 | Drizzle／Wranglerの固定版・生成物配置・適用履歴
+STATUS accepted
+DEC 2026-12-09、Bを採用する。drizzle-orm／drizzle-kit 1.0.0-rc.6 を ^ なしで完全固定し（lockfileをコミット）、wrangler 4.167.0（migrations_patternのため下限4.98.0）の migrations_dir "migrations" ＋ migrations_pattern "migrations/*/migration.sql" でローカルD1へ適用する。適用履歴はWranglerの d1_migrations とし、Drizzleのmigrator（__drizzle_migrations）と drizzle-kit push は使わない。理由: E26-03の実測（docs/spikes/E26-03.md）で、Wrangler適合・冪等性・migration単位のロールバック・transaction／batchの挙動・d1_migrationsの内容は両版で同じだった。差は非対話での生成で、0.31は列名変更をTTYなしで生成できず、失敗しても終了コード0を返す。KataStudioではClaude Code（非TTY）とkata CLIがmigrationを生成するため、判断が要る差分をexit 2と機械可読な応答で返し --hints で解決できる1.0 rcを選ぶ。0.45を選んでも1.0への移行は後で必ず発生する。条件: (1) 同じ秒の生成で時刻プレフィックスが重複するとWranglerの適用順が生成順と逆になり得るため、E26-02で重複を検出し、E26-06のmanifestで順序を検査する。(2) 適用済みSQLの改変はd1_migrationsでもdrizzle-kit checkでも検出されないため、E26-06のmanifestでhashを検査する。(3) テーブル再構築はCASCADEの子の行をエラーなしに消すため、E26-04で防止策を決めるまで自動適用しない。(4) D1で db.transaction() は必ず失敗するため使わず、複数文の原子性は db.batch() で得る。(5) 1.0.0安定版の公開後2週間以上経ってから spikes/e26-03/run.sh を再実行して更新を判断する。委任に基づく決定（docs/planning/delegation.md）
 CTX Drizzleの版により生成物形式が異なる。Wranglerの適用履歴はhashを持たない。
 OPT A: 現行安定版（0.45系、VideoQと同じ）
 OPT B: 1.0 RC系
 CRIT 安定性、Wranglerとの適合、VideoQとの差、移行コスト
-REC Spike（E26-03）後に人間が決定。migrations_patternで適合させ、自前manifestでhashを保証する。
+REC B（1.0.0-rc.6を完全固定）。migrations_patternで適合させ、自前manifestでhashと順序を保証する。
 RISK 1.0安定版での再移行
+RISK rcのため1.0.0安定版で生成物形式・hintsの仕様が変わる
+RISK VideoQ（0.45系）との差。relations の import 先（1.0 rcのルートは relations を export しない）と生成物形式の変換が抽出時に必要
+RISK 同じ秒の生成による時刻プレフィックスの重複と適用順の反転
 VER E26-03、E26-06
 OWN E26-03
 REQ DB-01, DB-02, DB-06
-HUM 採用版の承認
+HUM 採用版の承認: 委任に基づき実装担当が決定（2026-12-09、docs/planning/delegation.md）。所有者へ報告し、所有者はいつでも覆せる
 FIND wrangler 4.98.0で migrations_pattern 追加。d1_migrationsは id／name／applied_at のみ
+FIND E26-03実測（wrangler 4.167.0、ローカルD1）: 0.31.11はフラット形式＋meta/_journal.jsonで既定設定のまま適用でき、1.0.0-rc.6は <時刻>_<name>/migration.sql＋snapshot.jsonで migrations_pattern 指定により適用できた。再applyは両版とも「No migrations to apply」
+FIND E26-03実測: d1_migrationsはhash列を持たず、適用済みファイルの改変はWranglerでもdrizzle-kit checkでも検出されない
+FIND E26-03実測: drizzle-kit 0.31.11の列名変更は非TTYで「Interactive prompts require a TTY terminal」となり終了コード0、ファイルを作らない。1.0.0-rc.6は --output json で missing_hints（exit 2）を返し --hints で解決できる
+FIND E26-03実測: 1.0.0-rc.6は同じ秒に生成したmigrationに同じ時刻プレフィックスを付け、Wranglerは同値を名前の辞書順で並べるため生成順と逆に適用した（SQLite生成器は親フォルダの時刻を考慮しない）
+FIND E26-03実測: 途中で失敗したmigrationは1件分の全文が無効になり、先行の成功分は履歴に残る。テーブル再構築（PRAGMA foreign_keys=OFF＋DROP TABLE）はD1で foreign_keys が変わらず、ON DELETE CASCADE の子の行が消えた（両版、エラーなし）
+FIND E26-03実測: D1で db.transaction() は両版とも最初の begin で D1_ERROR になる。db.batch() は途中の UNIQUE／FK 違反で全体が無効になる
+FIND @better-auth/drizzle-adapter 1.7.30 の peer（drizzle-orm ^0.45.2 || >=1.0.0-rc.1 <2.0.0）は両版を含む
 
 # ADR-017 | DBバックアップ・復元・本番expand／contract
 CTX ローカルD1の整合バックアップ方式と、破壊的変更時の保護、本番の変更手順。

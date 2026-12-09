@@ -1,0 +1,12 @@
+{
+  "name": "e26-03-spike-drizzle-045",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "E26-03 spike: drizzle-orm 0.45 / drizzle-kit 0.31 with Wrangler local D1 (not an npm workspace)",
+  "dependencies": {
+    "drizzle-kit": "0.31.11",
+    "drizzle-orm": "0.45.4",
+    "wrangler": "4.167.0"
+  }
+}
