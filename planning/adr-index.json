@@ -2016,21 +2016,31 @@
   "id": "ADR-051",
   "title": "配布識別子の衝突対応",
   "status": "proposed",
-  "context": "bin名kataに先行利用があり、GitHub org katastudioは第三者が保有する。",
+  "context": "E01-05の机上調査（2026-12-09、docs/legal/naming-availability.md）で、設計書§30の識別子の先行利用を確認した。bin名kata: npmで現行版がbin kataを登録するパッケージを14件確認（AIコーディング支援など近い領域を含む）。Homebrew-coreのformula kataはkataバイナリを導入し、kata initというサブコマンド名まで重なる。unscopedのnpmパッケージkataは第三者が取得済み（binなし）。GitHub owner katastudio（とkata-studio）は第三者のOrganizationが保有する。npm scope @katastudio は公開パッケージ0件で、scope照会は「Scope not found」を返した（取得可否は未検証）。商標: KATASTUDIOと一致する出願・登録はUSPTO・J-PlatPat・TMviewで0件。KATA単体は9類・42類を含む存続中の登録・出願が複数ある（専門家の類否判断は未実施）。名称の変更は所有者の判断（docs/planning/delegation.md）。",
   "options": [
-   "A: bin名を維持し共存を案内",
-   "B: 別のbin名",
-   "C: scoped実行のみ"
+   "A: bin名kataを維持し、共存を案内する（グローバル導入を前提にしない）",
+   "B: 別のbin名にする（例: katastudio。採否・名称は所有者が決める）",
+   "C: scoped実行のみ（グローバルなkataコマンドを案内せず、npx --no kata／npm scripts等プロジェクト内のbinだけを使う）",
+   "D: GitHub owner: 現在の所有者アカウント配下のリポジトリ名katastudioのまま進める／未使用のorg名（例: katastudiohq、404を確認）を所有者が取得する",
+   "E: npm scope: 公開判定（E44-02）の時点で所有者が@katastudioの取得を試みる／取得できなければ別scope"
   ],
   "criteria": [
-   "利用者の混乱、設計書§30の規範（無断変更禁止）"
+   "利用者の混乱（PATH上の同名コマンド、AIコーディング支援領域の同名ツール）",
+   "供給網の安全性（非対話環境のnpxは--yesを仮定するため、ローカルに無いとunscopedの第三者パッケージkataを取得し得る）",
+   "設計書§30の規範（無断で別名へ変更しない）と、公開前に識別子を確定できること",
+   "商標上のリスクを専門家なしで断定しないこと"
   ],
-  "recommendation": "人間が決定。決定まで設計書の名称を維持する。",
+  "recommendation": "推奨（所有者の承認待ち。承認まで設計書の名称を維持し、何も変更しない）: bin名はA＋Cの組合せ。kataを維持するが、グローバル導入を前提にせず、利用者のプロジェクト内に導入したbinだけを使う（配布方式そのものはADR-053の決定に従う。同ADRは提案中で、名称・ライセンス確定前の暫定はtarballのテンプレート同梱）。利用者向け文書・CLAUDE.md・Skillsでは素のnpx kataではなくnpx --no kata またはnpm scripts経由で呼ぶ。グローバル導入は案内しない。Homebrewのkata等と同時に使う利用者がいるため、kata --versionの出力でKataStudioであることを判別できるようにする。Bは、公開判定（E44-02）までに利用者試験で混乱が観測された場合、または商標調査で問題が示された場合に所有者が再検討する。GitHub ownerは、公開判定まで現在のリポジトリのまま進め、org名は所有者が公開時に決める（katastudioは取得できない）。npm scopeは公開判定の時点で所有者が取得を試みる。商標は、OSS公開前に専門家調査を依頼するかを所有者が決める（費用が発生する）。",
   "risks": [
-   "既存ツールとのPATH衝突"
+   "既存ツールとのPATH衝突（brew install kataの利用者がkata initを実行すると別ツールが動く）",
+   "npx kataが第三者のunscopedパッケージkataを確認なしに取得する",
+   "@katastudio scopeを公開前に第三者に取得される",
+   "KATAの既存商標（9類・42類）との関係が専門家の判断で問題とされる"
   ],
   "verification": [
-   "E01-05"
+   "E01-05の台帳（docs/legal/naming-availability.md）の再実行",
+   "E32-13のモノレポ外install検証でnpx --no kataがローカルのbinを使うことを確認",
+   "公開判定（E44-02）の直前に台帳を再取得"
   ],
   "owner_issues": [
    "E01-05"
@@ -2038,9 +2048,17 @@
   "requirements": [
    "LEG-01"
   ],
-  "related_adrs": [],
-  "human_approval": "名称の決定",
-  "research_findings": [],
+  "related_adrs": [
+   "ADR-053"
+  ],
+  "human_approval": "名称（bin名・GitHub owner・npm scope）の決定と、商標の専門家調査を依頼するか。所有者の承認まで名称を変更しない",
+  "research_findings": [
+   "npm: bin kataを登録する現行版14件（kata-cli、@kata-sh/cli、@kata-sh/orc、@katahq/cli、@codevibesmatter/kata、kata-wm、@katajs-framework/core ほか）。unscoped kataは第三者がAGPL-3.0で取得済み（binなし）",
+   "Homebrew-core formula kata（kenn-io/kata、homebrew-core@8f318628）はkataバイナリとkata initを提供",
+   "GitHub org katastudio（2022作成、活動中）とkata-studio（2026作成）は第三者が保有",
+   "registry.npmjs.org/-/org/katastudio/package は404「Scope not found」（既存scopeは200）。取得可否は未検証",
+   "KATASTUDIOはUSPTO・J-PlatPat・TMviewで0件。KATAは米国でThe Linux Foundation（9類、登録）ほか、日本で登録5866760（09類）ほかが存続"
+  ],
   "decision_issue": "E01-05",
   "referenced_by_issues": [
    "E01-05",
