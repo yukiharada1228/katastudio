@@ -5122,6 +5122,22 @@
   "issue_id": "E19-01"
  },
  {
+  "id": "E19-01-AT07",
+  "given": "使用済みの起動URL",
+  "when": "もう一度開く",
+  "then": "拒否される",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
+  "id": "E19-01-AT08",
+  "given": "他のoriginのページ",
+  "when": "StudioをiframeでEmbeddingする",
+  "then": "表示されない",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
   "id": "E19-04-AT01",
   "given": "2人のテストユーザーと各workspace",
   "when": "負例シナリオ一式を3ブラウザで実行する",

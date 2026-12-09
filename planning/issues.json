@@ -5311,7 +5311,9 @@
   "design_refs": [
    "§3.1, §5, §9.1"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（脅威モデル T-28）: 生成アプリのdevサーバは127.0.0.1にのみbindし、Hostの許可リスト（Viteの allowedHosts 等）とCORSを既定で有効にする"
+  ],
   "title": "生成アプリstarterの最小構成とnpm scripts契約",
   "summary": "新規プロジェクトの初期状態となる最小アプリ（ウェルカム画面、health、最小の型付きAPI、最小schemaと初期migration）と、標準npm scripts（dev／typecheck／lint／test／build／db:*／architecture:check）の契約を定義する。",
   "adr_related": [],
@@ -10319,7 +10321,9 @@
   "design_refs": [
    "§9, §9.1"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（脅威モデル T-31）: Studioのデータディレクトリ（管理DB・ログ・backup）は利用者本人だけが読み書きできる権限（0700／0600）で作る"
+  ],
   "title": "Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration",
   "summary": "Studio管理用D1のDrizzle schema（projects、workspaces、snapshots、usage_intervals、quota_policies、audit_events、idempotency_keys等。認証テーブルはE05-G02）とmigrationを作成し、空DBと旧版DBへの適用、同一migrationの再実行で二重適用されないことを検証する。",
   "adr_related": [],
@@ -20338,7 +20342,9 @@
   "design_refs": [
    "§9"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（脅威モデル T-09）: 全てのファイル操作で、パスの正規化、プロジェクト外の拒否、symlinkの扱いを定め、負例を含める"
+  ],
   "title": "ローカルStudio API骨格（Hono／tRPC・エラー契約・監査・idempotency）",
   "summary": "管理APIの骨格（Hono＋tRPC、HTTPエラー契約、requestId、監査イベント、idempotency key保存）と、全procedureが必ず通る認可境界としてのPrincipal契約を実装する。実認証（E05）が入る前から、所有権検査を省略できない構造にする。",
   "adr_related": [],
@@ -21679,7 +21685,9 @@
   "design_refs": [
    "§7"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する"
+  ],
   "title": "ローカルのプロセス管理（devサーバ・ポート台帳・readiness・端末セッション）",
   "summary": "Sandbox内でdevサーバ（Vite／Hono／任意のFastAPI）、code-server、端末セッションを起動・監視するsupervisorを実装し、サービス種別ごとのポート台帳とreadinessを管理側へ返す。",
   "adr_related": [],
@@ -21852,7 +21860,8 @@
    "§8, §29.1"
   ],
   "research_notes": [
-   "公式条件は組み込み認証方式を remove／disable／restrict しないこと。認証方式を限定する設定は使用しない"
+   "公式条件は組み込み認証方式を remove／disable／restrict しないこと。認証方式を限定する設定は使用しない",
+   "2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める"
   ],
   "title": "Claude Codeのプロジェクト設定ベースライン（認証方式を制限しない）",
   "summary": "ADR-033で決定した保護構成（公式Bashサンドボックス、資格情報のread拒否、権限スキップ無効、managed Hooksのみ許可等）をmanaged settingsとしてイメージに配置し、Claudeの設定・資格情報ディレクトリを揮発領域に置いてsnapshot・バックアップ対象から除外する。",
@@ -23355,7 +23364,9 @@
   "design_refs": [
    "§29.5"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（脅威モデル T-12）: backupの復元・取込みで、展開サイズ・件数の上限、展開先の逸脱（../、絶対パス、symlink）の拒否を含める"
+  ],
   "title": "整合復元・世代切替と障害注入試験",
   "summary": "保存manifestからの復元（別領域へ展開→hash・DB integrity・参照ファイル・migration検証→世代切替）を実装し、破損・容量超過・kill・参照切れの障害注入で、復元後のhashとDB履歴が一致するか明示的に失敗することを検証する。",
   "adr_related": [],
@@ -24954,7 +24965,7 @@
     "正しいトークンを持つStudio画面からの全操作が成功する"
    ],
    "edge": [
-    "localhost・127.0.0.1・::1 の表記の違い、複数タブ"
+    "localhost・::1 で開かれた場合の拒否、複数タブ、起動URLの再利用の拒否"
    ],
    "failure": [
     "検査コンポーネントの例外時にfail-closedとなる"
@@ -25008,12 +25019,28 @@
     "when": "Studioのプロセスの外部への通信を観測する",
     "then": "localhost以外への送信が発生していない（テレメトリ・クラッシュ報告が無い）",
     "status": "not_run"
+   },
+   {
+    "id": "E19-01-AT07",
+    "given": "使用済みの起動URL",
+    "when": "もう一度開く",
+    "then": "拒否される",
+    "status": "not_run"
+   },
+   {
+    "id": "E19-01-AT08",
+    "given": "他のoriginのページ",
+    "when": "StudioをiframeでEmbeddingする",
+    "then": "表示されない",
+    "status": "not_run"
    }
   ],
   "scope": [
    "127.0.0.1のみにbindする（0.0.0.0・LAN側アドレスへのbindを拒否。ポートを指定した場合も同じ）",
-   "起動ごとの秘密トークン（十分な長さの乱数）。ブラウザへは起動時に開くURL経由で渡し、ログ・履歴・Referer・Preview側へ漏らさない",
-   "Hostヘッダの検査（127.0.0.1:<port>／localhost:<port>／[::1]:<port> 以外を拒否。DNS rebinding対策）",
+   "起動ごとの秘密トークン（十分な長さの乱数）。起動URLのトークンは一度だけ使え、Studio origin内のセッションに交換した後は無効にする（ブラウザ履歴・同期・プロセス引数からの再利用を防ぐ）。ログ・Referer・Preview側へ漏らさない",
+   "Studioは常に `http://127.0.0.1:<port>` で開き、Hostヘッダは 127.0.0.1:<port> 以外を拒否する（DNS rebinding対策。`localhost` や `[::1]` を使わないことで、::1側でのポート横取りを避け、`localhost` で開くPreviewと必ず別originにする）",
+   "StudioのページはiframeへのEmbeddingを拒否し（CSP frame-ancestors 'none'）、別のwindowからの操作を受けない（Cross-Origin-Opener-Policy）。postMessageを受け付けない",
+   "Studioのoriginに残ったService Worker・保存データの影響を受けない（Previewと別originにする上記の方式に加え、起動時の確認）",
    "Origin検査（Studio以外のoriginからのAPI・WebSocketを拒否。CSRF対策）。状態を変える操作は独自ヘッダ必須の非単純リクエストとする",
    "PreviewをStudioと別のホスト名またはポートで開き、Studioのトークン・Cookie・APIがPreviewのページから使えないこと（Cookieはポートで分離されない点を前提に設計する）",
    "全API・PTY・ファイル操作への一律適用（ミドルウェア）と、検査を迂回する経路が無いことの確認",
@@ -25059,7 +25086,9 @@
    "拒否される",
    "接続できない",
    "取得・利用できない",
-   "localhost以外への送信が発生していない（テレメトリ・クラッシュ報告が無い）"
+   "localhost以外への送信が発生していない（テレメトリ・クラッシュ報告が無い）",
+   "拒否される",
+   "表示されない"
   ],
   "acceptance_requirement_ids": [
    "SEC-04",
@@ -26137,7 +26166,9 @@
   "design_refs": [
    "§3.2"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（脅威モデル T-21、T-10）: 依存のinstall時のinstall scriptの扱い（`--ignore-scripts` の既定と例外）を定める。他人から受け取ったプロジェクトを初めて開く場合に、そのコード（devサーバ・検査・テスト・Claude Codeのプロジェクト設定）を実行する前の確認を設ける"
+  ],
   "title": "ローカルの初期化状態機械と冪等な準備",
   "summary": "project.createからreadyまでの準備段階（allocated→template_ready→dependencies_ready→db_ready→skills_ready→git_ready→services_ready→ready）を記録する初期化状態機械を実装し、再送で別projectを作らず、失敗時は安全な段階から再試行する。",
   "adr_related": [],
@@ -33751,7 +33782,9 @@
   "design_refs": [
    "§22.1, §30"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（脅威モデル T-18）: KataStudio本体（Studio）のパッケージの配布方式（npmのprovenance、署名、公開アカウントの2要素認証）も、このIssueで合わせて決める"
+  ],
   "title": "kata CLI・検査プラグイン・Analyzerの配布方式（ADR-053）とモノレポ外install検証",
   "summary": "生成アプリが依存するKataStudio由来のパッケージ（kata CLI、検査用ESLintプラグイン、Analyzer、graph-contract等）を、モノレポのworkspaceリンクに頼らず取得できる配布方式を決定し、モノレポ外のクリーン環境で `npm pack` した成果物から `npm ci` できることを検証する。",
   "adr_related": [],

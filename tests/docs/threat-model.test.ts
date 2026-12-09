@@ -14,8 +14,8 @@ describe('threat model (docs/security/threat-model.md)', () => {
     expect(rows.length).toBeGreaterThanOrEqual(20);
   });
 
-  it('references only existing, non-deferred issues', () => {
-    const ids = [...table.matchAll(/\bE\d{2}-(?:[A-Z]\d{2}|\d{2})\b/g)].map((m) => m[0]);
+  it('references only existing, non-deferred issues (whole document)', () => {
+    const ids = [...doc.matchAll(/\bE\d{2}-(?:[A-Z]\d{2}|\d{2})\b/g)].map((m) => m[0]);
     expect(ids.length).toBeGreaterThan(0);
     const bad = ids.filter((id) => !issues.has(id) || issues.get(id)?.status === 'deferred');
     expect(bad).toEqual([]);
@@ -29,7 +29,7 @@ describe('threat model (docs/security/threat-model.md)', () => {
   it('marks threats without a mitigation issue as unmitigated', () => {
     for (const row of rows) {
       const cells = row.split('|').map((c) => c.trim());
-      if (cells[5] === '—') expect(cells[8]).toContain('未対策');
+      if (cells[5] === '—' || cells[6] === '—') expect(cells[8]).toMatch(/未対策|未決定|検証Issueなし/);
     }
   });
 });
