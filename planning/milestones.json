@@ -5,25 +5,25 @@
   "external_release_allowed": false,
   "gate": "internal only",
   "gate_issue": "E44-03",
-  "audience": "運営者fixtureのみ（第三者のClaude契約・実ユーザーを扱わない）",
-  "purpose": "外部条件（規約・ライセンス）と、設計の前提となる外部仕様（Claude Code公式認証、Sandbox SDK、資格情報境界、egress、origin分離、Hooks、Drizzle/Wrangler、Astryx、VideoQ抽出可能性）を一次資料と実測で確定し、成立しない前提を実装前に発見する。",
+  "audience": "所有者のみ（所有者のPCとfixture）",
+  "purpose": "外部条件（規約・ライセンス・名称）と、ローカル実行版の前提となる外部仕様（Claude Codeの公式sandbox・permissions・Hooks、localhostのorigin分離、Drizzle/Wrangler、Astryx、VideoQ抽出可能性）を一次資料と実測で確定し、成立しない前提を実装前に発見する（2026-12-09、ADR-050によりローカル実行を本線とする）。",
   "scope": [
-   "規約・ライセンス・年齢条件の一次資料調査と人間の判断事項の整理",
+   "規約・ライセンス・名称の一次資料調査と人間の判断事項の整理",
    "モノレポ・CI・ADR運用の最小基盤",
-   "Sandbox/PTY/IDE/Preview・資格情報境界・egress・origin・Verification・Hooks・Skills発見予算・Drizzle×Wrangler・Astryx互換のSpike",
+   "ローカルの安全設定・localhostのorigin分離・Hooks・Skills発見予算・Drizzle×Wrangler・Astryx互換のSpike",
    "VideoQ固定commitの抽出inventoryとドメイン構成比較ADR",
    "機械可読計画とGitHub登録"
   ],
   "out_of_scope": [
    "プロダクト機能の本実装",
-   "第三者への提供",
-   "実ユーザーのClaude資格情報を扱う試験",
+   "パッケージの公開",
+   "運営者のサーバでのホスト提供（対象外）",
    "本番デプロイ"
   ],
   "completion_criteria": [
-   "R0の全Sub-issueがClose",
+   "R0の全Sub-issueがClose（対象外のIssueを除く）",
    "全R0 SpikeがGo／条件付きGo／No-Goの結論と実測証跡を docs/spikes/ に記録",
-   "SEC-01/SEC-02/SEC-04/AG-02に関するADR-033/034/036/001がaccepted、または不成立として代替案ADRが起票され後続がblockedのまま",
+   "SEC-01/SEC-04/AG-02に関するADR-033/034がローカル版としてaccepted、または不成立として代替案ADRが起票され後続がblockedのまま",
    "R0終了判定（E44-03）で人間がR1着手を承認"
   ],
   "depends_on_milestones": [],
@@ -51,10 +51,9 @@
    "RISK-026"
   ],
   "release_criteria": [
-   "外部提供なし。R1着手判定のみ",
-   "Claude Code第三者ホスティング条件が未確認・不成立の場合、R1以降は運営者fixtureの範囲でのみ継続し、R3の第三者資格情報を扱う作業を開始しない"
+   "公開なし。R1着手判定のみ"
   ],
-  "github_description": "目的: 外部条件（規約・ライセンス）と、設計の前提となる外部仕様（Claude Code公式認証、Sandbox SDK、資格情報境界、egress、origin分離、Hooks、Drizzle/Wrangler、Astryx、VideoQ抽出可能性）を一次資料と実測で確定し、成立しない前提を実装前に発見する。\n\n提供範囲: 運営者fixtureのみ（第三者のClaude契約・実ユーザーを扱わない）\n\n完了条件:\n- R0の全Sub-issueがClose\n- 全R0 SpikeがGo／条件付きGo／No-Goの結論と実測証跡を docs/spikes/ に記録\n- SEC-01/SEC-02/SEC-04/AG-02に関するADR-033/034/036/001がaccepted、または不成立として代替案ADRが起票され後続がblockedのまま\n- R0終了判定（E44-03）で人間がR1着手を承認\n\nリリース判定基準:\n- 外部提供なし。R1着手判定のみ\n- Claude Code第三者ホスティング条件が未確認・不成立の場合、R1以降は運営者fixtureの範囲でのみ継続し、R3の第三者資格情報を扱う作業を開始しない\n\n段階ゲートIssue: E44-03\n詳細: planning/milestones.json, planning/release-gates.json",
+  "github_description": "目的: 外部条件（規約・ライセンス・名称）と、ローカル実行版の前提となる外部仕様（Claude Codeの公式sandbox・permissions・Hooks、localhostのorigin分離、Drizzle/Wrangler、Astryx、VideoQ抽出可能性）を一次資料と実測で確定し、成立しない前提を実装前に発見する（2026-12-09、ADR-050によりローカル実行を本線とする）。\n\n提供範囲: 所有者のみ（所有者のPCとfixture）\n\n完了条件:\n- R0の全Sub-issueがClose（対象外のIssueを除く）\n- 全R0 SpikeがGo／条件付きGo／No-Goの結論と実測証跡を docs/spikes/ に記録\n- SEC-01/SEC-04/AG-02に関するADR-033/034がローカル版としてaccepted、または不成立として代替案ADRが起票され後続がblockedのまま\n- R0終了判定（E44-03）で人間がR1着手を承認\n\nリリース判定基準:\n- 公開なし。R1着手判定のみ\n\n段階ゲートIssue: E44-03\n詳細: planning/milestones.json, planning/release-gates.json",
   "issue_ids": [
    "E01-01",
    "E01-02",
@@ -109,8 +108,8 @@
   "external_release_allowed": false,
   "gate": "internal only",
   "gate_issue": "E44-04",
-  "audience": "運営者のみ",
-  "purpose": "Studio SaaSなしで単独利用できる生成アプリのFramework（VideoQ由来の汎用基盤＋Astryx＋Drizzle/D1）、kata CLI・公式モジュール・生成CLI、Python計算専用拡張、全Skills同梱、管理ドメインの核を、ローカルとfixtureで検証可能にする。",
+  "audience": "所有者のみ",
+  "purpose": "Studioなしで単独利用できる生成アプリのFramework（VideoQ由来の汎用基盤＋Astryx＋Drizzle/D1）、kata CLI・公式モジュール・生成CLI、Python計算専用拡張、全Skills同梱、ローカル開発環境の管理ドメインの核を、ローカルとfixtureで検証可能にする。",
   "scope": [
    "VideoQ汎用基盤の抽出とD1移植、Clean Architecture境界",
    "Drizzle migration基盤・ORM強制検査・危険migration判定",
@@ -119,14 +118,12 @@
    "Python/uv/FastAPI計算専用サービス",
    "全Skills同期・manifest・CLAUDE.md",
    "Astryx starter-ui/studio-ui",
-   "管理状態機械・DO調停・管理DB migration",
-   "Sandbox imageとstarter同梱",
+   "ローカル開発環境の状態機械・Studio管理DB（ローカルSQLite）",
    "解析共通グラフ契約"
   ],
   "out_of_scope": [
-   "マルチテナント認証・認可の本実装（R3）",
    "Studio UIの5タブ統合（R2）",
-   "外部提供"
+   "パッケージの公開"
   ],
   "completion_criteria": [
    "R1の全Sub-issueがClose",
@@ -148,10 +145,10 @@
    "RISK-026"
   ],
   "release_criteria": [
-   "外部提供なし",
-   "Framework/CLIのOSS公開・npm公開は名称・ライセンス確認（E01-04）と別承認が必要"
+   "公開なし",
+   "Framework/CLIのnpm公開は名称・ライセンス確認（E01-05）と公開判定（E44-02）の後"
   ],
-  "github_description": "目的: Studio SaaSなしで単独利用できる生成アプリのFramework（VideoQ由来の汎用基盤＋Astryx＋Drizzle/D1）、kata CLI・公式モジュール・生成CLI、Python計算専用拡張、全Skills同梱、管理ドメインの核を、ローカルとfixtureで検証可能にする。\n\n提供範囲: 運営者のみ\n\n完了条件:\n- R1の全Sub-issueがClose\n- 新規cloneした生成アプリがStudioなしで install/typecheck/lint/test/build/db:verify/kata check を通過\n- auth/storage/pythonの6順列導入回帰が成功\n- R1終了判定（E44-04）を人間が承認\n\nリリース判定基準:\n- 外部提供なし\n- Framework/CLIのOSS公開・npm公開は名称・ライセンス確認（E01-04）と別承認が必要\n\n段階ゲートIssue: E44-04\n詳細: planning/milestones.json, planning/release-gates.json",
+  "github_description": "目的: Studioなしで単独利用できる生成アプリのFramework（VideoQ由来の汎用基盤＋Astryx＋Drizzle/D1）、kata CLI・公式モジュール・生成CLI、Python計算専用拡張、全Skills同梱、ローカル開発環境の管理ドメインの核を、ローカルとfixtureで検証可能にする。\n\n提供範囲: 所有者のみ\n\n完了条件:\n- R1の全Sub-issueがClose\n- 新規cloneした生成アプリがStudioなしで install/typecheck/lint/test/build/db:verify/kata check を通過\n- auth/storage/pythonの6順列導入回帰が成功\n- R1終了判定（E44-04）を人間が承認\n\nリリース判定基準:\n- 公開なし\n- Framework/CLIのnpm公開は名称・ライセンス確認（E01-05）と公開判定（E44-02）の後\n\n段階ゲートIssue: E44-04\n詳細: planning/milestones.json, planning/release-gates.json",
   "issue_ids": [
    "E03-03",
    "E03-04",
@@ -213,6 +210,7 @@
    "E06-01",
    "E06-02",
    "E06-03",
+   "E19-01",
    "E13-01",
    "E13-02",
    "E16-01",
@@ -227,29 +225,29 @@
  },
  {
   "id": "R2",
-  "title": "内部アルファ",
+  "title": "ローカルアルファ",
   "external_release_allowed": false,
   "gate": "internal only",
   "gate_issue": "E44-05",
-  "audience": "内部検証のみ（運営者アカウント）",
-  "purpose": "Analyzer、Studio UI（5タブ）、実PTY/IDE/Preview統合、選定した実行境界とegress、snapshot/整合復元、独立Verification Plane、Hooksと自律CLI操作を統合し、単一利用者での一連の開発体験を内部で成立させる。",
+  "audience": "所有者のみ（所有者のPC）",
+  "purpose": "Analyzer、Studio UI（5タブ）、ローカルの端末（PTY）・Preview統合、ローカルサーバの防御、ローカルbackupと整合復元、Hooksと自律CLI操作を統合し、所有者のPCで一連の開発体験を成立させる。",
   "scope": [
    "Data/Domain/Architecture解析とwatch orchestration",
    "Studioホーム・split・5タブ・品質/履歴パネル・可視化UI・関連探索",
-   "実行境界・egress実装、private snapshot/export、module保存manifestと整合復元",
-   "Verification Sandbox・独立証跡・公開ゲート接続",
+   "ローカルの端末・Preview・プロセス管理、localhostの防御",
+   "ローカルbackupと整合復元、Gitチェックポイント",
+   "Studio側に固定した検査器による検証証跡",
    "Hooks診断ループ、CLAUDE.md自律CLI規則、実Claude自然言語タスク受入",
    "Astryx統合・a11y・視覚回帰、フロント独立再現"
   ],
   "out_of_scope": [
-   "実Google OAuth・複数利用者（R3）",
-   "負荷試験（R3）",
-   "外部提供"
+   "他の利用者による試験（R3以降）",
+   "パッケージの公開"
   ],
   "completion_criteria": [
-   "R2の全Sub-issueがClose",
-   "内部E2E（新規作成→起動→本人ログイン→コード変更→プレビュー→図更新→IDE編集→保存→停止→復元→export）が運営者アカウントで成功",
-   "独立検証の負例（改変・再送・古い結果・偽job）が全て拒否",
+   "R2の全Sub-issueがClose（対象外のIssueを除く）",
+   "所有者のPCでの統合E2E（新規作成→初期化→Claude Codeで変更→プレビュー→図更新→エディタで編集→チェックポイント→backup→復元）が成功",
+   "localhostの負例（他サイト・DNS rebinding・Preview越境）と検証表示の偽装の負例が全て拒否",
    "R2終了判定（E44-05）を人間が承認"
   ],
   "depends_on_milestones": [
@@ -268,10 +266,10 @@
    "RISK-026"
   ],
   "release_criteria": [
-   "外部提供なし",
-   "実Claude認証を用いる試験は運営者本人のアカウントのみ"
+   "公開なし",
+   "実Claude認証を用いる試験は所有者本人のアカウントのみ"
   ],
-  "github_description": "目的: Analyzer、Studio UI（5タブ）、実PTY/IDE/Preview統合、選定した実行境界とegress、snapshot/整合復元、独立Verification Plane、Hooksと自律CLI操作を統合し、単一利用者での一連の開発体験を内部で成立させる。\n\n提供範囲: 内部検証のみ（運営者アカウント）\n\n完了条件:\n- R2の全Sub-issueがClose\n- 内部E2E（新規作成→起動→本人ログイン→コード変更→プレビュー→図更新→IDE編集→保存→停止→復元→export）が運営者アカウントで成功\n- 独立検証の負例（改変・再送・古い結果・偽job）が全て拒否\n- R2終了判定（E44-05）を人間が承認\n\nリリース判定基準:\n- 外部提供なし\n- 実Claude認証を用いる試験は運営者本人のアカウントのみ\n\n段階ゲートIssue: E44-05\n詳細: planning/milestones.json, planning/release-gates.json",
+  "github_description": "目的: Analyzer、Studio UI（5タブ）、ローカルの端末（PTY）・Preview統合、ローカルサーバの防御、ローカルbackupと整合復元、Hooksと自律CLI操作を統合し、所有者のPCで一連の開発体験を成立させる。\n\n提供範囲: 所有者のみ（所有者のPC）\n\n完了条件:\n- R2の全Sub-issueがClose（対象外のIssueを除く）\n- 所有者のPCでの統合E2E（新規作成→初期化→Claude Codeで変更→プレビュー→図更新→エディタで編集→チェックポイント→backup→復元）が成功\n- localhostの負例（他サイト・DNS rebinding・Preview越境）と検証表示の偽装の負例が全て拒否\n- R2終了判定（E44-05）を人間が承認\n\nリリース判定基準:\n- 公開なし\n- 実Claude認証を用いる試験は所有者本人のアカウントのみ\n\n段階ゲートIssue: E44-05\n詳細: planning/milestones.json, planning/release-gates.json",
   "issue_ids": [
    "E44-05",
    "E38-05",
@@ -341,47 +339,41 @@
  },
  {
   "id": "R3",
-  "title": "マルチテナント内部検証",
+  "title": "ローカルベータ",
   "external_release_allowed": false,
   "gate": "internal only",
   "gate_issue": "E44-06",
-  "audience": "テストアカウントのみ",
-  "purpose": "Google認証、プロジェクト所有権、全アクセス経路のサーバ側認可、三認証分離、初期化の冪等性、user/global quota、アカウント削除とretention、別端末復元、1→3→10→30人の段階負荷を、複数のテストアカウントで検証する。",
+  "audience": "所有者のみ（実際の開発に使う）",
+  "purpose": "初期化の冪等性、初回体験、初心者向け案内、Skills更新、Astryx・i18nを仕上げ、所有者が自分のPCで実際のアプリ開発に使える状態にする（運営者のサーバでのマルチテナント検証は対象外）。",
   "scope": [
-   "Better Auth＋Google OAuth、owner scope、全経路認可、session失効、三認証分離",
-   "認可proxy・origin・接続チケットの本統合",
-   "初期化状態機械・readiness・初回UI",
-   "quota・利用量・費用・runbook・kill switch",
-   "アカウント削除・retention・孤児清掃",
-   "2人×2project隔離試験、別端末整合復元、段階負荷試験、テナント独立レビュー",
-   "初心者向け認証・権限・復旧UXのユーザー試験"
+   "初期化状態機械・readiness・初回UI（Claude Codeの導入・ログイン案内を含む）",
+   "Skills更新フロー、Astryx・i18n",
+   "初心者向け導入・権限・復旧UXの形成的ユーザー試験（参加者は各自のPC）",
+   "migration基盤の仕上げ"
   ],
   "out_of_scope": [
-   "承認されていない第三者への提供",
+   "マルチテナント・ログイン・quota・運用監視（対象外）",
    "共同編集・招待・組織管理（P2）",
-   "商用デプロイ・MVP共有（R5）"
+   "商用デプロイ（R5）"
   ],
   "completion_criteria": [
-   "R3の全Sub-issueがClose",
-   "AUTH-01〜04、INIT-01〜04、TENANT-01〜03、OPS-01〜04の受入試験が実機証跡つきで合格",
-   "30人段階の未達がある場合は達成済み段階を上限として記録",
+   "R3の全Sub-issueがClose（対象外のIssueを除く）",
+   "INIT-01〜04の受入試験が実機証跡つきで合格",
    "R3終了判定（E44-06）を人間が承認"
   ],
   "depends_on_milestones": [
    "R2"
   ],
   "risks": [
-   "RISK-010",
    "RISK-016",
    "RISK-017",
    "RISK-020",
    "RISK-021"
   ],
   "release_criteria": [
-   "外部提供なし",
-   "実ユーザー30人が未検証の場合はその旨を明記し、モック負荷を実測と記録しない"
+   "公開なし"
   ],
-  "github_description": "目的: Google認証、プロジェクト所有権、全アクセス経路のサーバ側認可、三認証分離、初期化の冪等性、user/global quota、アカウント削除とretention、別端末復元、1→3→10→30人の段階負荷を、複数のテストアカウントで検証する。\n\n提供範囲: テストアカウントのみ\n\n完了条件:\n- R3の全Sub-issueがClose\n- AUTH-01〜04、INIT-01〜04、TENANT-01〜03、OPS-01〜04の受入試験が実機証跡つきで合格\n- 30人段階の未達がある場合は達成済み段階を上限として記録\n- R3終了判定（E44-06）を人間が承認\n\nリリース判定基準:\n- 外部提供なし\n- 実ユーザー30人が未検証の場合はその旨を明記し、モック負荷を実測と記録しない\n\n段階ゲートIssue: E44-06\n詳細: planning/milestones.json, planning/release-gates.json",
+  "github_description": "目的: 初期化の冪等性、初回体験、初心者向け案内、Skills更新、Astryx・i18nを仕上げ、所有者が自分のPCで実際のアプリ開発に使える状態にする（運営者のサーバでのマルチテナント検証は対象外）。\n\n提供範囲: 所有者のみ（実際の開発に使う）\n\n完了条件:\n- R3の全Sub-issueがClose（対象外のIssueを除く）\n- INIT-01〜04の受入試験が実機証跡つきで合格\n- R3終了判定（E44-06）を人間が承認\n\nリリース判定基準:\n- 公開なし\n\n段階ゲートIssue: E44-06\n詳細: planning/milestones.json, planning/release-gates.json",
   "issue_ids": [
    "E01-06",
    "E44-06",
@@ -395,7 +387,6 @@
    "E05-G04",
    "E41-03",
    "E41-04",
-   "E19-01",
    "E19-04",
    "E22-01",
    "E22-02",
@@ -418,27 +409,25 @@
  },
  {
   "id": "R4",
-  "title": "外部提供ゲート",
+  "title": "配布公開ゲート",
   "external_release_allowed": true,
   "gate": "E44-02",
   "gate_issue": "E44-02",
-  "audience": "承認した人数に限定",
-  "purpose": "全P0の実機証跡、独立セキュリティレビュー、重大指摘の解消、規約・運営承認を確認し、固定release digestに対して提供人数を限定した外部提供の可否を人間が判定する。",
+  "audience": "パッケージを導入する利用者（各自のPCで、各自のClaude契約で使う）",
+  "purpose": "全P0の実機証跡、独立セキュリティレビュー、重大指摘の解消、規約・ライセンス・名称の承認を確認し、固定版のKataStudioパッケージを公開してよいかを人間が判定する。",
   "scope": [
    "全P0統合E2E",
    "独立セキュリティレビューと指摘修正・再検証",
-   "公開判定（Go/No-Go）と提供人数の承認",
-   "イベント事務局承認・希望者試用（公開ゲート後のみ）"
+   "公開判定（Go/No-Go）とパッケージ配布の承認"
   ],
   "out_of_scope": [
    "P1/P2機能",
-   "イベント日程を理由とする要件免除",
-   "無条件の一般公開"
+   "運営者のサーバでのホスト提供（対象外）",
+   "イベント試用（対象外）"
   ],
   "completion_criteria": [
    "E23系の統合・独立レビューがClose、未解決のCritical/Highがゼロ",
-   "E44-02で固定release digest・提供上限・停止runbook・監査を人間が承認",
-   "イベント提供はE24-01の承認後のみ"
+   "E44-02で固定版・配布物・導入手順を人間が承認"
   ],
   "depends_on_milestones": [
    "R3"
@@ -451,11 +440,11 @@
   ],
   "release_criteria": [
    "planning/release-gates.json のG-R4の全条件を満たす",
-   "全P0要求の担当IssueがCloseかつ受入試験がpass（not_run/unknownはNo-Go）",
-   "規約・ライセンス・年齢条件の人間承認記録がある",
-   "未達がある場合は外部提供を行わず既存ツールを利用する"
+   "有効な（対象外でない）全P0要求の担当IssueがCloseかつ受入試験がpass（not_run/unknownはNo-Go）",
+   "規約・ライセンス・名称の人間承認記録がある",
+   "未達がある場合はパッケージを公開しない"
   ],
-  "github_description": "目的: 全P0の実機証跡、独立セキュリティレビュー、重大指摘の解消、規約・運営承認を確認し、固定release digestに対して提供人数を限定した外部提供の可否を人間が判定する。\n\n提供範囲: 承認した人数に限定\n\n完了条件:\n- E23系の統合・独立レビューがClose、未解決のCritical/Highがゼロ\n- E44-02で固定release digest・提供上限・停止runbook・監査を人間が承認\n- イベント提供はE24-01の承認後のみ\n\nリリース判定基準:\n- planning/release-gates.json のG-R4の全条件を満たす\n- 全P0要求の担当IssueがCloseかつ受入試験がpass（not_run/unknownはNo-Go）\n- 規約・ライセンス・年齢条件の人間承認記録がある\n- 未達がある場合は外部提供を行わず既存ツールを利用する\n\n段階ゲートIssue: E44-02\n詳細: planning/milestones.json, planning/release-gates.json",
+  "github_description": "目的: 全P0の実機証跡、独立セキュリティレビュー、重大指摘の解消、規約・ライセンス・名称の承認を確認し、固定版のKataStudioパッケージを公開してよいかを人間が判定する。\n\n提供範囲: パッケージを導入する利用者（各自のPCで、各自のClaude契約で使う）\n\n完了条件:\n- E23系の統合・独立レビューがClose、未解決のCritical/Highがゼロ\n- E44-02で固定版・配布物・導入手順を人間が承認\n\nリリース判定基準:\n- planning/release-gates.json のG-R4の全条件を満たす\n- 有効な（対象外でない）全P0要求の担当IssueがCloseかつ受入試験がpass（not_run/unknownはNo-Go）\n- 規約・ライセンス・名称の人間承認記録がある\n- 未達がある場合はパッケージを公開しない\n\n段階ゲートIssue: E44-02\n詳細: planning/milestones.json, planning/release-gates.json",
   "issue_ids": [
    "E44-02",
    "E23-01",
@@ -472,13 +461,12 @@
   "gate": "feature-specific approval",
   "gate_issue": null,
   "audience": "機能別ゲートで承認した範囲",
-  "purpose": "P1/P2の拡張（Python横断解析、ai/billing/queueモジュール、モジュールdiff/update/remove、期限付きMVP共有、独立商用デプロイ、第三者registry ADR）を、機能ごとの独立したゲートで提供する。",
+  "purpose": "P1/P2の拡張（Python横断解析、ai/billing/queueモジュール、モジュールdiff/update/remove、利用者自身のCloudflareへの生成アプリのデプロイと本番migration、第三者registry ADR）を、機能ごとの独立したゲートで提供する（期限付きMVP共有はホスト提供専用のため対象外）。",
   "scope": [
    "AN-05 Python/OpenAPI横断解析",
    "MOD-07 ai/billing/queue",
    "MOD-08 diff/update/remove",
-   "SHARE-01 期限付きMVP共有",
-   "DP-01/DB-05 独立商用デプロイ・本番migration",
+   "DP-01/DB-05 利用者自身のCloudflareへのデプロイ・本番migration",
    "MOD-10 第三者registry ADR"
   ],
   "out_of_scope": [
@@ -489,7 +477,7 @@
    "各機能の担当Sub-issueがCloseし、機能別Go/No-Goを人間が承認"
   ],
   "depends_on_milestones": [
-   "R4（共有・商用デプロイ）",
+   "R4（デプロイ）",
    "R1（モジュール拡張はR1のCLI基盤のみに依存し、R4を待たずに開発可能。提供は機能別承認後）"
   ],
   "risks": [
@@ -497,10 +485,10 @@
    "RISK-016"
   ],
   "release_criteria": [
-   "planning/release-gates.json の機能別ゲート（G-SHARE、G-DEPLOY、G-MOD-P1）を満たす",
+   "planning/release-gates.json の機能別ゲート（G-DEPLOY、G-MOD-P1）を満たす",
    "P1/P2の未完了機能をUIで利用可能と表示しない"
   ],
-  "github_description": "目的: P1/P2の拡張（Python横断解析、ai/billing/queueモジュール、モジュールdiff/update/remove、期限付きMVP共有、独立商用デプロイ、第三者registry ADR）を、機能ごとの独立したゲートで提供する。\n\n提供範囲: 機能別ゲートで承認した範囲\n\n完了条件:\n- 各機能の担当Sub-issueがCloseし、機能別Go/No-Goを人間が承認\n\nリリース判定基準:\n- planning/release-gates.json の機能別ゲート（G-SHARE、G-DEPLOY、G-MOD-P1）を満たす\n- P1/P2の未完了機能をUIで利用可能と表示しない\n\n段階ゲートIssue: 機能別\n詳細: planning/milestones.json, planning/release-gates.json",
+  "github_description": "目的: P1/P2の拡張（Python横断解析、ai/billing/queueモジュール、モジュールdiff/update/remove、利用者自身のCloudflareへの生成アプリのデプロイと本番migration、第三者registry ADR）を、機能ごとの独立したゲートで提供する（期限付きMVP共有はホスト提供専用のため対象外）。\n\n提供範囲: 機能別ゲートで承認した範囲\n\n完了条件:\n- 各機能の担当Sub-issueがCloseし、機能別Go/No-Goを人間が承認\n\nリリース判定基準:\n- planning/release-gates.json の機能別ゲート（G-DEPLOY、G-MOD-P1）を満たす\n- P1/P2の未完了機能をUIで利用可能と表示しない\n\n段階ゲートIssue: 機能別\n詳細: planning/milestones.json, planning/release-gates.json",
   "issue_ids": [
    "E33-05",
    "E33-06",

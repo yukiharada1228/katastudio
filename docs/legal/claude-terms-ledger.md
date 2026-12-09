@@ -79,13 +79,25 @@ UI文言の指針（T-1・T-2に基づく）:
 
 | 条項ID | 原文（抜粋） | URL | KataStudioへの影響 | 状態 |
 |---|---|---|---|---|
-| G-1 | "Agentic use cases must comply with the Usage Policy. Users are responsible for ensuring that agents they build or deploy, including actions those agents take through tools, browsers, or connected systems, comply with this Usage Policy." | https://www.anthropic.com/legal/aup | Sandbox内でClaude Codeが行う操作も利用者の責任でUsage Policyに従う。KataStudioは利用規約（E01-06）でこの点を利用者に告知し、悪用への対応（abuse対応、E07-03）を持つ | 確認済み（告知と対応は未実施、NG-10） |
+| G-1 | "Agentic use cases must comply with the Usage Policy. Users are responsible for ensuring that agents they build or deploy, including actions those agents take through tools, browsers, or connected systems, comply with this Usage Policy." | https://www.anthropic.com/legal/aup | Sandbox内でClaude Codeが行う操作も利用者の責任でUsage Policyに従う。KataStudioは利用規約（E01-06）でこの点を利用者に告知し、悪用への対応（abuse対応、E07-03）を持つ。**2026-12-09改訂（ADR-050）**: ローカル実行版ではE01-06を対象外としたため、告知は導入時の説明（E42-02）で行う。abuse対応は運営者がコードを動かさないため対象外 | 確認済み（告知はE42-02、未実施） |
 | G-2 | "…or provide others (including end users) with access to our products or services in violation of our Supported Regions Policy" / Consumer Termsは利用条件に "the policy governing the countries and regions Anthropic currently supports ("Supported Regions Policy")" を含める | https://www.anthropic.com/legal/aup 、https://www.anthropic.com/legal/consumer-terms | 提供対象の地域がAnthropicの対応地域に含まれる必要がある。Supported Regions Policy（https://www.anthropic.com/legal/supported-regions 、Effective Nov 12, 2026、2026-12-09取得。旧URL https://www.anthropic.com/supported-countries から転送）の一覧に "Japan" がある。一覧がClaude.aiとAPIのどちらに適用されるかの区別、日本以外の提供予定地域は未確認 | 確認済み（日本）／未確認（その他） |
-| G-3 | "We may use Materials to provide, maintain, and improve the Services and to develop other products and services, including training our models, unless you opt out of training through your account settings." | https://www.anthropic.com/legal/consumer-terms （§4） | 利用者がKataStudio上のClaude Codeに入力した内容（コード等）は、利用者の設定によってはモデルの学習に使われ得る。KataStudioはこれを利用者への告知事項とする（E01-06、NG-10） | 確認済み（告知が必要） |
+| G-3 | "We may use Materials to provide, maintain, and improve the Services and to develop other products and services, including training our models, unless you opt out of training through your account settings." | https://www.anthropic.com/legal/consumer-terms （§4） | 利用者がKataStudio上のClaude Codeに入力した内容（コード等）は、利用者の設定によってはモデルの学習に使われ得る。KataStudioはこれを利用者への告知事項とする（E01-06、NG-10）。**2026-12-09改訂（ADR-050）**: 告知は導入時の説明（E42-02）で行う | 確認済み（告知はE42-02、未実施） |
 
 | G-4 | "All consumer-facing chatbots or AI agents that communicate directly with external users must disclose to users that they are interacting with AI rather than a human. This disclosure must be provided at a minimum at the beginning of each chat session or in the product interface." | https://www.anthropic.com/legal/aup | KataStudioのUIで、左ペインがAI（Claude Code）であることを明示する（E42-02の案内UIに含める） | 確認済み（UIで対応、未実施） |
 
+## 5b. ローカル実行版の読み（2026-12-09追加、ADR-050）
+
+所有者の決定（ADR-050）により、KataStudioは利用者が自分のPCに導入し、利用者が公式手順で導入・ログインしたClaude Codeを使う形とした。この形について、上記の条項を当てはめた読みを記録する。**法的結論ではなく、Anthropicの確認も得ていない。** 公開判定（E44-02）の時点で原文を再確認する（NG-15）。
+
+| ID | 論点 | 関係する条項 | 読み | 状態 |
+|---|---|---|---|---|
+| L-1 | 利用者のPCで、利用者が導入・ログインした未改変のClaude Codeを、KataStudioの端末・Hooks・CLAUDE.md・Skillsと組み合わせて使うことが、「サードパーティがClaude.aiログインを自社アプリに提供する」「利用者に代わりプランの資格情報で要求を中継する」（本台帳の冒頭の引用、H-4の節）や、ホスト提供の条件（H-1〜H-3）に当たるか | H-1〜H-4、P-1、C-1、C-2 | KataStudioはClaude Codeを同梱・インストールせず、ログイン画面を提供せず、資格情報を読まず、Anthropicへの通信を中継しない。ログインはClaude Code自身が公式の手順で行い、通信は利用者のPCからAnthropicへ直接行われる。Hooks・CLAUDE.md・Skillsは、Claude Codeが公式に提供する拡張の仕組みである。このため、これらの条項が想定する「第三者がログインを提供する」「資格情報を収集・保存・仲介する」「ホストで実行する」形には当たらないと読む。ただし、KataStudioは利用者のClaude Codeと組み合わせて使う第三者の製品であり、公式文書に、この組み合わせを直接扱う記述は見つかっていない | 読み（未確認） |
+| L-2 | KataStudioやスクリプトが、サブスクリプションで認証したClaude Codeを自動で繰り返し実行すること | U-1、U-2 | Consumer Termsは、APIキー以外での自動的な利用を禁止事項に挙げる。KataStudioは、Claude Codeを非対話で繰り返し実行する機能（例: `claude -p` の反復）を持たない。Hooksによる検査結果の返却は、利用者が対話中のClaude Code自身が行う公式の機能の範囲とする。自動化が必要な試験はAPIキーで行う（E37-04） | 制約として設計に反映（ADR-050） |
+| L-3 | 利用者への告知（AIの開示、利用者の責任、入力の扱い） | G-1、G-3、G-4 | 運営者のサービスではないため利用規約は置かないが、導入時の説明とUIで告知する（E42-02） | 未実施 |
+
 ## 6. グレー・未確認の項目（E01-04への引継ぎ）
+
+> 2026-12-09改訂（ADR-050）: 以下はホスト提供を前提とした照会事項で、ホスト提供を行わないため現在は対象外。ローカル実行版の論点は5b節を参照。
 
 | ID | 照会したいこと |
 |---|---|

@@ -64,6 +64,18 @@
   "blocked": "E03-04"
  },
  {
+  "blocking": "E01-01",
+  "blocked": "E40-01"
+ },
+ {
+  "blocking": "E03-05",
+  "blocked": "E40-01"
+ },
+ {
+  "blocking": "E03-02",
+  "blocked": "E40-01"
+ },
+ {
   "blocking": "E02-01",
   "blocked": "E40-01"
  },
@@ -72,7 +84,19 @@
   "blocked": "E40-02"
  },
  {
+  "blocking": "E01-01",
+  "blocked": "E40-03"
+ },
+ {
   "blocking": "E02-06",
+  "blocked": "E40-03"
+ },
+ {
+  "blocking": "E03-05",
+  "blocked": "E40-03"
+ },
+ {
+  "blocking": "E03-02",
   "blocked": "E40-03"
  },
  {
@@ -88,7 +112,19 @@
   "blocked": "E40-05"
  },
  {
+  "blocking": "E01-07",
+  "blocked": "E40-06"
+ },
+ {
   "blocking": "E40-08",
+  "blocked": "E40-06"
+ },
+ {
+  "blocking": "E01-04",
+  "blocked": "E40-06"
+ },
+ {
+  "blocking": "E40-01",
   "blocked": "E40-06"
  },
  {
@@ -196,11 +232,11 @@
   "blocked": "E44-04"
  },
  {
-  "blocking": "E04-03",
+  "blocking": "E06-03",
   "blocked": "E44-04"
  },
  {
-  "blocking": "E06-03",
+  "blocking": "E06-02",
   "blocked": "E44-04"
  },
  {
@@ -216,6 +252,10 @@
   "blocked": "E44-05"
  },
  {
+  "blocking": "E29-06",
+  "blocked": "E44-05"
+ },
+ {
   "blocking": "E08-02",
   "blocked": "E44-05"
  },
@@ -225,10 +265,6 @@
  },
  {
   "blocking": "E21-02",
-  "blocked": "E44-05"
- },
- {
-  "blocking": "E29-06",
   "blocked": "E44-05"
  },
  {
@@ -254,6 +290,10 @@
  {
   "blocking": "E42-01",
   "blocked": "E44-05"
+ },
+ {
+  "blocking": "E02-07",
+  "blocked": "E44-06"
  },
  {
   "blocking": "E38-07",
@@ -756,6 +796,10 @@
   "blocked": "E32-04"
  },
  {
+  "blocking": "E03-05",
+  "blocked": "E33-01"
+ },
+ {
   "blocking": "E05-S01",
   "blocked": "E33-01"
  },
@@ -852,15 +896,15 @@
   "blocked": "E34-01"
  },
  {
-  "blocking": "E17-02",
-  "blocked": "E34-02"
- },
- {
   "blocking": "E20-04",
   "blocked": "E34-02"
  },
  {
   "blocking": "E21-01",
+  "blocked": "E34-02"
+ },
+ {
+  "blocking": "E17-02",
   "blocked": "E34-02"
  },
  {
@@ -936,6 +980,18 @@
   "blocked": "E36-02"
  },
  {
+  "blocking": "E06-03",
+  "blocked": "E36-03"
+ },
+ {
+  "blocking": "E06-02",
+  "blocked": "E36-03"
+ },
+ {
+  "blocking": "E36-02",
+  "blocked": "E36-03"
+ },
+ {
   "blocking": "E40-07",
   "blocked": "E36-03"
  },
@@ -996,15 +1052,15 @@
   "blocked": "E37-04"
  },
  {
-  "blocking": "E07-03",
-  "blocked": "E37-04"
- },
- {
   "blocking": "E28-02",
   "blocked": "E37-04"
  },
  {
   "blocking": "E36-04",
+  "blocked": "E37-04"
+ },
+ {
+  "blocking": "E07-03",
   "blocked": "E37-04"
  },
  {
@@ -1028,6 +1084,22 @@
   "blocked": "E37-05"
  },
  {
+  "blocking": "E01-01",
+  "blocked": "E04-01"
+ },
+ {
+  "blocking": "E01-07",
+  "blocked": "E04-01"
+ },
+ {
+  "blocking": "E03-05",
+  "blocked": "E04-01"
+ },
+ {
+  "blocking": "E03-02",
+  "blocked": "E04-01"
+ },
+ {
   "blocking": "E02-05",
   "blocked": "E04-01"
  },
@@ -1038,6 +1110,14 @@
  {
   "blocking": "E19-05",
   "blocked": "E04-02"
+ },
+ {
+  "blocking": "E26-01",
+  "blocked": "E04-03"
+ },
+ {
+  "blocking": "E44-03",
+  "blocked": "E04-03"
  },
  {
   "blocking": "E04-02",
@@ -1068,6 +1148,10 @@
   "blocked": "E05-G05"
  },
  {
+  "blocking": "E05-G05",
+  "blocked": "E05-G03"
+ },
+ {
   "blocking": "E19-02",
   "blocked": "E05-G03"
  },
@@ -1077,10 +1161,6 @@
  },
  {
   "blocking": "E17-02",
-  "blocked": "E05-G03"
- },
- {
-  "blocking": "E05-G05",
   "blocked": "E05-G03"
  },
  {
@@ -1100,16 +1180,28 @@
   "blocked": "E06-01"
  },
  {
-  "blocking": "E06-01",
+  "blocking": "E03-04",
   "blocked": "E06-02"
  },
  {
   "blocking": "E06-01",
+  "blocked": "E06-02"
+ },
+ {
+  "blocking": "E19-01",
+  "blocked": "E06-02"
+ },
+ {
+  "blocking": "E03-04",
   "blocked": "E06-03"
  },
  {
-  "blocking": "E04-02",
-  "blocked": "E06-04"
+  "blocking": "E44-03",
+  "blocked": "E06-03"
+ },
+ {
+  "blocking": "E06-01",
+  "blocked": "E06-03"
  },
  {
   "blocking": "E06-02",
@@ -1132,10 +1224,6 @@
   "blocked": "E07-03"
  },
  {
-  "blocking": "E04-03",
-  "blocked": "E08-01"
- },
- {
   "blocking": "E06-03",
   "blocked": "E08-01"
  },
@@ -1152,15 +1240,31 @@
   "blocked": "E08-03"
  },
  {
-  "blocking": "E08-01",
+  "blocking": "E06-03",
+  "blocked": "E08-03"
+ },
+ {
+  "blocking": "E06-02",
   "blocked": "E08-03"
  },
  {
   "blocking": "E08-01",
+  "blocked": "E08-03"
+ },
+ {
+  "blocking": "E06-03",
+  "blocked": "E41-01"
+ },
+ {
+  "blocking": "E06-02",
   "blocked": "E41-01"
  },
  {
   "blocking": "E33-04",
+  "blocked": "E41-01"
+ },
+ {
+  "blocking": "E08-01",
   "blocked": "E41-01"
  },
  {
@@ -1212,12 +1316,16 @@
   "blocked": "E19-03"
  },
  {
-  "blocking": "E04-03",
+  "blocking": "E06-02",
   "blocked": "E19-02"
  },
  {
-  "blocking": "E06-02",
-  "blocked": "E19-02"
+  "blocking": "E06-03",
+  "blocked": "E19-00"
+ },
+ {
+  "blocking": "E18-04",
+  "blocked": "E19-00"
  },
  {
   "blocking": "E19-02",
@@ -1228,11 +1336,11 @@
   "blocked": "E19-00"
  },
  {
-  "blocking": "E18-04",
+  "blocking": "E07-01",
   "blocked": "E19-00"
  },
  {
-  "blocking": "E07-01",
+  "blocking": "E30-01",
   "blocked": "E19-00"
  },
  {
@@ -1240,15 +1348,7 @@
   "blocked": "E19-00"
  },
  {
-  "blocking": "E02-07",
-  "blocked": "E19-01"
- },
- {
-  "blocking": "E05-G03",
-  "blocked": "E19-01"
- },
- {
-  "blocking": "E19-00",
+  "blocking": "E04-03",
   "blocked": "E19-01"
  },
  {
@@ -1292,15 +1392,23 @@
   "blocked": "E30-02"
  },
  {
+  "blocking": "E06-02",
+  "blocked": "E30-02"
+ },
+ {
+  "blocking": "E30-01",
+  "blocked": "E30-02"
+ },
+ {
   "blocking": "E30-06",
   "blocked": "E30-02"
  },
  {
-  "blocking": "E30-02",
+  "blocking": "E17-02",
   "blocked": "E30-03"
  },
  {
-  "blocking": "E19-01",
+  "blocking": "E30-02",
   "blocked": "E30-03"
  },
  {
@@ -1320,11 +1428,11 @@
   "blocked": "E30-05"
  },
  {
-  "blocking": "E05-G04",
+  "blocking": "E19-04",
   "blocked": "E31-01"
  },
  {
-  "blocking": "E19-04",
+  "blocking": "E05-G04",
   "blocked": "E31-01"
  },
  {
@@ -1480,10 +1588,6 @@
   "blocked": "E17-02"
  },
  {
-  "blocking": "E04-03",
-  "blocked": "E17-02"
- },
- {
   "blocking": "E17-01",
   "blocked": "E17-02"
  },
@@ -1516,10 +1620,6 @@
   "blocked": "E20-04"
  },
  {
-  "blocking": "E17-02",
-  "blocked": "E20-05"
- },
- {
   "blocking": "E20-02",
   "blocked": "E20-05"
  },
@@ -1529,6 +1629,10 @@
  },
  {
   "blocking": "E20-04",
+  "blocked": "E20-05"
+ },
+ {
+  "blocking": "E17-02",
   "blocked": "E20-05"
  },
  {
@@ -1556,11 +1660,11 @@
   "blocked": "E21-02"
  },
  {
-  "blocking": "E21-04",
+  "blocking": "E21-01",
   "blocked": "E21-03"
  },
  {
-  "blocking": "E21-01",
+  "blocking": "E21-04",
   "blocked": "E21-03"
  },
  {
@@ -1572,11 +1676,11 @@
   "blocked": "E42-01"
  },
  {
-  "blocking": "E37-05",
+  "blocking": "E30-04",
   "blocked": "E42-02"
  },
  {
-  "blocking": "E30-04",
+  "blocking": "E37-05",
   "blocked": "E42-02"
  },
  {
@@ -1676,10 +1780,6 @@
   "blocked": "E23-04"
  },
  {
-  "blocking": "E04-03",
-  "blocked": "E30-06"
- },
- {
   "blocking": "E06-04",
   "blocked": "E30-06"
  },
@@ -1688,11 +1788,11 @@
   "blocked": "E30-06"
  },
  {
-  "blocking": "E04-03",
+  "blocking": "E32-11",
   "blocked": "E21-04"
  },
  {
-  "blocking": "E32-11",
+  "blocking": "E06-02",
   "blocked": "E21-04"
  },
  {
@@ -1740,7 +1840,19 @@
   "blocked": "E40-11"
  },
  {
+  "blocking": "E19-04",
+  "blocked": "E42-05"
+ },
+ {
+  "blocking": "E21-04",
+  "blocked": "E42-05"
+ },
+ {
   "blocking": "E01-06",
+  "blocked": "E42-05"
+ },
+ {
+  "blocking": "E30-05",
   "blocked": "E42-05"
  },
  {

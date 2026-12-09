@@ -48,6 +48,7 @@
 | `status:ready` | status | 未完了のblocked-by依存なし・着手前の人間判断なし。直ちに着手可能 |
 | `status:blocked` | status | 未完了のblocked-by依存Issueがある（GitHubネイティブ依存が正本） |
 | `status:needs-decision` | status | 依存は解消済みだが着手前に人間の判断・承認が必要 |
+| `status:deferred` | status | 対象外（ADR-050でローカル実行を本線としたため、ホスト提供専用の作業として保留。削除せず残す） |
 | `outcome:go` | outcome | Spike・ADRの結論: 成立。後続を着手可能にしてよい |
 | `outcome:conditional` | outcome | Spike・ADRの結論: 条件付き成立。条件を後続Issueへ反映済みであること |
 | `outcome:no-go` | outcome | Spike・ADRの結論: 不成立。後続Issueはblockedのまま（計画改訂が必要） |

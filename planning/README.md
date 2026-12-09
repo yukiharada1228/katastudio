@@ -49,6 +49,7 @@ python3 planning/tools/github_sync.py --verify    # 再取得して計画と照�
 - `status:ready`: 未完了のblocked-by依存が無く、着手前の人間判断も無い。直ちに着手可能。
 - `status:needs-decision`: 依存は解消済みだが、着手前に人間の判断・承認・作業が必要（本文の「着手前に必要な人間の判断・承認」）。
 - `status:blocked`: 未完了のblocked-by依存がある。
+- `status:deferred`: 対象外。ローカル実行を本線とする決定（ADR-050）により、ホスト提供専用の作業として保留した（GitHubでは not planned として閉じる。削除しない）。対象外のIssueは依存の解消済みとして扱い、それに依存していたIssueは手前の対象外でないIssueへ依存を張り替える（`planning/validate-plan.py` が検査する）。読み替えて継続するIssueは `local_adaptation` を持ち、着手時に本文を改訂する。一覧は `docs/planning/fallback-analysis.md`。
 
 依存の正本はGitHubネイティブのIssue依存関係と `dependencies.json`。Issueを閉じたら、依存が解消されたIssueのstatusラベルを更新する（自動化はE44-01で実装予定。それまでは `issues.json` の `status` を `done` にして再同期する）。
 

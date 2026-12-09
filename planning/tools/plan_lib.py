@@ -89,6 +89,10 @@ def render_issue(x, plan, nums):
     L.append(f"> 内部ID `{x['id']}` ／ Epic {_ref(x['epic'], nums)} ／ Milestone `{x['milestone']}` ／ Priority `{x['priority']}` ／ Type `{x['type']}` ／ Risk `{x['risk']}`")
     if x.get('status') == 'done':
         L.append(f"> **完了**{('（' + x['delivered_by'] + '）') if x.get('delivered_by') else ''}{('、結論: ' + x['outcome_final']) if x.get('outcome_final') else ''}")
+    if x.get('status') == 'deferred':
+        L.append(f"> **対象外（not planned）**: {x['deferred_reason']}。2026-12-09、ローカル実行を本線とする決定（ADR-050、docs/planning/fallback-analysis.md）により保留した。削除はしない。ホスト提供を再検討する場合はADR-001を改めて決定してから再開する。")
+    if x.get('local_adaptation'):
+        L.append(f"> **ローカル実行版での読み替え（ADR-050）**: {x['local_adaptation']}。以下の本文にホスト提供（Sandbox、gateway、Googleログイン、マルチテナント）を前提とする記述が残る場合は、着手時にこの読み替えに沿って本文を改訂してから実装する。")
     L.append('> この本文は `planning/issues.json` から生成される。編集は計画JSONを更新して `planning/tools/github_sync.py` で反映する。')
     L.append('')
     L.append('## Summary\n\n' + x['summary'])
@@ -134,7 +138,11 @@ def render_epic(e, plan, nums):
     I, R = plan['I'], plan['R']
     L = [f"<!-- {MARKER}: {e['id']} -->",
          f"> Epic ID `{e['id']}` ／ Priority `{e['priority']}` ／ 完了Milestone `{e['milestone']}`",
-         '> Parent Issue（論理的な開発単位）。Sub-issueはGitHubネイティブのsub-issueとして紐付く。親子関係は実装依存関係ではない。本文は `planning/epics.json` から生成される。', '']
+         '> Parent Issue（論理的な開発単位）。Sub-issueはGitHubネイティブのsub-issueとして紐付く。親子関係は実装依存関係ではない。本文は `planning/epics.json` から生成される。']
+    nd = sum(1 for k in e['issue_ids'] if I[k].get('status') == 'deferred')
+    if nd:
+        L.append(f"> **対象外を含む**: {len(e['issue_ids'])}件中{nd}件のSub-issueは、ローカル実行を本線とする決定（ADR-050）により対象外（not planned）として保留している。" + ('このEpicは全体が対象外。' if e.get('status') == 'deferred' else ''))
+    L.append('')
     L.append('## 背景・目的\n\n' + e['background'])
     L.append('## 対応する要求ID\n\n' + '\n'.join(f"- `{r}` ({R[r]['priority']}) {R[r]['title']}" for r in e['requirements']))
     refs = [f'設計書 docs/architecture/katastudio-design-v0.10.md {r}' if r.startswith('§') else r for r in e['design_refs']]
@@ -145,7 +153,7 @@ def render_epic(e, plan, nums):
     rows = ['| Sub-issue | Milestone | Priority | Type | タイトル |', '|---|---|---|---|---|']
     for k in e['issue_ids']:
         x = I[k]
-        rows.append(f"| {_ref(k, nums)} | {x['milestone']} | {x['priority']} | {x['type']} | {x['title']} |")
+        rows.append(f"| {_ref(k, nums)} | {x['milestone']} | {x['priority']} | {x['type']} | {('（対象外）' if x.get('status') == 'deferred' else '') + x['title']} |")
     L.append('## Sub-issue一覧\n\n' + '\n'.join(rows))
     L.append('## 他Epicとの関係\n\n' + _ul(e['relations']))
     L.append('## 完了条件\n\n' + '\n'.join(f'- [ ] {c}' for c in e['completion'] + ['上記の全Sub-issueがDefinition of Doneを満たしてCloseされている']))
