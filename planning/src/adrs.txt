@@ -242,7 +242,7 @@ OWN E26-05, E27-02
 REQ DB-03, DB-04
 FIND D1ではmigration中に foreign_keys を変更できない
 FIND E26-05実測（wrangler 4.167.0、workerd 1.20261123.1、macOS）: ローカルD1は常にWAL。migrations apply直後は主ファイル4096バイトで内容は全て-walにあり、主ファイルだけのコピーは表0個になる。devをSIGINT／SIGKILLで止めても-walは残る
-FIND E26-05実測: 書込み継続中の8回で export --local は0/8整合（別プロセスのMiniflareが表ごとに読む）、backup API（1ステップ）・VACUUM INTO・sqlite3 .backup・3ファイルコピーは8/8、主ファイルのみは古い時点7回＋破損1回
+FIND E26-05実測: 書込み継続中の8回で export --local は0/8整合（別プロセスのMiniflareが表ごとに読む）、backup API（1ステップ）・VACUUM INTO・sqlite3 .backup・3ファイルコピーは8/8、主ファイルのみは整合7回（うち5回は取得時点より古い）＋破損1回
 FIND E26-05実測: export→d1 execute --file で 9223372036854775807 がREAL 9.2233720368547758e+18 に、2^53+1 が 2^53 に変わる。TEXT中のNULで復元が失敗する。virtual table（FTS5）を含むDBはexportできない。backup APIは全値を保持（dbDigest一致）
 FIND E26-05実測（約490MiB）: backup API 1ステップ 1.4〜3.1秒、VACUUM INTO 2.6〜12.1秒、export は65〜153秒で失敗しdevが応答しなくなった。rate 100のbackup APIは書込み中に120秒で終わらない。復元（ファイル置換）約1秒、integrity_check等の検証2〜16秒
 FIND E26-05実測: 静止DBで export・backup API・VACUUM INTO はそれぞれ2回のsha256が一致するが、方式間やworkerdが開いた後はファイルsha256が変わる。dbDigest v1は復元後に一致し、1値の変更で変わる
