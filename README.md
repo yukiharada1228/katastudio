@@ -15,3 +15,12 @@ Software Engineering for Everyone. — Build. Understand. Evolve.
 - ADR候補: `docs/adr/`
 - 独立レビュー: `docs/planning/review/`
 - 人間の判断が必要な事項: `docs/planning/human-decisions.md`
+
+## 開発
+
+- 必要なもの: Node.js 26（`.nvmrc`。`engines` と `.npmrc` の `engine-strict` により、他の版では `npm ci` が失敗する）、npm、Python 3（計画の検証）。
+- セットアップ: `npm ci`
+- 全検査: `npm run check`（toolchain、typecheck、lint、test、build、命名、ライセンス境界、秘密情報、計画の検証。CIの `.github/workflows/ci.yml` と同じ内容）
+- TypeScript: 型検査の `tsc` はnativeのTypeScript 7（`@typescript/native` という名前で `typescript@7` を導入）。ESLint（typescript-eslint）が使う `typescript` は、TypeScript 6のJS API（`@typescript/typescript6`）をaliasし、`overrides` で全依存に適用する。`npm run check:toolchain` がこの構成を検査する。
+- パッケージの追加: `apps/README.md`、`packages/README.md` を参照。`LICENSING.md` の区分表に無いパッケージはCIで拒否される。
+- fixtureとgolden: `tests/fixtures/README.md`

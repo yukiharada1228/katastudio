@@ -1,0 +1,38 @@
+{
+  "name": "katastudio",
+  "private": true,
+  "description": "KataStudio monorepo (source-available; see LICENSING.md)",
+  "license": "SEE LICENSE IN LICENSING.md",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && node scripts/ci/run-workspaces.ts typecheck",
+    "lint": "eslint . --max-warnings 0 && node scripts/ci/run-workspaces.ts lint",
+    "test": "vitest run && node scripts/ci/run-workspaces.ts test",
+    "build": "node scripts/ci/run-workspaces.ts build",
+    "check:naming": "node scripts/ci/check-naming.ts",
+    "check:license": "node scripts/ci/check-license-boundary.ts",
+    "check:secrets": "node scripts/ci/check-secrets.ts",
+    "check:plan": "python3 planning/validate-plan.py",
+    "check": "npm run check:toolchain && npm run typecheck && npm run lint && npm test && npm run build && npm run check:naming && npm run check:license && npm run check:secrets && npm run check:plan",
+    "check:toolchain": "node scripts/ci/check-toolchain.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "eslint": "10.16.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "typescript": "$typescript"
+  }
+}

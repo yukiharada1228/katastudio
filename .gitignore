@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+scripts/ci/__toolchain_probe__.ts
