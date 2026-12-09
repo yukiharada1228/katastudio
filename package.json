@@ -20,9 +20,15 @@
     "check:license": "node scripts/ci/check-license-boundary.ts",
     "check:secrets": "node scripts/ci/check-secrets.ts",
     "check:plan": "python3 planning/validate-plan.py && python3 -m unittest discover -s planning/tests",
-    "check": "npm run check:toolchain && npm run typecheck && npm run lint && npm test && npm run build && npm run check:naming && npm run check:license && npm run check:secrets && npm run check:skills && npm run check:plan",
+    "check": "npm run check:toolchain && npm run typecheck && npm run lint && npm test && npm run build && npm run check:naming && npm run check:license && npm run check:secrets && npm run check:supply-chain && npm run check:skills && npm run check:plan",
     "check:toolchain": "node scripts/ci/check-toolchain.ts",
-    "check:skills": "node scripts/skills/sync-upstream.ts --check && node packages/skills/bin/verify.mjs"
+    "check:skills": "node scripts/skills/sync-upstream.ts --check && node packages/skills/bin/verify.mjs",
+    "check:lockfile": "node scripts/ci/check-lockfile.ts",
+    "check:install-scripts": "node scripts/ci/check-install-scripts.ts",
+    "check:forbidden-deps": "node scripts/ci/check-forbidden-deps.ts",
+    "check:sbom": "node scripts/ci/sbom.ts --check",
+    "check:supply-chain": "npm run check:lockfile && npm run check:install-scripts && npm run check:forbidden-deps && npm run check:sbom",
+    "audit:deps": "node scripts/ci/audit-deps.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

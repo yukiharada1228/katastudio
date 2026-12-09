@@ -1,0 +1,16 @@
+{
+  "$comment": "Supply-chain policy (ADR-048). Explained in docs/operations/dependency-policy.md. Every entry needs a reason; changes are reviewed like code.",
+  "installScripts": {
+    "fsevents": {
+      "run": false,
+      "reason": "Optional macOS file watcher pulled in by vite (vitest). npm infers `node-gyp rebuild` from its gypfile, but the package ships a prebuilt fsevents.node, so it works without the script."
+    }
+  },
+  "audit": {
+    "failOn": ["critical", "high"],
+    "warnOn": ["moderate"],
+    "exceptions": []
+  },
+  "forbiddenPackageExceptions": [],
+  "forbiddenSourceExceptions": []
+}

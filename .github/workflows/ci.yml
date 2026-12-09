@@ -46,6 +46,8 @@ jobs:
         run: npm run check:license
       - name: secrets
         run: npm run check:secrets
+      - name: supply chain, offline part (lockfile sources, install-script allowlist, forbidden deps, SBOM)
+        run: npm run check:supply-chain
       - name: skills (upstream copy matches packages/skills/manifest.json)
         run: npm run check:skills
       - name: plan validation

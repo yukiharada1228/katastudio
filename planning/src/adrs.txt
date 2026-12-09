@@ -617,6 +617,8 @@ OWN E11-03
 REQ PY-01
 
 # ADR-048 | 依存更新
+STATUS accepted
+DEC 2026-12-10、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）でAを採用する。依存は完全固定（save-exact）しlockfileをコミットする。自動更新（Dependabot等の自動マージ）は置かず、更新は理由を書いたPRで package.json と package-lock.json を同時に変え、互換fixture（golden）と全検査を通してマージする。新しい版の配布（E32-13）は所有者の明示承認を経る。CIで次を強制する（docs/operations/dependency-policy.md）: (1) lockfileの全パッケージが https://registry.npmjs.org/ から sha512 integrity付きで取得されること、npm以外のlockfileを置かないこと、.npmrcでregistryを変えないこと、PRで、そのlockfileが記録するpackage.json（同じディレクトリのものと、その workspaces で宣言したもの）の依存欄の変更を伴わないlockfile変更を失敗にすること（無関係なpackage.jsonやscriptsだけの変更では外れない。理由を書いたうえで deps:lockfile-only ラベルで例外。依存を変えたPRで無関係な項目も差し替える場合は防げないため、lockfileの差分はレビューで確認する）。(2) .npmrc の ignore-scripts=true を既定とし（セクション外の ignore-scripts の行は全て true でなければ失敗。npmは後の行で上書きするため）、hasInstallScript のパッケージは scripts/ci/dependency-policy.json の許可リスト（理由付き、run=false／true）に無ければ失敗、run=true のものだけ npm rebuild で明示実行する。(3) npm audit を開発依存も含めて実行し、Critical／Highで失敗（マージ・新規配布を停止）、Moderateは警告、例外はGHSA・理由・期限付きで登録する。脆弱性DBに到達できない場合は成功にせず NOT VERIFIED（exit 2）とする。CIは毎回、Criticalを持つ版に固定した負例でスキャンが失敗することを確かめ、npm audit signatures も実行し、毎週スケジュール実行する。(4) CycloneDX 1.5のSBOMをlockfileから生成しCI成果物として保存する。(5) apps/・packages/（Studio、kata CLI、Analyzer、テンプレート）が、LLMのSDK（@anthropic-ai/* でAgent SDK・Claude Code本体を含む、他社SDK、LLMフレームワーク）に依存せず、ClaudeのOAuth／APIエンドポイント・資格情報を参照しないことを検査する（生成アプリの公式aiモジュールはP1で別の承認を得てから例外登録する）。ネットワーク不要の検査（1のlockfile取得元・2・4・5）は npm run check に含める。理由: ローカルツールでは利用者のPCで依存のinstall scriptやimportが利用者の権限で動くため、取得元の固定・install時のコード実行の停止・既知脆弱性の遮断が利用者保護の主手段になる。自動更新は更新の滞留を減らすが、lockfileだけの差し替えや乗っ取られた版を人の確認なく取り込む経路になる。検査はnpm本体の機能（audit、audit signatures、ignore-scripts）とTypeScriptのスクリプトで実装し、新しい依存を増やさない。委任に基づく決定（docs/planning/delegation.md）
 CTX 固定依存の更新と脆弱性対応。
 OPT A: 互換fixture＋明示承認＋新規配布版の切替
 OPT B: 自動更新
@@ -626,6 +628,11 @@ RISK 更新の滞留
 VER E38-07、E39-08
 OWN E03-04, E38-07
 REQ FE-05
+FIND E03-04の実測（2026-12-10、npm 11.20.0、Node 26.13.1）: ルートのlockfile 183件のresolvedは全てregistry.npmjs.org（ワークスペースへのリンク1件を除く）。hasInstallScriptは fsevents 2.3.3 の1件のみ（vite経由のmacOS用任意依存。gypfileからnode-gyp rebuildが推定されるが、ビルド済みのfsevents.nodeを同梱しており実行不要）。npm audit は0件、npm audit signatures は137件の署名と52件のattestationを検証した
+FIND npm sbom（npm 11.20.0）は、このリポジトリでは ESBOMPROBLEMS（typescript-eslint 8.75.0 の任意peer @typescript/native が 7.1開発版を要求し、固定した7.0.2を invalid と判定）と EINVALIDPURLTYPE（ルートpackage.jsonにversionが無い）で失敗する。npm の lib/utils/sbom-cyclonedx.js と同じ規則の生成器（scripts/ci/sbom.ts）を置き、npmが受け付ける依存木で npm sbom と出力（components・purl・hash・scope・依存グラフ）が一致することを試験で確かめた
+FIND 負例: minimist 1.2.5 に固定したlockfileで npm audit は GHSA-xvch-5gv4-984h（critical）を返し、スキャンはexit 1。registryに到達できない場合（127.0.0.1:9）、npm audit --json はエラーオブジェクトを返しexit 1となるため、終了コードではなく報告の形で判定し NOT VERIFIED（exit 2）とした。.npmrc の ignore-scripts=true のもとで、postinstallを持つローカルtarballを npm install・npm ci してもスクリプトは実行されず、--ignore-scripts=false の対照では実行された
+FIND レビュー指摘への対応（2026-12-10）: npm 11.20.0 で .npmrc に ignore-scripts=true の後に ignore-scripts=false を置くと npm config get ignore-scripts は false（後の行が勝つ）。[x] セクションの下の値と ignore_scripts（下線）はトップレベルの値に影響しなかった。旧検査は true の行が1つあれば通っていたため、セクション外の全行が true であることを求めるよう改めた。lockfileだけの変更の規則は、ルートのlockfileについて repository内の任意の package.json（spikes/*/package.json 等）の変更で外れていたため、そのlockfileが記録する manifest の依存欄の変更だけを数えるよう改めた
+FIND npmの ignore-scripts は、npm run <name> で明示したスクリプトは実行するが pre<name>／post<name> は実行しない（https://docs.npmjs.com/cli/v11/using-npm/config#ignore-scripts 、2026-12-10取得）。自分のpackage.jsonのpre／post・install系lifecycleは検査で拒否する
 
 # ADR-049 | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）とVideoQ由来コードの許諾
 STATUS accepted
