@@ -2,8 +2,8 @@
  {
   "id": "RISK-001",
   "severity": "critical",
-  "title": "Claude Code第三者ホスティングの規約適合が未確定",
-  "description": "資格情報の collect/store/intermediate 禁止に、PTY中継・資格情報ファイルの配置・egress中継が該当し得る。不成立なら外部提供No-Go。",
+  "title": "Claude Code第三者ホスティングの規約適合を公式文書の解釈に依拠している（Anthropicの確認なし）",
+  "description": "2026-12-09、所有者がAnthropicへの照会を行わず公式文書に依拠して進めると決定（ADR-001）。ログインコードの端末中継・資格情報のホスト側ディスクへの一時保存が「仲介・保存」に当たると判断された場合は、提供を止めてADR-050へ切り替える。",
   "mitigation_issues": [
    "E01-01",
    "E01-04",
