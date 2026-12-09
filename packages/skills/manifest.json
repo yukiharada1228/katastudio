@@ -1,0 +1,2448 @@
+{
+  "schemaVersion": 1,
+  "upstream": {
+    "repository": "yukiharada1228/engineering-video-skills",
+    "url": "https://github.com/yukiharada1228/engineering-video-skills",
+    "commit": "454e0d9ff50cc13487eed95929847ced25713acc",
+    "license": "MIT (the upstream LICENSE excludes referenced third-party materials such as videos, captions and slides)",
+    "licenseFile": {
+      "path": "upstream/LICENSE",
+      "sha256": "f259b5b188a314dc8ab803ad8d41e1e53886e39768dbf6dedd2f8e9feb3dbf16",
+      "bytes": 1289
+    },
+    "notice": {
+      "path": "upstream/NOTICE.md",
+      "sha256": "34f50f5e40cb06ebfaef99507b493296a07f892d69b5ac27e0d02aff946ac21e",
+      "bytes": 1150
+    },
+    "provenance": "Unmodified copy of LICENSE and skills/** at the pinned commit. Videos, captions, local/raw, sources/ and upstream scripts are not included (docs/legal/skills-redistribution.md)."
+  },
+  "counts": {
+    "skills": 118,
+    "files": 319,
+    "bytes": 1020214
+  },
+  "skills": [
+    {
+      "skillId": "a3c-worker-update-check",
+      "path": "upstream/skills/a3c-worker-update-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/a3c-worker-update-check/SKILL.md",
+          "sha256": "329b05d6064690d71c723b704c37cff318618faa9d5d1d336d2ec00bedbe96a2",
+          "bytes": 5021
+        },
+        {
+          "path": "upstream/skills/a3c-worker-update-check/references/XwYKCiKT7t8.md",
+          "sha256": "ca0d194df234ee57b9236043f6055280b77b9665937fc148bf71d68cbf2c9257",
+          "bytes": 5064
+        }
+      ]
+    },
+    {
+      "skillId": "actor-critic-update-check",
+      "path": "upstream/skills/actor-critic-update-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/actor-critic-update-check/SKILL.md",
+          "sha256": "a90af8f1f9ba696c32a8b56766709592749480d753445b90f310f6a183efb881",
+          "bytes": 5135
+        },
+        {
+          "path": "upstream/skills/actor-critic-update-check/references/JjSlfur0GvI.md",
+          "sha256": "27b691b806f35a5e545bf6ddff39a547044e195d5ef457ff778db8f44e267017",
+          "bytes": 3462
+        },
+        {
+          "path": "upstream/skills/actor-critic-update-check/references/pXJigtsFiaA.md",
+          "sha256": "5c990621f6b2ec3da4c15987a90408409626cf69e6070c66b4d9c95b83732d7f",
+          "bytes": 3982
+        }
+      ]
+    },
+    {
+      "skillId": "affine-coupling-density-check",
+      "path": "upstream/skills/affine-coupling-density-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/affine-coupling-density-check/SKILL.md",
+          "sha256": "2b77b478381bbb0f90adad6e9678fb585c0dde3a67aa91b711fe36bebb533af4",
+          "bytes": 4130
+        },
+        {
+          "path": "upstream/skills/affine-coupling-density-check/references/N_DNVb97XFg.md",
+          "sha256": "665259fb73f8daacc2967af56d09b3885829a1b190d038634e302ac24cd01ccd",
+          "bytes": 3170
+        }
+      ]
+    },
+    {
+      "skillId": "ai-code-verification-loop",
+      "path": "upstream/skills/ai-code-verification-loop",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/ai-code-verification-loop/SKILL.md",
+          "sha256": "d43c959c4439608c7c64828c163a35e5ed700215cee7e3edf98270bd372135a3",
+          "bytes": 2796
+        },
+        {
+          "path": "upstream/skills/ai-code-verification-loop/references/_H4lRPPdiMQ.md",
+          "sha256": "58f70c554b51449b0e0edf208b087297533556d5082b83bcfe3b40a380b560b7",
+          "bytes": 2792
+        }
+      ]
+    },
+    {
+      "skillId": "arma-shock-dynamics",
+      "path": "upstream/skills/arma-shock-dynamics",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/arma-shock-dynamics/SKILL.md",
+          "sha256": "6447f4145336377e185d5d2ef3e5cc2475a86ac8274d2f591c36d3bc3c1e77dd",
+          "bytes": 4339
+        },
+        {
+          "path": "upstream/skills/arma-shock-dynamics/references/Ja7OZzu1s7w.md",
+          "sha256": "3f64f6f7594d8139997f95cb4857555afb41bf089bbf82d8a21c9bff724cbc79",
+          "bytes": 2053
+        }
+      ]
+    },
+    {
+      "skillId": "attention-alignment-design",
+      "path": "upstream/skills/attention-alignment-design",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/attention-alignment-design/SKILL.md",
+          "sha256": "2d098ab476ea719766c40f1a233f2b731e658316b3748ea5dd946e5c93514da2",
+          "bytes": 2916
+        },
+        {
+          "path": "upstream/skills/attention-alignment-design/references/bPdyuIebXWM.md",
+          "sha256": "e40f0c6e878f7618a47ef4a9eb7c0f90cfde5e0fdbe944f4a509004684727ec0",
+          "bytes": 2877
+        }
+      ]
+    },
+    {
+      "skillId": "average-reward-policy-check",
+      "path": "upstream/skills/average-reward-policy-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/average-reward-policy-check/SKILL.md",
+          "sha256": "dabafb21da36fe0cfb8c039bc32bd12bd04b2f8dac83a69e22b6a5725972caae",
+          "bytes": 4133
+        },
+        {
+          "path": "upstream/skills/average-reward-policy-check/references/0KzrjmlJ42A.md",
+          "sha256": "c347904f91d1aba61910cf919af491a57450e2388ffbe98977c60bfa9ba3f41c",
+          "bytes": 3840
+        }
+      ]
+    },
+    {
+      "skillId": "basis-coordinate-recovery",
+      "path": "upstream/skills/basis-coordinate-recovery",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/basis-coordinate-recovery/SKILL.md",
+          "sha256": "41bb9d051b064687dd9bbf9587dcf75e4146be017e3f87a549da8966e6e80dd1",
+          "bytes": 4403
+        },
+        {
+          "path": "upstream/skills/basis-coordinate-recovery/references/5dJAh9EzpV0.md",
+          "sha256": "cacb5830f43de21b8f662df3ebc30098bb232d87764b5637f9e591fb93b46159",
+          "bytes": 2043
+        },
+        {
+          "path": "upstream/skills/basis-coordinate-recovery/references/Sw9ph4465dg.md",
+          "sha256": "543079a8efd09872be4d4ac3760542ad043599f6061e23a425fa6bb859aa13a9",
+          "bytes": 1818
+        }
+      ]
+    },
+    {
+      "skillId": "bayes-conditioning",
+      "path": "upstream/skills/bayes-conditioning",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/bayes-conditioning/SKILL.md",
+          "sha256": "8f718db9fb5e269ea19d757d978c7bc321eca948ab8aa92a5823fb693d72c898",
+          "bytes": 2370
+        },
+        {
+          "path": "upstream/skills/bayes-conditioning/references/mX_NpDD7wwg.md",
+          "sha256": "69610cd756e615f94ea36814ce38a6c7f5f9656776db7f06b48c2260dafb8f9f",
+          "bytes": 1506
+        }
+      ]
+    },
+    {
+      "skillId": "bayesian-latent-model-framing",
+      "path": "upstream/skills/bayesian-latent-model-framing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/bayesian-latent-model-framing/SKILL.md",
+          "sha256": "72b372acbb65f69fabd9205a3354651c1b46e12b806fbc9f2e7bd751600ad7d7",
+          "bytes": 2757
+        },
+        {
+          "path": "upstream/skills/bayesian-latent-model-framing/references/DOnSapmaev4.md",
+          "sha256": "83f46dcf5ea0cdc85e4d988f1b889779bdd7964cd3a47f5ace377355b4793535",
+          "bytes": 2145
+        }
+      ]
+    },
+    {
+      "skillId": "bayesian-network-assumptions",
+      "path": "upstream/skills/bayesian-network-assumptions",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/bayesian-network-assumptions/SKILL.md",
+          "sha256": "e036281729279519e3fb87b8ec098791f9cc98e717b5581501b5ef0cc306d063",
+          "bytes": 2740
+        },
+        {
+          "path": "upstream/skills/bayesian-network-assumptions/references/knCbMFQJXxY.md",
+          "sha256": "3c4df63c51a91854ebc58702803ebeb9b0ceabca6e1bcf70604c00aa25fc9ba5",
+          "bytes": 3034
+        }
+      ]
+    },
+    {
+      "skillId": "bellman-backup-check",
+      "path": "upstream/skills/bellman-backup-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/bellman-backup-check/SKILL.md",
+          "sha256": "25f9ec81f34d6dd7b5c7b36104b92074b369cf820cc6f9535ed0c216e34bf479",
+          "bytes": 5822
+        },
+        {
+          "path": "upstream/skills/bellman-backup-check/references/7nRgyYjMpas.md",
+          "sha256": "0795f3b0513a36e645286fc787f1e2f6b7fc434ad12b39b28bbf03645d01c07a",
+          "bytes": 3750
+        },
+        {
+          "path": "upstream/skills/bellman-backup-check/references/BWcXCecwLcI.md",
+          "sha256": "4a91a0071fd9d13a2bbafa17d92be061af7e21e48fe297f0a4e8b7d1fa21b666",
+          "bytes": 3691
+        }
+      ]
+    },
+    {
+      "skillId": "bert-task-adaptation",
+      "path": "upstream/skills/bert-task-adaptation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/bert-task-adaptation/SKILL.md",
+          "sha256": "ce9d718526579ca2172d431cbb80b146a71c4ad36a1037766a6ff13661e807ec",
+          "bytes": 2939
+        },
+        {
+          "path": "upstream/skills/bert-task-adaptation/references/IaTCGRL41_k.md",
+          "sha256": "57b97c63c8a0bb772ba12bbc4e82acc4f8716aa4c1dace3db78e43ab753d08a0",
+          "bytes": 1551
+        }
+      ]
+    },
+    {
+      "skillId": "beta-binomial-estimation",
+      "path": "upstream/skills/beta-binomial-estimation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/beta-binomial-estimation/SKILL.md",
+          "sha256": "d236572027d4bba530da28b233f06dfcb363f55b3f3e2f6f79b7b2b0d56539f3",
+          "bytes": 5042
+        },
+        {
+          "path": "upstream/skills/beta-binomial-estimation/references/5iSZqYh9wOs.md",
+          "sha256": "bdd631af8d7c8eb81f629c5ffd1502cbbaa7df68216433adf2729a38c9dccaf8",
+          "bytes": 1696
+        },
+        {
+          "path": "upstream/skills/beta-binomial-estimation/references/I3le5FVPcnw.md",
+          "sha256": "b4f4c543d893eee5039ad7c52f4dcb4002a153f24bae4e4264b8b6916188c597",
+          "bytes": 2176
+        },
+        {
+          "path": "upstream/skills/beta-binomial-estimation/references/S9sDKg5hWsk.md",
+          "sha256": "8793dec61fb9a82d8258987206edf18796340ba1f39771cfe30b1d85ae40d9d8",
+          "bytes": 1905
+        },
+        {
+          "path": "upstream/skills/beta-binomial-estimation/references/dfrZ0cBjPbs.md",
+          "sha256": "6f83e67d27964112ace325db9c7141dab0c18a26716173c59235015f8457c651",
+          "bytes": 1872
+        }
+      ]
+    },
+    {
+      "skillId": "black-scholes-model-check",
+      "path": "upstream/skills/black-scholes-model-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/black-scholes-model-check/SKILL.md",
+          "sha256": "956db94dd038bd00eed870d690e9a1997bbe738084ff6aaff6e810cef3a5a8be",
+          "bytes": 4817
+        },
+        {
+          "path": "upstream/skills/black-scholes-model-check/references/CFrochh5UOg.md",
+          "sha256": "ca0721647e0fa50455cb9fb0abcffb4a2e425b9b79b78009d08770146fd9532c",
+          "bytes": 2358
+        },
+        {
+          "path": "upstream/skills/black-scholes-model-check/references/HHOyFzn6NZ0.md",
+          "sha256": "f6c10ad15bec31f0cd331b1b6946d8c13ef85935771e5ba8d107e5b32730f7d6",
+          "bytes": 2146
+        }
+      ]
+    },
+    {
+      "skillId": "bleu-evaluation-protocol",
+      "path": "upstream/skills/bleu-evaluation-protocol",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/bleu-evaluation-protocol/SKILL.md",
+          "sha256": "d2f01e5ad4e4c467981318eea322199c718ed43614719b6c614d9b5c49882476",
+          "bytes": 3467
+        },
+        {
+          "path": "upstream/skills/bleu-evaluation-protocol/references/aZJAizFSTWg.md",
+          "sha256": "c268248e5d15e2f4fe33bf032bc3e5b566e5c131e653748f71ded0ba077745b7",
+          "bytes": 1731
+        }
+      ]
+    },
+    {
+      "skillId": "boltzmann-joint-model-check",
+      "path": "upstream/skills/boltzmann-joint-model-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/boltzmann-joint-model-check/SKILL.md",
+          "sha256": "c7a1b79e2cafdc5513e7ed78c799f8226e99a1b6bd307b1c521c01aefd293f75",
+          "bytes": 4746
+        },
+        {
+          "path": "upstream/skills/boltzmann-joint-model-check/references/FW2tEPyMc7A.md",
+          "sha256": "59749c603ed02e5c9992ac6d27b98bab935a396106f4e8d13ba60c138eb5a97b",
+          "bytes": 5069
+        }
+      ]
+    },
+    {
+      "skillId": "boltzmann-learning-phase-check",
+      "path": "upstream/skills/boltzmann-learning-phase-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/boltzmann-learning-phase-check/SKILL.md",
+          "sha256": "018802277636808e7424df6e8a3e298e7267291e5b695cff24fd5c68affaad00",
+          "bytes": 5580
+        },
+        {
+          "path": "upstream/skills/boltzmann-learning-phase-check/references/Yv5NQMLXZe4.md",
+          "sha256": "7a095713c169297aa4cdf782e62a86391481d75134e34997c4b18d88233ea72c",
+          "bytes": 6074
+        }
+      ]
+    },
+    {
+      "skillId": "brownian-sde-simulation",
+      "path": "upstream/skills/brownian-sde-simulation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/brownian-sde-simulation/SKILL.md",
+          "sha256": "a47ebefa1e1d6734c181df0be729a7fa5b8910bdabd0351a95ee57d5697074a1",
+          "bytes": 4818
+        },
+        {
+          "path": "upstream/skills/brownian-sde-simulation/references/3rtFlKhGj3c.md",
+          "sha256": "5a8db7ce81f922ee539280c0f471a543f914bc18fa31d1edd57c1e780b3ae0cc",
+          "bytes": 2102
+        },
+        {
+          "path": "upstream/skills/brownian-sde-simulation/references/NE1W0wJH8q8.md",
+          "sha256": "a0f3c73b70470ab13bf5f8b935317407c9ed26bc83d632f66d891b95eb70e37e",
+          "bytes": 2046
+        }
+      ]
+    },
+    {
+      "skillId": "categorical-correspondence-scoring",
+      "path": "upstream/skills/categorical-correspondence-scoring",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/categorical-correspondence-scoring/SKILL.md",
+          "sha256": "7130540efa41a0df9b95b63394fa0177a9d5ba275eef39cd068e6117a5174777",
+          "bytes": 4317
+        },
+        {
+          "path": "upstream/skills/categorical-correspondence-scoring/references/49-dUOnzyTo.md",
+          "sha256": "b372e0e2be7581ef4e8a55ab84ea775b3b630732bea62ddb434dacd9f4124ad3",
+          "bytes": 1795
+        },
+        {
+          "path": "upstream/skills/categorical-correspondence-scoring/references/Adm9vv61mjg.md",
+          "sha256": "a21b638e561b2b3876786826eb992b229c7b37ebbda38835bd160be30e88d15c",
+          "bytes": 1873
+        },
+        {
+          "path": "upstream/skills/categorical-correspondence-scoring/references/dWSdlX8-YMc.md",
+          "sha256": "ec75b9e2a3e3b2732bbe3ef81834a53ea96e1bd4bd60d23481d2fc65abcbe99f",
+          "bytes": 1853
+        },
+        {
+          "path": "upstream/skills/categorical-correspondence-scoring/references/pAOV6RWt-xM.md",
+          "sha256": "445a6699a3cf641e88c5a151801bf973af84f58ac30ae41dd130d6e5868d2f5c",
+          "bytes": 1901
+        }
+      ]
+    },
+    {
+      "skillId": "categorical-dqn-projection-check",
+      "path": "upstream/skills/categorical-dqn-projection-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/categorical-dqn-projection-check/SKILL.md",
+          "sha256": "42de64cc0d5e350836f53583021ea3eec401397e9933bc79b26a6e3eb65d32c2",
+          "bytes": 4471
+        },
+        {
+          "path": "upstream/skills/categorical-dqn-projection-check/references/3lmg849YTOU.md",
+          "sha256": "4e1f4b7830963cd3565d4a6fc252e8df05d2f89b4edfd8487999206a1dbd3678",
+          "bytes": 6321
+        }
+      ]
+    },
+    {
+      "skillId": "clean-architecture-boundaries",
+      "path": "upstream/skills/clean-architecture-boundaries",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/clean-architecture-boundaries/SKILL.md",
+          "sha256": "c6a114d60c56716e1425b3c1100d1a7efb26303168276b29dde6d92db7232300",
+          "bytes": 2727
+        },
+        {
+          "path": "upstream/skills/clean-architecture-boundaries/agents/openai.yaml",
+          "sha256": "90a9d218270a4390a13def7f30f30256e01aa3b9e792183bbd64459cb3b2f0b3",
+          "bytes": 188
+        },
+        {
+          "path": "upstream/skills/clean-architecture-boundaries/references/BvzjpAe3d4g.md",
+          "sha256": "b57757f507bba5e656ee1d2deb398828ea04b3af58e3b9d3b98696c391392a51",
+          "bytes": 2239
+        }
+      ]
+    },
+    {
+      "skillId": "cnn-block-tradeoffs",
+      "path": "upstream/skills/cnn-block-tradeoffs",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/cnn-block-tradeoffs/SKILL.md",
+          "sha256": "9c9397f016454485e30d8489fc9ad3efaf18cfd609b23c795552ed1d7958cae0",
+          "bytes": 3667
+        },
+        {
+          "path": "upstream/skills/cnn-block-tradeoffs/references/-tWolA2WvFI.md",
+          "sha256": "52894f9e419d0057f734e08927539d474643325f01c8d3e1332a54f5b73a6f13",
+          "bytes": 1229
+        },
+        {
+          "path": "upstream/skills/cnn-block-tradeoffs/references/9KOb-_oy45g.md",
+          "sha256": "4bd6b371be6f812661c969057d241064432b4631cb0c900238589ef4669af7dd",
+          "bytes": 1599
+        },
+        {
+          "path": "upstream/skills/cnn-block-tradeoffs/references/IANRZujgLT8.md",
+          "sha256": "9a6d005efbfe59e356247906c924567ca3c5b4c4296556287cdca20f161b5dd8",
+          "bytes": 1159
+        },
+        {
+          "path": "upstream/skills/cnn-block-tradeoffs/references/KebUnMbOGU8.md",
+          "sha256": "880574173f707ac78840b88ed7b41ea04812d65de8fe7cb7d63bed39c3470ab8",
+          "bytes": 1122
+        },
+        {
+          "path": "upstream/skills/cnn-block-tradeoffs/references/WslQrSO94qE.md",
+          "sha256": "e3aa400f7c6f4b0d01334244e0b5fe41b7ab7d4d695e846155bb0acb1a1eb4c3",
+          "bytes": 1470
+        },
+        {
+          "path": "upstream/skills/cnn-block-tradeoffs/references/p-SflGf3m2Y.md",
+          "sha256": "dfcf0e16c61e7fd1f4ed36e9280a47fc4f899367961e6727816abe6b707ad26c",
+          "bytes": 1294
+        },
+        {
+          "path": "upstream/skills/cnn-block-tradeoffs/references/vDL3Ivtef0U.md",
+          "sha256": "9cd2776a17de37dd8bd03fb413731f0c14dfb0bc778f741a226a7122618dbf60",
+          "bytes": 1521
+        }
+      ]
+    },
+    {
+      "skillId": "cnn-design-check",
+      "path": "upstream/skills/cnn-design-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/cnn-design-check/SKILL.md",
+          "sha256": "4e97a6e594296297567de748d26ce17dfc4e8efca8c76b41eb86f0f736a0cc35",
+          "bytes": 3387
+        },
+        {
+          "path": "upstream/skills/cnn-design-check/references/GsofrxoAsow.md",
+          "sha256": "e53d71137312f5ce93d5ebc5f7b64da1cd85c2980f62b1a946391b90ae304bc7",
+          "bytes": 1282
+        },
+        {
+          "path": "upstream/skills/cnn-design-check/references/MLixg9K6oeU.md",
+          "sha256": "4f7ead76edb0a62ad8b178ef714fa08036cb2a2d54fc63b48a543b847006efc9",
+          "bytes": 1325
+        },
+        {
+          "path": "upstream/skills/cnn-design-check/references/vU-JfZNBdYU.md",
+          "sha256": "aec95777cccb243b3aa1da0e630c666898ba564c410a337c10b5816aba35e3b9",
+          "bytes": 1604
+        }
+      ]
+    },
+    {
+      "skillId": "contextual-layer-mixing",
+      "path": "upstream/skills/contextual-layer-mixing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/contextual-layer-mixing/SKILL.md",
+          "sha256": "8dbf1b166a0876ddec1772f059639c81b598ac1607cce7347bcdd29b66c8aa6d",
+          "bytes": 2529
+        },
+        {
+          "path": "upstream/skills/contextual-layer-mixing/references/hMrOcH5dcGM.md",
+          "sha256": "084b8fb99ab98c09f6e465ba9d7399d918a56350b1da9492d53d660e73cdda22",
+          "bytes": 1566
+        }
+      ]
+    },
+    {
+      "skillId": "cors-diagnosis",
+      "path": "upstream/skills/cors-diagnosis",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/cors-diagnosis/SKILL.md",
+          "sha256": "37fa0aac393eaf2b185beb3e2600f075aa544d1e88bc41fc730353958c15491e",
+          "bytes": 2812
+        },
+        {
+          "path": "upstream/skills/cors-diagnosis/agents/openai.yaml",
+          "sha256": "91e1314ecfcb0a2a66ac7769bf01b1e796ced48d55afb0e786df88b8ae4fd256",
+          "bytes": 186
+        },
+        {
+          "path": "upstream/skills/cors-diagnosis/references/5OjVLSFcaWQ.md",
+          "sha256": "226813164734e17564256a232270cbdeab6027028b228f54db7ec7b1f62b6c24",
+          "bytes": 1717
+        }
+      ]
+    },
+    {
+      "skillId": "data-system-design",
+      "path": "upstream/skills/data-system-design",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/data-system-design/SKILL.md",
+          "sha256": "192e56d4054653be4f7497fd712cac76841873d2a6ea4122ab13947fd490ad86",
+          "bytes": 2652
+        },
+        {
+          "path": "upstream/skills/data-system-design/agents/openai.yaml",
+          "sha256": "2c6b8ec0429bdd620d7ed4677c7512e755293caf5f447cdd510719cc38d7fc1d",
+          "bytes": 197
+        },
+        {
+          "path": "upstream/skills/data-system-design/references/oFnIravtgKE.md",
+          "sha256": "d12e6a213c30477b69ce3ae533b9b92e016335df98ee74bac32999fae07c49fc",
+          "bytes": 2058
+        }
+      ]
+    },
+    {
+      "skillId": "database-performance-diagnosis",
+      "path": "upstream/skills/database-performance-diagnosis",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/database-performance-diagnosis/SKILL.md",
+          "sha256": "ef2a303a2ac2443a9d3ea06abb035f1a4243f869b634badd73e9ec473f2ac5d3",
+          "bytes": 3123
+        },
+        {
+          "path": "upstream/skills/database-performance-diagnosis/agents/openai.yaml",
+          "sha256": "c7bd609299c1b94ed052c92fc97728b2ee1ea76a9169439399389e589bf15e8a",
+          "bytes": 190
+        },
+        {
+          "path": "upstream/skills/database-performance-diagnosis/references/9gF_4C-EYYk.md",
+          "sha256": "fa8f70e50d402b1db068d3934f428d39aa71138c3b69b26326d4d9c6b98194c4",
+          "bytes": 2100
+        }
+      ]
+    },
+    {
+      "skillId": "ddpg-update-check",
+      "path": "upstream/skills/ddpg-update-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/ddpg-update-check/SKILL.md",
+          "sha256": "b846b70007657b860e7e98e625738b171d81c9331ea4fa9ee14f8e51055c1da6",
+          "bytes": 5184
+        },
+        {
+          "path": "upstream/skills/ddpg-update-check/references/S1oZmLAvDVI.md",
+          "sha256": "4a1acca5b927217405ee5bb53f75953926e5425e8043db419937ce3bcd013dc5",
+          "bytes": 5434
+        }
+      ]
+    },
+    {
+      "skillId": "deep-belief-training-check",
+      "path": "upstream/skills/deep-belief-training-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/deep-belief-training-check/SKILL.md",
+          "sha256": "fbaf6b38ad1be53bcc92b8f9cc13e0ae12a20ff85499ef737fed2a1b49132e94",
+          "bytes": 6010
+        },
+        {
+          "path": "upstream/skills/deep-belief-training-check/references/ZWhOR26jge0.md",
+          "sha256": "a319ac0bbcb7a6e9465a3da71f5ea304790e60104cd9d86447cce6a1563ad023",
+          "bytes": 5984
+        }
+      ]
+    },
+    {
+      "skillId": "deep-rl-objective-framing",
+      "path": "upstream/skills/deep-rl-objective-framing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/deep-rl-objective-framing/SKILL.md",
+          "sha256": "35e1dcf4e6b1ae67fa42a1c7be070edd652da25ee7d9bdda3e8a34a78b41669f",
+          "bytes": 4048
+        },
+        {
+          "path": "upstream/skills/deep-rl-objective-framing/references/2k5y3blCMbw.md",
+          "sha256": "e2b926cbefbacf5b8e705419ee35a10a1b62f2d678ef9220077a3d423704e46e",
+          "bytes": 3388
+        }
+      ]
+    },
+    {
+      "skillId": "deterministic-policy-gradient-check",
+      "path": "upstream/skills/deterministic-policy-gradient-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/deterministic-policy-gradient-check/SKILL.md",
+          "sha256": "f3b1b9770c0784baa596b39e93d0fdd97e7f375ac8548deb4dbf8b17904c1b40",
+          "bytes": 5116
+        },
+        {
+          "path": "upstream/skills/deterministic-policy-gradient-check/references/5SgBrP4UYgQ.md",
+          "sha256": "5a536817fafc32ec0db99f17411ce9bd8ae17c0a605dd9c6e34558ee4936784d",
+          "bytes": 4141
+        },
+        {
+          "path": "upstream/skills/deterministic-policy-gradient-check/references/tqvOn1JZRXM.md",
+          "sha256": "f6a90b97e9bf300df64afd8b9bb8258531826b756ea894b8c8bf94dadff86232",
+          "bytes": 3886
+        }
+      ]
+    },
+    {
+      "skillId": "diffusion-elbo-training-check",
+      "path": "upstream/skills/diffusion-elbo-training-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/diffusion-elbo-training-check/SKILL.md",
+          "sha256": "ef9a9c1dab3d84c8731bb0cccdd6a022b3254a7e5832879d3104751eaa16a1d2",
+          "bytes": 5729
+        },
+        {
+          "path": "upstream/skills/diffusion-elbo-training-check/references/qecFyYS9qcI.md",
+          "sha256": "8d52f8fdd659add3e46c07fd99d7b567941efc39520bad83d7ffb25ba90e62c4",
+          "bytes": 4778
+        }
+      ]
+    },
+    {
+      "skillId": "diffusion-process-check",
+      "path": "upstream/skills/diffusion-process-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/diffusion-process-check/SKILL.md",
+          "sha256": "9c042bcb35a68abba154c599de358273c6ba7cec2e736c164e5b3110e324334f",
+          "bytes": 5912
+        },
+        {
+          "path": "upstream/skills/diffusion-process-check/references/BP8jnfFUD3E.md",
+          "sha256": "d79469c9c704d34f49b8619bcaa5028169b363b63d6742c77a0fb15975edff67",
+          "bytes": 5881
+        }
+      ]
+    },
+    {
+      "skillId": "discounted-policy-value-check",
+      "path": "upstream/skills/discounted-policy-value-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/discounted-policy-value-check/SKILL.md",
+          "sha256": "55d830d8fc33956531e27183a8082bde416a26afa87a3ef7e38f18224fcd1120",
+          "bytes": 5956
+        },
+        {
+          "path": "upstream/skills/discounted-policy-value-check/references/SI6CfIzEMF8.md",
+          "sha256": "37393ee38bcf96b221416765ee0877f7665a276c2ee9e4dab3c532e7457ca4bb",
+          "bytes": 3069
+        },
+        {
+          "path": "upstream/skills/discounted-policy-value-check/references/kpviydgB2KQ.md",
+          "sha256": "15eb7c779c5c5f9e884b36c4ceda4260d2a3f13ad5e9607b3c449743bdcba8d5",
+          "bytes": 3531
+        },
+        {
+          "path": "upstream/skills/discounted-policy-value-check/references/vvtURKlaVos.md",
+          "sha256": "a8e846726b286dc5e378b6883bb0b030bfb5dee33b712c62d95d1e5eefd7c8d4",
+          "bytes": 2895
+        }
+      ]
+    },
+    {
+      "skillId": "document-vector-inference",
+      "path": "upstream/skills/document-vector-inference",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/document-vector-inference/SKILL.md",
+          "sha256": "efaa554db20daf2e971a31c7260cd36d2f8bd62d72e7719c8b0c34676bd085c0",
+          "bytes": 2548
+        },
+        {
+          "path": "upstream/skills/document-vector-inference/references/lJocgM6Pa18.md",
+          "sha256": "1f1210a6020fcbd0fb408a47a61a8a74647a946c105da51541e404a2d7399b3b",
+          "bytes": 2569
+        }
+      ]
+    },
+    {
+      "skillId": "double-dqn-target-check",
+      "path": "upstream/skills/double-dqn-target-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/double-dqn-target-check/SKILL.md",
+          "sha256": "b6a3ad3ffd93d4d10f4e520ee3e65664aa888c289db006e181a288d4f119841d",
+          "bytes": 4322
+        },
+        {
+          "path": "upstream/skills/double-dqn-target-check/references/XpP2VllJhBM.md",
+          "sha256": "44e11e8b12389f4df3eb54aadf733aa07f840b50b57c947cd4a3a635d2767ba8",
+          "bytes": 4620
+        }
+      ]
+    },
+    {
+      "skillId": "dqn-training-check",
+      "path": "upstream/skills/dqn-training-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/dqn-training-check/SKILL.md",
+          "sha256": "d56ff5c6579edec9b1bd66693ff9a8fe0647d4ed9ed20ef36d697db5bf5e5cd6",
+          "bytes": 5478
+        },
+        {
+          "path": "upstream/skills/dqn-training-check/references/hE2A-IxHWc4.md",
+          "sha256": "f287dda270942cd706589b26dc08edbc5af31955109de60e8bfe36285c30bc17",
+          "bytes": 4975
+        }
+      ]
+    },
+    {
+      "skillId": "dueling-q-decomposition-check",
+      "path": "upstream/skills/dueling-q-decomposition-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/dueling-q-decomposition-check/SKILL.md",
+          "sha256": "ed502d12dd6b8aa0ad183f419d32e6287004b1ebd522ec59a978b644cc93e809",
+          "bytes": 4465
+        },
+        {
+          "path": "upstream/skills/dueling-q-decomposition-check/references/1nVjUeY1EWU.md",
+          "sha256": "ce7374615f74606ceedb05a54c336879413737352ea8b2b72a3676d7cac7682a",
+          "bytes": 4617
+        }
+      ]
+    },
+    {
+      "skillId": "eigenbasis-operator-check",
+      "path": "upstream/skills/eigenbasis-operator-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/eigenbasis-operator-check/SKILL.md",
+          "sha256": "d94205febde7f09dd6b8aa13158ca9b020c390ee5069c17e4274dd4c8fd4183a",
+          "bytes": 4509
+        },
+        {
+          "path": "upstream/skills/eigenbasis-operator-check/references/2FHmdkEl-jQ.md",
+          "sha256": "dd9305cb875d3bde8e073a63c37ee0cdfd44af4f8e1b451a9ba243a0d66158b1",
+          "bytes": 2091
+        },
+        {
+          "path": "upstream/skills/eigenbasis-operator-check/references/G_5qattH6Bw.md",
+          "sha256": "42f91511afddd8e0da14c804c97facb42002aff67b86697fe6735357f2251348",
+          "bytes": 1821
+        }
+      ]
+    },
+    {
+      "skillId": "elbo-objective-check",
+      "path": "upstream/skills/elbo-objective-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/elbo-objective-check/SKILL.md",
+          "sha256": "f947d82607f72f3b3712a920a4f0be54ec7e828d2fdf3fae11b30da02164d9bf",
+          "bytes": 4947
+        },
+        {
+          "path": "upstream/skills/elbo-objective-check/references/4VgjKYFi2BI.md",
+          "sha256": "3b74579d40127ffcf46c7d647023d72450ea29dce4724f16355bb7ac75ea8453",
+          "bytes": 4202
+        },
+        {
+          "path": "upstream/skills/elbo-objective-check/references/shfTAx-x00c.md",
+          "sha256": "64efc5946229df4e3674e0239050d1cdce7660b35e4723eaf46781de99555118",
+          "bytes": 3686
+        }
+      ]
+    },
+    {
+      "skillId": "eligibility-trace-check",
+      "path": "upstream/skills/eligibility-trace-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/eligibility-trace-check/SKILL.md",
+          "sha256": "4268f901f1ab55933ea711690c6a733e9fc4eddc221e7dc7788b98a3f930c420",
+          "bytes": 6214
+        },
+        {
+          "path": "upstream/skills/eligibility-trace-check/references/E1r0vkv4lkk.md",
+          "sha256": "64c532d473688ce5fd170e2bc16f49777c551e067c007a721cf87d4a8fcd09e4",
+          "bytes": 3159
+        },
+        {
+          "path": "upstream/skills/eligibility-trace-check/references/LdL3UrYSDLw.md",
+          "sha256": "8517c80fa6d6465f11775d31451b71cecfb7232d143fcc45d3fda14ac0fa0815",
+          "bytes": 3486
+        },
+        {
+          "path": "upstream/skills/eligibility-trace-check/references/qyzfDt84OWM.md",
+          "sha256": "2f54610a359c5710ca84124d955cea2e6a954ca8b3dc815abfafa5c367fd0b0e",
+          "bytes": 2924
+        },
+        {
+          "path": "upstream/skills/eligibility-trace-check/references/uvxmmIWnJS4.md",
+          "sha256": "1ab8c5b94c81a42c47d27685d6a7ec095eb1e5fc96e94a083a78455e5987c0f9",
+          "bytes": 3222
+        }
+      ]
+    },
+    {
+      "skillId": "epsilon-delta-proof-check",
+      "path": "upstream/skills/epsilon-delta-proof-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/epsilon-delta-proof-check/SKILL.md",
+          "sha256": "dfbc9290a5c99bbed05c574316faf4b9564c2fc131cff0f92c694d1501fa2a69",
+          "bytes": 3781
+        },
+        {
+          "path": "upstream/skills/epsilon-delta-proof-check/references/yfu3_G4eyCk.md",
+          "sha256": "626d5fd9aa8050a6facc8485b4b5693408514188f004c7bdb21a4bdc0fcf1898",
+          "bytes": 4412
+        }
+      ]
+    },
+    {
+      "skillId": "equality-constrained-stationarity",
+      "path": "upstream/skills/equality-constrained-stationarity",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/equality-constrained-stationarity/SKILL.md",
+          "sha256": "6159c69816502e7ddabbb9741ed38893a9fcc1f86156fcaa807da468201bea4f",
+          "bytes": 2422
+        },
+        {
+          "path": "upstream/skills/equality-constrained-stationarity/references/2-E4XiHQEcM.md",
+          "sha256": "3456b620fe0bdb997b62693984ad993c5d985d0081f8e95b17349f7238bdd03f",
+          "bytes": 1705
+        }
+      ]
+    },
+    {
+      "skillId": "event-sourcing-consistency",
+      "path": "upstream/skills/event-sourcing-consistency",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/event-sourcing-consistency/SKILL.md",
+          "sha256": "da6e52665f1d33e06cbf19850dd63c91ddef77c5eebebb6a7110ad237eaf7173",
+          "bytes": 3792
+        },
+        {
+          "path": "upstream/skills/event-sourcing-consistency/references/Jtcp9ry8ZcE.md",
+          "sha256": "bffb1106b166944ac79b0cf745874a943f986b58834bc95f9178ac80c472e3e3",
+          "bytes": 4706
+        }
+      ]
+    },
+    {
+      "skillId": "event-storming-workshop",
+      "path": "upstream/skills/event-storming-workshop",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/event-storming-workshop/SKILL.md",
+          "sha256": "d8973edc8a2876021f78c5357701550fa39cb628021eba0e274f16feebdce8a7",
+          "bytes": 3041
+        },
+        {
+          "path": "upstream/skills/event-storming-workshop/agents/openai.yaml",
+          "sha256": "0409bbed87c0230e8749f985314daa183fd84a01d844d5a002ea1de2cfd29ec0",
+          "bytes": 200
+        },
+        {
+          "path": "upstream/skills/event-storming-workshop/references/XZ1uOKIYCD0.md",
+          "sha256": "462a38674d7564c1c98ca345c115d59a040951a3357df9659044ea177023188d",
+          "bytes": 2096
+        },
+        {
+          "path": "upstream/skills/event-storming-workshop/references/jC9lE4YqgyY.md",
+          "sha256": "342332fbff1cca72ccabaf2b23fa2abe6de671affdc6472cc0469c5058255558",
+          "bytes": 2198
+        }
+      ]
+    },
+    {
+      "skillId": "factor-analysis-vs-pca",
+      "path": "upstream/skills/factor-analysis-vs-pca",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/factor-analysis-vs-pca/SKILL.md",
+          "sha256": "1b94f386a6b9a8e05d9e39ddbac2bde334c6a620d37edd1435a68e2ed2bcf6ec",
+          "bytes": 2994
+        },
+        {
+          "path": "upstream/skills/factor-analysis-vs-pca/references/M6wCZCv28EQ.md",
+          "sha256": "8859f5b03adf24da637a5afcaabee3829c097f1266fc0f4fa2e4e78c497b5bd4",
+          "bytes": 2656
+        },
+        {
+          "path": "upstream/skills/factor-analysis-vs-pca/references/ZJfytzsqI1o.md",
+          "sha256": "98a4a8eae24c9a00d459ff799c242be5cbe82f8721316e78dc669084e42f5d98",
+          "bytes": 1890
+        },
+        {
+          "path": "upstream/skills/factor-analysis-vs-pca/references/mMmTHoZKWTI.md",
+          "sha256": "dacb7b2fb2c516befcd2ab0622303e07bd26f54fde06deb1328252af7e3b5a6d",
+          "bytes": 2059
+        }
+      ]
+    },
+    {
+      "skillId": "frontend-performance-investigation",
+      "path": "upstream/skills/frontend-performance-investigation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/frontend-performance-investigation/SKILL.md",
+          "sha256": "10164843048fd2491dc5a701db7ab5c7c2fa3bfb482022bf4f6ab4e9d228b32a",
+          "bytes": 3636
+        },
+        {
+          "path": "upstream/skills/frontend-performance-investigation/references/j0MtGpJX81E.md",
+          "sha256": "6b04979be282693ae0fbcbc92b68c975b411c41bfe21ca0c37dab15d37852557",
+          "bytes": 4317
+        }
+      ]
+    },
+    {
+      "skillId": "functional-domain-modeling",
+      "path": "upstream/skills/functional-domain-modeling",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/functional-domain-modeling/SKILL.md",
+          "sha256": "5d78702ce712a1043e837c55e76f84278e1c9eb9101472ef0f6ad59fb65e4d5c",
+          "bytes": 3459
+        },
+        {
+          "path": "upstream/skills/functional-domain-modeling/agents/openai.yaml",
+          "sha256": "3dcef4037aba81283e656856dfb77aeae52706435fc7ba6985ddebf4fcbffc11",
+          "bytes": 188
+        },
+        {
+          "path": "upstream/skills/functional-domain-modeling/references/izV1h6o3hgQ.md",
+          "sha256": "c78cc7ebeffa2c63de6e50c167b953877e141ec8274c5b6274658c4afd3db92f",
+          "bytes": 2064
+        },
+        {
+          "path": "upstream/skills/functional-domain-modeling/references/qBf910_YiqA.md",
+          "sha256": "2baf3c4e66ec734a4140233677f3e3539526f2aefe8a1011712e90d2cf622e8c",
+          "bytes": 1851
+        },
+        {
+          "path": "upstream/skills/functional-domain-modeling/references/w0oLNoGsGLc.md",
+          "sha256": "67cf77f2c003d075201ae9bc9f9fe209cd495a898c151a5b7df3425958bfdae4",
+          "bytes": 1670
+        }
+      ]
+    },
+    {
+      "skillId": "game-policy-value-training",
+      "path": "upstream/skills/game-policy-value-training",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/game-policy-value-training/SKILL.md",
+          "sha256": "51782c52dcc691ffc750989307ef299e12b3fb9d5cb1ee3a7cd6d09f55c10262",
+          "bytes": 4303
+        },
+        {
+          "path": "upstream/skills/game-policy-value-training/references/nIfnfN7dY0Y.md",
+          "sha256": "80c95b4ecad6ac72a1f7ded27b32d11cc50fa9f1b662882f6379d2080c6621a4",
+          "bytes": 7573
+        }
+      ]
+    },
+    {
+      "skillId": "gan-alternating-update-check",
+      "path": "upstream/skills/gan-alternating-update-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/gan-alternating-update-check/SKILL.md",
+          "sha256": "36604924414c69c18b74168b4c3818d078c66ca4dcc935dc906782949f47fcc1",
+          "bytes": 5422
+        },
+        {
+          "path": "upstream/skills/gan-alternating-update-check/references/PnwkEwccPEE.md",
+          "sha256": "b8a409ae0f7b2e42ddaccbd1607c567d235b3753709340ef7ec0b4124261d1b0",
+          "bytes": 5215
+        }
+      ]
+    },
+    {
+      "skillId": "gaussian-graphical-modeling",
+      "path": "upstream/skills/gaussian-graphical-modeling",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/gaussian-graphical-modeling/SKILL.md",
+          "sha256": "afcf699c7b8e537901a0164d86b51c4d57ce1dff2665a2bb89c2d85143890a6e",
+          "bytes": 2792
+        },
+        {
+          "path": "upstream/skills/gaussian-graphical-modeling/references/hh_KPDZ1D2Y.md",
+          "sha256": "41531c0c678a6be85afd18c953e1f19942604d54142115ef306d0cdfac9d51e3",
+          "bytes": 2993
+        }
+      ]
+    },
+    {
+      "skillId": "generative-latent-model-framing",
+      "path": "upstream/skills/generative-latent-model-framing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/generative-latent-model-framing/SKILL.md",
+          "sha256": "eca411a066d7b9b29972d05ccf1e99e1eb09c8687dd8ce4ea2eab88fadbae979",
+          "bytes": 4491
+        },
+        {
+          "path": "upstream/skills/generative-latent-model-framing/references/WSPhuhtlDRA.md",
+          "sha256": "9ee725845032f5e67be0566e25b551af75cb00f374e7034f55b407e928ad476b",
+          "bytes": 3165
+        },
+        {
+          "path": "upstream/skills/generative-latent-model-framing/references/cav2X8Zd6ps.md",
+          "sha256": "87dd9254802cd723fe8074e89a91b4d6f4d74a59210172996a2745dd458d47e6",
+          "bytes": 3049
+        }
+      ]
+    },
+    {
+      "skillId": "hierarchical-rate-estimation",
+      "path": "upstream/skills/hierarchical-rate-estimation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/hierarchical-rate-estimation/SKILL.md",
+          "sha256": "dfaf39d6501afec1f80c821360e495bd1b2f72568e1d21c38495819889f1959e",
+          "bytes": 4037
+        },
+        {
+          "path": "upstream/skills/hierarchical-rate-estimation/references/UjhB_qL0eLY.md",
+          "sha256": "549a8f7bd7d50afe9ba004b425adb49ddd58804fa64669038e76ce9f02c156c7",
+          "bytes": 2368
+        }
+      ]
+    },
+    {
+      "skillId": "in-context-example-design",
+      "path": "upstream/skills/in-context-example-design",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/in-context-example-design/SKILL.md",
+          "sha256": "5ce4291e141193adcdf9daf10c7795cafc0cbca649df2baee7071aecac87cff1",
+          "bytes": 2358
+        },
+        {
+          "path": "upstream/skills/in-context-example-design/references/-rI5n5M8oSg.md",
+          "sha256": "38c52048eb87ca3f0a446ca5da1d8eba18b6fbbaa149c894cbd8b9bac1da2dba",
+          "bytes": 1845
+        },
+        {
+          "path": "upstream/skills/in-context-example-design/references/hMQG-oF9pgw.md",
+          "sha256": "6a440f42bfcc7bc285a0a7a252eb42a6f1228b14037d3ae3d0b844c797bc775b",
+          "bytes": 1821
+        }
+      ]
+    },
+    {
+      "skillId": "intrinsic-curiosity-check",
+      "path": "upstream/skills/intrinsic-curiosity-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/intrinsic-curiosity-check/SKILL.md",
+          "sha256": "34a1b1755e0cea8443417d5043972d728b4aba297b2cfc77f5bd4147ac03b1fb",
+          "bytes": 5433
+        },
+        {
+          "path": "upstream/skills/intrinsic-curiosity-check/references/5xwwIwZ9--I.md",
+          "sha256": "959607bb57dbf309bf04bbdc1e638002952965c67599ad78f1772e97c04b23cc",
+          "bytes": 6376
+        }
+      ]
+    },
+    {
+      "skillId": "ito-integral-transform",
+      "path": "upstream/skills/ito-integral-transform",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/ito-integral-transform/SKILL.md",
+          "sha256": "8f61e6e4a140e2c0d37e48d7a3e502da9dbf8b4ecc3a8c5550867d89fe0ec7b2",
+          "bytes": 7311
+        },
+        {
+          "path": "upstream/skills/ito-integral-transform/references/H1UmUtppWg8.md",
+          "sha256": "21449abbfb8b0f9ddb0ef39afffd8a142961a077451baf30ca7eda530b958654",
+          "bytes": 1827
+        },
+        {
+          "path": "upstream/skills/ito-integral-transform/references/PrYPWD8nEmI.md",
+          "sha256": "d501a0210ebeea5334aa3521674a2bc8d7de9eca82bafa6132da16bebb455941",
+          "bytes": 2067
+        },
+        {
+          "path": "upstream/skills/ito-integral-transform/references/X2f1VsGCdDE.md",
+          "sha256": "462724ed76bcfa641418c449e835ef6013a75a72bd8e13ec7d69befa97337760",
+          "bytes": 2045
+        },
+        {
+          "path": "upstream/skills/ito-integral-transform/references/_XwVB11x034.md",
+          "sha256": "db57b9233d50e1216a422cc9e6e8dd56aae214f91dc60b1cf3fcc2c2bc1cdd00",
+          "bytes": 2312
+        },
+        {
+          "path": "upstream/skills/ito-integral-transform/references/mrExmReKrcM.md",
+          "sha256": "332220e1714cc3172e72509b59735c5c001b1c04b9371d0b25358ce931b8e660",
+          "bytes": 2066
+        }
+      ]
+    },
+    {
+      "skillId": "kl-divergence-objective-check",
+      "path": "upstream/skills/kl-divergence-objective-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/kl-divergence-objective-check/SKILL.md",
+          "sha256": "f9ac452b35120985d0812bf39011908a0d92f5957a0b2073186ba886d3d71705",
+          "bytes": 4733
+        },
+        {
+          "path": "upstream/skills/kl-divergence-objective-check/references/TpFkU6hKU9k.md",
+          "sha256": "5cef0f5d3fea446e8c76c1d6fd1df05181f8f2be1e4e02fd4fbd46f58cd805fb",
+          "bytes": 5281
+        }
+      ]
+    },
+    {
+      "skillId": "language-model-evaluation",
+      "path": "upstream/skills/language-model-evaluation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/language-model-evaluation/SKILL.md",
+          "sha256": "298ecf88db81467b93d63cff757557611160514290203577d294b1a6593235ad",
+          "bytes": 1694
+        },
+        {
+          "path": "upstream/skills/language-model-evaluation/references/__-vWa8jyVc.md",
+          "sha256": "ee77e9b24f3c7be1f759a67239c898602f2dc6b066fa538b0d9015c5b877420a",
+          "bytes": 1374
+        }
+      ]
+    },
+    {
+      "skillId": "language-model-impact-review",
+      "path": "upstream/skills/language-model-impact-review",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/language-model-impact-review/SKILL.md",
+          "sha256": "49126360afc52da309ec8417d01dead6ca6acda87233e8505321c6a5971a5b48",
+          "bytes": 2611
+        },
+        {
+          "path": "upstream/skills/language-model-impact-review/references/-rI5n5M8oSg.md",
+          "sha256": "38c52048eb87ca3f0a446ca5da1d8eba18b6fbbaa149c894cbd8b9bac1da2dba",
+          "bytes": 1845
+        },
+        {
+          "path": "upstream/skills/language-model-impact-review/references/szY-gk3ANdU.md",
+          "sha256": "b358ca88a9bb6483a05bea80de0e566837b2441464854d99dac28d4dce1a4d8c",
+          "bytes": 1791
+        }
+      ]
+    },
+    {
+      "skillId": "language-model-scaling-plan",
+      "path": "upstream/skills/language-model-scaling-plan",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/language-model-scaling-plan/SKILL.md",
+          "sha256": "700b99438de6331f7c90dcfea721311aaa4c7f7ac214268df7e843a792d0b0b1",
+          "bytes": 2873
+        },
+        {
+          "path": "upstream/skills/language-model-scaling-plan/references/n1QYofU3_hY.md",
+          "sha256": "045ad599f8d6589b6f7fdfe74b5faa3dd7c23615e96346d3190eb2cab0d9e67d",
+          "bytes": 1812
+        }
+      ]
+    },
+    {
+      "skillId": "language-model-transfer-plan",
+      "path": "upstream/skills/language-model-transfer-plan",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/language-model-transfer-plan/SKILL.md",
+          "sha256": "f6a2a65f581d170bb29beee39a1a9807d35582330a1f9ae89f8487e51460c249",
+          "bytes": 3040
+        },
+        {
+          "path": "upstream/skills/language-model-transfer-plan/references/wDXPXgn5hX4.md",
+          "sha256": "56988fb30338a6721069df20b4969d5ca788effee2d89b7d9629ad8240ce10dc",
+          "bytes": 1797
+        }
+      ]
+    },
+    {
+      "skillId": "legacy-tdd",
+      "path": "upstream/skills/legacy-tdd",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/legacy-tdd/SKILL.md",
+          "sha256": "e2d502ccf7ed283c758081c2c97ebfe36e897d9ff14e18f86d1c880f41f96ca1",
+          "bytes": 3182
+        },
+        {
+          "path": "upstream/skills/legacy-tdd/agents/openai.yaml",
+          "sha256": "cc08c181ead72e6372f4dfe14bee0ce27dc7f8360359afa9baaa040e415a7a45",
+          "bytes": 197
+        },
+        {
+          "path": "upstream/skills/legacy-tdd/references/WQRU_BJaVoU.md",
+          "sha256": "5475535d5a123d7ae25e13b176c50175ac42deb23ba7a7d025dbae9455ececce",
+          "bytes": 2359
+        }
+      ]
+    },
+    {
+      "skillId": "lexical-search-ranking-diagnosis",
+      "path": "upstream/skills/lexical-search-ranking-diagnosis",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/lexical-search-ranking-diagnosis/SKILL.md",
+          "sha256": "cf507515c94bff5def8235daeeb7b3fa8959970c507993c804f1c6fa6a3e6541",
+          "bytes": 3806
+        },
+        {
+          "path": "upstream/skills/lexical-search-ranking-diagnosis/references/V7WVdlUSOco.md",
+          "sha256": "463a7f878b170673f45d70d74d436c83f8c6e29a8c63b1b6bb5e63c7daec158d",
+          "bytes": 1777
+        },
+        {
+          "path": "upstream/skills/lexical-search-ranking-diagnosis/references/_HSOX0oh2ns.md",
+          "sha256": "9391c66ae24bf8eb75a399039f6a9601dc72aa2bb46761b86f3509d3b5aa419a",
+          "bytes": 1791
+        },
+        {
+          "path": "upstream/skills/lexical-search-ranking-diagnosis/references/nsEbfO3U2pY.md",
+          "sha256": "d48011520383f0dd2a885a96a4c2597d1fdf22a5df5c2f4d5ccb6486ab5b5f91",
+          "bytes": 1507
+        }
+      ]
+    },
+    {
+      "skillId": "linear-recurrence-eigenbasis",
+      "path": "upstream/skills/linear-recurrence-eigenbasis",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/linear-recurrence-eigenbasis/SKILL.md",
+          "sha256": "7478a6284736016065d036b790db8c9c0d025479b97b166a3a44139aeb94de61",
+          "bytes": 5136
+        },
+        {
+          "path": "upstream/skills/linear-recurrence-eigenbasis/references/P_204LIcsFk.md",
+          "sha256": "0a8fd82a0538aab6ae61485c6668d90d147bcc11f930a2ca544fdaf0f14129c2",
+          "bytes": 2522
+        },
+        {
+          "path": "upstream/skills/linear-recurrence-eigenbasis/references/d0EGcXZlpJ4.md",
+          "sha256": "fff642ef041842e1ee31fc1e24d237532b5f406e4b95fe4b403fc0a4ddfb60de",
+          "bytes": 2309
+        }
+      ]
+    },
+    {
+      "skillId": "local-app-security-testing",
+      "path": "upstream/skills/local-app-security-testing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/local-app-security-testing/SKILL.md",
+          "sha256": "3933af81ef2b75789c8e532ae96df013bfed291d736ed244e51d4e6c211f53fe",
+          "bytes": 3231
+        },
+        {
+          "path": "upstream/skills/local-app-security-testing/references/6l7aZ07WptE.md",
+          "sha256": "116a488e28488669eabdbaaaeaae16de419e3b0df87023852ea687bb0c817bea",
+          "bytes": 2466
+        }
+      ]
+    },
+    {
+      "skillId": "logit-probability-check",
+      "path": "upstream/skills/logit-probability-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/logit-probability-check/SKILL.md",
+          "sha256": "aeb04c75a282cbec271a45b535df262996560a0715042131bb42419f5c6ebead",
+          "bytes": 4256
+        },
+        {
+          "path": "upstream/skills/logit-probability-check/references/5CwLT-IQB9E.md",
+          "sha256": "805fc543742584838f0ff73097a93225cd30ef0e5d454b2b77d6f40a55ad2690",
+          "bytes": 3860
+        },
+        {
+          "path": "upstream/skills/logit-probability-check/references/gVZ5qCoRxgo.md",
+          "sha256": "654f4596451badf5407aaa021f220555c3c7e26f3c41aefd8d989cf1deda3e9b",
+          "bytes": 3459
+        }
+      ]
+    },
+    {
+      "skillId": "matrix-vector-interpretation",
+      "path": "upstream/skills/matrix-vector-interpretation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/matrix-vector-interpretation/SKILL.md",
+          "sha256": "68aebdacecb1db7b9919eb5b9cdb5459658a6d45c0c4ae8e15df33021b54d235",
+          "bytes": 4467
+        },
+        {
+          "path": "upstream/skills/matrix-vector-interpretation/references/eZWh8jMSlZM.md",
+          "sha256": "abddbfb177b6d602e4c47b2d3db05f3008ba96cc6b520ff36e1241655e5b4a90",
+          "bytes": 1740
+        },
+        {
+          "path": "upstream/skills/matrix-vector-interpretation/references/wVipLySksnE.md",
+          "sha256": "df7ad72b5d424a503c673a97169753d1f87a6d632d10a5bb029bc4158b335184",
+          "bytes": 1704
+        },
+        {
+          "path": "upstream/skills/matrix-vector-interpretation/references/xM_fYlreWCU.md",
+          "sha256": "77f069fbc555483d223eb5c0ca39ad3a2ce9991e8ecbea9466570a856415ea5a",
+          "bytes": 1619
+        }
+      ]
+    },
+    {
+      "skillId": "microservice-migration",
+      "path": "upstream/skills/microservice-migration",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/microservice-migration/SKILL.md",
+          "sha256": "a0f6ea7ead884566b34a9755ddb1042bff377fe3f67198eebb0562c1e7d61a5a",
+          "bytes": 2722
+        },
+        {
+          "path": "upstream/skills/microservice-migration/agents/openai.yaml",
+          "sha256": "ae34beeb78d5205c35f5374e1b88975fb506634457894492570208bffafde39f",
+          "bytes": 197
+        },
+        {
+          "path": "upstream/skills/microservice-migration/references/XZ1uOKIYCD0.md",
+          "sha256": "462a38674d7564c1c98ca345c115d59a040951a3357df9659044ea177023188d",
+          "bytes": 2096
+        }
+      ]
+    },
+    {
+      "skillId": "multibrand-system-integration",
+      "path": "upstream/skills/multibrand-system-integration",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/multibrand-system-integration/SKILL.md",
+          "sha256": "a3267c4ee183a3103b7fe5e5941ff6c790ffdc12bf5dd6d2af792d8b06a3aff5",
+          "bytes": 2715
+        },
+        {
+          "path": "upstream/skills/multibrand-system-integration/references/JN4kGYbQMJ8.md",
+          "sha256": "2c76b1fbd4b2eb886d1fbfdfe1081af7ae5861e94a5a0e972f7d66ca9e49accc",
+          "bytes": 2680
+        }
+      ]
+    },
+    {
+      "skillId": "multistep-return-check",
+      "path": "upstream/skills/multistep-return-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/multistep-return-check/SKILL.md",
+          "sha256": "93a63f5e416b80ae28234d29925a3ef15bef58337965d1175c8db8475920bef7",
+          "bytes": 6259
+        },
+        {
+          "path": "upstream/skills/multistep-return-check/references/TfoOugDRajM.md",
+          "sha256": "0c06c2c81dbe49c7b448f599ae2fd3d1e45b1da5c73e98b04a3f6468f4953d74",
+          "bytes": 3329
+        },
+        {
+          "path": "upstream/skills/multistep-return-check/references/oHm0eNd1yvE.md",
+          "sha256": "e0f8f9df3f9ef98fee4041dae919d98a742c1a70bbc469e814c0d0198803b632",
+          "bytes": 3787
+        }
+      ]
+    },
+    {
+      "skillId": "neural-training-framing",
+      "path": "upstream/skills/neural-training-framing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/neural-training-framing/SKILL.md",
+          "sha256": "816bfc850b501c4f0abe876dbb1583881dce79929bfb52dd8ddfe172742c120b",
+          "bytes": 3100
+        },
+        {
+          "path": "upstream/skills/neural-training-framing/references/FYDJ439Va_Y.md",
+          "sha256": "ead607e70f75a26b4a78158f02571c3332a684358cfbb93995838ad0a7e2ca22",
+          "bytes": 1501
+        },
+        {
+          "path": "upstream/skills/neural-training-framing/references/Mw4j4yPsFtg.md",
+          "sha256": "034d3b4a8376054b253563f274860537778fbaf8342fdc2573868881a7b67559",
+          "bytes": 1572
+        },
+        {
+          "path": "upstream/skills/neural-training-framing/references/RLlTmbyJORM.md",
+          "sha256": "4679a50bf5266cbc598428f8f321061b4acfe7265f9466bceee8e8eb4c3326b5",
+          "bytes": 1341
+        },
+        {
+          "path": "upstream/skills/neural-training-framing/references/SyWwoMpP_P4.md",
+          "sha256": "4f40bfb0e92e50076d70693245731839a216c7f8afe1292e96b47b089981c466",
+          "bytes": 1116
+        }
+      ]
+    },
+    {
+      "skillId": "next-app-router-data-security",
+      "path": "upstream/skills/next-app-router-data-security",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/next-app-router-data-security/SKILL.md",
+          "sha256": "35d4a99d22f678828e7fb22477de5835a031290a1ed50e2033afec0b6eb293b4",
+          "bytes": 5779
+        },
+        {
+          "path": "upstream/skills/next-app-router-data-security/references/LolugLiLhHs.md",
+          "sha256": "cfac59dfdf2db7fa291d875e5b94734acde4163b1dd96fb556338aa062e69819",
+          "bytes": 5338
+        }
+      ]
+    },
+    {
+      "skillId": "next-cache-revalidation",
+      "path": "upstream/skills/next-cache-revalidation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/next-cache-revalidation/SKILL.md",
+          "sha256": "ca0592f92f1afc8b0acb6ea005a2a95576155ae77313e0d6efcbebbcae49f0af",
+          "bytes": 3117
+        },
+        {
+          "path": "upstream/skills/next-cache-revalidation/references/efB4Ply2plI.md",
+          "sha256": "f1306e43298c649f1778e8ce220a49aa9ecd6f8bb8b53983cfc6baf4f6fe024f",
+          "bytes": 2669
+        }
+      ]
+    },
+    {
+      "skillId": "nice-density-transform-check",
+      "path": "upstream/skills/nice-density-transform-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/nice-density-transform-check/SKILL.md",
+          "sha256": "38f702bbc364e2639ce81f76992964d20f1dea1608045195d92533c840f85897",
+          "bytes": 5107
+        },
+        {
+          "path": "upstream/skills/nice-density-transform-check/references/EiUx0AyyDMU.md",
+          "sha256": "76a70b6fe66e867837d8869855d00ca6a5fbdd8942e6cb0908a18605f901edcd",
+          "bytes": 5577
+        }
+      ]
+    },
+    {
+      "skillId": "noisy-network-exploration-check",
+      "path": "upstream/skills/noisy-network-exploration-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/noisy-network-exploration-check/SKILL.md",
+          "sha256": "d27eeac9920c894f99e860108857a5d78ee9250c273825d1fcf6f3aa79c6b742",
+          "bytes": 5056
+        },
+        {
+          "path": "upstream/skills/noisy-network-exploration-check/references/2U4CBglQzqQ.md",
+          "sha256": "456b791e5975265bf681ab11fb7f93d3c79f818166aeed5ce8129bddaccc550b",
+          "bytes": 5668
+        }
+      ]
+    },
+    {
+      "skillId": "oidc-workload-federation-check",
+      "path": "upstream/skills/oidc-workload-federation-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/oidc-workload-federation-check/SKILL.md",
+          "sha256": "331737cf6fa5e8301136acbcdac375a2fb503fadee517b3c70994ab56c761cd9",
+          "bytes": 5960
+        },
+        {
+          "path": "upstream/skills/oidc-workload-federation-check/references/zh1OXLbLZuw.md",
+          "sha256": "f5c8d926965268f657dea7001acc6b4c2a121eee59acabf3190e61a45a80b4db",
+          "bytes": 5576
+        }
+      ]
+    },
+    {
+      "skillId": "optimal-transport-distance-check",
+      "path": "upstream/skills/optimal-transport-distance-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/optimal-transport-distance-check/SKILL.md",
+          "sha256": "bad1433049643b037dac4ee703e20a7c123ef6c88c56cc99286cb1b351016e8c",
+          "bytes": 4455
+        },
+        {
+          "path": "upstream/skills/optimal-transport-distance-check/references/pLTt6lTGRCI.md",
+          "sha256": "07443d295382ef16accd6617367d91af82fd13dd5f9c3b3a6bf2ae021747ee91",
+          "bytes": 3041
+        }
+      ]
+    },
+    {
+      "skillId": "permutation-memory-pretraining",
+      "path": "upstream/skills/permutation-memory-pretraining",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/permutation-memory-pretraining/SKILL.md",
+          "sha256": "b2e98d14b067eec9e42c5ec563c79ead4be815bfd3bc3c461bae06f687617a0a",
+          "bytes": 3084
+        },
+        {
+          "path": "upstream/skills/permutation-memory-pretraining/references/AhEb8kICwIQ.md",
+          "sha256": "dd3c52dcef15eb10d4b3f5b2068ef077de975b6c6d5f9a77420ae8c0dcdaee00",
+          "bytes": 1491
+        },
+        {
+          "path": "upstream/skills/permutation-memory-pretraining/references/tG-WI9qMluE.md",
+          "sha256": "e0e0bfd806534670ce0242593186c6fb46eee09ab3f2be89f10c46b5b940678e",
+          "bytes": 1695
+        }
+      ]
+    },
+    {
+      "skillId": "pixel-autoregressive-check",
+      "path": "upstream/skills/pixel-autoregressive-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/pixel-autoregressive-check/SKILL.md",
+          "sha256": "7485467d658c282503f991a096321a20fb1bc75e678233d03a5639068f6f317b",
+          "bytes": 5181
+        },
+        {
+          "path": "upstream/skills/pixel-autoregressive-check/references/btVMtIVRF-E.md",
+          "sha256": "cdbbe59370fef8a265af2c2b4672d84014090bf2baa1b434d87b9d62512e03c3",
+          "bytes": 3743
+        }
+      ]
+    },
+    {
+      "skillId": "policy-gradient-estimator-check",
+      "path": "upstream/skills/policy-gradient-estimator-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/policy-gradient-estimator-check/SKILL.md",
+          "sha256": "9254c8fdbf4021dd88d0717748588b8a9781d93f10bad01ecceb014cdad1672f",
+          "bytes": 4370
+        },
+        {
+          "path": "upstream/skills/policy-gradient-estimator-check/references/-IRybgttzMo.md",
+          "sha256": "839a4d07fa1102385697ad93aa36418b12c89239d34e12a49efb1c49dfdcd79e",
+          "bytes": 3726
+        },
+        {
+          "path": "upstream/skills/policy-gradient-estimator-check/references/qyWev-rj5gg.md",
+          "sha256": "0c0c46f569eece26c414226725e341ed23a2a35490d58e8cb3d00d467f9e129e",
+          "bytes": 2981
+        }
+      ]
+    },
+    {
+      "skillId": "policy-value-mcts-check",
+      "path": "upstream/skills/policy-value-mcts-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/policy-value-mcts-check/SKILL.md",
+          "sha256": "a857c8faeca0cb92ed158c48e6a6c71b3e4d5a330c56bf9e41ab0486ac39bb03",
+          "bytes": 4955
+        },
+        {
+          "path": "upstream/skills/policy-value-mcts-check/references/nIfnfN7dY0Y.md",
+          "sha256": "80c95b4ecad6ac72a1f7ded27b32d11cc50fa9f1b662882f6379d2080c6621a4",
+          "bytes": 7573
+        }
+      ]
+    },
+    {
+      "skillId": "ppo-clip-update-check",
+      "path": "upstream/skills/ppo-clip-update-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/ppo-clip-update-check/SKILL.md",
+          "sha256": "61e245cf8e5d5f43485dba5adc25aaf1af1d3f9725cb731ee725175d7e887322",
+          "bytes": 4988
+        },
+        {
+          "path": "upstream/skills/ppo-clip-update-check/references/TneXkV82xf8.md",
+          "sha256": "3c6ad257af3c29459782db51804a28144bb1dea08e8bc6213def68294e40ec6f",
+          "bytes": 6361
+        }
+      ]
+    },
+    {
+      "skillId": "presentation-story-rehearsal",
+      "path": "upstream/skills/presentation-story-rehearsal",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/presentation-story-rehearsal/SKILL.md",
+          "sha256": "dd169479d30920d83a47ea9eccbe3635fa5b105f750ac247b3ed05a89ffa2811",
+          "bytes": 4278
+        },
+        {
+          "path": "upstream/skills/presentation-story-rehearsal/references/cbmThPKfwpM.md",
+          "sha256": "4f62ef3672024a3696371647157363e968e0731a7f32dd70a65b61689e216687",
+          "bytes": 4581
+        }
+      ]
+    },
+    {
+      "skillId": "pretraining-comparison-design",
+      "path": "upstream/skills/pretraining-comparison-design",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/pretraining-comparison-design/SKILL.md",
+          "sha256": "d3d0efa1eed25350eedf9201c029a690e1c27e90d4200dee7d5cd24fc87245d7",
+          "bytes": 2636
+        },
+        {
+          "path": "upstream/skills/pretraining-comparison-design/references/T7nbrIJtYlE.md",
+          "sha256": "95659be096b8fb2d184fd87cf6b5f81b6afc6a08052698164981463cdc11e416",
+          "bytes": 1494
+        }
+      ]
+    },
+    {
+      "skillId": "prioritized-replay-check",
+      "path": "upstream/skills/prioritized-replay-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/prioritized-replay-check/SKILL.md",
+          "sha256": "e200d18df1e98ad19a5029cd96f100f81cc7dfdedd373a22ee9d89f355e2a1d4",
+          "bytes": 5234
+        },
+        {
+          "path": "upstream/skills/prioritized-replay-check/references/ZLt_YLUbTKI.md",
+          "sha256": "b0c07ae407973e73d17c84970808d8b1dd4d30b59331a00c3bcc784b7e23472c",
+          "bytes": 4905
+        }
+      ]
+    },
+    {
+      "skillId": "quality-and-delivery",
+      "path": "upstream/skills/quality-and-delivery",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/quality-and-delivery/SKILL.md",
+          "sha256": "90ef4ac4ff1d94571fd3c3a7cf08ff67596883d2929c20d4bd50cce1a2a5943d",
+          "bytes": 2527
+        },
+        {
+          "path": "upstream/skills/quality-and-delivery/agents/openai.yaml",
+          "sha256": "1ed0e64b898ee8386abd40e8e6394dde62bc5ea70d3688eb04d102be97971a66",
+          "bytes": 191
+        },
+        {
+          "path": "upstream/skills/quality-and-delivery/references/-yPPfe13bb0.md",
+          "sha256": "9c4a88c769ee5c338ccec751690047ca947507858bfac877571a09cb1ff0c66d",
+          "bytes": 1965
+        }
+      ]
+    },
+    {
+      "skillId": "quantification-discriminant-solver",
+      "path": "upstream/skills/quantification-discriminant-solver",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/quantification-discriminant-solver/SKILL.md",
+          "sha256": "819f2318c3b07a7aec0bac73d858141ebdb160c8627881d793f9283a7318a50a",
+          "bytes": 4769
+        },
+        {
+          "path": "upstream/skills/quantification-discriminant-solver/references/7gy5jplHExI.md",
+          "sha256": "0747a5f64c96f111539cffdb79c7b5211a605ca1b5358d90c8573938a327dd9c",
+          "bytes": 1762
+        },
+        {
+          "path": "upstream/skills/quantification-discriminant-solver/references/GCPEMJe6epY.md",
+          "sha256": "3ee36ca5e2f7785294b78fd05df284c9270f3868d3e3def6ea5f49ed61ea79a9",
+          "bytes": 2191
+        },
+        {
+          "path": "upstream/skills/quantification-discriminant-solver/references/XjirFbccIkQ.md",
+          "sha256": "98f1642e18b53348216df3dcad5190bb017730ed1fede93683f785c2525d2a42",
+          "bytes": 1887
+        },
+        {
+          "path": "upstream/skills/quantification-discriminant-solver/references/aXx9LScCHzY.md",
+          "sha256": "ad974f130370c249f5abc1801493f87c2b63b4d50c8936c2a6d750198344fac0",
+          "bytes": 2011
+        }
+      ]
+    },
+    {
+      "skillId": "quantification-method-selection",
+      "path": "upstream/skills/quantification-method-selection",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/quantification-method-selection/SKILL.md",
+          "sha256": "dc7882ede8b078439fe37d213faeeecc4330ac54f79e9e5a822208140ddb4992",
+          "bytes": 3496
+        },
+        {
+          "path": "upstream/skills/quantification-method-selection/references/SfUtRvsjcqs.md",
+          "sha256": "ced99c4abea0a946a7a5d5b02c5ec023a1c3c3d17beb6ac180fc6453b4057abc",
+          "bytes": 1814
+        },
+        {
+          "path": "upstream/skills/quantification-method-selection/references/gqrrsAxM3r0.md",
+          "sha256": "0e5ffb7fa78d6d4bc281eee4f0d6952e05a25cb6b58eef2f0f83f7820b3a8df2",
+          "bytes": 1579
+        },
+        {
+          "path": "upstream/skills/quantification-method-selection/references/ry63Qw5S69k.md",
+          "sha256": "02e937e63025d0f481472b508004b705aa9d8286da8a9ff3a9a887f81f18e47f",
+          "bytes": 1281
+        },
+        {
+          "path": "upstream/skills/quantification-method-selection/references/xSoAy0wXu8s.md",
+          "sha256": "4ae335c69a7f9dd4df49878f400d534b65484c5ced10c42f0805b9ab4d2323d6",
+          "bytes": 1499
+        }
+      ]
+    },
+    {
+      "skillId": "react-server-component-boundaries",
+      "path": "upstream/skills/react-server-component-boundaries",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/react-server-component-boundaries/SKILL.md",
+          "sha256": "fc1d1c84d7b653bed3325c9e78248139406eee27548c7bf28c151b6541203af4",
+          "bytes": 3189
+        },
+        {
+          "path": "upstream/skills/react-server-component-boundaries/references/_B5TAFsOl5g.md",
+          "sha256": "bfde5f4411106d77869c5ee692c9ab6b5ccd3855d73c0916a5264c7a4daddcc9",
+          "bytes": 1919
+        },
+        {
+          "path": "upstream/skills/react-server-component-boundaries/references/qOC5gMhNxA8.md",
+          "sha256": "47db5373e0a2123a1e67718fb4ad9e0722a57f3ebc7fc189d16fb87d2f071cf0",
+          "bytes": 2277
+        }
+      ]
+    },
+    {
+      "skillId": "reinforce-monte-carlo-update",
+      "path": "upstream/skills/reinforce-monte-carlo-update",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/reinforce-monte-carlo-update/SKILL.md",
+          "sha256": "dd70656c6fb810772c9b1ed679c9e64ee7f628ba117719b34b355a0b0e62a823",
+          "bytes": 4290
+        },
+        {
+          "path": "upstream/skills/reinforce-monte-carlo-update/references/H_cx9IZseK0.md",
+          "sha256": "356298df7861be492522e318249c0983b0c3f975175436dc38eed2e26f73f591",
+          "bytes": 3845
+        }
+      ]
+    },
+    {
+      "skillId": "reinforcement-task-framing",
+      "path": "upstream/skills/reinforcement-task-framing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/reinforcement-task-framing/SKILL.md",
+          "sha256": "cb6bf0d118b548bf235548da65a43fa3e0ee3f1614c517fa8bf27d5b7e3f85f4",
+          "bytes": 5530
+        },
+        {
+          "path": "upstream/skills/reinforcement-task-framing/references/7ACqHSZwI5M.md",
+          "sha256": "bf4c9a29bd8238a0c906aa4d6e5f0fd13c892278dcfbb320b638496c7135cb19",
+          "bytes": 2172
+        },
+        {
+          "path": "upstream/skills/reinforcement-task-framing/references/R8CyNE8Vgg4.md",
+          "sha256": "696f5fc9dd96db2230fc3ffd64f99354c2b96096c38393043b1d44076cd94a75",
+          "bytes": 2434
+        },
+        {
+          "path": "upstream/skills/reinforcement-task-framing/references/Rlkc50IVK-w.md",
+          "sha256": "fbf208b0f98834368a9638b971a60d904e39d100e9af4f92e97ce45f08a5da30",
+          "bytes": 2257
+        },
+        {
+          "path": "upstream/skills/reinforcement-task-framing/references/_DX4HoyjnNU.md",
+          "sha256": "42c81a53c8aa9f01b3a2c7410abcd35a30ffc88849a85e05695b1751920d630f",
+          "bytes": 2301
+        },
+        {
+          "path": "upstream/skills/reinforcement-task-framing/references/jwHVLrtkt5w.md",
+          "sha256": "9fd29f3eaf6ba06023cc8517a4e597e148bdfb6d70c4485f429f0d33e9c56db3",
+          "bytes": 2094
+        },
+        {
+          "path": "upstream/skills/reinforcement-task-framing/references/vvtURKlaVos.md",
+          "sha256": "a8e846726b286dc5e378b6883bb0b030bfb5dee33b712c62d95d1e5eefd7c8d4",
+          "bytes": 2895
+        }
+      ]
+    },
+    {
+      "skillId": "reversible-development-workflow",
+      "path": "upstream/skills/reversible-development-workflow",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/reversible-development-workflow/SKILL.md",
+          "sha256": "c4eb59ffd296215b8cca93b3adfa3ba6ca6c4566f882e2254cb31ef68f92f88c",
+          "bytes": 4982
+        },
+        {
+          "path": "upstream/skills/reversible-development-workflow/references/IQ7lDefJLtk.md",
+          "sha256": "d1485a178411a45bfb19bfe2551e2d043cb0e2824f4648dd5610904b1eff784a",
+          "bytes": 6166
+        }
+      ]
+    },
+    {
+      "skillId": "sem-model-design",
+      "path": "upstream/skills/sem-model-design",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/sem-model-design/SKILL.md",
+          "sha256": "bfa99ecfeac6aba9b269ed197ef0b52c9410229d28fd3e44f374b2b5b7a27fa6",
+          "bytes": 2851
+        },
+        {
+          "path": "upstream/skills/sem-model-design/references/GCuT6NY4ins.md",
+          "sha256": "e3d3c037e8c0b3fb587f8b026e17bdb08de354f499d7715102a072f93c8b5274",
+          "bytes": 2426
+        }
+      ]
+    },
+    {
+      "skillId": "sequence-task-framing",
+      "path": "upstream/skills/sequence-task-framing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/sequence-task-framing/SKILL.md",
+          "sha256": "f65fba59c3ba9f5ca6c8a1709d47e5297b4709b84826eed30a1390accd801d6c",
+          "bytes": 4410
+        },
+        {
+          "path": "upstream/skills/sequence-task-framing/references/IcCIu5Gx6uA.md",
+          "sha256": "f4039abfc44ca95322fccb7dbee0abf1c2ca85b0dbbb62b1909ecb4c754ca884",
+          "bytes": 1473
+        },
+        {
+          "path": "upstream/skills/sequence-task-framing/references/K8ktkhAEuLM.md",
+          "sha256": "e152f61502c091a11383483eaa7d2137573b0a464428701102a5aa213d7c8042",
+          "bytes": 1928
+        },
+        {
+          "path": "upstream/skills/sequence-task-framing/references/NJdrYvYgaPM.md",
+          "sha256": "a809812ebedd96b2a40f7889d4f75579dbfdd9e685664fe4465ed75c54780908",
+          "bytes": 1099
+        },
+        {
+          "path": "upstream/skills/sequence-task-framing/references/O1PCh_aaprE.md",
+          "sha256": "a843ffea82dd776afe7b62e52b325834d26ade616696c6803360c250a5cc1303",
+          "bytes": 1704
+        },
+        {
+          "path": "upstream/skills/sequence-task-framing/references/oxygME2UBFc.md",
+          "sha256": "90f1d079ab92eb5f7bbac7dcfe6aae3781bf2d85a09b6ce661e3ba905bf55f79",
+          "bytes": 1802
+        }
+      ]
+    },
+    {
+      "skillId": "shared-parameter-model-design",
+      "path": "upstream/skills/shared-parameter-model-design",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/shared-parameter-model-design/SKILL.md",
+          "sha256": "02953c2ac80c1277026686c8210cbb163fa4321b52f24641d2bf266f6508e7dc",
+          "bytes": 2692
+        },
+        {
+          "path": "upstream/skills/shared-parameter-model-design/references/du-hz9SVjj8.md",
+          "sha256": "8adce73c44c56b312140405b76625e85eaa51ea89bbdd9d5ac34d8be5c54b3b7",
+          "bytes": 1772
+        }
+      ]
+    },
+    {
+      "skillId": "similarity-spectral-layout",
+      "path": "upstream/skills/similarity-spectral-layout",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/similarity-spectral-layout/SKILL.md",
+          "sha256": "fbaaac466551e7a5fbf5f0d080c2c71c97e8ded0db08ec0399b2f6356826552c",
+          "bytes": 3506
+        },
+        {
+          "path": "upstream/skills/similarity-spectral-layout/references/NjS6-tleDX0.md",
+          "sha256": "c137c9400cebec65cbf82b4971b3c9c1dd8ec1ea6127cd0c09da2b0cfa4b3cf1",
+          "bytes": 1883
+        }
+      ]
+    },
+    {
+      "skillId": "sparse-attention-tradeoffs",
+      "path": "upstream/skills/sparse-attention-tradeoffs",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/sparse-attention-tradeoffs/SKILL.md",
+          "sha256": "e2d5a933fcd1fb2b1a19835fb2da12252e6f471ce422df1d85a07674a85b65ac",
+          "bytes": 2281
+        },
+        {
+          "path": "upstream/skills/sparse-attention-tradeoffs/references/CBZWzQVcXE4.md",
+          "sha256": "a906889402576fc8da2c60bf011ae34db00d10835550891ef7166c0b05fa3999",
+          "bytes": 1457
+        }
+      ]
+    },
+    {
+      "skillId": "sparse-document-vector-design",
+      "path": "upstream/skills/sparse-document-vector-design",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/sparse-document-vector-design/SKILL.md",
+          "sha256": "284682435e84aaa955957ff4969b70887e8189516951c4c05165765f324614f1",
+          "bytes": 2638
+        },
+        {
+          "path": "upstream/skills/sparse-document-vector-design/references/gnnnB3gd_0U.md",
+          "sha256": "080dc985b9ad5b6e6b35360b941a99500671aad60161bfb908485a23232c8ae3",
+          "bytes": 2221
+        }
+      ]
+    },
+    {
+      "skillId": "sql-antipattern-review",
+      "path": "upstream/skills/sql-antipattern-review",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/sql-antipattern-review/SKILL.md",
+          "sha256": "5232f7c1231e3495f1f113d53c8c26753036eb6e6c1fe5f907840f9d1bede4ea",
+          "bytes": 2713
+        },
+        {
+          "path": "upstream/skills/sql-antipattern-review/references/mj62B0FlqKI.md",
+          "sha256": "ac4258a4b98c3f548ad6e117849d6124dc96afc9f4892c66727ff7acb55ea06c",
+          "bytes": 2473
+        }
+      ]
+    },
+    {
+      "skillId": "sqs-lambda-processing",
+      "path": "upstream/skills/sqs-lambda-processing",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/sqs-lambda-processing/SKILL.md",
+          "sha256": "64cc462ee508d74f5d380cb30502472fbb66d2bd02894e888136fbff570adeff",
+          "bytes": 3072
+        },
+        {
+          "path": "upstream/skills/sqs-lambda-processing/agents/openai.yaml",
+          "sha256": "5390f800c85106cb900c5ebc85a557209c50abdd631c32439ec4903d1f80b327",
+          "bytes": 194
+        },
+        {
+          "path": "upstream/skills/sqs-lambda-processing/references/hT7Se0oFEkU.md",
+          "sha256": "5a0f9061fd391bb45b6597a1c823cd14a42f994dc643c4d13b4aa309cc7e6580",
+          "bytes": 1960
+        }
+      ]
+    },
+    {
+      "skillId": "subword-embedding-check",
+      "path": "upstream/skills/subword-embedding-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/subword-embedding-check/SKILL.md",
+          "sha256": "51e3bc1e8b941c79a6d43b8b85348719d4c0c3ca5c265e0feaa792be65c663dc",
+          "bytes": 2362
+        },
+        {
+          "path": "upstream/skills/subword-embedding-check/references/3YUq_wTOo68.md",
+          "sha256": "19f0d5793778db7d8185d99059ba14bec92f5da224fb1308c131ff4bf6353bc0",
+          "bytes": 1781
+        }
+      ]
+    },
+    {
+      "skillId": "symmetric-quadratic-decomposition",
+      "path": "upstream/skills/symmetric-quadratic-decomposition",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/symmetric-quadratic-decomposition/SKILL.md",
+          "sha256": "f30c360f43fab700d6fc5038989d119c3387bb6be780433753cadb72212d6e06",
+          "bytes": 4695
+        },
+        {
+          "path": "upstream/skills/symmetric-quadratic-decomposition/references/F1UcwlLfcfk.md",
+          "sha256": "ab0646eefa3bd4d71a63940900d828a6e1e5f3575466bc2f5335b4d2c4c2659e",
+          "bytes": 2101
+        },
+        {
+          "path": "upstream/skills/symmetric-quadratic-decomposition/references/sLAmM48R20k.md",
+          "sha256": "a0439f6a943ed12a3e63167af11592c3e443668151820c3468f503014a9bbe5a",
+          "bytes": 2627
+        }
+      ]
+    },
+    {
+      "skillId": "tabular-mdp-planning",
+      "path": "upstream/skills/tabular-mdp-planning",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/tabular-mdp-planning/SKILL.md",
+          "sha256": "0fa04d45fbc58e614aa2201dc3ec7de31e6e96e6b9cb47c89d83fad0b4751ec3",
+          "bytes": 6103
+        },
+        {
+          "path": "upstream/skills/tabular-mdp-planning/references/BYh4uwRgNnk.md",
+          "sha256": "09a3d91959d31425619ee4d111350054119e3bc48db6f25a9bdb959cf31420b6",
+          "bytes": 3363
+        },
+        {
+          "path": "upstream/skills/tabular-mdp-planning/references/iMqByZlwHvA.md",
+          "sha256": "9e1207577db38cd3b6a1af6cdb49265d7764184c948dc91022f7ba17f07a1f73",
+          "bytes": 3830
+        }
+      ]
+    },
+    {
+      "skillId": "tabular-td-control",
+      "path": "upstream/skills/tabular-td-control",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/tabular-td-control/SKILL.md",
+          "sha256": "89499d0e69424ab2c31905e10a3f620d5c582ff23cf837447a5b716a33c9a19c",
+          "bytes": 5944
+        },
+        {
+          "path": "upstream/skills/tabular-td-control/references/JPt5JYmcngc.md",
+          "sha256": "15a61366468ad66e0348b817c5531e83f048af950069a27e31f256fe097aa02b",
+          "bytes": 3536
+        },
+        {
+          "path": "upstream/skills/tabular-td-control/references/K69r80Ih544.md",
+          "sha256": "6372958cf5f9de6fe7b9aaaf4fb178d81718f5d03fb6082ff055973b9965b883",
+          "bytes": 3463
+        },
+        {
+          "path": "upstream/skills/tabular-td-control/references/iRhxxRB_TKI.md",
+          "sha256": "f8b7d895f7a1d4087092d5ffb989ee6be1cf3cdbe4ca5b2e9fc39026d45a78c2",
+          "bytes": 3191
+        }
+      ]
+    },
+    {
+      "skillId": "tabular-td-prediction",
+      "path": "upstream/skills/tabular-td-prediction",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/tabular-td-prediction/SKILL.md",
+          "sha256": "0cc9d0f777097567a191801ac4897658289118daf9dc2ffe4fbf1f595b5bf83d",
+          "bytes": 4652
+        },
+        {
+          "path": "upstream/skills/tabular-td-prediction/references/Mv62VMRczUo.md",
+          "sha256": "5e067aec00acd122306ded4af03d8fa34565327a6694538b78ce6d2f0e5a41fb",
+          "bytes": 3684
+        }
+      ]
+    },
+    {
+      "skillId": "text-to-text-task-design",
+      "path": "upstream/skills/text-to-text-task-design",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/text-to-text-task-design/SKILL.md",
+          "sha256": "fb3438d970aa573a9d0ece1566442f36ed5d4845cf1ad5fb36a59623833507a6",
+          "bytes": 3393
+        },
+        {
+          "path": "upstream/skills/text-to-text-task-design/references/-x08lNz3Qfo.md",
+          "sha256": "1c4e300905dbbf6e680ffea8d55c727c88f7bf75f7a07163756ceb4bec1817a0",
+          "bytes": 2032
+        }
+      ]
+    },
+    {
+      "skillId": "transformer-attention-check",
+      "path": "upstream/skills/transformer-attention-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/transformer-attention-check/SKILL.md",
+          "sha256": "0b9e0104bdd9433ff55c271ea5bc4cf5c24dd6cfd9238a76b8aeaa30578ef124",
+          "bytes": 3180
+        },
+        {
+          "path": "upstream/skills/transformer-attention-check/references/50XvMaWhiTY.md",
+          "sha256": "bb790b0f5d1c21ffe707be6942dfe8c6e73a4e038af3a9d4066557df18ae2fa0",
+          "bytes": 1801
+        },
+        {
+          "path": "upstream/skills/transformer-attention-check/references/FFoLqib6u-0.md",
+          "sha256": "a4bacfd695a809108c0d70b3ac95eea8baa8fda00f0a1218f5b99db518aedafb",
+          "bytes": 1249
+        }
+      ]
+    },
+    {
+      "skillId": "translation-decoding-tradeoffs",
+      "path": "upstream/skills/translation-decoding-tradeoffs",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/translation-decoding-tradeoffs/SKILL.md",
+          "sha256": "8e727f2938b4082aad9e8a394b26f00195b6c2b7882775d7f33e39b2a113c9ae",
+          "bytes": 2817
+        },
+        {
+          "path": "upstream/skills/translation-decoding-tradeoffs/references/AByKltWQMl8.md",
+          "sha256": "afde5d1e19b7d383c1a22a7696ffa8f27662652ee51562acaeb3ed1842e4d529",
+          "bytes": 2307
+        }
+      ]
+    },
+    {
+      "skillId": "trpo-update-check",
+      "path": "upstream/skills/trpo-update-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/trpo-update-check/SKILL.md",
+          "sha256": "9534ae169c27969213a885812c135241ca494feccf5e90eaf19a597cc070d03a",
+          "bytes": 5199
+        },
+        {
+          "path": "upstream/skills/trpo-update-check/references/1pw0Fgu7y60.md",
+          "sha256": "e9716c49d08854931fc4b01c461ee84c51a08a982573201b301adc59cf1dddda",
+          "bytes": 5321
+        }
+      ]
+    },
+    {
+      "skillId": "typescript-boundary-contract-check",
+      "path": "upstream/skills/typescript-boundary-contract-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/typescript-boundary-contract-check/SKILL.md",
+          "sha256": "abcfe600650d034fd701a0096de087ee048d43b173ec1768343131cc05639fc2",
+          "bytes": 5664
+        },
+        {
+          "path": "upstream/skills/typescript-boundary-contract-check/references/5iwZbRdCTLU.md",
+          "sha256": "42229c16b7bd65dbb40bc22b6df9c6aa034937dc808e09da68eec8606210c81d",
+          "bytes": 5969
+        }
+      ]
+    },
+    {
+      "skillId": "vae-reparameterization-check",
+      "path": "upstream/skills/vae-reparameterization-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/vae-reparameterization-check/SKILL.md",
+          "sha256": "55b3e356c50bd88c2679ed6afc53421ebc370953a16c40c9bca60e060d5b2bb1",
+          "bytes": 5059
+        },
+        {
+          "path": "upstream/skills/vae-reparameterization-check/references/wqmSkzDVKUE.md",
+          "sha256": "458374fdf94b5f4eec93bbe82bd65eefbc203be01327cffcb98417568d898184",
+          "bytes": 5535
+        }
+      ]
+    },
+    {
+      "skillId": "var-impulse-response-identification",
+      "path": "upstream/skills/var-impulse-response-identification",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/var-impulse-response-identification/SKILL.md",
+          "sha256": "679d12db155c98c5e8a8799341ac16cd4d324a0ab1a19c9213d8dd00ca4f29af",
+          "bytes": 4742
+        },
+        {
+          "path": "upstream/skills/var-impulse-response-identification/references/e3bcZQzSuIc.md",
+          "sha256": "7ea7a7e6b1ffa5660cf67825c331d1b58851e7b8668a8e0037a68a37c4d77337",
+          "bytes": 2927
+        }
+      ]
+    },
+    {
+      "skillId": "var-predictive-causality",
+      "path": "upstream/skills/var-predictive-causality",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/var-predictive-causality/SKILL.md",
+          "sha256": "1e4b6ab6c0a05191f24b7349b5e746fbde7d598504970a1a1ee42ab24961db2b",
+          "bytes": 4387
+        },
+        {
+          "path": "upstream/skills/var-predictive-causality/references/fTql4nO8Dnw.md",
+          "sha256": "a53866252e17ebdfbb2154ff60534d5ce4941b5be55517260c21c329631db3ea",
+          "bytes": 2332
+        }
+      ]
+    },
+    {
+      "skillId": "variational-flow-posterior-check",
+      "path": "upstream/skills/variational-flow-posterior-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/variational-flow-posterior-check/SKILL.md",
+          "sha256": "e69bf22a1a66b184958aea4c05c75b8c648d6e0684feede813df16de9293fc21",
+          "bytes": 4416
+        },
+        {
+          "path": "upstream/skills/variational-flow-posterior-check/references/-qmjI9wnvyQ.md",
+          "sha256": "333a69269daf1ac2f8456d9073ef12ec7a7862344185e71d10e947888a36526b",
+          "bytes": 3622
+        }
+      ]
+    },
+    {
+      "skillId": "wasserstein-critic-training-check",
+      "path": "upstream/skills/wasserstein-critic-training-check",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/wasserstein-critic-training-check/SKILL.md",
+          "sha256": "4394bbbc36b06559c5f175b492b91d285f6e45116f72c285bb7eac52a0f6ef71",
+          "bytes": 5472
+        },
+        {
+          "path": "upstream/skills/wasserstein-critic-training-check/references/HFpVEoYMwWk.md",
+          "sha256": "1fbd9f21a9f1596b14b7a5254ed243c1b7a08dda938ffe5b12ead2fe90ab49c3",
+          "bytes": 5086
+        }
+      ]
+    },
+    {
+      "skillId": "word-embedding-objectives",
+      "path": "upstream/skills/word-embedding-objectives",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/word-embedding-objectives/SKILL.md",
+          "sha256": "96734cfb6e85754d7d37277a0a2c26cfb0b0bc6d7cbfc15beead4ab3b7a70d43",
+          "bytes": 2377
+        },
+        {
+          "path": "upstream/skills/word-embedding-objectives/references/0CXCqxQAKKQ.md",
+          "sha256": "16414c7ab89cf543ae02a3c1ba5145859a770be3e1900ffc5a8d70f42d8c2e6a",
+          "bytes": 1690
+        },
+        {
+          "path": "upstream/skills/word-embedding-objectives/references/jlmt4nY0-o0.md",
+          "sha256": "b01dd437b33226f5e177750a684cbd037e51a2b593066b1775ec4b68a0480da6",
+          "bytes": 2368
+        }
+      ]
+    },
+    {
+      "skillId": "zero-shot-language-evaluation",
+      "path": "upstream/skills/zero-shot-language-evaluation",
+      "draft": true,
+      "files": [
+        {
+          "path": "upstream/skills/zero-shot-language-evaluation/SKILL.md",
+          "sha256": "ceb2f1ab2e76f0b01242f1c6623bb626fffd10a09619c8f3e8e01f7545eff59e",
+          "bytes": 2883
+        },
+        {
+          "path": "upstream/skills/zero-shot-language-evaluation/references/3BUk7mtf10M.md",
+          "sha256": "9ced1cbee7d23b88d64aee98e4dbb6250e99c9fb81321f80d0bc4dbea75fc4b7",
+          "bytes": 1702
+        }
+      ]
+    }
+  ]
+}

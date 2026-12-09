@@ -1,0 +1,15 @@
+# TRPOの代理目的とKL制約の条件
+
+AIcia Solid Project [強化学習第30回](https://www.youtube.com/watch?v=1pw0Fgu7y60)。2026-12-01、取得済み字幕0〜2771秒を全文精読。冒頭の発言は第29回だが、前回の予告・出典タイトルと対応させて第30回と記録する。音声付き全編視聴・映像の全図照合は未実施。自動字幕の誤認識は逐語引用しない。
+
+[112秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=112s)から原論文と背景。[409秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=409s)からKLによる更新制限。[432秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=432s)から理論保証と実用化の違い。[539秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=539s)から制約付き最適化の全体像。[706秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=706s)から標本近似と行動サンプリング。[742秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=742s)から実収益によるQの推定。[779秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=779s)から方策勾配との比較。[873秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=873s)から近似とデータの誤差。[1020秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1020s)から収益の下界。[1133秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1133s)から理論の罰則係数の問題。[1180秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1180s)からKL制約への変更。[1272秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1272s)からperformance differenceの式。[1299秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1299s)からadvantageの定義。[1403秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1403s)から有限な切替時刻の解釈。[1512秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1512s)から割引訪問重み。[1659秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1659s)から一状態だけを取り出す説明。[1787秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1787s)から訪問重みを旧方策へ固定した代理目的。[1861秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1861s)から旧パラメータで値と勾配が一致。[1980秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=1980s)から下界を使う更新。[2086秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=2086s)から最大KLの定義。[2166秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=2166s)から平均KLの制約への変更。[2212秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=2212s)からKLの標本近似。[2261秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=2261s)から下界と代理目的の図の説明。[2532秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=2532s)から制約の数値。[2593秒](https://www.youtube.com/watch?v=1pw0Fgu7y60&t=2593s)から二次近似・共役勾配・line search。
+
+独自補足・修正: [Schulmanほか(2015)](https://proceedings.mlr.press/v37/schulman15.pdf)§2–6と[補足A・C](https://proceedings.mlr.press/v37/schulman15-supp.pdf)を本文で照合した。原論文はcost最小化で、配布Skillはreward最大化へ符号をそろえる。元論文のperformance differenceの証明は補足Aにあり、「証明がない」とは記録しない。新方策の訪問重みと旧方策のadvantageで厳密な差分が得られ、訪問重みを旧方策へ固定したLは旧点で値・勾配が一致する近似。状態ごとの部分和を、訪問重みを変えずに一状態だけ変更した方策の収益と解釈するのは一般には正しくない。
+
+single-pathで旧方策が選んだ行動を使う場合、π_new/π_oldの比が必要。微分からlogが見えなくなる理由を近似だけに帰さず、比の微分が旧点でscoreと一致すること、状態訪問の固定による近似と行動側の厳密なimportance identityを分ける。Qとadvantageの置換は厳密な行動平均では状態baseline分の定数の違いだが、有限標本ではbaselineが分散や推定値へ影響する。
+
+KLは非対称な行動分布のdivergenceで、パラメータのEuclidean距離の二乗ではない。旧点の近傍でHessianが局所の二次形式を与える。平均KLが小さくても希少な状態のKLが大きい例があり、理論の最大KLと実装の標本平均を同じ保証として扱わない。厳密な下界を改善する理想化した更新も、必ず厳密に増えるのではなく非悪化を与える。有限標本・近似advantage・平均KL・数値最適化を含む実装で毎回の真の収益改善を保証しない。
+
+共役勾配で局所の探索方向を求めた後、元の非線形の代理目的とKLを再計算し、制約だけでなく目的の改善もline searchで確認する。成功候補がなければ旧パラメータへ戻す。0.01は当該実験の設定として扱い、平方根を取って全課題共通のパラメータ距離0.1と解釈しない。
+
+独自の小さいMDPで収益差の等式、旧点の勾配、比による期待値の一致、KL Hessian、共役勾配とline searchを検算。希少状態のKLと平均の違いも確認した。原論文コード・ゲームやロボットの環境実験・深層ネットワーク訓練・性能再現は未実施。
