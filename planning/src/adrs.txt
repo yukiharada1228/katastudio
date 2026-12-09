@@ -444,6 +444,9 @@ OWN E40-06, E40-01, E40-09, E40-11
 REQ SEC-01
 HUM 残余リスクの受容
 FIND 資格情報ファイルのread拒否は既定に無く自分で設定する必要がある
+FIND E40-01（2026-12-10、ローカル実行版、macOS 26.5、Claude Code 2.1.332は `--version` のみ、docs/spikes/E40-01.md）: `sandbox.credentials`（files・envVarsのdeny）・`failIfUnavailable`・`allowUnsandboxedCommands`・`permissions.blockReadsOutsideWorkingDirectories` はプロジェクト設定で有効にでき、どれも認証方式を制限しない（公式文書 code.claude.com/docs/en/sandboxing・settings-reference、2026-12-10取得）。Hooks・MCP・statusLine・`!` はサンドボックス外で利用者の全権限で動き、プロジェクト設定では封じられない（managed settingsの `allowManagedHooksOnly` 等は管理者権限での配置が要り、ローカル版では配らない）。認証済みセッションでの実測は未確認（所有者の手動確認 M-1〜M-5）
+FIND E40-01実測: macOSでは同じユーザーのプロセスが sysctl `KERN_PROCARGS2` で他プロセスの起動時の環境変数を読め、自作のSeatbeltプロファイル内からも読めた（Seatbeltのsysctlだけを拒否する規則は見つからなかった）。Homebrew caskで入れたClaude Codeのバイナリと親フォルダは利用者所有で書込可。managed settingsの親フォルダはroot所有で利用者は書けない
+FIND E40-01実測: Studioが起動する子プロセスを許可リスト方式の環境（spikes/e40-01/lib/scrubbed-spawn.mjs）で起動すると、資格情報らしい環境変数・起動トークンは子・孫に0個（対照の通常のspawnでは9個）。起動トークンをメモリだけに持つ構成では子から得られなかった。ただし子は同じユーザーの資格情報ファイルと他プロセスの環境変数を読める。G1（全起動元からの成功0件）はローカル版では成り立たず、条件付き成立はthreat-model T-15の受容に基づく基準の読み替えに依存する（読み替えの承認はM-7）
 
 # ADR-034 | 正規認証とegress
 CTX 全公式認証方式を制限せず、egressを原則denyとする両立。HTTPS許可にTLS終端が伴う制約がある。

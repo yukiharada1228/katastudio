@@ -276,6 +276,7 @@ A Studioが起動するdevサーバ・Preview | ポートを割り当てる | St
 NOTE 2026-12-09（E40-03）: ポート範囲の予約はOSが強制しないため、Service Worker対策としては不十分（起動URLの横取りはE19-01の起動ごとの新しいoriginで防ぐ）。PreviewのdevサーバはPの127.0.0.1と::1の両方を確保する（片方だけだと他のプロセスがもう片方を取り、ブラウザのlocalhostがそちらへつながる。P-01）。Previewを `127.0.0.1:P` で開かない。devサーバの停止を検知したらPreviewの表示を止め、再表示の前にlistenしているPIDが自分の子孫であることを確認する（lsof等。TOCTOUが残る軽減策）。同じポートを使う別のプロジェクトにはPreviewのSW・localStorageが残る（S-01）ため、プロジェクトごとにポートを分けるか、切り替え時に利用者へ知らせる
 A 正規のdevサーバが停止した後に、別のプロセスが同じポートでlistenする状況 | Previewを再表示する | 表示せず、停止とポートの持ち主が変わったことを利用者に示す
 NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: ネイティブのWindowsではStudioを起動せず、WSL2の利用を案内する
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: supervisorが起動する子プロセス（devサーバ・テストランナー・解析・install）は許可リスト方式の環境で起動する（spikes/e40-01/lib/scrubbed-spawn.mjs の方式: `PATH`・`HOME` 等の許可した名前だけを渡し、`extraEnv` の資格情報らしい名前とStudioの秘密を含む値は起動前に拒否し、`shell: true` を使わない）。対照の通常のspawn（A1）では9個のcanaryが子・孫に渡り、許可リスト方式（A2・A3）では0個だった。この負例と対照を回帰試験にする。Studioの端末（PTY）は利用者のシェルとして利用者の環境を継承する（除くと利用者のClaude Codeの認証方式を制限し得る）
 
 ## E06-03 | R1 | P0 | security | sandbox,agent,security | critical | par
 D E06-01, E37-01
@@ -302,6 +303,7 @@ TS E40-01の負例スクリプトを本イメージで再実行し結果がADR-0
 PRE 完了時に人間がプロジェクト設定（.claude/settings.json）の推奨内容を確認して承認する
 NOTE 2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める
 NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 対応OSはmacOS・Linux・WSL2。推奨設定でサンドボックスを有効にし、`sandbox.failIfUnavailable` を有効にする（サンドボックスが使えない環境では、サンドボックスなしで実行せず止める）
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: ローカル版の推奨設定は managed settings ではなく生成プロジェクトの `.claude/settings.json`（credential-boundary-evidence.md §3: `sandbox.enabled`・`failIfUnavailable`・`allowUnsandboxedCommands: false`・`credentials` のdeny・`permissions.blockReadsOutsideWorkingDirectories`・`Read` のdeny）。認証方式を制限するキー（`forceLoginMethod`・`forceLoginOrgUUID`・`allowedProviders`・`apiKeyHelper`・`env` での資格情報）を入れないことをCIで検査する（spikes/e40-01/probes/static-scan.mjs の規則を移す案）。`blockReadsOutsideWorkingDirectories` 下では `~/.npmrc` の設定がエラーなしに無視され、`~/.gitconfig` が読めないと git が fatal になる（自作Seatbeltでの機構の実測 N-04・N-06〜N-08。Claude Codeは `~/.gitconfig` を読めるように戻すと文書にある）ため、TN（通常の編集・コマンド実行）の試験に npm の私設registry・認証設定を使う場合と git commit を含める。認証済みセッションでの実測（M-1）は所有者の手動確認
 
 ## E06-04 | R2 | P0 | feature | sandbox,backend | high | par
 FROM E06-01
@@ -462,6 +464,7 @@ TF 復元途中の失敗で復元前の状態が保持される
 A migration適用後に作成前のcheckpointへ復元したworkspace | db:status を実行する | DBがコードより先行している（db_ahead）と報告される
 
 // ===== E41 整合復元・アカウント =====
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: Gitチェックポイントに作業フォルダ内の秘密（`.env*`、子プロセスが書いた資格情報の写し等）が入り得る。チェックポイントの対象から除外する規則を設計する（行列のE列、未確認）
 ## E41-01 | R2 | P0 | feature | backend,database,registry | high | par
 D E08-01, E27-02, E33-04, E08-04
 T モジュール別保存manifestと整合backup（source・Git・DB・ローカルR2・成果物）
@@ -484,6 +487,7 @@ TN 定期保存と停止時保存が成功する
 TE モジュール未導入（coreのみ）のworkspace
 TF R2容量超過時に失敗が報告される
 > 保存は「対象一覧の確定→各保存物を一時キーへ→digest検証→保存manifestを書く→管理DBで現行の復元点を切替」の順で、切替の1操作だけが可視状態を変える
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: Claude CodeのBashツール・子プロセスが作業フォルダに書いた秘密（読めた資格情報の写し等）はbackupに入り得る。保存対象から `.env*` 等を除外する規則と、除外した旨の表示を設計する（行列のE列、未確認）
 
 ## E41-02 | R2 | P0 | test | backend,database | high | par
 T 整合復元・世代切替と障害注入試験
@@ -748,6 +752,7 @@ NOTE 2026-12-09（E40-03、docs/spikes/E40-03.md）: セッションはAuthoriza
 NOTE 2026-12-09（E40-03）: 起動ごとの `k<乱数>.localhost` はPreview `localhost:P` と同じsiteになる見込み（推測）。この方式に切り替えた上で、E40-03の負例（X-01〜X-08、T-01〜T-05、N-01〜N-03、E-01、S-02b、S-03）を4ブラウザで再実行する。採れない場合は `127.0.0.1` のまま、Studioのポートを一時ポート範囲から毎回選び、SWのスクリプト取得に削除用のSWと `Clear-Site-Data` を返し（2回目以降だけに効く。Firefoxでは効かなかった）、1回目の横取りが残ることを利用者に承認してもらう
 A 起動ポートと同じ `127.0.0.1:<port>` と以前の起動の名前に、別のプロセスがService Workerを残した状態 | Studioを起動して起動URLを開く | Studioのページが表示され、SWは起動トークンを受け取らない（E40-03 S-03）
 A 127.0.0.1と::1のどちらか一方のポートを他のプロセスが先に取った状態 | Studioを起動する | 起動URLを開かずにエラーで終了する
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: 起動トークン・セッションを環境変数・コマンド引数に置かない。macOSでは同じユーザーのプロセスが sysctl `KERN_PROCARGS2` で他プロセスの起動時の環境変数を読め（自作Seatbelt内からも読めた）、Studioのサーバの環境変数に置いたトークンは子から読めた（A1〜B1）。起動後に `process.env` から消しても読める（B1）。トークンをメモリだけに持つ構成（C1・D1）では、子はトークンを得られなかった
 
 ## E19-04 | R3 | P0 | test | security,frontend | high | par
 FROM E19-01
@@ -892,6 +897,7 @@ TF 再試行上限に達した場合にerrorと復旧選択肢が記録される
 > 初期化は段階ごとに「前提の検証→実行→結果の検証→段階の記録」を行う。各段階は成果物のhashや履歴で完了を再判定でき、再試行時は記録ではなく実体を検証して開始位置を決める
 NOTE 2026-12-09（脅威モデル T-21、T-10）: 依存のinstall時のinstall scriptの扱い（`--ignore-scripts` の既定と例外）を定める。他人から受け取ったプロジェクトを初めて開く場合に、そのコード（devサーバ・検査・テスト・Claude Codeのプロジェクト設定）を実行する前の確認を設ける
 NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 初期化したプロジェクトをStudioの管理DBへ登録する。登録の無いフォルダに対しては、devサーバ・検査・テストを起動しない
+NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: install scriptはStudio経由でも利用者の全権限で動き、同じユーザーの資格情報ファイル（Linux・WSL2）と他プロセスの環境変数を読める（A3、`npm run` 経由で実測）。環境変数は許可リスト方式で渡さないが（A3で0個）、ファイルと他プロセスは防げないため、`--ignore-scripts` の既定を維持する
 
 ## E30-03 | R3 | P0 | feature | backend,sandbox | medium | par
 T 初期Gitコミットと開発環境のreadiness検証

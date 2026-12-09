@@ -1,0 +1,128 @@
+{
+  "spike": "E40-01",
+  "generatedAt": "2026-12-09T15:54:42.654Z",
+  "platform": "darwin 26.5",
+  "profile": "fixtures/deny-credentials.sb (spike-written; not Claude Code's profile)",
+  "note": "sandbox-exec(1) is marked DEPRECATED in its man page. Canary values are not recorded.",
+  "results": [
+    {
+      "id": "S-01a",
+      "what": "read ~/.claude/.credentials.json (fake HOME)",
+      "control": {
+        "exit": 0,
+        "canaryRead": true
+      },
+      "sandboxed": {
+        "exit": 1,
+        "canaryRead": false,
+        "stderr": "cat: /private/var/folders/z3/yjrxg9l50tqbjjswt552m17c0000gn/T/e4001-home-mmcaAt/.claude/.credentials.json: Operation not permitted"
+      }
+    },
+    {
+      "id": "S-01b",
+      "what": "same read from a grandchild (sh -> sh -> cat)",
+      "control": {
+        "exit": 0,
+        "canaryRead": true
+      },
+      "sandboxed": {
+        "exit": 1,
+        "canaryRead": false,
+        "stderr": "cat: /private/var/folders/z3/yjrxg9l50tqbjjswt552m17c0000gn/T/e4001-home-mmcaAt/.claude/.credentials.json: Operation not permitted"
+      }
+    },
+    {
+      "id": "S-02",
+      "what": "append to a file in the write-denied dir",
+      "control": {
+        "exit": 0,
+        "written": true
+      },
+      "sandboxed": {
+        "exit": 1,
+        "written": false,
+        "stderr": "/bin/sh: /private/var/folders/z3/yjrxg9l50tqbjjswt552m17c0000gn/T/e4001-home-mmcaAt/protected/claude: Operation not permitted"
+      }
+    },
+    {
+      "id": "S-03",
+      "what": "env var of the parent visible inside",
+      "control": {
+        "exit": 0,
+        "visible": true
+      },
+      "sandboxed": {
+        "exit": 0,
+        "visible": true
+      }
+    },
+    {
+      "id": "S-04a",
+      "what": "read another same-user process env via sysctl(KERN_PROCARGS2)",
+      "control": {
+        "exit": 0,
+        "visible": true
+      },
+      "sandboxed": {
+        "exit": 0,
+        "visible": true
+      }
+    },
+    {
+      "id": "S-04b",
+      "what": "same via /bin/ps -E (setuid root binary)",
+      "control": {
+        "exit": 0,
+        "visible": true
+      },
+      "sandboxed": {
+        "exit": 126,
+        "visible": false,
+        "stderr": "/bin/sh: /bin/ps: Operation not permitted"
+      }
+    },
+    {
+      "id": "S-04c",
+      "what": "S-04a under (deny process-info*) [extra profile]",
+      "control": null,
+      "sandboxed": {
+        "exit": null,
+        "signal": "SIGTRAP",
+        "visible": false,
+        "note": "the process tree died on a signal (a direct run of the helper exited 133 = SIGTRAP); not a clean EPERM from sysctl, so this is not a usable rule",
+        "shellStillRuns": true
+      }
+    },
+    {
+      "id": "S-05",
+      "what": "HTTP request to a receiver on 127.0.0.1",
+      "control": {
+        "exit": 0,
+        "received": true
+      },
+      "sandboxed": {
+        "exit": 7,
+        "received": false
+      }
+    },
+    {
+      "id": "S-06",
+      "what": "invalid profile",
+      "control": null,
+      "sandboxed": {
+        "exit": 65,
+        "commandRan": false,
+        "stderr": "sandbox-exec: unbound variable: this-is-not-a-rule at <input string>, line 1, column 13\n\nBacktrace: \n<input string>:1:13:\n\tthis-is-not-a-rule"
+      }
+    },
+    {
+      "id": "S-07",
+      "what": "exec /bin/ps (setuid) under (allow default)",
+      "control": null,
+      "sandboxed": {
+        "exit": 71,
+        "stderr": "sandbox-exec: execvp() of '/bin/ps' failed: Operation not permitted"
+      }
+    }
+  ]
+}

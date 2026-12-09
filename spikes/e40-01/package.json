@@ -1,0 +1,16 @@
+{
+  "name": "spike-e40-01",
+  "private": true,
+  "description": "E40-01 spike: credential boundary of a local Studio (env-scrubbing spawn helper, macOS Seatbelt test profile, same-user env reads). No dependencies.",
+  "license": "SEE LICENSE IN ../../LICENSING.md",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "probe:env": "node probes/environment.mjs",
+    "probe:children": "node probes/children.mjs",
+    "probe:seatbelt": "node probes/seatbelt.mjs",
+    "probe:static": "node probes/static-scan.mjs",
+    "all": "node --test test/ && node probes/environment.mjs && node probes/static-scan.mjs && node probes/seatbelt.mjs && node probes/children.mjs && node probes/normal-ops.mjs",
+    "probe:normal": "node probes/normal-ops.mjs"
+  }
+}

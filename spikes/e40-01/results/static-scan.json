@@ -1,0 +1,21 @@
+{
+  "spike": "E40-01",
+  "generatedAt": "2026-12-09T15:54:41.917Z",
+  "commit": "046d38ed56cc87c83f39827f4f58a8e03dc0cd87",
+  "scanned": 3,
+  "scannedFiles": [
+    "packages/skills/bin/verify.mjs",
+    "packages/skills/manifest.json",
+    "packages/skills/package.json"
+  ],
+  "rules": [
+    "credentials-file",
+    "keychain-cli",
+    "keychain-api",
+    "anthropic-env",
+    "claude-config-read",
+    "login-restriction",
+    "api-key-helper"
+  ],
+  "findings": []
+}

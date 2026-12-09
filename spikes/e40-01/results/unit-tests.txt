@@ -1,0 +1,15 @@
+✔ buildChildEnv keeps only allowlisted names and LC_* (1.276125ms)
+✔ buildChildEnv refuses credential-looking names in extraEnv unless allowed explicitly (0.392792ms)
+✔ buildChildEnv refuses a Studio secret value under any name (0.110375ms)
+✔ spawnScrubbed rejects env and shell options (0.122666ms)
+✔ negative control: a plain spawn passes the canaries to child and grandchild (34.185666ms)
+✔ spawnScrubbed: no canary reaches the child or its grandchild (34.934292ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 116.599292
+exit=0
