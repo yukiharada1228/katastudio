@@ -3519,7 +3519,7 @@
    "ADRは追記式とする。決定を覆す場合は新しいADRでsupersedeし、影響する計画JSONとIssueを同じPRで更新する"
   ],
   "pre_start_decisions": [
-   "残余リスクの受容可否とegress方針に関する人間の決定"
+   "完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）。主要な残余リスク（T-15、T-17）は2026-12-09に受容済み（docs/security/threat-model.md §5）"
   ],
   "design_refs": [
    "§4, §8, §29.1, §29.2"
@@ -5471,7 +5471,7 @@
    "ADRは追記式とする。決定を覆す場合は新しいADRでsupersedeし、影響する計画JSONとIssueを同じPRで更新する"
   ],
   "pre_start_decisions": [
-   "採択構成の人間による承認"
+   "完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）"
   ],
   "design_refs": [
    "§5, §6, §29.9"
@@ -5961,7 +5961,7 @@
    "ADRは追記式とする。決定を覆す場合は新しいADRでsupersedeし、影響する計画JSONとIssueを同じPRで更新する"
   ],
   "pre_start_decisions": [
-   "Domain宣言規約とKoyuki採否の人間による承認"
+   "完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）"
   ],
   "design_refs": [
    "§10.2, §24.1"
@@ -9813,7 +9813,7 @@
    "不成立の場合は結論を記録し、代替案ADRを起票して後続Issueをblockedのまま維持する"
   ],
   "pre_start_decisions": [
-   "Drizzle採用版（安定版系かRC系か）の人間による承認"
+   "完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）"
   ],
   "design_refs": [
    "§9.1"
@@ -11804,7 +11804,7 @@
    "ADRは追記式とする。決定を覆す場合は新しいADRでsupersedeし、影響する計画JSONとIssueを同じPRで更新する"
   ],
   "pre_start_decisions": [
-   "`sql` タグの許容範囲に関する人間の決定"
+   "完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）"
   ],
   "design_refs": [
    "§9.1.1"
@@ -16903,7 +16903,7 @@
    "ADRは追記式とする。決定を覆す場合は新しいADRでsupersedeし、影響する計画JSONとIssueを同じPRで更新する"
   ],
   "pre_start_decisions": [
-   "第三者モジュール受入方針の人間による決定"
+   "完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）"
   ],
   "design_refs": [
    "§22.5, §22.6"
@@ -33804,7 +33804,7 @@
    "PR単位でrevertできること。revert手順と影響範囲（データ・設定・生成物）をPRに記載する"
   ],
   "pre_start_decisions": [
-   "配布方式の人間による決定（npm公開を行う場合はその承認）"
+   "完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）。npmへの公開そのものは、公開判定（E44-02）で所有者が承認するまで行わない"
   ],
   "design_refs": [
    "§22.1, §30"
@@ -35838,7 +35838,7 @@
    "試験が環境を破損した場合は隔離テスト環境を再作成する（本番・他者の環境には触れない）"
   ],
   "pre_start_decisions": [
-   "ADR-001が「提供可」であること、および参加者の募集・同意・合格基準の人間による決定"
+   "参加者の募集・同意・合格基準の人間による決定（参加者は各自のPCで、本人のClaude契約で試験する。ADR-050）"
   ],
   "design_refs": [
    "§29.12"

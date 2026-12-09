@@ -16,7 +16,7 @@ S Drizzle ORM／Kitの採用版（現行安定版0.45系／1.0 RC系）を決定
 - migration manifestの実装（E26-06）
 > Drizzle migratorとWranglerを同じDBに混用しない。`drizzle-kit push` は検証対象外（禁止）
 NOTE 調査（docs/planning/research/05-drizzle-d1.md）: wrangler 4.98.0で `migrations_pattern` が追加され、D1公式docsにDrizzle用設定例がある。`d1_migrations` は id／name／applied_at のみでhash保証は無い。`drizzle-kit check` はSQL改変や適用履歴を検査しない。VideoQは drizzle-orm ^0.45.4／drizzle-kit ^0.31.11
-PRE Drizzle採用版（安定版系かRC系か）の人間による承認
+PRE 完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）
 F spikes/e26-03/
 F docs/spikes/E26-03.md
 F docs/adr/ADR-016.md
@@ -311,7 +311,7 @@ S DB-08〜13の検査対象を確定するため、Drizzleの `sql` タグのう
 - 検査器の実装（E29-02）
 > 要求DB-09の受入条件（sqlタグによる回避を負例fixtureで検出しCIが失敗する）は変更しない。許容形を設ける場合も「回避」と区別できる機械的基準を定義する
 NOTE 調査: `eslint-plugin-drizzle` のルールはdelete／updateのwhere強制の2つのみでDB-09には使えない。型情報つきカスタムルールの自作が必要。`sql` タグは `set` やdefaultの式で正規に必要な場面がある
-PRE `sql` タグの許容範囲に関する人間の決定
+PRE 完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）
 F docs/adr/ADR-019.md
 A E09-03とE26-03の実測結果 | 選択肢を比較する | 禁止API一覧と `sql` タグの扱いの選択肢が、影響（書換え件数、検出可能性）つきで記録されている
 A 比較結果 | 人間が決定する | ADR-019がacceptedとなり、機械的に判定可能な許容形の定義・承認者・承認日が記録されている
