@@ -1378,6 +1378,14 @@
   "issue_id": "E02-01"
  },
  {
+  "id": "E02-01-AT05",
+  "given": "検証で使ったAPIトークン",
+  "when": "権限を確認する",
+  "then": "D1の編集権限を含まず、期限が設定されている",
+  "status": "not_run",
+  "issue_id": "E02-01"
+ },
+ {
   "id": "E02-02-AT01",
   "given": "code-serverを `--auth none --disable-proxy` で起動済み",
   "when": "別originのiframeから開く",

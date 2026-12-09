@@ -42,7 +42,7 @@
 | E03-02 (#59) | R0 | P0 | documentation | low | para | blocked | 自律実装ワークフロー規約・ADR運用・Issue/PRテンプレート | E03-01 |
 | E03-03 (#117) | R1 | P0 | feature | high | excl+human | blocked | 隔離テスト用Cloudflare環境・secret管理・費用アラートの整備 | E44-03 |
 | E03-04 (#60) | R1 | P0 | feature | medium | para | blocked | 依存供給網の衛生（lockfile検査・install script方針・脆弱性スキャン・SBOM） | E03-01 |
-| E03-05 (#51) | R0 | P0 | documentation | high | para+human | needs-decision | 先行する人間の準備（Cloudflare契約・検証予算上限・Google Cloud・運営者Claudeアカウントの利用条件） | — |
+| E03-05 (#51) | R0 | P0 | documentation | high | para+human | done | 先行する人間の準備（Cloudflare契約・検証予算上限・Google Cloud・運営者Claudeアカウントの利用条件） | — |
 
 ## E04 (#4) 管理ドメイン・Workspace調停・control-api骨格
 

@@ -9,8 +9,8 @@
 | 用途 | 公開URL（形式） |
 |---|---|
 | Studio（管理API含む） | `katastudio-spike-studio.<アカウントのサブドメイン>.workers.dev` |
-| Preview | `katastudio-spike-preview.<アカウントのサブドメイン>.workers.dev` |
-| IDE | `katastudio-spike-ide.<アカウントのサブドメイン>.workers.dev` |
+| Preview | `katastudio-spike-preview.pages.dev`（Pagesプロジェクト。Functionsで中継） |
+| IDE | `katastudio-spike-ide.pages.dev`（同上） |
 
 DNS・証明書の設定は不要（Cloudflareが自動で提供する）。
 

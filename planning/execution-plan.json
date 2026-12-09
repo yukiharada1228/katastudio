@@ -653,8 +653,7 @@
   "E12-01"
  ],
  "initial_needs_decision": [
-  "E02-07",
-  "E03-05"
+  "E02-07"
  ],
  "human_required": [
   "E01-01",

@@ -6,7 +6,7 @@
   "epics": 44,
   "issues": 227,
   "edges": 438,
-  "acceptance_tests": 783,
+  "acceptance_tests": 784,
   "labels": 46,
   "adrs": 53,
   "risks": 26,
@@ -52,8 +52,7 @@
     "E12-01"
   ],
   "initial_needs_decision": [
-    "E02-07",
-    "E03-05"
+    "E02-07"
   ],
   "parallel_wave_count": 37,
   "max_wave_width": 15,
