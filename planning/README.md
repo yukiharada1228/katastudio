@@ -51,7 +51,7 @@ python3 planning/tools/github_sync.py --verify    # 再取得して計画と照�
 - `status:blocked`: 未完了のblocked-by依存がある。
 - `status:deferred`: 対象外。ローカル実行を本線とする決定（ADR-050）により、ホスト提供専用の作業として保留した（GitHubでは not planned として閉じる。削除しない）。対象外のIssueは依存の解消済みとして扱い、それに依存していたIssueは手前の対象外でないIssueへ依存を張り替える（`planning/validate-plan.py` が検査する）。読み替えて継続するIssueは `local_adaptation` を持ち、着手時に本文を改訂する。一覧は `docs/planning/fallback-analysis.md`。
 
-依存の正本はGitHubネイティブのIssue依存関係と `dependencies.json`。Issueを閉じたら、依存が解消されたIssueのstatusラベルを更新する（自動化はE44-01で実装予定。それまでは `planning/src/status.json` に追記して再生成・再同期する）。
+依存の正本はGitHubネイティブのIssue依存関係と `dependencies.json`。Issueを閉じたら、依存が解消されたIssueのstatusラベルを更新する。Issueのclose・reopen時に `.github/workflows/plan.yml` が `planning/tools/sync_status.py` を実行し、GitHub上の状態から後続Issueの `status:*` ラベルを再計算して更新する（E44-01）。計画JSONへの反映は、`planning/src/status.json` に追記して再生成・再同期する。週1回、GitHubと計画JSONの乖離を `github_sync.py --verify` で検査する（乖離があると失敗する）。
 
 ## 自律実装フロー（今回は実行しない）
 

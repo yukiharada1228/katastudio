@@ -529,7 +529,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E44-01 (#62) | R0 | P0 | feature | low | para | ready | 計画validatorのCI組込みとstatusラベル自動同期 | E03-01 |
+| E44-01 (#62) | R0 | P0 | feature | low | para | done | 計画validatorのCI組込みとstatusラベル自動同期 | E03-01 |
 | E44-03 (#106) | R0 | P0 | documentation | critical | para+human | blocked | R0終了判定（技術成立性のGo／条件付きGo／No-Go） | E01-05, E01-09, E12-02, E37-01, E01-08, E44-01, E05-S01, E08-04, E40-05, E26-04, E26-05, E29-07, E10-04, E39-06, E44-07 |
 | E44-04 (#223) | R1 | P0 | documentation | high | para+human | blocked | R1終了判定（個人開発基盤） | E38-06, E37-06, E26-07, E11-03, E42-03, E06-03, E06-02, E06-05, E34-00 |
 | E44-05 (#253) | R2 | P0 | documentation | high | para+human | blocked | R2終了判定（ローカルアルファ） | E18-05, E29-06, E08-02, E21-03, E21-02, E41-02, E44-04, E38-05, E23-04, E37-05, E42-01 |
