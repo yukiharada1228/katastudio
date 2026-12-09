@@ -1,0 +1,26 @@
+$ node bin/detect.mjs .work/drizzle/migrations
+safe            20261209145027_init
+dangerous       20261209145028_not_null
+  [info] FOREIGN_KEYS_OFF_NOOP
+  [dangerous] DROP_FK_PARENT nodes <- __new_nodes (CASCADE)
+  [info] FOREIGN_KEYS_OFF_NOOP
+  [info] FOREIGN_KEYS_OFF_NOOP
+  [dangerous] DROP_FK_PARENT orgs <- members (CASCADE)
+  [info] FOREIGN_KEYS_OFF_NOOP
+  [dangerous] DROP_FK_PARENT users_a <- posts_a (NO ACTION)
+  [info] FOREIGN_KEYS_OFF_NOOP
+  [dangerous] DROP_FK_PARENT users_c <- posts_c (CASCADE)
+  [info] FOREIGN_KEYS_OFF_NOOP
+  [dangerous] DROP_FK_PARENT users_n <- posts_n (SET NULL)
+  [info] FOREIGN_KEYS_OFF_NOOP
+  [dangerous] DROP_FK_PARENT users_r <- posts_r (RESTRICT)
+[exit 1]
+
+$ node bin/detect.mjs ../e26-03/results/v1rc/migrations-step1-4
+safe            20261209075056_init
+safe            20261209075101_add_created_at
+safe            20261209075101_rename_name
+dangerous       20261209075106_not_null_display_name
+  [info] FOREIGN_KEYS_OFF_NOOP
+  [dangerous] DROP_FK_PARENT users <- posts (CASCADE)
+[exit 1]
