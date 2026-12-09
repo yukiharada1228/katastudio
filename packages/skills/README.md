@@ -7,3 +7,9 @@ KataStudioの生成アプリに同梱するAgent Skills。
 - このパッケージのうちKataStudioが作成した部分（manifest、README、今後追加するStudio固有Skill）は `LICENSE`（MIT）。
 
 `upstream/` は手で編集しない。更新は `node scripts/skills/sync-upstream.ts`（固定commitを変える場合は `scripts/skills/upstream.json` を更新し、E01-08の検査を再実行してから）。`npm run check:skills` が、配置物とmanifestの一致を検査する。
+
+## 検査器 `bin/verify.mjs`（MIT）
+
+`node bin/verify.mjs [--dir <dir>] [--expect-commit <sha>] [--json]` は、ビルド不要・依存なし（Node組込みモジュールのみ）で配布集合を検査する。生成アプリのCIでも使える（組込みの判断はE34-00）。検査項目: manifestの欠落・破損、Skill ID集合の一致（欠落・余剰・重複）、各ファイルのsha256とサイズ、manifestにない余剰ファイル、`LICENSE`・`NOTICE.md` の存在、SKILL.mdのfront matter（[Agent Skills仕様](https://agentskills.io/specification)の `name`・`description` 制約、2026-12-09取得）、SKILL.mdからの相対リンク先の存在、`references/*.md` の出典URL、symlink・特殊ファイル・実行属性・path traversal、秘密らしき文字列（一致した文字列は出力しない）。終了コードは0（成功）、1（検査失敗）、2（引数誤り）。
+
+固定commitの上流と同一であること（git tree ID）の照合は、上流のpinを持つStudio側の `scripts/skills/sync-upstream.ts --check` が行う。`bin/verify.mjs` はmanifestを基準に照合するため、manifestと配置物を同時に整合的に改変された場合は検出できない。
