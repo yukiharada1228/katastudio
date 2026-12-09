@@ -2148,7 +2148,8 @@
    "QA-01-AT"
   ],
   "local_adaptation": "ローカル実行版（Studioはnpmパッケージとして配布し利用者のPCで起動）を前提に構成する",
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#282",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -2166,14 +2167,13 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:infrastructure",
    "execution:exclusive",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -2323,7 +2323,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:documentation",
@@ -2331,7 +2331,7 @@
    "area:planning",
    "execution:parallelizable",
    "risk:low",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -2669,7 +2669,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -2677,7 +2677,7 @@
    "area:security",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -3888,7 +3888,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -3896,7 +3896,7 @@
    "area:infrastructure",
    "execution:parallelizable",
    "risk:low",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -13124,7 +13124,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -13132,7 +13132,7 @@
    "area:registry",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },

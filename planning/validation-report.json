@@ -43,8 +43,11 @@
   "post_gate_p0_issues": [],
   "initial_ready": [
     "E01-05",
-    "E03-01",
     "E40-08",
+    "E03-02",
+    "E03-04",
+    "E32-12",
+    "E44-01",
     "E12-01"
   ],
   "initial_needs_decision": [

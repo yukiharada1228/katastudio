@@ -38,10 +38,10 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E03-01 (#50) | R0 | P0 | feature | medium | excl | ready | モノレポ初期化・CI・fixture基盤 | — |
-| E03-02 (#59) | R0 | P0 | documentation | low | para | blocked | 自律実装ワークフロー規約・ADR運用・Issue/PRテンプレート | E03-01 |
+| E03-01 (#50) | R0 | P0 | feature | medium | excl | done | モノレポ初期化・CI・fixture基盤 | — |
+| E03-02 (#59) | R0 | P0 | documentation | low | para | ready | 自律実装ワークフロー規約・ADR運用・Issue/PRテンプレート | E03-01 |
 | E03-03 (#117) | R1 | P0 | feature | high | excl+human | deferred | 隔離テスト用Cloudflare環境・secret管理・費用アラートの整備 | E44-03 |
-| E03-04 (#60) | R1 | P0 | feature | medium | para | blocked | 依存供給網の衛生（lockfile検査・install script方針・脆弱性スキャン・SBOM） | E03-01 |
+| E03-04 (#60) | R1 | P0 | feature | medium | para | ready | 依存供給網の衛生（lockfile検査・install script方針・脆弱性スキャン・SBOM） | E03-01 |
 | E03-05 (#51) | R0 | P0 | documentation | high | para+human | done | 先行する人間の準備（Cloudflare契約・検証予算上限・Google Cloud・運営者Claudeアカウントの利用条件） | — |
 
 ## E04 (#4) 管理ドメイン・Workspace調停・control-api骨格
@@ -364,7 +364,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E32-12 (#61) | R1 | P0 | spike | high | para | blocked | module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合） | E03-01 |
+| E32-12 (#61) | R1 | P0 | spike | high | para | ready | module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合） | E03-01 |
 | E32-01 (#101) | R1 | P0 | adr | medium | para+human | blocked | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
 | E32-05 (#107) | R1 | P0 | feature | medium | excl | blocked | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
 | E32-06 (#129) | R1 | P0 | feature | medium | para | blocked | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
@@ -529,7 +529,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E44-01 (#62) | R0 | P0 | feature | low | para | blocked | 計画validatorのCI組込みとstatusラベル自動同期 | E03-01 |
+| E44-01 (#62) | R0 | P0 | feature | low | para | ready | 計画validatorのCI組込みとstatusラベル自動同期 | E03-01 |
 | E44-03 (#106) | R0 | P0 | documentation | critical | para+human | blocked | R0終了判定（技術成立性のGo／条件付きGo／No-Go） | E01-05, E01-09, E12-02, E37-01, E01-08, E44-01, E05-S01, E08-04, E40-05, E26-04, E26-05, E29-07, E10-04, E39-06, E44-07 |
 | E44-04 (#223) | R1 | P0 | documentation | high | para+human | blocked | R1終了判定（個人開発基盤） | E38-06, E37-06, E26-07, E11-03, E42-03, E06-03, E06-02, E06-05, E34-00 |
 | E44-05 (#253) | R2 | P0 | documentation | high | para+human | blocked | R2終了判定（ローカルアルファ） | E18-05, E29-06, E08-02, E21-03, E21-02, E41-02, E44-04, E38-05, E23-04, E37-05, E42-01 |
