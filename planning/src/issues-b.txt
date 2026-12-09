@@ -123,7 +123,7 @@ S 生成アプリの構成を、(a) レイヤー単位、(b) packages/modules/<d
 - 規則スキーマの実装（E10-03）、境界の実装（E10-02）
 > 小規模で不要な抽象化を強制しない。モジュラーモノリスを維持する
 NOTE VideoQの実構造は設計書§5案とも§29.9案とも一致しない（調査 docs/planning/research/01-videoq.md、08-architecture-analysis.md）。比較は2案でなく3案とする
-PRE 採択構成の人間による承認
+PRE 完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）
 F spikes/e10-01/（3案の比較fixture）
 F docs/adr/ADR-041.md
 A 3案の比較fixture | 各評価軸で計測・観察する | 評価表が根拠（ファイル数、import辺数、変更時の影響ファイル数等の実測）つきで記録されている
@@ -194,7 +194,7 @@ S ビジネスタブに表示するentity／value object／operation／error／�
 + Koyukiの評価（依存の固定方式、要求Node版、VideoQが未採用である事実、学習コスト）と採否
 - 解析器の実装（E15-01）
 NOTE `koyuki@1.1.0`（MIT）は実在する。effect と react-reconciler をexact pinし Node 26以上が前提。VideoQは採用していない（調査 docs/planning/research/08-architecture-analysis.md）
-PRE Domain宣言規約とKoyuki採否の人間による承認
+PRE 完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）
 F docs/adr/ADR-007.md
 A 宣言方式の比較 | 予約fixtureに各方式を適用する | 方式ごとの抽出可能な要素と誤検出例が記録されている
 A 比較結果 | 人間が決定する | ADR-007がacceptedとなり、規約とKoyuki採否・承認者・承認日が記録されている

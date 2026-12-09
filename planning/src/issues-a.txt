@@ -561,7 +561,7 @@ S E40-01・E40-02のSpike結果とE01-04の規約判断に基づき、Agent環�
 + 不成立時の判断: 外部提供No-Go、またはADR-050のローカル実行フォールバックへの切替（影響分析はE44-07）
 - 規約の回避・独自OAuth・資格情報仲介による解決
 > 残余リスクの受容は人間のみが行える。受容しない場合は後続のE06-03・E07-01・E07-02をblockedのまま維持する
-PRE 残余リスクの受容可否とegress方針に関する人間の決定
+PRE 完了時に、決定内容と根拠を所有者へ報告する（技術方針の判断は所有者が委任、2026-12-09。docs/planning/delegation.md）。主要な残余リスク（T-15、T-17）は2026-12-09に受容済み（docs/security/threat-model.md §5）
 F docs/adr/ADR-033.md
 F docs/adr/ADR-034.md
 F docs/security/trust-boundaries.md
