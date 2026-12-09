@@ -6,7 +6,7 @@
 
 | ADR | タイトル | 状態 | 決定を担当するIssue | 関連要求 |
 |---|---|---|---|---|
-| [ADR-001](ADR-001.md) | Claude Codeホスティング条件と本人認証 | proposed | E01-04, E01-01 | AG-02, LEG-01 |
+| [ADR-001](ADR-001.md) | Claude Codeホスティング条件と本人認証 | accepted | E01-04, E01-01 | AG-02, LEG-01 |
 | [ADR-002](ADR-002.md) | Sandbox SDK現行版・実行基盤の構成 | proposed | E02-05 | SB-01, SB-02 |
 | [ADR-003](ADR-003.md) | PTY・IDE・Previewの中継と認証方式 | proposed | E40-03, E19-02 | SB-05, ED-01, PR-01 |
 | [ADR-004](ADR-004.md) | ソース永続化と秘密除外 | proposed | E08-04, E08-01 | SB-04, QA-02 |
@@ -55,7 +55,7 @@
 | [ADR-047](ADR-047.md) | Python時間境界 | proposed | E11-03 | PY-01 |
 | [ADR-048](ADR-048.md) | 依存更新 | proposed | E03-04, E38-07 | FE-05 |
 | [ADR-049](ADR-049.md) | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）とVideoQ由来コードの許諾 | accepted | E01-03 | LEG-01, ST-01 |
-| [ADR-050](ADR-050.md) | ローカル実行フォールバック | proposed | E01-04, E40-06, E44-07 | AG-02, SEC-01 |
+| [ADR-050](ADR-050.md) | ローカル実行フォールバック | accepted | E01-04, E40-06, E44-07 | AG-02, SEC-01 |
 | [ADR-051](ADR-051.md) | 配布識別子の衝突対応 | proposed | E01-05 | LEG-01 |
 | [ADR-052](ADR-052.md) | Analyzerの型エンジン | proposed | E13-03 | AN-01 |
 | [ADR-053](ADR-053.md) | KataStudio由来パッケージの配布方式 | proposed | E32-13 | MOD-01, ST-05 |

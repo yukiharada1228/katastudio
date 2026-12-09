@@ -2,7 +2,7 @@
  {
   "id": "ADR-001",
   "title": "Claude Codeホスティング条件と本人認証",
-  "status": "proposed",
+  "status": "accepted",
   "context": "未改変の公式Claude Codeを第三者ホストのSandboxで動かし、利用者本人が自分の契約で認証する提供形態の可否。公式資料には hosted sandboxes の条件と、資格情報の collect／store／intermediate 禁止が併記されている。",
   "options": [
    "A: 公式条件の範囲で提供（Anthropicへの照会でグレー項目を解消）",
@@ -34,10 +34,11 @@
    "ADR-034",
    "ADR-050"
   ],
-  "human_approval": "提供可否の最終判断は人間（必要に応じ法務）",
+  "human_approval": "承認者: 所有者（2026-12-09）。発言の記録: 「ブラウザ上でclaude codeを埋め込むのがダメってこと？」への回答の後、「公式文書に依拠して進めて」",
   "research_findings": [
    "18歳以上が条件。認証方式を remove／disable／restrict しないことが条件に含まれる"
   ],
+  "decision": "2026-12-09、所有者の決定（「公式文書に依拠して進めて」）。Anthropicへの照会は窓口が個人の規約照会に合わないため送付しない。公式文書（legal-and-compliance）の明記「プラットフォームがホストする場合も、利用者本人が未改変のClaude Codeに自分のサブスクリプションでサインインすることは妨げない」に依拠し、Aの提供形態で進める。条件: Commercial Termsへの同意（第三者への提供前に所有者が行う）、未改変、認証方式を制限しない（全認証方式の必要通信を許可する）、利用料を肩代わり・再販・仲介しない、資格情報を収集・保存・仲介しない（端末内容を解析・記録しない、資格情報を読まない・バックアップしない・停止後に残さない）、Anthropic宛ての通信のTLSを終端しない。残余リスク（ログインコードが端末中継を通ること、資格情報がホストのディスクに一時的に保存されること）は所有者が受容した。Anthropicから異なる指摘があれば提供を止め、ADR-050へ切り替える",
   "decision_issue": "E01-04",
   "referenced_by_issues": [
    "E01-04",
@@ -1998,7 +1999,7 @@
  {
   "id": "ADR-050",
   "title": "ローカル実行フォールバック",
-  "status": "proposed",
+  "status": "accepted",
   "context": "Claude Codeのホスト提供が成立しない場合の代替。",
   "options": [
    "A: 利用者のローカル環境でClaude Codeを動かし、StudioはCLI・可視化を提供",
@@ -2026,6 +2027,7 @@
   "related_adrs": [],
   "human_approval": "",
   "research_findings": [],
+  "decision": "2026-12-09: 現時点では採用しない。ADR-001で依拠した公式文書の解釈についてAnthropicから異なる指摘があった場合、または資格情報境界・egressが成立しない場合（E40-06）の切替先として保持する（影響分析はE44-07）",
   "decision_issue": "E01-04",
   "referenced_by_issues": [
    "E01-04",

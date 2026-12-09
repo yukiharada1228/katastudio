@@ -3,7 +3,8 @@
 - Issue: E01-04（#53）
 - 照会先: Anthropic sales（Claude Codeの legal and compliance ページが案内する窓口）
   https://www.anthropic.com/contact-sales
-- 状態: **送付前**（下書き。送付は所有者が行う）
+- 状態: **送付しない**（2026-12-09、所有者の決定。窓口が個人からの規約照会に合わないため。公式文書に依拠して進める〔ADR-001〕）
+- 下の照会文は、将来Anthropicに確認する機会があれば使えるよう残す
 - 根拠: 台帳 `docs/legal/claude-terms-ledger.md` の「グレー・未確認」の項目、No-Go条件 `docs/legal/no-go-conditions.md`
 
 ## 送付の手順（所有者）
@@ -52,4 +53,5 @@
 
 | 日付 | 内容 |
 |---|---|
-| 2026-12-09 | 下書きを作成（Claude）。送付は所有者が行う |
+| 2026-12-09 | 下書きを作成（Claude） |
+| 2026-12-09 | 窓口（https://www.anthropic.com/contact-sales）が claude.com の営業ページ（Enterpriseの購入・大規模導入の相談）に転送されることを確認。所有者が照会を送らず、公式文書に依拠して進めると決定（ADR-001）。残余リスクは所有者が受容 |
