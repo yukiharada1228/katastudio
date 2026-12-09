@@ -3524,7 +3524,9 @@
   "design_refs": [
    "§4, §8, §29.1, §29.2"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: ローカル版の残余リスクとして、PC上のコードがClaudeの資格情報を読み得ること（T-15）と、プロンプトインジェクション（T-17）を、開示と推奨設定を条件に受容する。ADR-033・034の改訂でこの決定を記録する"
+  ],
   "title": "ローカル版の信頼境界の決定と残余リスク受容（ADR-033／ADR-034の改訂）",
   "summary": "E40-01・E40-02のSpike結果とE01-04の規約判断に基づき、Agent環境とExecution環境の構成（単一コンテナ＋公式サンドボックス／別コンテナ／不成立）、egress方針、code-serverとPTYの配置、残余リスクの受容可否を人間が決定する。",
   "adr_related": [
@@ -21694,7 +21696,8 @@
   ],
   "research_notes": [
    "2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する",
-   "2026-12-09（脅威モデル T-26）: Studio用のポート範囲を予約し、Studioが起動するdevサーバ・Previewにはその範囲を割り当てない（ポート台帳で強制する）"
+   "2026-12-09（脅威モデル T-26）: Studio用のポート範囲を予約し、Studioが起動するdevサーバ・Previewにはその範囲を割り当てない（ポート台帳で強制する）",
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: ネイティブのWindowsではStudioを起動せず、WSL2の利用を案内する"
   ],
   "title": "ローカルのプロセス管理（devサーバ・ポート台帳・readiness・端末セッション）",
   "summary": "Sandbox内でdevサーバ（Vite／Hono／任意のFastAPI）、code-server、端末セッションを起動・監視するsupervisorを実装し、サービス種別ごとのポート台帳とreadinessを管理側へ返す。",
@@ -21870,7 +21873,8 @@
   ],
   "research_notes": [
    "公式条件は組み込み認証方式を remove／disable／restrict しないこと。認証方式を限定する設定は使用しない",
-   "2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める"
+   "2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める",
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 対応OSはmacOS・Linux・WSL2。推奨設定でサンドボックスを有効にし、`sandbox.failIfUnavailable` を有効にする（サンドボックスが使えない環境では、サンドボックスなしで実行せず止める）"
   ],
   "title": "Claude Codeのプロジェクト設定ベースライン（認証方式を制限しない）",
   "summary": "ADR-033で決定した保護構成（公式Bashサンドボックス、資格情報のread拒否、権限スキップ無効、managed Hooksのみ許可等）をmanaged settingsとしてイメージに配置し、Claudeの設定・資格情報ディレクトリを揮発領域に置いてsnapshot・バックアップ対象から除外する。",
@@ -23882,7 +23886,9 @@
   "design_refs": [
    "§3, §3.1"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: Studioが開けるのは、Studioで作成したプロジェクトだけとする。作成したプロジェクトの一覧はStudioの管理DB（プロジェクトのフォルダの外）に記録し、プロジェクト内のファイルで判定しない（偽装を防ぐ）。他人のプロジェクトを開く・取り込む機能は持たない（将来の拡張）"
+  ],
   "title": "Studio SPAシェル・ルーティング・ホーム（ローカルのプロジェクト一覧・空状態・新規作成）",
   "summary": "apps/studio-web のSPAシェル（ルーティング、tRPC／TanStack Query、エラー境界）とホーム画面（未認証時のログイン入口、認証後の本人のプロジェクト一覧、空状態と作成CTA、名前と任意のアイデアによる新規作成）を実装する。",
   "adr_related": [],
@@ -26185,7 +26191,8 @@
    "§3.2"
   ],
   "research_notes": [
-   "2026-12-09（脅威モデル T-21、T-10）: 依存のinstall時のinstall scriptの扱い（`--ignore-scripts` の既定と例外）を定める。他人から受け取ったプロジェクトを初めて開く場合に、そのコード（devサーバ・検査・テスト・Claude Codeのプロジェクト設定）を実行する前の確認を設ける"
+   "2026-12-09（脅威モデル T-21、T-10）: 依存のinstall時のinstall scriptの扱い（`--ignore-scripts` の既定と例外）を定める。他人から受け取ったプロジェクトを初めて開く場合に、そのコード（devサーバ・検査・テスト・Claude Codeのプロジェクト設定）を実行する前の確認を設ける",
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 初期化したプロジェクトをStudioの管理DBへ登録する。登録の無いフォルダに対しては、devサーバ・検査・テストを起動しない"
   ],
   "title": "ローカルの初期化状態機械と冪等な準備",
   "summary": "project.createからreadyまでの準備段階（allocated→template_ready→dependencies_ready→db_ready→skills_ready→git_ready→services_ready→ready）を記録する初期化状態機械を実装し、再送で別projectを作らず、失敗時は安全な段階から再試行する。",
@@ -32189,7 +32196,9 @@
   "design_refs": [
    "§29.12"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 導入手順と初回画面で次を開示する: 同じPCで動くプログラムはClaudeの資格情報ファイルを読み得ること（Studioは読まない）、プロンプトインジェクションの危険とClaude Codeの承認の仕組み、サンドボックスの推奨、Studioで作成したプロジェクトだけを開けること、プロジェクトを信頼済みの親フォルダの下に置かないこと、対応OS"
+  ],
   "title": "初心者向け導入・権限・復旧の案内UI（Claude Codeの公式導入・ログイン手順ガイド）",
   "summary": "初回体験の各所に、Google／Claudeの認証の違い、Claude利用契約と年齢条件、Studio料金との違い、権限要求の内容、拒否・再試行・復旧の案内を配置する。埋め込みのClaude Code（TUI）は改変せず、周囲の補助UIと固定文言で案内する。",
   "adr_related": [],
