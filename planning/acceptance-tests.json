@@ -4498,6 +4498,14 @@
   "issue_id": "E06-02"
  },
  {
+  "id": "E06-02-AT05",
+  "given": "正規のdevサーバが停止した後に、別のプロセスが同じポートでlistenする状況",
+  "when": "Previewを再表示する",
+  "then": "表示せず、停止とポートの持ち主が変わったことを利用者に示す",
+  "status": "not_run",
+  "issue_id": "E06-02"
+ },
+ {
   "id": "E06-03-AT01",
   "given": "起動したSandbox",
   "when": "Claude Codeの有効設定を照会する",
@@ -5150,6 +5158,22 @@
   "given": "Studioのセッションが有効な状態",
   "when": "ブラウザから127.0.0.1の別ポート（devサーバ）へリクエストする",
   "then": "Studioの資格情報（Cookie・ヘッダ）が送られていない",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
+  "id": "E19-01-AT10",
+  "given": "起動ポートと同じ `127.0.0.1:<port>` と以前の起動の名前に、別のプロセスがService Workerを残した状態",
+  "when": "Studioを起動して起動URLを開く",
+  "then": "Studioのページが表示され、SWは起動トークンを受け取らない（E40-03 S-03）",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
+  "id": "E19-01-AT11",
+  "given": "127.0.0.1と::1のどちらか一方のポートを他のプロセスが先に取った状態",
+  "when": "Studioを起動する",
+  "then": "起動URLを開かずにエラーで終了する",
   "status": "not_run",
   "issue_id": "E19-01"
  },

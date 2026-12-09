@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | [ADR-001](ADR-001.md) | Claude Codeホスティング条件と本人認証 | accepted | E01-04, E01-01 | AG-02, LEG-01 |
 | [ADR-002](ADR-002.md) | Sandbox SDK現行版・実行基盤の構成 | deferred | E02-05 | SB-01, SB-02 |
-| [ADR-003](ADR-003.md) | PTY・IDE・Previewの中継と認証方式 | proposed | E40-03, E19-02 | SB-05, ED-01, PR-01 |
+| [ADR-003](ADR-003.md) | PTY・IDE・Previewの中継と認証方式 | accepted | E40-03, E19-02 | SB-05, ED-01, PR-01 |
 | [ADR-004](ADR-004.md) | ソース永続化と秘密除外 | deferred | E08-04, E08-01 | SB-04, QA-02 |
 | [ADR-005](ADR-005.md) | VideoQ抽出範囲とD1経路 | proposed | E09-03, E09-01 | ST-01, ST-02 |
 | [ADR-006](ADR-006.md) | レイヤー分類・type-only依存ルール | proposed | E10-03 | ST-03, ARC-02 |
@@ -21,7 +21,7 @@
 | [ADR-013](ADR-013.md) | デプロイと資格情報 | proposed | E25-01 | DP-01, DB-05 |
 | [ADR-014](ADR-014.md) | グラフrevisionとID | proposed | E13-01 | AN-01 |
 | [ADR-015](ADR-015.md) | 権限スキップ採否 | proposed | E06-03 | SEC-01 |
-| [ADR-016](ADR-016.md) | Drizzle／Wranglerの固定版・生成物配置・適用履歴 | proposed | E26-03 | DB-01, DB-02, DB-06 |
+| [ADR-016](ADR-016.md) | Drizzle／Wranglerの固定版・生成物配置・適用履歴 | accepted | E26-03 | DB-01, DB-02, DB-06 |
 | [ADR-017](ADR-017.md) | DBバックアップ・復元・本番expand／contract | proposed | E26-05, E27-02 | DB-03, DB-04 |
 | [ADR-018](ADR-018.md) | 全Skill同期・ライセンス・発見制限と更新方式 | proposed | E01-08, E12-02, E12-01 | AG-03, AG-04, INIT-03 |
 | [ADR-019](ADR-019.md) | Drizzle必須・生SQL例外・永続化依存境界・静的検査の限界 | proposed | E29-07 | DB-08, DB-09, DB-10, DB-13 |
@@ -41,7 +41,7 @@
 | [ADR-033](ADR-033.md) | Agent／Execution資格情報境界 | proposed | E40-06, E40-01, E40-09, E40-11 | SEC-01 |
 | [ADR-034](ADR-034.md) | 正規認証とegress | proposed | E40-06, E40-02, E40-10 | SEC-02, AG-02 |
 | [ADR-035](ADR-035.md) | 独立検証証跡 | deferred | E40-05, E40-04 | SEC-03 |
-| [ADR-036](ADR-036.md) | originと接続権限 | proposed | E40-03, E05-G05 | SEC-04 |
+| [ADR-036](ADR-036.md) | originと接続権限 | accepted | E40-03, E05-G05 | SEC-04 |
 | [ADR-037](ADR-037.md) | module保存manifest | proposed | E32-01, E41-01 | PER-01 |
 | [ADR-038](ADR-038.md) | リリース段階 | proposed | E44-03, E44-02 | REL-01 |
 | [ADR-039](ADR-039.md) | 計画schema | proposed | E44-01 | PLAN-01 |
@@ -57,5 +57,5 @@
 | [ADR-049](ADR-049.md) | ライセンス構成（Studio本体=PolyForm Noncommercial／生成アプリと依存ツール=MIT）とVideoQ由来コードの許諾 | accepted | E01-03 | LEG-01, ST-01 |
 | [ADR-050](ADR-050.md) | ローカル実行を本線とする提供形態 | accepted | E44-07, E01-04, E40-06 | AG-02, SEC-01 |
 | [ADR-051](ADR-051.md) | 配布識別子の衝突対応 | proposed | E01-05 | LEG-01 |
-| [ADR-052](ADR-052.md) | Analyzerの型エンジン | proposed | E13-03 | AN-01 |
+| [ADR-052](ADR-052.md) | Analyzerの型エンジン | accepted | E13-03 | AN-01 |
 | [ADR-053](ADR-053.md) | KataStudio由来パッケージの配布方式 | proposed | E32-13 | MOD-01, ST-05 |

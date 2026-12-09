@@ -65,5 +65,20 @@
  "E01-05": {
   "status": "done",
   "pr": "#292"
+ },
+ "E26-03": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#294"
+ },
+ "E13-03": {
+  "status": "done",
+  "outcome": "go",
+  "pr": "#295"
+ },
+ "E40-03": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#296"
  }
 }

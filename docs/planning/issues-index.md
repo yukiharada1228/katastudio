@@ -154,8 +154,8 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E13-03 (#67) | R0 | P0 | spike | high | para | ready | 解析の型エンジン選定Spike（TypeScript API・oxc・決定性）（ADR-052） | E03-02 |
-| E13-01 (#79) | R1 | P0 | feature | medium | para | blocked | グラフ契約（GraphEnvelope・evidence・resolutionStatus・ID規則・Zod schema） | E13-03 |
+| E13-03 (#67) | R0 | P0 | spike | high | para | done | 解析の型エンジン選定Spike（TypeScript API・oxc・決定性）（ADR-052） | E03-02 |
+| E13-01 (#79) | R1 | P0 | feature | medium | para | ready | グラフ契約（GraphEnvelope・evidence・resolutionStatus・ID規則・Zod schema） | E13-03 |
 | E13-02 (#90) | R1 | P0 | feature | medium | para | blocked | 決定性ハーネス（revision hash・golden fixture・差分試験） | E13-01 |
 
 ## E14 (#14) Data analyzer
@@ -290,9 +290,9 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E26-03 (#68) | R0 | P0 | spike | high | para+human | ready | Drizzle版選定とWrangler D1 migration適合 Spike（ADR-016） | E03-02 |
-| E26-04 (#80) | R0 | P0 | spike | critical | para+human | blocked | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
-| E26-05 (#81) | R0 | P0 | spike | high | para | blocked | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
+| E26-03 (#68) | R0 | P0 | spike | high | para+human | done | Drizzle版選定とWrangler D1 migration適合 Spike（ADR-016） | E03-02 |
+| E26-04 (#80) | R0 | P0 | spike | critical | para+human | ready | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
+| E26-05 (#81) | R0 | P0 | spike | high | para | ready | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
 | E26-01 (#98) | R1 | P0 | feature | medium | para | blocked | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
 | E26-02 (#110) | R1 | P0 | feature | medium | para | blocked | 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local） | E09-05 |
 | E26-06 (#121) | R1 | P0 | feature | medium | para | blocked | migration manifest（ID・順序・SQL hash・ツール版）と適用済み改変の検出 | E26-02 |
@@ -480,7 +480,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E40-01 (#74) | R0 | P0 | spike | critical | para+human | ready | ローカル実行時のClaude Code安全設定（公式sandbox・permissions）とStudioプロセスの権限 Spike | E01-01, E03-05, E03-02, E02-01 |
 | E40-02 (#75) | R0 | P0 | spike | critical | para+human | deferred | 公式認証方式の必要通信の観測とegress構成の負例 Spike | E02-01 |
-| E40-03 (#82) | R0 | P0 | spike | critical | para+human | ready | localhostでのorigin・Cookie分離とポート横取り Spike | E01-01, E02-06, E03-05, E03-02, E02-02, E02-03 |
+| E40-03 (#82) | R0 | P0 | spike | critical | para+human | done | localhostでのorigin・Cookie分離とポート横取り Spike | E01-01, E02-06, E03-05, E03-02, E02-02, E02-03 |
 | E40-05 (#76) | R0 | P0 | spike | high | para+human | deferred | 独立Verification Sandboxの成立性 Spike | E02-01 |
 | E40-06 (#92) | R0 | P0 | adr | critical | para+human | blocked | ローカル版の信頼境界の決定と残余リスク受容（ADR-033／ADR-034の改訂） | E01-07, E40-08, E01-04, E40-01, E40-03, E02-05, E40-09, E40-11, E40-10 |
 | E40-08 (#52) | R0 | P0 | documentation | high | para | done | 脅威モデル（STRIDE）と信頼境界図の作成（ローカル実行版） | — |
