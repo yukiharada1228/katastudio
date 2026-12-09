@@ -2,14 +2,14 @@
  "mode": "apply",
  "repository": "yukiharada1228/katastudio",
  "url": "https://github.com/yukiharada1228/katastudio",
- "at": "2026-12-08T23:48:18Z",
+ "at": "2026-12-08T23:58:33Z",
  "planned": {
   "labels": 46,
   "milestones": 6,
   "epics": 44,
   "issues": 226,
   "sub_issue_links": 226,
-  "dependency_links": 436
+  "dependency_links": 437
  },
  "pending_actions": {
   "labels_create": 0,
@@ -18,14 +18,14 @@
   "milestones_update": 0,
   "epics_create": 0,
   "issues_create": 0,
-  "issues_update": 10,
+  "issues_update": 5,
   "sub_issue_links_add": 0,
-  "dependency_links_add": 0,
+  "dependency_links_add": 1,
   "unmanaged_issues_untouched": 0
  },
  "stats": {
-  "api_calls": 275,
-  "mutations": 10,
+  "api_calls": 271,
+  "mutations": 6,
   "rate_limit_waits": 0
  },
  "actions": {
@@ -37,15 +37,8 @@
   "issues_create": [],
   "issues_update": [
    {
-    "id": "E20",
-    "number": 20,
-    "fields": [
-     "body"
-    ]
-   },
-   {
-    "id": "E01-02",
-    "number": 46,
+    "id": "E01-03",
+    "number": 57,
     "fields": [
      "body",
      "labels",
@@ -53,65 +46,41 @@
     ]
    },
    {
-    "id": "E01-03",
-    "number": 57,
-    "fields": [
-     "labels"
-    ]
-   },
-   {
-    "id": "E01-08",
-    "number": 58,
-    "fields": [
-     "labels"
-    ]
-   },
-   {
-    "id": "E39-02",
-    "number": 130,
+    "id": "E12-01",
+    "number": 63,
     "fields": [
      "body"
     ]
    },
    {
-    "id": "E20-01",
-    "number": 142,
-    "fields": [
-     "title",
-     "body"
-    ]
-   },
-   {
-    "id": "E20-02",
-    "number": 183,
+    "id": "E12-03",
+    "number": 69,
     "fields": [
      "body"
     ]
    },
    {
-    "id": "E20-03",
-    "number": 184,
+    "id": "E32-05",
+    "number": 107,
     "fields": [
      "body"
     ]
    },
    {
-    "id": "E20-04",
-    "number": 185,
-    "fields": [
-     "body"
-    ]
-   },
-   {
-    "id": "E20-07",
-    "number": 198,
+    "id": "E12-05",
+    "number": 140,
     "fields": [
      "body"
     ]
    }
   ],
   "sub_issue_links_add": [],
-  "dependency_links_add": [],
+  "dependency_links_add": [
+   [
+    "E32-05",
+    "E12-05"
+   ]
+  ],
   "unmanaged_issues_untouched": []
  }
 }

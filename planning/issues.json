@@ -472,7 +472,7 @@
   ],
   "status": "done",
   "outcome_final": "go",
-  "delivered_by": "(E01-03 PR)",
+  "delivered_by": "#272",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
