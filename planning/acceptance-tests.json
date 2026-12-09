@@ -4490,6 +4490,14 @@
   "issue_id": "E06-02"
  },
  {
+  "id": "E06-02-AT04",
+  "given": "Studioが起動するdevサーバ・Preview",
+  "when": "ポートを割り当てる",
+  "then": "Studio用に予約した範囲のポートが割り当てられない",
+  "status": "not_run",
+  "issue_id": "E06-02"
+ },
+ {
   "id": "E06-03-AT01",
   "given": "起動したSandbox",
   "when": "Claude Codeの有効設定を照会する",
@@ -5134,6 +5142,14 @@
   "given": "他のoriginのページ",
   "when": "StudioをiframeでEmbeddingする",
   "then": "表示されない",
+  "status": "not_run",
+  "issue_id": "E19-01"
+ },
+ {
+  "id": "E19-01-AT09",
+  "given": "Studioのセッションが有効な状態",
+  "when": "ブラウザから127.0.0.1の別ポート（devサーバ）へリクエストする",
+  "then": "Studioの資格情報（Cookie・ヘッダ）が送られていない",
   "status": "not_run",
   "issue_id": "E19-01"
  },

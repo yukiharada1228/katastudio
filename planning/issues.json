@@ -21650,6 +21650,13 @@
     "when": "中継対象一覧を照会する",
     "then": "含まれない",
     "status": "not_run"
+   },
+   {
+    "id": "E06-02-AT04",
+    "given": "Studioが起動するdevサーバ・Preview",
+    "when": "ポートを割り当てる",
+    "then": "Studio用に予約した範囲のポートが割り当てられない",
+    "status": "not_run"
    }
   ],
   "scope": [
@@ -21686,7 +21693,8 @@
    "§7"
   ],
   "research_notes": [
-   "2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する"
+   "2026-12-09（脅威モデル T-32）: Studio終了・異常終了時に子プロセス（devサーバ等）を残さない。起動時に前回の残存プロセスを検出する",
+   "2026-12-09（脅威モデル T-26）: Studio用のポート範囲を予約し、Studioが起動するdevサーバ・Previewにはその範囲を割り当てない（ポート台帳で強制する）"
   ],
   "title": "ローカルのプロセス管理（devサーバ・ポート台帳・readiness・端末セッション）",
   "summary": "Sandbox内でdevサーバ（Vite／Hono／任意のFastAPI）、code-server、端末セッションを起動・監視するsupervisorを実装し、サービス種別ごとのポート台帳とreadinessを管理側へ返す。",
@@ -21695,7 +21703,8 @@
   "acceptance": [
    "サービスごとの状態（ready／starting／failed）が個別に返る",
    "当該サービスがfailedとなり他サービスの状態は維持される",
-   "含まれない"
+   "含まれない",
+   "Studio用に予約した範囲のポートが割り当てられない"
   ],
   "acceptance_requirement_ids": [
    "SB-02",
@@ -25033,16 +25042,24 @@
     "when": "StudioをiframeでEmbeddingする",
     "then": "表示されない",
     "status": "not_run"
+   },
+   {
+    "id": "E19-01-AT09",
+    "given": "Studioのセッションが有効な状態",
+    "when": "ブラウザから127.0.0.1の別ポート（devサーバ）へリクエストする",
+    "then": "Studioの資格情報（Cookie・ヘッダ）が送られていない",
+    "status": "not_run"
    }
   ],
   "scope": [
    "127.0.0.1のみにbindする（0.0.0.0・LAN側アドレスへのbindを拒否。ポートを指定した場合も同じ）",
-   "起動ごとの秘密トークン（十分な長さの乱数）。起動URLのトークンは一度だけ使え、Studio origin内のセッションに交換した後は無効にする（ブラウザ履歴・同期・プロセス引数からの再利用を防ぐ）。ログ・Referer・Preview側へ漏らさない",
+   "起動ごとの秘密トークン（十分な長さの乱数）。起動URLのトークンは一度だけ使え、Studio origin内のセッションに交換した後は無効にする（ブラウザ履歴・同期からの再利用を防ぐ）。ブラウザを開く際にトークンをコマンドの引数に含めない（利用者本人だけが読める一時ファイル〔0600〕を開き、そこからStudioへ移る等。同じPCの別ユーザーが `ps` で読めないようにする）。ログ・Referer・Preview側へ漏らさない",
    "Studioは常に `http://127.0.0.1:<port>` で開き、Hostヘッダは 127.0.0.1:<port> 以外を拒否する（DNS rebinding対策。`localhost` や `[::1]` を使わないことで、::1側でのポート横取りを避け、`localhost` で開くPreviewと必ず別originにする）",
    "StudioのページはiframeへのEmbeddingを拒否し（CSP frame-ancestors 'none'）、別のwindowからの操作を受けない（Cross-Origin-Opener-Policy）。postMessageを受け付けない",
    "Studioのoriginに残ったService Worker・保存データの影響を受けない（Previewと別originにする上記の方式に加え、起動時の確認）",
    "Origin検査（Studio以外のoriginからのAPI・WebSocketを拒否。CSRF対策）。状態を変える操作は独自ヘッダ必須の非単純リクエストとする",
-   "PreviewをStudioと別のホスト名またはポートで開き、Studioのトークン・Cookie・APIがPreviewのページから使えないこと（Cookieはポートで分離されない点を前提に設計する）",
+   "StudioはCookieを使わない。セッションはStudioのページのメモリまたはsessionStorageに置き、リクエストヘッダで送る（Cookieはポートで分離されず、127.0.0.1の別ポートで動く生成アプリのサーバへ送られるため）",
+   "PreviewをStudioと別のホスト名・ポートで開き、Studioのトークン・セッション・APIがPreviewのページから使えないこと",
    "全API・PTY・ファイル操作への一律適用（ミドルウェア）と、検査を迂回する経路が無いことの確認",
    "Studioは外部へ送信しない（テレメトリ・クラッシュ報告を持たない）"
   ],
@@ -25088,7 +25105,8 @@
    "取得・利用できない",
    "localhost以外への送信が発生していない（テレメトリ・クラッシュ報告が無い）",
    "拒否される",
-   "表示されない"
+   "表示されない",
+   "Studioの資格情報（Cookie・ヘッダ）が送られていない"
   ],
   "acceptance_requirement_ids": [
    "SEC-04",
