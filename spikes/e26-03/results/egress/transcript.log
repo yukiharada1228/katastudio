@@ -1,0 +1,187 @@
+$ wrangler --version
+4.167.0
+
+==================== S0-default ====================
+# env: (none) ; wrangler.jsonc send_metrics: none
+$ wrangler d1 migrations apply spike --local
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+ ⛅️ wrangler 4.167.0
+────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+# outbound requests seen by proxy-log:
+     1 CONNECT registry.npmjs.org:443
+     2 CONNECT sparrow.cloudflare.com:443
+     2 CONNECT workers.cloudflare.com:443
+# files written under HOME / XDG_CONFIG_HOME / TMPDIR (excluding miniflare and log files):
+  xdg/.wrangler/metrics.json
+# xdg/.wrangler/metrics.json (deviceId redacted):
+  {
+  	"permission": {
+  		"enabled": true,
+  		"date": "2026-12-09T08:01:09.545Z"
+  	},
+  	"deviceId": "<uuid>"
+  }
+
+==================== S1-send-metrics-false ====================
+# env: WRANGLER_SEND_METRICS=false ; wrangler.jsonc send_metrics: none
+$ wrangler d1 migrations apply spike --local
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+ ⛅️ wrangler 4.167.0
+────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+# outbound requests seen by proxy-log:
+     1 CONNECT registry.npmjs.org:443
+     2 CONNECT workers.cloudflare.com:443
+# files written under HOME / XDG_CONFIG_HOME / TMPDIR (excluding miniflare and log files):
+  xdg/.wrangler/metrics.json
+# xdg/.wrangler/metrics.json (deviceId redacted):
+  {
+  	"deviceId": "<uuid>"
+  }
+
+==================== S2-send-metrics-false+hide-banner ====================
+# env: WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true ; wrangler.jsonc send_metrics: none
+$ wrangler d1 migrations apply spike --local
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+# outbound requests seen by proxy-log:
+     2 CONNECT workers.cloudflare.com:443
+# files written under HOME / XDG_CONFIG_HOME / TMPDIR (excluding miniflare and log files):
+  xdg/.wrangler/metrics.json
+# xdg/.wrangler/metrics.json (deviceId redacted):
+  {
+  	"deviceId": "<uuid>"
+  }
+
+==================== S3-config-send_metrics-false+hide-banner ====================
+# env: WRANGLER_HIDE_BANNER=true ; wrangler.jsonc send_metrics: false
+$ wrangler d1 migrations apply spike --local
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+# outbound requests seen by proxy-log:
+     2 CONNECT workers.cloudflare.com:443
+# files written under HOME / XDG_CONFIG_HOME / TMPDIR (excluding miniflare and log files):
+  xdg/.wrangler/metrics.json
+# xdg/.wrangler/metrics.json (deviceId redacted):
+  {
+  	"deviceId": "<uuid>"
+  }
+
+==================== S4-config-send_metrics-false-only ====================
+# env: (none) ; wrangler.jsonc send_metrics: false
+$ wrangler d1 migrations apply spike --local
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+
+ ⛅️ wrangler 4.167.0
+────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+# outbound requests seen by proxy-log:
+     1 CONNECT registry.npmjs.org:443
+     2 CONNECT workers.cloudflare.com:443
+# files written under HOME / XDG_CONFIG_HOME / TMPDIR (excluding miniflare and log files):
+  xdg/.wrangler/metrics.json
+# xdg/.wrangler/metrics.json (deviceId redacted):
+  {
+  	"deviceId": "<uuid>"
+  }
+
+==================== S5-DO_NOT_TRACK+hide-banner ====================
+# env: DO_NOT_TRACK=1 WRANGLER_HIDE_BANNER=true ; wrangler.jsonc send_metrics: none
+$ wrangler d1 migrations apply spike --local
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+# outbound requests seen by proxy-log:
+     2 CONNECT workers.cloudflare.com:443
+# files written under HOME / XDG_CONFIG_HOME / TMPDIR (excluding miniflare and log files):
+  xdg/.wrangler/metrics.json
+# xdg/.wrangler/metrics.json (deviceId redacted):
+  {
+  	"deviceId": "<uuid>"
+  }
+
+==================== S6-all-off-env ====================
+# env: WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true CLOUDFLARE_CF_FETCH_ENABLED=false ; wrangler.jsonc send_metrics: none
+$ wrangler d1 migrations apply spike --local
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+# outbound requests seen by proxy-log:
+  (none)
+# files written under HOME / XDG_CONFIG_HOME / TMPDIR (excluding miniflare and log files):
+  xdg/.wrangler/metrics.json
+# xdg/.wrangler/metrics.json (deviceId redacted):
+  {
+  	"deviceId": "<uuid>"
+  }
+
+==================== S7-all-off-config+env ====================
+# env: WRANGLER_HIDE_BANNER=true CLOUDFLARE_CF_FETCH_ENABLED=false ; wrangler.jsonc send_metrics: false
+$ wrangler d1 migrations apply spike --local
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mProxy environment variables detected. We'll use your proxy for fetch requests.[0m
+
+
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+# outbound requests seen by proxy-log:
+  (none)
+# files written under HOME / XDG_CONFIG_HOME / TMPDIR (excluding miniflare and log files):
+  xdg/.wrangler/metrics.json
+# xdg/.wrangler/metrics.json (deviceId redacted):
+  {
+  	"deviceId": "<uuid>"
+  }

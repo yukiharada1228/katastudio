@@ -1,0 +1,13 @@
+#!/usr/bin/expect -f
+# drizzle-kit 0.31 asks interactively whether users.display_name is a new column or a rename of users.name.
+# This answers "rename" (second option: arrow down, then enter). Usage: expect rename-045.exp <drizzle-kit bin>
+set timeout 120
+spawn [lindex $argv 0] generate --name rename_name
+expect -re "rename column"
+sleep 0.5
+send "\033\[B"
+sleep 0.5
+send "\r"
+expect eof
+catch wait result
+exit [lindex $result 3]

@@ -1,0 +1,5 @@
+# Working state created by run.sh (the evidence copy lives in results/<variant>/)
+*/node_modules/
+*/.wrangler/
+*/src/
+*/migrations/

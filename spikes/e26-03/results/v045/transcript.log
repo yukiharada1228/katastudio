@@ -1,0 +1,902 @@
+
+==================== versions ====================
+$ node --version
+v26.13.1
+[exit 0]
+$ <spike>/v045/node_modules/.bin/drizzle-kit --version
+drizzle-kit: v0.31.11
+drizzle-orm: v0.45.4 
+
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler --version
+4.167.0
+[exit 0]
+
+==================== 1. step1: generate -> apply -> list ====================
+# schema := schema/step1.ts
+$ <spike>/v045/node_modules/.bin/drizzle-kit generate --name init
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/v045/drizzle.config.ts'
+2 tables
+posts 3 columns 0 indexes 1 fks
+users 3 columns 1 indexes 0 fks
+
+[✓] Your SQL migration file ➜ migrations/0000_init.sql 🚀
+[exit 0]
+$ find migrations -type f | sort
+migrations/0000_init.sql
+migrations/meta/0000_snapshot.json
+migrations/meta/_journal.json
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations apply spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌───────────────┐
+│ name          │
+├───────────────┤
+│ 0000_init.sql │
+└───────────────┘
+? About to apply 1 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 4 commands executed successfully.
+┌───────────────┬────────┐
+│ name          │ status │
+├───────────────┼────────┤
+│ 0000_init.sql │ ✅     │
+└───────────────┴────────┘
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations list spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+
+==================== 2. idempotency: apply again ====================
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations apply spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+
+==================== 3. d1_migrations columns and rows ====================
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command PRAGMA table_info(d1_migrations)
+[
+  {
+    "results": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 0,
+        "dflt_value": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "name",
+        "type": "TEXT",
+        "notnull": 0,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "applied_at",
+        "type": "TIMESTAMP",
+        "notnull": 1,
+        "dflt_value": "CURRENT_TIMESTAMP",
+        "pk": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT sql FROM sqlite_master WHERE name = 'd1_migrations'
+[
+  {
+    "results": [
+      {
+        "sql": "CREATE TABLE \"d1_migrations\"(\n\t\tid         INTEGER PRIMARY KEY AUTOINCREMENT,\n\t\tname       TEXT UNIQUE,\n\t\tapplied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL\n)"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT * FROM d1_migrations
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "name": "0000_init.sql",
+        "applied_at": "2026-12-09 07:50:30"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+[exit 0]
+
+==================== 4. step2 (add column) + step3 (rename column), applied together in one apply ====================
+# schema := schema/step2.ts
+$ <spike>/v045/node_modules/.bin/drizzle-kit generate --name add_created_at
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/v045/drizzle.config.ts'
+2 tables
+posts 3 columns 0 indexes 1 fks
+users 4 columns 1 indexes 0 fks
+
+[✓] Your SQL migration file ➜ migrations/0001_add_created_at.sql 🚀
+[exit 0]
+# schema := schema/step3.ts
+# drizzle-kit 0.31: first run without a TTY (as an agent/CI would run it)
+$ <spike>/v045/node_modules/.bin/drizzle-kit generate --name rename_name
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/v045/drizzle.config.ts'
+Error: Interactive prompts require a TTY terminal (process.stdin.isTTY or process.stdout.isTTY is false). This can happen when running in CI, piped input, or non-interactive shells.
+    at render10 (<spike>/v045/node_modules/drizzle-kit/bin.cjs:1450:31)
+    at promptColumnsConflicts (<spike>/v045/node_modules/drizzle-kit/bin.cjs:32711:65)
+    at columnsResolver (<spike>/v045/node_modules/drizzle-kit/bin.cjs:32146:28)
+    at applySqliteSnapshotsDiff (<spike>/v045/node_modules/drizzle-kit/bin.cjs:29852:53)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async prepareAndMigrateSqlite (<spike>/v045/node_modules/drizzle-kit/bin.cjs:32515:42)
+    at async Object.handler (<spike>/v045/node_modules/drizzle-kit/bin.cjs:92002:7)
+    at async run (<spike>/v045/node_modules/drizzle-kit/bin.cjs:91472:7)
+[exit 0]
+# drizzle-kit 0.31 rename prompt is interactive; answered "rename" via expect
+$ /usr/bin/expect <spike>/rename-045.exp <spike>/v045/node_modules/.bin/drizzle-kit
+spawn <spike>/v045/node_modules/.bin/drizzle-kit generate --name rename_name
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/v045/drizzle.config.ts'
+
+Is display_name column in users table created or renamed from another column?
+❯ + display_name        create column
+  ~ name › display_name rename column
+Is display_name column in users table created or renamed from another column?
+  + display_name        create column
+❯ ~ name › display_name rename column
+~ name › display_name column will be renamed
+--- all columns conflicts in users table resolved ---
+
+2 tables
+posts 3 columns 0 indexes 1 fks
+users 4 columns 1 indexes 0 fks
+
+[✓] Your SQL migration file ➜ migrations/0002_rename_name.sql ð
+[exit 0]
+$ find migrations -type f | sort
+migrations/0000_init.sql
+migrations/0001_add_created_at.sql
+migrations/0002_rename_name.sql
+migrations/meta/0000_snapshot.json
+migrations/meta/0001_snapshot.json
+migrations/meta/0002_snapshot.json
+migrations/meta/_journal.json
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations list spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌─────────────────────────┐
+│ Name                    │
+├─────────────────────────┤
+│ 0001_add_created_at.sql │
+├─────────────────────────┤
+│ 0002_rename_name.sql    │
+└─────────────────────────┘
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations apply spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌─────────────────────────┐
+│ name                    │
+├─────────────────────────┤
+│ 0001_add_created_at.sql │
+├─────────────────────────┤
+│ 0002_rename_name.sql    │
+└─────────────────────────┘
+? About to apply 2 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+┌─────────────────────────┬────────┐
+│ name                    │ status │
+├─────────────────────────┼────────┤
+│ 0001_add_created_at.sql │ ✅     │
+├─────────────────────────┼────────┤
+│ 0002_rename_name.sql    │ 🕒️    │
+└─────────────────────────┴────────┘
+🌀 Executing on local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+┌─────────────────────────┬────────┐
+│ name                    │ status │
+├─────────────────────────┼────────┤
+│ 0001_add_created_at.sql │ ✅     │
+├─────────────────────────┼────────┤
+│ 0002_rename_name.sql    │ ✅     │
+└─────────────────────────┴────────┘
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT id, name FROM d1_migrations ORDER BY id
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "name": "0000_init.sql"
+      },
+      {
+        "id": 2,
+        "name": "0001_add_created_at.sql"
+      },
+      {
+        "id": 3,
+        "name": "0002_rename_name.sql"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command PRAGMA table_info(users)
+[
+  {
+    "results": [
+      {
+        "cid": 0,
+        "name": "id",
+        "type": "INTEGER",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 1
+      },
+      {
+        "cid": 1,
+        "name": "email",
+        "type": "TEXT",
+        "notnull": 1,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 2,
+        "name": "display_name",
+        "type": "TEXT",
+        "notnull": 0,
+        "dflt_value": null,
+        "pk": 0
+      },
+      {
+        "cid": 3,
+        "name": "created_at",
+        "type": "INTEGER",
+        "notnull": 0,
+        "dflt_value": null,
+        "pk": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+[exit 0]
+
+==================== 5. seed rows, then step4 (NOT NULL on users.display_name = table rebuild of a CASCADE parent) ====================
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command INSERT INTO users (email, display_name) VALUES ('a@example.test', 'A'), ('b@example.test', NULL)
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command INSERT INTO posts (user_id, title) VALUES (1, 'p1'), (1, 'p2'), (2, 'p3')
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+# schema := schema/step4.ts
+$ <spike>/v045/node_modules/.bin/drizzle-kit generate --name not_null_display_name
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/v045/drizzle.config.ts'
+2 tables
+posts 3 columns 0 indexes 1 fks
+users 4 columns 1 indexes 0 fks
+
+[✓] Your SQL migration file ➜ migrations/0003_not_null_display_name.sql 🚀
+[exit 0]
+$ find migrations -type f | sort
+migrations/0000_init.sql
+migrations/0001_add_created_at.sql
+migrations/0002_rename_name.sql
+migrations/0003_not_null_display_name.sql
+migrations/meta/0000_snapshot.json
+migrations/meta/0001_snapshot.json
+migrations/meta/0002_snapshot.json
+migrations/meta/0003_snapshot.json
+migrations/meta/_journal.json
+$ cat <step4 migration>
+PRAGMA foreign_keys=OFF;--> statement-breakpoint
+CREATE TABLE `__new_users` (
+	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
+	`email` text NOT NULL,
+	`display_name` text DEFAULT '' NOT NULL,
+	`created_at` integer
+);
+--> statement-breakpoint
+INSERT INTO `__new_users`("id", "email", "display_name", "created_at") SELECT "id", "email", "display_name", "created_at" FROM `users`;--> statement-breakpoint
+DROP TABLE `users`;--> statement-breakpoint
+ALTER TABLE `__new_users` RENAME TO `users`;--> statement-breakpoint
+PRAGMA foreign_keys=ON;--> statement-breakpoint
+CREATE UNIQUE INDEX `users_email_unique` ON `users` (`email`);
+# 5a. apply with a NULL display_name present (the copy INSERT may hit NOT NULL)
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations apply spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌────────────────────────────────┐
+│ name                           │
+├────────────────────────────────┤
+│ 0003_not_null_display_name.sql │
+└────────────────────────────────┘
+? About to apply 1 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+
+✘ [ERROR] NOT NULL constraint failed: __new_users.display_name: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_NOTNULL)
+
+
+🪵  Logs were written to "~/Library/Preferences/.wrangler/logs/wrangler-2026-12-09_07-50-40_898.log"
+[exit 1]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT id, name FROM d1_migrations ORDER BY id
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "name": "0000_init.sql"
+      },
+      {
+        "id": 2,
+        "name": "0001_add_created_at.sql"
+      },
+      {
+        "id": 3,
+        "name": "0002_rename_name.sql"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 1
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT 'users' AS t, count(*) AS n FROM users UNION ALL SELECT 'posts', count(*) FROM posts
+[
+  {
+    "results": [
+      {
+        "t": "users",
+        "n": 2
+      },
+      {
+        "t": "posts",
+        "n": 3
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT sql FROM sqlite_master WHERE name = 'users'
+[
+  {
+    "results": [
+      {
+        "sql": "CREATE TABLE `users` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\n\t`email` text NOT NULL,\n\t\"display_name\" text\n, `created_at` integer)"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+# 5b. backfill NULLs (expand/contract style data fix), then apply again
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command UPDATE users SET display_name = '' WHERE display_name IS NULL
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations apply spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌────────────────────────────────┐
+│ name                           │
+├────────────────────────────────┤
+│ 0003_not_null_display_name.sql │
+└────────────────────────────────┘
+? About to apply 1 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 8 commands executed successfully.
+┌────────────────────────────────┬────────┐
+│ name                           │ status │
+├────────────────────────────────┼────────┤
+│ 0003_not_null_display_name.sql │ ✅     │
+└────────────────────────────────┴────────┘
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT id, name FROM d1_migrations ORDER BY id
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "name": "0000_init.sql"
+      },
+      {
+        "id": 2,
+        "name": "0001_add_created_at.sql"
+      },
+      {
+        "id": 3,
+        "name": "0002_rename_name.sql"
+      },
+      {
+        "id": 4,
+        "name": "0003_not_null_display_name.sql"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT 'users' AS t, count(*) AS n FROM users UNION ALL SELECT 'posts', count(*) FROM posts
+[
+  {
+    "results": [
+      {
+        "t": "users",
+        "n": 2
+      },
+      {
+        "t": "posts",
+        "n": 0
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT * FROM users
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "email": "a@example.test",
+        "display_name": "A",
+        "created_at": null
+      },
+      {
+        "id": 2,
+        "email": "b@example.test",
+        "display_name": "",
+        "created_at": null
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command PRAGMA foreign_key_check
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT sql FROM sqlite_master WHERE name IN ('users','posts')
+[
+  {
+    "results": [
+      {
+        "sql": "CREATE TABLE `posts` (\n\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\n\t`user_id` integer NOT NULL,\n\t`title` text NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE cascade\n)"
+      },
+      {
+        "sql": "CREATE TABLE \"users\" (\n\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\n\t`email` text NOT NULL,\n\t`display_name` text DEFAULT '' NOT NULL,\n\t`created_at` integer\n)"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+# keep a copy of the generated migration folder (format evidence) before sections 6-7 modify it
+
+==================== 6. failure in the middle: custom migration (valid stmt, then invalid stmt) followed by another migration ====================
+$ <spike>/v045/node_modules/.bin/drizzle-kit generate --custom --name fail_mid
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/v045/drizzle.config.ts'
+Prepared empty file for your custom SQL migration!
+[✓] Your SQL migration file ➜ migrations/0004_fail_mid.sql 🚀
+[exit 0]
+$ <spike>/v045/node_modules/.bin/drizzle-kit generate --custom --name after_fail
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/v045/drizzle.config.ts'
+Prepared empty file for your custom SQL migration!
+[✓] Your SQL migration file ➜ migrations/0005_after_fail.sql 🚀
+[exit 0]
+# generation order: fail_mid, then after_fail. Folder/file names as generated:
+$ find migrations -type f | sort
+migrations/0000_init.sql
+migrations/0001_add_created_at.sql
+migrations/0002_rename_name.sql
+migrations/0003_not_null_display_name.sql
+migrations/0004_fail_mid.sql
+migrations/0005_after_fail.sql
+migrations/meta/0000_snapshot.json
+migrations/meta/0001_snapshot.json
+migrations/meta/0002_snapshot.json
+migrations/meta/0003_snapshot.json
+migrations/meta/0004_snapshot.json
+migrations/meta/0005_snapshot.json
+migrations/meta/_journal.json
+$ cat migrations/0004_fail_mid.sql
+CREATE TABLE `fail_probe` (`id` integer);
+--> statement-breakpoint
+INSERT INTO `no_such_table` VALUES (1);
+$ cat migrations/0005_after_fail.sql
+CREATE TABLE `after_probe` (`id` integer);
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations apply spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌─────────────────────┐
+│ name                │
+├─────────────────────┤
+│ 0004_fail_mid.sql   │
+├─────────────────────┤
+│ 0005_after_fail.sql │
+└─────────────────────┘
+? About to apply 2 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+
+✘ [ERROR] no such table: no_such_table: SQLITE_ERROR
+
+
+🪵  Logs were written to "~/Library/Preferences/.wrangler/logs/wrangler-2026-12-09_07-50-48_674.log"
+[exit 1]
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations list spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌─────────────────────┐
+│ Name                │
+├─────────────────────┤
+│ 0004_fail_mid.sql   │
+├─────────────────────┤
+│ 0005_after_fail.sql │
+└─────────────────────┘
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT id, name FROM d1_migrations ORDER BY id
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "name": "0000_init.sql"
+      },
+      {
+        "id": 2,
+        "name": "0001_add_created_at.sql"
+      },
+      {
+        "id": 3,
+        "name": "0002_rename_name.sql"
+      },
+      {
+        "id": 4,
+        "name": "0003_not_null_display_name.sql"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT name FROM sqlite_master WHERE name IN ('fail_probe','after_probe')
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+# fix the failed migration and re-apply
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations apply spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+Migrations to be applied:
+┌─────────────────────┐
+│ name                │
+├─────────────────────┤
+│ 0004_fail_mid.sql   │
+├─────────────────────┤
+│ 0005_after_fail.sql │
+└─────────────────────┘
+? About to apply 2 migration(s)
+Your database may not be available to serve requests during the migration, continue?
+🤖 Using fallback value in non-interactive context: yes
+🌀 Executing on local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+┌─────────────────────┬────────┐
+│ name                │ status │
+├─────────────────────┼────────┤
+│ 0004_fail_mid.sql   │ ✅     │
+├─────────────────────┼────────┤
+│ 0005_after_fail.sql │ 🕒️    │
+└─────────────────────┴────────┘
+🌀 Executing on local database spike (00000000-0000-0000-0000-000000000000) from .wrangler/state/v3/d1:
+🌀 To execute on your remote database, add a --remote flag to your wrangler command.
+🚣 2 commands executed successfully.
+┌─────────────────────┬────────┐
+│ name                │ status │
+├─────────────────────┼────────┤
+│ 0004_fail_mid.sql   │ ✅     │
+├─────────────────────┼────────┤
+│ 0005_after_fail.sql │ ✅     │
+└─────────────────────┴────────┘
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT id, name FROM d1_migrations ORDER BY id
+[
+  {
+    "results": [
+      {
+        "id": 1,
+        "name": "0000_init.sql"
+      },
+      {
+        "id": 2,
+        "name": "0001_add_created_at.sql"
+      },
+      {
+        "id": 3,
+        "name": "0002_rename_name.sql"
+      },
+      {
+        "id": 4,
+        "name": "0003_not_null_display_name.sql"
+      },
+      {
+        "id": 5,
+        "name": "0004_fail_mid.sql"
+      },
+      {
+        "id": 6,
+        "name": "0005_after_fail.sql"
+      }
+    ],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+
+==================== 7. edit an applied migration file (no hash in d1_migrations) ====================
+$ <spike>/v045/node_modules/.bin/wrangler d1 migrations apply spike --local
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Resource location: local 
+
+Use --remote if you want to access the remote instance.
+
+✅ No migrations to apply!
+[exit 0]
+$ <spike>/v045/node_modules/.bin/wrangler d1 execute spike --local --json --command SELECT name FROM sqlite_master WHERE name = 'tamper_probe'
+[
+  {
+    "results": [],
+    "success": true,
+    "meta": {
+      "duration": 0
+    }
+  }
+]
+[exit 0]
+# drizzle-kit check after the edit
+$ <spike>/v045/node_modules/.bin/drizzle-kit check
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '<spike>/v045/drizzle.config.ts'
+Everything's fine 🐶🔥
+[exit 0]
+
+==================== 8. Drizzle D1 driver: db.transaction() / db.batch() (AT03) ====================
+$ node <spike>/driver.mjs
+{
+  "drizzleOrm": "0.45.4",
+  "cases": [
+    {
+      "name": "raw binding: prepare(\"BEGIN\").run()",
+      "ok": false,
+      "error": "Error: D1_ERROR: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing. <- cause: Error: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing."
+    },
+    {
+      "name": "db.transaction(): insert one user",
+      "ok": false,
+      "error": "DrizzleQueryError: Failed query: begin\nparams:  <- cause: Error: D1_ERROR: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing. <- cause: Error: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing.",
+      "after": {
+        "usersWithTxEmail": 0
+      }
+    },
+    {
+      "name": "db.transaction(): insert then throw",
+      "ok": false,
+      "error": "DrizzleQueryError: Failed query: begin\nparams:  <- cause: Error: D1_ERROR: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing. <- cause: Error: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing.",
+      "after": {
+        "usersWithTxThrowEmail": 0
+      }
+    },
+    {
+      "name": "db.batch(): insert user, insert post (valid)",
+      "result": "ok",
+      "ok": true,
+      "after": {
+        "usersWithBatchOkEmail": 1,
+        "posts": 2
+      }
+    },
+    {
+      "name": "db.batch(): valid insert + UNIQUE violation",
+      "ok": false,
+      "error": "Error: D1_ERROR: UNIQUE constraint failed: users.email: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_UNIQUE) <- cause: Error: UNIQUE constraint failed: users.email: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_UNIQUE)",
+      "after": {
+        "usersWithBatchAEmail": 0
+      }
+    },
+    {
+      "name": "db.batch(): valid insert + FOREIGN KEY violation",
+      "ok": false,
+      "error": "Error: D1_ERROR: FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_FOREIGNKEY) <- cause: Error: FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_FOREIGNKEY)",
+      "after": {
+        "usersWithBatchFkEmail": 0,
+        "posts": 2
+      }
+    },
+    {
+      "name": "PRAGMA foreign_keys",
+      "result": [
+        {
+          "foreign_keys": 1
+        }
+      ],
+      "ok": true
+    }
+  ]
+}
+[exit 0]
+
+==================== done ====================
