@@ -1,0 +1,18 @@
+$ wrangler d1 migrations apply spike --local  -> exit 0 signal null (2734 ms)
+$ wrangler d1 execute spike --local --command CREATE VIRTUAL TABLE notes_fts USING fts5(body); INSERT INTO notes_fts(body) VALUES ('hello local d1'), ('backup restore');  -> exit 0 signal null (965 ms)
+create fts5 via D1: ok
+schema: table:counters, table:d1_migrations, table:items, index:items_order_id, table:notes_fts, table:notes_fts_config, table:notes_fts_content, table:notes_fts_data, table:notes_fts_docsize, table:notes_fts_idx, table:orders, index:sqlite_autoindex_counters_1, index:sqlite_autoindex_d1_migrations_1, index:sqlite_autoindex_vals_1, table:sqlite_sequence, table:vals
+$ wrangler d1 export spike --local --output <spike>/work/e/fts.sql  -> exit 1 signal null (1000 ms)
+      at dumpSql (file://<spike>/node_modules/miniflare/dist/src/workers/d1/database.worker.js:40:15)
+      at dumpSql.next (<anonymous>)
+      at Array.from (<anonymous>)
+      at #doExportData (file://<spike>/node_modules/miniflare/dist/src/workers/d1/database.worker.js:286:23)
+      at D1DatabaseObject.queryExecute (file://<spike>/node_modules/miniflare/dist/src/workers/d1/database.worker.js:266:32)
+      at async D1DatabaseObject.fetch (file://<spike>/node_modules/miniflare/dist/src/workers/shared/index.worker.js:388:18)
+      at async D1DatabaseObject.fetch (file://<spike>/node_modules/miniflare/dist/src/workers/shared/index.worker.js:555:14)
+🪵  Logs were written to "~/Library/Preferences/.wrangler/logs/wrangler-2026-12-09_14-55-40_627.log"
+export with fts5 table: {"status":1,"ms":1000,"bytes":null,"err":"\u001b[31m✘ \u001b[41;31m[\u001b[41;97mERROR\u001b[41;31m]\u001b[0m \u001b[1mD1_ERROR: Failed to parse body as JSON, got: Error: D1 Export error: cannot export databases with Virtual Tables (fts5)\u001b[0m"}
+export --table orders (skip the virtual table): {"status":0,"bytes":172}
+backup-api: {"method":"backup-api","pages":16,"progress_calls":0,"ms":149,"bytes":65536} verify: ok
+dbDigest equal: true
+fts query on restored DB: 0 [ { "results": [ { "body": "backup restore" } ], "success": true, "meta": { "duration": 3 } } ] 

@@ -1,0 +1,4 @@
+# Working state created by phases.mjs (the evidence copy lives in results/)
+node_modules/
+work/
+app/.wrangler/
