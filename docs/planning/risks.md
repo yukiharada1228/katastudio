@@ -26,7 +26,7 @@
 | RISK-020 | medium | 保持期間の告知とバックアップ層の実消去時期の乖離 |  | E41-04, E01-06 | R3 |
 | RISK-021 | high | 実Google OAuthと30独立アカウントを自動E2Eの合否基準にできない | 人間の作業と読み替えの承認が必要。 | E05-G01, E31-04 | R3 |
 | RISK-022 | medium | elkjsのライセンス（EPL-2.0 OR GPL-3.0-or-later） |  | E01-02, E20-01 | R0, R2 |
-| RISK-023 | critical | Cloudflareの利用条件（beta条項・第三者コード実行）が未確認 | beta機能に利用目的の制限があり得る。 | E01-07, E02-05 | R0, R4 |
+| RISK-023 | critical | Cloudflareの利用条件（beta条項・第三者コード実行）が未確認 | beta機能（Durable Objectのスケジューリング方式）は試験目的。利用者の悪用でアカウントが予告なく制限され得る（同じアカウントのVideoQにも影響）。コンテナでの任意コード実行が「サービスへのアクセスの販売」に当たるか不明（docs/legal/cloudflare-terms-ledger.md）。 | E01-07, E02-05, E03-03, E07-03, E44-02 | R0, R4 |
 | RISK-024 | high | 技術設計の詳細が未決定のADRに依存するIssueが多い | 独立レビューの指摘（ARCH-R09／DAG-R04）。ADRの決定Issueを祖先に持つIssueのみADRを拘束的に参照し、着手時に設計を具体化する運用とした。 | E03-02, E44-03 | R0, R1 |
 | RISK-025 | medium | 同一パッケージを並列に変更するIssueのmerge競合 | conflict groupごとの直列mergeで運用する。 | E03-02 | R1, R2 |
 | RISK-026 | high | 起動p95 90秒・解析p95 2秒の目標が未実測 |  | E06-05, E13-03, E17-01 | R0, R1, R2 |

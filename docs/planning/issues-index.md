@@ -14,7 +14,7 @@
 | E01-04 (#53) | R0 | P0 | adr | critical | para+human | done | Anthropicへの提供形態照会と回答に基づくホスティング条件判断（ADR-001） | E01-01 |
 | E01-05 (#47) | R0 | P0 | documentation | high | para+human | ready | 正式名称・配布識別子（bin名kata、npm scope、GitHub owner、商標）の利用可能性確認 | — |
 | E01-06 (#238) | R3 | P0 | documentation | high | para+human | blocked | 利用規約・プライバシーポリシー・保持期間告知・年齢確認方針の作成と承認 | E41-04 |
-| E01-07 (#48) | R0 | P0 | documentation | critical | para+human | ready | Cloudflare利用条件の台帳（beta条項・第三者コード実行・abuse対応） | — |
+| E01-07 (#48) | R0 | P0 | documentation | critical | para+human | done | Cloudflare利用条件の台帳（beta条項・第三者コード実行・abuse対応） | — |
 | E01-08 (#58) | R0 | P0 | adr | high | para+human | done | engineering-video-skillsの再配布条件とDRAFT全件既定配置の承認 | E01-02 |
 | E01-09 (#54) | R0 | P0 | documentation | high | para+human | needs-decision | 個人情報・未成年・年齢確認・保持期間方針の論点整理と初期方針の承認 | E01-01 |
 
