@@ -2,14 +2,14 @@
  "mode": "verify",
  "repository": "yukiharada1228/katastudio",
  "url": "https://github.com/yukiharada1228/katastudio",
- "at": "2026-12-09T00:19:29Z",
+ "at": "2026-12-09T00:28:31Z",
  "planned": {
   "labels": 46,
   "milestones": 6,
   "epics": 44,
-  "issues": 226,
-  "sub_issue_links": 226,
-  "dependency_links": 437
+  "issues": 227,
+  "sub_issue_links": 227,
+  "dependency_links": 438
  },
  "pending_actions": {
   "labels_create": 0,
@@ -24,7 +24,7 @@
   "unmanaged_issues_untouched": 0
  },
  "stats": {
-  "api_calls": 273,
+  "api_calls": 274,
   "mutations": 0,
   "rate_limit_waits": 0
  },
@@ -32,9 +32,9 @@
   "labels_present": 46,
   "milestones_present": 6,
   "epics_registered": 44,
-  "issues_registered": 226,
-  "native_sub_issue_links": 226,
-  "native_dependency_links": 437,
+  "issues_registered": 227,
+  "native_sub_issue_links": 227,
+  "native_dependency_links": 438,
   "duplicate_markers": [],
   "managed_closed": [],
   "unmanaged_issues": []

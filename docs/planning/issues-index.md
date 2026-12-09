@@ -30,7 +30,7 @@
 | E02-04 (#72) | R0 | P0 | spike | high | para+human | blocked | Sandboxライフサイクル（揮発ディスク・idle・停止シグナル・費用）Spike | E02-01 |
 | E02-05 (#83) | R0 | P0 | adr | critical | para+human | blocked | Sandbox SDK 1.x前提の実行基盤設計改訂（ADR-002） | E01-07, E02-02, E02-03, E02-04 |
 | E02-06 (#49) | R0 | P0 | documentation | high | para+human | done | 検証用ドメイン（Studio／Preview／IDEの別registrable domain）とDNS構成の確保 | — |
-| E02-07 | R3 | P0 | documentation | high | para+human | needs-decision | 本番用ドメイン（Studio／Preview／IDEの別registrable domain）の確保と構成 | — |
+| E02-07 (#275) | R3 | P0 | documentation | high | para+human | needs-decision | 本番用ドメイン（Studio／Preview／IDEの別registrable domain）の確保と構成 | — |
 
 ## E03 (#3) 基盤モノレポ・CI・開発規約・テスト環境
 

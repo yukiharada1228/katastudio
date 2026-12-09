@@ -4,9 +4,9 @@
   "requirements": 102,
   "baseline_requirements_preserved": 102,
   "epics": 44,
-  "issues": 226,
-  "edges": 437,
-  "acceptance_tests": 781,
+  "issues": 227,
+  "edges": 438,
+  "acceptance_tests": 783,
   "labels": 46,
   "adrs": 53,
   "risks": 26,
@@ -18,12 +18,12 @@
     "P2": 1
   },
   "issue_priorities": {
-    "P0": 215,
+    "P0": 216,
     "P1": 10,
     "P2": 1
   },
   "issue_types": {
-    "documentation": 22,
+    "documentation": 23,
     "adr": 13,
     "spike": 22,
     "feature": 121,
@@ -35,11 +35,11 @@
     "R0": 45,
     "R1": 70,
     "R2": 64,
-    "R3": 30,
+    "R3": 31,
     "R4": 6,
     "R5": 11
   },
-  "p0_gate_ancestors_including_gate": 214,
+  "p0_gate_ancestors_including_gate": 215,
   "post_gate_p0_issues": [
     "E24-01"
   ],
@@ -51,7 +51,10 @@
     "E40-08",
     "E12-01"
   ],
-  "initial_needs_decision": [],
+  "initial_needs_decision": [
+    "E02-07",
+    "E03-05"
+  ],
   "parallel_wave_count": 37,
   "max_wave_width": 15,
   "longest_dependency_chain_to_R4_in_nodes": 34,
