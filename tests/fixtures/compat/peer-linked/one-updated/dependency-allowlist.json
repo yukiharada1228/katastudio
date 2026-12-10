@@ -1,0 +1,25 @@
+{
+  "$comment": "Compat fixture (E38-07). Fictitious @compat-fixture/* packages, never installed. Same format as packages/starter/dependency-allowlist.json (only the fields scripts/check-dependencies.mjs reads).",
+  "packages": [
+    {
+      "name": "@compat-fixture/host",
+      "version": "3.0.2",
+      "dependency_type": "dependencies"
+    },
+    {
+      "name": "@compat-fixture/plugin",
+      "version": "1.3.0",
+      "dependency_type": "dependencies"
+    }
+  ],
+  "excluded": [],
+  "forbidden": [],
+  "exceptions": [],
+  "overrides": {},
+  "peer_constraints": [
+    {
+      "package": "@compat-fixture/plugin",
+      "peer": "@compat-fixture/host"
+    }
+  ]
+}
