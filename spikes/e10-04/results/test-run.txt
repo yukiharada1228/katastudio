@@ -1,0 +1,23 @@
+
+> test
+> node --test test/*.test.ts
+
+✔ every fixture type-checks with TS 6 (0 errors) (0.53225ms)
+✔ output is deterministic and matches the committed results/measure.json (1166.730416ms)
+✔ no approach loses an element silently (0.081917ms)
+✔ type markers resolved by declaration identity: 0 over-detections, 0 wrong kinds, all 4 transitions (0.067041ms)
+✔ matching markers by name instead accepts the forged local marker and misses the renamed import (0.078291ms)
+✔ directory-only and shape+naming conventions over-detect general exports (0.041625ms)
+✔ an operation with an inferred return type yields no transition in any approach (0.050958ms)
+✔ Koyuki alone declares operations and literal step names only (0.045666ms)
+✔ koyuki/core loads effect at runtime and is not in the starter allowlist (7.019167ms)
+✔ transition edges: output unions and local aliases expand per member; entities and unresolvable shapes are reported, never dropped (95.367334ms)
+✔ b-union: misclassifying the creation input as an entity turns the creation edge into a diagnostic (0.105792ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2712.456125
