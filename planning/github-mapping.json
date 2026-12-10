@@ -1660,6 +1660,18 @@
    "id": 6884222467,
    "node_id": "I_kwDOWLuzN88AAAABmlTmAw",
    "url": "https://github.com/yukiharada1228/katastudio/issues/275"
+  },
+  "E40-12": {
+   "number": 337,
+   "id": 6924130754,
+   "node_id": "I_kwDOWLuzN88AAAABnLXZwg",
+   "url": "https://github.com/yukiharada1228/katastudio/issues/337"
+  },
+  "E40-13": {
+   "number": 338,
+   "id": 6924131819,
+   "node_id": "I_kwDOWLuzN88AAAABnLXd6w",
+   "url": "https://github.com/yukiharada1228/katastudio/issues/338"
   }
  },
  "native_sub_issue_links": [
@@ -2496,6 +2508,14 @@
    "E40-11"
   ],
   [
+   "E40",
+   "E40-12"
+  ],
+  [
+   "E40",
+   "E40-13"
+  ],
+  [
    "E41",
    "E41-01"
   ],
@@ -2956,6 +2976,10 @@
   [
    "E06-02",
    "E36-03"
+  ],
+  [
+   "E06-02",
+   "E40-12"
   ],
   [
    "E06-02",
@@ -4322,6 +4346,10 @@
    "E40-06"
   ],
   [
+   "E40-12",
+   "E40-13"
+  ],
+  [
    "E41-01",
    "E41-02"
   ],
@@ -4438,16 +4466,16 @@
    "E44-03"
   ]
  ],
- "updated_at": "2026-12-10T14:20:57Z",
+ "updated_at": "2026-12-10T15:45:17Z",
  "verification": {
-  "at": "2026-12-10T14:20:57Z",
+  "at": "2026-12-10T15:45:17Z",
   "status": "MATCH",
   "labels_present": 47,
   "milestones_present": 6,
   "epics_registered": 44,
-  "issues_registered": 227,
-  "native_sub_issue_links": 227,
-  "native_dependency_links": 466,
+  "issues_registered": 229,
+  "native_sub_issue_links": 229,
+  "native_dependency_links": 468,
   "duplicate_markers": [],
   "managed_closed": [],
   "unmanaged_issues": []

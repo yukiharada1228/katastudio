@@ -135,7 +135,7 @@ goldenは `tests/fixtures/analyzer/{reservation-domain,union-states,ambiguous-fu
 - `test/golden.test.ts`: 各fixtureのグラフと規則評価の結果が、訪問順（sorted・reverse・shuffle。循環のfixtureは10回）で同一で、goldenと一致する。goldenは `tests/fixtures/analyzer/<case>/expected/analyzer-ts.{imports,architecture}.golden.json`（§10.4のfixture。規則は `<case>/architecture/rules.json`、`project/` の外に置きrevisionのgoldenを変えない）と `tests/fixtures/analyzer-architecture/<case>/`（§10.4に無いcase）
 - `test/architecture.test.ts`: 受入試験 AT01〜AT03 と Test Plan（type-only、3ファイルの循環、pathsの未解決、構文エラー、symlink・huge、Programに無いコードファイル、設定エラー、対象コードを実行しないこと・canaryと絶対パスが出ないこと、評価の純粋性）
 - `test/domain-golden.test.ts`・`test/domain.test.ts`: Domain解析のgolden（訪問順3通りで同一）と、E15-01の受入試験 AT01〜AT03・Test Plan（Domainが空、解決できない型・構文エラー・huge・symlink、対象コードを実行しないこと・canaryと絶対パスが出ないこと、型の文字列の上限）
-- `test/starter-smoke.test.ts`: `packages/starter` を自身の rules.json で解析し、全ファイルが分類され、未解決が0件で、訪問順に依らないことを確かめる（starterの違反はgoldenにせず、PRに記録する）
+- `test/starter-smoke.test.ts`: `packages/starter` を自身の rules.json と `tsconfig.architecture.json`（workerd 用と web 用に分かれた型検査の tsconfig とは別の、規則の対象全体を含む Program。E38-02）で解析し、全ファイルが分類され、未解決が0件で、訪問順に依らないことを確かめる（starterの違反はgoldenにせず、PRに記録する）
 
 更新は `UPDATE_GOLDEN=1 npm test --workspace packages/analyzer-ts`（CIでは拒否）で行い、goldenの差分をレビューしてコミットする。
 

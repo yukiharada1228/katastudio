@@ -2,14 +2,17 @@
 export type FailureKind = 'validation' | 'too_large' | 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'unavailable';
 
 export class ApplicationError extends Error {
-  constructor(
-    readonly kind: FailureKind,
-    readonly code: string,
-    message: string,
-    readonly details?: unknown,
-    readonly expose = true,
-  ) {
+  readonly kind: FailureKind;
+  readonly code: string;
+  readonly details?: unknown;
+  readonly expose: boolean;
+
+  constructor(kind: FailureKind, code: string, message: string, details?: unknown, expose = true) {
     super(message);
+    this.kind = kind;
+    this.code = code;
+    this.details = details;
+    this.expose = expose;
     this.name = 'ApplicationError';
   }
 }

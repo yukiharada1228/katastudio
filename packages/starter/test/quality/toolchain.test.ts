@@ -127,12 +127,13 @@ describe("TypeScript native for tsc, TypeScript 6 API for ESLint (edge: matches 
       "tsconfig.node.json",
       "tsconfig.web.json",
       "tsconfig.web-test.json",
+      "tsconfig.web-fixture.json",
       "tsconfig.storybook.json",
     ]);
   });
 });
 
-describe("skipLibCheck is turned off for the web code and on only for Storybook (ADR-032 (14))", () => {
+describe("skipLibCheck is turned off for the web code and on only for Storybook and the booking fixture (ADR-032 (14))", () => {
   // tsconfig files are JSONC: drop the line comments (no "//" occurs inside their strings).
   const tsconfig = (f: string) =>
     JSON.parse(readFileSync(join(STARTER, f), "utf8").replace(/^\s*\/\/.*$/gm, "")) as { extends?: string; compilerOptions?: { skipLibCheck?: boolean } };
@@ -142,6 +143,14 @@ describe("skipLibCheck is turned off for the web code and on only for Storybook 
     expect(tsconfig("tsconfig.web-test.json").extends).toBe("./tsconfig.web.json");
     expect(tsconfig("tsconfig.web-test.json").compilerOptions?.skipLibCheck).toBeUndefined();
     expect(tsconfig("tsconfig.storybook.json").compilerOptions?.skipLibCheck).toBe(true);
+  });
+
+  it("only the Program that loads the booking fixture's API (drizzle-orm type definitions) skips them", () => {
+    const fixture = tsconfig("tsconfig.web-fixture.json") as { extends?: string; compilerOptions?: { skipLibCheck?: boolean }; include?: string[] };
+    expect(fixture.extends).toBe("./tsconfig.web-test.json");
+    expect(fixture.compilerOptions).toEqual({ skipLibCheck: true });
+    expect(fixture.include?.every((p) => p.startsWith("test/fixtures/") || p.startsWith("test/web/"))).toBe(true);
+    expect(fixture.include?.some((p) => p.startsWith("apps/"))).toBe(false);
   });
 });
 

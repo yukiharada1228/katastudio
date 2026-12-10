@@ -24,17 +24,21 @@ export const statusOfFailure: Readonly<Record<FailureKind, ContentfulStatusCode>
 };
 
 /** An error that is already expressed in HTTP terms. `expose: false` replaces the message for the client. */
+// Fields are declared and assigned explicitly (no parameter properties): the web code reaches this file through
+// `import type { AppRouter }`, and tsconfig.web.json sets erasableSyntaxOnly (E38-03).
 export class HttpError extends Error {
   override readonly name = "HttpError";
+  readonly status: ContentfulStatusCode;
+  readonly code: string;
+  readonly expose: boolean;
+  readonly details?: unknown;
 
-  constructor(
-    readonly status: ContentfulStatusCode,
-    readonly code: string,
-    message: string,
-    readonly expose = true,
-    readonly details?: unknown,
-  ) {
+  constructor(status: ContentfulStatusCode, code: string, message: string, expose = true, details?: unknown) {
     super(message);
+    this.status = status;
+    this.code = code;
+    this.expose = expose;
+    this.details = details;
   }
 }
 
