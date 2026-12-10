@@ -191,7 +191,13 @@ All versions are fixed by `dependency-allowlist.json` (ADR-031).
 - Every test keeps a trace in `test-results/e2e/<test>/trace.zip` (`npx playwright show-trace <file>`) and the HTML
   report goes to `playwright-report/`. Both are ignored by git. `node test/e2e/scan-artifacts.ts --require-trace
   test-results playwright-report` fails when no trace was saved or when the output contains the run's canary
-  (`KATA_E2E_CANARY`) or key-shaped text; CI runs it before keeping the traces as an artifact.
+  (`KATA_E2E_CANARY`) or key-shaped text. It decodes base64 `data:` URIs and unpacks zips, so the report's data
+  (embedded in `index.html` as a base64 zip) is searched too, and a zip it cannot unpack is a failure. With
+  `KATA_E2E_CANARY` set, `test/e2e/fixture-stack.ts` gives the canary to the fixture API as a secret binding (an env
+  file in its temporary directory) and to its web server as `VITE_KATA_E2E_CANARY`; `KATA_E2E_CANARY_LEAK=1` makes
+  the fixture API send it back in a response header, a deliberate leak the scan must find. CI runs the suite with a
+  canary, keeps the traces and report only when the scan passes (and otherwise withholds the E2E log from the logs
+  artifact), and runs that negative run.
 - API mocks for component tests: MSW 3 (`msw/node`). `test/web/setup.ts` starts `test/web/mocks/server.ts` for the
   `web` project with `onUnhandledFrame: "error"` (a request no handler answers fails), and resets the handlers after
   each test. `test/web/mocks/trpc.ts` answers the app's own tRPC client per procedure in the tRPC wire format

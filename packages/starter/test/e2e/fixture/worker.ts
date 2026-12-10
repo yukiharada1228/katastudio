@@ -22,6 +22,12 @@ export default {
       await env.DB.batch(CREATE_IF_MISSING.map((ddl) => env.DB.prepare(ddl)));
       tablesReady = true;
     }
-    return app.fetch(request, env, ctx);
+    const response = await app.fetch(request, env, ctx);
+    // The negative run of the artifact scan only (test/e2e/fixture-stack.ts, KATA_E2E_CANARY_LEAK=1).
+    const leak = env as Bindings & { KATA_E2E_CANARY?: string; KATA_E2E_CANARY_LEAK?: string };
+    if (leak.KATA_E2E_CANARY_LEAK !== "1" || leak.KATA_E2E_CANARY === undefined) return response;
+    const leaked = new Response(response.body, response);
+    leaked.headers.set("x-kata-e2e-canary", leak.KATA_E2E_CANARY);
+    return leaked;
   },
 } satisfies ExportedHandler<Bindings>;

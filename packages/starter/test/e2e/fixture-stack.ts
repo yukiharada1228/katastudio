@@ -8,7 +8,7 @@
 // Wrangler runs with a fixed argument list (only the ports and the temporary directory vary), the starter's
 // WRANGLER_ENV (no telemetry, no update check, no cf.json download) and no account: nothing leaves this machine.
 import { spawn, type ChildProcess } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,6 +40,20 @@ for (const [port, variable] of [[webPort, "KATA_E2E_FIXTURE_WEB_PORT"], [apiPort
 }
 
 const persistTo = mkdtempSync(join(tmpdir(), "kata-e2e-fixture-d1-"));
+
+// The run's canary (KATA_E2E_CANARY, set by CI; test plan "security") goes where app code could leak it: into the
+// fixture API as a secret binding (env.KATA_E2E_CANARY, from an env file in the temporary directory, so Wrangler
+// lists it as hidden) and into the web server as a VITE_ variable (import.meta.env of any module that reads it). The
+// artifact scan (test/e2e/scan-artifacts.ts) must not find it afterwards. KATA_E2E_CANARY_LEAK=1 makes the fixture
+// API send it back in a response header, a deliberate leak the scan has to catch (the negative run).
+const canary = process.env.KATA_E2E_CANARY ?? "";
+const canaryArgs: string[] = [];
+if (canary !== "") {
+  const envFile = join(persistTo, "canary.env");
+  writeFileSync(envFile, `KATA_E2E_CANARY=${canary}\n`, { mode: 0o600 });
+  canaryArgs.push("--env-file", envFile);
+  if (process.env.KATA_E2E_CANARY_LEAK === "1") canaryArgs.push("--var", "KATA_E2E_CANARY_LEAK:1");
+}
 let vite: ViteDevServer | undefined;
 let stopping = false;
 
@@ -54,6 +68,7 @@ const wrangler: ChildProcess = spawn(
     "--local-protocol", "http",
     "--persist-to", persistTo,
     "--show-interactive-dev-session=false",
+    ...canaryArgs,
   ],
   { cwd: ROOT, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, ...WRANGLER_ENV } },
 );
@@ -88,6 +103,7 @@ try {
   // apps/web/vite.config.ts (merged by the fixture's config) reads both ports for its dev server and its proxy.
   process.env.KATA_WEB_PORT = String(webPort);
   process.env.KATA_API_PORT = String(apiPort);
+  if (canary !== "") process.env.VITE_KATA_E2E_CANARY = canary;
   vite = await createViteServer({ configFile: join(ROOT, "test", "e2e", "fixture", "vite.config.ts") });
   await vite.listen();
 } catch (error) {
