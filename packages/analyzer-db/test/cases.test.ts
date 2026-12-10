@@ -243,6 +243,35 @@ describe('Test Plan: normal, edge, failure', () => {
     expect(table(r, 'a').columns).toEqual([]);
     expect(r.diagnostics.map((d) => d.code)).toContain('db.unsupported-columns');
   });
+
+  it('does not follow triple-slash reference path / types / lib directives out of the root or through a symlink', () => {
+    const schema = [
+      '/// <reference path="../../outside/cols.ts" />',
+      '/// <reference path="./linked-ref.ts" />',
+      '/// <reference types="zzleak" />',
+      '/// <reference lib="dom" />',
+      "import { integer, sqliteTable } from 'drizzle-orm/sqlite-core';",
+      "export const a = sqliteTable('a', { id: integer('id'), ...outsideCols, ...zzCols, ...linkedCols });",
+      '',
+    ].join('\n');
+    const outer = tmpProject({
+      'outside/cols.ts': "const outsideCols = { leaked: integer('leaked') };\n",
+      'node_modules/@types/zzleak/index.d.ts': 'declare const zzCols: { zzleaked: number };\n',
+      'proj/real/linked-ref.ts': "const linkedCols = { linkleaked: integer('linkleaked') };\n",
+      'proj/src/schema.ts': schema,
+    });
+    const root = join(outer, 'proj');
+    symlinkSync(join(root, 'real', 'linked-ref.ts'), join(root, 'src', 'linked-ref.ts'));
+    const r = extractDbSchema(root, { schema: ['src'] });
+    // the same output as when the referenced files do not exist at all
+    const r0 = extractDbSchema(tmpProject({ 'src/schema.ts': schema }), { schema: ['src'] });
+    expect(r.files.map((f) => f.path)).toEqual(['src/schema.ts']);
+    expect(table(r, 'a').columns.map((c) => c.key)).toEqual(['id']);
+    const text = reportText(r) + graphText(r);
+    for (const leaked of ['leaked', 'zzleaked', 'linkleaked']) expect(text).not.toMatch(new RegExp(`\\b${leaked}\\b`));
+    expect(JSON.stringify(r.diagnostics)).toBe(JSON.stringify(r0.diagnostics));
+    expect(r.tables).toEqual(r0.tables);
+  });
 });
 
 describe('Test Plan: security', () => {

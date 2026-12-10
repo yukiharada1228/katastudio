@@ -6,7 +6,9 @@
 // - no lib, no `types`, no tsconfig of the analyzed project: the result does not depend on the project's compiler
 //   settings or on what is installed in its node_modules;
 // - only relative specifiers that resolve to a TypeScript source file inside the root (not through a symlink) are
-//   followed. Bare specifiers (`drizzle-orm/sqlite-core`) are never resolved: a Drizzle function is recognized by the
+//   followed. Triple-slash `/// <reference path>` / `<reference types>` / `<reference lib>` directives are never
+//   followed, and the host itself refuses (getSourceFile / fileExists / readFile) any file outside the root, under
+//   node_modules or reached through a symlink, so no other route of the Program can read such a file. Bare specifiers (`drizzle-orm/sqlite-core`) are never resolved: a Drizzle function is recognized by the
 //   specifier text of the import that binds it, so the analysis is the same whether drizzle-orm is installed or not.
 // The analyzed code is read as text and parsed; it is never imported, evaluated or type-checked by running it.
 import { realpathSync, statSync } from 'node:fs';
@@ -53,8 +55,30 @@ export interface LoadOptions {
 export function loadSchemaProgram(realRoot: string, rootNames: string[], options: LoadOptions): SchemaProgram {
   const host = ts.createCompilerHost(COMPILER_OPTIONS, true);
   const hugeFiles = new Set<string>();
+  const inside = (abs: string): boolean => {
+    const r = relative(realRoot, abs);
+    return r !== '' && !r.startsWith('..') && !isAbsolute(r) && !r.split(sep).includes('node_modules');
+  };
+  // a file the Program may read: inside the root, not under node_modules, and not reached through a symlink
+  const allowed = (fileName: string): boolean => {
+    const abs = resolve(fileName);
+    if (!inside(abs)) return false;
+    try {
+      return realpathSync(abs) === abs;
+    } catch {
+      return false;
+    }
+  };
   const baseGetSourceFile = host.getSourceFile.bind(host);
+  const baseFileExists = host.fileExists.bind(host);
+  const baseReadFile = host.readFile.bind(host);
+  host.fileExists = (fileName) => allowed(fileName) && baseFileExists(fileName);
+  host.readFile = (fileName) => (allowed(fileName) ? baseReadFile(fileName) : undefined);
+  // `/// <reference types>` is never resolved (the analysis must not depend on what is installed anywhere)
+  host.resolveTypeReferenceDirectiveReferences = (refs) => refs.map(() => ({ resolvedTypeReferenceDirective: undefined }));
   host.getSourceFile = (fileName, languageVersion, onError, shouldCreate) => {
+    // `/// <reference path>` and any other route: a file outside the root is never parsed
+    if (!allowed(fileName)) return undefined;
     let size = 0;
     try {
       size = statSync(fileName).size;
@@ -66,10 +90,6 @@ export function loadSchemaProgram(realRoot: string, rootNames: string[], options
       return ts.createSourceFile(fileName, '', languageVersion, true);
     }
     return baseGetSourceFile(fileName, languageVersion, onError, shouldCreate);
-  };
-  const inside = (abs: string): boolean => {
-    const r = relative(realRoot, abs);
-    return r !== '' && !r.startsWith('..') && !isAbsolute(r) && !r.split(sep).includes('node_modules');
   };
   host.resolveModuleNameLiterals = (literals, containingFile) =>
     literals.map((lit) => {

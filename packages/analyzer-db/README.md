@@ -17,7 +17,7 @@ const graph = toDbGraph(report); // graph-contract の GraphEnvelope（schemaVer
 ```
 
 - 入力はプロジェクトのルートと、任意のschemaの入口（ファイルまたはディレクトリ。drizzle.configの `schema` に相当）。既定はルート以下の全TypeScriptファイル（analyzer-coreの列挙。symlinkを辿らず、`node_modules` 等の既定の除外に従う）。入口から相対importで届くファイル（別ファイルの列helper等）も読む。
-- TS6のProgramを、lib・`types`・解析対象のtsconfigを使わずに作る。相対指定子だけを、ルート内・symlinkでないTypeScriptファイルへ解決する。裸の指定子（`drizzle-orm/sqlite-core`）は解決せず、Drizzleの関数はそれを束縛するimportの指定子の文字列で判定する。そのため結果は対象プロジェクトのtsconfigやnode_modulesの導入状態に依存しない。tsconfigの `paths` によるalias経由のhelperは解決されず、unsupportedとして報告される（残余リスク）。
+- TS6のProgramを、lib・`types`・解析対象のtsconfigを使わずに作る。相対指定子だけを、ルート内・symlinkでないTypeScriptファイルへ解決する。三重スラッシュ指令（`/// <reference path>`・`<reference types>`・`<reference lib>`）は辿らず、compiler host自体も（getSourceFile・fileExists・readFile）ルート外・`node_modules` 配下・symlink経由のファイルを拒否する。裸の指定子（`drizzle-orm/sqlite-core`）は解決せず、Drizzleの関数はそれを束縛するimportの指定子の文字列で判定する。そのため結果は対象プロジェクトのtsconfigやnode_modulesの導入状態に依存しない。tsconfigの `paths` によるalias経由のhelperは解決されず、unsupportedとして報告される（残余リスク）。
 - 対象コードはimport・実行・evalしない（試験: 実行されると印を書くschemaで印が作られない）。
 
 ## 対象とする宣言（drizzle-orm 1.0.0-rc.6 の sqlite-core）
