@@ -115,5 +115,28 @@
   "status": "done",
   "outcome": "conditional",
   "pr": "#308"
+ },
+ "E29-07": {
+  "status": "done",
+  "outcome": "go",
+  "pr": "#310"
+ },
+ "E38-01": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#313"
+ },
+ "E32-12": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#314"
+ },
+ "E04-04": {
+  "status": "done",
+  "pr": "#311"
+ },
+ "E26-01": {
+  "status": "done",
+  "pr": "#312"
  }
 }

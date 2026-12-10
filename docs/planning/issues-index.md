@@ -53,7 +53,7 @@
 | E04-01 (#91) | R1 | P0 | feature | medium | para | done | ローカルの開発環境ライフサイクルの管理ドメイン（状態機械・冪等性・Port） | E01-01, E01-07, E03-05, E03-02, E02-05 |
 | E04-02 (#145) | R1 | P0 | feature | high | para | deferred | Workspace coordinator Durable Object（直列化・lease・fencing・alarm） | E26-01, E19-05 |
 | E04-03 (#152) | R1 | P0 | feature | medium | excl | blocked | ローカルStudio API骨格（Hono／tRPC・エラー契約・監査・idempotency） | E26-01, E44-03, E04-02 |
-| E04-04 (#97) | R1 | P0 | feature | medium | para | ready | 管理API公開契約の先行定義（project・workspace・graph・checksのスキーマとモック） | E13-01, E04-01 |
+| E04-04 (#97) | R1 | P0 | feature | medium | para | done | 管理API公開契約の先行定義（project・workspace・graph・checksのスキーマとモック） | E13-01, E04-01 |
 
 ## E05 (#5) 認証・認可（Google／Better Auth・所有権・接続チケット・三認証分離）
 
@@ -293,7 +293,7 @@
 | E26-03 (#68) | R0 | P0 | spike | high | para+human | done | Drizzle版選定とWrangler D1 migration適合 Spike（ADR-016） | E03-02 |
 | E26-04 (#80) | R0 | P0 | spike | critical | para+human | done | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
 | E26-05 (#81) | R0 | P0 | spike | high | para | done | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
-| E26-01 (#98) | R1 | P0 | feature | medium | para | ready | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
+| E26-01 (#98) | R1 | P0 | feature | medium | para | done | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
 | E26-02 (#110) | R1 | P0 | feature | medium | para | blocked | 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local） | E09-05 |
 | E26-06 (#121) | R1 | P0 | feature | medium | para | blocked | migration manifest（ID・順序・SQL hash・ツール版）と適用済み改変の検出 | E26-02 |
 | E26-07 (#135) | R1 | P0 | feature | medium | para | blocked | db:verify（空DB再構築・旧版upgrade・データ保持）と db:seed | E26-04, E26-06 |
@@ -324,7 +324,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E29-07 (#88) | R0 | P0 | adr | high | para+human | ready | Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019） | E26-03, E09-03 |
+| E29-07 (#88) | R0 | P0 | adr | high | para+human | done | Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019） | E26-03, E09-03 |
 | E29-01 (#113) | R1 | P0 | feature | medium | para | blocked | Drizzle標準Repositoryと永続化境界 | E09-05, E10-02 |
 | E29-02 (#127) | R1 | P0 | feature | high | para | blocked | 禁止SQL・直接driver・ORM境界違反の静的検査器 | E16-01, E29-01 |
 | E29-03 (#125) | R1 | P0 | feature | medium | para | blocked | PythonのDB非依存検査（禁止import・接続情報・binding） | E11-01 |
@@ -364,7 +364,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E32-12 (#61) | R1 | P0 | spike | high | para | ready | module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合） | E03-01 |
+| E32-12 (#61) | R1 | P0 | spike | high | para | done | module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合） | E03-01 |
 | E32-01 (#101) | R1 | P0 | adr | medium | para+human | blocked | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
 | E32-05 (#107) | R1 | P0 | feature | medium | excl | blocked | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
 | E32-06 (#129) | R1 | P0 | feature | medium | para | blocked | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
@@ -449,7 +449,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E38-01 (#78) | R0 | P0 | adr | medium | para+human | ready | VideoQ由来依存のinventory・固定版契約（ADR-031） | E09-01 |
+| E38-01 (#78) | R0 | P0 | adr | medium | para+human | done | VideoQ由来依存のinventory・固定版契約（ADR-031） | E09-01 |
 | E38-02 (#104) | R1 | P0 | refactor | medium | excl | blocked | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
 | E38-03 (#105) | R1 | P0 | refactor | medium | excl | blocked | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
 | E38-06 (#116) | R1 | P0 | feature | medium | para | blocked | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
@@ -463,7 +463,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E39-01 (#89) | R0 | P0 | adr | high | para+human | blocked | Astryx採用契約・版固定・旧UI除外・ソース配布制約（ADR-032） | E38-01 |
+| E39-01 (#89) | R0 | P0 | adr | high | para+human | ready | Astryx採用契約・版固定・旧UI除外・ソース配布制約（ADR-032） | E38-01 |
 | E39-06 (#96) | R0 | P0 | spike | high | para | blocked | Astryx×Vite（SWC）×Tailwind（PostCSS）×Storybook実ビルドSpike | E39-01 |
 | E39-02 (#130) | R1 | P0 | feature | medium | excl | blocked | starter-ui・studio-ui・design-tokensパッケージとテーマ契約 | E39-06, E09-04 |
 | E39-03 (#210) | R2 | P0 | feature | medium | para | blocked | Studio画面と公式モジュールUIのAstryx統合契約 | E18-01, E33-04 |

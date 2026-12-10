@@ -7455,7 +7455,9 @@
    "FE-01-AT",
    "FE-04-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "conditional",
+  "delivered_by": "#313",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -7476,7 +7478,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -7485,8 +7487,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:conditional"
   ]
  },
  {
@@ -8575,7 +8577,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -8584,7 +8586,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -10359,7 +10361,8 @@
    "DB-06-AT"
   ],
   "local_adaptation": "Studioの管理情報（プロジェクト一覧・解析状態など）は利用者のPC上のSQLiteに置く",
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#312",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -10377,7 +10380,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -10385,7 +10388,6 @@
    "area:backend",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -11855,7 +11857,9 @@
    "DB-09-AT",
    "DB-13-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "go",
+  "delivered_by": "#310",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -11876,7 +11880,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -11885,8 +11889,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:go"
   ]
  },
  {
@@ -13129,7 +13133,9 @@
    "MOD-03-AT",
    "CLI-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "conditional",
+  "delivered_by": "#314",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -13152,7 +13158,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -13160,8 +13166,8 @@
    "area:registry",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:conditional"
   ]
  },
  {
@@ -13929,7 +13935,9 @@
   "design_refs": [
    "§22.3, §22.4"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E32-12、ADR-024）: 計画には対象のpreimage hashに加え、生成器が読んだ（書かない）入力のhashも入れる。planDigestはキー順を固定したJSONのSHA-256（spikes/e32-12/lib/plan.mjs）。dry-runは計画オブジェクトの表示とし、適用は同じオブジェクトを消費して生成器を再実行しない。対象パスの検査（traversal・絶対・.git・秘密ファイル・予約名・symlinkの祖先・大文字小文字の衝突）とClaude Codeのサンドボックスの保護パスへの警告は同Spikeの実装を参照。これらの比較は大文字小文字とUnicode正規化を畳んだ形で行い、各セグメントがディスク上の名前と完全に一致することも求める（macOSのAPFSは大文字小文字を区別しない。区別して比較した最初の版では `.DEV.VARS` の読込み・`.STUDIO/txn` への書込みが通り、`.CLAUDE/skills` に警告が付かなかった。レビュー指摘、docs/spikes/E32-12.md 第3.1節）。NTFS・大文字小文字を区別するボリュームでは未確認"
+  ],
   "title": "依存resolver・決定的な追加計画・dry-run・競合検出",
   "summary": "manifestとlockから、同一入力で同一の追加計画（ファイル配置、依存、統合点、migration要否）を生成するresolverと、`kata add <module> --dry-run --json` を実装し、循環・非互換・競合を変更前に拒否する。",
   "adr_related": [],
@@ -14250,7 +14258,9 @@
   "design_refs": [
    "§22.4, §29.8"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E32-12、docs/spikes/E32-12.md 第9節、ADR-024・ADR-040）: 置換は「対象を退避先へrename → 退避した実体のhashをpreimageと照合 → stagingからno-clobberのlink」とする（照合してからrenameする方式とgit checkout-indexはIDE保存を上書きした）。stagingはプロジェクト内 `.studio/txn/<opId>/`（一時ディレクトリは別ボリュームでEXDEV）。排他 `.studio/apply.mutex` はstaging・検証の後に取り、その内側でpreimage再照合と書込み可否の試験を行う。journalに終端 `aborted` を加える。applying以降の未完了journalがあればplan・applyを終了コード5で止める。全対象が既にpostimageなら already-applied（0）。未決: Skillを `.claude/skills` に置くモジュールはClaude Codeのサンドボックス内のBashから追加できない（保護パス）ので、配置の扱いを決める。サンドボックス内からは排他の所有者の生死が分からない（EPERM）ため、heartbeatまたはOSのadvisory lockを検討する。2つのkata addはmodule lockで必ず競合するので、再計画の案内を出す。`.studio/` を監視対象から外し、`.studio/txn/` と排他ファイルを `.gitignore` に入れる。recovery-required の解き方（差分の提示）を用意する。追記（レビュー指摘、docs/spikes/E32-12.md 第3.3・5.3節）: ロールバックもコミットと同じ退避方式で行う（照合後に上書き・削除する復元は、復元中のIDE保存を31/320件消した）。recoverは排他を取ってからjournalを読み、所有者が動いているかもしれないjournal（pidが生きているかEPERM、かつstale期限以内）には触れず、後片付けは committed／aborted のjournalだけにする（排他の前に読んだ写しで動くと、成功した適用を recovery-required にして以後の操作を止め、prepared の適用の staging を消した）。所有者の識別（pidの再利用、長く止まったプロセス）は開始時刻やOSのadvisory lockで補う案を検討する"
+  ],
   "title": "kata add の staged apply・協調排他・journal・復元",
   "summary": "`kata add <module>` の実適用を、planDigestとbaseRevisionの再照合、隔離staging、検証、短時間の協調排他、journal、失敗時の復元として実装する。同一版の再追加はno-opとし、既存の未コミット変更と利用者の編集を保護する。",
   "adr_related": [],
@@ -14405,7 +14415,9 @@
   "design_refs": [
    "§29.8"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E32-12、ADR-040）: 検証後にIDEが古いバッファを保存するとmoduleの変更（統合点の行等）が消え、適用は知り得ない。inspectはmodule lockの導入時hash・構造化した統合点の編集と実ファイルのdriftを示す。未完了のjournal（applying／verifying／recovery-required）と排他ファイルの有無もread-onlyで示す"
+  ],
   "title": "kata inspect --json（read-onlyのプロジェクト状態）",
   "summary": "framework／template／registryの版、source revision、module drift、domains、migrationのhead／pending／drift、解析status／coverage、policy診断を読み取り専用で返す `kata inspect --json` を実装する。",
   "adr_related": [],
@@ -14561,7 +14573,9 @@
   "design_refs": [
    "§22.7, §29.8"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E32-12、docs/spikes/E32-12.md 第5・6節）: spikes/e32-12 の注入点（KILL_AT: planned、staged、prepared、locked、applying、ファイルごとの before-commit／aside／applied、verifying、committed）と、別プロセスのIDE保存（上書き保存・一時＋rename保存、置換直前に0〜400 µsの遅延）の手順を流用できる。ロールバック中のIDE保存は `phases.mjs r`（置換済みファイルへの保存、0〜1500 µs）を流用できる。未検証で本Issueに残すもの: 生きている適用（planned／prepared／applying）と同時に走る recover の反復試験（Spikeは各1通りだけ。recoverが排他の前に読んだjournalで動く欠陥はレビューで見つかった）、recover中の再kill、電源断（macOSのfsyncはF_FULLFSYNCではない）、Linux・WSL2、依存install・migration失敗の注入"
+  ],
   "title": "kata add の障害注入・クラッシュ復旧・並行編集試験",
   "summary": "`kata add` の各段階（planned／prepared／applying／verifying）でのkill、依存install失敗、migration失敗、復元失敗、IDEによる同時保存、同時実行を障害注入し、整合した復旧または明示的な recovery-required となることを自動試験で検証する。",
   "adr_related": [],
@@ -16786,7 +16800,9 @@
   "design_refs": [
    "§22.2"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E32-12、docs/spikes/E32-12.md 第9.3節）: base再生成に必要なlockの項目は registryCommit・version・manifestSha256・生成器の版・inputs（秘密を除く）・ファイルごとの所有区分（module／shared）と導入時hash・共有ファイルへの構造化した編集（op・anchor・payload hash・順序）・導入順。実測でinputsが無いとbaseが一致せず、共有ファイル（composition.ts）はファイル単位のbaseを作れず編集単位なら特定できた。dirtyな作業ツリーではbaseRevisionからの取得がpreimageと一致しない。base本体を保存するかは本Issueで決める"
+  ],
   "title": "kata diff／update／remove（3-way比較・利用者変更の保護）",
   "summary": "モジュールの差分表示、明示承認つきの3-way更新、依存と変更済みファイルを検査する削除を実装する。利用者の編集を保護し、依存やデータを壊す削除を拒否し、履歴を残す。",
   "adr_related": [],
@@ -21908,7 +21924,8 @@
    "公式条件は組み込み認証方式を remove／disable／restrict しないこと。認証方式を限定する設定は使用しない",
    "2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める",
    "2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 対応OSはmacOS・Linux・WSL2。推奨設定でサンドボックスを有効にし、`sandbox.failIfUnavailable` を有効にする（サンドボックスが使えない環境では、サンドボックスなしで実行せず止める）",
-   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: ローカル版の推奨設定は managed settings ではなく生成プロジェクトの `.claude/settings.json`（credential-boundary-evidence.md §3: `sandbox.enabled`・`failIfUnavailable`・`allowUnsandboxedCommands: false`・`credentials` のdeny・`permissions.blockReadsOutsideWorkingDirectories`・`Read` のdeny）。認証方式を制限するキー（`forceLoginMethod`・`forceLoginOrgUUID`・`allowedProviders`・`apiKeyHelper`・`env` での資格情報）を入れないことをCIで検査する（spikes/e40-01/probes/static-scan.mjs の規則を移す案）。`blockReadsOutsideWorkingDirectories` 下では `~/.npmrc` の設定がエラーなしに無視され、`~/.gitconfig` が読めないと git が fatal になる（自作Seatbeltでの機構の実測 N-04・N-06〜N-08。Claude Codeは `~/.gitconfig` を読めるように戻すと文書にある）ため、TN（通常の編集・コマンド実行）の試験に npm の私設registry・認証設定を使う場合と git commit を含める。認証済みセッションでの実測（M-1）は所有者の手動確認"
+   "2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: ローカル版の推奨設定は managed settings ではなく生成プロジェクトの `.claude/settings.json`（credential-boundary-evidence.md §3: `sandbox.enabled`・`failIfUnavailable`・`allowUnsandboxedCommands: false`・`credentials` のdeny・`permissions.blockReadsOutsideWorkingDirectories`・`Read` のdeny）。認証方式を制限するキー（`forceLoginMethod`・`forceLoginOrgUUID`・`allowedProviders`・`apiKeyHelper`・`env` での資格情報）を入れないことをCIで検査する（spikes/e40-01/probes/static-scan.mjs の規則を移す案）。`blockReadsOutsideWorkingDirectories` 下では `~/.npmrc` の設定がエラーなしに無視され、`~/.gitconfig` が読めないと git が fatal になる（自作Seatbeltでの機構の実測 N-04・N-06〜N-08。Claude Codeは `~/.gitconfig` を読めるように戻すと文書にある）ため、TN（通常の編集・コマンド実行）の試験に npm の私設registry・認証設定を使う場合と git commit を含める。認証済みセッションでの実測（M-1）は所有者の手動確認",
+   "2026-12-10（E32-12、docs/spikes/E32-12.md 第7節）: サンドボックス有効時、Bashから実行した `kata add` は `.claude/skills` 等の保護パスに書けない（文書の保護パス、自作プロファイルで確認）。`excludedCommands` で `kata` を外すと全権限で動くため推奨設定に入れない。Skillを配るモジュールの導入は、利用者のターミナルで実行する案内とする等を E32-03 と合わせて決める"
   ],
   "title": "Claude Codeのプロジェクト設定ベースライン（認証方式を制限しない）",
   "summary": "ADR-033で決定した保護構成（公式Bashサンドボックス、資格情報のread拒否、権限スキップ無効、managed Hooksのみ許可等）をmanaged settingsとしてイメージに配置し、Claudeの設定・資格情報ディレクトリを揮発領域に置いてsnapshot・バックアップ対象から除外する。",
@@ -34384,7 +34401,8 @@
    "UX-05-AT",
    "AUTH-02-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#311",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -34402,7 +34420,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -34410,7 +34428,6 @@
    "area:frontend",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
