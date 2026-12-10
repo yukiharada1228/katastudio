@@ -1,0 +1,19 @@
+{
+  "id": "cross-language-contract-mismatch",
+  "designItem": "クロス言語契約不一致",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-python"
+  ],
+  "expectedOutputOwners": [
+    "E16-02"
+  ],
+  "expectations": [
+    "生成クライアント（schema.d.ts）が openapi.json に無い POST /v1/median を宣言する: contract.operation-not-in-openapi（error）",
+    "openapi.json の GET /healthz をクライアントが宣言しない: contract.operation-not-in-client（warning）",
+    "POST /v1/summary の operationId が異なる（クライアント summary、契約 summarize）: contract.operation-id-mismatch（error）",
+    "SummaryResponse は stdev が欠け mean の必須が異なる: contract.schema-mismatch。HealthResponse がクライアントに無く、MedianResponse が契約に無い: contract.schema-not-in-client／contract.schema-not-in-openapi",
+    "不一致は解析の欠落ではないため status は complete。一致した操作（POST /v1/summary）だけ、routeのsourcesにクライアントの宣言が入る"
+  ]
+}

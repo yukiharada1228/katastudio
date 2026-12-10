@@ -174,10 +174,13 @@ describe('no VideoQ secrets, environment values or production URLs (security)', 
       const t = text(f);
       expect(t, f).not.toMatch(/videoq/i);
       expect(t, f).not.toMatch(/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]*[A-Za-z]{2,}/);
-      expect(t, f).not.toMatch(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i);
+      // drizzle-kit's snapshot.json carries generated ids (E09-04 initial migration): only in its "id" and "prevIds".
+      const uuidChecked = /^migrations\/[^/]+\/snapshot\.json$/.test(f) ? JSON.stringify({ ...(JSON.parse(t) as object), id: null, prevIds: null }) : t;
+      expect(uuidChecked, f).not.toMatch(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i);
       expect(t, f).not.toMatch(/KATA_CANARY_|sk-ant-|ANTHROPIC_|CLAUDE_CODE_OAUTH|\.credentials\.json/);
       expect(t, f).not.toMatch(/workers\.dev|"account_id"|"database_id"|"routes?"\s*:|"zone_/);
-      for (const m of t.matchAll(/https?:\/\/[^\s"'`)]+/g)) expect(m[0], f).toMatch(/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/);
+      // Loopback only; the port may be interpolated (`${port}`, scripts/dev.ts). `.example` (RFC 2606) is a test's foreign origin.
+      for (const m of t.matchAll(/https?:\/\/[^\s"'`)]+/g)) expect(m[0], f).toMatch(/^http:\/\/(?:(?:localhost|127\.0\.0\.1|\[::1\])(?::(?:\d+|\$\{\w+(?:\(|\}))?)?(?:\/|$)|[a-z]+\.example$)/);
     }
   });
 

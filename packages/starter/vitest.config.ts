@@ -20,7 +20,7 @@ export default defineConfig({
         test: {
           name: "workers",
           include: ["test/**/*.test.ts"],
-          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "test/quality/**", "**/node_modules/**"],
+          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "test/quality/**", "test/contract/**", "**/node_modules/**"],
           // The tests run inside workerd, which has no access to a module cache on the host disk.
           fsModuleCache: false,
           // The first request in a fresh workerd isolate compiles the whole app; on a busy machine that alone can take over 5s.
@@ -52,6 +52,18 @@ export default defineConfig({
           environment: "node",
           include: ["test/quality/**/*.test.ts"],
           testTimeout: 180_000,
+        },
+      },
+      {
+        // The npm scripts contract (E09-04): script names and guards, `npm run dev` (Wrangler and Vite on loopback)
+        // and the db scripts on a temporary local D1 database. Starts real processes, so the files run one by one.
+        test: {
+          name: "contract",
+          environment: "node",
+          include: ["test/contract/**/*.test.ts"],
+          fileParallelism: false,
+          testTimeout: 180_000,
+          hookTimeout: 180_000,
         },
       },
       {

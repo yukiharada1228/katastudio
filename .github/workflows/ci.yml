@@ -30,6 +30,16 @@ jobs:
           cache: npm
       - name: install (lockfile only, no install scripts)
         run: npm ci --ignore-scripts
+      # packages/analyzer-python parses Python with CPython 3.14's ast (E16-02, ADR-009/ADR-052): it finds the
+      # interpreter with `uv python find` (offline) and never runs the analyzed code. Install exactly that version.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: CPython 3.14 for the Python analyzer
+        run: uv python install 3.14
+        env:
+          UV_NO_PROGRESS: '1'
       - name: toolchain
         run: npm run check:toolchain
       - name: typecheck
@@ -105,7 +115,8 @@ jobs:
 
   # The optional Python compute service template (E11-01, ADR-009) is a uv project, not an npm workspace: install
   # exactly from uv.lock, run the tests, and fail if the committed openapi.json differs from the code (AT02) or if a
-  # database / LLM package, import or setting appears (AT03).
+  # database / LLM package, import or setting appears (AT03). E29-03 extends it to connection information and bindings
+  # and checks the checker against tests/fixtures/python-db-policy.
   starter-python:
     name: starter-python (compute service template)
     runs-on: ubuntu-24.04
@@ -131,12 +142,25 @@ jobs:
         run: uv run --frozen pytest
       - name: openapi.json matches the code
         run: uv run --frozen python scripts/export_openapi.py --check
-      - name: compute only (no database or LLM package, import or setting)
-        run: uv run --frozen python scripts/check_no_db.py
+      - name: DB-free (no database or LLM package, import, connection information, binding or setting)
+        run: uv run --frozen python scripts/check_db_free.py
+      # E29-03: the checker itself must pass the positive fixtures and fail every negative one.
+      - name: DB-free check fixtures (tests/fixtures/python-db-policy)
+        run: |
+          set -u
+          fixtures=../../tests/fixtures/python-db-policy
+          for dir in "$fixtures"/positive/*/; do
+            uv run --frozen python scripts/check_db_free.py "$dir" || { echo "::error::$dir should pass"; exit 1; }
+          done
+          for dir in "$fixtures"/negative/*/; do
+            status=0
+            uv run --frozen python scripts/check_db_free.py "$dir" || status=$?
+            if [ "$status" -ne 1 ]; then echo "::error::$dir should fail with exit 1 (got $status)"; exit 1; fi
+          done
 
   # Analyzer determinism on two OSes (E13-02, design §10.4): the same fixtures must enumerate and hash to the
   # committed golden (tests/fixtures/analyzer/revisions.golden.json) on Linux and macOS, and the TypeScript
-  # analyzer's architecture goldens (E16-01) must hold on both.
+  # analyzer's architecture goldens (E16-01) and the Python analyzer's goldens (E16-02) must hold on both.
   determinism:
     name: determinism (${{ matrix.os }})
     strategy:
@@ -155,7 +179,17 @@ jobs:
           cache: npm
       - name: install (lockfile only, no install scripts)
         run: npm ci --ignore-scripts
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: CPython 3.14 for the Python analyzer
+        run: uv python install 3.14
+        env:
+          UV_NO_PROGRESS: '1'
       - name: determinism tests (revision hash, fixture golden, visit orders)
         run: npm run test:determinism --workspace packages/analyzer-core
       - name: architecture goldens (import edges and rule evaluation, visit orders; E16-01)
         run: npm run test:determinism --workspace packages/analyzer-ts
+      - name: Python and OpenAPI goldens (import edges, contract correspondence, visit orders; E16-02)
+        run: npm run test:determinism --workspace packages/analyzer-python

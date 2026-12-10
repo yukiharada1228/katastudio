@@ -1,0 +1,6 @@
+{
+  "name": "compute",
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "files" }],
+  "durable_objects": { "bindings": [{ "name": "STATE", "class_name": "State" }] },
+  "env": { "staging": { "vectorize": [{ "binding": "INDEX", "index_name": "docs" }] } }
+}

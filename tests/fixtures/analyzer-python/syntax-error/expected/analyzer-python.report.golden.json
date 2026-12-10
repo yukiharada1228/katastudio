@@ -1,0 +1,136 @@
+{
+  "contracts": [],
+  "diagnostics": [
+    {
+      "code": "parse-error",
+      "message": "svc/broken.py: SyntaxError at line 4 (CPython 3.14 ast)",
+      "operation": null,
+      "severity": "error",
+      "source": {
+        "path": "svc/broken.py",
+        "range": {
+          "endColumn": 1,
+          "endLine": 4,
+          "startColumn": 1,
+          "startLine": 4
+        }
+      }
+    }
+  ],
+  "files": [
+    {
+      "lineCount": 5,
+      "path": "pyproject.toml",
+      "reason": null,
+      "role": "python-project",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 0,
+      "path": "svc/__init__.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 5,
+      "path": "svc/broken.py",
+      "reason": "parse-error",
+      "role": "python",
+      "status": "failed"
+    },
+    {
+      "lineCount": 3,
+      "path": "svc/good.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 4,
+      "path": "svc/ok.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 23,
+      "path": "uv.lock",
+      "reason": null,
+      "role": "python-project",
+      "status": "analyzed"
+    }
+  ],
+  "imports": [
+    {
+      "callee": null,
+      "form": "from",
+      "path": "svc/ok.py",
+      "source": {
+        "path": "svc/ok.py",
+        "range": {
+          "endColumn": 30,
+          "endLine": 3,
+          "startColumn": 1,
+          "startLine": 3
+        }
+      },
+      "specifier": "svc.broken",
+      "target": {
+        "kind": "file",
+        "path": "svc/broken.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "svc/ok.py",
+      "source": {
+        "path": "svc/ok.py",
+        "range": {
+          "endColumn": 21,
+          "endLine": 4,
+          "startColumn": 1,
+          "startLine": 4
+        }
+      },
+      "specifier": "svc",
+      "target": {
+        "kind": "file",
+        "path": "svc/__init__.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "submodule",
+      "path": "svc/ok.py",
+      "source": {
+        "path": "svc/ok.py",
+        "range": {
+          "endColumn": 21,
+          "endLine": 4,
+          "startColumn": 1,
+          "startLine": 4
+        }
+      },
+      "specifier": "svc.good",
+      "target": {
+        "kind": "file",
+        "path": "svc/good.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    }
+  ],
+  "parser": "3.14",
+  "pythonRoots": [
+    ""
+  ],
+  "revision": "sha256:f2e72cf0f6129a2b935f977385351d8fcc9494ca6ffa8c37577adb01fe6ce1b0",
+  "revisionPartial": false,
+  "stdlibImports": []
+}

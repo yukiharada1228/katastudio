@@ -1,0 +1,7 @@
+{
+  // A worker config without any storage binding.
+  "name": "compute-proxy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "vars": { "KATA_COMPUTE_URL": "http://127.0.0.1:8001" }
+}

@@ -21,7 +21,8 @@ export const ja: Messages = {
     INTERNAL_SERVER_ERROR: "サーバーで問題が発生しました。",
   },
   home: {
-    title: "アプリ",
+    title: "ようこそ",
+    lead: "アプリが起動しました。画面と機能は、作りながらここに追加されます。",
   },
   notFound: {
     title: "ページが見つかりません",

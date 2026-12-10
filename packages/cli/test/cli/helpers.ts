@@ -31,14 +31,26 @@ export interface CliResult {
   stderr: string;
 }
 
-export async function kata(argv: string[], opts: { cwd: string; registry?: BundledRegistryRef; operationId?: string }): Promise<CliResult> {
+export interface KataOptions {
+  cwd: string;
+  registry?: BundledRegistryRef;
+  operationId?: string;
+  env?: Record<string, string | undefined>;
+  stdinIsTTY?: boolean;
+  /** true: a random operation ID, as the bin uses. */
+  randomOperationId?: boolean;
+}
+
+export async function kata(argv: string[], opts: KataOptions): Promise<CliResult> {
   let stdout = '', stderr = '';
   const code = await run(argv, {
     cwd: opts.cwd,
     stdout: (t) => (stdout += t),
     stderr: (t) => (stderr += t),
     ...(opts.registry ? { registry: opts.registry } : {}),
-    operationId: opts.operationId ?? GOLDEN_OPERATION_ID,
+    ...(opts.randomOperationId === true ? {} : { operationId: opts.operationId ?? GOLDEN_OPERATION_ID }),
+    ...(opts.env ? { env: opts.env } : {}),
+    ...(opts.stdinIsTTY !== undefined ? { stdinIsTTY: opts.stdinIsTTY } : {}),
   });
   return { code, stdout, stderr };
 }
@@ -153,14 +165,23 @@ export function installAuth(project: string, manifestSha256: string): ModuleLock
   return lock;
 }
 
-/** SHA-256 over every entry of a tree: relative path, type, mode, mtime, size and content (or link target). */
-export function treeDigest(root: string): string {
+/**
+ * SHA-256 over every entry of a tree: relative path, type, mode, mtime, size and content (or link target). The
+ * operation log (`.studio/logs/`, E37-06) is the one place every command writes to, so it is left out by default.
+ */
+export function treeDigest(root: string, options: { includeOperationLog?: boolean } = {}): string {
   const h = createHash('sha256');
   const walk = (rel: string) => {
     const abs = rel ? join(root, rel) : root;
     for (const name of readdirSync(abs).sort()) {
       const r = rel ? `${rel}/${name}` : name;
       const st = lstatSync(join(root, r));
+      if (options.includeOperationLog !== true && r === '.studio/logs') continue;
+      // Creating `.studio/logs/` changes `.studio/` (and creates it when missing): compare its contents only.
+      if (options.includeOperationLog !== true && r === '.studio' && st.isDirectory()) {
+        if (readdirSync(join(root, r)).some((n) => n !== 'logs')) walk(r);
+        continue;
+      }
       h.update(`${r}\0${st.mode}\0${st.mtimeMs}\0${st.size}\0`);
       if (st.isSymbolicLink()) h.update(readlinkSync(join(root, r)));
       else if (st.isDirectory()) walk(r);

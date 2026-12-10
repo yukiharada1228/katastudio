@@ -1,0 +1,5 @@
+[project]
+name = "kata-compute"
+version = "0.0.0"
+requires-python = ">=3.13"
+dependencies = ["fastapi==0.165.0", "pydantic==2.14.4"]

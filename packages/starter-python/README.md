@@ -15,10 +15,30 @@ It runs on your own PC next to the app (`127.0.0.1`); nothing is hosted. An app 
 - no LLM SDK (ADR-050);
 - no Studio credential, management endpoint or Studio session.
 
-`scripts/check_no_db.py` (also run by the tests) checks the lockfile, the declared dependencies, the imports of
-every `*.py` under this directory except `.venv`, and the settings. Imports include `importlib.import_module` and
-`__import__` calls, also through an alias or with `name=`, when the module name is a constant string. It is a static
-check, not run-time isolation; module names computed at run time are not resolved.
+`scripts/check_db_free.py` (also run by the tests and CI) checks every file under this directory except `.venv` and
+caches:
+
+- dependencies: `uv.lock` and `pyproject.toml` (both required) and any `requirements*.txt`;
+- imports of every `*.py`: `import`, `from ... import`, and calls of `import_module`, `__import__`, `find_spec`,
+  `find_loader`, `pkgutil.get_loader` / `resolve_name` and `runpy.run_module` (through any module alias or a star
+  import, with `name=`, a relative name resolved against a constant `package`) whose module name is a constant
+  string. Import functions are followed by their own name only: a non-constant module name or package, a relative
+  `__import__`, an import function bound to another name (assignment, class attribute, `import ... as`), passed as
+  a value or reached through `getattr` / a subscript, and any use of a spec/path loader (`module_from_spec`,
+  `exec_module`, `spec_from_file_location`, `runpy.run_path`) are reported as **unresolved** and fail the check;
+  so does a file that does not parse;
+- connection information: database URLs / DSNs and database-like variable names in `*.py` (`os.getenv`,
+  `os.environ`), env files (`.env*`, `*.env`), `Dockerfile` / compose files and config files (TOML, JSON, YAML,
+  INI), and database images (`image: postgres:17`);
+- bindings: wrangler-style `d1_databases`, `hyperdrive`, `kv_namespaces`, `r2_buckets`, `durable_objects`,
+  `vectorize`;
+- the names `app.settings.Settings` reads from the environment.
+
+Findings give the file, the line and the kind, never the matched value. It is a static check, not run-time
+isolation: a module name or a DSN built at run time, `exec` / `eval`, computed attributes, `sys.modules`, `ctypes`
+and C extensions, and lower-case config keys are not resolved.
+Pass a directory to check another service (`uv run python scripts/check_db_free.py path/to/service`; the settings
+step is skipped there because it imports code). Fixtures: `tests/fixtures/python-db-policy/` at the repository root.
 
 ## Commands
 
@@ -30,7 +50,7 @@ uv run pytest                                     # tests
 uv run python -m app                              # serve on http://127.0.0.1:8001
 uv run python scripts/export_openapi.py           # regenerate openapi.json after changing a model or endpoint
 uv run python scripts/export_openapi.py --check   # fail if openapi.json is stale (CI)
-uv run python scripts/check_no_db.py              # compute-only check
+uv run python scripts/check_db_free.py            # DB-free check (exit 1 with file:line findings)
 ```
 
 Settings (environment): `KATA_COMPUTE_HOST` (default `127.0.0.1`), `KATA_COMPUTE_PORT` (default `8001`),

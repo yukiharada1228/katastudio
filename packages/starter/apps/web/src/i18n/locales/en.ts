@@ -19,7 +19,8 @@ export const en = {
     INTERNAL_SERVER_ERROR: "Something went wrong on the server.",
   },
   home: {
-    title: "Your app",
+    title: "Welcome",
+    lead: "Your app is running. Its screens and features are added here as you build it.",
   },
   notFound: {
     title: "Page not found",

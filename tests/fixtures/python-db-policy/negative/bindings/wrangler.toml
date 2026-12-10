@@ -1,0 +1,15 @@
+name = "compute"
+main = "src/index.ts"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "app"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[[hyperdrive]]
+binding = "HYPERDRIVE"
+id = "00000000000000000000000000000000"
+
+[[env.production.kv_namespaces]]
+binding = "CACHE"
+id = "00000000000000000000000000000000"

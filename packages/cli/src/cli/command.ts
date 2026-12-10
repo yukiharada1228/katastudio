@@ -15,6 +15,8 @@ export interface OptionSpec {
   short?: string;
   /** Placeholder shown in help for a string option, e.g. "<name>". */
   valueName?: string;
+  /** 'digest': the value is a hex digest (Git commit, SHA-256); only then does the operation log keep it (E37-06). */
+  valueKind?: 'digest';
   description: string;
 }
 

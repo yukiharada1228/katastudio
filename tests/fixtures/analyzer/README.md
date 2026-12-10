@@ -26,8 +26,8 @@ revisions.golden.json   # 全caseのファイル列挙とrevision（packages/ana
 | `syntax-error` | 構文エラー | E16-01、E17-01 |
 | `huge-file` | 巨大ファイル | E17-01 |
 | `symlink` | symlink | E13-02（列挙の方針はここで確定） |
-
-§10.4のうち「Python optional」と「クロス言語契約不一致」はE16-02（`analyzer-python`）でfixtureを追加する。
+| `python-optional` | Python optional | E16-02 |
+| `cross-language-contract-mismatch` | クロス言語契約不一致 | E16-02 |
 
 `status: skeleton` は、入力だけがあり、グラフのgolden（`<case>/expected/<analyzer>.golden.json`）が未作成であることを示す。各Analyzerの実装Issueが、`@katastudio/analyzer-core` の `formatEnvelopeGolden` と `checkGolden` でgoldenを追加し、statusを更新する。
 
@@ -36,6 +36,8 @@ E16-01（`packages/analyzer-ts` のアーキテクチャ解析）は、`reservat
 E14-01（`packages/analyzer-db` のDrizzle schema解析）は、`composite-fk` と `db-drift` に、golden `<case>/expected/analyzer-db.schema.golden.json`（table・列・制約の抽出結果）と `<case>/expected/analyzer-db.graph.golden.json`（グラフ）を追加した。`db-drift` のgoldenは宣言（`src/db/schema.ts`）の側だけで、実DB（`actual-db.sql`）との差分はE14-02が追加する。statusは `skeleton` のままとする。§10.4に無いcase（動的な列、relations()だけの関係、自己参照FK、table 0件、構文エラー、別ファイルの列helper等）は `tests/fixtures/analyzer-db/`。
 
 E15-01（`packages/analyzer-ts` のDomain解析、ADR-007）は、`reservation-domain`・`union-states`・`ambiguous-function` にgolden `<case>/expected/analyzer-ts.domain.golden.json` を追加した。3件ともkitのマーカーもADR-041の配置も持たないため要素は0件で、`src/domain/` のexportは「規約外の場所」として未分類に列挙される（`fixture.json` の期待を更新した。`project/` は変えていない）。マーカーで書いたfixtureは `tests/fixtures/analyzer-domain/`。
+
+E16-02（`packages/analyzer-python` のPython・OpenAPI解析）は、§10.4の「Python optional」（`python-optional`。Pythonモジュール未導入のTypeScriptだけのアプリ）と「クロス言語契約不一致」（`cross-language-contract-mismatch`。openapi.jsonと生成クライアント `schema.d.ts` が食い違う）を追加し、golden `<case>/expected/analyzer-python.report.golden.json`・`analyzer-python.graph.golden.json` を置いた。契約の設定（openapi.jsonとクライアントの組）は `<case>/analyzer-python.json`（`project/` の外）。statusは `skeleton` のままとする。§10.4に無いcase（Pythonモジュール導入済み、動的import・解決の境界、構文エラー）は `tests/fixtures/analyzer-python/`。
 
 ## 規則
 

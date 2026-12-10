@@ -21,9 +21,12 @@ function renderAt(path: string) {
 }
 
 describe("routes of the starter", () => {
-  it("renders the start page at / and the not-found page elsewhere", async () => {
+  it("renders the welcome screen at / (E09-04), without example data", async () => {
     renderAt("/");
-    expect(await screen.findByRole("heading", { name: "Your app" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Welcome" })).toBeTruthy();
+    expect(screen.getByText("Your app is running. Its screens and features are added here as you build it.")).toBeTruthy();
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(screen.queryByRole("list")).toBeNull();
   });
 
   it("edge: an unknown path renders the not-found page", async () => {

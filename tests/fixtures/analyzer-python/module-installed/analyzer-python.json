@@ -1,0 +1,10 @@
+{
+  "contracts": [
+    {
+      "openapi": "apps/python/openapi.json",
+      "clients": [
+        "packages/adapters/inference-http/schema.d.ts"
+      ]
+    }
+  ]
+}

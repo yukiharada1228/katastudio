@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-python@0.0.0",
+  "revision": "sha256:ce954fbc3e27a3423ed345fb09655eb1b64398de66bc11d15c96fb8138ca9715",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 0,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 0
+  },
+  "files": [],
+  "nodes": [],
+  "edges": [],
+  "diagnostics": [
+    {
+      "code": "python.no-target",
+      "evidence": [],
+      "message": "no Python file and no OpenAPI contract: the optional Python service is not part of this project (nothing to analyze).",
+      "relatedIds": [],
+      "severity": "info"
+    }
+  ]
+}

@@ -2,17 +2,23 @@
   "name": "kata-starter",
   "version": "0.0.0",
   "private": true,
-  "description": "KataStudio generated-app template: API base (Hono + tRPC on Workers, local D1) and web base (React Router, TanStack Query, tRPC client)",
+  "description": "KataStudio generated-app template: welcome screen, API base (Hono + tRPC on Workers, local D1), web base (React Router, TanStack Query, tRPC client) and the npm scripts contract",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=26.0.0 <27"
   },
   "scripts": {
+    "dev": "node scripts/dev.ts",
+    "build": "node scripts/wrangler.ts deploy --dry-run --outdir dist && vite build --config apps/web/vite.config.ts",
     "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.inner.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.node.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-fixture.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "build": "wrangler deploy --dry-run --outdir dist && vite build --config apps/web/vite.config.ts",
+    "db:generate": "node scripts/not-available.ts db:generate",
+    "db:check": "node scripts/not-available.ts db:check",
+    "db:status": "node scripts/wrangler.ts d1 migrations list DB --local",
+    "db:migrate:local": "node scripts/wrangler.ts d1 migrations apply DB --local",
+    "architecture:check": "node scripts/not-available.ts architecture:check Meanwhile npm run typecheck and npm run lint check the layer boundaries.",
     "test:storybook": "vitest run --config vitest.storybook.config.ts",
     "build-storybook": "storybook build --output-dir storybook-static --quiet",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1 --no-open --no-version-updates"
