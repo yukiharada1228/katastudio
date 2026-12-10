@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "command": "check",
+  "operationId": "op_01JZ8XB3D4E5",
+  "status": "verification-failed",
+  "exitCode": 4,
+  "dryRun": false,
+  "revision": { "base": "1e8727000000000000000000000000000000cafe", "dirty": true },
+  "planDigest": null,
+  "diagnostics": [
+    {
+      "ruleId": "arch/dep/domain-pure",
+      "severity": "error",
+      "sourcePath": "packages/modules/auth/domain/user.ts",
+      "sourceRange": { "startLine": 3, "startColumn": 1, "endLine": 3, "endColumn": 52 },
+      "message": "domain must not import packages outside the module (drizzle-orm)."
+    },
+    {
+      "ruleId": "tsc/TS2322",
+      "severity": "error",
+      "sourcePath": "packages/modules/auth/application/sign-in.ts",
+      "sourceRange": { "startLine": 12, "endLine": 12 },
+      "message": "Type 'string' is not assignable to type 'UserId'."
+    },
+    {
+      "ruleId": "kata/check-not-run",
+      "severity": "warning",
+      "message": "db:verify did not run because typecheck failed; it is reported as not run, not as passed."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "command": "recover",
+  "operationId": "op_01JZ8XC6F7G8",
+  "status": "recovery-required",
+  "exitCode": 5,
+  "dryRun": false,
+  "revision": { "base": null, "dirty": null },
+  "planDigest": null,
+  "diagnostics": [
+    {
+      "ruleId": "kata/foreign-edit",
+      "severity": "error",
+      "sourcePath": "packages/modules/auth/index.ts",
+      "message": "packages/modules/auth/index.ts was edited by someone else during apply. Nothing was changed; resolve it, then run kata recover."
+    }
+  ],
+  "recovery": [
+    { "path": "packages/modules/auth/domain/user.ts", "state": "applied" },
+    { "path": "packages/modules/auth/index.ts", "state": "foreign" },
+    { "path": "apps/api/src/composition.ts", "state": "not-applied" }
+  ]
+}
