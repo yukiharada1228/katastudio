@@ -34,7 +34,9 @@
     "license_scope": "委任に基づき決めたのは版の契約と、許容的ライセンス（allowed_direct_licenses）の直接依存の許可だけ。LICENSING.md が「未決」とするnpm依存の同梱・再配布と、コピーレフト等のライセンス（licenses_pending_owner と closure の not_permissive）を生成アプリの依存として受け入れるかは、規約・ライセンスの解釈が変わる判断として所有者に残す（docs/planning/delegation.md、ADR-049）",
     "licenses_pending_owner": {
       "MPL-2.0": "lightningcss の Linux 用バイナリ4件（tailwindcss のビルドが使う）。版の契約には含めるが、ライセンスの受入は所有者の判断待ち（license_approval: pending-owner）。npmから取得するだけで改変・同梱しない、という前提の事実だけを記録する"
-    }
+    },
+    "forbidden_dependency": "reject",
+    "exceptions": "exceptions の1件は、許可リストに無い・excluded・版や区分の違う直接依存、または未承認の overrides の1宣言（name・version・dependency_type が一致するもの）を期限まで許す。reason・approver（役割かアカウント名。メールアドレス等の個人情報は書かない）・expires（YYYY-MM-DD、その日のUTC終わりまで有効）を必須とし、期限切れは不合格（ADR-048 の audit 例外と同じ書式）。forbidden の依存は例外にできない（ADR-031 の変更が要る）。検査は packages/starter/scripts/check-dependencies.mjs（npm run deps:check、E38-04）"
   },
   "packages": [
     {
@@ -5371,5 +5373,80 @@
         "@videoq/trpc"
       ]
     }
-  ]
+  ],
+  "forbidden": [
+    {
+      "name": "@tanstack/react-router",
+      "reason": "別のルーター（TanStack Router）。ルーターは React Router（設計書§26.2、FE-04）"
+    },
+    {
+      "name": "@tanstack/react-router-*",
+      "reason": "TanStack Router の周辺パッケージ（devtools、with-query 等）"
+    },
+    {
+      "name": "@tanstack/router-*",
+      "reason": "TanStack Router の本体・plugin・generator・devtools"
+    },
+    {
+      "name": "@tanstack/react-start",
+      "reason": "TanStack Start（TanStack Router を前提にした別のフレームワーク）"
+    },
+    {
+      "name": "wouter",
+      "reason": "別のルーター。ルーターは React Router"
+    },
+    {
+      "name": "next",
+      "reason": "Next.js（別のルーター・フレームワーク）。生成アプリは React Router＋Vite と Hono on Workers"
+    },
+    {
+      "name": "zustand",
+      "reason": "別の状態管理。サーバ状態は TanStack Query＋tRPC に集約する（設計書§26.3）"
+    },
+    {
+      "name": "jotai",
+      "reason": "別の状態管理（同上）"
+    },
+    {
+      "name": "recoil",
+      "reason": "別の状態管理（同上）"
+    },
+    {
+      "name": "valtio",
+      "reason": "別の状態管理（同上）"
+    },
+    {
+      "name": "redux",
+      "reason": "別の状態管理（同上）"
+    },
+    {
+      "name": "react-redux",
+      "reason": "別の状態管理（同上）"
+    },
+    {
+      "name": "@reduxjs/toolkit",
+      "reason": "別の状態管理（同上）"
+    },
+    {
+      "name": "mobx",
+      "reason": "別の状態管理（同上）"
+    },
+    {
+      "name": "mobx-react*",
+      "reason": "別の状態管理（同上）"
+    },
+    {
+      "name": "shadcn",
+      "reason": "shadcn/ui の CLI（旧UI。標準デザインシステムは Astryx、ADR-032）"
+    },
+    {
+      "name": "shadcn-ui",
+      "reason": "shadcn/ui の旧CLI（旧UI。ADR-032）"
+    },
+    {
+      "name": "@digital-go-jp/*",
+      "reason": "デジタル庁デザインシステム由来の旧UI（VideoQ の旧UI、ADR-032 で除外）"
+    }
+  ],
+  "exceptions": []
 }
