@@ -38,6 +38,58 @@
   },
   "packages": [
     {
+      "name": "@astryxdesign/cli",
+      "classification": "core",
+      "version": "0.7.20",
+      "version_basis": "ADR-032",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "cli",
+      "reason": "Astryx公式CLI（bin名 astryx、engines.node >=22.13.0）。package.json の script（node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs）から component・search・docs・template（標準出力）・doctor を呼ぶ。init・swizzle・theme・upgrade --apply の扱いは docs/design-system/astryx-contract.md",
+      "note": "VideoQの依存ではない（VideoQにAstryxは無い）。版はADR-032（E39-01、2026-12-10）で固定。npm registryの公開日 2026-12-07。@astryxdesign/* は同一版で連動して更新する（theme-neutral の peer が core を完全一致で要求する）。postinstall（scripts/postinstall.mjs）は `astryx init` を促す1行を標準出力に出すだけで、ファイル書込・通信は無い（0.7.20のtarballで確認）",
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@astryxdesign/core",
+      "classification": "core",
+      "version": "0.7.20",
+      "version_basis": "ADR-032",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "標準デザインシステム（設計書§28、DS-01）。コンパイル済みの部品（dist）と CSS（reset.css、astryx.css、tailwind-theme.css）を使う。StyleXのソース（src、exports の source 条件）は使わない",
+      "note": "VideoQの依存ではない（VideoQにAstryxは無い）。版はADR-032（E39-01、2026-12-10）で固定。npm registryの公開日 2026-12-07。@astryxdesign/* は同一版で連動して更新する（theme-neutral の peer が core を完全一致で要求する）。postinstall は `astryx init` を促す1行を出すだけ（ファイル書込・通信なし）。tarballにLICENSEファイルが無く、package.json の license が根拠（リポジトリ meta/astryx の LICENSE はMIT）",
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@astryxdesign/theme-neutral",
+      "classification": "core",
+      "version": "0.7.20",
+      "version_basis": "ADR-032",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "初期テーマ（Neutral）。theme.css と、Provider用の `@astryxdesign/theme-neutral/built` を使う（素の `@astryxdesign/theme-neutral` はStyleXソースビルド用のため使わない）",
+      "note": "VideoQの依存ではない（VideoQにAstryxは無い）。版はADR-032（E39-01、2026-12-10）で固定。npm registryの公開日 2026-12-07。@astryxdesign/* は同一版で連動して更新する（theme-neutral の peer が core を完全一致で要求する）。peer は @astryxdesign/core 0.7.20（完全一致）。dependencies は lucide-react ^1.66.0（許可リストの 1.77.0 で満たす）。同梱フォントFigtree（OFL-1.1、latin・latin-extのみ）は fonts/figtree.LICENSE.txt を持つ。tarballのルートにLICENSEファイルは無い",
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
       "name": "@better-auth/api-key",
       "classification": "optional",
       "version": "1.7.29",
@@ -772,6 +824,22 @@
         "import_files": 68,
         "import_files_extracted": 2
       },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@stylexjs/stylex",
+      "classification": "core",
+      "version": "0.19.2",
+      "version_basis": "ADR-032",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "peer",
+      "reason": "@astryxdesign/core の peer（^0.19.0）。コンパイル済みのdistも実行時に import する（dist/Button/Button.js 等）ため実行時依存として宣言する。アプリのコードから直接 import しない（stylex.create・xstyle は使わない。ADR-032）",
+      "note": "VideoQの依存ではない。版はADR-032（E39-01、2026-12-10）で固定。npm registryの latest（2026-11-12更新）。tarballにLICENSEファイルが無く、package.json の license と、gitHead（facebook/stylex@d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa）の LICENSE（MIT）が根拠",
       "license_text": {
         "files": [],
         "recognised": [],
@@ -4550,28 +4618,7 @@
       }
     }
   ],
-  "pending": [
-    {
-      "name": "@astryxdesign/cli",
-      "adr": "ADR-032",
-      "reason": "ADR-032（Astryx採用・固定版）が proposed のため未許可。決定後に版とライセンスを確認して追加する"
-    },
-    {
-      "name": "@astryxdesign/core",
-      "adr": "ADR-032",
-      "reason": "ADR-032（Astryx採用・固定版）が proposed のため未許可。決定後に版とライセンスを確認して追加する"
-    },
-    {
-      "name": "@astryxdesign/theme-neutral",
-      "adr": "ADR-032",
-      "reason": "ADR-032（Astryx採用・固定版）が proposed のため未許可。決定後に版とライセンスを確認して追加する"
-    },
-    {
-      "name": "@stylexjs/stylex",
-      "adr": "ADR-032",
-      "reason": "ADR-032（Astryx採用・固定版）が proposed のため未許可。決定後に版とライセンスを確認して追加する"
-    }
-  ],
+  "pending": [],
   "overrides": {
     "videoq": [
       {
@@ -4866,6 +4913,30 @@
       "peer": "@cloudflare/workers-types",
       "videoq_range": "^5.20261119.1",
       "note": "VideoQ の wrangler 4.166.0。契約の wrangler 4.167.0 は ^5.20261123.1（npm view、2026-12-10）で、@cloudflare/workers-types 5.20261129.1 が満たす"
+    },
+    {
+      "package": "@astryxdesign/theme-neutral",
+      "peer": "@astryxdesign/core",
+      "videoq_range": "0.7.20",
+      "note": "VideoQに無い（npm registry、0.7.20のpeer）。完全一致。@astryxdesign/* は同じ版にする（ADR-032）"
+    },
+    {
+      "package": "@astryxdesign/core",
+      "peer": "@stylexjs/stylex",
+      "videoq_range": "^0.19.0",
+      "note": "VideoQに無い（npm registry、0.7.20のpeer）。0.19.2 で満たす"
+    },
+    {
+      "package": "@astryxdesign/core",
+      "peer": "react",
+      "videoq_range": ">=19.0.0",
+      "note": "VideoQに無い（npm registry、0.7.20のpeer）。react・react-dom 19.3.1 で満たす"
+    },
+    {
+      "package": "@astryxdesign/cli",
+      "peer": "@astryxdesign/core",
+      "videoq_range": "*",
+      "note": "VideoQに無い（npm registry、0.7.20のpeer）。運用上は core と同じ版にする（ADR-032）"
     }
   ],
   "multiple_versions": [
@@ -5140,8 +5211,8 @@
       "id": "D07",
       "design": "§26.2 Astryx（@astryxdesign/core・theme-neutral・cli、@stylexjs/stylex）は core、ADR-032 で固定",
       "status": "differs",
-      "videoq": "VideoQ に Astryx は無い。ADR-032 は proposed",
-      "handling": "許可リストに入れず pending とする。ADR-032 の決定後に追加する",
+      "videoq": "VideoQ に Astryx は無い。ADR-032 は accepted（E39-01、2026-12-10）",
+      "handling": "ADR-032 の固定版（@astryxdesign/* 0.7.20、@stylexjs/stylex 0.19.2）で許可リストに追加した（version_basis: ADR-032）。@astryxdesign/cli は設計書§26.2どおり dev。@astryxdesign/build はStyleXソースビルド用のため許可しない",
       "packages": [
         "@astryxdesign/core",
         "@astryxdesign/theme-neutral",
