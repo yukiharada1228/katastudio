@@ -5,7 +5,7 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['node_modules/**', '.claude/**', '**/dist/**', '**/coverage/**', 'tests/fixtures/**', 'planning/**', 'docs/**', 'spikes/**', '**/*.py',
+  { ignores: ['node_modules/**', '.claude/**', '**/dist/**', '**/storybook-static/**', '**/coverage/**', 'tests/fixtures/**', 'planning/**', 'docs/**', 'spikes/**', '**/*.py',
     // the generated-app template is its own npm project with its own lint config and dependencies (E09-02)
     'packages/starter/**'] },
   js.configs.recommended,
@@ -15,4 +15,10 @@ export default defineConfig(
     rules: { '@typescript-eslint/no-floating-promises': 'error' },
   },
   { files: ['**/*.js', '**/*.mjs'], extends: [tseslint.configs.disableTypeChecked] },
+  // The UI packages' Storybook files are outside their tsconfig.json (Storybook's type definitions need skipLibCheck,
+  // ADR-032 (14)); they are linted with the package's tsconfig.storybook.json.
+  {
+    files: ['packages/*/.storybook/**/*.ts', 'packages/*/stories/**/*.tsx'],
+    languageOptions: { parserOptions: { projectService: false, project: ['packages/*/tsconfig.storybook.json'], tsconfigRootDir: import.meta.dirname } },
+  },
 );

@@ -229,7 +229,8 @@ describe('dependencies follow the allowlist (ADR-031) and the license boundary (
     const root = JSON.parse(readFileSync('package.json', 'utf8')) as { workspaces: string[] };
     expect(root.workspaces).toContain('!packages/starter');
     const rootLock = JSON.parse(readFileSync('package-lock.json', 'utf8')) as { packages: Record<string, unknown> };
-    expect(Object.keys(rootLock.packages).filter((k) => k.includes('packages/starter'))).toEqual([]);
+    // packages/starter itself, not packages/starter-ui (a root workspace whose sources are copied into the starter)
+    expect(Object.keys(rootLock.packages).filter((k) => /(?:^|\/)packages\/starter(?:\/|$)/.test(k))).toEqual([]);
   });
 
   it('defines the standard scripts and keeps dependency install scripts off', () => {

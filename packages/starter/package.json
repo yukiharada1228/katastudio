@@ -2,7 +2,7 @@
   "name": "kata-starter",
   "version": "0.0.0",
   "private": true,
-  "description": "KataStudio generated-app template: welcome screen, API base (Hono + tRPC on Workers, local D1), web base (React Router, TanStack Query, tRPC client) and the npm scripts contract",
+  "description": "KataStudio generated-app template: welcome screen, API base (Hono + tRPC on Workers, local D1), web base (React Router, TanStack Query, tRPC client), the UI base (starter-ui: app theme, CSS entry with the fixed layer order) and the npm scripts contract",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.ts",
-    "build": "node scripts/wrangler.ts deploy --dry-run --outdir dist && vite build --config apps/web/vite.config.ts",
+    "build": "node scripts/wrangler.ts deploy --dry-run --outdir dist && vite build --config apps/web/vite.config.ts && node scripts/check-css-layers.ts --entry apps/web/src/ui/app.css && node scripts/check-css-layers.ts dist/web",
     "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.inner.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.node.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-fixture.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
@@ -26,7 +26,10 @@
     "storybook": "storybook dev --port 6006 --host 127.0.0.1 --no-open --no-version-updates"
   },
   "dependencies": {
+    "@astryxdesign/core": "0.7.20",
+    "@astryxdesign/theme-neutral": "0.7.20",
     "@hono/trpc-server": "0.4.2",
+    "@stylexjs/stylex": "0.19.2",
     "@tanstack/react-query": "5.108.3",
     "@trpc/client": "11.32.2",
     "@trpc/server": "11.32.2",

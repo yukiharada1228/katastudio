@@ -1,0 +1,15 @@
+/* CSS entry of the app (ADR-032 (3), docs/design-system/astryx-contract.md section 3). The only stylesheet the
+   entry imports, and the first one the page loads. The layer line comes before every import; the imports are the
+   split form in this order (the bulk `@import "tailwindcss"` cannot declare the order). Change the look through
+   design-tokens.ts, never by redefining the design system's tokens (--color-*, --spacing-*, ...) or its internal
+   variables (--_*) here. Checked by scripts/check-css-layers.ts (the entry, and the built CSS).
+   Source: packages/starter-ui of KataStudio (MIT), copied into the generated app as apps/web/src/ui/app.css. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import "@astryxdesign/theme-neutral/fonts.css";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);

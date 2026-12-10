@@ -68,7 +68,10 @@ describe("commands", () => {
   });
 
   it("Wrangler runs through scripts/wrangler.ts, locally only", () => {
-    expect(scripts.build).toMatch(/^node scripts\/wrangler\.ts deploy --dry-run --outdir dist && vite build --config apps\/web\/vite\.config\.ts$/);
+    // build: the API bundle (dry run), the web bundle, then the CSS layer check of the entry and the output (E39-02)
+    expect(scripts.build).toMatch(
+      /^node scripts\/wrangler\.ts deploy --dry-run --outdir dist && vite build --config apps\/web\/vite\.config\.ts && node scripts\/check-css-layers\.ts --entry apps\/web\/src\/ui\/app\.css && node scripts\/check-css-layers\.ts dist\/web$/,
+    );
     // E26-02: the db scripts check before they run Wrangler (db:migrate:local) or read the local database
     // read-only (db:status); drizzle-kit runs only through scripts/db/ (generate and check).
     expect(scripts["db:status"]).toBe("node scripts/db/status.ts");

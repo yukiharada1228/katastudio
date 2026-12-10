@@ -5,7 +5,7 @@
 import { fileURLToPath } from 'node:url';
 import { CORE_TEMPLATE_FILE, type CoreTemplateRef } from './template.ts';
 
-export const CORE_TEMPLATE_SHA256 = '059d28a1eaa8c4cb94852e5864283169ac9a50629692d2eb2931c48daa67f3d2';
+export const CORE_TEMPLATE_SHA256 = 'a195c6f451ccc3b244c7ac0dc7e339ab81df51d4d557a439552fb24d7a18923e';
 
 /** packages/cli/core/core-template.json, from both src/core/ and dist/core/. */
 export const CORE_TEMPLATE_PATH = fileURLToPath(new URL(`../../core/${CORE_TEMPLATE_FILE}`, import.meta.url));

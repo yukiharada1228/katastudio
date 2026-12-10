@@ -1,0 +1,11 @@
+{
+  // The Storybook configuration (.storybook) and the stories only, with skipLibCheck: true: Storybook 10.6.9's own type
+  // definitions fail with skipLibCheck: false on TypeScript 6 and 7 (ADR-032 (14), docs/spikes/E39-06.md §3.1).
+  // Everything else stays in tsconfig.json with skipLibCheck: false. The root ESLint config lints these files with
+  // this project.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": true
+  },
+  "include": [".storybook/*.ts", "stories/**/*.tsx"]
+}

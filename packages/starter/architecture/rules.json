@@ -99,7 +99,9 @@
         "@trpc/client",
         "@trpc/tanstack-react-query",
         "i18next",
-        "react-i18next"
+        "react-i18next",
+        "@astryxdesign/core",
+        "@astryxdesign/theme-neutral"
       ]
     }
   ],
