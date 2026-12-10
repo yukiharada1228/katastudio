@@ -1,0 +1,515 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "id": "d30e86fb-2f0b-4add-bc00-b6790e38338f",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "ddl": [
+    {
+      "name": "idempotency_keys",
+      "entityType": "tables"
+    },
+    {
+      "name": "projects",
+      "entityType": "tables"
+    },
+    {
+      "name": "workspaces",
+      "entityType": "tables"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "owner_id",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "operation",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "key",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "request_hash",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "response",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "expires_at",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "projects",
+      "name": "id",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "projects",
+      "name": "name",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "projects",
+      "name": "root_path",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "projects",
+      "name": "template_version",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "projects",
+      "name": "template_hash",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "projects",
+      "name": "created_at",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "projects",
+      "name": "updated_at",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "projects",
+      "name": "deleted_at",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "id",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "project_id",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "owner_id",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "status",
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "generation",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "version",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "launch_attempt",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "retry_at",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "running_since",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "failure_code",
+      "type": "text",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "failure_attempts",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "failure_exit_code",
+      "type": "integer",
+      "notNull": false,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "workspaces",
+      "name": "updated_at",
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "entityType": "columns"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_expires_at_idx",
+      "columns": [
+        {
+          "value": "expires_at",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
+      "table": "projects",
+      "name": "projects_root_path_unique",
+      "columns": [
+        {
+          "value": "root_path",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
+      "table": "projects",
+      "name": "projects_deleted_at_idx",
+      "columns": [
+        {
+          "value": "deleted_at",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_project_active_unique",
+      "columns": [
+        {
+          "value": "project_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": true,
+      "where": "status <> 'deleted'",
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_project_id_idx",
+      "columns": [
+        {
+          "value": "project_id",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "entityType": "indexes"
+    },
+    {
+      "table": "workspaces",
+      "name": "fk_workspaces_project_id_projects_id_fk",
+      "columns": [
+        "project_id"
+      ],
+      "tableTo": "projects",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "RESTRICT",
+      "onDelete": "RESTRICT",
+      "nameExplicit": false,
+      "entityType": "fks"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_pk",
+      "columns": [
+        "owner_id",
+        "operation",
+        "key"
+      ],
+      "nameExplicit": true,
+      "entityType": "pks"
+    },
+    {
+      "table": "projects",
+      "name": "projects_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_pk",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_key_check",
+      "value": "length(\"key\") BETWEEN 8 AND 128",
+      "entityType": "checks"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_request_hash_check",
+      "value": "\"request_hash\" GLOB 'sha256:*' AND length(\"request_hash\") = 71",
+      "entityType": "checks"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_response_check",
+      "value": "json_valid(\"response\")",
+      "entityType": "checks"
+    },
+    {
+      "table": "idempotency_keys",
+      "name": "idempotency_keys_expires_at_check",
+      "value": "\"expires_at\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "table": "projects",
+      "name": "projects_id_check",
+      "value": "\"id\" IS NOT NULL AND length(\"id\") BETWEEN 1 AND 64",
+      "entityType": "checks"
+    },
+    {
+      "table": "projects",
+      "name": "projects_name_check",
+      "value": "length(\"name\") BETWEEN 1 AND 200",
+      "entityType": "checks"
+    },
+    {
+      "table": "projects",
+      "name": "projects_root_path_check",
+      "value": "substr(\"root_path\", 1, 1) = '/' AND length(\"root_path\") BETWEEN 2 AND 4096",
+      "entityType": "checks"
+    },
+    {
+      "table": "projects",
+      "name": "projects_template_hash_check",
+      "value": "\"template_hash\" GLOB 'sha256:*' AND length(\"template_hash\") = 71",
+      "entityType": "checks"
+    },
+    {
+      "table": "projects",
+      "name": "projects_times_check",
+      "value": "\"created_at\" >= 0 AND \"updated_at\" >= \"created_at\" AND (\"deleted_at\" IS NULL OR \"deleted_at\" >= \"created_at\")",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_id_check",
+      "value": "\"id\" IS NOT NULL AND length(\"id\") BETWEEN 1 AND 63",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_owner_id_check",
+      "value": "length(\"owner_id\") BETWEEN 1 AND 64",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_status_check",
+      "value": "\"status\" IN ('new', 'provisioning', 'running', 'stopping', 'stopped', 'error', 'deleting', 'deleted')",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_generation_check",
+      "value": "typeof(\"generation\") = 'integer' AND \"generation\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_version_check",
+      "value": "typeof(\"version\") = 'integer' AND \"version\" >= 1",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_updated_at_check",
+      "value": "\"updated_at\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_provisioning_check",
+      "value": "(\"status\" = 'provisioning') = (\"launch_attempt\" IS NOT NULL) AND (\"launch_attempt\" IS NULL OR \"launch_attempt\" >= 1) AND (\"retry_at\" IS NULL OR \"status\" = 'provisioning')",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_running_check",
+      "value": "(\"status\" = 'running') = (\"running_since\" IS NOT NULL)",
+      "entityType": "checks"
+    },
+    {
+      "table": "workspaces",
+      "name": "workspaces_failure_check",
+      "value": "(\"status\" = 'error') = (\"failure_code\" IS NOT NULL) AND (\"failure_code\" IS NULL OR \"failure_code\" IN ('launch_failed', 'exited', 'stop_failed', 'remove_failed')) AND (\"failure_attempts\" IS NULL OR \"failure_code\" = 'launch_failed') AND (\"failure_exit_code\" IS NULL OR \"failure_code\" = 'exited')",
+      "entityType": "checks"
+    }
+  ],
+  "renames": []
+}
