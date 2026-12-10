@@ -6,6 +6,7 @@ import { Hono, type Context, type MiddlewareHandler } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { handleError, handleNotFound, logInternalError } from "../../../packages/platform/http/error-handler";
 import { errorBody } from "../../../packages/platform/http/errors";
+import { loopbackHostOnly } from "../../../packages/platform/http/loopback-host";
 import type { TrpcContext } from "../../../packages/platform/trpc/context";
 import { TRPC_MAX_BATCH_SIZE } from "../../../packages/platform/trpc/transport-limits";
 import type { AppEnv, Bindings } from "./bindings";
@@ -23,6 +24,8 @@ export function createApp(createRouter: RouterFactory = defaultRouter) {
   const app = new Hono<AppEnv>();
   app.onError(handleError);
   app.notFound(handleNotFound);
+  // Before every route: only requests addressed to this machine (DNS rebinding, threat model T-28).
+  app.use("*", loopbackHostOnly());
 
   app.get("/health", (c) => c.json({ data: { status: "ok" } }));
 
