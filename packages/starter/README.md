@@ -153,6 +153,7 @@ and sets `WRANGLER_SEND_METRICS=false`, `WRANGLER_HIDE_BANNER=true` and `CLOUDFL
 | `architecture:check` | Reserved (the dependency-rule analyzer); `typecheck` and `lint` check the layer boundaries meanwhile | exit 2 |
 | `deps:check` | `node scripts/check-dependencies.mjs`: `package.json` and `package-lock.json` against `dependency-allowlist.json` (exact versions, sections, overrides, peer ranges, forbidden packages, dated exceptions; see "Dependency allowlist"). Offline, needs no `npm ci` | one line per unapproved dependency, exit 1; exit 2 when the allowlist or a manifest cannot be read |
 | `storybook`, `build-storybook`, `test:storybook` | Storybook dev server on 127.0.0.1:6006, static build, stories as browser tests | see "Quality setup" |
+| `test:e2e` | Playwright E2E suite in headless Chromium against the dev stacks it starts on loopback | see "E2E and API mocks" |
 
 Extra arguments go after `--`, e.g. `npm run db:status -- --persist-to /tmp/state` (the tests use their own state
 directory). `test/contract/` checks the names, the commands, the reserved exit codes, the guards, `npm run dev` and
@@ -166,7 +167,7 @@ npm run dev               # open http://localhost:5173/
 npm run db:generate -- --name add_notes   # after changing a module's schema
 npm run db:migrate:local  # apply the migrations to the local D1 database (.wrangler/state)
 npm run db:status         # what is applied, what is pending, and how the database differs
-npx playwright install chromium   # once, for the story tests
+npx playwright install chromium   # once, for the story tests and the E2E suite
 ```
 
 ## Dependency allowlist (E38-04, ADR-031)
@@ -222,5 +223,41 @@ All versions are fixed by `dependency-allowlist.json` (ADR-031).
 - Use only `storybook dev` and `storybook build` (the npm scripts). Other Storybook subcommands (`--version`, `add`,
   `upgrade`, `init`, …) download `@storybook/cli` or `create-storybook` through npx, outside the lockfile.
 - `test/web/probe/` is a small component with a test and stories that exercise all of the above. It is not app code.
+
+## E2E and API mocks (E38-06)
+
+- `npm run test:e2e` runs `playwright.config.ts` with Playwright 1.65.1 (the `playwright` package already pinned for
+  the story tests; its runner is `playwright/test`, so there is no separate `@playwright/test`), headless Chromium,
+  one worker, English locale. Two projects, each against a dev stack on 127.0.0.1 that Playwright starts and stops:
+  - `starter`: `npm run dev` (`scripts/dev.ts`) on ports 5273 / 8887 (`KATA_E2E_STARTER_WEB_PORT`,
+    `KATA_E2E_STARTER_API_PORT`): the welcome screen, `/health` through the web server, no request to another
+    origin, nothing stored in the browser.
+  - `crud-fixture`: the booking fixture (`test/fixtures/booking`) on `test/e2e/fixture-stack.ts`, built like
+    `npm run dev`: the fixture API in `wrangler dev` (workerd, a local D1 database in a new temporary directory,
+    removed on exit; tables from the fixture's DDL) and its screens in Vite with the starter's web config, on ports
+    5274 / 8888 (`KATA_E2E_FIXTURE_WEB_PORT`, `KATA_E2E_FIXTURE_API_PORT`). Create → list → update → delete through
+    the screens, each step checked after a reload; a rejected input; a slow API (loading state); an unreachable API.
+  The default ports differ from `npm run dev`, so a dev server you keep open does not collide; a port in use is an
+  error, never reused.
+- `KATA_E2E_SERVERS=external npm run test:e2e` starts nothing and uses `npm run dev` on `KATA_WEB_PORT` (5173) and
+  `node test/e2e/fixture-stack.ts`. When one of them does not answer `/health`, the run stops before any test with
+  a message naming the command to start (`test/e2e/global-setup.ts`, checked by `test/contract/e2e.test.ts`).
+- Every test keeps a trace in `test-results/e2e/<test>/trace.zip` (`npx playwright show-trace <file>`) and the HTML
+  report goes to `playwright-report/`. Both are ignored by git. `node test/e2e/scan-artifacts.ts --require-trace
+  test-results playwright-report` fails when no trace was saved or when the output contains the run's canary
+  (`KATA_E2E_CANARY`) or key-shaped text. It decodes base64 `data:` URIs and unpacks zips, so the report's data
+  (embedded in `index.html` as a base64 zip) is searched too, and a zip it cannot unpack is a failure. With
+  `KATA_E2E_CANARY` set, `test/e2e/fixture-stack.ts` gives the canary to the fixture API as a secret binding (an env
+  file in its temporary directory) and to its web server as `VITE_KATA_E2E_CANARY`; `KATA_E2E_CANARY_LEAK=1` makes
+  the fixture API send it back in a response header, a deliberate leak the scan must find. CI runs the suite with a
+  canary, keeps the traces and report only when the scan passes (and otherwise withholds the E2E log from the logs
+  artifact), and runs that negative run.
+- API mocks for component tests: MSW 3 (`msw/node`). `test/web/setup.ts` starts `test/web/mocks/server.ts` for the
+  `web` project with `onUnhandledFrame: "error"` (a request no handler answers fails), and resets the handlers after
+  each test. `test/web/mocks/trpc.ts` answers the app's own tRPC client per procedure in the tRPC wire format
+  (`trpcHandlers({ "booking.list": () => ok([...]) })`, `trpcError(code, httpStatus)`, `{ delayMs }` for loading
+  states). The mocks live under `test/web/`, not `apps/web/src/mocks/`: `apps/web/src` is the `web` layer of
+  `architecture/rules.json`, whose allowed packages do not include msw. Tests that serve the fixture API in-process
+  (`test/web/fixture-api.ts`) replace `fetch` themselves and bypass MSW.
 
 Everything runs locally. No Cloudflare account, login or remote resource is used.

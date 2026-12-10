@@ -30,6 +30,7 @@ const CONTRACT = {
   storybook: "runs",
   "build-storybook": "runs",
   "test:storybook": "runs",
+  "test:e2e": "runs",
 } as const;
 
 const TSC7 = "node node_modules/@typescript/native/bin/tsc";

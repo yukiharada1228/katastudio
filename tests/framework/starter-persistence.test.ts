@@ -10,11 +10,15 @@ import { describe, expect, it } from 'vitest';
 
 const STARTER = 'packages/starter';
 const SKIP = new Set(['node_modules', 'dist', '.wrangler']);
+// Output of the starter's own tools, ignored only at the starter root (`/test-results/` etc. in its .gitignore; the E2E
+// report bundles the trace viewer's own JS). Skipping these names at every depth would hide a source directory such as
+// `apps/api/src/logs/` from AT02 and AT03, as in starter-extraction.test.ts.
+const SKIP_AT_ROOT = new Set(['storybook-static', 'logs', 'debug-storybook.log', 'test-results', 'playwright-report']);
 const CODE = /\.(ts|tsx|mts|cts|js|mjs|cjs)$/;
 
 const walk = (dir: string): string[] =>
   readdirSync(dir).flatMap((n) => {
-    if (SKIP.has(n)) return [];
+    if (SKIP.has(n) || (dir === STARTER && SKIP_AT_ROOT.has(n))) return [];
     const p = join(dir, n);
     return statSync(p).isDirectory() ? walk(p) : [relative(STARTER, p).split(sep).join('/')];
   });

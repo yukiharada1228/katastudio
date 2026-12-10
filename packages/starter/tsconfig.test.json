@@ -5,7 +5,9 @@
     "types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types"]
   },
   "include": ["apps/api/src/**/*.ts", "packages/**/*.ts", "test/**/*.ts"],
+  // The E2E suite runs in Node (tsconfig.node.json), except the fixture API's Workers entry.
+  "files": ["test/e2e/fixture/worker.ts"],
   // Run by Node (they spawn tsc, ESLint and the dev servers): tsconfig.node.json. Web tests (jsdom): tsconfig.web-test.json. Web
   // screens of the fixtures (DOM types): tsconfig.web.json.
-  "exclude": ["test/boundaries/**", "test/quality/**", "test/contract/**", "test/web/**", "test/fixtures/*/apps/web/**"]
+  "exclude": ["test/e2e/**", "test/boundaries/**", "test/quality/**", "test/contract/**", "test/web/**", "test/fixtures/*/apps/web/**"]
 }

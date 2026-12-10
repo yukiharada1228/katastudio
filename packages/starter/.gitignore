@@ -5,3 +5,5 @@ dist/
 /storybook-static/
 /logs/
 /debug-storybook.log
+/test-results/
+/playwright-report/
