@@ -98,3 +98,44 @@ describe('E10-03-AT03: the starter implementation follows the layout', () => {
     expect(bad).toEqual([]);
   });
 });
+
+// E10-02: the booking fixture of the starter (packages/starter/test/fixtures/booking) is laid out as an app root.
+describe('E10-02: the starter booking fixture follows the layout', () => {
+  const FIXTURE = join(STARTER, 'test/fixtures/booking');
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((n) => {
+      const p = join(dir, n);
+      return statSync(p).isDirectory() ? walk(p) : [p];
+    });
+  const files = ['apps', 'packages']
+    .flatMap((d) => walk(join(FIXTURE, d)))
+    .map((f) => relative(FIXTURE, f).split(sep).join('/'))
+    .filter(isCodeFile);
+
+  it('every fixture source file classifies into exactly one layer (module tests are out of scope)', () => {
+    const got = Object.fromEntries(
+      files.map((f) => {
+        const c = classifyFile(rules, f);
+        return [f, c.status === 'classified' ? c.layer : c.status];
+      }),
+    );
+    const layers = new Set(rules.layers.map((l) => l.name));
+    expect(Object.entries(got).filter(([, v]) => !layers.has(v) && v !== 'out-of-scope')).toEqual([]);
+    expect(got).toMatchObject({
+      'packages/shared/domain-kit.ts': 'shared',
+      'packages/modules/booking/domain/booking.ts': 'domain',
+      'packages/modules/booking/application/ports.ts': 'application',
+      'packages/modules/booking/application/create-booking.ts': 'application',
+      'packages/modules/booking/contracts.ts': 'contracts',
+      'packages/modules/booking/adapters/router.ts': 'http-adapter',
+      'packages/modules/booking/adapters/drizzle-booking-repository.ts': 'adapter',
+      'packages/modules/booking/adapters/in-memory-booking-repository.ts': 'adapter',
+      'packages/modules/booking/adapters/schema.ts': 'adapter',
+      'packages/modules/booking/index.ts': 'module-public',
+      'packages/modules/booking/test/booking-scenario.ts': 'out-of-scope',
+      'apps/api/src/router.ts': 'api-router',
+      'apps/api/src/composition.ts': 'composition',
+      'apps/api/src/db-schema.ts': 'db-schema',
+    });
+  });
+});

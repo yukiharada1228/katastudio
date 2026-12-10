@@ -15,7 +15,22 @@ composition root. The web app, persistence, authentication and the quality setup
 | `apps/api/src/bindings.ts` | Workers bindings (`DB`: local D1) |
 | `packages/modules/<context>/` | A module: `domain/`, `application/`, `adapters/` (incl. `router.ts`), `contracts.ts`, `index.ts` |
 | `packages/platform/` | Technical base: tRPC init and error mapping, HTTP error contract, D1 connection, input parts |
-| `packages/shared/` | Pure shared types (application errors, text values) |
+| `packages/shared/` | Pure shared types: `result.ts` (`Result`), `domain-kit.ts` (type-only markers of domain elements, ADR-007), application errors, text values |
+| `test/fixtures/booking/` | Example module with a port (domain, use-cases, Drizzle and in-memory adapters, composition). A fixture, not shipped |
+
+## Boundaries (E10-02)
+
+- `domain/` is pure: types, operations and errors declared with `packages/shared/domain-kit.ts`, returning `Result`.
+  No package, no I/O, no clock.
+- `application/` holds the use-cases and the ports they need (`ports.ts`), in domain types only. A use-case returns
+  `Result`; a port that throws becomes a failure the use-case defines.
+- `adapters/` implements the ports (Drizzle, in-memory) and the tRPC router. Only `apps/api/src/composition.ts`
+  binds ports to adapters, from the bindings, without running a query.
+- A module's `index.ts` exports by name what the outside wires or reads (router factory, adapter factories and
+  deps types for the composition root, tables), not its domain operations or use-cases, and never `export *`.
+- Checked by `npm run typecheck` (`tsconfig.inner.json`: shared, domain and application without Workers types and
+  without packages), `npm run lint` (import restrictions of the inner layers, interim until the rule analyzer) and
+  `test/boundaries/` (both fail on an injected drizzle-orm / hono import). See `test/fixtures/booking/README.md`.
 
 ## Error contract
 
@@ -32,7 +47,8 @@ composition root. The web app, persistence, authentication and the quality setup
 npm ci            # .npmrc keeps dependency install scripts off
 npm run typecheck
 npm run lint
-npm test          # runs inside workerd with a local D1 database
+npm test          # API and adapters inside workerd with a local D1 database; domain and use-cases in Node
+                  # without I/O (*.unit.test.ts); boundary checks on a copy of the template (test/boundaries)
 npm run build     # wrangler deploy --dry-run --outdir dist (bundles locally, uploads nothing)
 ```
 

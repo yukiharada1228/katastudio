@@ -139,6 +139,17 @@ export する use-case・Domainの操作・Adapterのfactory・procedureが呼�
 
 文字列リテラルでない `import()`、`require()` の呼出、`eval`・`new Function`、モジュール名を組み立てる書き方をしない。書いた場合は `arch/unknown/unresolved` になり不合格。
 
+### C7. 公開入口 `index.ts` の範囲（E10-02）
+
+`index.ts` は、外側が結線・参照するものだけを名前を挙げて再exportする。
+
+- `apps/api/src/router.ts` が使う router のfactory（`bookingRouter`）
+- `apps/api/src/composition.ts` が使う Adapter のfactory（`createDrizzleBookingRepository`）と、埋める依存・Portの型（`export type { BookingDeps, BookingRepository }`）
+- `apps/api/src/db-schema.ts` と参照する側のschemaが使う表（`bookings`）
+- 他モジュールのPortに結ぶ公開関数（必要になったモジュールだけ）
+
+Domainの操作・use-case・インメモリAdapter（テストは直接importする）は再exportせず、`export *` を使わない。モジュールに足したファイルが黙って公開されないようにし、`index.ts` のimportで読み込まれる範囲を小さくするため。例は `packages/starter/test/fixtures/booking/packages/modules/booking/index.ts`。
+
 ## 6. 規則ID（architecture-rules@1）
 
 | 規則ID | 意味 |
@@ -185,7 +196,7 @@ export する use-case・Domainの操作・Adapterのfactory・procedureが呼�
 
 ## 10. 残余リスク・未決事項
 
-- `index.ts` がAdapterまで再exportすると、モジュール間の1辺がモジュールをまたぐ実行時の循環になる（ADR-041のRISK）。再exportの範囲はE10-02で決める
+- `index.ts` がAdapterまで再exportすると、モジュール間の1辺がモジュールをまたぐ実行時の循環になる（ADR-041のRISK）。E10-02で再exportの範囲を §5 C7 のとおり決めた。composition rootがAdapterのfactoryを `index.ts` から読むため（`arch/pub/index-only`）、Adapterの再exportは無くせない。モジュール単位の循環は `arch/cycle/module` が禁止するので、残るのは禁止された辺を注入したときに実行時の循環としても報告される点だけである
 - テストファイル（固定した場所のテストディレクトリと `*.test.ts(x)`）は規則の対象外。テストから禁止された依存を持っても検出しない。本番コードからテストへのimportは §1 の規則で不合格になる
 - C1〜C6のうち、rules.jsonで表すのは配置・依存・`arch/chain/procedure-direct-call` まで。C1・C3・C4・C5の書き方はAnalyzer（E16-01）と生成CLI（E32）のテストで検査する
 - 外部パッケージの許可（`externals`）はstarterの依存許可リスト（`packages/starter/dependency-allowlist.json`）の一部で、starterのコード（E09-02）が揃った時点で過不足を見直す

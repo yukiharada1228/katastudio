@@ -1,0 +1,18 @@
+{
+  // The inner layers (shared, domain, application) on their own: no Workers, DOM or Node types, and every package
+  // import resolves to architecture/no-external-packages.ts, which fails the check. A domain or use-case that
+  // names Request, Response, D1Database or imports drizzle-orm / hono / zod (directly or through a relative import
+  // of an outer file) does not type-check (E10-02, ADR-041). Run by `npm run typecheck`.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "paths": { "*": ["./architecture/no-external-packages.ts"] }
+  },
+  "include": [
+    "packages/shared/**/*.ts",
+    "packages/modules/*/domain/**/*.ts",
+    "packages/modules/*/application/**/*.ts",
+    "test/fixtures/*/packages/modules/*/domain/**/*.ts",
+    "test/fixtures/*/packages/modules/*/application/**/*.ts"
+  ]
+}
