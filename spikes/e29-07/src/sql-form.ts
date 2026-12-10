@@ -108,15 +108,25 @@ function tokenize(parts: readonly string[]): { tokens: Token[]; bad: string[] } 
 export interface SqlFormOptions {
   /** schema files may use DB-clock defaults, e.g. DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')) */
   allowDbClock?: boolean;
+  /**
+   * the source (raw) text of each literal part, TemplateStringsArray.raw. Any backslash in the source is
+   * rejected: a JS escape (\x27, \u0027, \', line continuation) makes the evaluated string differ from
+   * what a reader or a source-level check sees, so the evaluated string could close a quote and inject SQL.
+   */
+  rawParts?: readonly string[];
 }
 
 /**
  * Classify one `sql` tagged template.
- * @param parts the literal parts (TemplateStringsArray.raw), length = interpolations + 1
+ * The lexical rules apply to the EVALUATED (cooked) strings, which is what Drizzle's sql tag turns into
+ * StringChunks (drizzle-orm sql/sql.js: `new StringChunk(strings[i])`); a cooked part that is undefined
+ * (invalid escape in a tagged template) is rejected.
+ * @param parts the cooked literal parts (the TemplateStringsArray itself), length = interpolations + 1
+
  * @param kinds the kind of each interpolation
  */
 export function classifySqlTemplate(
-  parts: readonly string[],
+  parts: readonly (string | undefined)[],
   kinds: readonly InterpolationKind[],
   options: SqlFormOptions = {},
 ): SqlFormResult {
@@ -124,7 +134,10 @@ export function classifySqlTemplate(
   const add = (ruleId: SqlFormRule, api: string, message: string): void => {
     if (!issues.some((x) => x.ruleId === ruleId && x.api === api)) issues.push({ ruleId, api, message });
   };
-  const { tokens, bad } = tokenize(parts);
+  if ((options.rawParts ?? []).some((r) => r.includes('\\')) || parts.some((p) => p === undefined)) {
+    add('db-policy/sql-forbidden-token', 'token:\\', 'escape sequences (backslash) are not allowed in an sql fragment: the evaluated SQL would differ from the source text');
+  }
+  const { tokens, bad } = tokenize(parts.map((p) => p ?? ''));
   for (const b of bad) add('db-policy/sql-forbidden-token', `token:${b}`, `token ${JSON.stringify(b)} is not allowed in an sql fragment`);
 
   let expressionConstruct = false;

@@ -60,3 +60,17 @@ test('interpolation kinds: other and unresolved are rejected', () => {
   assert.deepEqual(rules(['coalesce(', ', 0)'], ['other']), ['db-policy/sql-interpolation']);
   assert.deepEqual(rules(['coalesce(', ', 0)'], ['unresolved']), ['db-policy/unresolved']);
 });
+
+test('lexical rules apply to the cooked string; any backslash in the source is rejected', () => {
+  // source `lower('\x27); DELETE FROM users; --')` is one string literal in the raw text, but Drizzle receives the cooked text
+  const raw = [String.raw`lower('\x27); DELETE FROM users; --')`];
+  const cooked = ["lower(''); DELETE FROM users; --')"];
+  const r = classifySqlTemplate(cooked, [], { rawParts: raw });
+  assert.equal(r.form, null);
+  assert.ok(r.issues.some((i) => i.ruleId === 'db-policy/sql-forbidden-token' && i.api === 'token:\\'));
+  assert.ok(r.issues.some((i) => i.ruleId === 'db-policy/sql-statement'));
+  // a harmless escape is still rejected: the source must equal what is evaluated
+  assert.deepEqual(rules(["lower('A')"], [], { rawParts: [String.raw`lower('\u0041')`] }), ['db-policy/sql-forbidden-token']);
+  // invalid escape in a tagged template: the cooked part is undefined
+  assert.deepEqual(rules([undefined as unknown as string], [], { rawParts: [String.raw`\unicode`] }), ['db-policy/sql-forbidden-token']);
+});

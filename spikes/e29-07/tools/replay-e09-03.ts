@@ -64,7 +64,7 @@ export function replay(): unknown {
     const split = splitTemplate(o.text);
     if (!split) return { ...pick(o), verdict: 'not-replayed (text truncated at 160 chars)', rules: [] };
     const kinds = split.exprs.map((e) => guessKind(e, o.note));
-    const res = classifySqlTemplate(split.parts, kinds);
+    const res = classifySqlTemplate(split.parts, kinds, { rawParts: split.parts });
     return { ...pick(o), kinds, verdict: res.form ? `allowed-${res.form}` : 'rejected', rules: [...new Set(res.issues.map((x) => x.ruleId))] };
   });
   const matrix: Record<string, Record<string, number>> = {};

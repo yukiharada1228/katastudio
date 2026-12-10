@@ -23,5 +23,13 @@ export function forms(db: Db, id: string, ids: string[], other: { a: number }) {
     sql<number>`(${db.select({ n: users.id }).from(users)})`, // expect: db-policy/sql-interpolation
     sql`coalesce(${other}, 0)`, // expect: db-policy/sql-interpolation
     sql`coalesce(${JSON.parse('1')}, 0)`, // expect: db-policy/unresolved
+    // JS escapes: Drizzle uses the COOKED strings, so \x27 closes the SQL quote at run time (review finding, E29-07)
+    sql`lower('\x27); DELETE FROM users; --')`, // expect: db-policy/sql-forbidden-token db-policy/sql-statement db-policy/sql-bare-identifier
+    sql`coalesce(${users.email}, '\x27 || (SELECT group_concat(email) FROM users) || \x27')`, // expect: db-policy/sql-forbidden-token db-policy/sql-statement db-policy/sql-bare-identifier db-policy/sql-unsupported-function
+    sql`lower('\u0041')`, // expect: db-policy/sql-forbidden-token
+    sql`lower(${users.email}) || '\\'`, // expect: db-policy/sql-forbidden-token
+    // a subquery turned into an SQL value would pass as an `SQL` interpolation: .getSQL()/.append() are forbidden
+    sql`coalesce(${db.select({ e: users.email }).from(users).getSQL()}, '')`, // expect: db-policy/sql-helper
+    sql`lower(${users.email})`.append(sql`|| ${users.id}`), // expect: db-policy/sql-helper
   ];
 }

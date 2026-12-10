@@ -40,6 +40,18 @@ const DRIVER_MODULES: readonly string[] = [
   'pg', 'postgres', 'mysql2', '@neondatabase/serverless', 'wrangler',
 ];
 const SQL_NAMESPACE_ALLOWED: ReadonlySet<string> = new Set(['placeholder', 'param']);
+/**
+ * drizzle-orm members that turn a builder/table/subquery into an SQL value or compose SQL chunks: with
+ * them a subquery would pass as an `SQL` interpolation (indistinguishable by type), so they are forbidden.
+ */
+const SQL_CONVERTING_MEMBERS: ReadonlySet<string> = new Set(['getSQL', 'append']);
+/** functions that load a module by name (besides `import`): require, module.require, process.getBuiltinModule */
+const MODULE_LOADERS: ReadonlySet<string> = new Set(['require', 'getBuiltinModule']);
+/** names whose value is a module loader; any use other than a direct call with a literal is unresolved */
+const LOADER_NAMES: ReadonlySet<string> = new Set(['require', 'getBuiltinModule', 'createRequire']);
+
+const nameOf = (e: ts.Expression): string | undefined =>
+  ts.isIdentifier(e) ? e.text : ts.isPropertyAccessExpression(e) ? e.name.text : undefined;
 
 function isFromPackage(decl: ts.Declaration, pkg: string): boolean {
   return decl.getSourceFile().fileName.replaceAll('\\', '/').includes(`/node_modules/${pkg}/`);
@@ -128,6 +140,13 @@ export function checkProject(rootDir: string, tsconfigPath: string, config: Poli
 
     const checkMember = (node: ts.PropertyAccessExpression | ts.ElementAccessExpression, receiver: ts.Expression, name: string | undefined): void => {
       const t = checker.getTypeAtLocation(receiver);
+      if (name !== undefined && SQL_CONVERTING_MEMBERS.has(name)) {
+        const prop = t.getProperty(name);
+        if (prop && (prop.declarations ?? []).some((d) => isFromPackage(d, 'drizzle-orm'))) {
+          report(node, 'db-policy/sql-helper', `.${name}()`, `.${name}() turns a builder/table/subquery into an SQL value or composes SQL chunks; use the typed builder`);
+          return;
+        }
+      }
       if (isD1(t)) {
         report(node, 'db-policy/d1-binding-access', `D1.${name ?? '[computed]'}`, 'direct D1 binding access (prepare/batch/exec/...) bypasses Drizzle');
         return;
@@ -170,17 +189,26 @@ export function checkProject(rootDir: string, tsconfigPath: string, config: Poli
         return;
       }
       const tpl = node.template;
-      const parts: string[] = [];
+      // parts = COOKED strings (what Drizzle's sql tag receives and turns into StringChunks);
+      // raws = source text, used only to reject escape sequences (ADR-019 D-3)
+      const parts: (string | undefined)[] = [];
+      const raws: string[] = [];
       const kinds: InterpolationKind[] = [];
-      if (ts.isNoSubstitutionTemplateLiteral(tpl)) parts.push(tpl.rawText ?? tpl.text);
+      const cooked = (l: ts.TemplateLiteralLikeNode): string | undefined =>
+        // TS marks a tagged template literal with an invalid escape (cooked = undefined at run time)
+        (l.templateFlags ?? 0) & ts.TokenFlags.ContainsInvalidEscape ? undefined : l.text;
+      const rawOf = (l: ts.TemplateLiteralLikeNode): string => l.rawText ?? sf.text.slice(l.getStart(sf) + 1, l.getEnd() - 1);
+      if (ts.isNoSubstitutionTemplateLiteral(tpl)) { parts.push(cooked(tpl)); raws.push(rawOf(tpl)); }
       else {
-        parts.push(tpl.head.rawText ?? tpl.head.text);
+        parts.push(cooked(tpl.head));
+        raws.push(rawOf(tpl.head));
         for (const span of tpl.templateSpans) {
           kinds.push(interpolationKind(span.expression));
-          parts.push(span.literal.rawText ?? span.literal.text);
+          parts.push(cooked(span.literal));
+          raws.push(rawOf(span.literal));
         }
       }
-      const res = classifySqlTemplate(parts, kinds, { allowDbClock: inSchema });
+      const res = classifySqlTemplate(parts, kinds, { allowDbClock: inSchema, rawParts: raws });
       for (const i of res.issues) report(node, i.ruleId, i.api, i.message);
     };
 
@@ -188,7 +216,16 @@ export function checkProject(rootDir: string, tsconfigPath: string, config: Poli
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) {
         const spec = node.moduleSpecifier;
         if (spec && ts.isStringLiteral(spec)) checkModule(node, spec.text);
-      } else if (ts.isCallExpression(node) && (node.expression.kind === ts.SyntaxKind.ImportKeyword || (ts.isIdentifier(node.expression) && node.expression.text === 'require'))) {
+      } else if (ts.isImportEqualsDeclaration(node) && ts.isExternalModuleReference(node.moduleReference)) {
+        // import x = require('...')
+        const spec = node.moduleReference.expression;
+        if (ts.isStringLiteralLike(spec)) checkModule(node, spec.text);
+        else report(node, 'db-policy/unresolved', 'dynamic-import', 'import-equals with a non-literal specifier cannot be resolved');
+      } else if (ts.isCallExpression(node) && (
+        node.expression.kind === ts.SyntaxKind.ImportKeyword
+        || MODULE_LOADERS.has(nameOf(node.expression) ?? '')
+        // createRequire(import.meta.url)('better-sqlite3')
+        || (ts.isCallExpression(node.expression) && nameOf(node.expression.expression) === 'createRequire'))) {
         const arg = node.arguments[0];
         if (arg && ts.isStringLiteralLike(arg)) checkModule(node, arg.text);
         else report(node, 'db-policy/unresolved', 'dynamic-import', 'dynamic import with a non-literal specifier cannot be resolved');
@@ -237,6 +274,20 @@ export function checkProject(rootDir: string, tsconfigPath: string, config: Poli
           report(node, 'db-policy/sql-escape', `new ${calleeSym!.getName()}`, 'constructing SQL objects directly is forbidden');
         }
         if (ts.isCallExpression(node) && isDrizzleExport(calleeSym, 'name')) report(node, 'db-policy/sql-helper', 'name()', 'dynamic identifiers are forbidden');
+      }
+      if (ts.isIdentifier(node) && LOADER_NAMES.has(node.text)) {
+        // a module loader used other than as a direct call with a literal (aliased, passed, createRequire
+        // result kept in a variable) can load node:sqlite / a driver without a visible specifier
+        const p = node.parent;
+        const ref: ts.Node = p && ts.isPropertyAccessExpression(p) && p.name === node ? p : node;
+        const rp = ref.parent;
+        const isDeclOrImport = !!p && (ts.isImportSpecifier(p) || ts.isImportClause(p) || ts.isNamespaceImport(p) || ts.isExportSpecifier(p)
+          || ((ts.isFunctionDeclaration(p) || ts.isParameter(p) || ts.isPropertySignature(p) || ts.isMethodSignature(p) || ts.isPropertyDeclaration(p) || ts.isMethodDeclaration(p)) && p.name === node));
+        const called = !!rp && ts.isCallExpression(rp) && rp.expression === ref;
+        const immediatelyInvoked = called && node.text === 'createRequire' && !!rp.parent && ts.isCallExpression(rp.parent) && rp.parent.expression === rp;
+        if (!isDeclOrImport && !(called && node.text !== 'createRequire') && !immediatelyInvoked) {
+          report(ref, 'db-policy/unresolved', 'module-loader', `${node.text} used as a value (aliased, passed or kept) can load a database driver without a visible specifier`);
+        }
       }
       if (ts.isIdentifier(node)) {
         const sym = checker.getSymbolAtLocation(node);

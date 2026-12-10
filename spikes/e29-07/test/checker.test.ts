@@ -47,7 +47,7 @@ test('documented limits are really not detected (limits.ts)', () => {
   const res = run(ROOT, '2026-12-10');
   const lines = fs.readFileSync(path.join(ROOT, 'src/persistence/limits.ts'), 'utf8').split('\n');
   const limitLines = lines.flatMap((l, i) => (l.includes('// limit:') ? [i + 1] : []));
-  assert.equal(limitLines.length, 4);
+  assert.equal(limitLines.length, 6);
   assert.deepEqual(res.findings.filter((f) => f.sourcePath === 'src/persistence/limits.ts'), []);
 });
 

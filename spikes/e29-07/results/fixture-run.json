@@ -759,6 +759,150 @@
       }
     },
     {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "node:sqlite",
+      "message": "direct database driver node:sqlite is forbidden outside a registered exception",
+      "sourcePath": "src/persistence/neg-loaders.ts",
+      "sourceRange": {
+        "start": {
+          "line": 8,
+          "column": 3
+        },
+        "end": {
+          "line": 8,
+          "column": 42
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "dynamic-import",
+      "message": "dynamic import with a non-literal specifier cannot be resolved",
+      "sourcePath": "src/persistence/neg-loaders.ts",
+      "sourceRange": {
+        "start": {
+          "line": 9,
+          "column": 3
+        },
+        "end": {
+          "line": 9,
+          "column": 33
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "better-sqlite3",
+      "message": "direct database driver better-sqlite3 is forbidden outside a registered exception",
+      "sourcePath": "src/persistence/neg-loaders.ts",
+      "sourceRange": {
+        "start": {
+          "line": 10,
+          "column": 3
+        },
+        "end": {
+          "line": 10,
+          "column": 54
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "sqlite3",
+      "message": "direct database driver sqlite3 is forbidden outside a registered exception",
+      "sourcePath": "src/persistence/neg-loaders.ts",
+      "sourceRange": {
+        "start": {
+          "line": 11,
+          "column": 3
+        },
+        "end": {
+          "line": 11,
+          "column": 28
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "module-loader",
+      "message": "createRequire used as a value (aliased, passed or kept) can load a database driver without a visible specifier",
+      "sourcePath": "src/persistence/neg-loaders.ts",
+      "sourceRange": {
+        "start": {
+          "line": 12,
+          "column": 15
+        },
+        "end": {
+          "line": 12,
+          "column": 28
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "module-loader",
+      "message": "getBuiltinModule used as a value (aliased, passed or kept) can load a database driver without a visible specifier",
+      "sourcePath": "src/persistence/neg-loaders.ts",
+      "sourceRange": {
+        "start": {
+          "line": 14,
+          "column": 15
+        },
+        "end": {
+          "line": 14,
+          "column": 39
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "node:sqlite",
+      "message": "direct database driver node:sqlite is forbidden outside a registered exception",
+      "sourcePath": "src/persistence/neg-loaders.ts",
+      "sourceRange": {
+        "start": {
+          "line": 16,
+          "column": 47
+        },
+        "end": {
+          "line": 16,
+          "column": 80
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "node:sqlite",
+      "message": "direct database driver node:sqlite is forbidden outside a registered exception",
+      "sourcePath": "src/persistence/neg-loaders.ts",
+      "sourceRange": {
+        "start": {
+          "line": 20,
+          "column": 1
+        },
+        "end": {
+          "line": 20,
+          "column": 40
+        }
+      }
+    },
+    {
       "ruleId": "db-policy/sql-replaceable",
       "severity": "error",
       "status": "violation",
@@ -1259,6 +1403,312 @@
         "end": {
           "line": 25,
           "column": 41
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:users",
+      "message": "bare identifier users: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 27,
+          "column": 5
+        },
+        "end": {
+          "line": 27,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:\\",
+      "message": "escape sequences (backslash) are not allowed in an sql fragment: the evaluated SQL would differ from the source text",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 27,
+          "column": 5
+        },
+        "end": {
+          "line": 27,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:;",
+      "message": "token \";\" is not allowed in an sql fragment",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 27,
+          "column": 5
+        },
+        "end": {
+          "line": 27,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:--",
+      "message": "token \"--\" is not allowed in an sql fragment",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 27,
+          "column": 5
+        },
+        "end": {
+          "line": 27,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:unterminated '",
+      "message": "token \"unterminated '\" is not allowed in an sql fragment",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 27,
+          "column": 5
+        },
+        "end": {
+          "line": 27,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:DELETE",
+      "message": "DELETE makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 27,
+          "column": 5
+        },
+        "end": {
+          "line": 27,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:FROM",
+      "message": "FROM makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 27,
+          "column": 5
+        },
+        "end": {
+          "line": 27,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:email",
+      "message": "bare identifier email: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 28,
+          "column": 5
+        },
+        "end": {
+          "line": 28,
+          "column": 93
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:users",
+      "message": "bare identifier users: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 28,
+          "column": 5
+        },
+        "end": {
+          "line": 28,
+          "column": 93
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:\\",
+      "message": "escape sequences (backslash) are not allowed in an sql fragment: the evaluated SQL would differ from the source text",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 28,
+          "column": 5
+        },
+        "end": {
+          "line": 28,
+          "column": 93
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:SELECT",
+      "message": "SELECT makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 28,
+          "column": 5
+        },
+        "end": {
+          "line": 28,
+          "column": 93
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:FROM",
+      "message": "FROM makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 28,
+          "column": 5
+        },
+        "end": {
+          "line": 28,
+          "column": 93
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-unsupported-function",
+      "severity": "error",
+      "status": "violation",
+      "api": "function:group_concat",
+      "message": "group_concat() is not in the ADR-019 function allowlist",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 28,
+          "column": 5
+        },
+        "end": {
+          "line": 28,
+          "column": 93
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:\\",
+      "message": "escape sequences (backslash) are not allowed in an sql fragment: the evaluated SQL would differ from the source text",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 29,
+          "column": 5
+        },
+        "end": {
+          "line": 29,
+          "column": 25
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:\\",
+      "message": "escape sequences (backslash) are not allowed in an sql fragment: the evaluated SQL would differ from the source text",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 30,
+          "column": 5
+        },
+        "end": {
+          "line": 30,
+          "column": 39
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-helper",
+      "severity": "error",
+      "status": "violation",
+      "api": ".getSQL()",
+      "message": ".getSQL() turns a builder/table/subquery into an SQL value or composes SQL chunks; use the typed builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 32,
+          "column": 20
+        },
+        "end": {
+          "line": 32,
+          "column": 68
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-helper",
+      "severity": "error",
+      "status": "violation",
+      "api": ".append()",
+      "message": ".append() turns a builder/table/subquery into an SQL value or composes SQL chunks; use the typed builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 33,
+          "column": 5
+        },
+        "end": {
+          "line": 33,
+          "column": 38
         }
       }
     }
