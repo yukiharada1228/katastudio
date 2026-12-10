@@ -1,0 +1,226 @@
+# Astryx採用契約（ADR-032）
+
+Issue E39-01（#89）。2026-12-10、委任に基づく決定（`docs/planning/delegation.md`）。決定の記録は `planning/src/adrs.txt` の ADR-032・ADR-043（`docs/adr/` は生成物）。
+
+この文書は、KataStudioのStudio画面（`packages/studio-ui`）と生成アプリ（`packages/starter`、`packages/starter-ui`）がAstryxをどう使うかの契約である。**机上の契約で、install・build・ブラウザ表示は一切実行していない。** 実ビルドの検証はE39-06、CLI・旧UI再導入の検出はE39-04、日本語表示はE39-07、更新手順はE39-08で行う。
+
+所有者確認待ちの事項（第10節）がある。名称の表記と、ライセンス表示を伴う再配布の扱いは、規約・ライセンスの解釈が変わる判断のため委任の対象外で、決めていない。
+
+## 1. 固定版
+
+| パッケージ | 版 | 依存の種類 | 使い方 |
+|---|---|---|---|
+| `@astryxdesign/core` | `0.7.20` | dependencies | コンパイル済み部品（dist）と CSS（`reset.css`、`astryx.css`、`tailwind-theme.css`） |
+| `@astryxdesign/theme-neutral` | `0.7.20` | dependencies | `theme.css` と `@astryxdesign/theme-neutral/built`（Provider用） |
+| `@astryxdesign/cli` | `0.7.20` | devDependencies | package.json の script から呼ぶ（第7節） |
+| `@stylexjs/stylex` | `0.19.2` | dependencies | 直接は使わない。Astryxのdistが実行時に import する |
+
+- 版は `^` を付けない完全一致で、`packages/starter/dependency-allowlist.json` に `version_basis: ADR-032` で登録した（ADR-031の追加手順）。
+- `@astryxdesign/*` は常に同じ版にし、同時に更新する。`@astryxdesign/theme-neutral@0.7.20` の peer が `@astryxdesign/core: 0.7.20`（完全一致）のため。
+- `@stylexjs/stylex` は「ビルドプラグインは要らないがパッケージは要る」。`@astryxdesign/core@0.7.20` の `dist/Button/Button.js` 等が `import * as stylex from '@stylexjs/stylex'` を持つ。
+- 使わないもの: `@astryxdesign/build`・`@stylexjs/unplugin`・`@stylexjs/babel-plugin`（StyleXソースビルド用）、`@astryxdesign/charts`・`@astryxdesign/vega`（canaryのみ、安定版なし）、`@astryxdesign/lab`（npmに公開されない）、無スコープの npm `astryx`（0.0.0、ISC、無関係の別パッケージ。公式も `npx astryx` を使わないよう案内している）。
+
+### 1.1 確認コマンドと結果（取得日 2026-12-10）
+
+```sh
+npm view @astryxdesign/core@0.7.20 version license peerDependencies dependencies scripts.postinstall dist.integrity --json
+npm view @astryxdesign/theme-neutral@0.7.20 version license peerDependencies dependencies --json
+npm view @astryxdesign/cli@0.7.20 version license peerDependencies engines bin scripts.postinstall --json
+npm view @stylexjs/stylex@0.19.2 version license dependencies gitHead --json
+npm view @astryxdesign/core time --json            # 公開日の一覧
+npm view astryx@latest name version license --json # 無関係の別パッケージの確認
+npm pack --ignore-scripts @astryxdesign/core@0.7.20 @astryxdesign/theme-neutral@0.7.20 @astryxdesign/cli@0.7.20 @stylexjs/stylex@0.19.2
+python3 -I scripts/framework/check_starter_licenses.py <作業ツリー外の作業dir> <Astryx 4件だけの許可リスト>
+```
+
+環境: macOS、Node 26.13.1、npm 11.20.0、レジストリ `https://registry.npmjs.org/`。`npm pack` は `--ignore-scripts` で、パッケージのコードは一切実行していない。
+
+| パッケージ | 公開日（UTC） | license | peerDependencies | dependencies | その他 |
+|---|---|---|---|---|---|
+| `@astryxdesign/core@0.7.20` | 2026-12-07T19:19:18Z | MIT | `react >=19.0.0`、`react-dom >=19.0.0`、`@stylexjs/stylex ^0.19.0` | `intl-messageformat ^11.2.9` | postinstall あり。provenance（SLSA v1）あり。integrity `sha512-b7ZwK1gL8+ONiiZqeIgZqA6A4RucKwL8UC2eYSrbp4lF+VqCMa+i0pHlPZnKrptEDlmfZ+YYhTsPVGBMrXMdSA==` |
+| `@astryxdesign/theme-neutral@0.7.20` | 2026-12-07T19:14:27Z | MIT | `react >=19`、`@astryxdesign/core 0.7.20` | `lucide-react ^1.66.0` | integrity `sha512-WIvA94QFUqu1k1ZtAASLcBsCIInHhgasL0DjHJmMRZNpA1/f6qCZv9dEJG1FgDI8hOgbBXGMkEeoZwxmwn9bgw==` |
+| `@astryxdesign/cli@0.7.20` | 2026-12-07T19:17:10Z | MIT | `@astryxdesign/core *` | 21件（`@babel/core 7.29.7`、`jscodeshift ^17.4.0`、`esbuild-wasm ^0.28.2`、`linkedom ^0.18.15`、`@stylexjs/babel-plugin ^0.19.1`、`zod ^4.6.7` 等） | `engines.node >=22.13.0`。bin `astryx`・`cli` → `./clients/cli/bin/astryx.mjs`。postinstall あり。integrity `sha512-V1uIK8LtCxXIWEwK8grDl3yx7UJ/86eV1xU8v4mv4WDSl1e89Z+pM89cjabsQS1vXk2DnsaQLOxSq8k8vNISsg==` |
+| `@stylexjs/stylex@0.19.2` | （latest、2026-11-12更新） | MIT | なし | `styleq 0.2.1` | gitHead `facebook/stylex@d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa` |
+| `astryx@0.0.0` | — | ISC | — | — | 無関係の別パッケージ |
+
+tarballのSHA-256（`npm pack` の出力）: core `9292fff5cf1d56343d71c9d44933208a7660301019147fd7a1aa3af2fcf32739`、theme-neutral `e93b5634f71c4f62894d7c343d80ee39b837773bb43961057b6825028c7b332c`、cli `bf891d9277450300d6c88e5a651a2215112977395fffa7c3bdeca2c3be8a5efb`、stylex `86f8be90628b0f58b95d3ef9d667ffbfcdad7c2f4bf71285db6f1f324be4895f`。
+
+ライセンス本文（`check_starter_licenses.py`）: cli は `LICENSE` がMITと一致（text_matches）。core・theme-neutral・stylex は tarball に LICENSE ファイルが無い（no_license_file）。上流の本文は `meta/astryx@63b4f0fd359c8f6897a19a6d989a3b2dc4741c8f` の `LICENSE`（MIT、Copyright (c) 2026 Meta Platforms, Inc.）と、stylex の gitHead の `LICENSE`（MIT、Copyright (c) Meta Platforms, Inc. and affiliates）で確認した。
+
+### 1.2 0.7.20 を選んだ理由
+
+- latest は `0.7.22`（2026-12-09公開）、`0.7.21` は 2026-12-08公開。どちらも公開から2日以内で、tarballの中身を確かめていない。
+- `0.7.22` は patch だが、`DateRangeInput` の既定表示を粗いポインタ（スマートフォン等）で popover から bottom sheet に変える挙動変更を含む（core の CHANGELOG）。patch でも挙動が変わるため、範囲指定（`^0.7.20`）で自動的に取り込まない。
+- `0.7.20` は 2026-12-09 の調査（`docs/planning/research/06-astryx.md`）と本Issueで、peer・exports・postinstall・CSS・CLIを tarball で確かめた版である。
+- `0.7.20` も公開から3日で、E09-03 の「公開後2週間以上」の選び方とは違う（ADR-031 と同じ残余リスク。公開から一定期間を置く規則はADR-048で扱う）。
+
+## 2. pre-built専用とstarter-uiのソース配布制約
+
+Studio・starter-ui・生成アプリは、Astryxの**コンパイル済み部品**と **className・style・Tailwindユーティリティ**だけで画面を作る。
+
+許すもの:
+
+- `@astryxdesign/core/<Component>`（例 `@astryxdesign/core/Button`）や `@astryxdesign/core/theme` など、`dist` を指す subpath の import。
+- `@astryxdesign/theme-neutral/built`、`@astryxdesign/theme-neutral/theme.css`、`@astryxdesign/theme-neutral/fonts.css`。
+- 部品への `className`・`style`、Tailwindユーティリティ、KataStudioが書いたCSS（第3節の規則の範囲）。
+
+禁止するもの（starter-ui はこれらを含むソースを**配布しない**）:
+
+| ID | 内容 | 理由 |
+|---|---|---|
+| F1 | `stylex.create`・`stylex.props`・`stylex.defineVars` 等のStyleX API | アプリ側でStyleXのコンパイルが要り、`@astryxdesign/build`＋`@stylexjs/unplugin`＋`@stylexjs/babel-plugin`＋`@babel/core` の追加ビルドプラグインが必須になる（`astryx@63b4f0f:packages/cli/assets/docs/tree/styling-basics.doc.mjs`） |
+| F2 | `@stylexjs/stylex` の直接 import | F1 の入口。実行時依存としては必要だが、アプリのコードから使う必要は無い |
+| F3 | `xstyle` prop（`xstyle=`、`containerXstyle=` 等） | StyleXのスタイルオブジェクトを渡す口で、F1 を前提にする |
+| F4 | `astryx swizzle` の出力（`astryx-swizzle.json` マーカーのあるフォルダ） | 部品のStyleXソースを取り出すもので、`@astryxdesign/build` でのコンパイルが前提（`swizzle.doc.mjs`） |
+| F5 | `stylex.create` を含む公式ページテンプレート（0.7.20では58個中17個。`settings-dialog`、`editor`、`shell-nav`、`shell-top-nav`、`table-filter`、`kanban-board`、`canvas-editor`、dashboard系等） | F1 と同じ |
+| F6 | `@astryxdesign/theme-neutral`（無印）の import | exports の `"."` はStyleXソース（`dist/source.mjs`）で、ソースビルド用 |
+| F7 | `@astryxdesign/core/src/...` の import、`source` 条件での解決 | core の exports `"."` に `source: ./src/index.ts` があり、`src/` の360ファイルが `stylex.create` を含む |
+| F8 | `@astryxdesign/build`、`@stylexjs/unplugin`、`@stylexjs/babel-plugin` の依存 | StyleXソースビルド用（許可リストに無いので未承認依存として拒否される） |
+| F9 | 無スコープの `astryx` パッケージ、`npx astryx` | 無関係の別パッケージ |
+
+理由のまとめ:
+
+1. **ビルド**: ADR-032 の判断基準「生成アプリが追加ビルドプラグインなしでbuildできること」。`stylex.create` を含むソースが1つでも入るとStyleXコンパイラ一式が要り、VideoQから継承したVite＋SWC＋PostCSSの構成（ADR-031）に未検証のBabel経路が加わる。
+2. **由来の明確さ**: starter-ui はMIT対象（LICENSING.md）で、KataStudioが書いたソースだけを配る。Astryx由来のソース（公式テンプレート、swizzle出力）を複製すると、MITの著作権表示・許諾表示を配布物に含める義務が生じる。その表示をどう扱うかは所有者確認待ち（第10節）のため、本契約では starter-ui に Astryx由来のソースを**一切入れない**（`stylex.create` を含まないテンプレートも含めない）。
+3. **機械検査**: 下の禁止パターンはE39-04の検査（旧UI再導入・未承認依存の検出）が使う。
+
+禁止パターン（`tests/framework/astryx-contract.test.ts` が正例・負例で検査する。E39-04 が同じ定義を使う）:
+
+```json astryx-forbidden-patterns
+[
+  { "id": "F1", "pattern": "\\bstylex\\.(create|props|defineVars|createTheme|keyframes|firstThatWorks)\\s*\\(" },
+  { "id": "F2", "pattern": "from\\s+['\"]@stylexjs/stylex['\"]|require\\(\\s*['\"]@stylexjs/stylex['\"]\\s*\\)|import\\(\\s*['\"]@stylexjs/stylex['\"]\\s*\\)" },
+  { "id": "F3", "pattern": "\\b[a-z]*[xX]style\\s*=" },
+  { "id": "F4", "pattern": "astryx-swizzle\\.json" },
+  { "id": "F6", "pattern": "['\"]@astryxdesign/theme-neutral['\"]" },
+  { "id": "F7", "pattern": "['\"]@astryxdesign/core/src/" },
+  { "id": "F8", "pattern": "['\"]@(astryxdesign/build|stylexjs/unplugin|stylexjs/babel-plugin)['\"]" },
+  { "id": "F9", "pattern": "['\"]astryx['\"]\\s*:\\s*['\"][\\^~]?\\d|npx\\s+astryx\\b" }
+]
+```
+
+F5 は F1 で検出する（テンプレートの中身が `stylex.create` を含むため）。
+
+## 3. CSSの読込順（Tailwind CSS v4との併用）
+
+アプリのCSSエントリは1ファイルとし、**ページで最初に読まれるスタイルシート**にする。形は次のとおり（公式レシピ `astryx@63b4f0f:apps/example-vite-tailwind/src/index.css` と同じ順）。
+
+```css
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);
+```
+
+規則:
+
+1. `@layer` の宣言行を、すべての `@import "tailwindcss..."` より**前**に置く。後ろに置くとカスケードが黙って反転し、Astryxのresetが全ユーティリティに勝つ。ビルドもコンソールもエラーを出さず、描画だけが壊れる（`tailwind.doc.mjs`）。
+2. `@import "tailwindcss"`（一括形）は使わない。VideoQの `apps/web/src/index.css` は一括形だが、レイヤ順を宣言できないため分割形にする。
+3. `@astryxdesign/core/tailwind-theme.css`（Tailwindブリッジ）は入れる。新規アプリで、Tailwindをレイアウト・補助用に限り、並行デザインシステムを作らないため（設計書§28.2）。
+4. アプリの `@theme` や `:root` で、Astryxのトークン名（`--color-*`、`--spacing-*`、`--radius-*`、`--font-*` 等）と、`--_` で始まるAstryx内部変数を再定義しない。VideoQのshadcn系トークン（`--color-border`、`--radius-sm/md/lg` 等）は名前が重なるため継承しない。
+5. `@astryxdesign/theme-neutral/fonts.css` は読む（第8節）。読む場合は `@layer` 行の後、`reset.css` の前に置く。
+6. Tailwindの統合は ADR-031 の固定版（`tailwindcss`・`@tailwindcss/postcss` 4.3.5）を維持する。公式例は `@tailwindcss/vite` で、PostCSS経路で上の分割importとレイヤ順が成り立つかは**未検証**（E39-06）。成り立たない場合は `@tailwindcss/vite` への変更を ADR-031 の追加手順で扱う。
+
+## 4. テーマの適用
+
+```tsx
+import { Theme } from '@astryxdesign/core/theme';
+import { neutralTheme } from '@astryxdesign/theme-neutral/built';
+
+<Theme theme={neutralTheme}>{/* app */}</Theme>; // mode は既定の 'system'（'light' | 'dark' も可）
+```
+
+- ルートの `Theme` は `<html>` に `data-astryx-theme` と `data-theme="light|dark"` を書く。ルートの `Theme` は1ドキュメントに1つ。Studioと生成アプリは別ドキュメント（生成アプリはiframeまたは別タブの別origin）で、それぞれが自分のルート `Theme` を持つ（ADR-043）。
+- テーマの変更は `defineTheme({ name, extends: neutralTheme, tokens: { ... } })` のトークン上書きだけで行う。`packages/design-tokens` は非機密のトークン初期値だけを持つ（ADR-043）。
+- i18n（`InternationalizationProvider` と i18next の locale 同期）はE39-07で扱う。
+
+## 5. 旧UIの除外一覧（E09-01のinventoryと整合）
+
+`docs/framework/videoq-inventory.md` §5 と ADR-031 の許可リスト（`excluded`）と同じ。Studio・starter・starter-ui・公式モジュールに持ち込まない。
+
+| 種類 | 対象（VideoQ固定commit `65e242ef48c6c46226ec3aea920aedfa115fe52d` のパス・依存） |
+|---|---|
+| デジタル庁デザインシステム由来の部品 | `apps/web/src/components/ui/`（shadcn形式、31ファイル） |
+| クラス結合 | `apps/web/src/lib/digital-agency/`（`cn.ts`、extendTailwindMerge） |
+| スタイル・トークン | `apps/web/src/styles/`（`digital-agency.css`、`digital-agency.tokens.json`、`digital-site.css` ほか） |
+| shadcn設定・同期 | `apps/web/components.json`、`apps/web/scripts/sync-digital-agency-ui.mjs`、`check-design.mjs`、package.json の `ui:sync` |
+| 告知・テスト | `apps/web/NOTICE`、`apps/web/THIRD_PARTY_LICENSES.md`、`apps/web/src/__tests__/digitalAgencyRegistry.test.ts` |
+| それにのみ使われる直接依存 | `@radix-ui/react-checkbox`、`@radix-ui/react-select`、`@radix-ui/react-slot`、`class-variance-authority`、`clsx`、`tailwind-merge` |
+| 混在ファイル（分割して抽出） | `apps/web/src/components/common/FeedbackProvider.tsx`（挙動だけを抽出し、表示はAstryxで作り直す）、`apps/web/src/index.css`（デジタル庁CSSのimportを除き、第3節の形に置き換える）、`.storybook/main.ts`・`preview.tsx` |
+
+shadcn/ui とデジタル庁デザインシステムは導入しない（設計書§28）。Astryx等の正当な依存が推移的に Radix 等を使うことまでは禁止しない（0.7.20 の core の dependencies は `intl-messageformat` だけ）。
+
+## 6. 依存しない外部サービス
+
+Studioはローカルツール（ADR-050）で、Astryxのために外部へ通信しない。
+
+- 公開MCP（`https://astryx.atmeta.com/mcp`）は使わない。Claude Codeにはプロジェクト内のCLI（第7節）を使わせる。
+- `astryx blog`（フィード取得）と `astryx gap-report`（`gh` CLIを使う）は使わない。
+- CLIの更新チェックはグローバルインストールだけが行い、プロジェクト内のコピーは行わない（`updates.doc.mjs`）。グローバルインストールはしない。
+
+## 7. CLIと `astryx init`
+
+package.json の script:
+
+```json
+{ "scripts": { "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs" } }
+```
+
+| コマンド | 扱い |
+|---|---|
+| `component`、`search`、`docs`、`manifest --json`、`doctor` | 使う（読み取り） |
+| `template <id>`（path省略、標準出力） | 使う（書き込まない）。出力にF1〜F9が含まれる場合は採用しない |
+| `template <id> <path>` | 生成アプリでの使用はE39-04の検査を通す場合だけ。プロジェクト外は `ERR_PATH_TRAVERSAL`、既存ファイルは `--overwrite` なしで `ERR_FILE_EXISTS`。starter-ui には入れない（第2節） |
+| `swizzle` | 使わない（F4） |
+| `theme add/use/remove/build/eject`、`upgrade --apply` | 更新手順（第9節、E39-08）の中だけで使う |
+| `init`（既定形） | **Studioもstarterも実行しない**（下記） |
+| `init --user`、`--to user` | 使わない（`~/.agents/skills/astryx/SKILL.md` と `~/.claude/skills` へのリンクを書き、プロジェクトの外を変える） |
+| `mcp`、`blog`、`gap-report` | 使わない（第6節） |
+
+`astryx init` への対処:
+
+- 0.7.20 の `init` は、`AGENTS.md` と Claude Code の指示ファイル（`CLAUDE.md`、無ければ `.claude/CLAUDE.md`）に管理ブロックを書き、`GEMINI.md` に `AGENTS.md` の import 行を足す（`clients/cli/commands/init.doc.mjs`）。starter の `CLAUDE.md` は KataStudio が管理するファイル（設計書§26.3、§28.3）で、無断の書き換えは避ける。
+- Astryxの使い方は、Studio固有の `astryx-ui` Skill と starter の `CLAUDE.md` の記述で与える（E39-04）。`init` の出力を取り込みたい場合は、管理ファイルに触れない `init --to <フォルダ> --once` を使い、その中身を Skill に反映する。
+- core と cli の postinstall は「`astryx init` を実行せよ」という1行を標準出力に出す。0.7.20 の tarball で、書込・spawn・通信のコードが無いことを確認した（`scripts/postinstall.mjs`、判定は `agent-doc-state.mjs`）。install scripts を止める必要は無いが、Claude Code がこの案内を見て `init` を実行しうる。E39-04 は、`init` で `CLAUDE.md`・`AGENTS.md`・`GEMINI.md` に Astryx の管理ブロックが入ったことを検出し、`astryx init --remove` で戻す手順を示す。
+
+## 8. 日本語フォント
+
+- 日本語フォントは同梱しない。`@astryxdesign/theme-neutral/fonts.css` は Figtree の latin・latin-ext（400〜700、woff2、OFL-1.1、`fonts/figtree.LICENSE.txt` を同梱）だけを持ち、日本語の文字はOSのシステムフォントにフォールバックする。
+- 外部CDNのフォント（Google Fonts等）は読まない。ローカルツールとして通信を増やさず、配布サイズとライセンスの判断を増やさないため。
+- 変更が要る場合は、テーマトークン（`--font-family-body`・`--font-family-heading`・`--font-family-code`。0.7.20 の `theme.css` にある名前）の上書きで行う。行高・折返し・IMEの確認はE39-07。
+
+## 9. 更新
+
+- patch: `@astryxdesign/*` を同時に同じ版へ上げ、`npm run astryx -- upgrade --from <旧版> --apply`、型検査・build・視覚回帰を通し、ADR-032 に FIND を追記し、許可リスト・package.json・lockfile を同じPRで変える（ADR-031 の手順）。
+- minor: 0.x では破壊的変更を含みうる（上流の `docs/release.md`）。新しいADRで扱う。
+- 手順の詳細とリハーサルはE39-08。
+
+## 10. 所有者確認待ち（決めていない）
+
+規約・ライセンスの解釈と名称の判断のため、委任の対象外（`docs/planning/delegation.md`「所有者に残す判断」）。事実だけを記録する。
+
+| # | 事項 | 事実（一次資料） |
+|---|---|---|
+| O1 | Studio・生成アプリ・文書での「Astryx」「Meta」の表記 | MIT License は商標を許諾しない。`meta/astryx@63b4f0fd359c8f6897a19a6d989a3b2dc4741c8f` に商標ポリシー・NOTICE・ブランドガイドのファイルは無い（`docs/planning/research/06-astryx.md` §1.11）。公式サイトのフッタが参照する https://opensource.fb.com/legal/terms は本文を読んでいない |
+| O2 | Astryx由来のソース（公式テンプレート・swizzle出力）を生成アプリに複製する場合のLICENSE表示 | 本体はMIT（Copyright (c) 2026 Meta Platforms, Inc.、`LICENSE` のSHA-256先頭16桁 `a6855be541fc8f44`）。starter-ui には入れない（第2節）。生成アプリで利用者が `astryx template <id> <path>` を使う場合の表示は未決 |
+| O3 | npm依存（Astryx、StyleX、Figtreeを含む）の同梱・再配布 | LICENSING.md の未決事項。core・theme-neutral・stylex の tarball に LICENSE ファイルが無い（第1.1節）。生成アプリは npm から取得するだけで、同梱しない |
+
+## 11. 未検証事項と残余リスク
+
+- install・`vite build`・HMR・Storybook build・ブラウザ描画は一切実行していない。VideoQの構成（`@vitejs/plugin-react-swc` 4.3.3、`@tailwindcss/postcss` 4.3.5、Vite 8.3.8、TypeScript 6.0.2／native 7.0.2、Storybook 10.6.9）はAstryx公式例（`@vitejs/plugin-react`、`@tailwindcss/vite`）の外にある（E39-06）。
+- CSSのレイヤ順の誤りはビルドもlintも検出しない。静的検査と実ブラウザの計算スタイルでの検査の組はE39-06・E39-04で作る。
+- `astryx.css` は全部品込みの単一ファイル 331,707 bytes（非圧縮）。pre-built経路ではCSSのtree-shakingが無い。
+- 依存するCSS・DOM機能（`light-dark()`、`@property`、`@starting-style`、`:has`、container query、anchor positioning、Popover API、`<dialog>`）について、公式の対応ブラウザ表は確認できていない。
+- Beta（0.x）で、約5.5か月に安定版56回（`docs/planning/research/06-astryx.md` §1.2）。版固定と更新手順（第9節）で扱う。
+- Claude Code が postinstall の案内を見て `astryx init` を実行しうる（第7節、検出はE39-04）。
+
+## 12. 一次資料
+
+- npm registry（`npm view`、`npm pack --ignore-scripts`、2026-12-10取得）: `@astryxdesign/core`・`@astryxdesign/theme-neutral`・`@astryxdesign/cli` 0.7.20 と 0.7.22（CHANGELOG）、`@astryxdesign/build` 0.7.22、`@stylexjs/stylex` 0.19.2、`astryx` 0.0.0。
+- https://github.com/meta/astryx の commit `63b4f0fd359c8f6897a19a6d989a3b2dc4741c8f`（2026-12-09の調査で読んだもの。`docs/planning/research/06-astryx.md`）。
+- https://github.com/facebook/stylex の `LICENSE`（gitHead `d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa`、2026-12-10取得、SHA-256 `da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93`）。
+- https://github.com/videoq-jp/videoq の commit `65e242ef48c6c46226ec3aea920aedfa115fe52d`（読み取りのみ。`docs/framework/videoq-inventory.md`）。
