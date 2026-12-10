@@ -109,9 +109,13 @@ jobs:
       - name: Storybook tests (Chromium, play functions and accessibility)
         run: set -o pipefail && npm run test:storybook 2>&1 | tee logs/08-test-storybook.log
       # A random value in the environment of the dev servers the E2E suite starts; it must not reach the traces,
-      # the report or the log (E38-06 test plan "security"). Not printed.
+      # the report or the log (E38-06 test plan "security"). Masked, so the runner's own listing of each step's
+      # environment does not print it either.
       - name: E2E canary
-        run: echo "KATA_E2E_CANARY=KATA_CANARY_$(openssl rand -hex 16)" >> "$GITHUB_ENV"
+        run: |
+          canary="KATA_CANARY_$(openssl rand -hex 16)"
+          echo "::add-mask::${canary}"
+          echo "KATA_E2E_CANARY=${canary}" >> "$GITHUB_ENV"
       - name: E2E (Playwright, Chromium headless, npm run dev and the booking fixture)
         run: set -o pipefail && npm run test:e2e 2>&1 | tee logs/09-test-e2e.log
       - name: E2E artifacts (a trace per test, no canary or key-shaped text)
