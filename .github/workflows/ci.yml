@@ -57,15 +57,19 @@ jobs:
 
   # The generated-app template (E09-02) is its own npm project (not a root workspace): clean install from its own
   # lockfile without VideoQ, then typecheck, lint, test (inside workerd, local D1) and build (bundle only, no upload).
+  # The quality setup (E38-03) adds the Storybook build and the stories as browser tests (Chromium, headless).
+  # Every step's output is kept as the artifact starter-quality-logs (E38-03-AT01).
   starter:
     name: starter (generated-app template)
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: packages/starter
+        shell: bash
     env:
       WRANGLER_SEND_METRICS: 'false'
+      STORYBOOK_DISABLE_TELEMETRY: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,15 +80,28 @@ jobs:
           cache: npm
           cache-dependency-path: packages/starter/package-lock.json
       - name: install (lockfile only, no install scripts)
-        run: npm ci --ignore-scripts
+        run: mkdir -p logs && npm ci --ignore-scripts 2>&1 | tee logs/01-install.log
       - name: typecheck
-        run: npm run typecheck
+        run: set -o pipefail && npm run typecheck 2>&1 | tee logs/02-typecheck.log
       - name: lint
-        run: npm run lint
-      - name: test (workerd)
-        run: npm test
+        run: set -o pipefail && npm run lint 2>&1 | tee logs/03-lint.log
+      - name: test (workerd, node, jsdom)
+        run: set -o pipefail && npm test 2>&1 | tee logs/04-test.log
       - name: build (wrangler --dry-run)
-        run: npm run build
+        run: set -o pipefail && npm run build 2>&1 | tee logs/05-build.log
+      - name: Storybook build
+        run: set -o pipefail && npm run build-storybook 2>&1 | tee logs/06-build-storybook.log
+      - name: browser for the story tests (Playwright 1.65.1 from the lockfile)
+        run: set -o pipefail && npx --no-install playwright install --with-deps chromium 2>&1 | tee logs/07-playwright-install.log
+      - name: Storybook tests (Chromium, play functions and accessibility)
+        run: set -o pipefail && npm run test:storybook 2>&1 | tee logs/08-test-storybook.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: starter-quality-logs
+          path: packages/starter/logs/
+          if-no-files-found: error
+          retention-days: 30
 
   # Analyzer determinism on two OSes (E13-02, design §10.4): the same fixtures must enumerate and hash to the
   # committed golden (tests/fixtures/analyzer/revisions.golden.json) on Linux and macOS, and the TypeScript

@@ -165,3 +165,93 @@ composition root: `createPlatform(env).db.$client === env.DB`（D1 binding か�
 - Issue の expected_files は旧構成（`packages/starter/packages/{domain,application,adapters,infrastructure}`）を書いているが、ADR-041（accepted）の配置に従った。
 - VideoQ の後続commitは反映しない（固定commit `65e242ef`）。
 - 由来の再生成: `python3 -I scripts/framework/starter_provenance.py <固定commitのclone>`（`--check` で照合のみ）。複製したファイルを変えた場合は `COPIED` の変更内容を直して再生成する（CI の試験が sha256 の食い違いで止まる）。
+
+## 10. E38-03: 品質基盤（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook）
+
+- Issue: E38-03（GitHub #105）、実施日 2026-12-10。参照: ADR-031（固定版契約、許可リスト）、ADR-032 DEC (12)〜(14)（E39-06: PostCSS経路、レイヤ順の検査、tsconfig の分割）、ADR-005、ADR-050。
+- 環境【実測】: macOS 26.5 arm64、Node 26.13.1、npm 11.20.0、Playwright 1.65.1 の Chromium（revision 1255、159.0.8154.6）。CI は ubuntu-24.04（`.github/workflows/ci.yml` の job `starter`）。
+- 抽出元は VideoQ 固定commit `65e242ef48c6c46226ec3aea920aedfa115fe52d` の `apps/web` の設定（https://codeload.github.com/videoq-jp/videoq/tar.gz/65e242ef48c6c46226ec3aea920aedfa115fe52d を作業ツリーの外へ展開、2026-12-10取得、読み取りのみ）。
+
+### 10.1 由来（複製したファイルは無い）
+
+VideoQ のファイルは1つも複製していない。下表の VideoQ のファイルは構成（使うツール・addon・tsconfig の分け方・browser provider）を確かめるために読み、starter のファイルは新規に書いた。区分・作者以外の行・Co-authored-by は E09-01 の inventory（`tests/fixtures/videoq-inventory.json`）による。
+
+| VideoQ のファイル（inventory 区分） | 複製の可否（ADR-005 条件(1)） | starter の対応（新規） |
+|---|---|---|
+| `apps/web/eslint.config.js`（core） | 不可（Co-authored-by） | `eslint.config.js` の web 用ブロック（react-hooks、react-refresh、browser globals） |
+| `eslint.shared.mjs`（core） | 可 | 同上（型付き typescript-eslint は E09-02 から） |
+| `apps/web/vitest.config.ts`（core） | 不可（Co-authored-by） | `vitest.config.ts` の project `web`・`quality` |
+| `apps/web/vitest.unit.config.ts`（core） | 可 | 同上（jsdom、`@vitejs/plugin-react-swc`） |
+| `apps/web/vitest.setup.ts`（core） | 不可（Co-authored-by） | `test/web/setup.ts`、`test/web/jest-dom.d.ts`（業務のmock・provider は持ち込まない） |
+| `apps/web/vitest.storybook.config.ts`（core） | 不可（作者以外の行） | `vitest.storybook.config.ts`（Storybook のソースの解析と本Issueの実測から書いた。下記10.3） |
+| `apps/web/.storybook/main.ts`（core） | 可 | `.storybook/main.ts`（msw-storybook-addon は E38-06） |
+| `apps/web/.storybook/preview.tsx`、`.storybook/vite.config.ts`（core） | 不可（作者以外の行） | `.storybook/preview.ts`、`.storybook/vite.config.ts` |
+| `apps/web/tsconfig.{app,storybook,node}.json`（core） | 可 | `tsconfig.web.json`、`tsconfig.web-test.json`、`tsconfig.storybook.json`（ADR-032 (14) の分割） |
+| `apps/web/postcss.config.mjs`（core） | 可 | `postcss.config.mjs` |
+| ルート `package.json`（core） | 不可（作者以外の行・Co-authored-by） | `package.json` の依存・scripts（版は許可リスト） |
+
+複製していないことの確認【実測】: 第4節と同じ規則（前後の空白を除いて25文字以上の行が VideoQ の .ts・.tsx・.js・.mjs・.cjs・.json・.jsonc・.css に同じ形で現れるか）で、本Issueで新規に書いた・変えた21ファイルを数えると34行が一致した。いずれも import 文、`export default defineConfig({`、`const config: StorybookConfig = {`、`"@tailwindcss/postcss": {},`、tsconfig の compilerOptions の1行、`const user = userEvent.setup();` 等の定型で、関数本体・コメントの一致は無い。
+
+### 10.2 追加した依存と設定
+
+- 直接依存（すべて許可リストの版、追加・版の変更なし）: dependencies に `react`・`react-dom` 19.3.1、devDependencies に `@storybook/{addon-a11y,addon-docs,addon-vitest,react-vite}`・`storybook` 10.6.9、`@tailwindcss/postcss`・`tailwindcss` 4.3.5、`@testing-library/jest-dom` 7.0.1・`react` 16.3.3・`user-event` 14.6.13、`@types/react`・`@types/react-dom` 19.3.0、`@vitejs/plugin-react-swc` 4.3.3、`@vitest/browser`・`@vitest/browser-playwright` 5.0.5、`eslint-plugin-react-hooks` 7.1.1、`eslint-plugin-react-refresh` 0.5.8、`globals` 17.14.0、`jsdom` 31.0.1、`playwright` 1.65.1、`vite` 8.3.8。
+- overrides: 許可リストが VideoQ から継承するものから `@vitest/browser`（`$@vitest/browser`）、`glob`（`^14.0.6`）、`minimatch`（`^11.0.7`）を足した。glob・minimatch は Storybook（`@joshwooding/vite-plugin-react-docgen-typescript`）経由で入った glob 13.0.7 に npm audit の moderate 2件があったため【実測】。override 後は 0件。
+- scripts: `typecheck` に `tsconfig.web.json`・`tsconfig.web-test.json`・`tsconfig.storybook.json` を追加。`test:storybook`、`build-storybook`、`storybook` を追加。`npm test` はブラウザ不要のまま（project `web`・`quality` を追加）。
+- 使っていない許可リストの品質系: `@vitest/coverage-v8`（workerd の project では V8 の coverage を取れず、閾値の決め方が未定のため入れていない）、`@vitest/ui`（optional、devtools）、`msw`・`msw-storybook-addon`（E38-06）。
+
+### 10.3 判断（ADR-031 DEC (11)〜(13)、ADR-032 DEC (16)・(17) に記録）
+
+1. Storybook の Story 試験は `vitest.config.ts` の projects に入れず `vitest.storybook.config.ts` に分けた。`npm test` をブラウザなしで動かすため。
+2. Storybook 10.6.9 の Story 試験は、非ASCIIの文字を含むパスで全件失敗する【実測: 作業ツリーの外の `…/日本語 フォルダ/starter` へ複写して `npm ci --ignore-scripts` 後に実行。plugin なしでは `Error: No test suite found in file …/Counter.stories.tsx`、終了コード1】。原因は Storybook が Story ファイルに生成する比較（`convertToFilePath(import.meta.url).includes(…)`、`storybook/dist/_node-chunks/chunk-UYJTTYWU.js` の `createTestGuardDeclaration`）で、`convertToFilePath`（`@storybook/addon-vitest/dist/vitest-plugin/test-utils.js`）が `%20` だけを復号するため。比較の前に URL 全体を `decodeURI` する Vite plugin を置き、同じ場所で3件とも通った。利用者のPCのパス（日本語のユーザー名・フォルダ名）で動く必要があるため入れた（ADR-050）。
+3. `@testing-library/jest-dom/vitest` の型は Vitest 5 の `Assertion` と型引数が違い、`skipLibCheck: false` で TS2428 になる【実測】。matchers を `expect.extend` で登録し、型は Vitest の `Matchers<R, T>` に宣言した（`test/web/jest-dom.d.ts`）。存在しない matcher は型エラーになる（`test/quality/failures.test.ts`）。
+4. `tsconfig.node.json` は `skipLibCheck: true` のまま（ADR-032 DEC (16)）。`--skipLibCheck false` では `@cloudflare/vitest-plugin` と `@vitest/browser` の型定義で失敗する【実測】。
+5. CSS のレイヤ順の検査（ADR-032 (13)）はアプリの CSS エントリと Astryx の層が入る E39-02・E39-04 で入れる。本Issueでは PostCSS 経路の設定と、試験用の部品（`test/web/probe/`）で Tailwind のユーティリティが実ブラウザで効くことの検査まで。
+
+### 10.4 実行したコマンドと結果【実測、2026-12-10、ローカル】
+
+`packages/starter` で:
+
+| コマンド | 結果 |
+|---|---|
+| `npm install --ignore-scripts`（依存追加後の lockfile 再生成） | 成功。`npm audit` 0件（glob・minimatch の override 後） |
+| `npm run typecheck` | 成功（7つの tsconfig、TypeScript 7.0.2） |
+| `npm run lint` | 成功（警告0） |
+| `npm test` | 成功。11ファイル・138件（workers、unit、boundaries、quality 42件、web 3件） |
+| `npm run build` | 成功（`wrangler deploy --dry-run`） |
+| `npm run build-storybook` | 成功。`storybook-static/index.json` に試験用の部品の4件（docs と Story 3件）。Tailwind の `.font-bold` が出力CSSにある。Node の net・dns・fetch を遮断・記録する `spikes/e39-06/net-guard.mjs` を `NODE_OPTIONS=--import=…` で読ませて実行し、外部通信の試行0件（`dev` と `test:storybook` は下の計測） |
+| `npm run test:storybook` | 成功。3件（Chromium、headless） |
+
+外部通信の計測【実測、2026-12-10、macOS 26.5 arm64、Node 26.13.1】: `spikes/e38-03/net-guard-local.mjs`（Node の net connect・dns.lookup・fetch を記録し、loopback・未指定アドレス・このPCのインターフェースのアドレス以外を遮断）を `NODE_OPTIONS=--import=…` で読ませ、`CI` を外して `sh spikes/e38-03/measure.sh <出力先>` で実行した。外部宛ての試行の件数:
+
+| コマンド | 外部宛ての試行 |
+|---|---|
+| `storybook dev --port 6006 --host 127.0.0.1 --no-open --smoke-test`（`--no-version-updates` なし、修正前の script） | 1件: fetch `https://storybook.js.org/versions.json?current=10.6.9` |
+| `npm run storybook -- --smoke-test`（`--no-version-updates` あり） | 0件（ローカルの試行4件のみ） |
+| `npm run build-storybook` | 0件 |
+| `npm run test:storybook` | 0件（3件成功。起動した Chromium のプロセスは計測対象外） |
+
+Storybook 10.6.9 の `storybook dev` は、`CI` が無く `--no-version-updates` が無いと、1日1回まで（キャッシュ `lastUpdateCheck`）上の URL を取得する（`storybook/dist/core-server/index.js` の `updateCheck`。`--no-version-updates` は `storybook/dist/bin/core.js` の option）。`core.disableTelemetry` はこれを止めない。starter の `storybook` script に `--no-version-updates` を付け、`test/quality/toolchain.test.ts` で script とインストール済みの Storybook の分岐を検査する。
+
+負例【実測】:
+
+| 負例 | 結果 |
+|---|---|
+| 型エラー4件（web の prop の型違い、web コードでの Node API、存在しない jest-dom matcher、Story の args の型違い） | `tsc -p` がそれぞれ失敗（`test/quality/failures.test.ts`、CI で実行） |
+| lint エラー4件（条件付きの hook、effect の依存漏れ、fast refresh を壊す export、`.tsx` の floating promise） | ESLint が各規則で報告し終了コード1（同上） |
+| 名前の無い `button` と `alt` の無い `img` の Story | `test:storybook` が a11y（`test: "error"`）で失敗、終了コード1（手動、作業ツリー外の複写で実行） |
+| play の期待違い | `test:storybook` が失敗、終了コード1（同上） |
+| `postcss.config.mjs` を外す | `TailwindThroughPostcss` が `expected '400' to be '700'` で失敗、終了コード1（同上） |
+| 非ASCIIパスで decode の plugin なし | 上の10.3の2 |
+
+ルートでは `npm ci --ignore-scripts` 後に `npm run check` が成功。`@swc/core` 1.16.30 の postinstall を `scripts/ci/dependency-policy.json` に `run: false` で記録した（`check:install-scripts` が新しい install script を検出したため）。
+
+### 10.5 残余リスク・未検証事項・後続
+
+- 【未検証】Windows・Linux のローカル環境（CI の ubuntu-24.04 は除く）、Firefox・WebKit での Story 試験。
+- 【実測】`@swc/core` は lockfile で 1.16.30（2026-12-05公開、npm view、2026-12-10取得）に解決した。VideoQ の lockfile は 1.16.13、許可リストの `@swc/core-linux-*`（optional）は 1.16.22 で、starter は linux 用の binary を直接依存にしていない（`@swc/core` の optionalDependencies として lockfile に 1.16.30 が入る）。推移的な依存の版は ADR-031 規則(3) により ADR-048 の検査で扱う。公開から2週間未満。
+- 【実測】TypeScript 6 の alias `@typescript/typescript6` 6.0.2 は `@typescript/old`（`npm:typescript@^6`、lockfile では 6.0.3）を読み込むだけの包みで、ESLint が使う TypeScript API は 6.0.3。VideoQ の lockfile も同じ。
+- 【実測】Storybook 10.6.9 の `storybook` コマンドは、`dev`・`build`・`index`・`ai`・`tools`・`skills` 以外（`--version`、`add`、`upgrade`、`init` 等）を `@storybook/cli`・`create-storybook` のnpxでの取得・実行に回す（`storybook/dist/bin/dispatcher.js`）。CI で `storybook --version` を実行したところ lockfile 外のパッケージを取得した（`npm warn deprecated inflight@1.0.6` 等）。starter の scripts は `dev`・`build` だけを使い、README に記した。
+- 【実測】`storybook build` は Vite の chunk size の警告（500 kB 超）を出す。Storybook 本体の chunk で、アプリの build ではない。
+- `apps/web/src` はまだ無い（E38-02）。Storybook は `apps/web/src/**/*.stories.@(ts|tsx)` に一致が無いと警告する（失敗しない）。E38-02 の部品・Story・試験は、本Issueの tsconfig・ESLint・Vitest の project・Storybook の対象に入る。
+- Storybook の `msw-storybook-addon`・unit の MSW と Playwright E2E は E38-06、`@vitest/coverage-v8` の閾値は未定。
+- Story 試験のための Chromium は `npx playwright install` で Playwright の配布元から取得する（npm の lockfile の外）。CI は `--with-deps` で OS のパッケージも入れる。

@@ -1,0 +1,6 @@
+/* Tailwind through PostCSS (postcss.config.mjs, @tailwindcss/postcss), split imports in named layers as in
+   ADR-032 (12). The app's CSS entry, with the design-system layers, comes with the design system (E39-02). */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./";
