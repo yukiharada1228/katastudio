@@ -7,10 +7,10 @@
 | ADR | タイトル | 状態 | 決定を担当するIssue | 関連要求 |
 |---|---|---|---|---|
 | [ADR-001](ADR-001.md) | Claude Codeホスティング条件と本人認証 | accepted | E01-04, E01-01 | AG-02, LEG-01 |
-| [ADR-002](ADR-002.md) | Sandbox SDK現行版・実行基盤の構成 | deferred | E02-05 | SB-01, SB-02 |
+| [ADR-002](ADR-002.md) | Sandbox SDK現行版・実行基盤の構成 | accepted | E02-05 | SB-01, SB-02 |
 | [ADR-003](ADR-003.md) | PTY・IDE・Previewの中継と認証方式 | accepted | E40-03, E19-02 | SB-05, ED-01, PR-01 |
 | [ADR-004](ADR-004.md) | ソース永続化と秘密除外 | deferred | E08-04, E08-01 | SB-04, QA-02 |
-| [ADR-005](ADR-005.md) | VideoQ抽出範囲とD1経路 | proposed | E09-03, E09-01 | ST-01, ST-02 |
+| [ADR-005](ADR-005.md) | VideoQ抽出範囲とD1経路 | accepted | E09-03, E09-01 | ST-01, ST-02 |
 | [ADR-006](ADR-006.md) | レイヤー分類・type-only依存ルール | proposed | E10-03 | ST-03, ARC-02 |
 | [ADR-007](ADR-007.md) | Domain解析規約とKoyuki採否 | proposed | E10-04 | AN-04, ARC-03 |
 | [ADR-008](ADR-008.md) | Drizzle解析対象範囲 | proposed | E14-01 | AN-02 |

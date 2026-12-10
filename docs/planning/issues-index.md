@@ -50,10 +50,10 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E04-01 (#91) | R1 | P0 | feature | medium | para | ready | ローカルの開発環境ライフサイクルの管理ドメイン（状態機械・冪等性・Port） | E01-01, E01-07, E03-05, E03-02, E02-05 |
+| E04-01 (#91) | R1 | P0 | feature | medium | para | done | ローカルの開発環境ライフサイクルの管理ドメイン（状態機械・冪等性・Port） | E01-01, E01-07, E03-05, E03-02, E02-05 |
 | E04-02 (#145) | R1 | P0 | feature | high | para | deferred | Workspace coordinator Durable Object（直列化・lease・fencing・alarm） | E26-01, E19-05 |
 | E04-03 (#152) | R1 | P0 | feature | medium | excl | blocked | ローカルStudio API骨格（Hono／tRPC・エラー契約・監査・idempotency） | E26-01, E44-03, E04-02 |
-| E04-04 (#97) | R1 | P0 | feature | medium | para | blocked | 管理API公開契約の先行定義（project・workspace・graph・checksのスキーマとモック） | E13-01, E04-01 |
+| E04-04 (#97) | R1 | P0 | feature | medium | para | ready | 管理API公開契約の先行定義（project・workspace・graph・checksのスキーマとモック） | E13-01, E04-01 |
 
 ## E05 (#5) 認証・認可（Google／Better Auth・所有権・接続チケット・三認証分離）
 
@@ -110,7 +110,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E09-01 (#66) | R0 | P0 | documentation | high | para | done | VideoQ固定commitの抽出inventory（core／optional／excluded分類） | E01-02, E03-02 |
-| E09-03 (#77) | R0 | P0 | spike | high | para | ready | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
+| E09-03 (#77) | R0 | P0 | spike | high | para | done | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
 | E09-02 (#95) | R1 | P0 | refactor | high | excl | blocked | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
 | E09-04 (#114) | R1 | P0 | feature | medium | para | blocked | 生成アプリstarterの最小構成とnpm scripts契約 | E09-05, E10-02, E38-02 |
 | E09-05 (#102) | R1 | P0 | refactor | high | para | blocked | VideoQ D1永続化基盤の抽出とCRUD fixture（schema・Repository） | E09-02 |
@@ -121,7 +121,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E10-01 (#87) | R0 | P0 | adr | high | para+human | blocked | レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041） | E13-03, E09-03 |
+| E10-01 (#87) | R0 | P0 | adr | high | para+human | ready | レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041） | E13-03, E09-03 |
 | E10-02 (#103) | R1 | P0 | feature | medium | para | blocked | Domain／Application／Adapter境界とcomposition rootの実装 | E10-03, E10-04, E09-02 |
 | E10-03 (#93) | R1 | P0 | feature | medium | para | blocked | architecture/rules.json の規則スキーマと静的抽出可能なテンプレート規約 | E13-01, E10-01 |
 | E10-04 (#94) | R0 | P0 | adr | medium | para+human | blocked | Domain解析規約（明示宣言方式）とKoyuki採否（ADR-007） | E10-01 |
@@ -156,7 +156,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E13-03 (#67) | R0 | P0 | spike | high | para | done | 解析の型エンジン選定Spike（TypeScript API・oxc・決定性）（ADR-052） | E03-02 |
 | E13-01 (#79) | R1 | P0 | feature | medium | para | done | グラフ契約（GraphEnvelope・evidence・resolutionStatus・ID規則・Zod schema） | E13-03 |
-| E13-02 (#90) | R1 | P0 | feature | medium | para | ready | 決定性ハーネス（revision hash・golden fixture・差分試験） | E13-01 |
+| E13-02 (#90) | R1 | P0 | feature | medium | para | done | 決定性ハーネス（revision hash・golden fixture・差分試験） | E13-01 |
 
 ## E14 (#14) Data analyzer
 
@@ -293,7 +293,7 @@
 | E26-03 (#68) | R0 | P0 | spike | high | para+human | done | Drizzle版選定とWrangler D1 migration適合 Spike（ADR-016） | E03-02 |
 | E26-04 (#80) | R0 | P0 | spike | critical | para+human | done | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
 | E26-05 (#81) | R0 | P0 | spike | high | para | done | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
-| E26-01 (#98) | R1 | P0 | feature | medium | para | blocked | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
+| E26-01 (#98) | R1 | P0 | feature | medium | para | ready | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
 | E26-02 (#110) | R1 | P0 | feature | medium | para | blocked | 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local） | E09-05 |
 | E26-06 (#121) | R1 | P0 | feature | medium | para | blocked | migration manifest（ID・順序・SQL hash・ツール版）と適用済み改変の検出 | E26-02 |
 | E26-07 (#135) | R1 | P0 | feature | medium | para | blocked | db:verify（空DB再構築・旧版upgrade・データ保持）と db:seed | E26-04, E26-06 |
@@ -324,7 +324,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E29-07 (#88) | R0 | P0 | adr | high | para+human | blocked | Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019） | E26-03, E09-03 |
+| E29-07 (#88) | R0 | P0 | adr | high | para+human | ready | Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019） | E26-03, E09-03 |
 | E29-01 (#113) | R1 | P0 | feature | medium | para | blocked | Drizzle標準Repositoryと永続化境界 | E09-05, E10-02 |
 | E29-02 (#127) | R1 | P0 | feature | high | para | blocked | 禁止SQL・直接driver・ORM境界違反の静的検査器 | E16-01, E29-01 |
 | E29-03 (#125) | R1 | P0 | feature | medium | para | blocked | PythonのDB非依存検査（禁止import・接続情報・binding） | E11-01 |
