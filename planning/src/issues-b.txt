@@ -79,6 +79,7 @@ TS 抽出物にVideoQの秘密・環境固有値・本番URLが含まれない�
 SF packages/starter/package.json, package-lock.json
 RV inventoryのexcludedが混入していないか、ライセンス方式がADR-049に従っているか
 A 抽出対応表の各抽出元ファイル | E09-01の寄与者確認結果と照合する | 作者以外の寄与・第三者由来コードを含むファイルが複製されていない
+NOTE 2026-12-10（E09-03、docs/spikes/E09-03.md 第5・6・9節）: 複製は spikes/e09-03/tools/provenance.py の条件で行う（inventoryで core／optional、作者以外のcommit・残存行なし、AIツールのCo-authored-byもなし＝所有者判断待ちのため安全側。パス・commit・sha256・除いた部分を記録）。作者以外の行や除外対象への連鎖のため複製できず新規に書くもの: packages/trpc の router.ts・index.ts・contracts.ts・outputs.ts、apps/api の types/bindings.ts・trpc/context.ts・app.ts、lib/secret-encryption.ts、lib/auth.ts、users 表（schema/sqlite/modern.ts）、shared/errors.ts（Co-authored-by: Cursor）。inventory を直す: packages/trpc/src/contracts.ts を core／split（core の context.ts・handlers/shared.ts が依存）、apps/api/src/db/errors.ts を excluded（PostgreSQLのエラーコード専用で利用はPostgreSQL経路のみ）。Drizzle 1.0.0-rc.6 へは query-builders.ts の SQLiteSyncDialect→SQLiteDialect、T["$inferInsert"]→InferInsertModel<T>、drizzle-kit 設定の strict 削除、fixture の migration 読込（<ts>_<name>/migration.sql）の変更で移れた
 
 ## E09-04 | R1 | P0 | feature | framework | medium | par
 D E10-02, E38-02, E09-05
@@ -132,6 +133,7 @@ A 評価表 | 人間が採択する | ADR-041がacceptedとなり、配置規則
 A 採択前の状態 | E09-02・E10-02・E10-03の状態を確認する | いずれもblockedのままである
 RV 比較fixtureが3案で同じ業務機能を実装しているか
 NOTE E13-03の結果（ADR-052）: 解析エンジンの前提はTypeScript 6のclassic Compiler API。レイヤー判定に型の情報（tRPCのprocedure、Port／Adapterのimplements）を使ってよい
+NOTE 2026-12-10（E09-03、docs/spikes/E09-03.md 第9節）: 案(c)の観察。(1) `sql` は永続化層に閉じ、use-case（features/*/service.ts）は Port（persistence/contracts/*）に依存しD1を知らない。(2) tRPCは routers（Zod入出力、契約パッケージ）→ ctx.call（use-case bus）→ handlers（API側）の3段。(3) composition（integrations/*）が Port と adapter を結ぶ。(4) 1コンテキストを切り出すと、契約パッケージの集約（inputs/index.ts・outputs.ts・contracts.ts）が全業務手続きを列挙しているため、ここが抽出の結合点になる。1コンテキストの抽出は verbatim 13・split 9・新規12ファイル
 
 ## E10-02 | R1 | P0 | feature | framework,backend | medium | par
 D E09-02, E10-03, E10-04

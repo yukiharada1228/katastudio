@@ -1,0 +1,18 @@
+{
+  // Local-only spike config (ADR-050). database_id is a placeholder; nothing here talks to Cloudflare.
+  "name": "e09-03-spike",
+  "main": "app/apps/api/src/spike/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+  "alias": { "@videoq/trpc": "./app/packages/trpc/src/index.ts" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "spike",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+      "migrations_pattern": "migrations/*/migration.sql"
+    }
+  ]
+}

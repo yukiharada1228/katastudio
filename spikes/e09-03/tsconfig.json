@@ -1,0 +1,19 @@
+{
+  // Worker code (runs in workerd): Cloudflare Workers types, no Node types.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024"],
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "paths": {
+      "@videoq/trpc": ["./app/packages/trpc/src/index.ts"]
+    }
+  },
+  "include": ["app/apps/api/src/**/*.ts", "app/packages/**/*.ts"]
+}

@@ -1,0 +1,502 @@
+{
+ "issue": "E09-03",
+ "source": {
+  "repository": "https://github.com/videoq-jp/videoq",
+  "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d"
+ },
+ "license_note": "Copied parts are the author's own VideoQ code, which the author permitted to be provided under MIT (docs/legal/third-party-licenses.md 2.1, ADR-049). Files with non-author commits or lines (E09-01 inventory section 8) were not copied.",
+ "counts": {
+  "verbatim": 13,
+  "split": 9,
+  "new": 12
+ },
+ "files": [
+  {
+   "path": "app/apps/api/src/application/errors.ts",
+   "local_sha256": "c9e7c479ef9a72dad7ab9c90155b021b755e1f2ee5a60faed15fac59778e86cd",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/application/errors.ts",
+    "sha256": "c9e7c479ef9a72dad7ab9c90155b021b755e1f2ee5a60faed15fac59778e86cd"
+   },
+   "inventory": {
+    "row": "apps/api/src/application/errors.ts",
+    "classification": "core",
+    "extraction": "whole",
+    "reason": "ApplicationErrorとFailureKind（業務依存なし）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/application/use-case-bus.ts",
+   "local_sha256": "e89914adb3f6f0abf97908b8a94b2ea361bedc3e13ca7beb29ccdbca69204751",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/application/use-case-bus.ts",
+    "sha256": "e89914adb3f6f0abf97908b8a94b2ea361bedc3e13ca7beb29ccdbca69204751"
+   },
+   "inventory": {
+    "row": "apps/api/src/application/use-case-bus.ts",
+    "classification": "core",
+    "extraction": "whole",
+    "reason": "型付きuse case registryによるdispatch（業務依存なし）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/db/d1/connection.ts",
+   "local_sha256": "94ba39cb2703a797d6f39df71cda4397d68e27fc708e5675a73367e6fd13f60e",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/db/d1/connection.ts",
+    "sha256": "94ba39cb2703a797d6f39df71cda4397d68e27fc708e5675a73367e6fd13f60e"
+   },
+   "inventory": {
+    "row": "apps/api/src/db/d1/",
+    "classification": "core",
+    "extraction": "whole",
+    "reason": "D1経路の接続（drizzle(database)）とbatch等のquery builder補助"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/db/d1/query-builders.ts",
+   "local_sha256": "1f3456a439faa28c9b58d93a9ca79483a2cb8163a67be219d6ac5a585571b7d8",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/db/d1/query-builders.ts",
+    "sha256": "9256226000bf46d42f1fca8c14300b161c4783d0ab5f396dce56f8547902007c"
+   },
+   "inventory": {
+    "row": "apps/api/src/db/d1/",
+    "classification": "core",
+    "extraction": "whole",
+    "reason": "D1経路の接続（drizzle(database)）とbatch等のquery builder補助"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "Drizzle 1.0.0-rc.6 adaptation (the row is core/whole; no part removed): `SQLiteSyncDialect` -> `SQLiteDialect` (not exported by 1.0 rc), `T[\"$inferInsert\"]` -> `InferInsertModel<T>` (SQLiteTable has no $inferInsert in 1.0 rc types)"
+  },
+  {
+   "path": "app/apps/api/src/db/materialized-cte.ts",
+   "local_sha256": "4817e0905c935a7d6979f9c95b19a73bdecb6219c5b813f0657b234146808727",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/db/materialized-cte.ts",
+    "sha256": "4817e0905c935a7d6979f9c95b19a73bdecb6219c5b813f0657b234146808727"
+   },
+   "inventory": {
+    "row": "apps/api/src/db/materialized-cte.ts",
+    "classification": "core",
+    "extraction": "whole",
+    "reason": "db/d1/query-builders.tsが参照するCTE補助（Drizzleのみに依存）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/db/schema/sqlite/better-auth.ts",
+   "local_sha256": "b547704859151e81223c4e0c96fc1b577a14d843ef9c68edd475dce116976442",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/db/schema/sqlite/better-auth.ts",
+    "sha256": "311e58fc2e974afd597717e44ef330862c60ca82acdc061f4127db60acb31dde"
+   },
+   "inventory": {
+    "row": "apps/api/src/db/schema/sqlite/better-auth.ts",
+    "classification": "core",
+    "extraction": "split",
+    "reason": "Better AuthのSQLiteテーブル（user/session/account/verification等）。apikey・jwksはoptional、oauth*（MCP用OAuth認可サーバのテーブル）は除外、modern.tsへの参照は分割時に切り離す"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "kept session/account/verification; removed apikey, jwks (optional), deviceCode, oauth* (excluded, MCP); `users` now imported from the new ./users instead of excluded ./modern"
+  },
+  {
+   "path": "app/apps/api/src/db/schema/sqlite/columns.ts",
+   "local_sha256": "fadef10b5fcea533ab8c7ab25ab523fa8b74f270038d9c79f55bbc96af2d34fb",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/db/schema/sqlite/columns.ts",
+    "sha256": "fadef10b5fcea533ab8c7ab25ab523fa8b74f270038d9c79f55bbc96af2d34fb"
+   },
+   "inventory": {
+    "row": "apps/api/src/db/schema/sqlite/columns.ts",
+    "classification": "core",
+    "extraction": "whole",
+    "reason": "D1経路の共通column型（customType）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/db/schema/sqlite/index.ts",
+   "local_sha256": "3a28767acd8846564ed6eb326f68274ec3753f141fe34060e01872f1e441f4fe",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/db/schema/sqlite/index.ts",
+    "sha256": "4cd833c5972f3b37208309801860df4d88a7a69c6fc41e761d84dd9908d42438"
+   },
+   "inventory": {
+    "row": "apps/api/src/db/schema/sqlite/index.ts",
+    "classification": "core",
+    "extraction": "split",
+    "reason": "D1 schemaの集約export。業務テーブルのexportを除く"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "re-exports only users (new), better-auth, mutation-receipts; business tables removed"
+  },
+  {
+   "path": "app/apps/api/src/db/schema/sqlite/mutation-receipts.ts",
+   "local_sha256": "53ab19df36cc936a863999c7a1b9fb2896ce63a735ce6c6a61956c3599580450",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/db/schema/sqlite/mutation-receipts.ts",
+    "sha256": "53ab19df36cc936a863999c7a1b9fb2896ce63a735ce6c6a61956c3599580450"
+   },
+   "inventory": {
+    "row": "apps/api/src/db/schema/sqlite/mutation-receipts.ts",
+    "classification": "optional",
+    "extraction": "split",
+    "reason": "冪等性レコード（mutation receipt）のテーブル。D1の原子性パターンで使う"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/db/schema/sqlite/users.ts",
+   "local_sha256": "b03bc349aac80c3f936a0d9066b2d0e93f41d9c46bea6cd6460f89078ed756a1",
+   "mode": "new"
+  },
+  {
+   "path": "app/apps/api/src/features/account/service.ts",
+   "local_sha256": "9d37f5802ca4605f622fb77d364dda985ce6884db16bd879d8a621dfd0aa0ece",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/features/account/service.ts",
+    "sha256": "9d37f5802ca4605f622fb77d364dda985ce6884db16bd879d8a621dfd0aa0ece"
+   },
+   "inventory": {
+    "row": "apps/api/src/features/account/",
+    "classification": "optional",
+    "extraction": "split",
+    "reason": "アカウント管理service（auth module）。動画・利用枠の集計を除く"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/integrations/account-credentials.ts",
+   "local_sha256": "0819866adf839e80523b64b30615939e07663df5e6724f7da46a577e26a9d58f",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/integrations/account-credentials.ts",
+    "sha256": "62761a293c4d5ad4a67f9c19ac2a37100eb98a51890973db6c6c30a02fc2766f"
+   },
+   "inventory": {
+    "row": "apps/api/src/integrations/account-credentials.ts",
+    "classification": "optional",
+    "extraction": "split",
+    "reason": "アカウント資格情報のcomposition（auth module）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "repository wired to the extracted D1 user-secrets repository instead of excluded repositories/user-repository; encrypt from the new lib/user-secret-crypto.ts (secret-encryption.ts has non-author lines)"
+  },
+  {
+   "path": "app/apps/api/src/lib/spike-auth.ts",
+   "local_sha256": "36efe325ec2e6e2585ecfcc561965b70ea2eb58e440ef114f3894c4b2d44f550",
+   "mode": "new"
+  },
+  {
+   "path": "app/apps/api/src/lib/user-secret-crypto.ts",
+   "local_sha256": "ecd06ef2cb72cb8fed7eb3ab198c131b3b8714cf7d424e3f5151e0681fa2baf4",
+   "mode": "new"
+  },
+  {
+   "path": "app/apps/api/src/persistence/contracts/user-secrets.ts",
+   "local_sha256": "2dada46a40ab721551528487441be1015f1bc913b1998bacb82febf860c12e53",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/persistence/contracts/user-secrets.ts",
+    "sha256": "2dada46a40ab721551528487441be1015f1bc913b1998bacb82febf860c12e53"
+   },
+   "inventory": {
+    "row": "apps/api/src/persistence/contracts/user-secrets.ts",
+    "classification": "optional",
+    "extraction": "whole",
+    "reason": "秘密値Repository Port"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/persistence/d1/auth.ts",
+   "local_sha256": "af0ca495b4fcef4cbc14976b8f1627b6c099cb231e3710c77eee8f68286c7669",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/persistence/d1/auth.ts",
+    "sha256": "794ba2577c551f6a31e171babb36c860d4677ba5fcda68222089bbb08f7c09d1"
+   },
+   "inventory": {
+    "row": "apps/api/src/persistence/d1/auth.ts",
+    "classification": "core",
+    "extraction": "split",
+    "reason": "Better Auth drizzle adapter（provider sqlite、transaction false）。oauth-grant上書き（MCP用OAuth認可サーバ）は除く"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "removed oauth-grant repository (excluded), apikey/jwks/oauth* adapter tables and usernameExists (username plugin, optional); createAuthWithPersistence comes from the new lib/spike-auth.ts"
+  },
+  {
+   "path": "app/apps/api/src/persistence/d1/user-secrets.ts",
+   "local_sha256": "a9f6cb7153ac0891a0da6593f3e21b2f302767f62eb5cf54427675c0106628a0",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/persistence/d1/user-secrets.ts",
+    "sha256": "a9f6cb7153ac0891a0da6593f3e21b2f302767f62eb5cf54427675c0106628a0"
+   },
+   "inventory": {
+    "row": "apps/api/src/persistence/d1/user-secrets.ts",
+    "classification": "optional",
+    "extraction": "whole",
+    "reason": "利用者の秘密値のD1保存（secret-encryptionと組で使う）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/shared/errors.ts",
+   "local_sha256": "76d2d22259e9dbd67b0179fa151993ab85fee17e15eb175c1e98e9f9d74f6049",
+   "mode": "new"
+  },
+  {
+   "path": "app/apps/api/src/spike/atomicity.ts",
+   "local_sha256": "27afdcba413634e2a8d4b3c213210a2a6ab7f4ebeab272ca7289e68c4e0dfcfc",
+   "mode": "new"
+  },
+  {
+   "path": "app/apps/api/src/spike/worker.ts",
+   "local_sha256": "2bb0b0abd03c254aada07a04f6969d92d08609d81531d56e92e00fd8544d8ee7",
+   "mode": "new"
+  },
+  {
+   "path": "app/apps/api/src/trpc/handlers/account.ts",
+   "local_sha256": "711d4cd21363f070e2b4c4fe089d05450f91f24a4134e1b466014bf3886b83b8",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/trpc/handlers/account.ts",
+    "sha256": "db6c33eafde810477cb74b70571b37a252785431dd862346131f1498d6064a22"
+   },
+   "inventory": {
+    "row": "apps/api/src/trpc/handlers/account.ts",
+    "classification": "optional",
+    "extraction": "split",
+    "reason": "account手続きのhandler（auth module）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "kept searchApiKeyStatus/saveSearchApiKey/deleteSearchApiKey; removed me (excluded account-summary chain), integrationApiKeys and connectedApps (excluded repositories)"
+  },
+  {
+   "path": "app/apps/api/src/trpc/handlers/shared.ts",
+   "local_sha256": "e998bc17cd1aa73dd02487fe44ea5cac6bd7bbc98053091d0c4e4621385db20c",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/src/trpc/handlers/shared.ts",
+    "sha256": "e998bc17cd1aa73dd02487fe44ea5cac6bd7bbc98053091d0c4e4621385db20c"
+   },
+   "inventory": {
+    "row": "apps/api/src/trpc/handlers/shared.ts",
+    "classification": "core",
+    "extraction": "split",
+    "reason": "handler共通部品（認証済みユーザー取得、エラー写像）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/src/types/bindings.ts",
+   "local_sha256": "b1c3bf58a891ba6dd0380a7189c6778e11d4b9b22a9a3eedf515de59709e3c45",
+   "mode": "new"
+  },
+  {
+   "path": "app/apps/api/test/persistence/contracts/user-secrets.contract.ts",
+   "local_sha256": "be9d3530d9049a9432e616073cb6b68e4b323caf3a66ae0c35d95bd3433be9e3",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/test/persistence/contracts/user-secrets.contract.ts",
+    "sha256": "be9d3530d9049a9432e616073cb6b68e4b323caf3a66ae0c35d95bd3433be9e3"
+   },
+   "inventory": {
+    "row": "apps/api/test/persistence/contracts/user-secrets.contract.ts",
+    "classification": "optional",
+    "extraction": "whole",
+    "reason": "秘密値Repositoryの契約定義"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/apps/api/test/persistence/d1-fixture.ts",
+   "local_sha256": "ba49402f73680a4429177b7b3a3f4a618d87c42ce81cdceac831a302daf6c8e1",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/api/test/persistence/d1-fixture.ts",
+    "sha256": "0723e5901664dc7ccabd53278bb9b410c4ee305c1f1f85aae8c49c532631a562"
+   },
+   "inventory": {
+    "row": "apps/api/test/persistence/d1-fixture.ts",
+    "classification": "core",
+    "extraction": "split",
+    "reason": "workerd上でD1 migrationを適用する契約テスト用fixture"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "removed workflow, R2, beforeMigration and HTTPS options; migration loader reads drizzle-kit 1.0 rc folders (migrations/<ts>_<name>/migration.sql) instead of flat drizzle-d1/*.sql"
+  },
+  {
+   "path": "app/packages/trpc/src/context.ts",
+   "local_sha256": "b924a20471d6cb5ac0d6857e65c15ba619de075a5e1d06a9007ef8b623263e16",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "packages/trpc/src/context.ts",
+    "sha256": "b924a20471d6cb5ac0d6857e65c15ba619de075a5e1d06a9007ef8b623263e16"
+   },
+   "inventory": {
+    "row": "packages/trpc/src/context.ts",
+    "classification": "core",
+    "extraction": "split",
+    "reason": "TrpcContext型とctx.call注入の形。VideoQの手続き名の型は除く"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/packages/trpc/src/contracts.ts",
+   "local_sha256": "b293d81300fec10151fe23a838f8ffe8b1c8d0ae7f917cb076ac4c7c20fd9466",
+   "mode": "new"
+  },
+  {
+   "path": "app/packages/trpc/src/index.ts",
+   "local_sha256": "c8b28d523b18ddb50dc533d9f534db2d4f052fbf3d5c73eedc780d3d16acc9e0",
+   "mode": "new"
+  },
+  {
+   "path": "app/packages/trpc/src/init.ts",
+   "local_sha256": "1c40ab8329d31b5df8834967f0545d6f415513726745878525391908bfd900e3",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "packages/trpc/src/init.ts",
+    "sha256": "1c40ab8329d31b5df8834967f0545d6f415513726745878525391908bfd900e3"
+   },
+   "inventory": {
+    "row": "packages/trpc/src/init.ts",
+    "classification": "core",
+    "extraction": "whole",
+    "reason": "initTRPCとerrorFormatter（ApplicationErrorをapplicationCodeへ写す）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "app/packages/trpc/src/inputs/account.ts",
+   "local_sha256": "e93dd0ed4d36c0f117bb91caefce965a59fcd250f4274e4c0b039ee48c34bf5e",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "packages/trpc/src/inputs/account.ts",
+    "sha256": "65d46c9afb84567265b27324c92819d9a1e2702536d7a6d53faabc1d32a99815"
+   },
+   "inventory": {
+    "row": "packages/trpc/src/inputs/account.ts",
+    "classification": "optional",
+    "extraction": "split",
+    "reason": "アカウント手続きの入力schema（auth module）"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "kept the three search-API-key procedures"
+  },
+  {
+   "path": "app/packages/trpc/src/inputs/index.ts",
+   "local_sha256": "e58adb4e0e09c353f28af76e4820c5a1d7a76a523e0af46f9c9f1ddf4816f2f4",
+   "mode": "new"
+  },
+  {
+   "path": "app/packages/trpc/src/outputs.ts",
+   "local_sha256": "e05f8402cbff759668415bff7ae01c2ddcc26ee79f39a7e57efea8004279ea28",
+   "mode": "new"
+  },
+  {
+   "path": "app/packages/trpc/src/router.ts",
+   "local_sha256": "3fef19a0198897d8bad27a585b7b0887f736d0de3d0489940fc829c431841cf9",
+   "mode": "new"
+  },
+  {
+   "path": "app/packages/trpc/src/routers/account.ts",
+   "local_sha256": "60e3a9a26ca234b39093ff71f84bea82c9e930ebd923b21acc6eafb0227d19f4",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "packages/trpc/src/routers/account.ts",
+    "sha256": "7bebf42bc753faec7f584e1a785ab273df0ba929ee37a1aa684368e8aae5b357"
+   },
+   "inventory": {
+    "row": "packages/trpc/src/routers/account.ts",
+    "classification": "optional",
+    "extraction": "split",
+    "reason": "アカウント手続き（auth module）。VideoQ固有の項目を除く"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "kept the three search-API-key procedures"
+  }
+ ]
+}
