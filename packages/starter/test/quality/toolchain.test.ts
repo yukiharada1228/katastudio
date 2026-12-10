@@ -143,3 +143,17 @@ describe("skipLibCheck is turned off for the web code and on only for Storybook 
     expect(tsconfig("tsconfig.storybook.json").compilerOptions?.skipLibCheck).toBe(true);
   });
 });
+
+describe("the Storybook dev script makes no request outside the PC (ADR-050)", () => {
+  // `storybook dev` fetches versions.json from storybook.js.org at most once a day unless CI is set or
+  // --no-version-updates is given (storybook/dist/core-server, updateCheck); `core.disableTelemetry` does not stop it.
+  it("turns the update check off and listens on 127.0.0.1", () => {
+    const args = manifest.scripts.storybook.split(" ");
+    expect(args.slice(0, 2)).toEqual(["storybook", "dev"]);
+    expect(args).toEqual(expect.arrayContaining(["--no-version-updates", "--no-open", "--host", "127.0.0.1"]));
+  });
+  it("the installed Storybook still gates the update check on that option", () => {
+    expect(readFileSync(join(NM, "storybook/dist/bin/core.js"), "utf8")).toContain('"--no-version-updates", "Suppress update check"');
+    expect(readFileSync(join(NM, "storybook/dist/core-server/index.js"), "utf8")).toContain("versionUpdates ? updateCheck(storybookVersion)");
+  });
+});

@@ -1,5 +1,6 @@
 // Storybook 10 for the web app (E38-03): React + Vite, with the docs, accessibility and Vitest addons.
-// Telemetry is off: the template runs on the user's PC and sends nothing (ADR-050).
+// Telemetry and the "what's new" notifications are off here. The daily update check of `storybook dev` is not
+// covered by these options: the npm script turns it off with --no-version-updates. Nothing leaves the PC (ADR-050).
 import type { StorybookConfig } from "@storybook/react-vite";
 
 const config: StorybookConfig = {

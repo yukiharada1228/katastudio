@@ -55,7 +55,7 @@ npm run build     # wrangler deploy --dry-run --outdir dist (bundles locally, up
 npm run build-storybook   # static Storybook in storybook-static/ (telemetry off)
 npx playwright install chromium   # once, for the story tests
 npm run test:storybook    # every story as a browser test in headless Chromium: play functions and accessibility
-npm run storybook         # Storybook dev server on 127.0.0.1:6006
+npm run storybook         # Storybook dev server on 127.0.0.1:6006 (update check off: --no-version-updates)
 ```
 
 ## Quality setup (E38-03)
@@ -77,6 +77,8 @@ All versions are fixed by `dependency-allowlist.json` (ADR-031).
 - Storybook 10 (`.storybook/`): React + Vite with the docs, a11y (`test: "error"`) and vitest addons. Stories are
   read from `apps/web/src` and `test/web`.
 - CSS: Tailwind CSS v4 through PostCSS (`postcss.config.mjs`). The app's CSS entry comes with the design system.
+- `storybook dev` checks storybook.js.org for a new version once a day unless `--no-version-updates` is given
+  (telemetry settings do not stop it). The `storybook` script passes it; keep it when you change the script.
 - Use only `storybook dev` and `storybook build` (the npm scripts). Other Storybook subcommands (`--version`, `add`,
   `upgrade`, `init`, …) download `@storybook/cli` or `create-storybook` through npx, outside the lockfile.
 - `test/web/probe/` is a small component with a test and stories that exercise all of the above. It is not app code.

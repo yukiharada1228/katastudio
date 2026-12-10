@@ -216,10 +216,21 @@ VideoQ のファイルは1つも複製していない。下表の VideoQ のフ�
 | `npm install --ignore-scripts`（依存追加後の lockfile 再生成） | 成功。`npm audit` 0件（glob・minimatch の override 後） |
 | `npm run typecheck` | 成功（7つの tsconfig、TypeScript 7.0.2） |
 | `npm run lint` | 成功（警告0） |
-| `npm test` | 成功。11ファイル・136件（workers、unit、boundaries、quality 40件、web 3件） |
+| `npm test` | 成功。11ファイル・138件（workers、unit、boundaries、quality 42件、web 3件） |
 | `npm run build` | 成功（`wrangler deploy --dry-run`） |
-| `npm run build-storybook` | 成功。`storybook-static/index.json` に試験用の部品の4件（docs と Story 3件）。Tailwind の `.font-bold` が出力CSSにある。Node の net・dns・fetch を遮断・記録する `spikes/e39-06/net-guard.mjs` を `NODE_OPTIONS=--import=…` で読ませて実行し、外部通信の試行0件 |
+| `npm run build-storybook` | 成功。`storybook-static/index.json` に試験用の部品の4件（docs と Story 3件）。Tailwind の `.font-bold` が出力CSSにある。Node の net・dns・fetch を遮断・記録する `spikes/e39-06/net-guard.mjs` を `NODE_OPTIONS=--import=…` で読ませて実行し、外部通信の試行0件（`dev` と `test:storybook` は下の計測） |
 | `npm run test:storybook` | 成功。3件（Chromium、headless） |
+
+外部通信の計測【実測、2026-12-10、macOS 26.5 arm64、Node 26.13.1】: `spikes/e38-03/net-guard-local.mjs`（Node の net connect・dns.lookup・fetch を記録し、loopback・未指定アドレス・このPCのインターフェースのアドレス以外を遮断）を `NODE_OPTIONS=--import=…` で読ませ、`CI` を外して `sh spikes/e38-03/measure.sh <出力先>` で実行した。外部宛ての試行の件数:
+
+| コマンド | 外部宛ての試行 |
+|---|---|
+| `storybook dev --port 6006 --host 127.0.0.1 --no-open --smoke-test`（`--no-version-updates` なし、修正前の script） | 1件: fetch `https://storybook.js.org/versions.json?current=10.6.9` |
+| `npm run storybook -- --smoke-test`（`--no-version-updates` あり） | 0件（ローカルの試行4件のみ） |
+| `npm run build-storybook` | 0件 |
+| `npm run test:storybook` | 0件（3件成功。起動した Chromium のプロセスは計測対象外） |
+
+Storybook 10.6.9 の `storybook dev` は、`CI` が無く `--no-version-updates` が無いと、1日1回まで（キャッシュ `lastUpdateCheck`）上の URL を取得する（`storybook/dist/core-server/index.js` の `updateCheck`。`--no-version-updates` は `storybook/dist/bin/core.js` の option）。`core.disableTelemetry` はこれを止めない。starter の `storybook` script に `--no-version-updates` を付け、`test/quality/toolchain.test.ts` で script とインストール済みの Storybook の分岐を検査する。
 
 負例【実測】:
 
