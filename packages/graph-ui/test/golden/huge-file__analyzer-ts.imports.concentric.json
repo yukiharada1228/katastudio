@@ -1,0 +1,16 @@
+{
+  "positions": [
+    [
+      "file:src/generated/table.ts",
+      0,
+      0
+    ],
+    [
+      "file:src/use-table.ts",
+      0,
+      480
+    ]
+  ],
+  "width": 220,
+  "height": 536
+}

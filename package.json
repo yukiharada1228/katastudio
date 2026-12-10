@@ -41,6 +41,7 @@
     "vitest": "5.1.2"
   },
   "overrides": {
-    "typescript": "$typescript"
+    "typescript": "$typescript",
+    "@types/d3-selection": "3.0.13"
   }
 }

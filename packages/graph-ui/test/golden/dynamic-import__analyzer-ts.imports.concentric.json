@@ -1,0 +1,21 @@
+{
+  "positions": [
+    [
+      "file:src/lazy.ts",
+      0,
+      240
+    ],
+    [
+      "file:src/locale/ja.ts",
+      0,
+      0
+    ],
+    [
+      "file:src/main.ts",
+      0,
+      720
+    ]
+  ],
+  "width": 220,
+  "height": 776
+}

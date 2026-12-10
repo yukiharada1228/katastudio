@@ -1,0 +1,31 @@
+{
+  "positions": [
+    [
+      "db-column:src/db/schema.ts#todos.dueAt",
+      504,
+      256
+    ],
+    [
+      "db-column:src/db/schema.ts#todos.id",
+      252,
+      256
+    ],
+    [
+      "db-column:src/db/schema.ts#todos.title",
+      0,
+      256
+    ],
+    [
+      "db-table:src/db/schema.ts#todos",
+      252,
+      128
+    ],
+    [
+      "file:src/db/schema.ts",
+      252,
+      0
+    ]
+  ],
+  "width": 724,
+  "height": 312
+}

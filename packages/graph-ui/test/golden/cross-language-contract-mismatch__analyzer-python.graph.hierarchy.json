@@ -1,0 +1,66 @@
+{
+  "positions": [
+    [
+      "external:pypi/fastapi",
+      839,
+      128
+    ],
+    [
+      "external:pypi/pydantic",
+      142,
+      384
+    ],
+    [
+      "external:pypi/pydantic-core",
+      394,
+      256
+    ],
+    [
+      "file:apps/python/app/__init__.py",
+      587,
+      128
+    ],
+    [
+      "file:apps/python/app/compute.py",
+      335,
+      128
+    ],
+    [
+      "file:apps/python/app/main.py",
+      335,
+      0
+    ],
+    [
+      "file:apps/python/app/models.py",
+      142,
+      256
+    ],
+    [
+      "file:apps/python/app/settings.py",
+      0,
+      128
+    ],
+    [
+      "file:apps/python/openapi.json",
+      1217,
+      0
+    ],
+    [
+      "file:packages/adapters/inference-http/schema.d.ts",
+      1469,
+      0
+    ],
+    [
+      "route:apps/python/openapi.json#GET%20/healthz",
+      1343,
+      128
+    ],
+    [
+      "route:apps/python/openapi.json#POST%20/v1/summary",
+      1091,
+      128
+    ]
+  ],
+  "width": 1689,
+  "height": 440
+}

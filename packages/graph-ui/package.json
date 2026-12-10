@@ -1,0 +1,44 @@
+{
+  "name": "@katastudio/graph-ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Read-only graph view of the Studio: draws a GraphEnvelope (graph-contract) with React Flow, a deterministic dagre layout in a Web Worker, keyboard operation, a detail panel, a legend, stale/partial marks and a degraded view above the node limit",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./graph-ui.css": "./src/graph-ui.css"
+  },
+  "files": [
+    "src/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json && node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "npm run build-storybook",
+    "build-storybook": "storybook build --output-dir storybook-static --quiet"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "3.1.4",
+    "@katastudio/graph-contract": "0.0.0",
+    "@xyflow/react": "13.0.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "10.6.9",
+    "@testing-library/react": "16.3.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "jsdom": "31.0.1",
+    "storybook": "10.6.9",
+    "vite": "8.4.2"
+  }
+}

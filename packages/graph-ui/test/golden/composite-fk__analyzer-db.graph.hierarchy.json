@@ -1,0 +1,56 @@
+{
+  "positions": [
+    [
+      "db-column:src/db/schema.ts#projects.id",
+      504,
+      384
+    ],
+    [
+      "db-column:src/db/schema.ts#projects.name",
+      1008,
+      384
+    ],
+    [
+      "db-column:src/db/schema.ts#projects.tenantId",
+      252,
+      384
+    ],
+    [
+      "db-column:src/db/schema.ts#tasks.id",
+      756,
+      256
+    ],
+    [
+      "db-column:src/db/schema.ts#tasks.projectId",
+      504,
+      256
+    ],
+    [
+      "db-column:src/db/schema.ts#tasks.tenantId",
+      252,
+      256
+    ],
+    [
+      "db-column:src/db/schema.ts#tasks.title",
+      0,
+      256
+    ],
+    [
+      "db-table:src/db/schema.ts#projects",
+      1008,
+      256
+    ],
+    [
+      "db-table:src/db/schema.ts#tasks",
+      244,
+      128
+    ],
+    [
+      "file:src/db/schema.ts",
+      496,
+      0
+    ]
+  ],
+  "width": 1228,
+  "height": 440
+}

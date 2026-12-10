@@ -1,0 +1,21 @@
+{
+  "positions": [
+    [
+      "file:src/a.ts",
+      0,
+      128
+    ],
+    [
+      "file:src/b.ts",
+      0,
+      256
+    ],
+    [
+      "file:src/c.ts",
+      0,
+      0
+    ]
+  ],
+  "width": 220,
+  "height": 312
+}

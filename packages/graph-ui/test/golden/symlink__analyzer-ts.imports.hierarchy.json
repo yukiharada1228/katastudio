@@ -1,0 +1,26 @@
+{
+  "positions": [
+    [
+      "file:src/link.ts",
+      0,
+      0
+    ],
+    [
+      "file:src/outside.ts",
+      252,
+      0
+    ],
+    [
+      "file:src/real.ts",
+      504,
+      128
+    ],
+    [
+      "file:src/use.ts",
+      504,
+      0
+    ]
+  ],
+  "width": 724,
+  "height": 184
+}
