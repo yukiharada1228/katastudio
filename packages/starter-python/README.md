@@ -1,0 +1,64 @@
+# kata-compute (optional Python compute service template)
+
+The optional Python service of a KataStudio app (ADR-009, design doc §6.1). It is **compute only**: it receives
+input that the app's TypeScript server has already authorized, returns a result defined by Pydantic models, and
+keeps nothing. Business rules, authentication, jobs and persistence stay on the TypeScript side, which validates
+the result against `openapi.json` before it stores anything.
+
+It runs on your own PC next to the app (`127.0.0.1`); nothing is hosted. An app without Python
+(`packages/starter`) is complete on its own; this service is added only when needed.
+
+## What it must not have
+
+- no database driver, ORM or migration tool (SQLAlchemy, Alembic, `sqlite3`, psycopg, …), no DB binding and no
+  DB URL or credential in its settings (DB-12);
+- no LLM SDK (ADR-050);
+- no Studio credential, management endpoint or Studio session.
+
+`scripts/check_no_db.py` (also run by the tests) checks the lockfile, the declared dependencies, the imports of
+every `*.py` under this directory except `.venv`, and the settings. Imports include `importlib.import_module` and
+`__import__` calls, also through an alias or with `name=`, when the module name is a constant string. It is a static
+check, not run-time isolation; module names computed at run time are not resolved.
+
+## Commands
+
+Requires [uv](https://docs.astral.sh/uv/) (CI uses 0.13.10). uv installs the Python in `.python-version` if needed.
+
+```sh
+uv sync --frozen                                  # install exactly what uv.lock pins
+uv run pytest                                     # tests
+uv run python -m app                              # serve on http://127.0.0.1:8001
+uv run python scripts/export_openapi.py           # regenerate openapi.json after changing a model or endpoint
+uv run python scripts/export_openapi.py --check   # fail if openapi.json is stale (CI)
+uv run python scripts/check_no_db.py              # compute-only check
+```
+
+Settings (environment): `KATA_COMPUTE_HOST` (default `127.0.0.1`), `KATA_COMPUTE_PORT` (default `8001`),
+`KATA_COMPUTE_MAX_BODY_BYTES` (default 1 MiB).
+
+## Contract
+
+`openapi.json` is generated from the code and committed, because FastAPI only produces it at run time; the
+Analyzer and the TypeScript contract checks read the committed file. The output is deterministic (sorted keys).
+Change a model or an endpoint, then regenerate it in the same commit; the tests and CI fail otherwise.
+
+| Endpoint | |
+|---|---|
+| `GET /healthz` | `{"status": "ok"}` |
+| `POST /v1/summary` | `{"values": [number, …]}` (1 to 10000 finite numbers) → `count`, `mean`, `min`, `max`, `stdev` (population) |
+
+Every error has one shape, `{"error": {"code", "message", "details"}}`:
+
+| Status | `code` | When |
+|---|---|---|
+| 413 | `payload_too_large` | the body exceeds `KATA_COMPUTE_MAX_BODY_BYTES` (checked before the app reads it, also for chunked bodies) |
+| 422 | `validation_error` | the input does not match the contract (`details` has `loc`, `msg`, `type`; the input is not echoed) |
+| 422 | `computation_error` | valid input whose result cannot be represented (e.g. overflow); the sample scales by a power of two before summing and squaring, so finite input does not overflow |
+| 500 | `internal_error` | an unexpected exception; no stack trace or message is returned |
+
+Timeouts, cancellation and long-running jobs are defined with the TypeScript port and adapter (E11-02, E11-03).
+
+## Dependencies
+
+Pinned exactly in `pyproject.toml` and locked in `uv.lock`; `[tool.uv] exclude-newer` keeps transitive versions
+to releases at least two weeks old at locking time. Versions and sources are recorded in ADR-009.

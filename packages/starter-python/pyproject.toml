@@ -1,0 +1,34 @@
+# Optional Python compute service of the generated app (ADR-009, design doc §6.1).
+# Compute only: no database driver, ORM, DB binding or DB credential (DB-12). TypeScript owns business data.
+[project]
+name = "kata-compute"
+version = "0.0.0"
+description = "KataStudio generated-app template: optional stateless compute service (FastAPI, Pydantic, OpenAPI contract)"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.13"
+# Exact pins (ADR-009 FIND). Each version was published at least two weeks before it was chosen (2026-12-10).
+dependencies = [
+    "fastapi==0.165.0",
+    "pydantic==2.14.4",
+    "uvicorn==0.54.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2==2.16.2",
+    "pytest==9.2.0",
+]
+
+[tool.uv]
+# Not a distributable package: the service runs from this directory (`uv run python -m app`).
+package = false
+# Transitive dependencies are resolved only from releases at least two weeks old when locked (2026-12-10).
+exclude-newer = "2026-11-26T00:00:00Z"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers"]
+xfail_strict = true
+filterwarnings = ["error"]

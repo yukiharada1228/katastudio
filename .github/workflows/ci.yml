@@ -103,6 +103,37 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  # The optional Python compute service template (E11-01, ADR-009) is a uv project, not an npm workspace: install
+  # exactly from uv.lock, run the tests, and fail if the committed openapi.json differs from the code (AT02) or if a
+  # database / LLM package, import or setting appears (AT03).
+  starter-python:
+    name: starter-python (compute service template)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: packages/starter-python
+    env:
+      UV_NO_PROGRESS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: lockfile matches pyproject.toml
+        run: uv lock --locked
+      - name: install (uv.lock only)
+        run: uv sync --frozen
+      - name: test
+        run: uv run --frozen pytest
+      - name: openapi.json matches the code
+        run: uv run --frozen python scripts/export_openapi.py --check
+      - name: compute only (no database or LLM package, import or setting)
+        run: uv run --frozen python scripts/check_no_db.py
+
   # Analyzer determinism on two OSes (E13-02, design §10.4): the same fixtures must enumerate and hash to the
   # committed golden (tests/fixtures/analyzer/revisions.golden.json) on Linux and macOS, and the TypeScript
   # analyzer's architecture goldens (E16-01) must hold on both.
