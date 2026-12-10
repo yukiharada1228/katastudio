@@ -1,0 +1,85 @@
+{
+  "contexts": [],
+  "diagnostics": [
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/reservation/reservation-id.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 1,
+        "startColumn": 13,
+        "startLine": 1
+      },
+      "severity": "info",
+      "symbol": "ReservationId"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/reservation/reservation-id.ts",
+      "range": {
+        "endColumn": 30,
+        "endLine": 3,
+        "startColumn": 17,
+        "startLine": 3
+      },
+      "severity": "info",
+      "symbol": "reservationId"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/reservation/reservation.ts",
+      "range": {
+        "endColumn": 29,
+        "endLine": 3,
+        "startColumn": 18,
+        "startLine": 3
+      },
+      "severity": "info",
+      "symbol": "Reservation"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/reservation/reservation.ts",
+      "range": {
+        "endColumn": 32,
+        "endLine": 9,
+        "startColumn": 14,
+        "startLine": 9
+      },
+      "severity": "info",
+      "symbol": "TooManyGuestsError"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/reservation/reservation.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 11,
+        "startColumn": 17,
+        "startLine": 11
+      },
+      "severity": "info",
+      "symbol": "reserve"
+    }
+  ],
+  "elements": [],
+  "kit": {
+    "found": false,
+    "path": "packages/shared/domain-kit.ts"
+  },
+  "notEvaluated": [
+    "guard-conditions",
+    "invariants"
+  ],
+  "operations": [],
+  "revision": "sha256:19a47d69cf75d498bff660b8bd531db7e3fc4450bb13d36b83d91a4249a7422d",
+  "revisionPartial": false,
+  "status": "complete",
+  "transitions": [],
+  "tsconfig": "tsconfig.json"
+}

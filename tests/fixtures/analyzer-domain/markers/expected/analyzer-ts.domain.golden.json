@@ -1,0 +1,662 @@
+{
+  "contexts": [
+    {
+      "files": [
+        "packages/modules/billing/domain/invoice.ts"
+      ],
+      "name": "billing"
+    },
+    {
+      "files": [
+        "packages/modules/booking/domain/booking.ts",
+        "packages/modules/booking/domain/customer.ts",
+        "packages/modules/booking/domain/misused.ts",
+        "packages/modules/booking/domain/operations.ts",
+        "packages/modules/booking/domain/read-model.ts",
+        "packages/modules/booking/domain/values.ts"
+      ],
+      "name": "booking"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "lib/domain/pricing.ts",
+      "range": {
+        "endColumn": 22,
+        "endLine": 5,
+        "startColumn": 17,
+        "startLine": 5
+      },
+      "severity": "info",
+      "symbol": "quote"
+    },
+    {
+      "code": "domain/transition/unresolved-input",
+      "message": "input member { readonly total: number } cannot be resolved to declared states or to a type that holds none: no candidate from it",
+      "path": "packages/modules/billing/domain/invoice.ts",
+      "range": {
+        "endColumn": 12,
+        "endLine": 13,
+        "startColumn": 7,
+        "startLine": 13
+      },
+      "severity": "warning",
+      "symbol": "issueInvoice"
+    },
+    {
+      "code": "domain/unclassified/outside-domain",
+      "message": "a domain kit marker outside packages/modules/<context>/domain/: not shown as a business element",
+      "path": "packages/modules/booking/application/view.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 5,
+        "startColumn": 13,
+        "startLine": 5
+      },
+      "severity": "info",
+      "symbol": "BookingView"
+    },
+    {
+      "code": "domain/unclassified/function-declaration",
+      "message": "a `function` declaration cannot carry a marker: not shown as a business element. If it is a business operation, declare it as `const expireBooking: Operation<I, O, E> = …`",
+      "path": "packages/modules/booking/domain/misused.ts",
+      "range": {
+        "endColumn": 30,
+        "endLine": 8,
+        "startColumn": 17,
+        "startLine": 8
+      },
+      "severity": "info",
+      "symbol": "expireBooking"
+    },
+    {
+      "code": "domain/unclassified/marker-misused",
+      "message": "`Operation` is declared on a `const` (annotation or `satisfies`), not on a type-alias",
+      "path": "packages/modules/booking/domain/misused.ts",
+      "range": {
+        "endColumn": 28,
+        "endLine": 13,
+        "startColumn": 13,
+        "startLine": 13
+      },
+      "severity": "info",
+      "symbol": "ExpireOperation"
+    },
+    {
+      "code": "domain/unclassified/marker-misused",
+      "message": "a marker is declared with `type ArchivedBooking = Marker<…>`, not in an interface heritage clause",
+      "path": "packages/modules/booking/domain/misused.ts",
+      "range": {
+        "endColumn": 33,
+        "endLine": 16,
+        "startColumn": 18,
+        "startLine": 16
+      },
+      "severity": "info",
+      "symbol": "ArchivedBooking"
+    },
+    {
+      "code": "domain/unclassified/marker-misused",
+      "message": "`Operation` is declared on a `const` (annotation or `satisfies`), not on a let",
+      "path": "packages/modules/booking/domain/misused.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 21,
+        "startColumn": 12,
+        "startLine": 21
+      },
+      "severity": "info",
+      "symbol": "reopenBooking"
+    },
+    {
+      "code": "domain/unclassified/no-marker",
+      "message": "no marker of the domain kit: not shown as a business element",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 36,
+        "endLine": 7,
+        "startColumn": 18,
+        "startLine": 7
+      },
+      "severity": "info",
+      "symbol": "CreateBookingInput"
+    },
+    {
+      "code": "domain/unclassified/no-marker",
+      "message": "no marker of the domain kit: not shown as a business element",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 31,
+        "endLine": 28,
+        "startColumn": 14,
+        "startLine": 28
+      },
+      "severity": "info",
+      "symbol": "rescheduleBooking"
+    },
+    {
+      "code": "domain/unclassified/function-declaration",
+      "message": "a `function` declaration cannot carry a marker: not shown as a business element. If it is a business operation, declare it as `const isWeekend: Operation<I, O, E> = …`",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 31,
+        "startColumn": 17,
+        "startLine": 31
+      },
+      "severity": "info",
+      "symbol": "isWeekend"
+    },
+    {
+      "code": "domain/unclassified/no-marker",
+      "message": "no marker of the domain kit: not shown as a business element",
+      "path": "packages/modules/booking/domain/read-model.ts",
+      "range": {
+        "endColumn": 23,
+        "endLine": 5,
+        "startColumn": 13,
+        "startLine": 5
+      },
+      "severity": "info",
+      "symbol": "BookingRow"
+    },
+    {
+      "code": "domain/unclassified/function-declaration",
+      "message": "a `function` declaration cannot carry a marker: not shown as a business element. If it is a business operation, declare it as `const parseBookingId: Operation<I, O, E> = …`",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 31,
+        "endLine": 21,
+        "startColumn": 17,
+        "startLine": 21
+      },
+      "severity": "info",
+      "symbol": "parseBookingId"
+    },
+    {
+      "code": "domain/unclassified/function-declaration",
+      "message": "a `function` declaration cannot carry a marker: not shown as a business element. If it is a business operation, declare it as `const formatYen: Operation<I, O, E> = …`",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 26,
+        "startColumn": 17,
+        "startLine": 26
+      },
+      "severity": "info",
+      "symbol": "formatYen"
+    },
+    {
+      "code": "domain/unclassified/no-marker",
+      "message": "no marker of the domain kit: not shown as a business element",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 28,
+        "endLine": 31,
+        "startColumn": 14,
+        "startLine": 31
+      },
+      "severity": "info",
+      "symbol": "MAX_PARTY_SIZE"
+    }
+  ],
+  "elements": [
+    {
+      "context": "billing",
+      "declaredName": "Money",
+      "id": "packages/modules/billing/domain/invoice.ts#type:Money",
+      "kind": "value-object",
+      "name": "Money",
+      "path": "packages/modules/billing/domain/invoice.ts",
+      "range": {
+        "endColumn": 18,
+        "endLine": 5,
+        "startColumn": 13,
+        "startLine": 5
+      }
+    },
+    {
+      "context": "billing",
+      "declaredName": "Invoice",
+      "id": "packages/modules/billing/domain/invoice.ts#type:OpenInvoice",
+      "kind": "state",
+      "name": "OpenInvoice",
+      "path": "packages/modules/billing/domain/invoice.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 6,
+        "startColumn": 13,
+        "startLine": 6
+      }
+    },
+    {
+      "context": "billing",
+      "declaredName": "Invoice",
+      "id": "packages/modules/billing/domain/invoice.ts#type:PaidInvoice",
+      "kind": "state",
+      "name": "PaidInvoice",
+      "path": "packages/modules/billing/domain/invoice.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 7,
+        "startColumn": 13,
+        "startLine": 7
+      }
+    },
+    {
+      "context": "billing",
+      "declaredName": "Invoice",
+      "id": "packages/modules/billing/domain/invoice.ts#type:Invoice",
+      "kind": "entity",
+      "name": "Invoice",
+      "path": "packages/modules/billing/domain/invoice.ts",
+      "range": {
+        "endColumn": 20,
+        "endLine": 8,
+        "startColumn": 13,
+        "startLine": 8
+      }
+    },
+    {
+      "context": "billing",
+      "declaredName": null,
+      "id": "packages/modules/billing/domain/invoice.ts#value:payInvoice",
+      "kind": "operation",
+      "name": "payInvoice",
+      "path": "packages/modules/billing/domain/invoice.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 10,
+        "startColumn": 14,
+        "startLine": 10
+      }
+    },
+    {
+      "context": "billing",
+      "declaredName": null,
+      "id": "packages/modules/billing/domain/invoice.ts#value:issueInvoice",
+      "kind": "operation",
+      "name": "issueInvoice",
+      "path": "packages/modules/billing/domain/invoice.ts",
+      "range": {
+        "endColumn": 12,
+        "endLine": 13,
+        "startColumn": 7,
+        "startLine": 13
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "state",
+      "name": "PendingBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 4,
+        "startColumn": 13,
+        "startLine": 4
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+      "kind": "state",
+      "name": "ConfirmedBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 29,
+        "endLine": 5,
+        "startColumn": 13,
+        "startLine": 5
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+      "kind": "state",
+      "name": "CancelledBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 29,
+        "endLine": 9,
+        "startColumn": 13,
+        "startLine": 9
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:Booking",
+      "kind": "entity",
+      "name": "Booking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 20,
+        "endLine": 11,
+        "startColumn": 13,
+        "startLine": 11
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Customer",
+      "id": "packages/modules/booking/domain/customer.ts#type:Customer",
+      "kind": "entity",
+      "name": "Customer",
+      "path": "packages/modules/booking/domain/customer.ts",
+      "range": {
+        "endColumn": 21,
+        "endLine": 4,
+        "startColumn": 13,
+        "startLine": 4
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:createBooking",
+      "kind": "operation",
+      "name": "createBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 14,
+        "startColumn": 14,
+        "startLine": 14
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:confirmBooking",
+      "kind": "operation",
+      "name": "confirmBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 28,
+        "endLine": 21,
+        "startColumn": 14,
+        "startLine": 21
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:cancelBooking",
+      "kind": "operation",
+      "name": "cancelBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 24,
+        "startColumn": 14,
+        "startLine": 24
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "BookingId",
+      "id": "packages/modules/booking/domain/values.ts#type:BookingId",
+      "kind": "value-object",
+      "name": "BookingId",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 22,
+        "endLine": 4,
+        "startColumn": 13,
+        "startLine": 4
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Money",
+      "id": "packages/modules/booking/domain/values.ts#type:Money",
+      "kind": "value-object",
+      "name": "Money",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 18,
+        "endLine": 5,
+        "startColumn": 13,
+        "startLine": 5
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "NotificationChannel",
+      "id": "packages/modules/booking/domain/values.ts#type:NotificationChannel",
+      "kind": "value-object",
+      "name": "NotificationChannel",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 32,
+        "endLine": 6,
+        "startColumn": 13,
+        "startLine": 6
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "BookingError",
+      "id": "packages/modules/booking/domain/values.ts#type:BookingError",
+      "kind": "error",
+      "name": "BookingError",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 11,
+        "startColumn": 13,
+        "startLine": 11
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "SlotUnavailable",
+      "id": "packages/modules/booking/domain/values.ts#type:SlotUnavailable",
+      "kind": "error",
+      "name": "SlotUnavailable",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 28,
+        "endLine": 18,
+        "startColumn": 13,
+        "startLine": 18
+      }
+    }
+  ],
+  "kit": {
+    "found": true,
+    "path": "packages/shared/domain-kit.ts"
+  },
+  "notEvaluated": [
+    "guard-conditions",
+    "invariants"
+  ],
+  "operations": [
+    {
+      "element": "packages/modules/billing/domain/invoice.ts#value:issueInvoice",
+      "error": [
+        {
+          "element": null,
+          "name": "never"
+        }
+      ],
+      "input": [],
+      "output": [
+        {
+          "element": "packages/modules/billing/domain/invoice.ts#type:OpenInvoice",
+          "name": "OpenInvoice"
+        }
+      ],
+      "signature": {
+        "error": "never",
+        "input": "{ readonly total: number }",
+        "output": "OpenInvoice"
+      }
+    },
+    {
+      "element": "packages/modules/billing/domain/invoice.ts#value:payInvoice",
+      "error": [
+        {
+          "element": null,
+          "name": "never"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/billing/domain/invoice.ts#type:OpenInvoice",
+          "name": "OpenInvoice"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/billing/domain/invoice.ts#type:PaidInvoice",
+          "name": "PaidInvoice"
+        }
+      ],
+      "signature": {
+        "error": "never",
+        "input": "OpenInvoice",
+        "output": "PaidInvoice"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:cancelBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        },
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+          "name": "ConfirmedBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+          "name": "CancelledBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking | ConfirmedBooking",
+        "output": "CancelledBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:confirmBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+          "name": "ConfirmedBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "ConfirmedBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:createBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        },
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:SlotUnavailable",
+          "name": "SlotUnavailable"
+        }
+      ],
+      "input": [
+        {
+          "element": null,
+          "name": "CreateBookingInput"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError | SlotUnavailable",
+        "input": "CreateBookingInput",
+        "output": "PendingBooking"
+      }
+    }
+  ],
+  "revision": "sha256:c7fae64ff0b25f75cb6371aa47a8f7888eec6df0c5b90f6053303b0609bff21b",
+  "revisionPartial": false,
+  "status": "partial",
+  "transitions": [
+    {
+      "context": "billing",
+      "derivation": "declared-signature",
+      "from": "packages/modules/billing/domain/invoice.ts#type:OpenInvoice",
+      "kind": "candidate",
+      "operation": "packages/modules/billing/domain/invoice.ts#value:payInvoice",
+      "to": "packages/modules/billing/domain/invoice.ts#type:PaidInvoice"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:cancelBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:cancelBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:confirmBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": null,
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:createBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:PendingBooking"
+    }
+  ],
+  "tsconfig": "tsconfig.json"
+}

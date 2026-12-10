@@ -33,6 +33,8 @@ revisions.golden.json   # 全caseのファイル列挙とrevision（packages/ana
 
 E16-01（`packages/analyzer-ts` のアーキテクチャ解析）は、`reservation-domain`・`forbidden-import`・`path-alias`・`type-only-import`・`import-cycle`・`dynamic-import`・`syntax-error`・`symlink`・`huge-file` に、規則 `<case>/architecture/rules.json`（`project/` の外。revisionのgoldenを変えない）と、golden `<case>/expected/analyzer-ts.imports.golden.json`（抽出結果のグラフ）・`<case>/expected/analyzer-ts.architecture.golden.json`（規則評価の結果）を追加した。statusは他のAnalyzer（E15-01等）のgoldenが揃うまで `skeleton` のままとする。§10.4に無いcase（alias・barrel経由の違反、3ファイルの循環など）は `tests/fixtures/analyzer-architecture/`。
 
+E15-01（`packages/analyzer-ts` のDomain解析、ADR-007）は、`reservation-domain`・`union-states`・`ambiguous-function` にgolden `<case>/expected/analyzer-ts.domain.golden.json` を追加した。3件ともkitのマーカーもADR-041の配置も持たないため要素は0件で、`src/domain/` のexportは「規約外の場所」として未分類に列挙される（`fixture.json` の期待を更新した。`project/` は変えていない）。マーカーで書いたfixtureは `tests/fixtures/analyzer-domain/`。
+
 ## 規則
 
 - `project/` の中身はバイト単位でhashされる。改行コードの変換を止めるため、ルートの `.gitattributes` で `-text` を指定している。

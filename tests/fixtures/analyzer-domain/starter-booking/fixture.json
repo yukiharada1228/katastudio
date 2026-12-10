@@ -1,0 +1,17 @@
+{
+  "id": "starter-booking",
+  "title": "The booking fixture of the generated-app template, analyzed in place (E15-01-AT01)",
+  "issue": "E15-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "project": "packages/starter/test/fixtures/booking",
+  "tsconfig": "packages/starter/tsconfig.inner.json",
+  "expectations": [
+    "values BookingId, Slot, PartySize; states ActiveBooking, CancelledBooking; entity Booking; error BookingError; operations placeBooking, rescheduleActiveBooking, cancelActiveBooking",
+    "candidates: placeBooking ∅->ActiveBooking, cancelActiveBooking ActiveBooking->CancelledBooking",
+    "rescheduleActiveBooking's input is a type literal ({ booking: ActiveBooking; change }): domain/transition/unresolved-input, no edge is guessed",
+    "BookingRequest, RescheduleRequest: unclassified (no-marker)",
+    "the golden replaces the revision with a placeholder (the fixture changes with other issues); revisionPartial is true (the kit shim re-exports the starter's kit, outside the fixture root)"
+  ]
+}
