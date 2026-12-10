@@ -200,7 +200,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E18-01 (#141) | R2 | P0 | feature | medium | excl | blocked | Studio SPAシェル・ルーティング・ホーム（ローカルのプロジェクト一覧・空状態・新規作成） | E04-04, E39-02 |
+| E18-01 (#141) | R2 | P0 | feature | medium | excl | ready | Studio SPAシェル・ルーティング・ホーム（ローカルのプロジェクト一覧・空状態・新規作成） | E04-04, E39-02 |
 | E18-02 (#151) | R2 | P0 | feature | medium | para | blocked | 開発画面のsplitレイアウト（左：端末枠／右：ワークスペース、リサイズ・全画面・狭幅切替） | E18-01 |
 | E18-03 (#160) | R2 | P0 | feature | medium | para | blocked | 右ワークスペースの5タブ（アプリ・データ・ビジネス・設計・コード）と状態保持 | E18-02 |
 | E18-04 (#172) | R2 | P0 | feature | medium | para | blocked | 状態表示（起動待ち・停止中・障害・空・未解析）と下部パネル枠 | E18-03 |
@@ -225,7 +225,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E20-01 (#142) | R2 | P0 | feature | medium | para | blocked | graph-ui基盤（React Flow・dagreレイアウト・決定的配置・キーボード操作） | E39-02 |
+| E20-01 (#142) | R2 | P0 | feature | medium | para | ready | graph-ui基盤（React Flow・dagreレイアウト・決定的配置・キーボード操作） | E39-02 |
 | E20-02 (#183) | R2 | P0 | feature | medium | para | blocked | データタブ（ER図・列詳細・開発DBレコード閲覧） | E20-01, E18-04 |
 | E20-03 (#184) | R2 | P0 | feature | medium | para | blocked | ビジネスタブ（業務型・操作・エラー・状態契約） | E20-01, E18-04 |
 | E20-04 (#185) | R2 | P0 | feature | medium | para | blocked | 設計タブ（レイヤー別全体図・モジュールグラフ・ファイルグラフ） | E20-01, E18-04 |
@@ -294,8 +294,8 @@
 | E26-04 (#80) | R0 | P0 | spike | critical | para+human | done | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
 | E26-05 (#81) | R0 | P0 | spike | high | para | done | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
 | E26-01 (#98) | R1 | P0 | feature | medium | para | done | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
-| E26-02 (#110) | R1 | P0 | feature | medium | para | ready | 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local） | E09-05 |
-| E26-06 (#121) | R1 | P0 | feature | medium | para | blocked | migration manifest（ID・順序・SQL hash・ツール版）と適用済み改変の検出 | E26-02 |
+| E26-02 (#110) | R1 | P0 | feature | medium | para | done | 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local） | E09-05 |
+| E26-06 (#121) | R1 | P0 | feature | medium | para | ready | migration manifest（ID・順序・SQL hash・ツール版）と適用済み改変の検出 | E26-02 |
 | E26-07 (#135) | R1 | P0 | feature | medium | para | blocked | db:verify（空DB再構築・旧版upgrade・データ保持）と db:seed | E26-04, E26-06 |
 | E26-08 (#133) | R3 | P0 | feature | high | para+human | deferred | Studio管理DB（リモートD1）のmigration保護手順と適用検証 | E26-01, E03-03 |
 
@@ -305,7 +305,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E27-01 (#122) | R1 | P0 | feature | high | para | blocked | 危険migration判定（SQL構文解析・schema差分・一時DB試験） | E26-04, E26-05, E26-02 |
+| E27-01 (#122) | R1 | P0 | feature | high | para | ready | 危険migration判定（SQL構文解析・schema差分・一時DB試験） | E26-04, E26-05, E26-02 |
 | E27-02 (#136) | R1 | P0 | feature | high | para | blocked | 開発DBの復元点（整合backup／restore・排他・コードrevisionとの関連付け） | E26-05, E26-06 |
 | E27-03 (#148) | R1 | P0 | feature | high | para | blocked | db:migrate:local の状態機械（承認待ち・クラッシュ再開・drift検出） | E27-01, E27-02 |
 
@@ -368,7 +368,7 @@
 | E32-01 (#101) | R1 | P0 | adr | medium | para+human | done | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
 | E32-05 (#107) | R1 | P0 | feature | medium | excl | done | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
 | E32-06 (#129) | R1 | P0 | feature | medium | para | done | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
-| E32-07 (#123) | R1 | P0 | feature | low | para | blocked | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
+| E32-07 (#123) | R1 | P0 | feature | low | para | ready | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
 | E32-02 (#118) | R1 | P0 | feature | medium | para | done | 依存resolver・決定的な追加計画・dry-run・競合検出 | E32-05 |
 | E32-10 (#134) | R1 | P0 | feature | medium | para | ready | integration point機構（CLI所有の生成登録ファイル） | E32-02 |
 | E32-03 (#147) | R1 | P0 | feature | high | para | blocked | kata add の staged apply・協調排他・journal・復元 | E32-10 |
@@ -452,7 +452,7 @@
 | E38-01 (#78) | R0 | P0 | adr | medium | para+human | done | VideoQ由来依存のinventory・固定版契約（ADR-031） | E09-01 |
 | E38-02 (#104) | R1 | P0 | refactor | medium | excl | done | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
 | E38-03 (#105) | R1 | P0 | refactor | medium | excl | done | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
-| E38-06 (#116) | R1 | P0 | feature | medium | para | ready | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
+| E38-06 (#116) | R1 | P0 | feature | medium | para | done | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
 | E38-04 (#115) | R1 | P0 | feature | low | para | done | 未承認依存の検出CI（依存許可リストと例外管理） | E38-02 |
 | E38-07 (#131) | R3 | P0 | documentation | medium | para | done | 固定依存の更新・脆弱性対応手順と互換fixture | E03-04, E38-04 |
 | E38-05 (#234) | R2 | P0 | test | medium | para | blocked | フロントエンド独立再現試験（新規プロジェクトとexport先） | E38-06, E39-05 |
@@ -465,10 +465,10 @@
 |---|---|---|---|---|---|---|---|---|
 | E39-01 (#89) | R0 | P0 | adr | high | para+human | done | Astryx採用契約・版固定・旧UI除外・ソース配布制約（ADR-032） | E38-01 |
 | E39-06 (#96) | R0 | P0 | spike | high | para | done | Astryx×Vite（SWC）×Tailwind（PostCSS）×Storybook実ビルドSpike | E39-01 |
-| E39-02 (#130) | R1 | P0 | feature | medium | excl | ready | starter-ui・studio-ui・design-tokensパッケージとテーマ契約 | E39-06, E09-04 |
+| E39-02 (#130) | R1 | P0 | feature | medium | excl | done | starter-ui・studio-ui・design-tokensパッケージとテーマ契約 | E39-06, E09-04 |
 | E39-03 (#210) | R2 | P0 | feature | medium | para | blocked | Studio画面と公式モジュールUIのAstryx統合契約 | E18-01, E33-04 |
 | E39-04 (#222) | R2 | P0 | feature | medium | para | blocked | Astryx CLI連携・Astryx Skill・旧UI再導入の検出 | E34-00 |
-| E39-07 (#143) | R2 | P0 | feature | medium | para | blocked | i18n（i18next＋Astryxロケール同期）・日本語表示・IMEの統合 | E39-02 |
+| E39-07 (#143) | R2 | P0 | feature | medium | para | ready | i18n（i18next＋Astryxロケール同期）・日本語表示・IMEの統合 | E39-02 |
 | E39-05 (#228) | R2 | P0 | test | medium | para | blocked | Storybook・アクセシビリティ・視覚回帰とAstryx統合の独立レビュー | E38-03, E39-07, E39-03, E39-04 |
 | E39-08 (#235) | R3 | P0 | documentation | medium | para | blocked | Astryxアップグレードrunbookとcodemodリハーサル | E03-04, E39-05 |
 
@@ -511,7 +511,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E42-01 (#250) | R2 | P0 | feature | medium | para | blocked | 根拠付きの画面間関連探索UI | E16-03, E20-06 |
 | E42-02 (#252) | R3 | P0 | feature | medium | para | blocked | 初心者向け導入・権限・復旧の案内UI（Claude Codeの公式導入・ログイン手順ガイド） | E30-04, E37-05 |
-| E42-03 (#144) | R1 | P0 | test | medium | para+human | blocked | モックプロトタイプによる初心者の形成的試験（資格情報を扱わない） | E04-04, E39-02 |
+| E42-03 (#144) | R1 | P0 | test | medium | para+human | needs-decision | モックプロトタイプによる初心者の形成的試験（資格情報を扱わない） | E04-04, E39-02 |
 | E42-04 (#263) | R4 | P0 | test | high | para+human | blocked | 実利用者による総括ユーザー試験（本人のClaude認証を含む） | E23-03 |
 | E42-05 (#256) | R3 | P0 | test | high | para+human | blocked | 形成的ユーザー試験（Claude認証の直前まで・参加者データの削除を含む） | E19-04, E21-04, E01-06, E30-05, E42-02, E31-01 |
 

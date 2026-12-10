@@ -43,15 +43,19 @@
   "post_gate_p0_issues": [],
   "initial_ready": [
     "E40-01",
-    "E26-02",
-    "E38-06",
+    "E26-06",
+    "E27-01",
+    "E32-07",
     "E11-02",
-    "E39-02",
-    "E32-10"
+    "E32-10",
+    "E18-01",
+    "E20-01",
+    "E39-07"
   ],
   "initial_needs_decision": [
     "E12-02",
-    "E37-01"
+    "E37-01",
+    "E42-03"
   ],
   "parallel_wave_count": 36,
   "max_wave_width": 15,
