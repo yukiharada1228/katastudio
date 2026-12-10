@@ -111,7 +111,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E09-01 (#66) | R0 | P0 | documentation | high | para | done | VideoQ固定commitの抽出inventory（core／optional／excluded分類） | E01-02, E03-02 |
 | E09-03 (#77) | R0 | P0 | spike | high | para | done | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
-| E09-02 (#95) | R1 | P0 | refactor | high | excl | blocked | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
+| E09-02 (#95) | R1 | P0 | refactor | high | excl | ready | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
 | E09-04 (#114) | R1 | P0 | feature | medium | para | blocked | 生成アプリstarterの最小構成とnpm scripts契約 | E09-05, E10-02, E38-02 |
 | E09-05 (#102) | R1 | P0 | refactor | high | para | blocked | VideoQ D1永続化基盤の抽出とCRUD fixture（schema・Repository） | E09-02 |
 
@@ -121,10 +121,10 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E10-01 (#87) | R0 | P0 | adr | high | para+human | ready | レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041） | E13-03, E09-03 |
+| E10-01 (#87) | R0 | P0 | adr | high | para+human | done | レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041） | E13-03, E09-03 |
 | E10-02 (#103) | R1 | P0 | feature | medium | para | blocked | Domain／Application／Adapter境界とcomposition rootの実装 | E10-03, E10-04, E09-02 |
-| E10-03 (#93) | R1 | P0 | feature | medium | para | blocked | architecture/rules.json の規則スキーマと静的抽出可能なテンプレート規約 | E13-01, E10-01 |
-| E10-04 (#94) | R0 | P0 | adr | medium | para+human | blocked | Domain解析規約（明示宣言方式）とKoyuki採否（ADR-007） | E10-01 |
+| E10-03 (#93) | R1 | P0 | feature | medium | para | ready | architecture/rules.json の規則スキーマと静的抽出可能なテンプレート規約 | E13-01, E10-01 |
+| E10-04 (#94) | R0 | P0 | adr | medium | para+human | ready | Domain解析規約（明示宣言方式）とKoyuki採否（ADR-007） | E10-01 |
 
 ## E11 (#11) Python計算専用拡張
 
@@ -463,8 +463,8 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E39-01 (#89) | R0 | P0 | adr | high | para+human | ready | Astryx採用契約・版固定・旧UI除外・ソース配布制約（ADR-032） | E38-01 |
-| E39-06 (#96) | R0 | P0 | spike | high | para | blocked | Astryx×Vite（SWC）×Tailwind（PostCSS）×Storybook実ビルドSpike | E39-01 |
+| E39-01 (#89) | R0 | P0 | adr | high | para+human | done | Astryx採用契約・版固定・旧UI除外・ソース配布制約（ADR-032） | E38-01 |
+| E39-06 (#96) | R0 | P0 | spike | high | para | ready | Astryx×Vite（SWC）×Tailwind（PostCSS）×Storybook実ビルドSpike | E39-01 |
 | E39-02 (#130) | R1 | P0 | feature | medium | excl | blocked | starter-ui・studio-ui・design-tokensパッケージとテーマ契約 | E39-06, E09-04 |
 | E39-03 (#210) | R2 | P0 | feature | medium | para | blocked | Studio画面と公式モジュールUIのAstryx統合契約 | E18-01, E33-04 |
 | E39-04 (#222) | R2 | P0 | feature | medium | para | blocked | Astryx CLI連携・Astryx Skill・旧UI再導入の検出 | E34-00 |
