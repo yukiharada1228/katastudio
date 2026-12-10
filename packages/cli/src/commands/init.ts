@@ -178,6 +178,9 @@ export function setInitTestHooks(hooks: InitTestHooks): void {
   testHooks = hooks;
 }
 
+/** Stands for entries whose names are not listable project paths, when no entry is listable (see conflict()). */
+const UNLISTED_PLACEHOLDER = '?';
+
 function listConflicts(target: string, names: string[]): { path: string; expectedSha256: null; actualSha256: string | null }[] {
   return names
     .filter((n) => relativePathProblem(n) === null)
@@ -292,9 +295,14 @@ export const command = defineCommand<InitData>({
     const common = { dryRun, planDigest: plan.planDigest, changes };
 
     const conflict = (names: string[]): CommandResult<InitData> => {
-      const conflicts = listConflicts(target, names);
-      if (conflicts.length === 0)
-        return invalid('kata/target-not-empty', 'the target directory is not empty (its entries have names kata cannot show). Nothing was changed; choose an empty or new directory.');
+      const listed = listConflicts(target, names);
+      const unlisted = names.filter((n) => relativePathProblem(n) !== null).length;
+      // Any entry is a conflict (AT02), also one whose name is not a portable project path (NFD, ":", a trailing dot
+      // or space, CON...). Such names are not echoed; when nothing else is listable, the placeholder "?" (not a name
+      // that a listable entry can have been dropped for: it is only used when no entry is listable) stands in.
+      const conflicts = listed.length > 0 ? listed : [{ path: UNLISTED_PLACEHOLDER, expectedSha256: null, actualSha256: null }];
+      const unlistedNote =
+        unlisted > 0 ? ` ${unlisted} entr${unlisted === 1 ? 'y has a name' : 'ies have names'} kata does not show (not NFC, ":", a trailing dot or space, a reserved name...)${listed.length === 0 ? `; "${UNLISTED_PLACEHOLDER}" stands for ${unlisted === 1 ? 'it' : 'them'} in conflicts` : ''}.` : '';
       return {
         ...common,
         status: 'conflict',
@@ -303,7 +311,7 @@ export const command = defineCommand<InitData>({
         diagnostics: [
           error(
             'kata/target-not-empty',
-            `the target directory is not empty (${names.length} entr${names.length === 1 ? 'y' : 'ies'}). kata init only creates a project in an empty or new directory; nothing was changed or overwritten.`,
+            `the target directory is not empty (${names.length} entr${names.length === 1 ? 'y' : 'ies'}). kata init only creates a project in an empty or new directory; nothing was changed or overwritten.${unlistedNote}`,
           ),
         ],
       };

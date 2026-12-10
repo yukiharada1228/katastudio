@@ -158,6 +158,12 @@ describe('AT02: a directory that has files', () => {
     ['an empty .git directory', (d: string) => mkdirSync(join(d, '.git'))],
     ['a file the template also has', (d: string) => writeFileSync(join(d, 'package.json'), '{"name":"mine"}\n')],
     ['a symlink', (d: string) => symlinkSync('/nonexistent', join(d, 'link'))],
+    // Names that are not portable project paths are still conflicts (exit 3), never invalid-input (exit 2).
+    ['only an NFD-named file', (d: string) => writeFileSync(join(d, 'か\u3099.txt'), 'x')],
+    ['only a name with ":"', (d: string) => writeFileSync(join(d, 'a:b'), 'x')],
+    ['only a name with a trailing space', (d: string) => writeFileSync(join(d, 'note '), 'x')],
+    ['only a name with a trailing dot', (d: string) => writeFileSync(join(d, 'note.'), 'x')],
+    ['only a Windows-reserved name', (d: string) => writeFileSync(join(d, 'CON'), 'x')],
   ])('with %s: nothing changes and kata init exits 3 (conflict)', async (_label, prepare) => {
     const dir = join(tempDir('init-at02'), 'app');
     mkdirSync(dir);
@@ -184,6 +190,26 @@ describe('AT02: a directory that has files', () => {
       { path: 'package.json', expectedSha256: null, actualSha256: sha('mine\n') },
     ]);
     expect(readFileSync(join(dir, 'package.json'), 'utf8')).toBe('mine\n');
+  });
+
+  it('does not echo names that are not project paths: "?" stands in when none is listable, listable ones are shown', async () => {
+    const only = tempDir('init-at02-unlisted');
+    writeFileSync(join(only, 'a:b'), 'x');
+    writeFileSync(join(only, 'CON'), 'x');
+    const r1 = await init(only);
+    expect(r1.code).toBe(3);
+    expect(r1.out.conflicts).toEqual([{ path: '?', expectedSha256: null, actualSha256: null }]);
+    expect(r1.out.diagnostics[0]!.message).toContain('2 entries have names kata does not show');
+    expect(r1.stdout).not.toContain('a:b');
+
+    const mixed = tempDir('init-at02-mixed');
+    writeFileSync(join(mixed, 'a:b'), 'x');
+    writeFileSync(join(mixed, '写真.png'), 'p');
+    const r2 = await init(mixed);
+    expect(r2.code).toBe(3);
+    expect(r2.out.conflicts).toEqual([{ path: '写真.png', expectedSha256: null, actualSha256: sha('p') }]);
+    expect(r2.out.diagnostics[0]!.message).toContain('1 entry has a name kata does not show');
+    expect(readdirSync(mixed).sort()).toEqual(['a:b', '写真.png'].sort());
   });
 
   it('also as a dry-run (exit 3, nothing written)', async () => {
