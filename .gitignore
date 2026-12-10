@@ -15,3 +15,4 @@ planning/src/_*.json
 packages/skills/.upstream.*
 packages/skills/manifest.json.tmp-*
 .claude/worktrees/
+storybook-static/

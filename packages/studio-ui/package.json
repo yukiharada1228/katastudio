@@ -18,10 +18,11 @@
     "README.md"
   ],
   "scripts": {
-    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json",
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json && node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "build": "vite build && node scripts/check-css.ts --entry src/studio.css && node scripts/check-css.ts dist"
+    "build": "vite build && node scripts/check-css.ts --entry src/studio.css && node scripts/check-css.ts dist && npm run build-storybook",
+    "build-storybook": "storybook build --output-dir storybook-static --quiet && node scripts/check-css.ts storybook-static"
   },
   "dependencies": {
     "@astryxdesign/core": "0.7.20",
@@ -32,11 +33,13 @@
   },
   "devDependencies": {
     "@katastudio/starter-ui": "0.0.0",
+    "@storybook/react-vite": "10.6.9",
     "@tailwindcss/postcss": "4.3.5",
     "@testing-library/react": "16.3.3",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "jsdom": "31.0.1",
+    "storybook": "10.6.9",
     "tailwindcss": "4.3.5",
     "vite": "8.4.2"
   }
