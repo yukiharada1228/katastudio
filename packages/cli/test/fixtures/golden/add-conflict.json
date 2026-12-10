@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "command": "add",
+  "operationId": "op_01JZ8X9A0B1C",
+  "status": "conflict",
+  "exitCode": 3,
+  "dryRun": false,
+  "revision": { "base": "1e8727000000000000000000000000000000cafe", "dirty": true },
+  "planDigest": "b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c",
+  "diagnostics": [
+    {
+      "ruleId": "kata/preimage-mismatch",
+      "severity": "error",
+      "sourcePath": "apps/api/src/composition.ts",
+      "message": "apps/api/src/composition.ts changed after the plan was made. Nothing was overwritten; run kata add auth --dry-run again."
+    }
+  ],
+  "conflicts": [
+    {
+      "path": "apps/api/src/composition.ts",
+      "expectedSha256": "486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7",
+      "actualSha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb"
+    }
+  ]
+}

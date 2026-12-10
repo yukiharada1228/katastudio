@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "command": "add",
+  "operationId": "op_01JZ8X7Q2M4N",
+  "status": "ok",
+  "exitCode": 0,
+  "dryRun": false,
+  "revision": { "base": "1e8727000000000000000000000000000000cafe", "dirty": false },
+  "planDigest": "b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c",
+  "diagnostics": [
+    {
+      "ruleId": "kata/required-secret-unset",
+      "severity": "info",
+      "message": "BETTER_AUTH_SECRET is not set. Set it in .dev.vars yourself; kata never reads or writes secret values."
+    }
+  ],
+  "changes": [
+    {
+      "path": "packages/modules/auth/domain/user.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+    },
+    {
+      "path": "apps/api/src/composition.ts",
+      "action": "modify",
+      "preimageSha256": "486ea46224d1bb4fb680f34f7c9ad96a8f24ec88be73ea8e5a6c65260e9cb8a7",
+      "postimageSha256": "7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730"
+    },
+    {
+      "path": ".studio/modules.lock.json",
+      "action": "modify",
+      "preimageSha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "postimageSha256": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+    }
+  ]
+}

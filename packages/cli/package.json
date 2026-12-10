@@ -1,0 +1,33 @@
+{
+  "name": "@katastudio/cli",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The kata CLI. This version holds only its contracts (ADR-023, ADR-025): the official module manifest, the module lock (.studio/modules.lock.json), the bundled registry index, the common --json output and the exit code table, as Zod schemas",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "exports": {
+    "./contracts": {
+      "source": "./src/contracts/index.ts",
+      "types": "./dist/contracts/index.d.ts",
+      "default": "./dist/contracts/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json",
+    "generate:schema": "node scripts/generate-json-schema.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

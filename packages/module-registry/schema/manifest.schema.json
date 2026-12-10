@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://katastudio.invalid/schemas/module-manifest/1.json",
+  "$comment": "Generated from packages/cli/src/contracts/manifest.ts by `npm run generate:schema -w @katastudio/cli`; do not edit. Zod-only rules: path rules beyond the pattern: NFC, no ./.. or empty segments, no Windows reserved names, no trailing dot/space, no secret files, no forbidden locations (compared case-folded); no duplicates in capability, skill, check, secret, external capability, persistence and integration point lists; file targets are unique case-insensitively; file sources are unique; a module neither provides a core capability nor provides/requires/conflicts the same capability; files do not replace an integration point target; files under packages/modules/<context>/ name that context and use a module layer; other files use an application layer; a module using database-schema-index declares a migration, and a migration requires the db:verify check; the module name is not reserved.",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 39,
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?$",
+      "description": "semantic version (semver 2.0.0) without build metadata"
+    },
+    "license": {
+      "type": "string",
+      "const": "MIT",
+      "description": "official modules are MIT (LICENSING.md)"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$"
+    },
+    "coreCompatibility": {
+      "type": "string",
+      "maxLength": 140,
+      "pattern": "^(?:(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?|>=(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?: <(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?)?)$",
+      "description": "exact version, \">=A\", or \">=A <B\" (no ^, ~, x, *, ||)"
+    },
+    "requires": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      }
+    },
+    "provides": {
+      "minItems": 1,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      }
+    },
+    "conflicts": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      }
+    },
+    "dependencies": {
+      "type": "object",
+      "properties": {
+        "npm": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 214,
+            "pattern": "^(?:@[a-z0-9][a-z0-9._-]*\\/)?[a-z0-9][a-z0-9._-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?$",
+            "description": "semantic version (semver 2.0.0) without build metadata"
+          },
+          "description": "npm packages, exact versions only (ADR-031 allowlist; no ranges)"
+        },
+        "pypi": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^\\d+(?:\\.\\d+)*(?:(?:a|b|rc)\\d+)?(?:\\.post\\d+)?(?:\\.dev\\d+)?$"
+          },
+          "description": "PyPI packages, exact versions only"
+        }
+      },
+      "required": [
+        "npm",
+        "pypi"
+      ],
+      "additionalProperties": false
+    },
+    "files": {
+      "maxItems": 500,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "pattern": "^(?!\\/)[^\\\\:\\u0000-\\u001f\\u007f]{1,1024}$",
+            "description": "path inside the module directory, under templates/"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(?!\\/)[^\\\\:\\u0000-\\u001f\\u007f]{1,1024}$",
+            "description": "project-relative POSIX path (NFC, no traversal); never under .git/.studio/.claude/.vscode/.idea/.github/node_modules, never a .env/.dev.vars file"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the exact bytes, 64 lower-case hex characters"
+          },
+          "module": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64,
+                "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "context directory under packages/modules/ (ADR-041), or null for an application-wide file"
+          },
+          "layer": {
+            "type": "string",
+            "enum": [
+              "domain",
+              "application",
+              "adapter",
+              "router",
+              "contracts",
+              "public-index",
+              "test",
+              "web",
+              "python",
+              "config",
+              "docs"
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "sha256",
+          "module",
+          "layer"
+        ],
+        "additionalProperties": false,
+        "description": "a template file the module places; the module owns it after placement"
+      }
+    },
+    "integrationPoints": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "point": {
+            "type": "string",
+            "enum": [
+              "api-composition-root",
+              "api-router",
+              "api-bindings",
+              "database-schema-index",
+              "wrangler-config"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?!\\/)[^\\\\:\\u0000-\\u001f\\u007f]{1,1024}$",
+            "description": "path inside the module directory, under integration/"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "SHA-256 of the exact bytes, 64 lower-case hex characters"
+          }
+        },
+        "required": [
+          "point",
+          "source",
+          "sha256"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "migration": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean",
+              "const": false
+            }
+          },
+          "required": [
+            "required"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean",
+              "const": true
+            },
+            "engine": {
+              "type": "string",
+              "const": "drizzle-kit"
+            }
+          },
+          "required": [
+            "required",
+            "engine"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "skills": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      },
+      "description": "Skills this module relies on; they ship with the starter, kata add never writes .claude/"
+    },
+    "requiredSecrets": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$",
+            "description": "name of a secret (environment variable style); never its value"
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$"
+          },
+          "required": {
+            "type": "boolean",
+            "description": "false: the module works locally without it (e.g. a mock)"
+          }
+        },
+        "required": [
+          "name",
+          "purpose",
+          "required"
+        ],
+        "additionalProperties": false,
+        "description": "a secret the user sets through a protected path; the manifest holds the name only (ADR-025)"
+      }
+    },
+    "externalCapabilities": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "summary",
+          "required"
+        ],
+        "additionalProperties": false,
+        "description": "an external account or resource the user configures themselves; kata never creates it, connects to it or pays for it (ADR-025)"
+      }
+    },
+    "checks": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "typecheck",
+          "lint",
+          "test",
+          "build",
+          "db:verify",
+          "architecture:check"
+        ]
+      }
+    },
+    "persistence": {
+      "minItems": 1,
+      "maxItems": 16,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "source",
+              "local-d1",
+              "local-r2",
+              "artifact",
+              "dev-jobs"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$"
+          }
+        },
+        "required": [
+          "kind",
+          "summary"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "name",
+    "version",
+    "license",
+    "summary",
+    "coreCompatibility",
+    "requires",
+    "provides",
+    "conflicts",
+    "dependencies",
+    "files",
+    "integrationPoints",
+    "migration",
+    "skills",
+    "requiredSecrets",
+    "externalCapabilities",
+    "checks",
+    "persistence"
+  ],
+  "additionalProperties": false,
+  "title": "KataStudio official module manifest",
+  "description": "ADR-023; schemaVersion 1"
+}
