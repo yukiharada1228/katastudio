@@ -124,6 +124,16 @@ describe("npm run dev (AT01, T-28)", () => {
     expect(res.body).not.toContain('"status":"ok"');
   });
 
+  it("negative: the API port refuses a foreign Host header as well (DNS rebinding past the web server)", async () => {
+    const input = encodeURIComponent(JSON.stringify({ text: "hi" }));
+    for (const path of ["/health", `/api/trpc/system.echo?input=${input}`]) {
+      const res = await get("127.0.0.1", api, path, { Host: `attacker.example:${api}` });
+      expect(res.status, path).toBe(403);
+      expect(JSON.parse(res.body), path).toEqual({ error: { code: "FORBIDDEN_HOST", message: "This server only answers requests addressed to localhost." } });
+    }
+    expect((await get("127.0.0.1", api, "/health", { Host: `localhost:${api}` })).status).toBe(200);
+  });
+
   it("negative: gives no CORS permission to a foreign origin, and does to a loopback one", async () => {
     const foreign = await get("127.0.0.1", web, "/src/main.tsx", { Host: `localhost:${web}`, Origin: "http://attacker.example" });
     expect(foreign.headers["access-control-allow-origin"]).toBeUndefined();

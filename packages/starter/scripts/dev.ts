@@ -1,15 +1,16 @@
 // `npm run dev` (E09-04): the API in Wrangler's local runtime (workerd, local D1) on 127.0.0.1:<KATA_API_PORT> and
 // the web app in Vite on 127.0.0.1:<KATA_WEB_PORT>, which proxies /api and /health to the API. The web port is also
 // opened on [::1] and forwarded to 127.0.0.1, because browsers resolve "localhost" to either address (threat model
-// T-28, E40-03 PT-08). Both servers bind loopback only; Vite checks the Host header and limits CORS to loopback
-// origins (apps/web/vite.config.ts). Stops both on Ctrl+C (SIGINT) or SIGTERM.
+// T-28, E40-03 PT-08). Both servers bind loopback only and refuse a Host header that does not name this machine
+// (DNS rebinding): Vite through apps/web/vite.config.ts, which also limits CORS to loopback origins, and the API
+// through its own check (packages/platform/http/loopback-host.ts). Stops both on Ctrl+C (SIGINT) or SIGTERM.
 import { spawn, type ChildProcess } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createConnection, createServer as createTcpServer, type Server } from "node:net";
 import { fileURLToPath } from "node:url";
 import { createServer as createViteServer, type ViteDevServer } from "vite";
 import { nodeVersionProblem, portFromEnv, portInUseMessage, probePort } from "./lib/preflight.ts";
-import { WRANGLER_ENTRY, WRANGLER_ENV } from "./lib/wrangler.ts";
+import { WRANGLER_ENTRY, WRANGLER_ENV, wranglerArgsProblem } from "./lib/wrangler.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const LOOPBACK = "127.0.0.1";
@@ -46,9 +47,13 @@ const forwarder: Server = createTcpServer((socket) => {
   upstream.on("error", () => socket.destroy());
 });
 
+const wranglerArgs = ["dev", "--ip", LOOPBACK, "--port", String(apiPort), "--local-protocol", "http", "--show-interactive-dev-session=false"];
+const wranglerProblem = wranglerArgsProblem(wranglerArgs);
+if (wranglerProblem !== null) fail(wranglerProblem);
+
 const wrangler: ChildProcess = spawn(
   process.execPath,
-  [WRANGLER_ENTRY, "dev", "--ip", LOOPBACK, "--port", String(apiPort), "--local-protocol", "http", "--show-interactive-dev-session=false"],
+  [WRANGLER_ENTRY, ...wranglerArgs],
   { cwd: ROOT, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, ...WRANGLER_ENV } },
 );
 

@@ -2,6 +2,7 @@
 // validation and the edges of the tRPC endpoint (E09-02 AT03, test plan normal / edge).
 import { exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
+import { isLoopbackHost } from "../packages/platform/http/loopback-host";
 import { BASE, json, mutationRequest, queryUrl, type TrpcErrorBody } from "./helpers";
 
 const fetchWorker = (input: string | Request, init?: RequestInit) => exports.default.fetch(input, init);
@@ -96,4 +97,26 @@ describe("edges of the tRPC endpoint", () => {
     expect(res.status).toBe(404);
     expect(await res.json()).toEqual({ error: { code: "NOT_FOUND", message: "Not found" } });
   });
+});
+
+describe("Host header check (threat model T-28: DNS rebinding)", () => {
+  it.each(["localhost", "localhost:8787", "LOCALHOST:5173", "app.localhost:5173", "127.0.0.1:8787", "127.0.0.1", "[::1]:5173", "[::1]", "10.0.0.5:8787"])(
+    "accepts %s",
+    async (host) => {
+      expect(isLoopbackHost(host)).toBe(true);
+      expect((await fetchWorker(`${BASE}/health`, { headers: { Host: host } })).status).toBe(200);
+    },
+  );
+
+  it.each(["attacker.example", "attacker.example:8787", "localhost.attacker.example", "127.0.0.1.attacker.example", "localhost:8787@attacker", "[::1", "999.1.1.1"])(
+    "negative: refuses %j with 403 on every route",
+    async (host) => {
+      expect(isLoopbackHost(host)).toBe(false);
+      for (const url of [`${BASE}/health`, queryUrl("system.echo", { text: "hi" }), `${BASE}/no-such-route`]) {
+        const res = await fetchWorker(url, { headers: { Host: host } });
+        expect(res.status, url).toBe(403);
+        expect(await res.json(), url).toEqual({ error: { code: "FORBIDDEN_HOST", message: "This server only answers requests addressed to localhost." } });
+      }
+    },
+  );
 });

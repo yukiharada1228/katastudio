@@ -87,6 +87,8 @@ describe("commands", () => {
 describe("local-only Wrangler (ADR-016 condition (6), ADR-050)", () => {
   it("allows dev, deploy --dry-run and d1 migrations list|apply --local", () => {
     expect(wranglerArgsProblem(["dev", "--ip", "127.0.0.1"])).toBeNull();
+    expect(wranglerArgsProblem(["dev", "--ip", "127.0.0.1", "--port=8787", "--local-protocol", "http", "--show-interactive-dev-session=false"])).toBeNull();
+    expect(wranglerArgsProblem(["deploy", "--dry-run", "--outdir=dist", "--dry-run"])).toBeNull();
     expect(wranglerArgsProblem(["deploy", "--dry-run", "--outdir", "dist"])).toBeNull();
     expect(wranglerArgsProblem(["d1", "migrations", "list", "DB", "--local"])).toBeNull();
     expect(wranglerArgsProblem(["d1", "migrations", "apply", "DB", "--local", "--persist-to", "x"])).toBeNull();
@@ -101,6 +103,30 @@ describe("local-only Wrangler (ADR-016 condition (6), ADR-050)", () => {
       ["dev", "--x-remote-bindings"],
       ["deploy"],
       ["deploy", "--outdir", "dist"],
+      // yargs: short aliases, negations and the last value of a flag (review of PR #344).
+      ["dev", "-r"],
+      ["dev", "-r", "--ip", "127.0.0.1"],
+      ["dev", "--ip", "0.0.0.0"],
+      ["dev", "--ip=192.168.1.2"],
+      ["dev", "--port", "--remote"],
+      ["dev", "--config", "other.jsonc"],
+      ["dev", "-c", "other.jsonc"],
+      ["dev", "--env", "production"],
+      ["dev", "--var", "A:1"],
+      ["deploy", "--dry-run", "--no-dry-run"],
+      ["deploy", "--dry-run", "--dry-run=false"],
+      ["deploy", "--dry-run=false", "--dry-run", "--dry-run=false"],
+      ["deploy", "--dry-run", "--dry-run", "false"],
+      ["deploy", "--no-dry-run"],
+      ["deploy", "--dry-run", "--outdir", "--remote"],
+      ["deploy", "--dry-run", "--name", "other"],
+      ["deploy", "--dry-run", "--", "--no-dry-run"],
+      ["d1", "migrations", "apply", "DB", "--local", "--local=false"],
+      ["d1", "migrations", "apply", "DB", "--local", "--no-local"],
+      ["d1", "migrations", "apply", "DB", "--local", "-r"],
+      ["d1", "migrations", "apply", "DB", "--local", "--preview"],
+      ["d1", "migrations", "apply", "DB", "OTHER", "--local"],
+      ["d1", "migrations", "apply", "--local"],
       ["login"],
       ["whoami"],
       ["d1", "execute", "DB", "--local", "--command", "DROP TABLE x"],
@@ -114,6 +140,9 @@ describe("local-only Wrangler (ADR-016 condition (6), ADR-050)", () => {
     const r = spawnSync(process.execPath, ["scripts/wrangler.ts", "d1", "migrations", "apply", "DB", "--remote"], { cwd: STARTER, encoding: "utf8" });
     expect(r.status).toBe(2);
     expect(r.stderr).toContain('"--remote" is not allowed');
+    const negated = spawnSync(process.execPath, ["scripts/wrangler.ts", "deploy", "--dry-run", "--no-dry-run"], { cwd: STARTER, encoding: "utf8" });
+    expect(negated.status).toBe(2);
+    expect(negated.stderr).toContain('"--no-dry-run" is not allowed');
   });
 
   it("switches off telemetry, the banner's update check and the cf.json download", () => {

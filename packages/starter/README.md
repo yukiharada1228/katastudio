@@ -109,12 +109,14 @@ The names below are the contract between the app, Studio and Claude Code. Run th
 codes: 0 success, 1 failure (the message says what to do), 2 refused or not available in this template version
 (nothing was done). Nothing here uses a Cloudflare account, a login or a remote resource; Wrangler always runs
 through `scripts/wrangler.ts`, which allows only `dev`, `deploy --dry-run` and `d1 migrations list|apply --local`
+(each with a fixed allow list of options: any other argument, including short options such as `-r`, `--no-*` and
+`--x=false`, is refused with exit 2 before Wrangler starts)
 and sets `WRANGLER_SEND_METRICS=false`, `WRANGLER_HIDE_BANNER=true` and `CLOUDFLARE_CF_FETCH_ENABLED=false`
 (ADR-016 condition (6)).
 
 | Script | What it does | Output |
 |---|---|---|
-| `dev` | API in `wrangler dev` (workerd, local D1) on `127.0.0.1:$KATA_API_PORT` (8787) and the web app in Vite on `127.0.0.1:$KATA_WEB_PORT` (5173), also forwarded from `[::1]`. Vite proxies `/api` and `/health` to the API, accepts only loopback Host names and loopback CORS origins. Stops on Ctrl+C / SIGTERM | `Ready: http://localhost:5173/ …` (the web port) once `/health` answers through the proxy. Exit 1 before starting anything on a wrong Node.js version, a malformed port or a port in use (the message names the variable to change) |
+| `dev` | API in `wrangler dev` (workerd, local D1) on `127.0.0.1:$KATA_API_PORT` (8787) and the web app in Vite on `127.0.0.1:$KATA_WEB_PORT` (5173), also forwarded from `[::1]`. Vite proxies `/api` and `/health` to the API, accepts only loopback Host names and loopback CORS origins. The API itself also answers 403 `FORBIDDEN_HOST` to any Host other than `localhost`, `*.localhost` or an IP address (DNS rebinding, `packages/platform/http/loopback-host.ts`). Stops on Ctrl+C / SIGTERM | `Ready: http://localhost:5173/ …` (the web port) once `/health` answers through the proxy. Exit 1 before starting anything on a wrong Node.js version, a malformed port or a port in use (the message names the variable to change) |
 | `build` | `wrangler deploy --dry-run --outdir dist` (bundles locally, uploads nothing), then the web bundle into `dist/web` | `dist/` |
 | `typecheck` | Native TypeScript 7 by its path (`node node_modules/@typescript/native/bin/tsc -p …`) on every tsconfig except `tsconfig.architecture.json` | tsc diagnostics |
 | `lint` | ESLint, no warnings allowed | ESLint report |
