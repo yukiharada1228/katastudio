@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-python@0.0.0",
+  "revision": "sha256:f2e72cf0f6129a2b935f977385351d8fcc9494ca6ffa8c37577adb01fe6ce1b0",
+  "verifiedRevision": null,
+  "status": "partial",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 5,
+    "filesFailed": 1,
+    "filesSkipped": 0,
+    "filesTotal": 6
+  },
+  "files": [
+    {
+      "lineCount": 5,
+      "path": "pyproject.toml",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 0,
+      "path": "svc/__init__.py",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 5,
+      "path": "svc/broken.py",
+      "status": "failed"
+    },
+    {
+      "lineCount": 3,
+      "path": "svc/good.py",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 4,
+      "path": "svc/ok.py",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 23,
+      "path": "uv.lock",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:svc/__init__.py",
+      "kind": "file",
+      "label": "svc/__init__.py",
+      "path": "svc/__init__.py",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:svc/broken.py",
+      "kind": "file",
+      "label": "svc/broken.py",
+      "path": "svc/broken.py",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:svc/good.py",
+      "kind": "file",
+      "label": "svc/good.py",
+      "path": "svc/good.py",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:svc/ok.py",
+      "kind": "file",
+      "label": "svc/ok.py",
+      "path": "svc/ok.py",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "svc.broken",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "svc/ok.py",
+          "range": {
+            "endColumn": 30,
+            "endLine": 3,
+            "startColumn": 1,
+            "startLine": 3
+          }
+        }
+      ],
+      "from": "file:svc/ok.py",
+      "id": "imports|file:svc/ok.py|?unknown:svc.broken#",
+      "kind": "imports",
+      "reason": "parse-error",
+      "resolutionStatus": "unknown",
+      "target": {
+        "specifier": "svc.broken"
+      },
+      "to": null
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "svc",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "svc/ok.py",
+          "range": {
+            "endColumn": 21,
+            "endLine": 4,
+            "startColumn": 1,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "file:svc/ok.py",
+      "id": "imports|file:svc/ok.py|file:svc/__init__.py",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:svc/__init__.py"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "svc.good",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "svc/ok.py",
+          "range": {
+            "endColumn": 21,
+            "endLine": 4,
+            "startColumn": 1,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "file:svc/ok.py",
+      "id": "imports|file:svc/ok.py|file:svc/good.py",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:svc/good.py"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "parse-error",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "svc/broken.py",
+          "range": {
+            "endColumn": 1,
+            "endLine": 4,
+            "startColumn": 1,
+            "startLine": 4
+          }
+        }
+      ],
+      "message": "svc/broken.py: SyntaxError at line 4 (CPython 3.14 ast)",
+      "relatedIds": [],
+      "severity": "error"
+    }
+  ]
+}

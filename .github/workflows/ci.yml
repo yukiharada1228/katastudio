@@ -30,6 +30,16 @@ jobs:
           cache: npm
       - name: install (lockfile only, no install scripts)
         run: npm ci --ignore-scripts
+      # packages/analyzer-python parses Python with CPython 3.14's ast (E16-02, ADR-009/ADR-052): it finds the
+      # interpreter with `uv python find` (offline) and never runs the analyzed code. Install exactly that version.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: CPython 3.14 for the Python analyzer
+        run: uv python install 3.14
+        env:
+          UV_NO_PROGRESS: '1'
       - name: toolchain
         run: npm run check:toolchain
       - name: typecheck
@@ -150,7 +160,7 @@ jobs:
 
   # Analyzer determinism on two OSes (E13-02, design §10.4): the same fixtures must enumerate and hash to the
   # committed golden (tests/fixtures/analyzer/revisions.golden.json) on Linux and macOS, and the TypeScript
-  # analyzer's architecture goldens (E16-01) must hold on both.
+  # analyzer's architecture goldens (E16-01) and the Python analyzer's goldens (E16-02) must hold on both.
   determinism:
     name: determinism (${{ matrix.os }})
     strategy:
@@ -169,7 +179,17 @@ jobs:
           cache: npm
       - name: install (lockfile only, no install scripts)
         run: npm ci --ignore-scripts
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: CPython 3.14 for the Python analyzer
+        run: uv python install 3.14
+        env:
+          UV_NO_PROGRESS: '1'
       - name: determinism tests (revision hash, fixture golden, visit orders)
         run: npm run test:determinism --workspace packages/analyzer-core
       - name: architecture goldens (import edges and rule evaluation, visit orders; E16-01)
         run: npm run test:determinism --workspace packages/analyzer-ts
+      - name: Python and OpenAPI goldens (import edges, contract correspondence, visit orders; E16-02)
+        run: npm run test:determinism --workspace packages/analyzer-python

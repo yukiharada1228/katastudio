@@ -4,6 +4,7 @@ tests/fixtures/analyzer/** -text
 tests/fixtures/analyzer-architecture/** -text
 tests/fixtures/analyzer-db/** -text
 tests/fixtures/analyzer-domain/** -text
+tests/fixtures/analyzer-python/** -text
 
 # Management DB migrations are hashed byte for byte (packages/control-adapters/migrations/manifest.json).
 packages/control-adapters/migrations/** -text
