@@ -22,10 +22,10 @@
     "README.md"
   ],
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "build": "tsc -p ../control-domain/tsconfig.build.json && tsc -p tsconfig.build.json",
+    "build": "node ../../node_modules/@typescript/native/bin/tsc -p ../control-domain/tsconfig.build.json && node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.build.json",
     "db:generate": "drizzle-kit generate",
     "db:manifest": "node src/db/cli.ts manifest --write",
     "db:check": "node src/db/cli.ts check"

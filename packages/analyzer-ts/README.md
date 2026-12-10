@@ -4,6 +4,14 @@ TypeScriptのAnalyzer。いまはアーキテクチャ解析（Issue E16-01）�
 
 依存は `@katastudio/graph-contract`（規則スキーマ・分類・辺の意味・グラフ契約）、`@katastudio/analyzer-core`（revision・golden・訪問順の決定性）、`ts6`（`npm:typescript@6.0.3`。ADR-052のとおり `typescript` 以外の別名で完全一致に固定し、利用側の `overrides.typescript` に置き換えられないようにする）。解析対象のTypeScriptは読み込まない。対象コードはテキストとしてparseするだけで、import・実行・evalしない。
 
+### `ts6` と `tsc`（TypeScript 7）の衝突
+
+`ts6`（typescript@6.0.3）は `tsc`・`tsserver` というbinを持つ。同じinstallにnativeのTypeScript 7（`@typescript/native`、生成アプリでは `typescript` の名前のこともある）があると、`node_modules/.bin/tsc` にはnpmのbinリンクの順で先に来た方が入る（clean installではパスの昇順で `@typescript/native` → `ts6` → `typescript`、既存のnode_modulesへのinstallでは先にリンクされた方。npm 11.20.0で実測、ADR-052のFIND）。そのため:
+
+- このリポジトリと `packages/starter` のscriptは `tsc` を名前で呼ばない。プロジェクトのルートの `node_modules/@typescript/native/bin/tsc` を `node` で実行する（workspaceでは `node ../../node_modules/@typescript/native/bin/tsc -p …`）。`npm run check:toolchain` が、ルート・全workspace・別プロジェクト（starter）のscriptがこの形だけで `tsc` を呼ぶこと、そのパスがTypeScript 7であること、`ts6` を宣言するパッケージが `npm:typescript@6.0.3` だけで宣言し各パッケージから6.0.3に解決されることを検査する（`scripts/ci/toolchain.ts`、`tests/ci/check-toolchain.test.ts`）。`.bin/tsc` の向きは表示するだけで、合否に使わない
+- 手で打つ `npx tsc` は `.bin/tsc` を使うため、`ts6` を指すことがある。TS7は上のパス（またはnpm script）で呼ぶ
+- 配布（ADR-053）でAnalyzerを生成アプリの依存にするときは、`ts6` を `bundleDependencies` として同梱したtarballにする。同梱すると `ts6` は `node_modules/@katastudio/analyzer-ts/node_modules/ts6` に入れ子で置かれ、binもその下の `.bin` にだけリンクされ、アプリの `overrides.typescript` も及ばない（実測: アプリが `typescript@7.0.2` と `overrides.typescript` を持つとき、同梱なしは3回とも `.bin/tsc` が6.0.3、同梱ありは3回とも7.0.2で、エンジンはどちらも6.0.3）。ただしworkspaceでは `ts6` がルートへhoistされ、`npm pack --workspace` は同梱する依存を含めない（実測: `bundleDependencies` を付けても3ファイル・6.7kBのtarball）ため、hoistしない作業ディレクトリへinstallしてからpackする手順が要る。配布方式が決まるまで（ADR-053）`bundleDependencies` は宣言しない
+
 ## 2段構成
 
 ```ts
