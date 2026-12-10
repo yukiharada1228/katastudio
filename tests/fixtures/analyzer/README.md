@@ -35,6 +35,8 @@ E16-01（`packages/analyzer-ts` のアーキテクチャ解析）は、`reservat
 
 E14-01（`packages/analyzer-db` のDrizzle schema解析）は、`composite-fk` と `db-drift` に、golden `<case>/expected/analyzer-db.schema.golden.json`（table・列・制約の抽出結果）と `<case>/expected/analyzer-db.graph.golden.json`（グラフ）を追加した。`db-drift` のgoldenは宣言（`src/db/schema.ts`）の側だけで、実DB（`actual-db.sql`）との差分はE14-02が追加する。statusは `skeleton` のままとする。§10.4に無いcase（動的な列、relations()だけの関係、自己参照FK、table 0件、構文エラー、別ファイルの列helper等）は `tests/fixtures/analyzer-db/`。
 
+E15-01（`packages/analyzer-ts` のDomain解析、ADR-007）は、`reservation-domain`・`union-states`・`ambiguous-function` にgolden `<case>/expected/analyzer-ts.domain.golden.json` を追加した。3件ともkitのマーカーもADR-041の配置も持たないため要素は0件で、`src/domain/` のexportは「規約外の場所」として未分類に列挙される（`fixture.json` の期待を更新した。`project/` は変えていない）。マーカーで書いたfixtureは `tests/fixtures/analyzer-domain/`。
+
 ## 規則
 
 - `project/` の中身はバイト単位でhashされる。改行コードの変換を止めるため、ルートの `.gitattributes` で `-text` を指定している。

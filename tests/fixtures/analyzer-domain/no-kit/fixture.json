@@ -1,0 +1,11 @@
+{
+  "id": "no-kit",
+  "title": "A domain without the kit",
+  "issue": "E15-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "domain/kit/missing (warning); Note (a local type named Entity) is no-marker, createNote is function-declaration; no element"
+  ]
+}

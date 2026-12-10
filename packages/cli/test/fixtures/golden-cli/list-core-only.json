@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "command": "list",
+  "operationId": "golden-operation-0001",
+  "status": "ok",
+  "exitCode": 0,
+  "dryRun": false,
+  "revision": {
+    "base": null,
+    "dirty": null
+  },
+  "planDigest": null,
+  "diagnostics": [],
+  "data": {
+    "lock": "absent",
+    "modules": [
+      {
+        "kind": "core",
+        "name": "core",
+        "version": null
+      }
+    ]
+  }
+}

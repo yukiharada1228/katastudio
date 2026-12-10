@@ -1,0 +1,1136 @@
+{
+  "contexts": [
+    {
+      "files": [
+        "packages/modules/booking/domain/booking.ts",
+        "packages/modules/booking/domain/more.ts",
+        "packages/modules/booking/domain/operations.ts",
+        "packages/modules/booking/domain/values.ts"
+      ],
+      "name": "booking"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "domain/transition/unresolved-output",
+      "message": "output member RushedBooking cannot be resolved to declared states or to a type that holds none: no candidate to it",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 12,
+        "startColumn": 14,
+        "startLine": 12
+      },
+      "severity": "warning",
+      "symbol": "rushBooking"
+    },
+    {
+      "code": "domain/transition/unresolved-output",
+      "message": "output member Outcomes['done'] cannot be resolved to declared states or to a type that holds none: no candidate to it",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 24,
+        "startColumn": 14,
+        "startLine": 24
+      },
+      "severity": "warning",
+      "symbol": "finishBooking"
+    },
+    {
+      "code": "domain/transition/unresolved-output",
+      "message": "output member PendingBooking[] cannot be resolved to declared states or to a type that holds none: no candidate to it",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 26,
+        "startColumn": 14,
+        "startLine": 26
+      },
+      "severity": "warning",
+      "symbol": "splitBooking"
+    },
+    {
+      "code": "domain/transition/unresolved-output",
+      "message": "output member Loop cannot be resolved to declared states or to a type that holds none: no candidate to it",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 39,
+        "startColumn": 14,
+        "startLine": 39
+      },
+      "severity": "warning",
+      "symbol": "loopBooking"
+    },
+    {
+      "code": "domain/transition/undeclared-signature",
+      "message": "the operation does not declare `Operation<I, O, E>` with three type arguments: no candidate is derived",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 43,
+        "startColumn": 14,
+        "startLine": 43
+      },
+      "severity": "warning",
+      "symbol": "halfBooking"
+    },
+    {
+      "code": "domain/transition/entity-output",
+      "message": "output Booking is an entity: which of its states is meant is not declared, no candidate to it",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 35,
+        "startColumn": 14,
+        "startLine": 35
+      },
+      "severity": "warning",
+      "symbol": "touchBooking"
+    },
+    {
+      "code": "domain/transition/entity-input",
+      "message": "input Booking is an entity: which of its states is meant is not declared, no candidate from it",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 38,
+        "startColumn": 14,
+        "startLine": 38
+      },
+      "severity": "warning",
+      "symbol": "closeBooking"
+    },
+    {
+      "code": "domain/transition/unresolved-output",
+      "message": "output member { readonly status: 'retry' } cannot be resolved to declared states or to a type that holds none: no candidate to it",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 42,
+        "startColumn": 14,
+        "startLine": 42
+      },
+      "severity": "warning",
+      "symbol": "tryBooking"
+    },
+    {
+      "code": "domain/transition/unresolved-input",
+      "message": "input member { readonly raw: string } cannot be resolved to declared states or to a type that holds none: no candidate from it",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 46,
+        "startColumn": 14,
+        "startLine": 46
+      },
+      "severity": "warning",
+      "symbol": "importBooking"
+    },
+    {
+      "code": "domain/transition/unresolved-output",
+      "message": "output member Maybe<ConfirmedBooking> cannot be resolved to declared states or to a type that holds none: no candidate to it",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 53,
+        "startColumn": 14,
+        "startLine": 53
+      },
+      "severity": "warning",
+      "symbol": "peekBooking"
+    },
+    {
+      "code": "domain/unclassified/function-declaration",
+      "message": "a `function` declaration cannot carry a marker: not shown as a business element. If it is a business operation, declare it as `const parseBookingId: Operation<I, O, E> = …`",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 31,
+        "endLine": 21,
+        "startColumn": 17,
+        "startLine": 21
+      },
+      "severity": "info",
+      "symbol": "parseBookingId"
+    },
+    {
+      "code": "domain/unclassified/function-declaration",
+      "message": "a `function` declaration cannot carry a marker: not shown as a business element. If it is a business operation, declare it as `const formatYen: Operation<I, O, E> = …`",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 26,
+        "startColumn": 17,
+        "startLine": 26
+      },
+      "severity": "info",
+      "symbol": "formatYen"
+    },
+    {
+      "code": "domain/unclassified/no-marker",
+      "message": "no marker of the domain kit: not shown as a business element",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 28,
+        "endLine": 31,
+        "startColumn": 14,
+        "startLine": 31
+      },
+      "severity": "info",
+      "symbol": "MAX_PARTY_SIZE"
+    }
+  ],
+  "elements": [
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "state",
+      "name": "PendingBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 4,
+        "startColumn": 13,
+        "startLine": 4
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+      "kind": "state",
+      "name": "ConfirmedBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 29,
+        "endLine": 5,
+        "startColumn": 13,
+        "startLine": 5
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+      "kind": "state",
+      "name": "CancelledBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 29,
+        "endLine": 9,
+        "startColumn": 13,
+        "startLine": 9
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:Booking",
+      "kind": "entity",
+      "name": "Booking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 20,
+        "endLine": 11,
+        "startColumn": 13,
+        "startLine": 11
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/more.ts#value:rushBooking",
+      "kind": "operation",
+      "name": "rushBooking",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 12,
+        "startColumn": 14,
+        "startLine": 12
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/more.ts#value:walkIn",
+      "kind": "operation",
+      "name": "walkIn",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 20,
+        "endLine": 19,
+        "startColumn": 14,
+        "startLine": 19
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/more.ts#value:finishBooking",
+      "kind": "operation",
+      "name": "finishBooking",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 24,
+        "startColumn": 14,
+        "startLine": 24
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/more.ts#value:splitBooking",
+      "kind": "operation",
+      "name": "splitBooking",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 26,
+        "startColumn": 14,
+        "startLine": 26
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/more.ts#value:restoreBooking",
+      "kind": "operation",
+      "name": "restoreBooking",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 28,
+        "endLine": 29,
+        "startColumn": 14,
+        "startLine": 29
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/more.ts#value:describeBooking",
+      "kind": "operation",
+      "name": "describeBooking",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 29,
+        "endLine": 33,
+        "startColumn": 14,
+        "startLine": 33
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/more.ts#value:loopBooking",
+      "kind": "operation",
+      "name": "loopBooking",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 39,
+        "startColumn": 14,
+        "startLine": 39
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/more.ts#value:halfBooking",
+      "kind": "operation",
+      "name": "halfBooking",
+      "path": "packages/modules/booking/domain/more.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 43,
+        "startColumn": 14,
+        "startLine": 43
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:settleBooking",
+      "kind": "operation",
+      "name": "settleBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 15,
+        "startColumn": 14,
+        "startLine": 15
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:voidBooking",
+      "kind": "operation",
+      "name": "voidBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 19,
+        "startColumn": 14,
+        "startLine": 19
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:decideBooking",
+      "kind": "operation",
+      "name": "decideBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 22,
+        "startColumn": 14,
+        "startLine": 22
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:withdrawBooking",
+      "kind": "operation",
+      "name": "withdrawBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 29,
+        "endLine": 26,
+        "startColumn": 14,
+        "startLine": 26
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:parenBooking",
+      "kind": "operation",
+      "name": "parenBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 31,
+        "startColumn": 14,
+        "startLine": 31
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:touchBooking",
+      "kind": "operation",
+      "name": "touchBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 35,
+        "startColumn": 14,
+        "startLine": 35
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:closeBooking",
+      "kind": "operation",
+      "name": "closeBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 38,
+        "startColumn": 14,
+        "startLine": 38
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:tryBooking",
+      "kind": "operation",
+      "name": "tryBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 42,
+        "startColumn": 14,
+        "startLine": 42
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:importBooking",
+      "kind": "operation",
+      "name": "importBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 46,
+        "startColumn": 14,
+        "startLine": 46
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:quoteBooking",
+      "kind": "operation",
+      "name": "quoteBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 50,
+        "startColumn": 14,
+        "startLine": 50
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/operations.ts#value:peekBooking",
+      "kind": "operation",
+      "name": "peekBooking",
+      "path": "packages/modules/booking/domain/operations.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 53,
+        "startColumn": 14,
+        "startLine": 53
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "BookingId",
+      "id": "packages/modules/booking/domain/values.ts#type:BookingId",
+      "kind": "value-object",
+      "name": "BookingId",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 22,
+        "endLine": 4,
+        "startColumn": 13,
+        "startLine": 4
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Money",
+      "id": "packages/modules/booking/domain/values.ts#type:Money",
+      "kind": "value-object",
+      "name": "Money",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 18,
+        "endLine": 5,
+        "startColumn": 13,
+        "startLine": 5
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "NotificationChannel",
+      "id": "packages/modules/booking/domain/values.ts#type:NotificationChannel",
+      "kind": "value-object",
+      "name": "NotificationChannel",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 32,
+        "endLine": 6,
+        "startColumn": 13,
+        "startLine": 6
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "BookingError",
+      "id": "packages/modules/booking/domain/values.ts#type:BookingError",
+      "kind": "error",
+      "name": "BookingError",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 11,
+        "startColumn": 13,
+        "startLine": 11
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "SlotUnavailable",
+      "id": "packages/modules/booking/domain/values.ts#type:SlotUnavailable",
+      "kind": "error",
+      "name": "SlotUnavailable",
+      "path": "packages/modules/booking/domain/values.ts",
+      "range": {
+        "endColumn": 28,
+        "endLine": 18,
+        "startColumn": 13,
+        "startLine": 18
+      }
+    }
+  ],
+  "kit": {
+    "found": true,
+    "path": "packages/shared/domain-kit.ts"
+  },
+  "notEvaluated": [
+    "guard-conditions",
+    "invariants"
+  ],
+  "operations": [
+    {
+      "element": "packages/modules/booking/domain/more.ts#value:describeBooking",
+      "error": [
+        {
+          "element": null,
+          "name": "never"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        },
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+          "name": "CancelledBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": null,
+          "name": "string"
+        }
+      ],
+      "signature": {
+        "error": "never",
+        "input": "PendingBooking | CancelledBooking",
+        "output": "string"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/more.ts#value:finishBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "Outcomes['done']"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/more.ts#value:loopBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "Loop"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/more.ts#value:restoreBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": null,
+          "name": "string"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "string",
+        "output": "PendingBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/more.ts#value:rushBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "RushedBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/more.ts#value:splitBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "PendingBooking[]"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/more.ts#value:walkIn",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": null,
+          "name": "WalkInRequest"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "WalkInRequest",
+        "output": "PendingBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:closeBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:Booking",
+          "name": "Booking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+          "name": "CancelledBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "Booking",
+        "output": "CancelledBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:decideBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+          "name": "ConfirmedBooking"
+        },
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+          "name": "CancelledBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "Settled"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:importBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "{ readonly raw: string }",
+        "output": "PendingBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:parenBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+          "name": "ConfirmedBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "ConfirmedBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:peekBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "Maybe<ConfirmedBooking>"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:quoteBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:Money",
+          "name": "Money"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "Money"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:settleBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+          "name": "ConfirmedBooking"
+        },
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+          "name": "CancelledBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "ConfirmedBooking | CancelledBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:touchBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:Booking",
+          "name": "Booking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "Booking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:tryBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+          "name": "ConfirmedBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "PendingBooking",
+        "output": "ConfirmedBooking | { readonly status: 'retry' }"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:voidBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+          "name": "ConfirmedBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+          "name": "CancelledBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "ConfirmedBooking",
+        "output": "Next"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/operations.ts#value:withdrawBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+          "name": "PendingBooking"
+        },
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+          "name": "ConfirmedBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
+          "name": "CancelledBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "Open",
+        "output": "CancelledBooking"
+      }
+    }
+  ],
+  "revision": "sha256:a5400a19a460628c4855bd7cd809bae20bb7d00ba0a5b9b8f36edb2e7ffe8d0d",
+  "revisionPartial": false,
+  "status": "partial",
+  "transitions": [
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": null,
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/more.ts#value:restoreBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:PendingBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": null,
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/more.ts#value:walkIn",
+      "to": "packages/modules/booking/domain/booking.ts#type:PendingBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:decideBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:decideBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:parenBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:settleBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:settleBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:tryBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:voidBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:withdrawBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/operations.ts#value:withdrawBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
+    }
+  ],
+  "tsconfig": "tsconfig.json"
+}

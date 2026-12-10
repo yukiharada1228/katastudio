@@ -8,3 +8,4 @@ export * from './exit-codes.ts';
 export * from './output.ts';
 export * from './issues.ts';
 export * from './json-schema.ts';
+export * from './generate.ts';

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "command": "list",
+  "operationId": "golden-operation-0001",
+  "status": "ok",
+  "exitCode": 0,
+  "dryRun": false,
+  "revision": {
+    "base": null,
+    "dirty": null
+  },
+  "planDigest": null,
+  "diagnostics": [
+    {
+      "ruleId": "kata/drift",
+      "severity": "warning",
+      "sourcePath": "packages/modules/auth/domain/user.ts",
+      "message": "auth: differs from the SHA-256 recorded at install"
+    },
+    {
+      "ruleId": "kata/drift",
+      "severity": "warning",
+      "sourcePath": "packages/modules/auth/index.ts",
+      "message": "auth: not a regular file (symlinks are not followed)"
+    },
+    {
+      "ruleId": "kata/drift",
+      "severity": "warning",
+      "sourcePath": "apps/api/src/composition.ts",
+      "message": "auth: differs from the SHA-256 recorded at install"
+    }
+  ],
+  "data": {
+    "lock": "present",
+    "modules": [
+      {
+        "kind": "core",
+        "name": "core",
+        "version": "0.1.0"
+      },
+      {
+        "kind": "module",
+        "name": "auth",
+        "version": "1.0.0",
+        "installSeq": 0,
+        "installedAt": "2026-12-10T03:04:05.678Z",
+        "manifestSha256": "97b01573e22eaa7e9198f7c7b5a92bda07f62b5e06f5bc17c8c4495ad6dfa495",
+        "registryCommit": "0123456789abcdef0123456789abcdef01234567",
+        "recognized": true,
+        "drift": {
+          "state": "drifted",
+          "checkedFiles": 3,
+          "files": [
+            {
+              "path": "packages/modules/auth/domain/user.ts",
+              "ownership": "module",
+              "state": "modified"
+            },
+            {
+              "path": "packages/modules/auth/index.ts",
+              "ownership": "module",
+              "state": "not-a-regular-file"
+            },
+            {
+              "path": "apps/api/src/composition.ts",
+              "ownership": "shared",
+              "state": "modified"
+            }
+          ],
+          "integrationEdits": "not-checked"
+        }
+      }
+    ]
+  }
+}

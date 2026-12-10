@@ -2,28 +2,34 @@
   "name": "kata-starter",
   "version": "0.0.0",
   "private": true,
-  "description": "KataStudio generated-app template: API base (Hono + tRPC on Workers, local D1)",
+  "description": "KataStudio generated-app template: API base (Hono + tRPC on Workers, local D1) and web base (React Router, TanStack Query, tRPC client)",
   "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=26.0.0 <27"
   },
   "scripts": {
-    "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.inner.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.node.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
+    "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.inner.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.node.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-fixture.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "build": "wrangler deploy --dry-run --outdir dist",
+    "build": "wrangler deploy --dry-run --outdir dist && vite build --config apps/web/vite.config.ts",
     "test:storybook": "vitest run --config vitest.storybook.config.ts",
     "build-storybook": "storybook build --output-dir storybook-static --quiet",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1 --no-open --no-version-updates"
   },
   "dependencies": {
     "@hono/trpc-server": "0.4.2",
+    "@tanstack/react-query": "5.108.3",
+    "@trpc/client": "11.32.2",
     "@trpc/server": "11.32.2",
+    "@trpc/tanstack-react-query": "11.32.2",
     "drizzle-orm": "1.0.0-rc.6",
     "hono": "4.13.21",
+    "i18next": "27.2.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-i18next": "18.0.3",
+    "react-router": "8.5.3",
     "zod": "4.6.7"
   },
   "devDependencies": {

@@ -3,6 +3,9 @@
 import type { BookingRepository } from "../application/ports";
 import type { Booking } from "../domain/booking";
 
+// Code-unit order, as SQLite's default BINARY collation orders the Drizzle adapter's rows.
+const compare = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
 export function createInMemoryBookingRepository(): BookingRepository {
   const rows = new Map<string, Booking>();
   /** change id → booking id, like the booking_changes table. */
@@ -13,9 +16,7 @@ export function createInMemoryBookingRepository(): BookingRepository {
       return Promise.resolve(booking === undefined ? null : { ...booking });
     },
     list(limit) {
-      const sorted = [...rows.values()].sort((a, b) =>
-        a.slot === b.slot ? (a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : a.slot < b.slot ? -1 : 1,
-      );
+      const sorted = [...rows.values()].sort((a, b) => (a.slot === b.slot ? compare(a.id, b.id) : compare(a.slot, b.slot)));
       return Promise.resolve(sorted.slice(0, limit).map((b) => ({ ...b })));
     },
     add(booking) {

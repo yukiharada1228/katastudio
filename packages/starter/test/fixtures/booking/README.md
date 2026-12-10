@@ -17,6 +17,15 @@ persistence base with a full CRUD on the local D1 (E09-05: create, get, list, up
 | `apps/api/src/composition.ts` | composition | D1 binding → Drizzle → adapter → port. Runs no query |
 | `apps/api/src/router.ts`, `apps/api/src/db-schema.ts` | api-router, db-schema | Aggregation of the routers and the tables |
 | `packages/modules/booking/test/` | (tests) | Domain and use-case tests (Node, `*.unit.test.ts`), the adapter contract with the E10-02 scenario and the E09-05 CRUD scenario, the batch tests and the DDL check (workerd, local D1) |
+| `apps/web/src/routes.tsx`, `app.tsx` | web | Screens of the module (E38-02): route table and the app below the router |
+| `apps/web/src/pages/` | web | List with create form and cancel, booking detail, sign-in placeholder (the 401 target) |
+| `apps/web/src/lib/trpc.ts` | web | tRPC client and options proxy bound to this app's `AppRouter` (type import only) |
+
+The list screen calls the same `booking.list` query as the API tests (`application/list-bookings.ts`,
+`BookingRepository.list(limit)`, ordered by slot and id in both adapters), without input, so it shows the first
+`MAX_LIST_LIMIT` (100) bookings. The screens are tested in `test/web/fixture-app.test.tsx` against this router
+served in-process by the starter's Hono app with the in-memory adapter, and type-checked by
+`tsconfig.web-fixture.json` (see the starter README, "Quality setup").
 
 It is a fixture, not part of the template: the generated app does not ship example business tables or data
 (design doc v0.10 §3, Drizzle / Local D1: "例示CRUDはfixtureに分離し架空業務データを初期投入しない").
@@ -28,8 +37,9 @@ mirrors `schema.ts`, and `booking-repository.test.ts` compares it with the Drizz
 
 ## Shims
 
-The files under `packages/shared/`, `packages/platform/` and `apps/api/src/bindings.ts` here only re-export the
-starter's own files of the same path, so the module imports them exactly as it would inside an app
+The files under `packages/shared/`, `packages/platform/`, `apps/api/src/bindings.ts` and the web base files
+(`apps/web/src/lib/{query-client,trpc-client,cache,query-status,error-message,app-shell}`, `i18n/config.ts`,
+`pages/not-found.tsx`) here only re-export the starter's own files of the same path, so the module imports them exactly as it would inside an app
 (`../../../shared/result`). They are not part of the example.
 
 ## Public entry

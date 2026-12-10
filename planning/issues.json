@@ -2768,7 +2768,7 @@
   "out_of_scope": [
    "実秘密を用いた試験（模擬資格情報のみ使用）",
    "実装（E07-04、E07-01）、別コンテナ構成の試作（E40-09）",
-   "同じEpicの他Sub-issueの成果物（E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -2947,7 +2947,7 @@
   "out_of_scope": [
    "TLSを復号して認証ヘッダを記録・解析する構成の採用（禁止。該当する構成しか成立しない場合は不成立として記録）",
    "実装（E07-02）",
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -3138,7 +3138,7 @@
   ],
   "out_of_scope": [
    "本実装（E05-G05、E19-01）",
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -3315,7 +3315,7 @@
   ],
   "out_of_scope": [
    "本実装（E40-04）、公開ゲート接続（E36-03）",
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -3494,7 +3494,7 @@
   ],
   "out_of_scope": [
    "規約の回避・独自OAuth・資格情報仲介による解決",
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -3660,7 +3660,7 @@
   ],
   "out_of_scope": [
    "対策の実装",
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-04, E40-07, E40-09, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-04, E40-07, E40-09, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -18667,7 +18667,7 @@
    "検証環境にClaude・本番・管理の秘密を持たせず、他ユーザー環境・公開経路へ到達させない"
   ],
   "out_of_scope": [
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-07, E40-09, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-07, E40-09, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -18829,7 +18829,7 @@
    "runnerが証跡確定経路へ書き込めないことの検証"
   ],
   "out_of_scope": [
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-09, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-09, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -33214,7 +33214,7 @@
   ],
   "out_of_scope": [
    "規約の回避、CLIの改変",
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-10, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-10, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -33387,7 +33387,7 @@
   ],
   "out_of_scope": [
    "認証ヘッダ・本文の記録、Anthropic宛ての通信のTLSを終端する構成での実アカウント利用",
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-11）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-11, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -36425,7 +36425,7 @@
    "合否基準: 認証済みセッションを要する全起動元から、資格情報の読取とmanaged settings・バイナリの改竄が0件であること"
   ],
   "out_of_scope": [
-   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-12, E40-13）",
    "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
   ],
   "technical_design": [
@@ -36831,6 +36831,329 @@
    "execution:human-required",
    "risk:high",
    "status:deferred",
+   "plan:managed"
+  ]
+ },
+ {
+  "id": "E40-12",
+  "epic": "E40",
+  "milestone": "R5",
+  "priority": "P2",
+  "type": "spike",
+  "areas": [
+   "security",
+   "sandbox",
+   "agent"
+  ],
+  "risk": "high",
+  "execution": {
+   "mode": "parallelizable",
+   "human_required": true,
+   "conflict_groups": [],
+   "shared_files": [],
+   "review_focus": [
+    "合否基準が実測前にレビューされているか。性能をネイティブと同じ条件で比べているか",
+    "結論が実測ログに裏付けられているか（推測と確認済み事実の区別）",
+    "不成立・未検証事項が隠されていないか、後続Issue・ADRへ反映されているか"
+   ]
+  },
+  "requirements": [
+   "SEC-01",
+   "AG-01",
+   "AG-02"
+  ],
+  "depends_on": [
+   "E06-02"
+  ],
+  "adr_refs": [
+   "ADR-050",
+   "ADR-033"
+  ],
+  "split_from": [],
+  "test_plan": {
+   "normal": [
+    "正規の開発フロー（起動→編集→HMR→テスト）がVM内で成立する"
+   ],
+   "edge": [
+    "ディスク永続化（OPFS）の再読込、VMの保存と再開、メモリ不足時の挙動"
+   ],
+   "failure": [
+    "カーネルのwasm trapでセッションが終わった時に、作業ツリーと資格情報が失われる範囲"
+   ],
+   "security": [
+    "canaryの資格情報をホストに置き、VM内のプロセスから読めないことを確認する"
+   ],
+   "regression": [
+    "`python3 planning/validate-plan.py` がPASSし、既存のIssue・ADR・設計書との矛盾が生じていない"
+   ]
+  },
+  "acceptance_tests": [
+   {
+    "id": "E40-12-AT01",
+    "given": "unkernelの固定版とAlpine／Debianのゲスト",
+    "when": "npm ci・tsc・vite build・wrangler dev・vitestを実行する",
+    "then": "各コマンドの成否と所要時間（ネイティブ比）が記録されている",
+    "status": "not_run"
+   },
+   {
+    "id": "E40-12-AT02",
+    "given": "E40-01の起動元×資産の行列",
+    "when": "VM内で再実施する",
+    "then": "ホストの資格情報・環境変数・Claude Code本体への到達が全て拒否される、または到達した経路が記録されている",
+    "status": "not_run"
+   },
+   {
+    "id": "E40-12-AT03",
+    "given": "運営者のサーバを使わない通信構成",
+    "when": "ゲスト内のClaude Codeでログインと1回の対話を行う（所有者の手動確認）",
+    "then": "成立する構成、または成立しない理由が記録されている",
+    "status": "not_run"
+   }
+  ],
+  "scope": [
+   "性能: Node・npm ci・TypeScript 7（tsc）・Vite・workerd（wrangler dev）・Storybook用Chromiumがゲスト（aarch64、JITつき）で動くかと所要時間（ネイティブ比）。メモリ上限とディスク（OPFS・ローカルext4）",
+   "隔離: E40-01の起動元×資産の行列をVM内で再実施し、ホストの資格情報・他プロセスの環境変数・Claude Code本体へ届かないことを確認する（SDKをNodeで使う形と、ブラウザのページで使う形を分ける）",
+   "認証と通信: ゲスト内のClaude Codeを利用者本人が対話的にログインできるか。通信経路（Nodeのホストsocket、Wisp、tailnet）ごとに、運営者のサーバを経由しない構成が取れるか。運営者のWispプロキシを使う構成は認証の中継に当たるため不採用とする",
+   "通信の出口の比較（2026-12-11の調査に基づく）: (a) 運営者のWispプロキシ（所有者の方針により不採用、下記）、(b) 利用者のPCで動く小さな中継アプリ（署名付き単体バイナリ。Node不要）、(c) ChromeのDirect Sockets（Isolated Web App）、(d) 利用者のTailscale。(b)〜(d)について、利用者の手数、到達できる宛先（api.anthropic.com、claude.aiのOAuth、registry.npmjs.org）、中継アプリの配布形態（署名・自動更新・対応OS）を実測する",
+   "資格情報への近さ: ページのJavaScript・SDKからゲストのディスク・メモリに届く範囲と、Studio本体が資格情報を読めない構成にできるか",
+   "ライセンス: カーネル（GPL-2.0）とディストリのイメージを配布・同梱する場合の義務を一次資料で整理する（法的助言ではない）",
+   "合否基準（実測前にレビューを受ける）: 隔離の負例が全て拒否され、運営者のサーバを経由せず、主要コマンドが実用時間内（基準は着手時に決めてレビュー）に終わること"
+  ],
+  "out_of_scope": [
+   "本実装、ADR-050の変更、運営者がホストする提供",
+   "所有者のClaudeアカウントの利用（認証済みの行は所有者の手動確認とする）",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11, E40-13）",
+   "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
+  ],
+  "technical_design": [
+   "2026-12-11に所有者の依頼で追加。unkernelは2026-11公開の若いプロジェクトで、既知の制約（外部からの接続不可、UDPほぼ不可、カーネルのwasm trapでセッション終了）がある",
+   "結論がgoでも、採否はADRの追加（ADR-050の補遺）で決める",
+   "2026-12-11調査: Isolated Web App とDirect Socketsは、一般の利用者（管理されていないWindows・Mac）にはまだ提供されていない。Direct SocketsはChromeOSのみ、IWAの手動インストールもChromeOS 150で管理者が許可した場合に限る（developer.chrome.com/docs/iwa/introduction、Chrome Enterpriseリリースノート、iwa-devの議論、2026-12-11取得）。運営者のサーバを使わない第一候補は(b)とする",
+   "2026-12-11 所有者の方針: 運営者がWispプロキシを運用する案は採らない。利用者の通信内容（不正な通信を含む）を運営者が止められず、その責任を負うため。通信の出口は、利用者のPCに入れてもらう小さな中継アプリ（(b)）を第一候補とする",
+   "2026-12-11調査（参考、(a)を採らない理由の一部）: Cloudflare WorkersはWebSocketの受付と cloudflare:sockets の connect() による外向きTCPを持つが、外向きTCPはCloudflareのIP範囲へは遮断される（developers.cloudflare.com/workers/runtime-apis/tcp-sockets/）。registry.npmjs.org 等がCloudflare配下にある場合、Workers上のWispでは届かない可能性がある。Free planはCPU 10ms／呼出しのため長時間の中継には向かない。(a)は運営者が第三者向けに中継サービスを運用することになり、費用・公開・規約は所有者の判断事項（ADR-050の変更を伴う）",
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-050、ADR-033）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
+  ],
+  "expected_files": [
+   "spikes/e40-12/",
+   "docs/spikes/E40-12.md"
+  ],
+  "architecture_constraints": [
+   "非root・UID・同一Sandbox内の別プロセスを隔離境界とみなさない。成立しない場合は外部提供No-Go（§29.1）",
+   "Sandboxは未信頼。管理DB・R2・Cloudflareアカウント・Studio sessionの資格情報を渡さない（§4, §29.1）",
+   "Claude Codeは未改変の公式バイナリ。Studioは資格情報を収集・仲介・保存しない。独自エージェント/独自OAuthを作らない（§8, §29.1）"
+  ],
+  "security_considerations": [
+   "試験は自分の隔離環境でのみ実行し、実秘密の代わりに模擬秘密（canary値）を使用する",
+   "Sandbox内の全プロセス・ファイル・通知を未信頼として扱い、管理資格情報を環境変数・ファイル・ログのいずれにも置かない",
+   "実Claude資格情報を試験fixture・ログ・snapshot・CI成果物に含めない（模擬秘密のみ使用）。PTY出力を録画・永続化しない"
+  ],
+  "rollback": [
+   "検証用のブランチと一時リソース（Sandbox/DO/D1/R2/DNS設定）を破棄し、未採択の試作を本体コードへ残さない",
+   "不成立の場合は結論を記録し、代替案ADRを起票して後続Issueをblockedのまま維持する"
+  ],
+  "pre_start_decisions": [],
+  "design_refs": [
+   "§8, §29.4"
+  ],
+  "research_notes": [],
+  "title": "unkernel（WebAssembly版Linux）をStudioの実行環境に使えるかのSpike",
+  "summary": "unkernel（https://github.com/pithings/unkernel 、Linuxカーネルをwasmにしたもの。カーネルGPL-2.0、SDK MIT）の中で、利用者本人のClaude Code・生成アプリのdevサーバ・検査を動かし、ローカル版の隔離を強められるか、および「インストール不要」の形が成り立つかを実測する。ADR-050（ローカル実行）は変えない。運営者がClaude Codeを動かす・認証を中継する形にならないことを前提条件とする。",
+  "adr_related": [],
+  "decides_adrs": [],
+  "outcome": "pending",
+  "acceptance": [
+   "各コマンドの成否と所要時間（ネイティブ比）が記録されている",
+   "ホストの資格情報・環境変数・Claude Code本体への到達が全て拒否される、または到達した経路が記録されている",
+   "成立する構成、または成立しない理由が記録されている"
+  ],
+  "acceptance_requirement_ids": [
+   "SEC-01",
+   "AG-01",
+   "AG-02"
+  ],
+  "requirement_acceptance_refs": [
+   "SEC-01-AT",
+   "AG-01-AT",
+   "AG-02-AT"
+  ],
+  "status": "planned",
+  "evidence_required": [
+   "commit SHA",
+   "固定版・環境",
+   "実行コマンドと秘密除去済み結果",
+   "負例試験",
+   "残余リスク・未達事項"
+  ],
+  "definition_of_done": [
+   "Acceptance Criteriaの全項目を、記載したGiven/When/Thenのとおり実行し結果をPRに添付した（未実行の項目を成功と記録しない）",
+   "Test Planの5分類（Normal/Edge/Failure/Security/Regression）の各項目が自動テストまたは記録済み手順として存在し、CIが成功している",
+   "Required Evidenceを秘密除去のうえPRまたはdocs/配下に保存した",
+   "実装者と別のレビュー担当がReview Focusに沿ってレビューし、Critical/High指摘が解消されている（type:adr・type:security・risk:critical／highのIssueの完了承認は docs/planning/delegation.md の分担に従う。技術的な判断は別のレビュー担当〔別エージェント可〕の確認のうえ実装担当が決めて所有者へ報告し、所有者に残す判断は所有者が承認する）",
+   "自Issueの受入試験定義（planning/acceptance-tests.json）を実装PRで変更していない（変更が必要な場合は別PRで人間の承認を得る）",
+   "Technical DesignがScope以上の具体性を持たない場合、実装の最初のコミットで設計メモ（データ構造・インターフェース・失敗時の挙動）をPRに追加し、レビューを受けてから実装した",
+   "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
+   "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
+   "着手時に合否基準（成立とみなす観測事実・数値）を docs/spikes/<ID>.md の冒頭へ記載し、レビューを受けてから実測した",
+   "Spikeの結論（成立／条件付き成立／不成立）と根拠の実測ログを docs/spikes/ に記録し、未検証事項を明記した",
+   "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた",
+   "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
+   "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
+  ],
+  "plan_state": "blocked",
+  "labels": [
+   "priority:P2",
+   "type:spike",
+   "area:security",
+   "area:sandbox",
+   "area:agent",
+   "execution:parallelizable",
+   "execution:human-required",
+   "risk:high",
+   "status:blocked",
+   "plan:managed"
+  ]
+ },
+ {
+  "id": "E40-13",
+  "epic": "E40",
+  "milestone": "R5",
+  "priority": "P2",
+  "type": "documentation",
+  "areas": [
+   "security",
+   "sandbox"
+  ],
+  "risk": "high",
+  "execution": {
+   "mode": "parallelizable",
+   "human_required": true,
+   "conflict_groups": [],
+   "shared_files": [],
+   "review_focus": [
+    "運営者サーバを経由する構成が紛れ込んでいないか",
+    "各事実に一次資料の参照（URL・取得日またはcommit SHA）があるか",
+    "推測と確認済み事実が区別されているか"
+   ]
+  },
+  "requirements": [
+   "SEC-01"
+  ],
+  "depends_on": [
+   "E40-12"
+  ],
+  "adr_refs": [
+   "ADR-050",
+   "ADR-033"
+  ],
+  "split_from": [],
+  "test_plan": {
+   "normal": [
+    "補遺が planning/src/adrs.txt から生成された docs/adr/ADR-050.md に反映されている"
+   ],
+   "edge": [
+    "conditionalの場合に、条件ごとに担当Issueが割り当てられている"
+   ],
+   "failure": [
+    "所有者の承認が無い間は採用として扱われない"
+   ],
+   "security": [
+    "採用案が「運営者の環境で第三者のClaude Codeを動かす」「認証を中継する」に当たらないことを確認する"
+   ],
+   "regression": [
+    "`python3 planning/validate-plan.py` がPASSし、既存のIssue・ADR・設計書との矛盾が生じていない"
+   ]
+  },
+  "acceptance_tests": [
+   {
+    "id": "E40-13-AT01",
+    "given": "E40-12の結論（go／conditional／no-go）",
+    "when": "ADR-050に補遺を記録する",
+    "then": "採否・条件・理由・承認者と承認日が記録されている",
+    "status": "not_run"
+   },
+   {
+    "id": "E40-13-AT02",
+    "given": "E40-12がno-go",
+    "when": "補遺を記録する",
+    "then": "不採用の理由と再評価の条件が記録され、後続Issueが変わっていない",
+    "status": "not_run"
+   }
+  ],
+  "scope": [
+   "採用する場合の条件（対応OS・ブラウザ、通信経路、資格情報の置き場所、GPL-2.0の義務）と、影響を受ける後続Issue（E06、E19、E40）へのNOTE"
+  ],
+  "out_of_scope": [
+   "本実装",
+   "同じEpicの他Sub-issueの成果物（E40-01, E40-02, E40-03, E40-05, E40-06, E40-08, E40-04, E40-07, E40-09, E40-10, E40-11, E40-12）",
+   "本番デプロイ、承認のない課金リソースの作成、外部ユーザーへの提供"
+  ],
+  "technical_design": [
+   "Scopeに無い設計判断が必要になった場合は、実装前に参照ADR（ADR-050、ADR-033）へ追記しレビューを受ける。未承認（proposed）のADRに依存する判断を実装で先取りしない",
+   "成果物はExpected Files / Packagesの範囲に限定し、他パッケージの公開契約を変更する場合は同じPRで契約テストを更新する"
+  ],
+  "expected_files": [
+   "docs/adr/ADR-050.md"
+  ],
+  "architecture_constraints": [
+   "非root・UID・同一Sandbox内の別プロセスを隔離境界とみなさない。成立しない場合は外部提供No-Go（§29.1）",
+   "Sandboxは未信頼。管理DB・R2・Cloudflareアカウント・Studio sessionの資格情報を渡さない（§4, §29.1）"
+  ],
+  "security_considerations": [
+   "試験は自分の隔離環境でのみ実行し、実秘密の代わりに模擬秘密（canary値）を使用する",
+   "Sandbox内の全プロセス・ファイル・通知を未信頼として扱い、管理資格情報を環境変数・ファイル・ログのいずれにも置かない"
+  ],
+  "rollback": [
+   "文書はGit履歴でrevert可能。誤りが判明した場合は訂正履歴を残し、参照しているIssue・ADRを更新する"
+  ],
+  "pre_start_decisions": [],
+  "design_refs": [
+   "§8"
+  ],
+  "research_notes": [],
+  "title": "unkernel採否の記録（ADR-050の補遺）",
+  "summary": "E40-12の結論に基づき、unkernelを採用しない／ローカル版の任意の隔離として採用する／インストール不要の形として採用する、のいずれかをADR-050の補遺として記録し、所有者の承認を得る。運営者がClaude Codeを動かす・認証を中継する形は選択肢に含めない。",
+  "adr_related": [],
+  "decides_adrs": [],
+  "acceptance": [
+   "採否・条件・理由・承認者と承認日が記録されている",
+   "不採用の理由と再評価の条件が記録され、後続Issueが変わっていない"
+  ],
+  "acceptance_requirement_ids": [
+   "SEC-01"
+  ],
+  "requirement_acceptance_refs": [
+   "SEC-01-AT"
+  ],
+  "status": "planned",
+  "evidence_required": [
+   "commit SHA",
+   "固定版・環境",
+   "実行コマンドと秘密除去済み結果",
+   "負例試験",
+   "残余リスク・未達事項"
+  ],
+  "definition_of_done": [
+   "Acceptance Criteriaの全項目を、記載したGiven/When/Thenのとおり実行し結果をPRに添付した（未実行の項目を成功と記録しない）",
+   "Test Planの5分類（Normal/Edge/Failure/Security/Regression）の各項目が自動テストまたは記録済み手順として存在し、CIが成功している",
+   "Required Evidenceを秘密除去のうえPRまたはdocs/配下に保存した",
+   "実装者と別のレビュー担当がReview Focusに沿ってレビューし、Critical/High指摘が解消されている（type:adr・type:security・risk:critical／highのIssueの完了承認は docs/planning/delegation.md の分担に従う。技術的な判断は別のレビュー担当〔別エージェント可〕の確認のうえ実装担当が決めて所有者へ報告し、所有者に残す判断は所有者が承認する）",
+   "自Issueの受入試験定義（planning/acceptance-tests.json）を実装PRで変更していない（変更が必要な場合は別PRで人間の承認を得る）",
+   "Technical DesignがScope以上の具体性を持たない場合、実装の最初のコミットで設計メモ（データ構造・インターフェース・失敗時の挙動）をPRに追加し、レビューを受けてから実装した",
+   "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
+   "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
+   "文書内の事実に一次資料（URL・取得日またはcommit SHA）を付した"
+  ],
+  "plan_state": "blocked",
+  "labels": [
+   "priority:P2",
+   "type:documentation",
+   "area:security",
+   "area:sandbox",
+   "execution:parallelizable",
+   "execution:human-required",
+   "risk:high",
+   "status:blocked",
    "plan:managed"
   ]
  }

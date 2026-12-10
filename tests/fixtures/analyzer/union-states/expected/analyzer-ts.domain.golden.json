@@ -1,0 +1,98 @@
+{
+  "contexts": [],
+  "diagnostics": [
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/order.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 1,
+        "startColumn": 13,
+        "startLine": 1
+      },
+      "severity": "info",
+      "symbol": "PendingOrder"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/order.ts",
+      "range": {
+        "endColumn": 22,
+        "endLine": 2,
+        "startColumn": 13,
+        "startLine": 2
+      },
+      "severity": "info",
+      "symbol": "PaidOrder"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/order.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 3,
+        "startColumn": 13,
+        "startLine": 3
+      },
+      "severity": "info",
+      "symbol": "ShippedOrder"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/order.ts",
+      "range": {
+        "endColumn": 18,
+        "endLine": 4,
+        "startColumn": 13,
+        "startLine": 4
+      },
+      "severity": "info",
+      "symbol": "Order"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/order.ts",
+      "range": {
+        "endColumn": 20,
+        "endLine": 6,
+        "startColumn": 17,
+        "startLine": 6
+      },
+      "severity": "info",
+      "symbol": "pay"
+    },
+    {
+      "code": "domain/unclassified/outside-layout",
+      "message": "a domain directory outside packages/modules/<context>/domain/ (ADR-041): not analyzed as a business element",
+      "path": "src/domain/order.ts",
+      "range": {
+        "endColumn": 21,
+        "endLine": 10,
+        "startColumn": 17,
+        "startLine": 10
+      },
+      "severity": "info",
+      "symbol": "ship"
+    }
+  ],
+  "elements": [],
+  "kit": {
+    "found": false,
+    "path": "packages/shared/domain-kit.ts"
+  },
+  "notEvaluated": [
+    "guard-conditions",
+    "invariants"
+  ],
+  "operations": [],
+  "revision": "sha256:927259ad8c3766261d14f4ab610f52387c31a5ea1205868dd1e30bb54b804b38",
+  "revisionPartial": false,
+  "status": "complete",
+  "transitions": [],
+  "tsconfig": "tsconfig.json"
+}

@@ -1,0 +1,61 @@
+{
+  "contexts": [
+    {
+      "files": [
+        "packages/modules/notes/domain/note.ts"
+      ],
+      "name": "notes"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "domain/unclassified/no-marker",
+      "message": "no marker of the domain kit: not shown as a business element",
+      "path": "packages/modules/notes/domain/note.ts",
+      "range": {
+        "endColumn": 17,
+        "endLine": 5,
+        "startColumn": 13,
+        "startLine": 5
+      },
+      "severity": "info",
+      "symbol": "Note"
+    },
+    {
+      "code": "domain/unclassified/function-declaration",
+      "message": "a `function` declaration cannot carry a marker: not shown as a business element. If it is a business operation, declare it as `const createNote: Operation<I, O, E> = …`",
+      "path": "packages/modules/notes/domain/note.ts",
+      "range": {
+        "endColumn": 27,
+        "endLine": 7,
+        "startColumn": 17,
+        "startLine": 7
+      },
+      "severity": "info",
+      "symbol": "createNote"
+    },
+    {
+      "code": "domain/kit/missing",
+      "message": "the domain kit is not in the Program: no declaration can carry a marker",
+      "path": "packages/shared/domain-kit.ts",
+      "range": null,
+      "severity": "warning",
+      "symbol": null
+    }
+  ],
+  "elements": [],
+  "kit": {
+    "found": false,
+    "path": "packages/shared/domain-kit.ts"
+  },
+  "notEvaluated": [
+    "guard-conditions",
+    "invariants"
+  ],
+  "operations": [],
+  "revision": "sha256:ceafbc2a736eedfd9784f8b69c329b15b52e9d12f7e8fe35320c627e05b41d99",
+  "revisionPartial": false,
+  "status": "partial",
+  "transitions": [],
+  "tsconfig": "tsconfig.json"
+}

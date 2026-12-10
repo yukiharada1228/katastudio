@@ -1,0 +1,15 @@
+{
+  "id": "markers",
+  "title": "ADR-007 markers recognized by declaration identity, unclassified exports and misplaced markers",
+  "issue": "E15-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "booking: the 13 marked elements of E10-04 (entities Booking, Customer via an aliased import; states Pending/Confirmed/Cancelled; values BookingId, Money, NotificationChannel; errors BookingError, SlotUnavailable; operations createBooking (satisfies), confirmBooking, cancelBooking)",
+    "billing: Money (same name as booking's, a different element), OpenInvoice, PaidInvoice, Invoice, payInvoice, issueInvoice (export { issue as issueInvoice })",
+    "transition candidates: createBooking ∅->Pending, confirmBooking Pending->Confirmed, cancelBooking Pending->Cancelled and Confirmed->Cancelled, payInvoice Open->Paid",
+    "unclassified (info): BookingRow (forged local Entity), CreateBookingInput, MAX_PARTY_SIZE, rescheduleBooking (no-marker); parseBookingId, formatYen, isWeekend, expireBooking (function-declaration); ExpireOperation, ArchivedBooking, reopenBooking (marker-misused); BookingView (outside-domain); lib/domain/pricing.ts quote (outside-layout, E15-01-AT02)",
+    "issueInvoice has a type-literal input: domain/transition/unresolved-input, no creation edge is guessed"
+  ]
+}

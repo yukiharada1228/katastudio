@@ -91,7 +91,16 @@
     { "from": "app-api", "packages": ["hono", "@hono/trpc-server", "@trpc/server"] },
     {
       "from": "web",
-      "packages": ["react", "react-dom", "react-router", "@tanstack/react-query", "@trpc/client", "@trpc/tanstack-react-query"]
+      "packages": [
+        "react",
+        "react-dom",
+        "react-router",
+        "@tanstack/react-query",
+        "@trpc/client",
+        "@trpc/tanstack-react-query",
+        "i18next",
+        "react-i18next"
+      ]
     }
   ],
   "modules": { "allowedPairs": [] },

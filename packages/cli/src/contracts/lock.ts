@@ -112,6 +112,8 @@ export const ModuleLockSchema = z
     modules: z.array(LockedModuleSchema),
   })
   .superRefine((lock, ctx) => {
+    // Messages name no value from the lock (a module or provider name could be anything the file holds); the path
+    // says which entry is wrong (ADR-025).
     const issue = (path: (string | number)[], message: string) => ctx.addIssue({ code: 'custom', path, message });
     duplicates(lock.modules.map((m) => m.name), (i) => issue(['modules', i, 'name'], 'module listed twice'));
     duplicates(lock.modules.map((m) => m.installSeq), (i) => issue(['modules', i, 'installSeq'], 'duplicate installSeq'));
@@ -120,8 +122,8 @@ export const ModuleLockSchema = z
       for (const [j, r] of m.resolvedRequires.entries()) {
         if (r.providedBy === 'core') continue;
         const seq = bySeq.get(r.providedBy);
-        if (seq === undefined) issue(['modules', i, 'resolvedRequires', j, 'providedBy'], `provider ${r.providedBy} is not in the lock`);
-        else if (seq >= m.installSeq) issue(['modules', i, 'resolvedRequires', j, 'providedBy'], `provider ${r.providedBy} was installed after ${m.name}`);
+        if (seq === undefined) issue(['modules', i, 'resolvedRequires', j, 'providedBy'], 'provider is not in the lock');
+        else if (seq >= m.installSeq) issue(['modules', i, 'resolvedRequires', j, 'providedBy'], 'provider was installed after the module that requires it');
       }
     // The same shared-file edit sequence number twice makes the edit order (needed to replay the base) ambiguous.
     duplicates(

@@ -55,7 +55,8 @@ export default defineConfig({
         },
       },
       {
-        // Web components (E38-03): React in jsdom with Testing Library. Stories run in a real browser through
+        // Web components (E38-03), the web base and the booking fixture's screens (E38-02, the fixture API served
+        // in-process): React in jsdom with Testing Library. Stories run in a real browser through
         // vitest.storybook.config.ts (`npm run test:storybook`).
         plugins: [react({ disableOxcRecommendation: true })],
         test: {

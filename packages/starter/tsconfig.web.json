@@ -1,12 +1,15 @@
 {
-  // Web app code (runs in the browser): DOM types, no Workers or Node types. skipLibCheck stays false, so the
-  // type definitions of React and the other dependencies are checked too (ADR-032 (14)). Stories and tests are
-  // checked by tsconfig.storybook.json and tsconfig.web-test.json.
+  // Web app code (runs in the browser): DOM types, no Workers or Node types. The web code reaches the API only
+  // through `import type { AppRouter }` (E38-02), which the checker follows into apps/api and packages/ (so that code
+  // must pass these options too). skipLibCheck stays false, so the type definitions of React and the other
+  // dependencies are checked too (ADR-032 (14)); ESNext.Disposable is there for those of @trpc/server, which
+  // @trpc/client's types import. Stories and tests are checked by tsconfig.storybook.json and
+  // tsconfig.web-test.json, the booking fixture's screens by tsconfig.web-fixture.json.
   "compilerOptions": {
     "target": "ES2024",
     "module": "ESNext",
     "moduleResolution": "Bundler",
-    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "lib": ["ES2024", "ESNext.Disposable", "DOM", "DOM.Iterable"],
     "types": ["vite/client"],
     "jsx": "react-jsx",
     "strict": true,
@@ -24,5 +27,13 @@
     "noEmit": true
   },
   "include": ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx", "test/web/**/*.ts", "test/web/**/*.tsx"],
-  "exclude": ["**/*.stories.ts", "**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx", "test/web/setup.ts", "test/web/jest-dom.d.ts"]
+  "exclude": [
+    "**/*.stories.ts",
+    "**/*.stories.tsx",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "test/web/setup.ts",
+    "test/web/jest-dom.d.ts",
+    "test/web/fixture-api.ts"
+  ]
 }
