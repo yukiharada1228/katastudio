@@ -16,6 +16,7 @@
 | 第三者モジュールの受入方針 | E34-05（ADR-026） |
 | ローカル版の信頼境界と残余リスク（ADR-033、ADR-034の改訂） | E40-06 |
 | 脅威モデル上の判断 | `docs/security/threat-model.md` §5 |
+| Astryx・StyleX・Figtreeの名称の使い方、Astryx由来のソースのライセンス表示、同梱・再配布（2026-12-10、所有者の個別委任。規約・ライセンスの解釈のうちこの3点に限る） | E39-01（ADR-032） |
 | 上記以外のADR・Issueの完了承認のうち、技術的な内容のもの（type:adr、type:security、risk:critical／highの完了承認を含む） | 各Issue |
 
 ## 所有者に残す判断

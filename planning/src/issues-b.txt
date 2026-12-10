@@ -602,6 +602,7 @@ TN HMRでコンポーネント変更が反映される
 TE Dialog等のportal部品がiframe内で表示される
 TF peer不一致の版を入れた場合のエラー
 RV 検証した各パッケージの版が記録されているか
+NOTE 2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: Spikeの最小アプリもAstryx・StyleX・Figtreeをnpm registryから取得し、`spikes/e39-06/` に `node_modules`・ビルド出力（dist、storybook-static）・フォントファイルをコミットしない。フォントは `@astryxdesign/theme-neutral/fonts.css` 経由で node_modules から読む。Studio・生成アプリの名前やStoryのタイトルに「Meta」を使わない
 
 ## E39-02 | R1 | P0 | feature | design-system,frontend | medium | excl
 D E39-06, E38-02, E09-04
@@ -627,6 +628,7 @@ TN 両UIパッケージのbuildとStorybook buildが成功する
 TE StudioとPreview iframeで別テーマが同時に表示されCSSが干渉しない
 TF CSSエントリを読み込まない場合に検査が失敗する
 SF packages/starter/apps/web/package.json, package-lock.json
+NOTE 2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: starter-ui・studio-ui・design-tokens に Astryx由来のソース（テンプレート、swizzle出力、Meta の著作権表示行を持つファイル）を入れない。パッケージ名・export名・UIの外枠に「Meta」「Astryx」を使わない（`@astryxdesign/*` の依存宣言と import は除く）。検査に、Meta の著作権表示行を持つファイルが0件であることを加える
 
 ## E39-03 | R2 | P0 | feature | design-system,frontend,registry | medium | par
 T Studio画面と公式モジュールUIのAstryx統合契約
@@ -648,6 +650,7 @@ A IDE・PTYのiframe | Studio由来のスタイル注入を検査する | 注入
 TN 各画面fixtureのStoryが表示される
 TE 狭幅・日本語長文でのレイアウト
 TF モジュールUIがstudio-uiをimportした場合に検査が失敗する
+NOTE 2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: Studioのライセンス表示画面（または about）に、Astryx・StyleX・Figtreeを名前だけで挙げ（ロゴ・様式化した表記は使わない）、「KataStudioはMeta Platforms, Inc.と提携しておらず、推奨・後援も受けていない」と表示する。Studioの外枠（ヘッダ、タイトル、ログイン、ファビコン）に「Meta」「Astryx」の名称・ロゴを使わない
 
 ## E39-04 | R2 | P0 | feature | design-system,skills,agent | medium | par
 T Astryx CLI連携・Astryx Skill・旧UI再導入の検出
@@ -670,6 +673,7 @@ A Astryx CLIの実行後 | CLAUDE.mdと.claude/skillsの差分を確認する | 
 TN Skill検査（E12-03）が成功する
 TE Astryxの間接依存としてのRadix等は禁止対象にしない
 TF CLIの版がlockfileと異なる場合に失敗する
+NOTE 2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: (1) Studio固有のUI Skillの名前はE12-04のStudio接頭辞を使い、`astryx` を名前・接頭辞にしない（説明文での事実の記述は可）。Skill・CLAUDE.md・READMEで「Meta公式」等の提携を示唆する表現を使わない。(2) starter に `npm run notices`（`packages/starter/scripts/` に置く）を実装する: 生成アプリのソースから先頭行に `Copyright (c) Meta Platforms, Inc.` を持つファイル（`astryx template` の出力）を集め、ルートの `THIRD_PARTY_NOTICES.md` に、そのファイル一覧（パス、テンプレートID、`@astryxdesign/cli` の版）と `node_modules/@astryxdesign/cli/LICENSE` の全文（MIT、Copyright (c) 2026 Meta Platforms, Inc.）を書く。Skillはテンプレート取込み後に実行するよう指示する。(3) 検査: Meta の著作権表示行を持つファイルがあるのに `THIRD_PARTY_NOTICES.md` が無い、MIT全文・著作権表示行・当該パスが欠ける場合に失敗させ、負例fixtureを置く。(4) `astryx template` の出力が先頭の著作権表示行を保持するかを固定版で実測し記録する（E39-01では未実行、推測では保持）。(5) Skill と starter の README で、利用者が自分のアプリを公開する際はビルド成果物に入る依存（Astryx・StyleX・Figtree）のライセンス表示が要りうることを案内する
 
 ## E39-07 | R2 | P0 | feature | design-system,frontend | medium | par
 FROM E39-02

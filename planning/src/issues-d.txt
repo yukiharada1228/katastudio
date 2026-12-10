@@ -443,6 +443,7 @@ TN starterのclean installと全検査が成功する
 TE Skills配置後のリポジトリサイズが保存上限に対して記録されている
 TF Skillが1件欠落したstarterで検査が失敗する
 SF packages/starter/package.json, package-lock.json
+NOTE 2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 初期starterの配布物に `node_modules`、Astryx・StyleXのファイル、Figtreeのフォントファイル、それらを含むビルド済みバンドルを入れない（依存は利用者のPCでnpm registryから取得）。初期starterはAstryx由来のソースを持たないため `THIRD_PARTY_NOTICES.md` を持たない。Skill名・コマンド名に `astryx`・`meta` を使わない（npm script `astryx` は固定版CLIの呼出しとして例外）
 
 ## E34-01 | R2 | P0 | test | cli,skills,agent | medium | par
 D E34-00, E39-04, E37-02
@@ -460,6 +461,7 @@ A CLAUDE.mdと固有Skillのコマンド記載 | 抽出して実行する | 全�
 TN 全上流Skillが保持されている
 TE CLIを更新した場合に版不整合として検出される
 TF 記載コマンドが存在しない場合に不合格とする
+NOTE 2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 受入で、初期starterにMeta の著作権表示行を持つファイルが0件で `THIRD_PARTY_NOTICES.md` が無いこと、`astryx template` で1件取り込んだ後に `npm run notices` で `THIRD_PARTY_NOTICES.md` が作られE39-04の検査が通ること、取り込んだまま notices を実行しない場合に検査が失敗することを確かめる
 
 ## E34-02 | R2 | P0 | feature | cli,analyzer,frontend | medium | par
 T CLI操作・手編集と解析・品質表示のrevision整合
