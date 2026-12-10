@@ -2,7 +2,7 @@
 import { writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { extract, type Approach, type Extraction } from './extract.ts';
-import { ELEMENTS, NON_ELEMENTS, TRANSITIONS } from './truth.ts';
+import { ELEMENTS, NON_ELEMENTS, TRANSITION_EDGES, TRANSITIONS } from './truth.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 export const RUNS: readonly { approach: Approach; fixture: string }[] = [
@@ -81,6 +81,23 @@ export function measureAll(): Score[] {
   return RUNS.map((r) => score(r.approach, r.fixture));
 }
 
+/** edge cases of transition derivation (fixtures/c-marker-transitions, approach c-marker) against TRANSITION_EDGES */
+export function measureTransitionEdges() {
+  const x = extract('c-marker', join(ROOT, 'fixtures', 'c-marker-transitions'));
+  const transitions = x.transitions.map((t) => `${t.operation}|${t.from}|${t.to}`).sort();
+  const diagnostics = x.diagnostics.filter((d) => d.code.startsWith('domain/transition/')).map((d) => `${d.code}|${d.name}`).sort();
+  return {
+    typeErrors: x.typeErrors,
+    transitions,
+    diagnostics,
+    transitionsMissing: TRANSITION_EDGES.transitions.filter((t) => !transitions.includes(t)),
+    transitionsExtra: transitions.filter((t) => !TRANSITION_EDGES.transitions.includes(t)),
+    diagnosticsMissing: TRANSITION_EDGES.diagnostics.filter((d) => !diagnostics.includes(d)),
+    diagnosticsExtra: diagnostics.filter((d) => !TRANSITION_EDGES.diagnostics.includes(d)),
+    io: x.io,
+  };
+}
+
 if (process.argv[1] === import.meta.filename) {
   const scores = measureAll();
   const summary = scores.map((s) => ({
@@ -97,6 +114,8 @@ if (process.argv[1] === import.meta.filename) {
   }));
   console.table(summary);
   for (const s of scores) console.log(s.approach, { wrongKind: s.wrongKind, falsePositive: s.falsePositive, missedDiagnosed: s.missedDiagnosed, missedSilent: s.missedSilent, transitionsMissing: s.transitionsMissing, koyukiSteps: s.koyukiSteps });
+  const edges = measureTransitionEdges();
+  console.log('c-marker-transitions', edges);
   if (process.argv.includes('--write')) {
     const out = {
       generatedBy: 'node src/measure.ts --write',
@@ -104,6 +123,7 @@ if (process.argv[1] === import.meta.filename) {
       truth: { elements: ELEMENTS, nonElements: NON_ELEMENTS, transitions: TRANSITIONS },
       summary,
       scores,
+      transitionEdges: edges,
     };
     writeFileSync(join(ROOT, 'results', 'measure.json'), `${JSON.stringify(out, null, 2)}\n`);
   }

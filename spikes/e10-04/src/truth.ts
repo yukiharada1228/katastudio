@@ -28,3 +28,28 @@ export const TRANSITIONS: readonly string[] = [
   'cancelBooking|PendingBooking|CancelledBooking',
   'cancelBooking|ConfirmedBooking|CancelledBooking',
 ];
+
+/**
+ * fixtures/c-marker-transitions (approach c-marker): edge cases of transition derivation, written before the run.
+ * Every declared input/output member either yields its edge or is reported as a `domain/transition/*` diagnostic.
+ */
+export const TRANSITION_EDGES: { readonly transitions: readonly string[]; readonly diagnostics: readonly string[] } = {
+  transitions: [
+    'decideBooking|PendingBooking|CancelledBooking',
+    'decideBooking|PendingBooking|ConfirmedBooking',
+    'parenBooking|PendingBooking|ConfirmedBooking',
+    'settleBooking|PendingBooking|CancelledBooking',
+    'settleBooking|PendingBooking|ConfirmedBooking',
+    'tryBooking|PendingBooking|ConfirmedBooking',
+    'voidBooking|ConfirmedBooking|CancelledBooking',
+    'withdrawBooking|ConfirmedBooking|CancelledBooking',
+    'withdrawBooking|PendingBooking|CancelledBooking',
+  ],
+  diagnostics: [
+    'domain/transition/entity-input|closeBooking: Booking',
+    'domain/transition/entity-output|touchBooking: Booking',
+    'domain/transition/unresolved-input|importBooking: { readonly raw: string }',
+    'domain/transition/unresolved-output|peekBooking: Maybe<ConfirmedBooking>',
+    "domain/transition/unresolved-output|tryBooking: { readonly status: 'retry' }",
+  ],
+};

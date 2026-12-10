@@ -34,7 +34,7 @@ export interface Extraction {
   readonly diagnostics: readonly Diagnostic[];
   readonly transitions: readonly Transition[];
   /** declared input → output type names of each operation, whether or not they are states */
-  readonly io: readonly { readonly operation: string; readonly input: readonly string[]; readonly output: string }[];
+  readonly io: readonly { readonly operation: string; readonly input: readonly string[]; readonly output: readonly string[] }[];
   readonly typeErrors: number;
 }
 
@@ -214,15 +214,47 @@ export function extract(approach: Approach, fixtureDir: string): Extraction {
   // ---- transition candidates from declared signatures only ------------------------------------------------
   const states = new Set(elements.filter((x) => x.kind === 'state').map((x) => x.name));
   const transitions: Transition[] = [];
-  const io: { operation: string; input: string[]; output: string }[] = [];
-  const namesOf = (n: ts.TypeNode | undefined): string[] => {
-    if (!n) return [];
-    if (ts.isUnionTypeNode(n)) return n.types.flatMap(namesOf);
-    if (ts.isTypeReferenceNode(n)) {
-      const t = declOfName(n.typeName);
-      return t ? [t.name] : [];
+  const io: { operation: string; input: string[]; output: string[] }[] = [];
+  const elementKind = new Map(elements.map((x) => [x.name, x.kind]));
+  /**
+   * Members of a declared input / output type, read from the type nodes only (no inference):
+   * - a union yields each member (for inputs and outputs alike); parentheses are unwrapped;
+   * - a reference to a domain element stops there (an entity is NOT expanded into its states: which state is
+   *   meant is unknown, so the caller reports it as partial instead of inventing edges);
+   * - a reference to a non-element, non-generic local type alias is followed to its definition (cycle-guarded);
+   * - a reference with type arguments (`Readonly<S>`, `Maybe<S>`, …) is `unknown`: it may hide a state, so it is reported;
+   * - any other reference (interface, class, non-generic library type) is a named non-element;
+   * - a primitive keyword or literal type is a named non-element;
+   * - anything else (type literal, conditional, indexed access, `any`, `unknown`, unresolved symbol, …) is `unknown` and is reported.
+   */
+  interface Members {
+    readonly names: string[];
+    readonly unknown: string[];
+  }
+  const membersOf = (n: ts.TypeNode | undefined, seen: ReadonlySet<ts.Declaration> = new Set()): Members => {
+    if (!n) return { names: [], unknown: [] };
+    if (ts.isParenthesizedTypeNode(n)) return membersOf(n.type, seen);
+    if (ts.isUnionTypeNode(n)) {
+      const parts = n.types.map((t) => membersOf(t, seen));
+      return { names: parts.flatMap((p) => p.names), unknown: parts.flatMap((p) => p.unknown) };
     }
-    return [];
+    if (ts.isTypeReferenceNode(n)) {
+      const s = checker.getSymbolAtLocation(n.typeName);
+      const t = s && followAlias(s);
+      const d = t?.declarations?.[0];
+      if (!t || !d) return { names: [], unknown: [n.getText()] };
+      if (n.typeArguments) return { names: [], unknown: [n.getText()] };
+      if (elementKind.has(t.getName())) return { names: [t.getName()], unknown: [] };
+      if (ts.isTypeAliasDeclaration(d) && !d.typeParameters && !d.getSourceFile().isDeclarationFile) {
+        if (seen.has(d)) return { names: [], unknown: [n.getText()] };
+        return membersOf(d.type, new Set([...seen, d]));
+      }
+      return { names: [t.getName()], unknown: [] };
+    }
+    // primitives and literal types are known non-elements; `any` / `unknown` say nothing and are reported
+    const opaque = n.kind === ts.SyntaxKind.AnyKeyword || n.kind === ts.SyntaxKind.UnknownKeyword;
+    if (!opaque && (ts.isLiteralTypeNode(n) || (n.kind >= ts.SyntaxKind.FirstKeyword && n.kind <= ts.SyntaxKind.LastKeyword))) return { names: [n.getText()], unknown: [] };
+    return { names: [], unknown: [n.getText()] };
   };
   const resultOk = (n: ts.TypeNode | undefined) => (n && ts.isTypeReferenceNode(n) && n.typeArguments?.length === 2 ? n.typeArguments[0] : undefined);
   const fnOf = (x: ts.Node | undefined): ts.SignatureDeclaration | undefined => {
@@ -266,13 +298,20 @@ export function extract(approach: Approach, fixtureDir: string): Extraction {
       diagnostics.push({ code: 'domain/transition/undeclared-signature', name: op.name, file: op.file, line: op.line });
       continue;
     }
-    const ins = namesOf(input);
-    const [out] = namesOf(output);
-    if (!out) continue;
-    io.push({ operation: op.name, input: ins, output: out });
-    if (!states.has(out)) continue;
-    const fromStates = ins.filter((n) => states.has(n));
-    for (const from of fromStates.length ? fromStates : ['∅']) transitions.push({ operation: op.name, from, to: out, derivation: 'declared-signature' });
+    const ins = membersOf(input);
+    const outs = membersOf(output);
+    io.push({ operation: op.name, input: ins.names, output: outs.names });
+    const note = (code: string, detail: string) => diagnostics.push({ code, name: `${op.name}: ${detail}`, file: op.file, line: op.line });
+    for (const u of ins.unknown) note('domain/transition/unresolved-input', u);
+    for (const u of outs.unknown) note('domain/transition/unresolved-output', u);
+    for (const n of ins.names.filter((x) => elementKind.get(x) === 'entity')) note('domain/transition/entity-input', n);
+    for (const n of outs.names.filter((x) => elementKind.get(x) === 'entity')) note('domain/transition/entity-output', n);
+    const toStates = outs.names.filter((n) => states.has(n));
+    const fromStates = ins.names.filter((n) => states.has(n));
+    // creation (∅) only when the whole input is known and contains neither a state nor an entity
+    const creation = fromStates.length === 0 && ins.unknown.length === 0 && !ins.names.some((x) => elementKind.get(x) === 'entity');
+    const froms = fromStates.length ? fromStates : creation ? ['∅'] : [];
+    for (const to of toStates) for (const from of froms) transitions.push({ operation: op.name, from, to, derivation: 'declared-signature' });
   }
 
   const byKey = <T extends { name?: string; operation?: string; file?: string; line?: number; code?: string }>(a: T, b: T) =>

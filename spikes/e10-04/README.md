@@ -18,9 +18,9 @@ spike code: the production extractor is E15-01, the template kit is E10-02 / E35
 ```sh
 cd spikes/e10-04
 npm ci --ignore-scripts
-npm run typecheck                   # tsc (TS 6.0.3) over src, test and all five fixtures: 0 errors
-npm test                            # 9 assertions (results/test-run.txt)
-node src/measure.ts --write         # results/measure.json
+npm run typecheck                   # tsc (TS 6.0.3) over src, test, the five approach fixtures and c-marker-transitions: 0 errors
+npm test                            # 11 tests (results/test-run.txt)
+node src/measure.ts --write         # results/measure.json (scores + transitionEdges)
 node src/koyuki-facts.ts --write    # results/koyuki-facts.json (reads node_modules/koyuki and coexist/package-lock.json)
 cd coexist && npm install --package-lock-only --ignore-scripts   # regenerates the coexistence lockfile (never installed)
 ```
@@ -37,6 +37,10 @@ cd coexist && npm install --package-lock-only --ignore-scripts   # regenerates t
     scored with `c-marker-by-name` (markers matched by identifier text) to show why identity matters
   - `d-registry`: explicit registration file `domain/model.ts` (type-only)
   - `e-koyuki`: operations written with `koyuki/core` `workflow(...).then(...)`; other types plain
+- `fixtures/c-marker-transitions/`: edge cases of transition derivation (c-marker), expected results in
+  `src/truth.ts` `TRANSITION_EDGES`: output/input unions and local aliases expand per member; an entity, a
+  reference with type arguments, a type literal, `any` / `unknown` yield no edge but a `domain/transition/*`
+  diagnostic; an input is a creation (`∅`) only when it is fully known and holds no state or entity
 - `src/extract.ts`: static extractor (TS 6 classic API, nothing imported or executed)
 - `src/measure.ts`: scoring against `src/truth.ts`
 - `src/koyuki-facts.ts`: package facts (pins, runtime imports of each entry, allowlist membership, coexistence)

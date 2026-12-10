@@ -55,7 +55,7 @@
       "missedDiagnosed": 0,
       "missedSilent": 0,
       "nonElementDiagnosed": 3,
-      "transitions": "4/4",
+      "transitions": "3/4",
       "transitionsExtra": 0
     },
     {
@@ -318,21 +318,27 @@
               "PendingBooking",
               "ConfirmedBooking"
             ],
-            "output": "CancelledBooking"
+            "output": [
+              "CancelledBooking"
+            ]
           },
           {
             "operation": "confirmBooking",
             "input": [
               "PendingBooking"
             ],
-            "output": "ConfirmedBooking"
+            "output": [
+              "ConfirmedBooking"
+            ]
           },
           {
             "operation": "createBooking",
             "input": [
               "CreateBookingInput"
             ],
-            "output": "PendingBooking"
+            "output": [
+              "PendingBooking"
+            ]
           }
         ],
         "typeErrors": 0
@@ -372,8 +378,10 @@
         "MAX_PARTY_SIZE",
         "isWeekend"
       ],
-      "transitionsCorrect": 4,
-      "transitionsMissing": [],
+      "transitionsCorrect": 3,
+      "transitionsMissing": [
+        "createBooking|∅|PendingBooking"
+      ],
       "transitionsExtra": [],
       "koyukiSteps": {},
       "ioPairs": 4,
@@ -485,6 +493,12 @@
         ],
         "diagnostics": [
           {
+            "code": "domain/transition/entity-input",
+            "name": "createBooking: CreateBookingInput",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 14
+          },
+          {
             "code": "domain/transition/undeclared-signature",
             "name": "rescheduleBooking",
             "file": "packages/modules/booking/domain/booking-operations.ts",
@@ -527,12 +541,6 @@
             "from": "PendingBooking",
             "to": "ConfirmedBooking",
             "derivation": "declared-signature"
-          },
-          {
-            "operation": "createBooking",
-            "from": "∅",
-            "to": "PendingBooking",
-            "derivation": "declared-signature"
           }
         ],
         "io": [
@@ -542,26 +550,36 @@
               "PendingBooking",
               "ConfirmedBooking"
             ],
-            "output": "CancelledBooking"
+            "output": [
+              "CancelledBooking"
+            ]
           },
           {
             "operation": "confirmBooking",
             "input": [
               "PendingBooking"
             ],
-            "output": "ConfirmedBooking"
+            "output": [
+              "ConfirmedBooking"
+            ]
           },
           {
             "operation": "createBooking",
             "input": [
               "CreateBookingInput"
             ],
-            "output": "PendingBooking"
+            "output": [
+              "PendingBooking"
+            ]
           },
           {
             "operation": "parseBookingId",
-            "input": [],
-            "output": "BookingId"
+            "input": [
+              "string"
+            ],
+            "output": [
+              "BookingId"
+            ]
           }
         ],
         "typeErrors": 0
@@ -764,21 +782,27 @@
               "PendingBooking",
               "ConfirmedBooking"
             ],
-            "output": "CancelledBooking"
+            "output": [
+              "CancelledBooking"
+            ]
           },
           {
             "operation": "confirmBooking",
             "input": [
               "PendingBooking"
             ],
-            "output": "ConfirmedBooking"
+            "output": [
+              "ConfirmedBooking"
+            ]
           },
           {
             "operation": "createBooking",
             "input": [
               "CreateBookingInput"
             ],
-            "output": "PendingBooking"
+            "output": [
+              "PendingBooking"
+            ]
           }
         ],
         "typeErrors": 0
@@ -982,21 +1006,27 @@
               "PendingBooking",
               "ConfirmedBooking"
             ],
-            "output": "CancelledBooking"
+            "output": [
+              "CancelledBooking"
+            ]
           },
           {
             "operation": "confirmBooking",
             "input": [
               "PendingBooking"
             ],
-            "output": "ConfirmedBooking"
+            "output": [
+              "ConfirmedBooking"
+            ]
           },
           {
             "operation": "createBooking",
             "input": [
               "CreateBookingInput"
             ],
-            "output": "PendingBooking"
+            "output": [
+              "PendingBooking"
+            ]
           }
         ],
         "typeErrors": 0
@@ -1205,21 +1235,27 @@
               "PendingBooking",
               "ConfirmedBooking"
             ],
-            "output": "CancelledBooking"
+            "output": [
+              "CancelledBooking"
+            ]
           },
           {
             "operation": "confirmBooking",
             "input": [
               "PendingBooking"
             ],
-            "output": "ConfirmedBooking"
+            "output": [
+              "ConfirmedBooking"
+            ]
           },
           {
             "operation": "createBooking",
             "input": [
               "CreateBookingInput"
             ],
-            "output": "PendingBooking"
+            "output": [
+              "PendingBooking"
+            ]
           }
         ],
         "typeErrors": 0
@@ -1443,25 +1479,156 @@
               "PendingBooking",
               "ConfirmedBooking"
             ],
-            "output": "CancelledBooking"
+            "output": [
+              "CancelledBooking"
+            ]
           },
           {
             "operation": "confirmBooking",
             "input": [
               "PendingBooking"
             ],
-            "output": "ConfirmedBooking"
+            "output": [
+              "ConfirmedBooking"
+            ]
           },
           {
             "operation": "createBooking",
             "input": [
               "CreateBookingInput"
             ],
-            "output": "PendingBooking"
+            "output": [
+              "PendingBooking"
+            ]
           }
         ],
         "typeErrors": 0
       }
     }
-  ]
+  ],
+  "transitionEdges": {
+    "typeErrors": 0,
+    "transitions": [
+      "decideBooking|PendingBooking|CancelledBooking",
+      "decideBooking|PendingBooking|ConfirmedBooking",
+      "parenBooking|PendingBooking|ConfirmedBooking",
+      "settleBooking|PendingBooking|CancelledBooking",
+      "settleBooking|PendingBooking|ConfirmedBooking",
+      "tryBooking|PendingBooking|ConfirmedBooking",
+      "voidBooking|ConfirmedBooking|CancelledBooking",
+      "withdrawBooking|ConfirmedBooking|CancelledBooking",
+      "withdrawBooking|PendingBooking|CancelledBooking"
+    ],
+    "diagnostics": [
+      "domain/transition/entity-input|closeBooking: Booking",
+      "domain/transition/entity-output|touchBooking: Booking",
+      "domain/transition/unresolved-input|importBooking: { readonly raw: string }",
+      "domain/transition/unresolved-output|peekBooking: Maybe<ConfirmedBooking>",
+      "domain/transition/unresolved-output|tryBooking: { readonly status: 'retry' }"
+    ],
+    "transitionsMissing": [],
+    "transitionsExtra": [],
+    "diagnosticsMissing": [],
+    "diagnosticsExtra": [],
+    "io": [
+      {
+        "operation": "closeBooking",
+        "input": [
+          "Booking"
+        ],
+        "output": [
+          "CancelledBooking"
+        ]
+      },
+      {
+        "operation": "decideBooking",
+        "input": [
+          "PendingBooking"
+        ],
+        "output": [
+          "ConfirmedBooking",
+          "CancelledBooking"
+        ]
+      },
+      {
+        "operation": "importBooking",
+        "input": [],
+        "output": [
+          "PendingBooking"
+        ]
+      },
+      {
+        "operation": "parenBooking",
+        "input": [
+          "PendingBooking"
+        ],
+        "output": [
+          "ConfirmedBooking"
+        ]
+      },
+      {
+        "operation": "peekBooking",
+        "input": [
+          "PendingBooking"
+        ],
+        "output": []
+      },
+      {
+        "operation": "quoteBooking",
+        "input": [
+          "PendingBooking"
+        ],
+        "output": [
+          "Money"
+        ]
+      },
+      {
+        "operation": "settleBooking",
+        "input": [
+          "PendingBooking"
+        ],
+        "output": [
+          "ConfirmedBooking",
+          "CancelledBooking"
+        ]
+      },
+      {
+        "operation": "touchBooking",
+        "input": [
+          "PendingBooking"
+        ],
+        "output": [
+          "Booking"
+        ]
+      },
+      {
+        "operation": "tryBooking",
+        "input": [
+          "PendingBooking"
+        ],
+        "output": [
+          "ConfirmedBooking"
+        ]
+      },
+      {
+        "operation": "voidBooking",
+        "input": [
+          "ConfirmedBooking"
+        ],
+        "output": [
+          "CancelledBooking"
+        ]
+      },
+      {
+        "operation": "withdrawBooking",
+        "input": [
+          "PendingBooking",
+          "ConfirmedBooking"
+        ],
+        "output": [
+          "CancelledBooking"
+        ]
+      }
+    ]
+  }
 }
