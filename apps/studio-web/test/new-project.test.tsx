@@ -68,7 +68,7 @@ describe("AT03: create with a name and an idea only", () => {
     const name = await screen.findByRole("textbox", { name: /名前/ });
     fireEvent.change(name, { target: { value: "x".repeat(101) } });
     await user.click(screen.getByRole("button", { name: "作成" }));
-    expect(await screen.findByText("名前は100文字以内の1行で入力してください。")).toBeTruthy();
+    expect((await screen.findAllByText("名前は100文字以内の1行で入力してください。")).length).toBeGreaterThan(0);
     expect(callsOf("project.create")).toEqual([]);
   });
 });

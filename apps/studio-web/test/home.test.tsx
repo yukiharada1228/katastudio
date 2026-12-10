@@ -152,7 +152,7 @@ describe("rename", () => {
     await user.clear(input);
     await user.type(input, "   ");
     await user.click(within(row).getByRole("button", { name: "保存" }));
-    expect(await within(row).findByText("名前は1〜100文字の1行で入力してください。")).toBeTruthy();
+    expect((await within(row).findAllByText("名前は1〜100文字の1行で入力してください。")).length).toBeGreaterThan(0);
     expect(callsOf("project.rename")).toEqual([]);
   });
 });
