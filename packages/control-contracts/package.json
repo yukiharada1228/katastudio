@@ -1,0 +1,51 @@
+{
+  "name": "@katastudio/control-contracts",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Public contract of the Studio local management API (project, workspace, graph, checks, DB-change approval tokens, error codes) as Zod schemas, with contract-conforming MSW mocks and a shared conformance checker",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "exports": {
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./mocks": {
+      "source": "./mocks/index.ts",
+      "types": "./dist/mocks/index.d.ts",
+      "default": "./dist/mocks/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@katastudio/control-domain": "0.0.0",
+    "@katastudio/graph-contract": "0.0.0",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "msw": "3.0.7"
+  },
+  "peerDependenciesMeta": {
+    "msw": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@katastudio/control-application": "0.0.0",
+    "msw": "3.0.7"
+  }
+}
