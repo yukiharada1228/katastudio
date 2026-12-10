@@ -369,8 +369,8 @@
 | E32-05 (#107) | R1 | P0 | feature | medium | excl | done | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
 | E32-06 (#129) | R1 | P0 | feature | medium | para | ready | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
 | E32-07 (#123) | R1 | P0 | feature | low | para | blocked | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
-| E32-02 (#118) | R1 | P0 | feature | medium | para | ready | 依存resolver・決定的な追加計画・dry-run・競合検出 | E32-05 |
-| E32-10 (#134) | R1 | P0 | feature | medium | para | blocked | integration point機構（CLI所有の生成登録ファイル） | E32-02 |
+| E32-02 (#118) | R1 | P0 | feature | medium | para | done | 依存resolver・決定的な追加計画・dry-run・競合検出 | E32-05 |
+| E32-10 (#134) | R1 | P0 | feature | medium | para | ready | integration point機構（CLI所有の生成登録ファイル） | E32-02 |
 | E32-03 (#147) | R1 | P0 | feature | high | para | blocked | kata add の staged apply・協調排他・journal・復元 | E32-10 |
 | E32-08 (#137) | R1 | P0 | feature | medium | para | blocked | kata inspect --json（read-onlyのプロジェクト状態） | E32-05, E26-06 |
 | E32-09 (#169) | R1 | P0 | test | high | para | blocked | kata add の障害注入・クラッシュ復旧・並行編集試験 | E32-14 |

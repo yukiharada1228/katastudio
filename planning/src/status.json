@@ -229,5 +229,10 @@
  "E16-02": {
   "status": "done",
   "pr": "#346"
+ },
+ "E32-02": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#345"
  }
 }
