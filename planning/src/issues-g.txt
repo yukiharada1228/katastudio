@@ -592,6 +592,7 @@ S unkernel（https://github.com/pithings/unkernel 、Linuxカーネルをwasmに
 + 隔離: E40-01の起動元×資産の行列をVM内で再実施し、ホストの資格情報・他プロセスの環境変数・Claude Code本体へ届かないことを確認する（SDKをNodeで使う形と、ブラウザのページで使う形を分ける）
 + 認証と通信: ゲスト内のClaude Codeを利用者本人が対話的にログインできるか。通信経路（Nodeのホストsocket、Wisp、tailnet）ごとに、運営者のサーバを経由しない構成が取れるか。運営者のWispプロキシを使う構成は認証の中継に当たるため不採用とする
 + 通信の出口の比較（2026-12-11の調査に基づく）: (a) 運営者のWispプロキシ（Cloudflare Workers等）、(b) 利用者のPCで動く小さな中継アプリ（署名付き単体バイナリ。Node不要）、(c) ChromeのDirect Sockets（Isolated Web App）、(d) 利用者のTailscale。各経路について、利用者の手数、運営者のサーバを経由するか、費用、到達できる宛先（api.anthropic.com、claude.aiのOAuth、registry.npmjs.org）を実測する
++ 運営者Wisp案の判断材料（所有者の依頼、2026-12-11）: Cloudflare Workers上に最小のWisp中継を置き、(1) 必要な宛先（api.anthropic.com、claude.ai／console.anthropic.comのOAuth、registry.npmjs.org、GitHub、Alpine／Debianのミラー）へ connect() で届くかを宛先ごとに実測する（CloudflareのIP範囲への外向きTCPは遮断される仕様のため）。(2) 中継1MBあたりのCPU時間を、転送量を変えて（1MB・10MB・100MB、TLSのまま中継）測り、Free planの10ms上限に当たる量と、Paid planでの月額の見積り（利用者数×1日の転送量）を出す。ローカルのwrangler devの値と、デプロイ先の実測値を分けて記録する
 + 資格情報への近さ: ページのJavaScript・SDKからゲストのディスク・メモリに届く範囲と、Studio本体が資格情報を読めない構成にできるか
 + ライセンス: カーネル（GPL-2.0）とディストリのイメージを配布・同梱する場合の義務を一次資料で整理する（法的助言ではない）
 + 合否基準（実測前にレビューを受ける）: 隔離の負例が全て拒否され、運営者のサーバを経由せず、主要コマンドが実用時間内（基準は着手時に決めてレビュー）に終わること
@@ -601,11 +602,14 @@ S unkernel（https://github.com/pithings/unkernel 、Linuxカーネルをwasmに
 > 結論がgoでも、採否はADRの追加（ADR-050の補遺）で決める
 > 2026-12-11調査: Isolated Web App とDirect Socketsは、一般の利用者（管理されていないWindows・Mac）にはまだ提供されていない。Direct SocketsはChromeOSのみ、IWAの手動インストールもChromeOS 150で管理者が許可した場合に限る（developer.chrome.com/docs/iwa/introduction、Chrome Enterpriseリリースノート、iwa-devの議論、2026-12-11取得）。運営者のサーバを使わない第一候補は(b)とする
 > 2026-12-11調査（未検証、要実測）: Cloudflare WorkersはWebSocketの受付と cloudflare:sockets の connect() による外向きTCPを持つが、外向きTCPはCloudflareのIP範囲へは遮断される（developers.cloudflare.com/workers/runtime-apis/tcp-sockets/）。registry.npmjs.org 等がCloudflare配下にある場合、Workers上のWispでは届かない可能性がある。Free planはCPU 10ms／呼出しのため長時間の中継には向かない。(a)は運営者が第三者向けに中継サービスを運用することになり、費用・公開・規約は所有者の判断事項（ADR-050の変更を伴う）
+PRE Wisp中継の実測用に、VideoQと別のCloudflareアカウント（Free plan、課金なし）へWorkerを一時的にデプロイすることの所有者の承認。実測後に削除する
 F spikes/e40-12/
 F docs/spikes/E40-12.md
 A unkernelの固定版とAlpine／Debianのゲスト | npm ci・tsc・vite build・wrangler dev・vitestを実行する | 各コマンドの成否と所要時間（ネイティブ比）が記録されている
 A E40-01の起動元×資産の行列 | VM内で再実施する | ホストの資格情報・環境変数・Claude Code本体への到達が全て拒否される、または到達した経路が記録されている
 A 運営者のサーバを使わない通信構成 | ゲスト内のClaude Codeでログインと1回の対話を行う（所有者の手動確認） | 成立する構成、または成立しない理由が記録されている
+A VideoQと別のCloudflareアカウントにデプロイした最小のWisp中継 | 必要な宛先ごとに connect() で接続する | 宛先ごとに到達可否と失敗理由（CloudflareのIP範囲で遮断等）が記録されている
+A 同じ中継 | 1MB・10MB・100MBをTLSのまま中継する | 1MBあたりのCPU時間、Free planの上限に当たる転送量、Paid planでの月額見積りの計算式と前提が記録されている
 TN 正規の開発フロー（起動→編集→HMR→テスト）がVM内で成立する
 TE ディスク永続化（OPFS）の再読込、VMの保存と再開、メモリ不足時の挙動
 TF カーネルのwasm trapでセッションが終わった時に、作業ツリーと資格情報が失われる範囲
