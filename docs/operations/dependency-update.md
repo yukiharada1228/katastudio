@@ -72,10 +72,10 @@ Studio・`kata` CLI・Claude Codeのいずれも、利用者の明示的な承�
 
 1. **退避点を作る。** プロジェクトの変更をコミットし、作業ブランチを作る（`git switch -c deps-update`）。gitを使っていない場合は `package.json`・`package-lock.json`・`dependency-allowlist.json` を別名で写しておく。
 2. **変更内容を示して承認を得る。** 変えるパッケージ・旧版→新版・理由（脆弱性の勧告番号等）・lockfileで変わるパッケージを利用者に示し、明示的な承認を得る。承認の無いまま進めない。
-3. **更新する。** 案内された版を `package.json` と `dependency-allowlist.json` に書き、`npm install --ignore-scripts` で lockfile を作り直す。
+3. **更新する。** 案内された版を `package.json` と `dependency-allowlist.json` に書き、`npm install --ignore-scripts` で lockfile を作り直す。続けて作業ブランチ `deps-update` 上でコミットする（`git add package.json package-lock.json dependency-allowlist.json && git commit`、コミットメッセージに理由と旧版→新版）。未コミットのまま次へ進まない（未コミットの変更は `git switch` で元のブランチへ持ち越されるため、rollbackにならない）。
 4. **検証する。** `npm run deps:check`、`npm ci --ignore-scripts`、`npm run typecheck`、`npm run lint`、`npm test`、`npm run build`。どれかが失敗したら手順5へ。
-5. **rollbackする。** `git switch -` で元のブランチへ戻る（またはコミット前なら `git restore package.json package-lock.json dependency-allowlist.json`）、続けて `npm ci --ignore-scripts` で元の依存に戻す。写しを取った場合はそれを戻して `npm ci --ignore-scripts`。
-6. **記録する。** 成功した場合は更新をコミットする（コミットメッセージに理由と旧版→新版）。
+5. **rollbackする。** まず `git status` で `package.json`・`package-lock.json`・`dependency-allowlist.json` に未コミットの変更が残っていないことを確かめる。残っていれば `git restore package.json package-lock.json dependency-allowlist.json` で捨てる（**元のブランチへ戻る前に**行う。捨てずに `git switch -` すると変更が元のブランチへ持ち越され、続く `npm ci` が失敗した更新のlockfileを入れてしまう）。そのうえで `git switch -` で元のブランチへ戻り、`npm ci --ignore-scripts` で元の依存に戻す。`git diff HEAD -- package.json package-lock.json dependency-allowlist.json` が空であることを確かめる。不要になった `deps-update` は `git branch -D deps-update` で消してよい。gitを使わず写しを取った場合は、写しを元の名前に戻してから `npm ci --ignore-scripts`。
+6. **取り込む。** 検証がすべて通った場合だけ、元のブランチへ戻って `deps-update` を取り込む（例: `git switch - && git merge --ff-only deps-update`）。
 
 この手順を自動化するStudio・`kata` CLIの機能は2026-12-10時点で無い（手順は手動で実行できる形で定めた）。
 
