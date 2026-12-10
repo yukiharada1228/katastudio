@@ -62,7 +62,7 @@ describe('error codes', () => {
   });
 
   it('checkResponse refuses a reason the procedure does not declare and a status mismatch', () => {
-    const e = makeApiError('CONFLICT', 'approval_used', opts);
+    const e = makeApiError('CONFLICT', 'stale_generation', opts);
     expect(checkResponse('project.get', 409, { error: e }).ok).toBe(false);
     const nf = makeApiError('NOT_FOUND', 'not_found', opts);
     expect(checkResponse('project.get', 404, { error: nf }).ok).toBe(true);

@@ -40,9 +40,8 @@ E04-03のtRPCサーバが厳密にこの形を出すかは、E04-03で `checkRes
 | `checks.list` | query | `projectId`, `revision?` → `currentRevision`, `results[]` | not_found |
 | `checks.run` | mutation | `projectId`, `revision?`, `idempotencyKey` → `jobId`, `state` | not_found, idempotency_key_reused |
 | `dbApproval.issue` | mutation | `projectId`, `generation`, `planDigest`, `idempotencyKey` → `approvalId`, `token`, `expiresAt`, `binding` | not_found, stale_generation, idempotency_key_reused |
-| `dbApproval.consume` | mutation | `token`, `projectId`, `generation`, `planDigest` → `approvalId`, `consumedAt` | not_found, approval_used, approval_expired, approval_mismatch |
 
-副作用のある操作と、idempotency key・トークンを持つ操作はすべてmutation（POST）で、URLに載らない。全procedureは共通エラー（BAD_REQUEST、UNAUTHORIZED、FORBIDDEN、METHOD_NOT_SUPPORTED、PAYLOAD_TOO_LARGE、TOO_MANY_REQUESTS、INTERNAL_SERVER_ERROR、SERVICE_UNAVAILABLE）を返しうる。
+承認トークンの消費（consume）はHTTPのprocedureとして公開しない（下記）。副作用のある操作と、idempotency key・トークンを持つ操作はすべてmutation（POST）で、URLに載らない。全procedureは共通エラー（BAD_REQUEST、UNAUTHORIZED、FORBIDDEN、METHOD_NOT_SUPPORTED、PAYLOAD_TOO_LARGE、TOO_MANY_REQUESTS、INTERNAL_SERVER_ERROR、SERVICE_UNAVAILABLE）を返しうる。
 
 既存の契約を再利用し、重複して定義しない。
 
@@ -60,7 +59,7 @@ E04-03のtRPCサーバが厳密にこの形を出すかは、E04-03で `checkRes
 | FORBIDDEN | 403 | false | origin_rejected, host_rejected |
 | NOT_FOUND | 404 | false | not_found |
 | METHOD_NOT_SUPPORTED | 405 | false | method_not_supported |
-| CONFLICT | 409 | false | stale_generation, stop_in_progress, delete_in_progress, idempotency_key_reused, approval_used, approval_expired, approval_mismatch |
+| CONFLICT | 409 | false | stale_generation, stop_in_progress, delete_in_progress, idempotency_key_reused |
 | PAYLOAD_TOO_LARGE | 413 | false | payload_too_large |
 | TOO_MANY_REQUESTS | 429 | true | rate_limited |
 | INTERNAL_SERVER_ERROR | 500 | false | internal |
@@ -70,10 +69,12 @@ CONFLICTは自動再試行しない（状態を読み直してから利用者が
 
 ### DB変更の承認トークン（`src/approval.ts`）
 
-- 利用者がStudioの画面で計画（planDigest）を確認した後に `dbApproval.issue` で発行し、DB変更を適用する管理プレーン（Studioのローカルサーバ、E21-04）が `dbApproval.consume` で検証する。利用者のアプリやエージェントは検証しない。
-- (projectId, generation, planDigest) に束縛する。32バイトの乱数（base64url 43文字）。既定の有効期間は10分。
-- 一回使用: 最初のconsumeで、成否に関わらず使用済みにする（別の束縛で試すことができない）。
-- 規則は純粋関数 `decideApprovalConsume` にあり、サーバとモックが同じ関数を使う。未知のトークンはNOT_FOUND、使用済み・期限切れ・束縛違いはCONFLICT。
+- 利用者がStudioの画面で計画（planDigest）を確認した後に、UIが `dbApproval.issue`（公開procedure）で発行する。
+- 消費（consume）は公開procedureにしない。消費するのはDB変更を適用する管理プレーン（Studioのローカルサーバ、E21-04）だけで、適用の直前にプロセス内で `decideApprovalConsume` を呼ぶ。HTTPで公開すると、ブラウザのセッションを持つものが保留中のトークンを使用済みにできてしまい、またサーバが自分のAPIを呼ぶことになるため。利用者のアプリやエージェントはトークンを扱わない。
+- (projectId, generation, planDigest) に束縛する。消費時には提示された束縛との一致に加えて、プロジェクトが存在し、その現在のworkspace世代が束縛の世代と等しいことを確かめる（停止・起動・削除の後に発行済みトークンは使えない。`project_not_found`、`stale_generation`）。
+- 32バイトの乱数（base64url 43文字）。既定の有効期間は10分。
+- 一回使用: 最初の消費の試みで、成否に関わらず使用済みにする（別の束縛で試すことができない）。
+- 規則は純粋関数 `decideApprovalConsume(record, request, current, now)` にあり、サーバとモックが同じ関数を使う。拒否理由は `unknown`、`approval_used`、`approval_expired`、`approval_mismatch`、`project_not_found`、`stale_generation`（内部の結果で、HTTPのエラーreasonではない）。モックは同じ規則を `MockBackend#consumeApproval` として提供する（HTTPからは呼べない）。
 
 ## モック（`mocks/`、`@katastudio/control-contracts/mocks`）
 
@@ -86,16 +87,16 @@ const server = setupServer(...createHandlers({ scenario: 'starting', origin: 'ht
 
 シナリオ: `empty`（空一覧）、`ready`、`initializing`（初期化中）、`initFailed`、`starting`（起動中）、`retrying`（再試行待ち）、`failure`（起動失敗・解析失敗・検査失敗）、`unanalyzed`（未解析）、`analyzing`（解析中）、`stale`（古い結果を表示中）、`unavailable`（503）、`unauthorized`（401）。
 
-モックは入力を契約のスキーマで検証し、mutationで状態を変え（作成・改名・削除、起動・停止と世代、idempotency keyの再生と衝突、承認トークンの発行と一回使用）、すべての応答を `checkResponse` に通してから返す（契約から外れた応答は返さずに例外にする）。Host・Origin検査はしない。任意の空でないBearerセッションを受け付ける。
+モックは入力を契約のスキーマで検証し、mutationで状態を変え（作成・改名・削除、起動・停止と世代、idempotency keyの再生と衝突、承認トークンの発行。消費は `consumeApproval` で）、すべての応答を `checkResponse` に通してから返す（契約から外れた応答は返さずに例外にする）。Host・Origin検査はしない。任意の空でないBearerセッションを受け付ける。
 
 `msw` は任意のpeer依存で、`./mocks` を使うコード（UIの試験・開発時）だけが必要とする。
 
 ## 試験
 
-- `test/schemas.test.ts`: 正例の合格と負例（未知の状態値、欠落、余剰フィールド、矛盾した検査結果）の拒否（E04-04-AT01）
+- `test/schemas.test.ts`: 正例の合格と負例（未知の状態値、欠落、余剰フィールド、矛盾した検査結果: 古いrevisionの結果を最新と称する `stale` の不一致、開始より前の終了を含む）の拒否（E04-04-AT01）
 - `test/msw.test.ts`: 全シナリオで全procedureの応答が契約に適合し、状態が再現される（E04-04-AT02）
 - `test/errors.test.ts`: コードごとのretryable・HTTP状態、固定message、reasonの所属
 - `test/breaking-change.test.ts`: 契約のJSON Schemaを `test/golden/contract.golden.json` と比較し、破壊的変更を検出する。意図した変更は `UPDATE_CONTRACT_GOLDEN=1 npx vitest run test/breaking-change.test.ts` で更新し、差分をレビューする
-- `test/approval.test.ts`: 承認トークンの束縛・一回使用・期限
+- `test/approval.test.ts`: 承認トークンの束縛・現在の世代とプロジェクトの存在・一回使用・期限
 - `test/domain-alignment.test.ts`: E04-01の状態・View型との一致
 - `test/security.test.ts`: canaryとメールアドレスがパッケージ内に無いこと、入力値がエラー応答に反映されないこと、秘密がURLに載らないこと

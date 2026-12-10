@@ -57,10 +57,6 @@ export const ERROR_TABLE = {
       'delete_in_progress',
       // idempotency key reused with a different request (E04-01 idempotency rule)
       'idempotency_key_reused',
-      // DB-change approval tokens (approval.ts)
-      'approval_used',
-      'approval_expired',
-      'approval_mismatch',
     ],
   },
   PAYLOAD_TOO_LARGE: {

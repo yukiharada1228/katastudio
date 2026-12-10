@@ -3,6 +3,7 @@
 // checkResponse before it is returned (a mock that drifted from the contract throws instead of lying to the UI).
 // It is not the real server: no Host/Origin checks, any non-empty Bearer session is accepted.
 import {
+  ApprovalConsumeRequestSchema,
   DEFAULT_APPROVAL_TTL_MS,
   ERROR_TABLE,
   PROCEDURES,
@@ -14,6 +15,8 @@ import {
   makeApiError,
   toInputIssues,
   type ApiError,
+  type ApprovalConsumeRequest,
+  type ApprovalDecision,
   type ApprovalRecord,
   type ErrorCode,
   type ErrorReason,
@@ -72,6 +75,25 @@ export class MockBackend {
   #next(prefix: string): string {
     this.#seq += 1;
     return `${prefix}_mock_${String(this.#seq).padStart(6, '0')}`;
+  }
+
+  /**
+   * The in-process consume port the Studio local server (E21-04) uses before it applies a DB change. Not reachable
+   * over HTTP (there is no dbApproval.consume procedure); exposed here so tests can exercise issue -> consume with the
+   * same rules as the server. The project's current generation is looked up, so a token issued before a stop/start or
+   * a delete is refused.
+   */
+  consumeApproval(request: ApprovalConsumeRequest): ApprovalDecision {
+    const req = ApprovalConsumeRequestSchema.parse(request);
+    const p = this.#projects.get(req.projectId);
+    const d = decideApprovalConsume(
+      this.#approvals.get(req.token),
+      { projectId: req.projectId, generation: req.generation, planDigest: req.planDigest },
+      p ? { generation: p.workspace.generation } : undefined,
+      this.#now(),
+    );
+    if (d.record) this.#approvals.set(req.token, d.record);
+    return d;
   }
 
   /** Answers one HTTP request to `<any origin>/api/trpc/<procedure>`. */
@@ -251,17 +273,6 @@ export class MockBackend {
         const record: ApprovalRecord = { approvalId: this.#next('appr'), binding, expiresAt: now + DEFAULT_APPROVAL_TTL_MS, usedAt: null };
         this.#approvals.set(token, record);
         return done({ approvalId: record.approvalId, token, expiresAt: record.expiresAt, binding } satisfies ProcedureOutput<'dbApproval.issue'>);
-      }
-      case 'dbApproval.consume': {
-        const token = input['token'] as string;
-        const d = decideApprovalConsume(this.#approvals.get(token), {
-          projectId: input['projectId'] as string,
-          generation: input['generation'] as number,
-          planDigest: input['planDigest'] as string,
-        }, now);
-        if (d.record) this.#approvals.set(token, d.record);
-        if (d.ok) return done({ approvalId: d.record.approvalId, consumedAt: now } satisfies ProcedureOutput<'dbApproval.consume'>);
-        return d.reason === 'unknown' ? fail('NOT_FOUND', 'not_found') : fail('CONFLICT', d.reason);
       }
     }
   }

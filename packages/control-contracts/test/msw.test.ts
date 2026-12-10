@@ -53,7 +53,6 @@ const CALLS: [ProcedureName, unknown][] = [
   ['workspace.start', { ...P, idempotencyKey: key('start') }],
   ['workspace.stop', { ...P, generation: 1, idempotencyKey: key('stop') }],
   ['dbApproval.issue', { ...P, generation: 1, planDigest: `sha256:${'d'.repeat(64)}`, idempotencyKey: key('appr') }],
-  ['dbApproval.consume', { ...P, generation: 1, planDigest: `sha256:${'d'.repeat(64)}`, token: 'A'.repeat(43) }],
   ['project.rename', { ...P, name: 'Renamed', idempotencyKey: key('rename') }],
   ['project.create', { name: 'New one', idempotencyKey: key('create') }],
   ['project.delete', { ...P, idempotencyKey: key('delete') }],
@@ -175,30 +174,51 @@ describe('behaviour of the mock backend', () => {
   });
 
   it('approval token: issue -> consume once; reuse and a mismatched binding are refused', async () => {
-    use('ready');
+    const backend = use('ready');
     const planDigest = `sha256:${'d'.repeat(64)}`;
     const issued = await data('dbApproval.issue', { ...P, generation: 1, planDigest, idempotencyKey: key('a1') });
     expect(issued.binding).toEqual({ projectId: PROJECT_ID, generation: 1, planDigest });
-    expect(await data('dbApproval.consume', { ...P, generation: 1, planDigest, token: issued.token })).toMatchObject({ approvalId: issued.approvalId });
-    const reuse = await call('dbApproval.consume', { ...P, generation: 1, planDigest, token: issued.token });
-    expect(reuse.c.ok && reuse.c.kind === 'error' && reuse.c.error.data.reason).toBe('approval_used');
+    expect(backend.consumeApproval({ ...P, generation: 1, planDigest, token: issued.token })).toMatchObject({ ok: true, record: { approvalId: issued.approvalId } });
+    expect(backend.consumeApproval({ ...P, generation: 1, planDigest, token: issued.token })).toMatchObject({ ok: false, reason: 'approval_used' });
 
     const other = await data('dbApproval.issue', { ...P, generation: 1, planDigest, idempotencyKey: key('a2') });
-    const mismatch = await call('dbApproval.consume', { ...P, generation: 2, planDigest, token: other.token });
-    expect(mismatch.c.ok && mismatch.c.kind === 'error' && mismatch.c.error.data.reason).toBe('approval_mismatch');
+    expect(backend.consumeApproval({ ...P, generation: 2, planDigest, token: other.token })).toMatchObject({ ok: false, reason: 'approval_mismatch' });
 
     const wrongGen = await call('dbApproval.issue', { ...P, generation: 7, planDigest, idempotencyKey: key('a3') });
     expect(wrongGen.c.ok && wrongGen.c.kind === 'error' && wrongGen.c.error.data.reason).toBe('stale_generation');
   });
 
+  it('approval token is refused once the generation moved on (stop) and after the project is deleted', async () => {
+    const backend = use('ready');
+    const planDigest = `sha256:${'d'.repeat(64)}`;
+    const issued = await data('dbApproval.issue', { ...P, generation: 1, planDigest, idempotencyKey: key('g1') });
+    expect(await data('workspace.stop', { ...P, generation: 1, idempotencyKey: key('g2') })).toMatchObject({ generation: 2 });
+    expect(backend.consumeApproval({ ...P, generation: 1, planDigest, token: issued.token })).toMatchObject({ ok: false, reason: 'stale_generation' });
+    // the failed attempt burned the token: it cannot be retried with another binding
+    expect(backend.consumeApproval({ ...P, generation: 2, planDigest, token: issued.token })).toMatchObject({ ok: false, reason: 'approval_used' });
+
+    const fresh = await data('dbApproval.issue', { ...P, generation: 2, planDigest, idempotencyKey: key('g3') });
+    await data('project.delete', { ...P, idempotencyKey: key('g4') });
+    expect(backend.consumeApproval({ ...P, generation: 2, planDigest, token: fresh.token })).toMatchObject({ ok: false, reason: 'project_not_found' });
+  });
+
+  it('approval consume is not reachable over HTTP', async () => {
+    use('ready');
+    const res = await fetch(`${ORIGIN}/api/trpc/dbApproval.consume`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${SESSION}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ ...P, generation: 1, planDigest: `sha256:${'d'.repeat(64)}`, token: 'A'.repeat(43) }),
+    });
+    expect(res.status).toBe(404);
+  });
+
   it('approval token expires', async () => {
     let now = 1_000;
-    use('ready', { now: () => now });
+    const backend = use('ready', { now: () => now });
     const planDigest = `sha256:${'d'.repeat(64)}`;
     const issued = await data('dbApproval.issue', { ...P, generation: 1, planDigest, idempotencyKey: key('e1') });
     now = issued.expiresAt;
-    const r = await call('dbApproval.consume', { ...P, generation: 1, planDigest, token: issued.token });
-    expect(r.c.ok && r.c.kind === 'error' && r.c.error.data.reason).toBe('approval_expired');
+    expect(backend.consumeApproval({ ...P, generation: 1, planDigest, token: issued.token })).toMatchObject({ ok: false, reason: 'approval_expired' });
   });
 
   it('refuses the wrong method, bad JSON, invalid input and oversized bodies with conforming errors', async () => {

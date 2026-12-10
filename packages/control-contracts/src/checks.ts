@@ -31,15 +31,33 @@ export const CheckResultSchema = z
     if (!finished && r.finishedAt !== null) ctx.addIssue({ code: 'custom', path: ['finishedAt'], message: 'an unfinished check has no finishedAt' });
     if (r.status === 'passed' && r.findings.errors > 0) ctx.addIssue({ code: 'custom', path: ['findings'], message: 'a passed check has no errors' });
     if (r.status !== 'not_run' && r.revision === null) ctx.addIssue({ code: 'custom', path: ['revision'], message: 'a check that ran has a revision' });
+    if (r.revision === null && r.stale) ctx.addIssue({ code: 'custom', path: ['stale'], message: 'a result without a revision cannot be stale' });
+    if (r.startedAt !== null && r.finishedAt !== null && r.startedAt > r.finishedAt)
+      ctx.addIssue({ code: 'custom', path: ['finishedAt'], message: 'a check cannot finish before it started' });
   });
 export type CheckResult = z.infer<typeof CheckResultSchema>;
 
 export const ChecksListInputSchema = z.strictObject({ projectId: ProjectIdSchema, revision: RevisionSchema.optional() });
-export const ChecksListOutputSchema = z.strictObject({
-  /** The current source revision, or null when the project has none yet. */
-  currentRevision: RevisionSchema.nullable(),
-  results: z.array(CheckResultSchema).max(200),
-});
+/**
+ * `stale` is not free: it must say exactly whether the result belongs to another revision than `currentRevision`.
+ * A result for an older revision marked `stale: false` (an old success shown as current) and a current result marked
+ * stale are both contract violations, and so is a result with a revision when the project has no revision yet.
+ */
+export const ChecksListOutputSchema = z
+  .strictObject({
+    /** The current source revision, or null when the project has none yet. */
+    currentRevision: RevisionSchema.nullable(),
+    results: z.array(CheckResultSchema).max(200),
+  })
+  .superRefine((o, ctx) => {
+    o.results.forEach((r, i) => {
+      if (r.revision === null) return;
+      if (o.currentRevision === null)
+        ctx.addIssue({ code: 'custom', path: ['results', i, 'revision'], message: 'a result has a revision but the project has none' });
+      else if (r.stale !== (r.revision !== o.currentRevision))
+        ctx.addIssue({ code: 'custom', path: ['results', i, 'stale'], message: 'stale must be true exactly when the result is for another revision' });
+    });
+  });
 
 export const ChecksRunInputSchema = z.strictObject({
   projectId: ProjectIdSchema,

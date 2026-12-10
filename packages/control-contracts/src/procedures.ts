@@ -1,12 +1,7 @@
 // The procedure table: the single source from which the tRPC router (E04-03), the MSW mocks and the contract tests
 // are derived. Every procedure with a side effect is a mutation (POST); queries (GET) have none (design §9).
 import type { z } from 'zod';
-import {
-  DbApprovalConsumeInputSchema,
-  DbApprovalConsumeOutputSchema,
-  DbApprovalIssueInputSchema,
-  DbApprovalIssueOutputSchema,
-} from './approval.ts';
+import { DbApprovalIssueInputSchema, DbApprovalIssueOutputSchema } from './approval.ts';
 import { ChecksListInputSchema, ChecksListOutputSchema, ChecksRunInputSchema, ChecksRunOutputSchema } from './checks.ts';
 import type { ErrorCode, ErrorReason } from './errors.ts';
 import { GraphGetInputSchema, GraphGetOutputSchema } from './graph.ts';
@@ -87,12 +82,8 @@ export const PROCEDURES = {
     'stale_generation',
     'idempotency_key_reused',
   ]),
-  'dbApproval.consume': def('mutation', DbApprovalConsumeInputSchema, DbApprovalConsumeOutputSchema, [
-    'not_found',
-    'approval_used',
-    'approval_expired',
-    'approval_mismatch',
-  ]),
+  // There is deliberately no dbApproval.consume procedure: only the Studio local server consumes a token, in-process
+  // (decideApprovalConsume in approval.ts), so nothing holding the browser session can burn a pending token.
 } as const;
 
 export type ProcedureName = keyof typeof PROCEDURES;

@@ -41,7 +41,7 @@ describe('security', () => {
       ['project.get', { projectId: CANARY }],
       ['project.rename', { projectId: PROJECT_ID, name: `x\u0000${CANARY}`, idempotencyKey: CANARY.slice(0, 7) }],
       ['graph.get', { projectId: PROJECT_ID, view: CANARY }],
-      ['dbApproval.consume', { projectId: PROJECT_ID, generation: 1, planDigest: CANARY, token: CANARY }],
+      ['dbApproval.issue', { projectId: PROJECT_ID, generation: 1, planDigest: CANARY, idempotencyKey: 'key-canary-02' }],
       ['project.create', { idempotencyKey: 'key-canary-01', [CANARY]: CANARY }],
     ];
     for (const [name, input] of cases) {
@@ -65,8 +65,8 @@ describe('security', () => {
     expect(r.headers.get('authorization')).toBe('Bearer test-session');
     expect(r.headers.get('cookie')).toBeNull();
     expect(r.url).not.toContain('test-session');
-    const m = buildRequest(ORIGIN, 'dbApproval.consume', { token: 'A'.repeat(43) }, 'test-session');
+    const m = buildRequest(ORIGIN, 'dbApproval.issue', { idempotencyKey: 'key-secret-0001' }, 'test-session');
     expect(m.method).toBe('POST');
-    expect(m.url).not.toContain('A'.repeat(43));
+    expect(m.url).not.toContain('key-secret-0001');
   });
 });

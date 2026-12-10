@@ -81,6 +81,23 @@ describe('negative examples are rejected', () => {
     expect(CheckResultSchema.safeParse({ ...passed, finishedAt: null }).success).toBe(false);
     expect(CheckResultSchema.safeParse({ ...passed, revision: null }).success).toBe(false);
     expect(CheckResultSchema.safeParse({ ...checks('not_run')[0]!, finishedAt: 1 }).success).toBe(false);
+    expect(CheckResultSchema.safeParse({ ...checks('not_run')[0]!, stale: true }).success).toBe(false);
+    expect(CheckResultSchema.safeParse({ ...passed, startedAt: passed.finishedAt! + 1 }).success).toBe(false);
+  });
+
+  it('stale must match the revision: an old result cannot claim to be current, nor a current one stale (UX-05)', () => {
+    const current = checks('passed')[0]!;
+    const old = checks('stale')[0]!;
+    const cur = current.revision!;
+    const list = (currentRevision: string | null, results: unknown[]) => ChecksListOutputSchema.safeParse({ currentRevision, results }).success;
+    expect(list(cur, [current, old])).toBe(true);
+    // an older revision's success reported as current
+    expect(list(cur, [{ ...old, stale: false }])).toBe(false);
+    // the current revision's result reported as stale
+    expect(list(cur, [{ ...current, stale: true }])).toBe(false);
+    // results with a revision while the project has none
+    expect(list(null, [current])).toBe(false);
+    expect(list(null, checks('not_run'))).toBe(true);
   });
 
   it('a graph that breaks the graph contract cross-element rules fails checkResponse', () => {
