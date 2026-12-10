@@ -1,0 +1,10 @@
+{
+  "name": "compat-patch-update-allowlist-not-updated",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@compat-fixture/base": "1.0.0",
+    "@compat-fixture/widget": "2.1.1"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "compat-vulnerable-stop-updated",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@compat-fixture/parser": "1.4.3"
+  }
+}
