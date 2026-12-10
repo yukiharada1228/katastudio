@@ -36,7 +36,6 @@ NOT_SOURCE = {
 COPIED = {
     'packages/shared/application-errors.ts': ('apps/api/src/application/errors.ts', None),
     'packages/shared/text-value.ts': ('packages/domain/src/text-value.ts', None),
-    'packages/platform/db/d1-connection.ts': ('apps/api/src/db/d1/connection.ts', None),
     'packages/platform/trpc/transport-limits.ts': ('packages/trpc/src/transport-limits.ts', None),
     'packages/platform/trpc/init.ts': (
         'packages/trpc/src/init.ts',
@@ -57,6 +56,13 @@ COPIED = {
         'added toTrpcFailure, which applies normalizeError to the cause of a failed procedure; normalizeError '
         'passes details only for an exposed failure (VideoQ passed them always; E09-02 review: the HTTP handler '
         'already dropped them)'),
+    'packages/platform/db/mutation-receipts.ts': (
+        'apps/api/src/db/schema/sqlite/mutation-receipts.ts',
+        'E09-05: the `mutationReceipts` table became the column factory `mutationReceiptColumns()` (no '
+        'sqliteTable import): ADR-041 lists every table from a module public entry in apps/api/src/db-schema.ts, so '
+        'each module declares its own guard table (`sqliteTable("<module>_mutation_receipts", mutationReceiptColumns())`) '
+        'and the starter itself has no table; `resource_id` is text instead of integer (generated apps use text ids); '
+        'the doc comment and the other columns are unchanged'),
     'packages/platform/validation/text-value.ts': (
         'packages/trpc/src/text-value.ts',
         "import renamed from the VideoQ workspace package '@videoq/domain/text-value' to the relative "
@@ -168,6 +174,7 @@ def build(videoq):
         entries.append(e)
     return {
         'issue': 'E09-02',
+        'updated_by': ['E09-05'],
         'source': {'repository': 'https://github.com/videoq-jp/videoq', 'commit': commit},
         'rules': 'ADR-005 condition (1); scripts/framework/starter_provenance.py (same conditions as spikes/e09-03/tools/provenance.py)',
         'license_note': 'Copied parts are the author\'s own VideoQ code, which the author permitted to be provided under MIT (LICENSING.md, ADR-049). Files with non-author commits or lines, or with AI-tool Co-authored-by trailers, were not copied.',

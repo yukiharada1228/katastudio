@@ -4,10 +4,19 @@ import type { ActiveBooking, Booking, BookingId, CancelledBooking } from "../dom
 
 export interface BookingRepository {
   findById(id: BookingId): Promise<Booking | null>;
+  /** At most `limit` bookings, by slot and then id. */
+  list(limit: number): Promise<Booking[]>;
   /** Stores a new booking. Its id is fresh (`BookingDeps.newId`). */
   add(booking: ActiveBooking): Promise<void>;
   /** Stores the cancellation only if the stored booking is still active; `stale` when it no longer is. */
   markCancelled(booking: CancelledBooking): Promise<"updated" | "stale">;
+  /**
+   * Stores the new slot and party size and records the change under `changeId`, both or neither (E09-05), and only
+   * if the stored booking is still active; `stale` when it no longer is (or is gone).
+   */
+  reschedule(booking: ActiveBooking, changeId: string): Promise<"updated" | "stale">;
+  /** Removes the booking and its recorded changes, both or neither; `missing` when there was no such booking. */
+  remove(id: BookingId): Promise<"deleted" | "missing">;
 }
 
 export interface BookingDeps {

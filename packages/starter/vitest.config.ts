@@ -23,6 +23,8 @@ export default defineConfig({
           exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "test/quality/**", "**/node_modules/**"],
           // The tests run inside workerd, which has no access to a module cache on the host disk.
           fsModuleCache: false,
+          // The first request in a fresh workerd isolate compiles the whole app; on a busy machine that alone can take over 5s.
+          testTimeout: 30_000,
         },
       },
       {

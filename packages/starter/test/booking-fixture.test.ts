@@ -44,9 +44,10 @@ beforeEach(async () => {
 describe("composition root of the booking fixture", () => {
   it("binds the repository port to the Drizzle adapter over the D1 binding", () => {
     const platform = createPlatform(env);
-    expect(platform.db.$client).toBe(env.DB);
+    // Db does not expose $client (ADR-019 D-2 (b)); the test reads the runtime property to see the binding.
+    expect(Reflect.get(platform.db, "$client")).toBe(env.DB);
     const deps = compose(env, { db: platform.db, newId: () => "bk-1" });
-    expect(Object.keys(deps.booking.bookings).sort()).toEqual(["add", "findById", "markCancelled"]);
+    expect(Object.keys(deps.booking.bookings).sort()).toEqual(["add", "findById", "list", "markCancelled", "remove", "reschedule"]);
     expect(deps.booking.newId()).toBe("bk-1");
   });
 

@@ -44,14 +44,33 @@ function isSlot(value: string): value is Slot {
   return date.getUTCMonth() === month - 1 && date.getUTCDate() === day && date.getUTCHours() === hour;
 }
 
+function isPartySize(value: number): value is PartySize {
+  return Number.isInteger(value) && value >= 1 && value <= MAX_PARTY_SIZE;
+}
+
 /** ∅ → active. */
 export const placeBooking: Operation<BookingRequest, ActiveBooking, BookingError> = (request) => {
   if (!/^[A-Za-z0-9_-]{1,64}$/.test(request.id)) return err({ kind: "invalid-id" });
   if (!isSlot(request.slot)) return err({ kind: "invalid-slot" });
-  if (!Number.isInteger(request.partySize) || request.partySize < 1 || request.partySize > MAX_PARTY_SIZE) {
-    return err({ kind: "invalid-party-size", max: MAX_PARTY_SIZE });
-  }
-  return ok({ status: "active", id: request.id as BookingId, slot: request.slot, partySize: request.partySize as PartySize });
+  if (!isPartySize(request.partySize)) return err({ kind: "invalid-party-size", max: MAX_PARTY_SIZE });
+  return ok({ status: "active", id: request.id as BookingId, slot: request.slot, partySize: request.partySize });
+};
+
+/** What a booking is changed to. An input shape, not a domain element. */
+export interface RescheduleRequest {
+  readonly slot: string;
+  readonly partySize: number;
+}
+
+/** active → active with a new slot and party size (E09-05). Same rules as a new booking. */
+export const rescheduleActiveBooking: Operation<
+  { readonly booking: ActiveBooking; readonly change: RescheduleRequest },
+  ActiveBooking,
+  BookingError
+> = ({ booking, change }) => {
+  if (!isSlot(change.slot)) return err({ kind: "invalid-slot" });
+  if (!isPartySize(change.partySize)) return err({ kind: "invalid-party-size", max: MAX_PARTY_SIZE });
+  return ok({ ...booking, slot: change.slot, partySize: change.partySize });
 };
 
 /**

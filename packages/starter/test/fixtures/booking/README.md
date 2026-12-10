@@ -1,24 +1,30 @@
-# Booking fixture (E10-02)
+# Booking fixture (E10-02, E09-05)
 
-A small module with a port, laid out as an app root, to show and test the boundaries of ADR-041:
+A small module with a port, laid out as an app root, to show and test the boundaries of ADR-041 (E10-02) and the
+persistence base with a full CRUD on the local D1 (E09-05: create, get, list, update, cancel, delete):
 
 | Path | Layer | Role |
 |---|---|---|
 | `packages/modules/booking/domain/booking.ts` | domain | States, values, errors and operations, declared with `packages/shared/domain-kit.ts` (ADR-007). Pure: no package, no I/O, no clock |
 | `packages/modules/booking/application/ports.ts` | application | `BookingRepository` and the deps of the use-cases, in domain types only |
-| `packages/modules/booking/application/*-booking.ts` | application | Use-cases. They return `Result` values; a port that throws becomes `storage-unavailable` |
-| `packages/modules/booking/adapters/drizzle-booking-repository.ts` | adapter | The port on Drizzle (D1) |
+| `packages/modules/booking/application/*-booking(s).ts` | application | Use-cases (create, get, list, update, cancel, delete). They return `Result` values; a port that throws becomes `storage-unavailable` |
+| `packages/modules/booking/adapters/drizzle-booking-repository.ts` | adapter | The port on Drizzle (D1). `reschedule` is a receipt-gated `db.batch` (booking update + change record + guard), `remove` a two-statement `db.batch` |
 | `packages/modules/booking/adapters/in-memory-booking-repository.ts` | adapter | The port in memory, for tests |
-| `packages/modules/booking/adapters/schema.ts` | adapter | The table |
+| `packages/modules/booking/adapters/schema.ts` | adapter | The tables: `bookings`, `booking_changes` (one row per update, FK to `bookings`) and the guard table `booking_mutation_receipts` |
 | `packages/modules/booking/adapters/router.ts` | http-adapter | tRPC procedures calling the use-cases; failures become application errors |
 | `packages/modules/booking/contracts.ts` | contracts | Zod input and output |
 | `packages/modules/booking/index.ts` | module-public | The public entry (see "Public entry") |
 | `apps/api/src/composition.ts` | composition | D1 binding → Drizzle → adapter → port. Runs no query |
 | `apps/api/src/router.ts`, `apps/api/src/db-schema.ts` | api-router, db-schema | Aggregation of the routers and the tables |
-| `packages/modules/booking/test/` | (tests) | Domain and use-case tests (Node, `*.unit.test.ts`), the adapter contract (workerd, local D1) |
+| `packages/modules/booking/test/` | (tests) | Domain and use-case tests (Node, `*.unit.test.ts`), the adapter contract with the E10-02 scenario and the E09-05 CRUD scenario, the batch tests and the DDL check (workerd, local D1) |
 
 It is a fixture, not part of the template: the generated app does not ship example business tables or data
 (design doc v0.10 §3, Drizzle / Local D1: "例示CRUDはfixtureに分離し架空業務データを初期投入しない").
+
+The CRUD fixture of E09-05 is this fixture (the issue's `tests/fixtures/crud-booking/` is not created): one example
+module covers both the boundaries and the persistence base. `test/crud-fixture.test.ts` runs the CRUD through the
+typed tRPC caller and over HTTP. There are no migrations here: `test/d1-table.ts` creates the tables from DDL that
+mirrors `schema.ts`, and `booking-repository.test.ts` compares it with the Drizzle schema column by column.
 
 ## Shims
 

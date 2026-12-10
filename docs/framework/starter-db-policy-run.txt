@@ -1,0 +1,181 @@
+# E09-05: ADR-019 prototype checker (spikes/e29-07) on packages/starter + test/fixtures/booking
+# 2026-12-10, node v26.13.1, macOS arm64. Checker deps: spikes/e29-07/package-lock.json (typescript = @typescript/typescript6@6.0.2, drizzle-orm 1.0.0-rc.6). Types: packages/starter/package-lock.json.
+
+$ sh scripts/framework/starter_db_policy.sh
+{
+  "ok": true,
+  "findings": [],
+  "registryProblems": []
+}
+exit=0
+
+$ sh scripts/framework/starter_db_policy.sh --negative
+{
+  "ok": false,
+  "findings": [
+    {
+      "ruleId": "db-policy/d1-binding-escape",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1-argument",
+      "message": "the D1 binding may only be passed to drizzle() in the composition root",
+      "sourcePath": "apps/api/src/composition.ts",
+      "sourceRange": {
+        "start": {
+          "line": 28,
+          "column": 63
+        },
+        "end": {
+          "line": 28,
+          "column": 69
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "drizzle-orm/d1",
+      "message": "drizzle-orm/d1 is a driver/internal entry; only the composition root may import drizzle-orm/d1",
+      "sourcePath": "packages/platform/db/d1-connection.ts",
+      "sourceRange": {
+        "start": {
+          "line": 2,
+          "column": 1
+        },
+        "end": {
+          "line": 2,
+          "column": 42
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-escape",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1-argument",
+      "message": "the D1 binding may only be passed to drizzle() in the composition root",
+      "sourcePath": "packages/platform/db/d1-connection.ts",
+      "sourceRange": {
+        "start": {
+          "line": 3,
+          "column": 69
+        },
+        "end": {
+          "line": 3,
+          "column": 77
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.transaction",
+      "message": "db.transaction is not an allowed Drizzle database member (fails on D1; use db.batch with a receipt guard)",
+      "sourcePath": "test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts",
+      "sourceRange": {
+        "start": {
+          "line": 82,
+          "column": 9
+        },
+        "end": {
+          "line": 82,
+          "column": 23
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.run",
+      "message": "db.run is not an allowed Drizzle database member (raw execution / driver escape)",
+      "sourcePath": "test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts",
+      "sourceRange": {
+        "start": {
+          "line": 83,
+          "column": 9
+        },
+        "end": {
+          "line": 83,
+          "column": 15
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-helper",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql.raw",
+      "message": "sql.raw builds SQL from strings/identifiers/chunks and is forbidden",
+      "sourcePath": "test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts",
+      "sourceRange": {
+        "start": {
+          "line": 83,
+          "column": 16
+        },
+        "end": {
+          "line": 83,
+          "column": 23
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-access",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1.run",
+      "message": "direct D1 binding access (prepare/batch/exec/...) bypasses Drizzle",
+      "sourcePath": "test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts",
+      "sourceRange": {
+        "start": {
+          "line": 84,
+          "column": 9
+        },
+        "end": {
+          "line": 84,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-access",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1.prepare",
+      "message": "direct D1 binding access (prepare/batch/exec/...) bypasses Drizzle",
+      "sourcePath": "test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts",
+      "sourceRange": {
+        "start": {
+          "line": 84,
+          "column": 9
+        },
+        "end": {
+          "line": 84,
+          "column": 19
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.$client",
+      "message": "db.$client is not an allowed Drizzle database member (raw execution / driver escape)",
+      "sourcePath": "test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts",
+      "sourceRange": {
+        "start": {
+          "line": 85,
+          "column": 10
+        },
+        "end": {
+          "line": 85,
+          "column": 20
+        }
+      }
+    }
+  ],
+  "registryProblems": []
+}
+exit=1
