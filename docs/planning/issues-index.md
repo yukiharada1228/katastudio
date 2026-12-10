@@ -122,7 +122,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E10-01 (#87) | R0 | P0 | adr | high | para+human | done | レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041） | E13-03, E09-03 |
-| E10-02 (#103) | R1 | P0 | feature | medium | para | ready | Domain／Application／Adapter境界とcomposition rootの実装 | E10-03, E10-04, E09-02 |
+| E10-02 (#103) | R1 | P0 | feature | medium | para | done | Domain／Application／Adapter境界とcomposition rootの実装 | E10-03, E10-04, E09-02 |
 | E10-03 (#93) | R1 | P0 | feature | medium | para | done | architecture/rules.json の規則スキーマと静的抽出可能なテンプレート規約 | E13-01, E10-01 |
 | E10-04 (#94) | R0 | P0 | adr | medium | para+human | done | Domain解析規約（明示宣言方式）とKoyuki採否（ADR-007） | E10-01 |
 
@@ -132,7 +132,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E11-01 (#111) | R1 | P0 | feature | medium | para | blocked | Python計算サービステンプレート（uv・FastAPI・Pydantic・OpenAPI出力） | E10-02 |
+| E11-01 (#111) | R1 | P0 | feature | medium | para | ready | Python計算サービステンプレート（uv・FastAPI・Pydantic・OpenAPI出力） | E10-02 |
 | E11-02 (#126) | R1 | P0 | feature | medium | para | blocked | TS側Inference Port・HTTP Adapter・生成クライアントと計算結果のDrizzle保存E2E | E11-01, E29-01 |
 | E11-03 (#138) | R1 | P0 | feature | medium | para | blocked | Python計算の同期上限・取消・非同期job契約fixture | E11-02 |
 
@@ -173,7 +173,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E15-01 (#112) | R2 | P0 | feature | medium | para | blocked | Domain解析（entity・value object・operation・error・状態契約の明示宣言抽出） | E13-02, E10-02 |
+| E15-01 (#112) | R2 | P0 | feature | medium | para | ready | Domain解析（entity・value object・operation・error・状態契約の明示宣言抽出） | E13-02, E10-02 |
 
 ## E16 (#16) Architecture analyzer・関連抽出
 
@@ -181,7 +181,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E16-01 (#100) | R1 | P0 | feature | high | para | ready | import辺の抽出・module×layer分類・依存規則違反の検出 | E13-02, E10-03 |
+| E16-01 (#100) | R1 | P0 | feature | high | para | done | import辺の抽出・module×layer分類・依存規則違反の検出 | E13-02, E10-03 |
 | E16-03 (#206) | R2 | P0 | feature | high | para | blocked | 関連抽出器（route→tRPC呼出→procedure→use-case→Port→Adapter→schema） | E16-01, E38-02, E14-01, E35-06 |
 | E16-02 (#124) | R5 | P1 | feature | medium | para | blocked | Python AST／OpenAPIによる跨言語構造解析 | E16-01, E11-01 |
 
@@ -365,8 +365,8 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E32-12 (#61) | R1 | P0 | spike | high | para | done | module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合） | E03-01 |
-| E32-01 (#101) | R1 | P0 | adr | medium | para+human | ready | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
-| E32-05 (#107) | R1 | P0 | feature | medium | excl | blocked | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
+| E32-01 (#101) | R1 | P0 | adr | medium | para+human | done | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
+| E32-05 (#107) | R1 | P0 | feature | medium | excl | ready | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
 | E32-06 (#129) | R1 | P0 | feature | medium | para | blocked | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
 | E32-07 (#123) | R1 | P0 | feature | low | para | blocked | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
 | E32-02 (#118) | R1 | P0 | feature | medium | para | blocked | 依存resolver・決定的な追加計画・dry-run・競合検出 | E32-05 |
@@ -412,7 +412,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E35-01 (#108) | R1 | P0 | adr | medium | para+human | blocked | kata generate の生成規約・テンプレート契約（ADR-027） | E10-04, E32-01 |
+| E35-01 (#108) | R1 | P0 | adr | medium | para+human | ready | kata generate の生成規約・テンプレート契約（ADR-027） | E10-04, E32-01 |
 | E35-02 (#156) | R1 | P0 | feature | medium | para | blocked | kata generate domain | E35-01, E32-03 |
 | E35-05 (#168) | R1 | P0 | feature | medium | para | blocked | kata generate use-case | E35-02 |
 | E35-03 (#180) | R1 | P0 | feature | medium | para | blocked | kata generate repository | E29-01, E35-05 |
@@ -464,7 +464,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E39-01 (#89) | R0 | P0 | adr | high | para+human | done | Astryx採用契約・版固定・旧UI除外・ソース配布制約（ADR-032） | E38-01 |
-| E39-06 (#96) | R0 | P0 | spike | high | para | ready | Astryx×Vite（SWC）×Tailwind（PostCSS）×Storybook実ビルドSpike | E39-01 |
+| E39-06 (#96) | R0 | P0 | spike | high | para | done | Astryx×Vite（SWC）×Tailwind（PostCSS）×Storybook実ビルドSpike | E39-01 |
 | E39-02 (#130) | R1 | P0 | feature | medium | excl | blocked | starter-ui・studio-ui・design-tokensパッケージとテーマ契約 | E39-06, E09-04 |
 | E39-03 (#210) | R2 | P0 | feature | medium | para | blocked | Studio画面と公式モジュールUIのAstryx統合契約 | E18-01, E33-04 |
 | E39-04 (#222) | R2 | P0 | feature | medium | para | blocked | Astryx CLI連携・Astryx Skill・旧UI再導入の検出 | E34-00 |

@@ -5678,7 +5678,8 @@
    "ST-03-AT",
    "ARC-03-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#325",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -5696,7 +5697,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -5704,7 +5705,6 @@
    "area:backend",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -6184,7 +6184,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -6192,7 +6192,7 @@
    "area:framework",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -8726,7 +8726,9 @@
   "requirement_acceptance_refs": [
    "DS-02-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "conditional",
+  "delivered_by": "#327",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -8749,7 +8751,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -8757,8 +8759,8 @@
    "area:frontend",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:conditional"
   ]
  },
  {
@@ -13324,7 +13326,9 @@
    "MOD-01-AT",
    "MOD-02-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "go",
+  "delivered_by": "#324",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -13345,7 +13349,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -13354,8 +13358,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:go"
   ]
  },
  {
@@ -13517,14 +13521,14 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:cli",
    "execution:exclusive",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -17156,7 +17160,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -17165,7 +17169,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -29866,14 +29870,14 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:analyzer",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -30005,7 +30009,8 @@
    "AN-03-AT",
    "ARC-02-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#326",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -30023,14 +30028,13 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:analyzer",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -33884,6 +33888,13 @@
     "when": "ライセンス表示を検査する",
     "then": "各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない",
     "status": "not_run"
+   },
+   {
+    "id": "E32-13-AT04",
+    "given": "TS7を `typescript` の名前で持ち（`typescript@7.0.2` と `overrides.typescript`）、Analyzerを配布物から入れたモノレポ外のアプリ",
+    "when": "クリーンな `npm ci` を3回行い、scriptから素の `tsc` を実行する",
+    "then": "3回とも `node_modules/.bin/tsc` がTS7（7.0.2）を指し、Analyzerのエンジンは `typescript@6.0.3` のまま",
+    "status": "not_run"
    }
   ],
   "scope": [
@@ -33923,7 +33934,8 @@
   ],
   "research_notes": [
    "2026-12-09（脅威モデル T-18）: KataStudio本体（Studio）のパッケージの配布方式（npmのprovenance、署名、公開アカウントの2要素認証）も、このIssueで合わせて決める",
-   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 配布物（Studio、kata CLI、検査プラグイン、starter・starter-ui）に `@astryxdesign/*`・`@stylexjs/stylex` のファイル、Figtreeのフォント、それらを取り込んだビルド済みバンドル（Studio UIのVite出力を含む）を入れない。Studio UIをビルド済みで配布する必要が出た場合は、Astryx・StyleXのコードとFigtreeが配布物に入るため、新しいADRで決め、Astryx・StyleXのMIT全文、coreのsyntaxテーマの第三者表示、FigtreeのOFL-1.1全文を `THIRD_PARTY_NOTICES` に含める。配布物の検査に、これらのファイル・表示行が含まれないことを加える。パッケージ名・npm scopeに「meta」「astryx」を含めない"
+   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 配布物（Studio、kata CLI、検査プラグイン、starter・starter-ui）に `@astryxdesign/*`・`@stylexjs/stylex` のファイル、Figtreeのフォント、それらを取り込んだビルド済みバンドル（Studio UIのVite出力を含む）を入れない。Studio UIをビルド済みで配布する必要が出た場合は、Astryx・StyleXのコードとFigtreeが配布物に入るため、新しいADRで決め、Astryx・StyleXのMIT全文、coreのsyntaxテーマの第三者表示、FigtreeのOFL-1.1全文を `THIRD_PARTY_NOTICES` に含める。配布物の検査に、これらのファイル・表示行が含まれないことを加える。パッケージ名・npm scopeに「meta」「astryx」を含めない",
+   "2026-12-10（E16-01、ADR-052のFIND「binの衝突」）: `ts6`（`npm:typescript@6.0.3`）を通常の依存のまま配布すると、TS7を `typescript` の名前で持つアプリでは `.bin/tsc` が `ts6` の6.0.3になる（実測3回とも）。E16-01はリポジトリとstarterのscriptをTS7のパス指定にして回避しただけで、利用者アプリでは未解決。AnalyzerをTS7のアプリの依存として配布する前に、このIssueで `ts6` を `bundleDependencies` で同梱し、hoistしない作業ディレクトリでinstallしてからpackする手順（`npm pack --workspace` はhoistされた同梱依存を含めない）か、同等の方法を決め、上の受け入れ条件で検証する。詳細は packages/analyzer-ts/README.md"
   ],
   "title": "kata CLI・検査プラグイン・Analyzerの配布方式（ADR-053）とモノレポ外install検証",
   "summary": "生成アプリが依存するKataStudio由来のパッケージ（kata CLI、検査用ESLintプラグイン、Analyzer、graph-contract等）を、モノレポのworkspaceリンクに頼らず取得できる配布方式を決定し、モノレポ外のクリーン環境で `npm pack` した成果物から `npm ci` できることを検証する。",
@@ -33934,7 +33946,8 @@
   "acceptance": [
    "workspaceリンクなしで成功し、`kata list --json` が動作する",
    "ローカルbinの固定版が実行され、第三者パッケージが取得されない",
-   "各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない"
+   "各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない",
+   "3回とも `node_modules/.bin/tsc` がTS7（7.0.2）を指し、Analyzerのエンジンは `typescript@6.0.3` のまま"
   ],
   "acceptance_requirement_ids": [
    "MOD-01",
