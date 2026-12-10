@@ -1,0 +1,14 @@
+{
+  "name": "e32-12-spike-module-engine",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN ../../LICENSING.md",
+  "description": "E32-12 spike: plan/stage/commit module engine, preimage conflicts, journal recovery, IDE save races (not an npm workspace, no dependencies)",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "phases": "node phases.mjs all"
+  }
+}

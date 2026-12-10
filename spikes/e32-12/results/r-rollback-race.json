@@ -1,0 +1,169 @@
+{
+  "phase": "r-rollback-race",
+  "env": {
+    "node": "v26.13.1",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
+    "arch": "arm64",
+    "cpus": 10,
+    "at": "2026-12-10T09:31:41.392Z"
+  },
+  "seconds": 101.1,
+  "result": {
+    "trials": 160,
+    "maxUs": 1500,
+    "conflictOn": "src/composition.ts",
+    "racedFiles": [
+      ".studio/modules.lock.json",
+      "package.json",
+      "src/adapters/auth/README.md",
+      "src/adapters/auth/index.ts"
+    ],
+    "cells": [
+      {
+        "restore": "rename",
+        "mode": "inplace",
+        "trials": 160,
+        "outcomes": {
+          "user-kept": 80,
+          "writer-error:ENOENT": 53,
+          "LOST-USER-SAVE:exit3": 25,
+          "writer-error:EINVAL": 2
+        },
+        "exits": {
+          "3": 160
+        },
+        "perFile": {
+          ".studio/modules.lock.json": {
+            "user-kept": 40
+          },
+          "package.json": {
+            "user-kept": 36,
+            "LOST-USER-SAVE:exit3": 4
+          },
+          "src/adapters/auth/README.md": {
+            "writer-error:ENOENT": 29,
+            "LOST-USER-SAVE:exit3": 7,
+            "user-kept": 3,
+            "writer-error:EINVAL": 1
+          },
+          "src/adapters/auth/index.ts": {
+            "writer-error:ENOENT": 24,
+            "LOST-USER-SAVE:exit3": 14,
+            "user-kept": 1,
+            "writer-error:EINVAL": 1
+          }
+        },
+        "classifiedToReturnUs": {
+          "p50": 18607.542,
+          "p95": 25434.125
+        }
+      },
+      {
+        "restore": "rename",
+        "mode": "atomic",
+        "trials": 160,
+        "outcomes": {
+          "user-kept": 98,
+          "writer-error:ENOENT": 55,
+          "writer-error:EINVAL": 1,
+          "LOST-USER-SAVE:exit3": 6
+        },
+        "exits": {
+          "3": 160
+        },
+        "perFile": {
+          ".studio/modules.lock.json": {
+            "user-kept": 40
+          },
+          "package.json": {
+            "user-kept": 40
+          },
+          "src/adapters/auth/README.md": {
+            "writer-error:ENOENT": 30,
+            "user-kept": 10
+          },
+          "src/adapters/auth/index.ts": {
+            "writer-error:ENOENT": 25,
+            "user-kept": 8,
+            "writer-error:EINVAL": 1,
+            "LOST-USER-SAVE:exit3": 6
+          }
+        },
+        "classifiedToReturnUs": {
+          "p50": 18848.375,
+          "p95": 24986.708
+        }
+      },
+      {
+        "restore": "aside",
+        "mode": "inplace",
+        "trials": 160,
+        "outcomes": {
+          "recovery-required-user-kept": 124,
+          "user-kept": 36
+        },
+        "exits": {
+          "3": 36,
+          "5": 124
+        },
+        "perFile": {
+          ".studio/modules.lock.json": {
+            "recovery-required-user-kept": 16,
+            "user-kept": 24
+          },
+          "package.json": {
+            "user-kept": 9,
+            "recovery-required-user-kept": 31
+          },
+          "src/adapters/auth/README.md": {
+            "recovery-required-user-kept": 37,
+            "user-kept": 3
+          },
+          "src/adapters/auth/index.ts": {
+            "recovery-required-user-kept": 40
+          }
+        },
+        "classifiedToReturnUs": {
+          "p50": 22698.166,
+          "p95": 30825.291
+        }
+      },
+      {
+        "restore": "aside",
+        "mode": "atomic",
+        "trials": 160,
+        "outcomes": {
+          "user-kept": 53,
+          "recovery-required-user-kept": 107
+        },
+        "exits": {
+          "3": 53,
+          "5": 107
+        },
+        "perFile": {
+          ".studio/modules.lock.json": {
+            "user-kept": 36,
+            "recovery-required-user-kept": 4
+          },
+          "package.json": {
+            "recovery-required-user-kept": 29,
+            "user-kept": 11
+          },
+          "src/adapters/auth/README.md": {
+            "recovery-required-user-kept": 35,
+            "user-kept": 5
+          },
+          "src/adapters/auth/index.ts": {
+            "recovery-required-user-kept": 39,
+            "user-kept": 1
+          }
+        },
+        "classifiedToReturnUs": {
+          "p50": 23727.375,
+          "p95": 31016.125
+        }
+      }
+    ]
+  }
+}

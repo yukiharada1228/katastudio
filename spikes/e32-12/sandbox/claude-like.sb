@@ -1,0 +1,52 @@
+;; E32-12 test profile for macOS Seatbelt (sandbox-exec). Written for this spike; it is NOT Claude Code's
+;; generated profile. It mimics the documented write rules of Claude Code's sandboxed Bash tool
+;; (https://code.claude.com/docs/en/sandboxing , "What the sandbox restricts", "Filesystem isolation",
+;; "Protected paths", retrieved 2026-12-10) and the process rules of @anthropic-ai/sandbox-runtime 0.0.83
+;; (dist/sandbox/macos-sandbox-utils.js: "(allow signal (target same-sandbox))").
+;; Reads and network are left open: only the write/signal rules matter for the module engine.
+;; Parameters: PROJECT (working directory, realpath), TMPDIR (per-user temp dir, realpath).
+(version 1)
+(allow default)
+
+;; Writes: working directory and the per-user temp dir only.
+(deny file-write*)
+(allow file-write*
+  (subpath (param "PROJECT"))
+  (subpath (param "TMPDIR"))
+  (literal "/dev/null")
+  (literal "/dev/zero")
+  (regex #"^/dev/tty")
+  (literal "/dev/dtracehelper"))
+
+;; Protected paths inside the working directory (docs "Protected paths", groups 1-3).
+(deny file-write*
+  (literal (string-append (param "PROJECT") "/.claude/settings.json"))
+  (literal (string-append (param "PROJECT") "/.claude/settings.local.json"))
+  (subpath (string-append (param "PROJECT") "/.claude/skills"))
+  (subpath (string-append (param "PROJECT") "/.claude/agents"))
+  (subpath (string-append (param "PROJECT") "/.claude/commands"))
+  (subpath (string-append (param "PROJECT") "/.claude/hooks"))
+  (subpath (string-append (param "PROJECT") "/.claude/workflows"))
+  (literal (string-append (param "PROJECT") "/.claude/scheduled_tasks.json"))
+  (literal (string-append (param "PROJECT") "/.mcp.json"))
+  (literal (string-append (param "PROJECT") "/.bashrc"))
+  (literal (string-append (param "PROJECT") "/.zshrc"))
+  (literal (string-append (param "PROJECT") "/.gitconfig"))
+  (literal (string-append (param "PROJECT") "/.gitmodules"))
+  (subpath (string-append (param "PROJECT") "/.vscode"))
+  (subpath (string-append (param "PROJECT") "/.idea"))
+  (subpath (string-append (param "PROJECT") "/.git/hooks"))
+  (literal (string-append (param "PROJECT") "/.git/config"))
+  (literal (string-append (param "PROJECT") "/HEAD"))
+  (literal (string-append (param "PROJECT") "/config")))
+
+;; Moving the .claude directory itself would bypass the rules above (sandbox-runtime blocks
+;; unlink/create on ancestors of protected paths).
+(deny file-write-unlink file-write-create
+  (literal (string-append (param "PROJECT") "/.claude")))
+
+;; Signals and process info only within the same sandbox.
+(deny signal)
+(allow signal (target same-sandbox))
+(deny process-info*)
+(allow process-info* (target same-sandbox))
