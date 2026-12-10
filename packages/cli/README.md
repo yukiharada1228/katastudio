@@ -67,7 +67,9 @@ registryを変更したら `npm run pin:registry -w @katastudio/cli` で固定�
 | lock-modules・lock-core | module lock（読めなければ error と `lock/*` の診断）と同梱registryの照合、`.studio/core.json` のテンプレート版と lock の coreVersion の一致 |
 | lock-package | `package-lock.json` のルート項目の依存が `package.json` と一致し、lockのモジュールのnpm依存が `package.json` に完全固定版で入っていること |
 | database-local | starter の `db:status`（E26-02）と同じ意味: wrangler.jsonc から Miniflare のファイル名を求め、`d1_migrations` と `migrations/` を比べる。未作成は uninitialized（warning）、読めない・位置が決まらない・別のWranglerのDBがあれば unknown（pending は null。「適用するものは無い」としない）。WALのDBの元ファイルに触れないよう、主ファイルと `-wal` をOSの一時ディレクトリへ写して読む。宣言スキーマとの差分・未生成の変更は `npm run db:status` が見る |
-| secrets | lockのモジュールの manifest の requiredSecrets を、Wrangler が読むローカルの秘密ファイル（`.dev.vars` があればそれだけ、無ければ `.env`・`.env.local`）の名前と照合する。出すのは名前・必須か・set／unset だけで、値は保持も出力もしない。必須の未設定は error、ファイルが symlink 等で読めなければ unknown |
+| secrets | lockのモジュールの manifest の requiredSecrets を、Wrangler が読むローカルの秘密ファイル（`.dev.vars` があればそれだけ、無ければ `.env`・`.env.local`）の名前と照合する。出すのは名前・必須か・set／unset だけで、値は保持も出力もしない。未設定の名前は `requiredSecrets`（人間向けモードでは `not set:` の行）に出し、文言には件数だけを書く。必須の未設定は error、ファイルが symlink 等で読めなければ unknown |
+
+プロジェクトから読んだ値（engines.node の範囲、版、秘密の名前）は data の欄にだけ入れ、`message` には繰り返さない。どの項目の文言も `SingleLineTextSchema`（1行・200文字以内）に収まり、範囲の区切りは空白だけ（タブ・改行を含む engines.node は使えない範囲として warning）、65文字以上の版は読めないものとして扱う。
 
 doctor 自身はプロジェクト・DBへ書かず、プログラム（npm・Wrangler・drizzle-kit・Python）を起動せず、ネットワークを使わない。書込みは共通枠が全コマンドで追記する操作ログの1行だけ（ADR-030）。
 

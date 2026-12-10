@@ -12,7 +12,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { describe, expect, it } from 'vitest';
 import { CORE_RECORD_PATH } from '../../src/contracts/core.ts';
 import { CommandOutputSchema, type CommandOutput } from '../../src/contracts/output.ts';
-import { diagnose, DoctorDataSchema, miniflareObjectId, satisfiesRange, stripJsonc, type DoctorCheck, type DoctorData } from '../../src/commands/doctor.ts';
+import { diagnose, DoctorDataSchema, miniflareObjectId, satisfiesRange, stripJsonc, summarize, type DoctorCheck, type DoctorData } from '../../src/commands/doctor.ts';
 import { verifyBundledRegistry } from '../../src/registry/verify.ts';
 import { CANARY } from '../helpers.ts';
 import { expectGolden } from './golden.ts';
@@ -201,7 +201,7 @@ describe('kata doctor --json', () => {
     expect(check('secrets')).toEqual({
       id: 'secrets',
       status: 'error',
-      message: 'required secret(s) not set in .dev.vars: BETTER_AUTH_SECRET',
+      message: '1 required secret(s) not set in .dev.vars (requiredSecrets names them)',
       source: '.dev.vars',
       requiredSecrets: [
         { module: 'auth', name: 'BETTER_AUTH_SECRET', required: true, state: 'unset' },
@@ -216,7 +216,7 @@ describe('kata doctor --json', () => {
     const human = await kata(['doctor'], { cwd: project, registry });
     expect(human.code).toBe(2);
     expectNoLeak(human, project);
-    expect(human.stderr).toContain('BETTER_AUTH_SECRET');
+    expect(human.stdout).toContain('not set: BETTER_AUTH_SECRET (auth)');
   });
 
   it('AT03: with no secrets file the required secret is unset; once set it is ok', async () => {
@@ -354,6 +354,68 @@ describe('kata doctor --json', () => {
     expectNoLeak(r, project);
     writeFile(project, '.studio/modules.lock.json', `${JSON.stringify({ schemaVersion: 1, coreVersion: '0.2.0', modules: [] })}\n`);
     expect((await doctor(project)).check('lock-core')).toMatchObject({ status: 'error', templateVersion: '0.1.0', lockCoreVersion: '0.2.0' });
+  });
+
+  it('contract: values taken from the project never push a message out of the output contract (no internal-error)', async () => {
+    // A tab or newline in engines.node is not a usable range (warning), and a range is never repeated in a message.
+    for (const engines of ['>=26.0.0\n<27', '>=26.0.0\t<27']) {
+      const r = await doctor(doctorProject('engines-ws', { engines }));
+      expect(r.code).toBe(0);
+      expect(r.check('runtime-node')).toMatchObject({ status: 'warning', required: null });
+    }
+    // A 140-character range: kept in `required`, the message stays within 200 characters (error and unknown forms).
+    const longRange = `>=99.0.0${' '.repeat(128)}<100`;
+    expect(longRange).toHaveLength(140);
+    const long = await doctor(doctorProject('engines-long', { engines: longRange }));
+    expect(long.code).toBe(2);
+    expect(long.check('runtime-node')).toMatchObject({ status: 'error', required: longRange });
+    const unknownRange = `${'^1.0.0 '.repeat(20)}`;
+    expect(unknownRange).toHaveLength(140);
+    const unknown = await doctor(doctorProject('engines-unknown', { engines: unknownRange }));
+    expect(unknown.code).toBe(0);
+    expect(unknown.check('runtime-node')).toMatchObject({ status: 'unknown', required: unknownRange });
+
+    // Versions longer than SemverSchema's 64 characters are not read as versions; 64-character ones fit every message.
+    const v64 = (base: string) => `${base}-${'a'.repeat(63 - base.length)}`;
+    expect(v64('7.0.2')).toHaveLength(64);
+    const versions = doctorProject('versions', { extraDevDependencies: { '@typescript/native': `npm:typescript@${v64('7.0.2')}`, wrangler: v64('4.167.0') } });
+    writeFile(versions, 'node_modules/@typescript/native/package.json', `{ "version": "${v64('7.0.3')}" }\n`);
+    writeFile(versions, 'node_modules/wrangler/package.json', `{ "version": "4.167.0-${'b'.repeat(80)}" }\n`);
+    writeFile(versions, '.studio/modules.lock.json', `${JSON.stringify({ schemaVersion: 1, coreVersion: v64('0.2.0'), modules: [] })}\n`);
+    const core = JSON.parse(readFileSync(join(versions, CORE_RECORD_PATH), 'utf8')) as { template: { version: string } };
+    core.template.version = v64('0.1.0');
+    writeFile(versions, CORE_RECORD_PATH, `${JSON.stringify(core)}\n`);
+    const vr = await doctor(versions);
+    expect(vr.code).toBe(2);
+    expect(vr.check('runtime-typescript')).toMatchObject({ status: 'error', required: v64('7.0.2'), installed: v64('7.0.3') });
+    expect(vr.check('runtime-wrangler')).toMatchObject({ status: 'warning', required: v64('4.167.0'), installed: null });
+    expect(vr.check('lock-core')).toMatchObject({ status: 'error', templateVersion: v64('0.1.0'), lockCoreVersion: v64('0.2.0') });
+    // A pin longer than 64 characters is not an exact pin.
+    const longPin = doctorProject('long-pin', { extraDevDependencies: { wrangler: `4.167.0-${'c'.repeat(80)}` } });
+    expect((await doctor(longPin)).check('runtime-wrangler')).toMatchObject({ status: 'warning', required: null });
+
+    // The longest fixed reason for an unknown database (wrangler.jsonc migrations settings) fits as well.
+    const migrations = doctorProject('migrations-dir');
+    writeFile(migrations, 'wrangler.jsonc', WRANGLER_JSONC.replace('"migrations_dir": "migrations"', '"migrations_dir": "db"'));
+    const mr = await doctor(migrations);
+    expect(mr.code).toBe(2);
+    expect(mr.check('database-local')).toMatchObject({ status: 'unknown', pending: null });
+
+    // 32 unset required secrets with 64-character names: listed in requiredSecrets only, not in the message.
+    const many = doctorProject('many-secrets', { extraDevDependencies: { 'better-auth': '1.7.29' } });
+    installAuth(many, registry.manifestSha256.auth!);
+    const v = verifyBundledRegistry(registry);
+    if (!v.ok) throw new Error('fixture registry');
+    const names = Array.from({ length: 32 }, (_, i) => `S${String(i).padStart(2, '0')}${'_'.repeat(61)}`);
+    const wide = {
+      ...v.registry,
+      modules: v.registry.modules.map((m) => (m.name === 'auth' ? { ...m, manifest: { ...m.manifest, requiredSecrets: names.map((name) => ({ name, purpose: "test secret", required: true })) } } : m)),
+    };
+    const { checks } = diagnose({ projectRoot: many, registry: wide }, NODE);
+    expect(DoctorDataSchema.safeParse({ summary: summarize(checks), checks }).success).toBe(true);
+    const secrets = checks.find((c) => c.id === 'secrets') as Extract<DoctorCheck, { id: 'secrets' }>;
+    expect(secrets).toMatchObject({ status: 'error', message: '32 required secret(s) not set in .dev.vars (requiredSecrets names them)' });
+    expect(secrets.requiredSecrets.map((r) => r.name)).toEqual(names);
   });
 
   it('outside a project: invalid-input (exit 2), nothing read or written', async () => {

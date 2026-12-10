@@ -14,7 +14,7 @@
     {
       "ruleId": "doctor/runtime-node",
       "severity": "error",
-      "message": "Node.js <node-version> does not satisfy engines.node >=99.0.0 <100; install a Node.js that does"
+      "message": "Node.js <node-version> does not satisfy package.json engines.node; install a Node.js that does"
     }
   ],
   "data": {
@@ -29,14 +29,14 @@
       {
         "id": "runtime-node",
         "status": "error",
-        "message": "Node.js <node-version> does not satisfy engines.node >=99.0.0 <100; install a Node.js that does",
+        "message": "Node.js <node-version> does not satisfy package.json engines.node; install a Node.js that does",
         "required": ">=99.0.0 <100",
         "actual": "<node-version>"
       },
       {
         "id": "runtime-typescript",
         "status": "ok",
-        "message": "TypeScript 7 (node_modules/@typescript/native/bin/tsc) 7.0.2",
+        "message": "TypeScript 7.0.2",
         "path": "node_modules/@typescript/native/bin/tsc",
         "required": "7.0.2",
         "installed": "7.0.2"

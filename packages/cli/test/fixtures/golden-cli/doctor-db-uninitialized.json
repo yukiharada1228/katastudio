@@ -29,14 +29,14 @@
       {
         "id": "runtime-node",
         "status": "ok",
-        "message": "Node.js <node-version> satisfies >=26.0.0 <27",
+        "message": "Node.js <node-version> satisfies package.json engines.node",
         "required": ">=26.0.0 <27",
         "actual": "<node-version>"
       },
       {
         "id": "runtime-typescript",
         "status": "ok",
-        "message": "TypeScript 7 (node_modules/@typescript/native/bin/tsc) 7.0.2",
+        "message": "TypeScript 7.0.2",
         "path": "node_modules/@typescript/native/bin/tsc",
         "required": "7.0.2",
         "installed": "7.0.2"

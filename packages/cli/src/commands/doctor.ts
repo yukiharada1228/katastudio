@@ -50,6 +50,8 @@ const MAX_CONFIG_BYTES = 1024 * 1024;
 const MAX_PACKAGE_LOCK_BYTES = 32 * 1024 * 1024;
 const MAX_DATABASE_BYTES = 1024 * 1024 * 1024;
 const MAX_LISTED = 100;
+/** SemverSchema's length limit: a longer version read from the project is treated as unreadable. */
+const SEMVER_MAX = 64;
 /** Migration folder names as drizzle-kit writes them (starter scripts/db/lib/migrations.ts MIGRATION_NAME). */
 const MIGRATION_ID = /^\d{14}_[a-z0-9_]{1,96}$/;
 const D1_BINDING = 'DB';
@@ -223,8 +225,12 @@ const FILE_STATE_TEXT: Record<Exclude<z.infer<typeof FileState>, 'valid'>, strin
 function installedVersion(root: string, pkg: string): string | null {
   const r = readJson(root, `node_modules/${pkg}/package.json`, MAX_CONFIG_BYTES);
   if (r.state !== 'valid' || !isObject(r.json)) return null;
-  const v = r.json.version;
-  return typeof v === 'string' && SEMVER_PATTERN.test(v) ? v : null;
+  return semverOrNull(r.json.version);
+}
+
+/** A version that fits SemverSchema (the pattern and its 64-character limit), or null. */
+function semverOrNull(v: unknown): string | null {
+  return typeof v === 'string' && v.length <= SEMVER_MAX && SEMVER_PATTERN.test(v) ? v : null;
 }
 
 /** The exact version a devDependency pins: `1.2.3` or the alias form `npm:<name>@1.2.3`. */
@@ -235,7 +241,7 @@ function pinnedVersion(pkg: Record<string, unknown> | null, name: string): strin
     if (!isObject(deps) || typeof deps[name] !== 'string') continue;
     const spec = deps[name];
     const m = /^(?:npm:(?:@[a-z0-9._-]+\/)?[a-z0-9._-]+@)?(.+)$/.exec(spec);
-    return m && SEMVER_PATTERN.test(m[1]!) ? m[1]! : null;
+    return m ? semverOrNull(m[1]) : null;
   }
   return null;
 }
@@ -244,18 +250,21 @@ function pinnedVersion(pkg: Record<string, unknown> | null, name: string): strin
 
 function checkNode(pkg: Record<string, unknown> | null, actual: string): DoctorCheck {
   const engines = pkg?.engines;
-  const required = isObject(engines) && typeof engines.node === 'string' && engines.node.length <= 140 && /^[0-9A-Za-z.<>=^~|*x\s-]*$/.test(engines.node) ? engines.node : null;
+  // Only spaces separate comparators (no tab or newline). The range is reported in `required` only, never in the
+  // message, so a 140-character range cannot push the message past SingleLineTextSchema's 200 characters.
+  const required = isObject(engines) && typeof engines.node === 'string' && engines.node.length <= 140 && /^[0-9A-Za-z.<>=^~|*x -]*$/.test(engines.node) ? engines.node : null;
   if (required === null) return { id: 'runtime-node', status: 'warning', message: 'package.json declares no usable engines.node; the Node.js version was not checked', required: null, actual };
   const ok = satisfiesRange(actual, required);
-  if (ok === null) return { id: 'runtime-node', status: 'unknown', message: `engines.node "${required}" uses a range form kata does not evaluate (use >=A <B)`, required, actual };
+  if (ok === null) return { id: 'runtime-node', status: 'unknown', message: 'package.json engines.node uses a range form kata does not evaluate (use >=A <B)', required, actual };
   return ok
-    ? { id: 'runtime-node', status: 'ok', message: `Node.js ${actual} satisfies ${required}`, required, actual }
-    : { id: 'runtime-node', status: 'error', message: `Node.js ${actual} does not satisfy engines.node ${required}; install a Node.js that does`, required, actual };
+    ? { id: 'runtime-node', status: 'ok', message: `Node.js ${actual} satisfies package.json engines.node`, required, actual }
+    : { id: 'runtime-node', status: 'error', message: `Node.js ${actual} does not satisfy package.json engines.node; install a Node.js that does`, required, actual };
 }
 
 function checkTool(root: string, pkg: Record<string, unknown> | null, id: 'runtime-typescript' | 'runtime-wrangler'): DoctorCheck {
   const name = id === 'runtime-typescript' ? TS_PACKAGE : 'wrangler';
-  const label = id === 'runtime-typescript' ? `TypeScript 7 (${TSC_PATH})` : 'Wrangler';
+  // The compiler path is in the `path` field; keeping it out of the message leaves room for two 64-character versions.
+  const label = id === 'runtime-typescript' ? 'TypeScript' : 'Wrangler';
   const required = pinnedVersion(pkg, name);
   let installed = installedVersion(root, name);
   const extra = id === 'runtime-typescript' ? { path: TSC_PATH } : {};
@@ -348,7 +357,7 @@ function readAppliedMigrations(databaseFile: string): string[] | null {
 
 function checkDatabase(root: string, wrangler: WranglerD1 | null): DoctorCheck {
   const ids = migrationIds(root);
-  const unknown = (message: string): DoctorCheck => ({ id: 'database-local', status: 'unknown', message: `local D1 database: unknown (${message}); nothing is known about which migrations are applied`, database: 'unknown', migrationsTotal: ids?.length ?? 0, applied: null, pending: null, appliedButMissing: null });
+  const unknown = (message: string): DoctorCheck => ({ id: 'database-local', status: 'unknown', message: `local D1 database unknown, applied migrations not known: ${message}`, database: 'unknown', migrationsTotal: ids?.length ?? 0, applied: null, pending: null, appliedButMissing: null });
   if (ids === null) return unknown('migrations is not a directory');
   if (wrangler === null) return unknown('wrangler.jsonc could not be read');
   if (wrangler.problem !== null) return unknown(wrangler.problem);
@@ -413,7 +422,7 @@ function checkLockCore(root: string, lock: ModuleLock | null): DoctorCheck {
   if (parsed === null || !parsed.success) return { id: 'lock-core', status: 'error', message: `${CORE_RECORD_PATH} cannot be read or does not match its schema`, state: 'invalid', templateVersion: null, lockCoreVersion };
   const templateVersion = parsed.data.template.version;
   if (lockCoreVersion !== null && lockCoreVersion !== templateVersion)
-    return { id: 'lock-core', status: 'error', message: `core template ${templateVersion} (${CORE_RECORD_PATH}) differs from coreVersion ${lockCoreVersion} of ${LOCK_PATH}`, state: 'present', templateVersion, lockCoreVersion };
+    return { id: 'lock-core', status: 'error', message: `core template ${templateVersion} differs from the lock's coreVersion ${lockCoreVersion}`, state: 'present', templateVersion, lockCoreVersion };
   return { id: 'lock-core', status: 'ok', message: `core template ${templateVersion}${lockCoreVersion === null ? '' : `, the same as the lock's coreVersion`}`, state: 'present', templateVersion, lockCoreVersion };
 }
 
@@ -487,7 +496,7 @@ function checkSecrets(root: string, lock: ModuleLock | null, registry: VerifiedR
   const unsetRequired = rows.filter((r) => r.required && r.state === 'unset');
   if (set === null) return { id: 'secrets', status: 'unknown', message: `the local secrets file (${source}) cannot be read (symlinks are not followed); only its names would be read`, source, requiredSecrets: rows };
   if (unsetRequired.length > 0)
-    return { id: 'secrets', status: 'error', message: `required secret(s) not set in ${source === 'none' ? '.dev.vars' : source}: ${unsetRequired.map((r) => r.name).join(', ')}`, source, requiredSecrets: rows };
+    return { id: 'secrets', status: 'error', message: `${unsetRequired.length} required secret(s) not set in ${source === 'none' ? '.dev.vars' : source} (requiredSecrets names them)`, source, requiredSecrets: rows };
   if (unknownModules > 0) return { id: 'secrets', status: 'unknown', message: `${unknownModules} locked module(s) are not in the bundled registry, so their secrets are not known`, source, requiredSecrets: rows };
   return { id: 'secrets', status: 'ok', message: `every required secret is set in ${source}`, source, requiredSecrets: rows };
 }
@@ -571,7 +580,11 @@ export const command = defineCommand<DoctorData>({
     if (!d) return [];
     const width = Math.max(...d.checks.map((c) => c.id.length));
     return [
-      ...d.checks.map((c) => `${c.status.padEnd(14)} ${c.id.padEnd(width)}  ${c.message}`),
+      ...d.checks.flatMap((c) => [
+        `${c.status.padEnd(14)} ${c.id.padEnd(width)}  ${c.message}`,
+        // The names of unset required secrets are data (requiredSecrets), not part of the bounded message.
+        ...(c.id === 'secrets' ? c.requiredSecrets.filter((r) => r.required && r.state === 'unset').map((r) => `${''.padEnd(14)} ${''.padEnd(width)}  not set: ${r.name} (${r.module})`) : []),
+      ]),
       `${d.summary.ok} ok, ${d.summary.warning} warning, ${d.summary.error} error, ${d.summary.unknown} unknown, ${d.summary.notApplicable} not applicable`,
     ];
   },
