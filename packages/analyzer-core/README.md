@@ -38,6 +38,7 @@ limit <maxFiles>\n            ファイル数の上限で打ち切ったとき�
 | `.DS_Store`・`Thumbs.db`・AppleDouble（`._*`）・`*.tsbuildinfo` | 無視（E13-03で、macOSのtarが作る `._*.ts` がLinuxでだけ出力を変えた） |
 | `.env`・`.env.*`（`.env.example` を除く）・`.dev.vars*` | 無視。秘密はhashにも入れない（短い秘密は内容hashから総当たりで戻せるため） |
 | symlink（ファイル・ディレクトリ・プロジェクト外・リンク切れ） | 辿らない。`skipped`（reason `symlink`）に載せ、リンク先は読まない |
+| ルート自体がsymlink（macOSの `/tmp`・`/var` 等） | 利用者が選んだディレクトリとして1度だけ実パスに解決し、その下のsymlinkは辿らない |
 | 同じディレクトリで大文字小文字（またはUnicode正規化）だけが異なる名前 | 全部を `skipped`（reason `case-collision`）。契約が拒否し、大文字小文字を区別しないFSで曖昧なため |
 | 契約のパスにできない名前（`:`・`\`・制御文字等） | `problems`（`invalid-path`、名前はJSONエスケープ）。推測で別名にしない |
 | FIFO・socket等 | `skipped`（reason `special`） |
@@ -46,6 +47,7 @@ limit <maxFiles>\n            ファイル数の上限で打ち切ったとき�
 | `maxFiles`（既定20000）を超えるファイル数 | 正規の走査順で打ち切り、`limitExceeded`・`partial`。どのファイルを残すかも決定的 |
 | `maxDepth`（既定64）より深いディレクトリ | `skipped`（reason `depth-limit`）、`partial` |
 
+- `revisionOfFiles`／`fileSetFromPaths` に渡したパスも同じ方針: ルート（またはその実パス）からファイルまでの各ディレクトリをlstatで確かめ、symlinkのディレクトリを経由するパスは読まずにそのリンクを `skipped`（`computeRevision` と同じエントリ）に載せる。呼び出し側が実パスを渡すことには依存しない（TypeScriptは `preserveSymlinks` でリンクのパスを返す）。ファイルはO_NOFOLLOWで開き、開いた後のfstatでlstat時と同じファイルかを確かめる。確認と読み込みの間に親ディレクトリを差し替える競合は残る（Nodeの同期APIでは閉じられない）。
 - `.gitignore` は読まない。TypeScriptのAnalyzerは、独自の走査でなくtsconfigのProgramのファイル集合を `revisionOfFiles` に渡す（E13-03 §7）。
 - 走査順は、各ディレクトリの名前をNFCにしてUTF-16コード単位順に並べた深さ優先。`readdir` の返す順（FS依存）には依存しない（試験は `reorder` で逆順・乱順を与えて確かめる）。
 - 上限の既定値はこのハーネスの暫定値で、解析の時間・ファイル数・メモリの上限はE17-01で実測して決める（推測）。
@@ -75,6 +77,6 @@ checkGolden(formatEnvelopeGolden(envelope), goldenPath, { update: goldenUpdateRe
 
 ## 試験
 
-- `test/revision.test.ts`: 列挙順・チェックアウト先に依らないrevision（AT01）、1バイトの変更でrevisionが変わる（AT02）、NFD名、symlink（ファイル・ディレクトリ・プロジェクト外・リンク切れ）、大文字小文字の衝突（区別するFSでだけ実行）、バイナリ・巨大ファイル、既定の無視規則と秘密ファイル（canaryが結果に出ない）、ファイル数・深さの上限による部分結果、契約にできない名前、Programのファイル一覧からのrevision
+- `test/revision.test.ts`: 列挙順・チェックアウト先に依らないrevision（AT01）、1バイトの変更でrevisionが変わる（AT02）、NFD名、symlink（ファイル・ディレクトリ・プロジェクト外・リンク切れ）、大文字小文字の衝突（区別するFSでだけ実行）、バイナリ・巨大ファイル、既定の無視規則と秘密ファイル（canaryが結果に出ない）、ファイル数・深さの上限による部分結果、契約にできない名前、Programのファイル一覧からのrevision（symlinkの親ディレクトリ・ファイル自体のsymlink・symlinkのルート）
 - `test/golden.test.ts`: goldenとの不一致が差分つきで失敗する（AT03）、CRLF、goldenが無い場合、明示フラグでだけ更新・CIでは拒否、差分の形式、envelopeの正規形
 - `test/fixtures-determinism.test.ts`: `tests/fixtures/analyzer/` の§10.4の13件が、10通りの訪問順で同じ列挙・revisionになり、`revisions.golden.json` と一致する。CIの `determinism` ジョブがUbuntuとmacOSでこのファイルと `revision.test.ts` を実行する（`npm run test:determinism`）

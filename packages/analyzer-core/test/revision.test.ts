@@ -1,5 +1,5 @@
 // Revision hash and stable enumeration (E13-02-AT01, AT02; Test Plan Edge/Failure/Security).
-import { appendFileSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, mkdirSync, readFileSync, realpathSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RevisionSchema } from '@katastudio/graph-contract';
 import { describe, expect, it } from 'vitest';
@@ -249,6 +249,50 @@ describe('revisionOfFiles (file list from a tsconfig Program)', () => {
     expect(set.files.map((f) => f.path)).toEqual(['src/a.ts']);
     expect(set.problems.map((p) => p.code).sort()).toEqual(['outside-root', 'outside-root', 'unreadable']);
     expect(JSON.stringify(set.problems)).not.toContain(root);
+  });
+});
+
+describe('revisionOfFiles symlink policy (Security)', () => {
+  it('Security: does not read a file through a symlinked parent directory (outside or inside the project)', () => {
+    const outside = tmpProject({ 'secret.ts': CANARY, 'deep/secret.ts': CANARY });
+    const root = tmpProject({ 'src/a.ts': 'a', 'lib/x.ts': 'x' });
+    symlinkSync(outside, join(root, 'src', 'ext'), 'dir');
+    symlinkSync(join(root, 'lib'), join(root, 'src', 'lib-link'), 'dir');
+    const paths = ['src/a.ts', 'src/ext/secret.ts', join(root, 'src/ext/deep/secret.ts'), 'src/lib-link/x.ts', 'src/ext'];
+    const r = revisionOfFiles(root, paths);
+    expect(r.files.map((f) => f.path)).toEqual(['src/a.ts']);
+    expect(r.skipped).toEqual([
+      { path: 'src/ext', type: 'symlink', reason: 'symlink' },
+      { path: 'src/lib-link', type: 'symlink', reason: 'symlink' },
+    ]);
+    expect(formatGolden(r)).not.toContain(CANARY);
+    // the link entry is the same one computeRevision lists, and the target's content does not enter the revision
+    expect(computeRevision(root).skipped).toEqual(r.skipped);
+    const before = r.revision;
+    appendFileSync(join(outside, 'secret.ts'), 'more');
+    expect(revisionOfFiles(root, paths).revision).toBe(before);
+  });
+
+  it('Security: a symlink as the file itself is skipped, and a non-directory parent is a problem', () => {
+    const outside = tmpProject({ 'secret.ts': CANARY });
+    const root = tmpProject({ 'src/a.ts': 'a' });
+    symlinkSync(join(outside, 'secret.ts'), join(root, 'src', 'link.ts'));
+    const r = revisionOfFiles(root, ['src/link.ts', 'src/a.ts/child.ts', 'src/a.ts']);
+    expect(r.files.map((f) => f.path)).toEqual(['src/a.ts']);
+    expect(r.skipped).toEqual([{ path: 'src/link.ts', type: 'symlink', reason: 'symlink' }]);
+    expect(r.problems.map((p) => [p.code, p.path])).toEqual([['unreadable', 'src/a.ts/child.ts']]);
+    expect(formatGolden(r)).not.toContain(CANARY);
+  });
+
+  it('a symlinked root is resolved once: link or real paths give the same revision as the real root', () => {
+    const real = tmpProject({ 'src/a.ts': 'a', 'src/b.ts': 'b' });
+    const holder = tmpProject({});
+    const linkRoot = join(holder, 'project-link');
+    symlinkSync(real, linkRoot, 'dir');
+    const expected = computeRevision(real).revision;
+    expect(computeRevision(linkRoot).revision).toBe(expected);
+    expect(revisionOfFiles(linkRoot, ['src/a.ts', join(linkRoot, 'src/b.ts')]).revision).toBe(expected);
+    expect(revisionOfFiles(linkRoot, [join(realpathSync(real), 'src/a.ts'), 'src/b.ts']).revision).toBe(expected);
   });
 });
 

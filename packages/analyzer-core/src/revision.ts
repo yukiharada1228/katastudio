@@ -9,8 +9,11 @@
 //   - ignore rules: VCS/dependency/build-output directories, OS metadata (`.DS_Store`, AppleDouble `._*`) and local
 //     secret files (`.env*`, `.dev.vars*`) are not listed and not hashed. `.gitignore` is NOT read: analyzers that
 //     work from a tsconfig Program use `revisionOfFiles` with the Program's file list instead (E13-03 §7).
-//   - symlinks are never followed (neither files nor directories): they are listed as skipped and their target is
-//     not read, so a link cannot pull files from outside the project into the analysis.
+//   - symlinks below the root are never followed (neither files nor directories, nor a linked parent directory of a
+//     path given to `fileSetFromPaths`): they are listed as skipped and their target is not read, so a link cannot
+//     pull files from outside the project into the analysis. Files are opened with O_NOFOLLOW where the OS has it.
+//     The root itself may be a symlink (macOS `/tmp`, `/var` are): it is the directory the user chose, and it is
+//     resolved once to its real path before anything below it is listed.
 //   - names that differ only by case (or only by Unicode normalization) in one directory are all skipped
 //     (`case-collision`): the contract rejects such paths and they are ambiguous on case-insensitive file systems.
 //   - binary files (a NUL byte in the first 8000 bytes, as git does) and files over `maxFileBytes` are hashed but
@@ -19,7 +22,7 @@
 //     The walk order is canonical, so which files are kept is deterministic too.
 // The analyzed code is never imported or executed; files are only read.
 import { createHash } from 'node:crypto';
-import { closeSync, lstatSync, openSync, readSync, readdirSync, type Stats } from 'node:fs';
+import { closeSync, constants, fstatSync, lstatSync, openSync, readSync, readdirSync, realpathSync, type Stats } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { compareStrings, pathProblem, toContractPath } from '@katastudio/graph-contract';
 
@@ -153,7 +156,7 @@ const caseKey = (s: string): string => s.toLowerCase();
 
 /** Lists the project's files in a canonical order (see the policy at the top of this file). */
 export function enumerateFiles(root: string, options: EnumerateOptions = {}): FileSet {
-  const absRoot = resolve(root);
+  const absRoot = realRootOf(root);
   const maxFiles = options.maxFiles ?? DEFAULT_LIMITS.maxFiles;
   const maxDepth = options.maxDepth ?? DEFAULT_LIMITS.maxDepth;
   const useDefaults = options.defaultIgnores ?? true;
@@ -228,22 +231,43 @@ export function enumerateFiles(root: string, options: EnumerateOptions = {}): Fi
   return { files: files.sort(byPath), skipped: skipped.sort(byPath), problems: sortProblems(problems), limitExceeded, maxFiles };
 }
 
+/** The real path of the root (the root itself may be a symlink); the resolved path when it does not exist. */
+function realRootOf(root: string): string {
+  const abs = resolve(root);
+  try {
+    return realpathSync(abs);
+  } catch {
+    return abs;
+  }
+}
+
+/** The path of `abs` relative to `base` when it lies strictly inside it, else null (lexical check). */
+function inside(base: string, abs: string): string | null {
+  const rel = relative(base, abs);
+  return rel === '' || rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel) ? null : rel;
+}
+
 /**
  * Builds a file set from an explicit list (for example the source files of a tsconfig Program, as E13-03 §7
- * recommends). Paths may be absolute or relative to `root`; they must lie inside it. Symlinks are not followed
- * (TypeScript reports real paths, so a symlink here means the caller passed a link).
+ * recommends). Paths may be absolute or relative to `root` (or to its real path, when the root is a symlink); they
+ * must lie inside it. Symlinks are not followed: every directory between the root and the file is checked with
+ * lstat, and a path that runs through a linked directory is not read; the link is listed as skipped (reason
+ * `symlink`), as `enumerateFiles` lists it. A link as the file itself is skipped the same way. This does not rely
+ * on the caller passing real paths (with `preserveSymlinks` TypeScript reports link paths).
  */
 export function fileSetFromPaths(root: string, paths: readonly string[], options: { maxFiles?: number } = {}): FileSet {
   const absRoot = resolve(root);
+  const realRoot = realRootOf(root);
   const maxFiles = options.maxFiles ?? DEFAULT_LIMITS.maxFiles;
   const candidates: { path: string; fsPath: string; type: EntryType; size: number }[] = [];
   const skipped: SkippedEntry[] = [];
   const problems: EnumerationProblem[] = [];
   const seen = new Set<string>();
+  const skippedLinks = new Set<string>();
   for (const p of paths) {
     const abs = resolve(absRoot, p);
-    const rel = relative(absRoot, abs);
-    if (rel === '' || rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel)) {
+    const rel = inside(realRoot, abs) ?? inside(absRoot, abs);
+    if (rel === null) {
       problems.push({ code: 'outside-root', path: escapeName(p.normalize('NFC')), message: 'file is outside the project root' });
       continue;
     }
@@ -254,14 +278,42 @@ export function fileSetFromPaths(root: string, paths: readonly string[], options
     }
     if (seen.has(contract.path)) continue;
     seen.add(contract.path);
+    // walk from the real root, one name at a time, so that no symlink (file or parent directory) is followed
+    const segments = rel.split(sep);
+    let fsPath = realRoot;
+    let blocked = false;
+    for (let i = 0; i < segments.length - 1 && !blocked; i++) {
+      fsPath = join(fsPath, segments[i] ?? '');
+      let st: Stats;
+      try {
+        st = lstatSync(fsPath);
+      } catch (e) {
+        problems.push({ code: 'unreadable', path: contract.path, message: `cannot stat: ${(e as NodeJS.ErrnoException).code ?? 'error'}` });
+        blocked = true;
+        break;
+      }
+      if (st.isDirectory()) continue;
+      blocked = true;
+      const ancestor = contract.path.split('/').slice(0, i + 1).join('/');
+      if (st.isSymbolicLink()) {
+        if (!skippedLinks.has(ancestor)) skipped.push({ path: ancestor, type: 'symlink', reason: 'symlink' });
+        skippedLinks.add(ancestor);
+      } else problems.push({ code: 'unreadable', path: contract.path, message: 'a parent of the file is not a directory' });
+    }
+    if (blocked) continue;
+    fsPath = join(fsPath, segments[segments.length - 1] ?? '');
     let st: Stats;
     try {
-      st = lstatSync(abs);
+      st = lstatSync(fsPath);
     } catch (e) {
       problems.push({ code: 'unreadable', path: contract.path, message: `cannot stat: ${(e as NodeJS.ErrnoException).code ?? 'error'}` });
       continue;
     }
-    candidates.push({ path: contract.path, fsPath: abs, type: typeOf(st), size: st.size });
+    if (st.isSymbolicLink()) {
+      if (skippedLinks.has(contract.path)) continue;
+      skippedLinks.add(contract.path);
+    }
+    candidates.push({ path: contract.path, fsPath, type: typeOf(st), size: st.size });
   }
   candidates.sort(byPath);
   const groups = new Map<string, number>();
@@ -294,8 +346,19 @@ function hashFile(fsPath: string, maxFileBytes: number): { sha256: string; size:
   try {
     before = lstatSync(fsPath);
     if (!before.isFile()) return null;
-    fd = openSync(fsPath, 'r');
+    // O_NOFOLLOW: a file swapped for a link after the lstat is not opened (POSIX; Windows has no such flag)
+    fd = openSync(fsPath, constants.O_RDONLY | (constants.O_NOFOLLOW ?? 0));
   } catch {
+    return null;
+  }
+  try {
+    const opened = fstatSync(fd);
+    if (!opened.isFile() || opened.ino !== before.ino || opened.dev !== before.dev) {
+      closeSync(fd);
+      return null;
+    }
+  } catch {
+    closeSync(fd);
     return null;
   }
   const hash = createHash('sha256');
