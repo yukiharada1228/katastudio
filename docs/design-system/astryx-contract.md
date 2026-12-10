@@ -254,16 +254,18 @@ package.json の script:
 
 ### 10.2 ライセンス表示（O2）
 
-一次資料: MIT License の条件は「上記の著作権表示とこの許諾表示を、ソフトウェアのすべての複製または重要な部分に含める」の1つだけ。Astryx の著作権表示は `Copyright (c) 2026 Meta Platforms, Inc.`（`meta/astryx@63b4f0fd` の `LICENSE`）。公式テンプレート（`@astryxdesign/cli` の `assets/templates`）は1,641ファイル中1,628が先頭行 `// Copyright (c) Meta Platforms, Inc. and affiliates.` を持つ。
+一次資料: MIT License の条件は「上記の著作権表示とこの許諾表示を、ソフトウェアのすべての複製または重要な部分に含める」の1つだけ。Astryx の著作権表示は `Copyright (c) 2026 Meta Platforms, Inc.`（`meta/astryx@63b4f0fd` の `LICENSE`）。公式テンプレート（`@astryxdesign/cli` の `assets/templates`）は1,641ファイル中1,628が先頭行 `// Copyright (c) Meta Platforms, Inc. and affiliates.` を持つ。残る13件はすべてJSONでコメントを持てず、著作権表示行が無い（`components.generated.json`、`themes/<6テーマ>/palette.config.json`、`themes/<6テーマ>/<name>Palettes.generated.receipt.json`。tarball sha256 `bf891d92…` を2026-12-10に再展開して数えた）。`astryx template <id> <path>` の書込み（`api/template/copy/copy.mjs`）は、テンプレートを1ファイルそのままではなく、デモ用の内容・画像の参照を置き換え（`replaceTemplateDemos`）、アイコンを利用者の設定に合わせて書き換えて（`mapTemplateIcons`）書き、テンプレートID・出力先・ファイル名・所有パッケージを持つ receipt（`type: "template.copy"`）を返す。`astryx init` も `assets/templates/pages/<name>/page.tsx` を複製する（`api/init/run/run.mjs` 629行目）。
 
 決定:
 
 - **starter-ui・studio-ui・starter**: Astryx由来のソースを入れない（第2節を維持）。npm依存を import するだけでは Astryx のソースを複製しないため、表示ファイルは要らない。
 - **生成アプリで Astryx由来のソースを取り込んだ場合**（利用者または Claude Code が `npm run astryx -- template <id> <path>` を使う。swizzle 出力と `stylex.create` を含むテンプレートは第2節で禁止のまま）:
   1. 取り込んだファイル先頭の `Copyright (c) Meta Platforms, Inc. and affiliates.` 行を消さない。
-  2. 生成アプリのリポジトリのルートに **`THIRD_PARTY_NOTICES.md`** を置く。内容は、Astryx由来のファイルの一覧（パス、テンプレートID、`@astryxdesign/cli` の版）と、MIT License の全文（`Copyright (c) 2026 Meta Platforms, Inc.` を含む原文のまま）。
+  2. 生成アプリのリポジトリのルートに **`THIRD_PARTY_NOTICES.md`** を置く。内容は、Astryx由来のファイルの一覧（パス、テンプレートID、`@astryxdesign/cli` の版。テンプレートIDはファイル内容から導けないため、次項の由来の記録から取り、記録が無いファイルは「不明（記録なし）」とする）と、MIT License の全文（`Copyright (c) 2026 Meta Platforms, Inc.` を含む原文のまま）。
   3. 全文の原文は、固定版の `node_modules/@astryxdesign/cli/LICENSE`（0.7.20 の tarball にあり、SHA-256 `a6855be541fc8f446acd1bc4f2f8efce1ace6dce71dba32fcd8da553ee54b473` で上流の `LICENSE` と一致）から写す。core・theme-neutral の tarball には LICENSE ファイルが無いため使わない。
-- **作る主体**: starter のスクリプト `npm run notices`（E39-04 が `packages/starter/scripts/` に実装）が、ソース中の Meta の著作権表示行を持つファイルを集め、`THIRD_PARTY_NOTICES.md` を生成・更新する。Studio固有のUI Skill（E39-04）は、テンプレートを取り込んだら `npm run notices` を実行するよう Claude Code に指示する。E39-04 の検査は、Meta の著作権表示行を持つファイルがあるのに `THIRD_PARTY_NOTICES.md` が無い、または MIT の全文・著作権表示行・そのファイルのパスが欠けている場合に失敗する。初期 starter は該当ファイルを持たないため、`THIRD_PARTY_NOTICES.md` も持たない（E34-00・E34-01 で確認）。
+- **由来の記録（検出の主手段）**: 著作権表示行だけでは Astryx由来のファイルを取りこぼす。(i) 利用者や Claude Code が行を消した・`'use client'` や import の下へ動かしたファイル、(ii) コメントを持てないJSON（上記13件。どのCLIコマンドがこれらを生成アプリへ書くかは未確認）、(iii) その他行を持たないファイル、である。そこで、starter の npm script `astryx` は固定版CLIを直接ではなく、E39-04 が実装するラッパー `packages/starter/scripts/astryx.mjs` 経由で呼ぶ。ラッパーは、生成アプリへ書き込む呼出し（`template <id> <path>`、`init`、`theme` の書込み系）が成功したら、CLI の receipt（`template.copy` の `data.template`・`outputDir`・`fileName`・`package`。receipt を機械可読で受け取れない場合は、実行前後のファイル一覧と内容の差分）から書き込まれたファイルを特定し、生成アプリのルートの **`third-party-provenance.json`** に、パス・テンプレートID（またはコマンド）・`@astryxdesign/cli` の版・書込み直後の SHA-256・日付を追記する。記録は内容が変わってもパスが残る限り消さない（改変後も「重要な部分」を含みうるため）。固定版テンプレート集合との内容ハッシュ照合は、上記の置換で出力が原本と一致しないため主手段にしない（E39-04 が補助として加えるのは可）。
+- **作る主体**: starter のスクリプト `npm run notices`（E39-04 が `packages/starter/scripts/` に実装）が、`third-party-provenance.json` の記録と、ソース中（`node_modules`・ビルド出力を除く）のいずれかの行に `Copyright (c) Meta Platforms, Inc.` を含むファイル（先頭行に限らない）の和集合から `THIRD_PARTY_NOTICES.md` を生成・更新する。Studio固有のUI Skill（E39-04）は、テンプレートは必ず `npm run astryx -- template <id> <path>` で書き込み（パス無しで印字した出力を Claude Code が自分で書き写すことを禁じる）、取込み後に `npm run notices` を実行するよう Claude Code に指示する。E39-04 の検査は、(a) 記録または著作権表示行を持つファイルがあるのに `THIRD_PARTY_NOTICES.md` が無い、(b) MIT の全文・著作権表示行・そのファイルのパスが欠ける、(c) 記録のパスにファイルが無い（移動・削除。記録の更新を求める）、のいずれかで失敗する。負例fixtureに、著作権表示行を消したファイルと、ヘッダを持たないJSONを、記録付きで含める。初期 starter は該当ファイルを持たないため、`third-party-provenance.json` も `THIRD_PARTY_NOTICES.md` も持たない（E34-00・E34-01 で確認）。
+- **残る取りこぼし**: ラッパーを通らずに取り込み（印字した出力やドキュメント・`node_modules` からの手作業の写し）、かつ著作権表示行を持たない・消したファイルは、記録にも行の検索にも掛からず、検査は通ってしまう。Skill の指示と第11節の残余リスクで扱う。
 - 生成アプリの依存（Astryx の dist、StyleX、Figtree）は、利用者が自分のアプリをビルドして公開する際にビルド成果物へ入る。この表示は利用者自身の配布の判断で、KataStudio は配布しない（第10.3節）。Studio固有のUI Skill と starter の README で、公開時に依存のライセンス表示が要りうることを案内する（E39-04）。
 
 ### 10.3 同梱・再配布（O3）
@@ -297,6 +299,7 @@ package.json の script:
 - 依存するCSS・DOM機能（`light-dark()`、`@property`、`@starting-style`、`:has`、container query、anchor positioning、Popover API、`<dialog>`）について、公式の対応ブラウザ表は確認できていない。
 - Beta（0.x）で、約5.5か月に安定版56回（`docs/planning/research/06-astryx.md` §1.2）。版固定と更新手順（第9節）で扱う。
 - Claude Code が postinstall の案内を見て `astryx init` を実行しうる（第7節、検出はE39-04）。
+- Astryx由来のファイルの検出（第10.2節）は、ラッパー `astryx.mjs` の由来の記録と著作権表示行の検索に頼る。ラッパーを通らずに取り込まれ、かつ行を持たない（行を消した、コメントを持てないJSON。固定版テンプレートでは13件）ファイルは偽陰性になり、`THIRD_PARTY_NOTICES.md` 無しで検査が通る。CLI の receipt を機械可読で受け取れるか、`theme` 系のコマンドがテンプレートのJSONを生成アプリへ書くかは未確認（E39-04 で測る）。
 - 禁止パターン（第2節）は正規表現で、文字列の実行時組立・別ファイル経由の設定の合成等の意図的な回避は検出できない。`source` 条件を Vite・esbuild で有効にした場合の解決先は実測していない（Node の `--conditions` でのみ測定、第2.1節）。
 
 ## 12. 一次資料

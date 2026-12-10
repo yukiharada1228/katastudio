@@ -74,7 +74,7 @@
 
 - **名称**: 「Meta」の名称・ロゴ、「Astryx」の名称・ロゴを、KataStudioの製品名・パッケージ名・CLI名・Skill名・ドメイン・UIの外枠・宣伝に使わない。「Astryx」は事実の記述・ライセンス表示・文書でだけ、名前の文字だけで使う（Meta Open Source の Trademark Policy の指名的使用。https://opensource.fb.com/legal/trademark/ 、2026-12-10取得）。
 - **提携の否定**: KataStudioはMeta Platforms, Inc.と提携しておらず、推奨・後援も受けていない。AstryxとStyleXはMeta Platforms, Inc.がMIT Licenseで公開するオープンソースソフトウェアで、KataStudioはnpm registryから取得して使うだけである。
-- **表示**: starter-ui・studio-ui・starter にAstryx由来のソースを入れない。生成アプリに `astryx template` の出力を取り込んだ場合は、ファイル先頭の著作権表示行を残し、生成アプリのルートに `THIRD_PARTY_NOTICES.md`（MIT全文と、Astryx由来のファイルの一覧）を置く。作るのは starter の `npm run notices`（E39-04）。
+- **表示**: starter-ui・studio-ui・starter にAstryx由来のソースを入れない。生成アプリに `astryx template` の出力を取り込んだ場合は、ファイル先頭の著作権表示行を残し、生成アプリのルートに `THIRD_PARTY_NOTICES.md`（MIT全文と、Astryx由来のファイルの一覧）を置く。作るのは starter の `npm run notices`（E39-04）。Astryx由来のファイルは著作権表示行だけでなく、`npm run astryx` のラッパーが書込み時に残す由来の記録（`third-party-provenance.json`）でも特定する（行を消したコピーやコメントを持てないJSONを取りこぼさないため。ラッパーを通らず行も持たない取込みは検出できない）。
 - **同梱**: KataStudioの配布物にAstryx・StyleX・Figtreeのファイルと、それらを含むビルド済みバンドルを入れない。MITとOFL-1.1は表示を付ければ同梱を許すが、tarballにLICENSEが無いことと、ローカル専用（ADR-050）で同梱の必要が無いことから、同梱しない。同梱が必要になれば新しいADRで決める。
 
 ## 3. MIT対象（LICENSING.md）へ含める・依存させる第三者資産の両立性
