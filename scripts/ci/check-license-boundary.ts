@@ -1,10 +1,11 @@
 // Enforces the license boundary in LICENSING.md ("パス別の区分"):
-//  (a) every workspace package is listed in the table,
+//  (a) every workspace package, and every project excluded from the root workspaces (`!packages/starter`, own
+//      lockfile), is listed in the table,
 //  (b) package.json "license" and the package LICENSE file match its class,
 //  (c) an MIT package does not depend on a PolyForm Noncommercial package (any dependency kind).
 import { existsSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
-import { listWorkspaces } from './workspaces.ts';
+import { listSeparateProjects, listWorkspaces } from './workspaces.ts';
 
 export type LicenseClass = 'MIT' | 'PolyForm-Noncommercial-1.0.0' | 'UPSTREAM';
 
@@ -42,7 +43,8 @@ const norm = (s: string) => s.replace(/\r\n/g, '\n').trim();
 export function checkLicenseBoundary(root: string): string[] {
   const errors: string[] = [];
   const boundary = parseBoundary(readFileSync(join(root, 'LICENSING.md'), 'utf8'));
-  const workspaces = listWorkspaces(root);
+  // separate projects are not built by the root, but their license class still has to hold (LICENSING.md)
+  const workspaces = [...listWorkspaces(root), ...listSeparateProjects(root)];
   const classOfName = new Map<string, { dir: string; cls: LicenseClass }>();
   for (const w of workspaces) {
     const cls = boundary.get(w.dir);

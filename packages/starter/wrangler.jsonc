@@ -1,0 +1,17 @@
+{
+  // Local-only Workers configuration (ADR-050): `wrangler dev` and the tests use a local D1 database.
+  // No account, route or remote resource ID is configured here.
+  "name": "kata-starter",
+  "main": "apps/api/src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kata-starter-local",
+      "migrations_dir": "migrations",
+      "migrations_pattern": "migrations/*/migration.sql"
+    }
+  ]
+}

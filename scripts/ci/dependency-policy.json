@@ -4,6 +4,14 @@
     "fsevents": {
       "run": false,
       "reason": "Optional macOS file watcher pulled in by vite (vitest). npm infers `node-gyp rebuild` from its gypfile, but the package ships a prebuilt fsevents.node, so it works without the script."
+    },
+    "esbuild": {
+      "run": false,
+      "reason": "packages/starter (via wrangler and vitest). postinstall `node install.js` (0.28.2) checks the platform binary package @esbuild/<platform> (an optional dependency in the lockfile, installed by npm ci), downloads it from the registry outside the lockfile if it is missing, and replaces the JS shim with the binary. The runtime resolves the same platform package without it: the starter build (wrangler --dry-run) passes with ignore-scripts (E09-02)."
+    },
+    "workerd": {
+      "run": false,
+      "reason": "packages/starter (via wrangler/miniflare and @cloudflare/vitest-plugin). postinstall `node install.js` (1.20261119.1, 1.20261123.1) does the same as esbuild's for @cloudflare/workerd-<platform>: check, download outside the lockfile if missing, optimize. The runtime resolves the platform package without it: the starter tests run inside workerd with ignore-scripts (E09-02)."
     }
   },
   "audit": {

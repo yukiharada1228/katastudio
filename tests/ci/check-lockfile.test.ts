@@ -74,6 +74,14 @@ describe('lockfile check (E03-04-AT01)', () => {
     expect(() => lockfileOnlyChanges(['package-lock.json', 'x/package.json'], { workspaces: () => ['x/**'] })).toThrow(/unsupported workspace pattern/);
   });
 
+  it('treats a negated workspace directory as a project of its own (packages/starter)', () => {
+    const ws = { workspaces: (dir: string) => (dir === '.' ? ['apps/*', 'packages/*', '!packages/starter'] : []) };
+    expect(lockfileOnlyChanges(['package-lock.json', 'packages/starter/package.json'], ws)).toEqual(['package-lock.json']);
+    expect(lockfileOnlyChanges(['package-lock.json', 'packages/skills/package.json'], ws)).toEqual([]);
+    expect(lockfileOnlyChanges(['packages/starter/package-lock.json', 'packages/starter/package.json'], ws)).toEqual([]);
+    expect(lockfileOnlyChanges(['packages/starter/package-lock.json', 'package.json'], ws)).toEqual(['packages/starter/package-lock.json']);
+  });
+
   it('does not count a manifest edit that leaves the dependency fields unchanged', () => {
     const before = JSON.stringify({ name: 'r', scripts: { a: 'x' }, devDependencies: { vitest: '5.1.2' } });
     expect(dependencyFieldsChanged(before, JSON.stringify({ name: 'r', scripts: { a: 'y' }, devDependencies: { vitest: '5.1.2' } }))).toBe(false);

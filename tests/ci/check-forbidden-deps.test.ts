@@ -63,6 +63,22 @@ describe('forbidden-dependency check (E03-04-AT04)', () => {
     expect(checkSources(root, ['packages/module-registry/ai/index.ts'], policy)).toEqual([]);
   });
 
+  // E09-02 review: packages/starter is negated out of the root workspaces (own lockfile); its manifest and its
+  // lockfile (transitive dependencies) must still be checked.
+  it('checks the manifest and the own lockfile of a project excluded from the root workspaces', () => {
+    const lockOf = (packages: object) => ({ name: 'kata-starter', lockfileVersion: 3, packages: { '': {}, ...packages } });
+    const root = tmpRepo({
+      'package.json': { private: true, workspaces: ['packages/*', '!packages/starter'] },
+      'package-lock.json': { name: 'root', lockfileVersion: 3, packages: { '': {} } },
+      'packages/starter/package.json': { name: 'kata-starter', dependencies: { '@anthropic-ai/sdk': '0.70.0', hono: '4.0.0' } },
+      'packages/starter/package-lock.json': lockOf({ 'node_modules/hono': { version: '4.0.0' }, 'node_modules/x/node_modules/ai': { version: '5.0.0' } }),
+    });
+    expect(checkRepository(root, [], empty).map((f) => `${f.where} ${f.what}`)).toEqual([
+      'packages/starter/package.json (dependencies) @anthropic-ai/sdk',
+      'packages/starter/package-lock.json node_modules/x/node_modules/ai ai',
+    ]);
+  });
+
   it('passes on the repository itself', () => {
     const root = process.cwd();
     expect(checkRepository(root, ['packages/skills/bin/verify.mjs', 'packages/skills/package.json'], loadPolicy(root))).toEqual([]);

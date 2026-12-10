@@ -1,0 +1,42 @@
+{
+  "name": "kata-starter",
+  "version": "0.0.0",
+  "private": true,
+  "description": "KataStudio generated-app template: API base (Hono + tRPC on Workers, local D1)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && tsc -p tsconfig.node.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "wrangler deploy --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "@hono/trpc-server": "0.4.2",
+    "@trpc/server": "11.32.2",
+    "drizzle-orm": "1.0.0-rc.6",
+    "hono": "4.13.21",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.9.0",
+    "@cloudflare/workers-types": "5.20261129.1",
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.6",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "eslint": "10.15.0",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.0.5",
+    "wrangler": "4.167.0"
+  },
+  "overrides": {
+    "typescript": "$typescript",
+    "vitest": "$vitest",
+    "ws@8": "8.23.0",
+    "zod": "$zod"
+  }
+}
