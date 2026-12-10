@@ -1,0 +1,15 @@
+{
+  "id": "forbidden-import",
+  "designItem": "違反import",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectedOutputOwners": [
+    "E16-01"
+  ],
+  "expectations": [
+    "domain → infrastructure のimport 1件を依存規則違反として、該当edgeとevidence（src/domain/room.ts の1行目）で報告する"
+  ]
+}

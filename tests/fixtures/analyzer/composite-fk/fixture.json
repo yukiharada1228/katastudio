@@ -1,0 +1,15 @@
+{
+  "id": "composite-fk",
+  "designItem": "複合FK",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-db"
+  ],
+  "expectedOutputOwners": [
+    "E14-01"
+  ],
+  "expectations": [
+    "複合主キー（tenant_id, id）と、それを参照する複合FK（子→親、列の対応順を保持）を1つの制約として抽出する"
+  ]
+}

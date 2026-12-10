@@ -1,0 +1,15 @@
+{
+  "id": "ambiguous-function",
+  "designItem": "曖昧な関数",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectedOutputOwners": [
+    "E16-03"
+  ],
+  "expectations": [
+    "2つの `export *` が同名の `format` を出すため、src/use.ts の `format` 呼出しは推測せず ambiguous（candidatesに2つのsymbol）または unknown とする"
+  ]
+}
