@@ -10,7 +10,7 @@ const cwd = tempDir('help');
 describe('command discovery', () => {
   it('registers one command per file in src/commands/, each a contract command', async () => {
     const commands = await loadCommands();
-    expect(commands.map((c) => c.name)).toEqual(['add', 'list', 'search']);
+    expect(commands.map((c) => c.name)).toEqual(['add', 'init', 'list', 'search']);
     for (const c of commands) expect(COMMANDS).toContain(c.name);
   });
 });
@@ -24,7 +24,7 @@ describe('--help', () => {
     expect(await kata(['help'], { cwd })).toEqual(r);
   });
 
-  it.each(['add', 'list', 'search'])('kata %s --help prints the golden help and exits 0 (also with --json, -h, help <cmd>)', async (name) => {
+  it.each(['add', 'init', 'list', 'search'])('kata %s --help prints the golden help and exits 0 (also with --json, -h, help <cmd>)', async (name) => {
     const r = await kata([name, '--help'], { cwd });
     expect(r).toMatchObject({ code: 0, stderr: '' });
     expectGolden(`help-${name}.txt`, r.stdout);

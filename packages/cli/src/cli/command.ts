@@ -49,11 +49,16 @@ export interface CommandResult<D> {
   diagnostics: Diagnostic[];
   data?: D;
   recovery?: z.infer<typeof RecoveryFileSchema>[];
-  /** Planning commands only (add, generate, update, remove): whether this run was a dry-run, and its plan. */
+  /** Planning commands only (init, add, generate, update, remove): whether this run was a dry-run, and its plan. */
   dryRun?: boolean;
   planDigest?: string | null;
   changes?: z.infer<typeof PlannedChangeSchema>[];
   conflicts?: z.infer<typeof ConflictSchema>[];
+  /**
+   * `kata init` only: the absolute root of the project this run created. The frame then appends the operation to
+   * that project's log (E37-06), since there was no project when the command started. Never printed.
+   */
+  createdProjectRoot?: string;
 }
 
 export interface CommandDefinition<D = unknown> {

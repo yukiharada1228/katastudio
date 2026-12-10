@@ -1,0 +1,25 @@
+Usage: kata init [directory] [options]
+
+Places the core template shipped inside this kata CLI (a verified snapshot of the KataStudio starter) into [directory] (default: the current directory), which must be empty or not exist yet (its parent must exist). Records the template version and hashes in .studio/core.json and .studio/modules.lock.json, and creates a Git repository unless the directory is already inside one or --no-git is given.
+
+A directory that contains anything is a conflict (exit 3): nothing is changed, nothing is overwritten. A symlinked directory, a path with "..", a directory inside an existing kata project or a missing parent is refused (exit 2). A failure while writing leaves nothing behind.
+
+The project name (--name, otherwise the directory name) is normalized to lower-case ASCII kebab-case for package.json and wrangler.jsonc. Nothing is downloaded or installed: run npm ci in the new project next.
+
+Arguments:
+  directory  where to create the project (default: the current directory)
+
+Options:
+      --dry-run      print the plan (files, hashes, planDigest) and write nothing
+      --name <name>  project name (default: the directory name), normalized to lower-case ASCII kebab-case
+      --no-git       do not create a Git repository
+      --json         print exactly one JSON document (schemaVersion 1) on stdout; logs go to stderr
+  -h, --help         show help
+
+Exit codes:
+  0  success (a report with drift or warnings is still a success)
+  1  internal error: a bug, a damaged kata installation (bundled registry self-check failed) or the environment
+  2  invalid input or incompatible request; nothing changed
+  3  conflict; nothing of yours was overwritten
+  4  verification failed; the project is unchanged or rolled back
+  5  recovery required (for example an unreadable module lock)
