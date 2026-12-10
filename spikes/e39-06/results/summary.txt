@@ -1,21 +1,24 @@
-date: 2026-12-10T12:04:02Z
+date: 2026-12-10T12:40:53Z
 node: v26.13.1  npm: 11.20.0  os: Darwin arm64 26.5
-clean-install          exit=0  5s  npm ci --ignore-scripts --no-audit --no-fund
+clean-install          exit=0  43s  npm ci --ignore-scripts --no-audit --no-fund
 versions               exit=0  0s  npm ls --depth=0
-typecheck-ts7          exit=0  1s  npx tsc -p tsconfig.json
+typecheck-ts7          exit=0  0s  npx tsc -p tsconfig.json
 typecheck-ts6          exit=0  1s  node node_modules/typescript/bin/tsc6 -p tsconfig.json
-typecheck-ts7-lib      exit=1  2s  npx tsc -p tsconfig.json --skipLibCheck false
-typecheck-ts6-lib      exit=2  7s  node node_modules/typescript/bin/tsc6 -p tsconfig.json --skipLibCheck false
+typecheck-ts7-lib      exit=1  1s  npx tsc -p tsconfig.json --skipLibCheck false
+typecheck-ts6-lib      exit=2  5s  node node_modules/typescript/bin/tsc6 -p tsconfig.json --skipLibCheck false
+typecheck-split        exit=0  15s  node typecheck.mjs
 build-default          exit=0  2s  npx vite build
-builds                 exit=0  4s  node run.mjs builds
-storybook-build        exit=0  2s  npx storybook build -o storybook-static --quiet --disable-telemetry
+builds                 exit=0  3s  node run.mjs builds
+storybook-build        exit=0  3s  npx storybook build -o storybook-static --quiet --disable-telemetry
+layer-check-test       exit=0  0s  node --test lib.test.mjs
 layer-check-good       exit=0  0s  node check-layer-order.mjs dist-contract-postcss dist-contract-twvite storybook-static
 layer-check-bad        exit=1  0s  node check-layer-order.mjs dist-wrong-postcss dist-bundle-postcss dist-wrong-twvite
-postcss-probe          exit=0  1s  node postcss-probe.mjs
-browser                exit=0  11s  node run.mjs browser
-dev-hmr                exit=0  16s  node run.mjs dev
-storybook-browser      exit=0  5s  node run.mjs storybook
+postcss-probe          exit=0  0s  node postcss-probe.mjs
+browser                exit=0  10s  node run.mjs browser
+dev-hmr                exit=0  18s  node run.mjs dev
+storybook-browser      exit=0  4s  node run.mjs storybook
 esbuild-conditions     exit=0  1s  node run.mjs esbuild
-cli                    exit=0  3s  node cli.mjs
+cli                    exit=0  8s  node cli.mjs
+cli-home               exit=0  156s  node cli-home.mjs
 core-postinstall       exit=0  0s  node --import ./net-guard.mjs node_modules/@astryxdesign/core/scripts/postinstall.mjs
-peer                   exit=0  3s  node peer.mjs
+peer                   exit=0  8s  node peer.mjs

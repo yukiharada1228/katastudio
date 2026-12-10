@@ -1,21 +1,18 @@
-// Static detection: fails (exit 1) when the built CSS in <dir> does not keep the contract layer order.
+// Static detection: fails (exit 1) when built CSS in <dir> does not keep the contract layer order, judged in
+// the order the pages load it (lib.mjs checkBuiltDir).
 //   node check-layer-order.mjs dist-contract-postcss storybook-static
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
-import { checkLayerOrder, CONTRACT_ORDER } from './lib.mjs';
-
-const cssFiles = (dir) =>
-  readdirSync(dir).flatMap((e) => {
-    const p = join(dir, e);
-    return statSync(p).isDirectory() ? cssFiles(p) : p.endsWith('.css') ? [p] : [];
-  });
+import { CONTRACT_ORDER, checkBuiltDir } from './lib.mjs';
 
 let failed = false;
 for (const dir of process.argv.slice(2)) {
-  // Only stylesheets that define cascade layers take part (Storybook also emits its own unlayered CSS).
-  const sheets = cssFiles(dir).map((f) => readFileSync(f, 'utf8')).filter((c) => c.includes('@layer'));
-  const r = checkLayerOrder(sheets.join('\n'));
-  console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${dir}: ${r.order.join(' > ')}`);
+  const r = checkBuiltDir(dir);
+  for (const p of r.pages) {
+    const cond = p.conditional.length ? ` (first declared inside @media/@supports/@container: ${p.conditional.join(', ')})` : '';
+    console.log(`${p.ok ? 'ok  ' : 'FAIL'} ${dir}/${p.page} [${p.sheets.join(', ')}]: ${p.order.join(' > ')}${cond}`);
+  }
+  for (const l of r.laterSheets) console.log(`     ${dir}/${l.sheet} (not linked; loaded later): ${l.contractLayers.join(', ') || 'no contract layers'}`);
+  if (r.laterProblems.length) console.log(`FAIL ${dir}: later sheets declare contract layers the linked sheets lack: ${r.laterProblems.map((l) => l.sheet).join(', ')}`);
+  if (r.unlinkedLayeredCss) console.log(`FAIL ${dir}: layered CSS that no page links (load order unknown)`);
   if (!r.ok) failed = true;
 }
 if (failed) console.log(`expected: ${CONTRACT_ORDER.join(' > ')}`);

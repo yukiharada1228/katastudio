@@ -3,11 +3,12 @@
 //   node run.mjs [builds|browser|dev|storybook|esbuild|all]   (default all)
 import { spawn, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { createServer } from 'node:http';
 import { extname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { chromium } from 'playwright';
-import { checkLayerOrder, layerOrder } from './lib.mjs';
+import { checkBuiltDir, layerOrder } from './lib.mjs';
 
 const ROOT = resolve(import.meta.dirname);
 const RESULTS = join(ROOT, 'results');
@@ -41,9 +42,12 @@ function build(v) {
     const assets = join(ROOT, out, 'assets');
     const cssFiles = readdirSync(assets).filter((f) => f.endsWith('.css'));
     const css = cssFiles.map((f) => readFileSync(join(assets, f), 'utf8')).join('\n');
-    res.css = { files: cssFiles.length, bytes: css.length, layerOrder: layerOrder(css), staticCheck: checkLayerOrder(css).ok };
+    res.css = { files: cssFiles.length, bytes: css.length, layerOrder: layerOrder(css), staticCheck: checkBuiltDir(join(ROOT, out)).ok };
     res.css.has = Object.fromEntries(['.p-6{', '.border-4{', '.bg-surface{', '.rounded-none{'].map((k) => [k, css.includes(k)]));
     res.css.layerStatementKept = /@layer reset,theme,base,astryx-base,astryx-theme,components,utilities;/.test(css.replace(/\s/g, ''));
+    res.css.gzipBytes = gzipSync(css).length;
+    const js = readdirSync(assets).filter((f) => f.endsWith('.js')).map((f) => statSync(join(assets, f)).size);
+    res.js = { files: js.length, bytes: js.reduce((a, b) => a + b, 0), largestChunkBytes: Math.max(...js) };
     res.fonts = readdirSync(assets).filter((f) => f.endsWith('.woff2')).length;
     const resolved = JSON.parse(readFileSync(join(ROOT, 'work', `resolve-${v.name}.json`), 'utf8'));
     res.astryxCoreModules = {

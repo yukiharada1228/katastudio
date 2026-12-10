@@ -127,7 +127,7 @@ F5 は F1 で検出する（テンプレートの中身が `stylex.create` を�
 | `node --conditions=source a.mjs` | `src/Button/index.ts` | `src/index.ts` |
 | `tsc`（`moduleResolution: nodenext`、`customConditions: ["source"]`、`traceResolution`） | `dist/Button/index.d.ts` | （未測定） |
 
-tsc は条件を exports のキー順に見るため、先頭の `types` が先に一致し、`customConditions` を足しても型の解決は dist のまま（上の測定）。それでも tsconfig の `customConditions` を F10 に含めるのは、tsconfig の条件を読む他のツールが同じ設定で実行時の解決を変えうるための予防である（推測。個別のツールは確かめていない）。Vite（`resolve.conditions`）・esbuild（`conditions`）での解決はE39-06で実測し、Node の測定と同じだった: Vite 8.3.8 で `conditions: ['source', ...defaultClientConditions]` にすると `vite build` は成功するが、`@astryxdesign/core` のモジュール283件すべてが `src/` に解決され、実行時に `Unexpected 'stylex.defineVars' call at runtime` で描画されない。esbuild 0.28.2 の `conditions: ['source']` も283件すべてが `src/`。ビルドが警告しないため F10 の静的検出が要る。
+tsc は条件を exports のキー順に見るため、先頭の `types` が先に一致し、`customConditions` を足しても型の解決は dist のまま（上の測定）。それでも tsconfig の `customConditions` を F10 に含めるのは、tsconfig の条件を読む他のツールが同じ設定で実行時の解決を変えうるための予防である（推測。個別のツールは確かめていない）。Vite（`resolve.conditions`）・esbuild（`conditions`）での解決はE39-06で実測し、Node の測定と同じだった: Vite 8.3.8 で `conditions: ['source', ...defaultClientConditions]` にすると `vite build` は成功するが、`@astryxdesign/core` のモジュール428件すべてが `src/` に解決され、実行時に `Unexpected 'stylex.defineVars' call at runtime` で描画されない。esbuild 0.28.2 の `conditions: ['source']` も428件すべてが `src/`（既定ではどちらも428件すべて `dist/`）。ビルドが警告しないため F10 の静的検出が要る。
 
 ## 3. CSSの読込順（Tailwind CSS v4との併用）
 
@@ -207,7 +207,10 @@ package.json の script:
 | `theme add/use/remove/build/eject`、`upgrade --apply` | 更新手順（第9節、E39-08）の中だけで使う |
 | `init`（既定形） | **Studioもstarterも実行しない**（下記） |
 | `init --user`、`--to user` | 使わない（`~/.agents/skills/astryx/SKILL.md` と `~/.claude/skills` へのリンクを書き、プロジェクトの外を変える） |
+| グローバル導入（`npm install -g @astryxdesign/cli`） | 使わない・案内しない（E39-06: `CI=1` でも `~/.claude/skills/astryx/SKILL.md` 等の利用者単位の Skill を書き、`CI` が無いと切り離されたワーカーで registry へ通信する） |
 | `mcp`、`blog`、`gap-report` | 使わない（第6節） |
+
+実行環境（ADR-032 DEC (15)、E39-06 §3.9）: CLI はプロジェクトに入れた固定版を npm script `astryx`（E39-04 のラッパー）経由で、環境変数 `CI=1` を付けて呼ぶ。0.7.20 は `CI` が無いと、利用者の設定フォルダ（macOS は `~/Library/Application Support/astryx/state.json`）に実行したプロジェクトの絶対パスを書く。`NO_UPDATE_NOTIFIER` ではこの記録は止まらない。プロジェクトの版は `CI` の有無によらず外部通信と背景ワーカーが無かった。
 
 `astryx init` への対処:
 
@@ -293,14 +296,15 @@ package.json の script:
 
 ## 11. 未検証事項と残余リスク
 
-- install・`vite build`・HMR・Storybook build・ブラウザ描画は、VideoQの構成（`@vitejs/plugin-react-swc` 4.3.3、`@tailwindcss/postcss` 4.3.5、Vite 8.3.8、TypeScript 6.0.2／native 7.0.2、Storybook 10.6.9）でE39-06が実測し成立した（macOS arm64・Chromium 159のみ）。型検査は Storybook 10.6.9 の型定義のため `skipLibCheck: true` が要る（ADR-032 DEC (14)）。実際のOSのIME、Firefox・WebKit、Windows・Linux は未確認（`docs/spikes/E39-06.md` §7）。
-- CSSのレイヤ順の誤りはビルドもlintも検出しない（E39-06で再現: `@layer` 行を後ろに置くとPostCSS経路では Tailwind の preflight が Astryx の部品スタイルに勝ち、一括 `@import "tailwindcss"` では Astryx の reset と部品スタイルがユーティリティに勝つ）。ビルド出力の実効レイヤ順の静的検査と、実ブラウザの計算スタイルのプローブの組（参考実装 `spikes/e39-06/`）をE39-04・E39-02で採り入れる。
+- install・`vite build`・HMR・Storybook build・ブラウザ描画は、VideoQの構成（`@vitejs/plugin-react-swc` 4.3.3、`@tailwindcss/postcss` 4.3.5、Vite 8.3.8、TypeScript 6.0.2／native 7.0.2、Storybook 10.6.9）でE39-06が実測し成立した（macOS arm64・Chromium 159のみ）。型検査は Storybook 10.6.9 の型定義が `skipLibCheck: false` で失敗するため、Storybook の設定と Story だけを別の tsconfig で `skipLibCheck: true` にし、アプリと Node 側の設定は型定義も検査する（ADR-032 DEC (14)）。実際のOSのIME、Firefox・WebKit、Windows・Linux は未確認（`docs/spikes/E39-06.md` §7）。
+- CSSのレイヤ順の誤りはビルドもlintも検出しない（E39-06で再現: `@layer` 行を後ろに置くとPostCSS経路では Tailwind の preflight が Astryx の部品スタイルに勝ち、一括 `@import "tailwindcss"` では Astryx の reset と部品スタイルがユーティリティに勝つ）。ビルド出力の実効レイヤ順の静的検査（`@media`・`@supports`・`@container` の中の `@layer` も数え、ページが読む順に判定する）と、実ブラウザの計算スタイルのプローブの組（参考実装 `spikes/e39-06/`、ADR-032 DEC (13)）をE39-04・E39-02で採り入れる。
 - `astryx.css` は全部品込みの単一ファイル 331,707 bytes（非圧縮）。pre-built経路ではCSSのtree-shakingが無い。
 - 依存するCSS・DOM機能（`light-dark()`、`@property`、`@starting-style`、`:has`、container query、anchor positioning、Popover API、`<dialog>`）について、公式の対応ブラウザ表は確認できていない。
 - Beta（0.x）で、約5.5か月に安定版56回（`docs/planning/research/06-astryx.md` §1.2）。版固定と更新手順（第9節）で扱う。
 - Claude Code が postinstall の案内を見て `astryx init` を実行しうる（第7節、検出はE39-04）。
+- ラッパーを通らずに `CI` なしで CLI が呼ばれると、利用者の設定フォルダにプロジェクトの絶対パスが残る。利用者が自分でグローバル導入した版は KataStudio の側で止められない（第7節、E39-04）。
 - Astryx由来のファイルの検出（第10.2節）は、ラッパー `astryx.mjs` の由来の記録と著作権表示行の検索に頼る。ラッパーを通らずに取り込まれ、かつ行を持たない（行を消した、コメントを持てないJSON。固定版テンプレートでは13件）ファイルは偽陰性になり、`THIRD_PARTY_NOTICES.md` 無しで検査が通る。CLI の receipt を機械可読で受け取れるか、`theme` 系のコマンドがテンプレートのJSONを生成アプリへ書くかは未確認（E39-04 で測る）。
-- 禁止パターン（第2節）は正規表現で、文字列の実行時組立・別ファイル経由の設定の合成等の意図的な回避は検出できない。`source` 条件を Vite・esbuild で有効にした場合の解決先は実測していない（Node の `--conditions` でのみ測定、第2.1節）。
+- 禁止パターン（第2節）は正規表現で、文字列の実行時組立・別ファイル経由の設定の合成等の意図的な回避は検出できない。`source` 条件を Vite・esbuild で有効にした場合の解決先はE39-06で実測した（第2.1節。ビルドは警告なしに成功し、実行時に落ちる）。
 
 ## 12. 一次資料
 

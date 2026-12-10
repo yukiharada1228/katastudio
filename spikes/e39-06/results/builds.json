@@ -5,15 +5,15 @@
    "CSS_VARIANT": "contract"
   },
   "exit": 0,
-  "ms": 688,
+  "ms": 588,
   "log": [
    "✓ 2566 modules transformed.",
-   "✓ built in 386ms",
+   "✓ built in 342ms",
    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
   ],
   "css": {
    "files": 1,
-   "bytes": 410226,
+   "bytes": 410605,
    "layerOrder": [
     "properties",
     "reset",
@@ -31,7 +31,13 @@
     ".bg-surface{": true,
     ".rounded-none{": true
    },
-   "layerStatementKept": false
+   "layerStatementKept": false,
+   "gzipBytes": 58522
+  },
+  "js": {
+   "files": 16,
+   "bytes": 1024720,
+   "largestChunkBytes": 587641
   },
   "fonts": 8,
   "astryxCoreModules": {
@@ -47,15 +53,15 @@
    "CSS_VARIANT": "wrong"
   },
   "exit": 0,
-  "ms": 642,
+  "ms": 562,
   "log": [
    "✓ 2566 modules transformed.",
-   "✓ built in 352ms",
+   "✓ built in 310ms",
    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
   ],
   "css": {
    "files": 1,
-   "bytes": 410226,
+   "bytes": 410605,
    "layerOrder": [
     "properties",
     "reset",
@@ -73,7 +79,13 @@
     ".bg-surface{": true,
     ".rounded-none{": true
    },
-   "layerStatementKept": false
+   "layerStatementKept": false,
+   "gzipBytes": 59057
+  },
+  "js": {
+   "files": 16,
+   "bytes": 1024720,
+   "largestChunkBytes": 587641
   },
   "fonts": 8,
   "astryxCoreModules": {
@@ -89,15 +101,15 @@
    "CSS_VARIANT": "bundle"
   },
   "exit": 0,
-  "ms": 657,
+  "ms": 558,
   "log": [
    "✓ 2566 modules transformed.",
-   "✓ built in 379ms",
+   "✓ built in 322ms",
    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
   ],
   "css": {
    "files": 1,
-   "bytes": 410226,
+   "bytes": 410605,
    "layerOrder": [
     "properties",
     "theme",
@@ -115,7 +127,13 @@
     ".bg-surface{": true,
     ".rounded-none{": true
    },
-   "layerStatementKept": false
+   "layerStatementKept": false,
+   "gzipBytes": 58517
+  },
+  "js": {
+   "files": 16,
+   "bytes": 1024720,
+   "largestChunkBytes": 587641
   },
   "fonts": 8,
   "astryxCoreModules": {
@@ -132,15 +150,15 @@
    "TW": "vite"
   },
   "exit": 0,
-  "ms": 632,
+  "ms": 571,
   "log": [
    "✓ 2566 modules transformed.",
-   "✓ built in 306ms",
+   "✓ built in 302ms",
    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
   ],
   "css": {
    "files": 1,
-   "bytes": 410226,
+   "bytes": 410605,
    "layerOrder": [
     "properties",
     "reset",
@@ -158,7 +176,13 @@
     ".bg-surface{": true,
     ".rounded-none{": true
    },
-   "layerStatementKept": false
+   "layerStatementKept": false,
+   "gzipBytes": 58522
+  },
+  "js": {
+   "files": 16,
+   "bytes": 1024720,
+   "largestChunkBytes": 587641
   },
   "fonts": 8,
   "astryxCoreModules": {
@@ -175,15 +199,15 @@
    "TW": "vite"
   },
   "exit": 0,
-  "ms": 632,
+  "ms": 504,
   "log": [
    "✓ 2566 modules transformed.",
-   "✓ built in 315ms",
+   "✓ built in 257ms",
    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
   ],
   "css": {
    "files": 1,
-   "bytes": 410226,
+   "bytes": 410605,
    "layerOrder": [
     "properties",
     "theme",
@@ -201,7 +225,13 @@
     ".bg-surface{": true,
     ".rounded-none{": true
    },
-   "layerStatementKept": false
+   "layerStatementKept": false,
+   "gzipBytes": 58561
+  },
+  "js": {
+   "files": 16,
+   "bytes": 1024720,
+   "largestChunkBytes": 587641
   },
   "fonts": 8,
   "astryxCoreModules": {
@@ -218,15 +248,15 @@
    "SOURCE_CONDITION": "1"
   },
   "exit": 0,
-  "ms": 714,
+  "ms": 555,
   "log": [
    "✓ 2566 modules transformed.",
-   "✓ built in 435ms",
+   "✓ built in 315ms",
    "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
   ],
   "css": {
    "files": 1,
-   "bytes": 410226,
+   "bytes": 410605,
    "layerOrder": [
     "properties",
     "reset",
@@ -244,7 +274,13 @@
     ".bg-surface{": true,
     ".rounded-none{": true
    },
-   "layerStatementKept": false
+   "layerStatementKept": false,
+   "gzipBytes": 58522
+  },
+  "js": {
+   "files": 16,
+   "bytes": 1067653,
+   "largestChunkBytes": 622051
   },
   "fonts": 8,
   "astryxCoreModules": {

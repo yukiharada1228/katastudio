@@ -17,9 +17,16 @@ sh run-all.sh          # clean install, type checks, builds, browser / dev / Sto
 - `run.mjs`: builds the variants, serves them on 127.0.0.1 and inspects them in Chromium (layer order through
   the CSSOM, computed-style probes, theme switch, Dialog / DropdownMenu top layer, cross-origin iframe,
   platform font, simulated IME), the dev server and HMR, the Storybook build, and esbuild `conditions`.
-- `check-layer-order.mjs` / `lib.mjs`: static check of the effective cascade layer order of built CSS.
+- `check-layer-order.mjs` / `lib.mjs`: static check of the effective cascade layer order of built CSS, in the
+  order each HTML page links its stylesheets, counting `@layer` inside `@media` / `@supports` / `@container`.
+  `lib.test.mjs` is its self-test (`node --test lib.test.mjs`).
+- `typecheck.mjs`: TS 7.0.2 and TS 6.0.2 over `tsconfig.json` (with and without `skipLibCheck`) and the split
+  alternative (`tsconfig.app.json`, `tsconfig.node.json` with library checks, `tsconfig.storybook.json` without).
 - `cli.mjs`: what `astryx component`, `init` (with its target options) and `template` write, in throwaway
-  projects under `work/` with an empty `HOME` and the network blocked by `net-guard.mjs`.
+  projects under `work/` with an empty `HOME` and the network blocked by `net-guard.mjs` (loaded through
+  `NODE_OPTIONS` so child processes are guarded too), under `CI=1`, no variable, and `NO_UPDATE_NOTIFIER=1`.
+- `cli-home.mjs`: what the CLI writes under `HOME` and when it starts its background workers (update check,
+  Core download), for the project's copy and a global install (`npm install -g --prefix work/cli-home/prefix`).
 - `peer.mjs`: `npm install --dry-run` with peer-mismatched versions.
 - `postcss-probe.mjs`: `@tailwindcss/postcss` run directly with and without `optimize`.
 
