@@ -34,7 +34,12 @@ NOT_SOURCE = {
 
 # local path (under packages/starter) -> (VideoQ path, change or None for a verbatim copy)
 COPIED = {
-    'packages/shared/application-errors.ts': ('apps/api/src/application/errors.ts', None),
+    'packages/shared/application-errors.ts': (
+        'apps/api/src/application/errors.ts',
+        'E38-02 x E38-03 integration: the constructor parameter properties (kind, code, details, expose) became '
+        'field declarations assigned in the constructor (same parameters, order, defaults and fields), because the '
+        'web code reaches this file through `import type { AppRouter }` and tsconfig.web.json sets '
+        'erasableSyntaxOnly; the failure kinds and the helper functions are unchanged'),
     'packages/shared/text-value.ts': ('packages/domain/src/text-value.ts', None),
     'packages/platform/trpc/transport-limits.ts': ('packages/trpc/src/transport-limits.ts', None),
     'packages/platform/trpc/init.ts': (
@@ -67,6 +72,38 @@ COPIED = {
         'packages/trpc/src/text-value.ts',
         "import renamed from the VideoQ workspace package '@videoq/domain/text-value' to the relative "
         "'../../shared/text-value' (scope: rename of @videoq/*)"),
+    # E38-02: web base (React Router, TanStack Query, tRPC client). The VideoQ web files with Co-authored-by
+    # trailers (main.tsx, AppRoot.tsx, App.tsx, AuthProvider.tsx, i18n/config.ts, ...) were written new instead.
+    'apps/web/src/lib/query-client.ts': ('apps/web/src/lib/queryClient.ts', None),
+    'apps/web/src/lib/api-error.ts': (
+        'apps/web/src/lib/api-error.ts',
+        "import of the AppRouter type changed from the VideoQ workspace package '@videoq/trpc' to the app's own "
+        "'../../../api/src/router' (type-only, ADR-041 arch/dep/web-type-only); `params` is typed "
+        "`Record<string, unknown> | undefined` (exactOptionalPropertyTypes in tsconfig.web.json, E38-03)"),
+    'apps/web/src/lib/json-fetch.ts': (
+        'apps/web/src/lib/jsonFetch.ts',
+        "import of the i18n instance changed from the path alias '@/i18n/config' to the relative '../i18n/config' "
+        "(the starter defines no path alias); the first part of the content-type is read with `?.` "
+        "(noUncheckedIndexedAccess in tsconfig.web.json, E38-03)"),
+    'apps/web/src/lib/trpc-client.ts': (
+        'apps/web/src/lib/trpc.ts',
+        'kept createUnauthorizedHandler, the fetch wrapper around fetchJsonResponse (401 notification, a proxy 401 '
+        'without a tRPC body) and the splitLink on context.independentLoading; createAppTrpcClient is generic over '
+        'the router (the fixture app has its own AppRouter) and its links are typed for any router; the module '
+        'singletons appTrpcClient and trpc (createTRPCOptionsProxy) moved to the new per-app lib/trpc.ts; '
+        "the event name 'videoq:trpc-unauthorized' became 'kata:trpc-unauthorized'; "
+        'unauthorizedLink (it needs @trpc/server/observable, a server package the web layer does not import) was '
+        'replaced by a check of the batch body of an HTTP 207 for an UNAUTHORIZED procedure; '
+        "API_URL from apiConfig.ts (VITE_API_URL or a localhost default) became the same-origin '/api'; "
+        "credentials 'include' became 'same-origin'; TRPC_MAX_BATCH_SIZE became a local constant pinned to the "
+        "server's value by a test (the web layer imports no server code at runtime); the fetch default reads the "
+        'global fetch at call time; @/ imports became relative; the request init passed to fetchJsonResponse is '
+        'asserted as RequestInit (tRPC types its signal as AbortSignal | undefined, which exactOptionalPropertyTypes '
+        'in tsconfig.web.json rejects, E38-03)'),
+    'apps/web/src/lib/cache.ts': (
+        'apps/web/src/lib/cacheInvalidation.ts',
+        'kept refreshQuery only; removed the VideoQ-specific invalidation helpers (usage, chat, courses, videos, '
+        'tags) and their imports; added upsertListItem (write a mutation result into a cached list)'),
 }
 MIN_SHARED = 25
 

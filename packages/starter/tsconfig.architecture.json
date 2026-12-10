@@ -1,0 +1,19 @@
+{
+  // Program for the dependency-rule analyzer (architecture/rules.json, E16-01) only. The analyzer reads one tsconfig
+  // Program, while the checked code spans two type environments (tsconfig.json for workerd, tsconfig.web.json for
+  // the browser). This file includes every rules source (apps/*/src and packages/) under the same module resolution
+  // so that every import is resolved. It is not a type check: `npm run typecheck` runs the other tsconfig files.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["apps/*/src/**/*.ts", "apps/*/src/**/*.tsx", "packages/**/*.ts", "packages/**/*.tsx"]
+}

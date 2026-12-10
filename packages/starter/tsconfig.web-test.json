@@ -3,5 +3,11 @@
   // including skipLibCheck false.
   "extends": "./tsconfig.web.json",
   "include": ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx", "test/web/**/*.ts", "test/web/**/*.tsx"],
-  "exclude": ["**/*.stories.ts", "**/*.stories.tsx"]
+  "exclude": [
+    "**/*.stories.ts",
+    "**/*.stories.tsx",
+    // They load the booking fixture's API: tsconfig.web-fixture.json.
+    "test/web/fixture-*.ts",
+    "test/web/fixture-*.tsx"
+  ]
 }

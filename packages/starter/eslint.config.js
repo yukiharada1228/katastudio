@@ -8,7 +8,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-const WEB = ["apps/web/**/*.{ts,tsx}", "test/web/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"];
+const WEB = ["apps/web/**/*.{ts,tsx}", "test/fixtures/*/apps/web/**/*.{ts,tsx}", "test/web/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"];
 
 // Interim import restrictions of the inner layers (E10-02, ADR-041). The rule analyzer of architecture/rules.json
 // (E16-01, `kata check`) replaces them; tsconfig.inner.json checks the same boundary at the type level.
@@ -66,6 +66,7 @@ export default defineConfig(
           "./tsconfig.node.json",
           "./tsconfig.web.json",
           "./tsconfig.web-test.json",
+          "./tsconfig.web-fixture.json",
           "./tsconfig.storybook.json",
         ],
         tsconfigRootDir: import.meta.dirname,

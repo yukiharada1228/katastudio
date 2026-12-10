@@ -3,6 +3,7 @@
 import { cancelBooking } from "../application/cancel-booking";
 import { createBooking } from "../application/create-booking";
 import { getBooking } from "../application/get-booking";
+import { listBookings } from "../application/list-bookings";
 import type { BookingRepository } from "../application/ports";
 
 export async function runBookingScenario(bookings: BookingRepository): Promise<[string, unknown][]> {
@@ -14,6 +15,7 @@ export async function runBookingScenario(bookings: BookingRepository): Promise<[
     ["create (party too large)", () => createBooking(deps, { slot: "2026-12-24T19:00", partySize: 9 })],
     ["create second", () => createBooking(deps, { slot: "2026-12-25T12:30", partySize: 1 })],
     ["create (duplicate id: adapter throws)", () => createBooking(deps, { slot: "2026-12-25T12:30", partySize: 1 })],
+    ["list", () => listBookings(deps)],
     ["get", () => getBooking(deps, "bk-1")],
     ["cancel", () => cancelBooking(deps, "bk-1")],
     ["get after cancel", () => getBooking(deps, "bk-1")],
@@ -21,6 +23,7 @@ export async function runBookingScenario(bookings: BookingRepository): Promise<[
     ["get missing", () => getBooking(deps, "missing")],
     ["cancel missing", () => cancelBooking(deps, "missing")],
     ["get second (untouched)", () => getBooking(deps, "bk-2")],
+    ["list after cancel", () => listBookings(deps)],
   ];
   const transcript: [string, unknown][] = [];
   for (const [name, step] of steps) transcript.push([name, await step()]);
@@ -35,6 +38,7 @@ export const expectedTranscript: [string, unknown][] = [
   ["create (party too large)", { ok: false, error: { kind: "invalid-party-size", max: 8 } }],
   ["create second", { ok: true, value: { ...second, status: "active" } }],
   ["create (duplicate id: adapter throws)", { ok: false, error: { kind: "storage-unavailable" } }],
+  ["list", { ok: true, value: [{ ...first, status: "active" }, { ...second, status: "active" }] }],
   ["get", { ok: true, value: { ...first, status: "active" } }],
   ["cancel", { ok: true, value: { ...first, status: "cancelled" } }],
   ["get after cancel", { ok: true, value: { ...first, status: "cancelled" } }],
@@ -42,4 +46,5 @@ export const expectedTranscript: [string, unknown][] = [
   ["get missing", { ok: false, error: { kind: "not-found" } }],
   ["cancel missing", { ok: false, error: { kind: "not-found" } }],
   ["get second (untouched)", { ok: true, value: { ...second, status: "active" } }],
+  ["list after cancel", { ok: true, value: [{ ...first, status: "cancelled" }, { ...second, status: "active" }] }],
 ];
