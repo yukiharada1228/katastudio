@@ -68,6 +68,11 @@ jobs:
   # The generated-app template (E09-02) is its own npm project (not a root workspace): clean install from its own
   # lockfile without VideoQ, then typecheck, lint, test (inside workerd, local D1) and build (bundle only, no upload).
   # The quality setup (E38-03) adds the Storybook build and the stories as browser tests (Chromium, headless).
+  # E38-06 adds the Playwright E2E suite (Chromium, headless) against `npm run dev` and the booking fixture's dev
+  # stack, both on loopback and started by Playwright (about 10-20 s), then a negative run of the artifact scan
+  # (about 10 s). Its traces and report are kept as the artifact starter-e2e-traces only when
+  # test/e2e/scan-artifacts.ts found no canary or key-shaped text in them or in the E2E log; otherwise the E2E log is
+  # withheld from starter-quality-logs as well.
   # Every step's output is kept as the artifact starter-quality-logs (E38-03-AT01).
   starter:
     name: starter (generated-app template)
@@ -110,11 +115,101 @@ jobs:
         run: set -o pipefail && npx --no-install playwright install --with-deps chromium 2>&1 | tee logs/07-playwright-install.log
       - name: Storybook tests (Chromium, play functions and accessibility)
         run: set -o pipefail && npm run test:storybook 2>&1 | tee logs/08-test-storybook.log
+      # A random value the E2E suite's dev stacks can reach: the fixture API gets it as a secret binding and the
+      # fixture's web server as a VITE_ variable (test/e2e/fixture-stack.ts). It must not reach the traces, the
+      # report or the log (E38-06 test plan "security"). Masked, so the runner's own listing of each step's
+      # environment does not print it either; the mask hides it only in this console, not in files.
+      - name: E2E canary
+        run: |
+          canary="KATA_CANARY_$(openssl rand -hex 16)"
+          echo "::add-mask::${canary}"
+          echo "KATA_E2E_CANARY=${canary}" >> "$GITHUB_ENV"
+      - name: E2E (Playwright, Chromium headless, npm run dev and the booking fixture)
+        run: set -o pipefail && npm run test:e2e 2>&1 | tee logs/09-test-e2e.log
+      # Base64 in the output (the HTML report's embedded zip, data: URIs) is decoded and searched too.
+      - name: E2E artifacts (no canary or key-shaped text in the traces, the report and the log)
+        id: e2e-scan
+        if: always()
+        run: set -o pipefail && node test/e2e/scan-artifacts.ts test-results playwright-report logs/09-test-e2e.log 2>&1 | tee logs/10-scan-e2e.log
+      # The log is part of starter-quality-logs, which is always kept: when the scan did not pass, the log is replaced
+      # by a note before that upload (the scan's own log names files and rules, never the matched text).
+      - name: E2E log withheld (the scan did not pass)
+        if: always() && steps.e2e-scan.outcome != 'success'
+        run: |
+          echo "Withheld: test/e2e/scan-artifacts.ts did not pass on this log (see 10-scan-e2e.log)." > logs/09-test-e2e.log
+      - name: E2E traces (a trace per test)
+        if: always()
+        run: set -o pipefail && node test/e2e/scan-artifacts.ts --require-trace test-results 2>&1 | tee logs/11-traces-e2e.log
+      # Negative run: the fixture API sends the canary back in a header (KATA_E2E_CANARY_LEAK=1), so it reaches the
+      # traces; the scan must find it. Output outside packages/starter, never uploaded; only the scan's file list is kept.
+      - name: E2E artifact scan, negative run (a deliberate leak must be found)
+        run: |
+          set -o pipefail
+          leak="$RUNNER_TEMP/e2e-leak"
+          KATA_E2E_CANARY_LEAK=1 npx --no-install playwright test --project crud-fixture --reporter=list --output "$leak/test-results" > "$leak.log" 2>&1 || { tail -n 40 "$leak.log"; exit 1; }
+          if node test/e2e/scan-artifacts.ts "$leak/test-results" > logs/12-scan-e2e-negative.log 2>&1; then
+            echo "The scan did not find the canary the fixture API leaked." >&2
+            exit 1
+          fi
+          grep -q "this run's canary" logs/12-scan-e2e-negative.log
+          echo "The scan found the leaked canary in $(grep -c "this run's canary" logs/12-scan-e2e-negative.log) files."
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always() && steps.e2e-scan.outcome == 'success'
+        with:
+          name: starter-e2e-traces
+          path: |
+            packages/starter/test-results/
+            packages/starter/playwright-report/
+          if-no-files-found: error
+          retention-days: 14
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: starter-quality-logs
           path: packages/starter/logs/
+          if-no-files-found: error
+          retention-days: 30
+
+  # Distribution files of the packages generated apps depend on (E32-13, ADR-053): pack the kata CLI, the module
+  # engine, graph-contract and the analyzers into tarballs (the analyzers bundle their TypeScript 6 engine), check
+  # sha256, the MIT License text and the absence of PolyForm / Astryx / secret content, then install them outside the
+  # monorepo: an app naming TypeScript 7 `typescript` (3 clean npm ci, AT04, plus offline / missing / changed tarball)
+  # and a copy of the starter (npm ci, typecheck, `kata list --json` with a recording registry and a decoy on PATH,
+  # AT01 / AT02). Nothing is published; only the JSON reports, the manifest and SHA256SUMS are kept.
+  distribution:
+    name: distribution (outside-monorepo install)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: install (lockfile only, no install scripts)
+        run: npm ci --ignore-scripts
+      - name: build
+        run: npm run build
+      - name: pack (staged outside the monorepo, bundled ts6 checked against package-lock.json)
+        run: node scripts/pack-distribution.mjs pack --out dist-pack
+      - name: check (sha256, MIT License, no PolyForm / Astryx / secret content)
+        run: node scripts/pack-distribution.mjs check dist-pack --report dist-pack/reports/check.json
+      - name: TS7 app, 3 clean npm ci (E32-13-AT04), offline and broken-tarball cases
+        run: node scripts/pack-distribution.mjs verify-app dist-pack --runs 3 --report dist-pack/reports/verify-app.json
+      - name: starter outside the monorepo, kata list --json from the local bin (E32-13-AT01, AT02)
+        run: node scripts/pack-distribution.mjs verify-starter dist-pack --report dist-pack/reports/verify-starter.json
+      - name: same-named registry package is caught by check-lock, not by overrides (ADR-053 (3))
+        run: node scripts/pack-distribution.mjs verify-scope dist-pack --report dist-pack/reports/verify-scope.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: distribution-reports
+          path: |
+            dist-pack/reports/
+            dist-pack/distribution-manifest.json
+            dist-pack/SHA256SUMS
           if-no-files-found: error
           retention-days: 30
 

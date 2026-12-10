@@ -1,0 +1,10 @@
+{
+  "name": "compat-peer-linked-one-updated",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@compat-fixture/host": "3.0.2",
+    "@compat-fixture/plugin": "1.3.0"
+  }
+}

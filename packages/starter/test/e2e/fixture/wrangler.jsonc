@@ -1,0 +1,16 @@
+{
+  // The booking fixture's API for the E2E suite (E38-06), run only by test/e2e/fixture-stack.ts with
+  // `wrangler dev --persist-to <temporary directory>`: local runtime and a local D1 database, created empty for
+  // each run and removed afterwards. No account, route or remote resource ID (ADR-050).
+  "name": "kata-starter-e2e-fixture",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "send_metrics": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "kata-starter-e2e-fixture-local"
+    }
+  ]
+}

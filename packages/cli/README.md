@@ -1,17 +1,18 @@
 # @katastudio/cli
 
-`kata` CLI。MIT（`LICENSING.md`。生成アプリが依存するもの）。契約（`src/contracts/`、E32-01）と、コマンドの共通枠・`kata list`・`kata search`（E32-05）と `kata add --dry-run`（E32-02）を持つ。addの適用と他のコマンド（init・doctor・check・graph・generate・inspect）は後続のIssue。ADR-023・ADR-025、設計書§22.2・§22.3・§29.5・§29.8。
+`kata` CLI。MIT（`LICENSING.md`。生成アプリが依存するもの）。契約（`src/contracts/`、E32-01）と、コマンドの共通枠・`kata list`・`kata search`（E32-05）と `kata add --dry-run`（E32-02）、`kata init`（E32-06）を持つ。addの適用と他のコマンド（doctor・check・graph・generate・inspect）は後続のIssue。ADR-023・ADR-025、設計書§22.2・§22.3・§29.5・§29.8。
 
 依存は `zod@4.6.7` と `@katastudio/module-engine`（同じリポジトリのMITパッケージ。addの解決と計画）だけ。契約はデータの形だけを定め、I/Oをしない。エンジンはCLIに依存せず、CLIが検証済みの契約からエンジンの入力を作る（workspaceの循環を避けるため）。typecheck・vitestはエンジンのソースを参照し（`tsconfig.json` の paths、`vitest.config.ts` の alias）、buildはエンジンのdistを使う。`src/bin.ts` をソースのまま動かすときは `node --conditions=source src/bin.ts`（エンジンの `exports` の `source` 条件でTypeScriptのソースを読む）。
 
 ## コマンド（E32-05）
 
-binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。導入・呼出しの方式（グローバル導入の可否、`npx --no kata` 等）は ADR-051（提案中）と ADR-053（E32-13）が決めるため、ここでは定めない。`kata --version` も ADR-051 の推奨（KataStudioであることの判別）に関わるため、決定まで置かない。
+binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。配布はADR-053（E32-13）のとおり、`scripts/pack-distribution.mjs` が作るtarballを生成アプリの `vendor/katastudio/` に置き `file:` 依存で入れる（npmへは公開しない。`private: true`）。生成アプリでは `kata` をnpm scripts か `npx --no kata` で呼び、素の `npx kata` やグローバル導入は使わない（ローカルに無いと同名の第三者パッケージを取得し得るため。`docs/operations/distribution.md`）。パッケージ名・bin名の最終決定は ADR-051（提案中）に従う。`kata --version` も ADR-051 の推奨（KataStudioであることの判別）に関わるため、決定まで置かない。
 
 | コマンド | 内容 |
 |---|---|
 | `kata search [query]` | 同梱registryの公式モジュール。registryが同梱するものだけを利用可能とし、設計書§22.5が計画するがまだ同梱しないもの（P1の ai・billing・queue、未同梱のP0）は `available: false`・`unavailableReason: "not-in-bundled-registry"` で明示する。queryは英数字・空白・`-`・`_` の64文字まで。プロジェクト外でも動く |
 | `kata add <module>[@<version>] --dry-run` | 同梱registryとmodule lockからモジュールと依存を解決し、追加計画（導入順、置くファイルごとのpreimage／postimage hash、統合点、依存、migration、秘密の名前、前提にするファイルのhash）とplanDigestを出す。同じプロジェクト状態なら同じ計画・planDigest。循環・coreCompatibility不一致・未知のモジュール・capabilityの競合・危険な対象（symlink等）は理由つきで2、置くファイルが別内容で既にあれば競合3、同じ版の導入済みはno-op（already-applied、0）、lockが読めなければ5（recovery-pending）。何も書き込まない。`--dry-run` なしは `kata/apply-not-available`（2。適用はE32-03）。エンジンの規則は `packages/module-engine/README.md` |
+| `kata init [directory] [--name <name>] [--no-git] [--dry-run]` | CLIに同梱し固定したcoreテンプレート（`packages/starter` の写し）を、空または未作成のディレクトリへ置く。テンプレート版とhashを `.studio/core.json`、coreVersionを `.studio/modules.lock.json` に記録し、Gitリポジトリを作る（既にGit管理下か `--no-git` なら作らない。コミットはしない）。何かあるディレクトリは競合3で何も変えない。`..`・symlink・既存kataプロジェクトの中・親が無い場合は2。ネットワーク・依存のinstallをしない（次に利用者が `npm ci`）。詳細は下の「`kata init`」 |
 | `kata list` | `.studio/modules.lock.json` の導入履歴・版と、導入時hashと実ファイルの比較（drift）。lockが無ければcoreだけ。何も書き込まない |
 
 - **共通枠**（`src/main.ts`）: 引数解析 → 同梱registryの自己検証 → コマンド → 結果の正規化 → JSON／人間向け表示 → 終了コード。各コマンドは `src/commands/<name>.ts` の1ファイルで `command`（`defineCommand`、`src/cli/command.ts`）をexportし、共通枠が自動で登録する。コマンドの追加で `main.ts` を編集しない。ファイル名は契約の `COMMANDS` の名前に限る。
@@ -28,6 +29,17 @@ binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。導�
 失敗は `kata/registry-integrity` の internal-error（終了コード1）とする。改変されたregistryはkataの導入物の破損で、プロジェクトについての判定ではないため（ADR-023 (5) の「1はプロジェクトについての判定と区別する」）。4（検証失敗）はプロジェクトの検査に残す。CLIの再導入で直る。
 
 registryを変更したら `npm run pin:registry -w @katastudio/cli` で固定値を更新する（`-- --check` で検査だけ）。現在の同梱registryはモジュール0件（公式モジュールはE33-01〜03で追加する）。
+
+### `kata init`（E32-06、ADR-021・ADR-023）
+
+- **coreテンプレートの同梱**: `core/core-template.json` は `packages/starter` のGit管理下の全ファイル（1ファイル1行のJSON。パス・sha256・本文）。そのsha256を `src/core/pinned.ts` に固定し、`kata init` の最初に、固定値・スキーマ・各ファイルのsha256・`treeSha256` を照合する（失敗は `kata/core-template-integrity` の1）。別のテンプレートを指す引数・環境変数・URLは無い。ディレクトリのまま同梱しないのは、`npm pack` が `.gitignore`・`.npmrc` を落とすため（npm 11.20.0 で実測）と、リポジトリのESLint・tsc・Vitestが写しを2つ目のstarterとして扱うため。
+- **来歴**: `treeSha256` は `cd packages/starter && git ls-files -z | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum` と同じ値（`sha256sum` の一覧のsha256）。`test/core-template.test.ts` が写しと `packages/starter` の一致・固定値を検査するので、同じコミットのCLIとstarterはずれない。**starterを変えたら `npm run pin:core -w @katastudio/cli`**（`-- --check` で検査だけ）で写しと固定値を更新してコミットする（実行ビット・UTF-8でないファイル・symlinkは拒否する）。coreの版はstarterの `package.json` の version。
+- **計画**: テンプレートの全ファイル（プロジェクト名を `package.json`・`package-lock.json`〔2か所〕・`wrangler.jsonc` の `"name"` に入れたもの）と `.studio/core.json`・`.studio/modules.lock.json` を、ファイルごとのpostimage sha256とともに `changes` に出し、planDigest（module-engine の canonicalJson のsha256。種類・テンプレートの版とhash・プロジェクト名・Gitの扱い・ファイル一覧）で束ねる。同じ入力なら同じ計画。`--dry-run` は計画だけを出し何も書かない。
+- **配置**（`src/core/place.ts`）: 対象と同じボリュームの新しい `.kata-init-<乱数>` に全ファイルを排他作成（`wx`）で書き、読み直してsha256を照合してから、未作成の対象には1回の rename（原子的。対象が空でないディレクトリになっていれば失敗）、空の対象（作業ディレクトリのinodeを保つ）には最上位の項目ごとに上書きしない移動（ファイルは link＋unlink、ディレクトリは名前が空いていることを確かめて rename）を行う。失敗したら自分が動かした項目だけを戻して `.kata-init-*` を消す。途中で作られた利用者のファイルは残し、競合（3）とする。module-engine の apply（E32-03、`.studio/txn/` のstagingとjournal）を使わないのは、それが既存プロジェクト向けでpreimageの退避とjournalを前提にし、initにはプロジェクトもpreimageも無いため。残余リスク: 空の対象への移動の途中で kill・電源断があると、一部の項目と `.kata-init-*` が残る（再実行は空でないため競合になり、上書きはしない）。
+- **プロジェクト名**: `--name`、無ければディレクトリ名を、NFKC→小文字→英数字以外の連続を `-`→前後の `-` を除く→63文字、に正規化する（`My App! (2)` → `my-app-2`）。使える文字が無ければ（日本語だけ等）`kata-app`。変えたときは info の `kata/project-name-normalized`。名前はJSONの文字列値としてだけ書き、シェル・コードに渡さない。制御文字・214文字超の `--name` は2。
+- **出力**: 絶対パス・ディレクトリ引数を出さない（出すのは正規化したプロジェクト名だけ）。競合では既存の項目名（最大100件）と通常ファイルのsha256を `conflicts` に出す。
+- **操作ログ**: 作ったプロジェクトの `.studio/logs/operations.jsonl` に init 自身の記録を最初の1行として書く（`CommandResult.createdProjectRoot`）。dry-run・競合などプロジェクトができなかった実行は、プロジェクトの外なので記録しない（ADR-030）。
+- `init` は計画を作るコマンド（`PLANNING_COMMANDS`）に加えた: ok・planned・conflict では planDigest を必ず返し、`--dry-run` を持つ。
 
 ### `kata list` の判定
 
@@ -46,7 +58,7 @@ registryを変更したら `npm run pin:registry -w @katastudio/cli` で固定�
 
 ### テスト
 
-`test/cli/`: `--help` のgolden（`test/fixtures/golden-cli/`。意図した変更は `KATA_UPDATE_GOLDEN=1 npx vitest run` で更新してdiffを確認）、`--json` のgolden（search・list core only・list drift）、受入試験AT01〜AT04、プロジェクト外、壊れたlock 6通り、registryの改変13通り、実binの子プロセス実行（パッケージの写しのregistryを改変して終了コード1）、canary・絶対パスが出力に出ないこと。
+`test/cli/init.test.ts`（E32-06のAT01〜AT03、名前の正規化、配置途中の失敗の注入、パストラバーサル・symlink・入れ子のプロジェクト）、`test/core-template.test.ts`（写しとstarterの一致、固定値、来歴のdigest）。`test/cli/`: `--help` のgolden（`test/fixtures/golden-cli/`。意図した変更は `KATA_UPDATE_GOLDEN=1 npx vitest run` で更新してdiffを確認）、`--json` のgolden（search・list core only・list drift）、受入試験AT01〜AT04、プロジェクト外、壊れたlock 6通り、registryの改変13通り、実binの子プロセス実行（パッケージの写しのregistryを改変して終了コード1）、canary・絶対パスが出力に出ないこと。
 
 ## 契約（`@katastudio/cli/contracts`）
 

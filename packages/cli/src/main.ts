@@ -11,6 +11,7 @@
 // - The CLI does not depend on the Studio management API, the network or Claude Code.
 // - Inside a project, every invocation of a contract command appends one redacted record to the local operation log
 //   (src/oplog.ts, E37-06, ADR-030). A failure to write it never changes the result; it is a warning on stderr.
+//   `kata init` logs into the project it has just created (CommandResult.createdProjectRoot).
 import { randomBytes } from 'node:crypto';
 import { readdirSync } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -193,7 +194,9 @@ export async function run(argv: string[], env: RunEnvironment): Promise<number> 
     if (command && checked.status === result.status && checked.data !== undefined) for (const line of command.render(result)) env.stdout(`${line}\n`);
     for (const d of checked.diagnostics) env.stderr(renderDiagnostic(d));
   }
-  if (projectRoot !== null) recordOperation(projectRoot, argv, command, checked, startedAt, now(), env);
+  // `kata init` creates a project where there was none; its own run is the first record of that project's log.
+  const logRoot = projectRoot ?? (checked.status === 'ok' ? (result.createdProjectRoot ?? null) : null);
+  if (logRoot !== null) recordOperation(logRoot, argv, command, checked, startedAt, now(), env);
   return checked.exitCode;
 }
 

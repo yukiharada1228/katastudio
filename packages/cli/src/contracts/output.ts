@@ -15,8 +15,11 @@ export const OUTPUT_SCHEMA_VERSION = 1;
 /** Public commands (design §22.2, §29.8; `recover` from ADR-024). P1 commands are listed so their output shape is fixed early. */
 export const COMMANDS = ['init', 'add', 'list', 'search', 'doctor', 'check', 'graph', 'generate', 'inspect', 'recover', 'diff', 'update', 'remove'] as const;
 
-/** Commands that produce or consume a plan and therefore always report planDigest. */
-export const PLANNING_COMMANDS = ['add', 'generate', 'update', 'remove'] as const;
+/**
+ * Commands that produce or consume a plan and therefore always report planDigest. `init` joined in E32-06: it places
+ * a whole template, has a --dry-run and binds its plan by planDigest like add (ADR-023 addendum).
+ */
+export const PLANNING_COMMANDS = ['init', 'add', 'generate', 'update', 'remove'] as const;
 
 const PositiveInt = z.int().min(1).max(10_000_000);
 

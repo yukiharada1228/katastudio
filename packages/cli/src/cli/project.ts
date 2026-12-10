@@ -5,7 +5,7 @@
 // (`.studio/modules.lock.json`, any file type, so that a broken lock is reported instead of skipped) or a
 // `package.json` declaring `@katastudio/cli` as a dependency (the starter registers the CLI there, E34-00). The walk
 // stops at the first directory that contains `.git`, so a project is never found above its repository. `kata init`
-// (E32-06) may add a marker of its own; it then extends PROJECT_MARKERS rather than changing this rule.
+// (E32-06) writes the module lock (coreVersion, no modules), so a new project is found by the first marker.
 import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { LOCK_PATH, ModuleLockSchema, type ModuleLock } from '../contracts/lock.ts';

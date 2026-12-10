@@ -12,7 +12,7 @@ const STARTER = 'packages/starter';
 const SKIP = new Set(['node_modules', 'dist', '.wrangler']);
 // Output of the starter's own tools, ignored only at the starter root (`/storybook-static/` etc. in its .gitignore).
 // Skipping these names at every depth would hide a source directory such as `apps/api/src/logs/` from the scans.
-const SKIP_AT_ROOT = new Set(['storybook-static', 'logs', 'debug-storybook.log']);
+const SKIP_AT_ROOT = new Set(['storybook-static', 'logs', 'debug-storybook.log', 'test-results', 'playwright-report']);
 
 type Mode = 'verbatim' | 'split' | 'new' | 'not-source';
 interface Entry {

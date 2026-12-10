@@ -149,7 +149,8 @@ describe("skipLibCheck is turned off for the web code and on only for Storybook 
     const fixture = tsconfig("tsconfig.web-fixture.json") as { extends?: string; compilerOptions?: { skipLibCheck?: boolean }; include?: string[] };
     expect(fixture.extends).toBe("./tsconfig.web-test.json");
     expect(fixture.compilerOptions).toEqual({ skipLibCheck: true });
-    expect(fixture.include?.every((p) => p.startsWith("test/fixtures/") || p.startsWith("test/web/"))).toBe(true);
+    // test/e2e/fixture/web: the E2E suite's browser entry of the same fixture (E38-06).
+    expect(fixture.include?.every((p) => p.startsWith("test/fixtures/") || p.startsWith("test/web/") || p.startsWith("test/e2e/fixture/web/"))).toBe(true);
     expect(fixture.include?.some((p) => p.startsWith("apps/"))).toBe(false);
   });
 });

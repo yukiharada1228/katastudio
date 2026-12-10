@@ -16,3 +16,6 @@ packages/skills/.upstream.*
 packages/skills/manifest.json.tmp-*
 .claude/worktrees/
 storybook-static/
+
+# distribution tarballs (scripts/pack-distribution.mjs, ADR-053); never committed
+dist-pack/

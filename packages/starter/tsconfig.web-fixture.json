@@ -15,7 +15,9 @@
     "test/fixtures/*/apps/web/src/**/*.tsx",
     "test/web/fixture-*.ts",
     "test/web/fixture-*.tsx",
-    "test/web/jest-dom.d.ts"
+    "test/web/jest-dom.d.ts",
+    // The E2E suite's browser entry of the fixture (E38-06).
+    "test/e2e/fixture/web/**/*.tsx"
   ],
   "exclude": []
 }

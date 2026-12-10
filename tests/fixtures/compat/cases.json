@@ -1,0 +1,103 @@
+{
+  "$comment": "Compat fixtures a dependency update PR must pass (E38-07, ADR-048, docs/operations/dependency-update.md). Run by tests/ci/compat-fixtures.test.ts (npm test). Each case runs a real command of the repository and compares exit code and output. Changing an expectation needs a reason in the PR.",
+  "cases": [
+    {
+      "id": "starter-current",
+      "kind": "deps-check",
+      "dir": "packages/starter",
+      "why": "The template's pinned dependencies (package.json, package-lock.json) match its allowlist (ADR-031, E38-04). New projects are created from these files, so they are what is newly distributed.",
+      "expect": { "exit": 0, "findings": [] }
+    },
+    {
+      "id": "root-peers",
+      "kind": "npm-ls",
+      "dir": ".",
+      "why": "The installed root tree has no peer or version problem besides the known one: typescript-eslint's optional peer @typescript/native asks for a 7.1 dev build, the repository pins 7.0.2 on purpose (docs/operations/dependency-policy.md section 5). A linked update that breaks a peer adds a problem here.",
+      "expect": { "problems": ["invalid: @typescript/native@npm:typescript@7.0.2 node_modules/@typescript/native"] }
+    },
+    {
+      "id": "typescript-accept",
+      "kind": "tsc",
+      "dir": "tests/fixtures/compat/typescript/accept",
+      "why": "The pinned compiler (@typescript/native) accepts the subset the repository writes under tsconfig.base.json.",
+      "expect": { "exit": 0, "diagnostics": [] }
+    },
+    {
+      "id": "typescript-accept-run",
+      "kind": "node-run",
+      "file": "tests/fixtures/compat/typescript/accept/main.ts",
+      "why": "Node runs the same files through type stripping (how scripts/ci/*.ts run) with the expected result.",
+      "expect": { "exit": 0, "stdout": "{\"areas\":[3.14,9],\"units\":{\"circle\":\"r\",\"square\":\"side\"},\"note\":null}" }
+    },
+    {
+      "id": "typescript-reject",
+      "kind": "tsc",
+      "dir": "tests/fixtures/compat/typescript/reject",
+      "why": "The pinned compiler keeps rejecting what type stripping cannot run (erasableSyntaxOnly) and value imports of types (verbatimModuleSyntax).",
+      "expect": { "exit": 1, "diagnostics": ["TS1484", "TS1294", "TS1294"] }
+    },
+    {
+      "id": "patch-update-consistent",
+      "kind": "deps-check",
+      "dir": "tests/fixtures/compat/patch-update/consistent",
+      "today": "2026-12-10",
+      "why": "A patch update done by the procedure: allowlist, package.json and lockfile changed together.",
+      "expect": { "exit": 0, "findings": [] }
+    },
+    {
+      "id": "patch-update-allowlist-not-updated",
+      "kind": "deps-check",
+      "dir": "tests/fixtures/compat/patch-update/allowlist-not-updated",
+      "today": "2026-12-10",
+      "why": "package.json and lockfile updated, the allowlist (ADR-031 record) forgotten: rejected.",
+      "expect": { "exit": 1, "findings": ["version @compat-fixture/widget", "lockfile @compat-fixture/widget"] }
+    },
+    {
+      "id": "patch-update-lockfile-not-updated",
+      "kind": "deps-check",
+      "dir": "tests/fixtures/compat/patch-update/lockfile-not-updated",
+      "today": "2026-12-10",
+      "why": "package.json and allowlist updated, lockfile not regenerated: rejected.",
+      "expect": { "exit": 1, "findings": ["lockfile dependencies", "lockfile @compat-fixture/widget"] }
+    },
+    {
+      "id": "peer-linked-both-updated",
+      "kind": "deps-check",
+      "dir": "tests/fixtures/compat/peer-linked/both-updated",
+      "today": "2026-12-10",
+      "why": "A plugin whose new version needs a newer host, updated together with the host in one PR.",
+      "expect": { "exit": 0, "findings": [] }
+    },
+    {
+      "id": "peer-linked-one-updated",
+      "kind": "deps-check",
+      "dir": "tests/fixtures/compat/peer-linked/one-updated",
+      "today": "2026-12-10",
+      "why": "Only the plugin updated: its peer range no longer accepts the installed host (peer_constraints).",
+      "expect": { "exit": 1, "findings": ["peer @compat-fixture/plugin -> @compat-fixture/host"] }
+    },
+    {
+      "id": "vulnerable-advisory",
+      "kind": "audit-report",
+      "file": "tests/fixtures/compat/vulnerable-stop/advisory.json",
+      "why": "A (fictitious) high advisory against the pinned version fails the scan, which stops merges and new releases (ADR-048).",
+      "expect": { "exit": 1, "output": ["HIGH GHSA-0000-e387-0000 @compat-fixture/parser <1.4.3"] }
+    },
+    {
+      "id": "vulnerable-not-yet-updated",
+      "kind": "deps-check",
+      "dir": "tests/fixtures/compat/vulnerable-stop/not-yet-updated",
+      "today": "2026-12-10",
+      "why": "After the stop procedure moved the allowlist to the fixed version, a template still declaring the vulnerable version is rejected, so it cannot be distributed.",
+      "expect": { "exit": 1, "findings": ["version @compat-fixture/parser", "lockfile @compat-fixture/parser"] }
+    },
+    {
+      "id": "vulnerable-updated",
+      "kind": "deps-check",
+      "dir": "tests/fixtures/compat/vulnerable-stop/updated",
+      "today": "2026-12-10",
+      "why": "The template moved to the fixed version passes.",
+      "expect": { "exit": 0, "findings": [] }
+    }
+  ]
+}
