@@ -1862,5 +1862,13 @@
  {
   "blocking": "E31-01",
   "blocked": "E42-05"
+ },
+ {
+  "blocking": "E06-02",
+  "blocked": "E40-12"
+ },
+ {
+  "blocking": "E40-12",
+  "blocked": "E40-13"
  }
 ]

@@ -4,9 +4,9 @@
   "requirements": 102,
   "baseline_requirements_preserved": 102,
   "epics": 44,
-  "issues": 227,
-  "edges": 466,
-  "acceptance_tests": 797,
+  "issues": 229,
+  "edges": 468,
+  "acceptance_tests": 802,
   "labels": 47,
   "adrs": 53,
   "risks": 30,
@@ -20,12 +20,12 @@
   "issue_priorities": {
     "P0": 216,
     "P1": 10,
-    "P2": 1
+    "P2": 3
   },
   "issue_types": {
-    "documentation": 23,
+    "documentation": 24,
     "adr": 13,
-    "spike": 22,
+    "spike": 23,
     "feature": 121,
     "refactor": 4,
     "test": 27,
@@ -37,7 +37,7 @@
     "R2": 64,
     "R3": 30,
     "R4": 6,
-    "R5": 11
+    "R5": 13
   },
   "p0_gate_ancestors_including_gate": 195,
   "post_gate_p0_issues": [],
