@@ -5173,7 +5173,8 @@
    "ST-01-AT",
    "ST-02-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#322",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -5192,7 +5193,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "外部から観測できる挙動が変わらないことを既存テストで示した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:refactor",
@@ -5201,7 +5202,6 @@
    "area:database",
    "execution:exclusive",
    "risk:high",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -5696,7 +5696,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -5704,7 +5704,7 @@
    "area:backend",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -5845,7 +5845,8 @@
    "ST-03-AT",
    "ARC-02-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#320",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -5863,7 +5864,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -5871,7 +5872,6 @@
    "area:analyzer",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -5999,7 +5999,9 @@
    "AN-04-AT",
    "ARC-03-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "go",
+  "delivered_by": "#321",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -6020,7 +6022,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -6029,8 +6031,8 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:go"
   ]
  },
  {
@@ -7654,7 +7656,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "外部から観測できる挙動が変わらないことを既存テストで示した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:refactor",
@@ -7662,7 +7664,7 @@
    "area:framework",
    "execution:exclusive",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -7806,7 +7808,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "外部から観測できる挙動が変わらないことを既存テストで示した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:refactor",
@@ -7814,7 +7816,7 @@
    "area:infrastructure",
    "execution:exclusive",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -8705,7 +8707,8 @@
    "§28.2"
   ],
   "research_notes": [
-   "公式例は `@tailwindcss/vite` と `@vitejs/plugin-react` であり、VideoQの組合せは公式例の外で未検証。Storybookの消費者向け統合手順は上流に無い"
+   "公式例は `@tailwindcss/vite` と `@vitejs/plugin-react` であり、VideoQの組合せは公式例の外で未検証。Storybookの消費者向け統合手順は上流に無い",
+   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: Spikeの最小アプリもAstryx・StyleX・Figtreeをnpm registryから取得し、`spikes/e39-06/` に `node_modules`・ビルド出力（dist、storybook-static）・フォントファイルをコミットしない。フォントは `@astryxdesign/theme-neutral/fonts.css` 経由で node_modules から読む。Studio・生成アプリの名前やStoryのタイトルに「Meta」を使わない"
   ],
   "title": "Astryx×Vite（SWC）×Tailwind（PostCSS）×Storybook実ビルドSpike",
   "summary": "VideoQの構成（`@vitejs/plugin-react-swc`、`@tailwindcss/postcss`、Storybook 10）とAstryx固定版の組合せで、clean install・HMR・build・Storybook build・light／darkテーマ・日本語表示が成立するかを実測する。",
@@ -8883,7 +8886,9 @@
   "design_refs": [
    "§28.2, §29.11"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: starter-ui・studio-ui・design-tokens に Astryx由来のソース（テンプレート、swizzle出力、Meta の著作権表示行を持つファイル）を入れない。パッケージ名・export名・UIの外枠に「Meta」「Astryx」を使わない（`@astryxdesign/*` の依存宣言と import は除く）。検査に、Meta の著作権表示行を持つファイルが0件であることを加える"
+  ],
   "title": "starter-ui・studio-ui・design-tokensパッケージとテーマ契約",
   "summary": "管理画面用の packages/studio-ui、生成アプリ用にソース配布する packages/starter-ui、非機密のテーマ初期値のみを持つ design-tokens を分離して作成し、生成アプリがStudio管理API・studio-ui・Studio sessionに依存しないことを検査する。",
   "adr_related": [],
@@ -9048,7 +9053,9 @@
   "design_refs": [
    "§28.4, §29.11"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: Studioのライセンス表示画面（または about）に、Astryx・StyleX・Figtreeを名前だけで挙げ（ロゴ・様式化した表記は使わない）、「KataStudioはMeta Platforms, Inc.と提携しておらず、推奨・後援も受けていない」と表示する。Studioの外枠（ヘッダ、タイトル、ログイン、ファビコン）に「Meta」「Astryx」の名称・ロゴを使わない"
+  ],
   "title": "Studio画面と公式モジュールUIのAstryx統合契約",
   "summary": "Studioのhome／login／tabs／dialog／formと、公式モジュール（auth・storage）が配置するUIテンプレートをAstryxで統一し、埋め込みClaude Code・code-serverの内部UIを改変しないこと、モジュール追加後も生成物が独立してbuildできることを検査する。",
   "adr_related": [],
@@ -9212,7 +9219,9 @@
   "design_refs": [
    "§28.3"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: (1) Studio固有のUI Skillの名前はE12-04のStudio接頭辞を使い、`astryx` を名前・接頭辞にしない（説明文での事実の記述は可）。Skill・CLAUDE.md・READMEで「Meta公式」等の提携を示唆する表現を使わない。(2) 由来の記録: npm script `astryx` を固定版CLIを呼ぶラッパー `packages/starter/scripts/astryx.mjs` 経由にし、生成アプリへ書き込む呼出し（`template <id> <path>`、`init`、`theme` の書込み系）の成功時に、CLIの receipt（`template.copy` の `data.template`・`outputDir`・`fileName`・`package`）または実行前後のファイル差分から書き込まれたファイルを特定し、ルートの `third-party-provenance.json` にパス・テンプレートID・CLIの版・SHA-256・日付を追記する。先頭行の著作権表示だけに頼らない（固定版テンプレート1,641件中13件はヘッダを持てないJSONで、行を消した・`'use client'` や import の下へ動かしたコピーも取りこぼすため。テンプレートIDもファイル内容から導けない）。(3) starter に `npm run notices`（`packages/starter/scripts/` に置く）を実装する: `third-party-provenance.json` の記録と、いずれかの行に `Copyright (c) Meta Platforms, Inc.` を含むファイル（`node_modules`・ビルド出力を除く）の和集合から、ルートの `THIRD_PARTY_NOTICES.md` に、そのファイル一覧（パス、テンプレートID。記録が無ければ「不明（記録なし）」、`@astryxdesign/cli` の版）と `node_modules/@astryxdesign/cli/LICENSE` の全文（MIT、Copyright (c) 2026 Meta Platforms, Inc.）を書く。Skillはテンプレートを必ず `npm run astryx -- template <id> <path>` で書き込み（印字した出力の書き写しを禁じる）、取込み後に notices を実行するよう指示する。検査: 記録または著作権表示行を持つファイルがあるのに `THIRD_PARTY_NOTICES.md` が無い、MIT全文・著作権表示行・当該パスが欠ける、記録のパスにファイルが無い、のいずれかで失敗させ、負例fixture（ヘッダを消したファイル、ヘッダの無いJSON）を置く。残余リスク: ラッパーを通らず、かつ行を持たない取込みは検出できない（astryx-contract.md 第11節）。(4) `astryx template` の出力が先頭の著作権表示行を保持するか、receipt を機械可読で受け取れるか、`theme` 系のコマンドがテンプレートのJSONを生成アプリへ書くかを固定版で実測し記録する（E39-01では未実行、推測では行を保持）。(5) Skill と starter の README で、利用者が自分のアプリを公開する際はビルド成果物に入る依存（Astryx・StyleX・Figtree）のライセンス表示が要りうることを案内する"
+  ],
   "title": "Astryx CLI連携・Astryx Skill・旧UI再導入の検出",
   "summary": "Claude CodeがUI実装前に公式Astryx CLIでコンポーネント情報を参照できるようnpm scriptとStudio固有Skillを整備し、旧UI（デジタル庁DS、shadcn/ui、Radix直接依存）の再導入を機械的に検出する。",
   "adr_related": [],
@@ -13336,7 +13345,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -13345,7 +13354,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -16166,7 +16175,9 @@
   "design_refs": [
    "§3.1, §22.1"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 初期starterの配布物に `node_modules`、Astryx・StyleXのファイル、Figtreeのフォントファイル、それらを含むビルド済みバンドルを入れない（依存は利用者のPCでnpm registryから取得）。初期starterはAstryx由来のソースを持たないため `THIRD_PARTY_NOTICES.md` を持たない。Skill名・コマンド名に `astryx`・`meta` を使わない（npm script `astryx` は固定版CLIの呼出しとして例外）"
+  ],
   "title": "初期starterへのkata CLI・全Skills固定版の同梱",
   "summary": "初期starterに、固定版のkata CLI、上流全Skill、Studio固有Skill、CLAUDE.mdを同梱し、初期状態では公式モジュール未導入（coreのみ）であることと、manifestとの一致を検査する。",
   "adr_related": [],
@@ -16316,7 +16327,9 @@
   "design_refs": [
    "§22.6"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 受入で、初期starterにMeta の著作権表示行を持つファイルが0件で `THIRD_PARTY_NOTICES.md` が無いこと、`astryx template` で1件取り込んだ後に `npm run notices` で `THIRD_PARTY_NOTICES.md` が作られE39-04の検査が通ること、取り込んだまま notices を実行しない場合に検査が失敗すること、取り込んだファイルの著作権表示行を消しても `third-party-provenance.json` の記録により notices の一覧に残り検査が通らないままであることを確かめる"
+  ],
   "title": "CLI Skills・初期同梱の最終受入（版整合）",
   "summary": "初期starterに同梱されたCLI・全Skills・Studio固有Skill・CLAUDE.md・Astryx Skillの版が相互に整合し、CLAUDE.mdに記載の公式CLI利用規則が実在するコマンドと一致することを受入試験として検証する。",
   "adr_related": [],
@@ -30010,14 +30023,14 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:analyzer",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -33909,7 +33922,8 @@
    "§22.1, §30"
   ],
   "research_notes": [
-   "2026-12-09（脅威モデル T-18）: KataStudio本体（Studio）のパッケージの配布方式（npmのprovenance、署名、公開アカウントの2要素認証）も、このIssueで合わせて決める"
+   "2026-12-09（脅威モデル T-18）: KataStudio本体（Studio）のパッケージの配布方式（npmのprovenance、署名、公開アカウントの2要素認証）も、このIssueで合わせて決める",
+   "2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 配布物（Studio、kata CLI、検査プラグイン、starter・starter-ui）に `@astryxdesign/*`・`@stylexjs/stylex` のファイル、Figtreeのフォント、それらを取り込んだビルド済みバンドル（Studio UIのVite出力を含む）を入れない。Studio UIをビルド済みで配布する必要が出た場合は、Astryx・StyleXのコードとFigtreeが配布物に入るため、新しいADRで決め、Astryx・StyleXのMIT全文、coreのsyntaxテーマの第三者表示、FigtreeのOFL-1.1全文を `THIRD_PARTY_NOTICES` に含める。配布物の検査に、これらのファイル・表示行が含まれないことを加える。パッケージ名・npm scopeに「meta」「astryx」を含めない"
   ],
   "title": "kata CLI・検査プラグイン・Analyzerの配布方式（ADR-053）とモノレポ外install検証",
   "summary": "生成アプリが依存するKataStudio由来のパッケージ（kata CLI、検査用ESLintプラグイン、Analyzer、graph-contract等）を、モノレポのworkspaceリンクに頼らず取得できる配布方式を決定し、モノレポ外のクリーン環境で `npm pack` した成果物から `npm ci` できることを検証する。",
@@ -34271,7 +34285,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "外部から観測できる挙動が変わらないことを既存テストで示した"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:refactor",
@@ -34279,7 +34293,7 @@
    "area:database",
    "execution:parallelizable",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },

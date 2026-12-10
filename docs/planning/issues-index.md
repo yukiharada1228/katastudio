@@ -111,9 +111,9 @@
 |---|---|---|---|---|---|---|---|---|
 | E09-01 (#66) | R0 | P0 | documentation | high | para | done | VideoQ固定commitの抽出inventory（core／optional／excluded分類） | E01-02, E03-02 |
 | E09-03 (#77) | R0 | P0 | spike | high | para | done | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
-| E09-02 (#95) | R1 | P0 | refactor | high | excl | ready | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
+| E09-02 (#95) | R1 | P0 | refactor | high | excl | done | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
 | E09-04 (#114) | R1 | P0 | feature | medium | para | blocked | 生成アプリstarterの最小構成とnpm scripts契約 | E09-05, E10-02, E38-02 |
-| E09-05 (#102) | R1 | P0 | refactor | high | para | blocked | VideoQ D1永続化基盤の抽出とCRUD fixture（schema・Repository） | E09-02 |
+| E09-05 (#102) | R1 | P0 | refactor | high | para | ready | VideoQ D1永続化基盤の抽出とCRUD fixture（schema・Repository） | E09-02 |
 
 ## E10 (#10) アーキテクチャ構成・依存規則・Domain規約
 
@@ -122,9 +122,9 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E10-01 (#87) | R0 | P0 | adr | high | para+human | done | レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041） | E13-03, E09-03 |
-| E10-02 (#103) | R1 | P0 | feature | medium | para | blocked | Domain／Application／Adapter境界とcomposition rootの実装 | E10-03, E10-04, E09-02 |
-| E10-03 (#93) | R1 | P0 | feature | medium | para | ready | architecture/rules.json の規則スキーマと静的抽出可能なテンプレート規約 | E13-01, E10-01 |
-| E10-04 (#94) | R0 | P0 | adr | medium | para+human | ready | Domain解析規約（明示宣言方式）とKoyuki採否（ADR-007） | E10-01 |
+| E10-02 (#103) | R1 | P0 | feature | medium | para | ready | Domain／Application／Adapter境界とcomposition rootの実装 | E10-03, E10-04, E09-02 |
+| E10-03 (#93) | R1 | P0 | feature | medium | para | done | architecture/rules.json の規則スキーマと静的抽出可能なテンプレート規約 | E13-01, E10-01 |
+| E10-04 (#94) | R0 | P0 | adr | medium | para+human | done | Domain解析規約（明示宣言方式）とKoyuki採否（ADR-007） | E10-01 |
 
 ## E11 (#11) Python計算専用拡張
 
@@ -181,7 +181,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E16-01 (#100) | R1 | P0 | feature | high | para | blocked | import辺の抽出・module×layer分類・依存規則違反の検出 | E13-02, E10-03 |
+| E16-01 (#100) | R1 | P0 | feature | high | para | ready | import辺の抽出・module×layer分類・依存規則違反の検出 | E13-02, E10-03 |
 | E16-03 (#206) | R2 | P0 | feature | high | para | blocked | 関連抽出器（route→tRPC呼出→procedure→use-case→Port→Adapter→schema） | E16-01, E38-02, E14-01, E35-06 |
 | E16-02 (#124) | R5 | P1 | feature | medium | para | blocked | Python AST／OpenAPIによる跨言語構造解析 | E16-01, E11-01 |
 
@@ -365,7 +365,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E32-12 (#61) | R1 | P0 | spike | high | para | done | module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合） | E03-01 |
-| E32-01 (#101) | R1 | P0 | adr | medium | para+human | blocked | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
+| E32-01 (#101) | R1 | P0 | adr | medium | para+human | ready | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
 | E32-05 (#107) | R1 | P0 | feature | medium | excl | blocked | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
 | E32-06 (#129) | R1 | P0 | feature | medium | para | blocked | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
 | E32-07 (#123) | R1 | P0 | feature | low | para | blocked | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
@@ -450,8 +450,8 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E38-01 (#78) | R0 | P0 | adr | medium | para+human | done | VideoQ由来依存のinventory・固定版契約（ADR-031） | E09-01 |
-| E38-02 (#104) | R1 | P0 | refactor | medium | excl | blocked | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
-| E38-03 (#105) | R1 | P0 | refactor | medium | excl | blocked | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
+| E38-02 (#104) | R1 | P0 | refactor | medium | excl | ready | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
+| E38-03 (#105) | R1 | P0 | refactor | medium | excl | ready | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
 | E38-06 (#116) | R1 | P0 | feature | medium | para | blocked | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
 | E38-04 (#115) | R1 | P0 | feature | low | para | blocked | 未承認依存の検出CI（依存許可リストと例外管理） | E38-02 |
 | E38-07 (#131) | R3 | P0 | documentation | medium | para | blocked | 固定依存の更新・脆弱性対応手順と互換fixture | E03-04, E38-04 |

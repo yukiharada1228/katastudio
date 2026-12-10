@@ -11,8 +11,8 @@
 | [ADR-003](ADR-003.md) | PTY・IDE・Previewの中継と認証方式 | accepted | E40-03, E19-02 | SB-05, ED-01, PR-01 |
 | [ADR-004](ADR-004.md) | ソース永続化と秘密除外 | deferred | E08-04, E08-01 | SB-04, QA-02 |
 | [ADR-005](ADR-005.md) | VideoQ抽出範囲とD1経路 | accepted | E09-03, E09-01 | ST-01, ST-02 |
-| [ADR-006](ADR-006.md) | レイヤー分類・type-only依存ルール | proposed | E10-03 | ST-03, ARC-02 |
-| [ADR-007](ADR-007.md) | Domain解析規約とKoyuki採否 | proposed | E10-04 | AN-04, ARC-03 |
+| [ADR-006](ADR-006.md) | レイヤー分類・type-only依存ルール | accepted | E10-03 | ST-03, ARC-02 |
+| [ADR-007](ADR-007.md) | Domain解析規約とKoyuki採否 | accepted | E10-04 | AN-04, ARC-03 |
 | [ADR-008](ADR-008.md) | Drizzle解析対象範囲 | proposed | E14-01 | AN-02 |
 | [ADR-009](ADR-009.md) | Python計算専用サービス契約・DB非所有 | proposed | E11-01 | ST-04, DB-12 |
 | [ADR-010](ADR-010.md) | 費用とquota | deferred | E02-05, E22-01, E22-04 | OPS-01, OPS-03 |
