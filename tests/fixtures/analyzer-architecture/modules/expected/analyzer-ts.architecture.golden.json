@@ -1,0 +1,340 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": null,
+      "message": "no file matches the composition-root layer composition.",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/place/composition-root",
+      "severity": "error",
+      "sourcePath": null,
+      "sourceRange": null,
+      "status": "violation",
+      "targetPath": null
+    },
+    {
+      "edgeKind": "import",
+      "message": "app may not import application (import \"../../../packages/modules/booking/application/create-booking.ts\" in apps/api/src/main.ts -> packages/modules/booking/application/create-booking.ts).",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/dep/adapter-inward",
+      "severity": "error",
+      "sourcePath": "apps/api/src/main.ts",
+      "sourceRange": {
+        "endColumn": 97,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "packages/modules/booking/application/create-booking.ts"
+    },
+    {
+      "edgeKind": "import",
+      "exceptionId": "main-direct-use-case",
+      "message": "apps/api/src/main.ts imports packages/modules/booking/application/create-booking.ts of module booking; other modules and apps import a module only through its public entry (import \"../../../packages/modules/booking/application/create-booking.ts\"). Waived by exception main-direct-use-case until 2099-12-31.",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/pub/index-only",
+      "severity": "info",
+      "sourcePath": "apps/api/src/main.ts",
+      "sourceRange": {
+        "endColumn": 97,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "waived",
+      "targetPath": "packages/modules/booking/application/create-booking.ts"
+    },
+    {
+      "edgeKind": "import",
+      "message": "import \"../../../packages/modules/booking/test/helper.ts\" in apps/api/src/uses-test.ts imports packages/modules/booking/test/helper.ts, which is a project code file outside the rules’ sources (a test or an excluded file).",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/unknown/unclassified",
+      "severity": "error",
+      "sourcePath": "apps/api/src/uses-test.ts",
+      "sourceRange": {
+        "endColumn": 78,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "unknown",
+      "targetPath": "packages/modules/booking/test/helper.ts"
+    },
+    {
+      "edgeKind": "import",
+      "message": "module dependency cycle: booking -> payment -> booking.",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/cycle/module",
+      "severity": "error",
+      "sourcePath": "packages/modules/booking/application/cancel.ts",
+      "sourceRange": {
+        "endColumn": 62,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": null
+    },
+    {
+      "edgeKind": "import",
+      "message": "module booking imports packages/modules/payment/application/refund.ts of module payment; other modules and apps import a module only through its public entry (import \"../../payment/application/refund.ts\").",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/pub/index-only",
+      "severity": "error",
+      "sourcePath": "packages/modules/booking/application/cancel.ts",
+      "sourceRange": {
+        "endColumn": 62,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "packages/modules/payment/application/refund.ts"
+    },
+    {
+      "edgeKind": "import",
+      "message": "packages/modules/booking/application/self.ts imports the public entry of its own module booking (import \"../index.ts\").",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/pub/no-self-index",
+      "severity": "error",
+      "sourcePath": "packages/modules/booking/application/self.ts",
+      "sourceRange": {
+        "endColumn": 45,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "packages/modules/booking/index.ts"
+    },
+    {
+      "edgeKind": "import",
+      "message": "domain may not import the external package kata-fixture-validation (import \"kata-fixture-validation\" in packages/modules/booking/domain/booking.ts); allowed: none.",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/ext/allowed-packages",
+      "severity": "error",
+      "sourcePath": "packages/modules/booking/domain/booking.ts",
+      "sourceRange": {
+        "endColumn": 45,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "external:kata-fixture-validation"
+    },
+    {
+      "edgeKind": "import",
+      "message": "module payment may not depend on module booking (no allowed pair; type-only import \"../../booking/index.ts\" in packages/modules/payment/application/refund.ts).",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/mod/allowed-pairs",
+      "severity": "error",
+      "sourcePath": "packages/modules/payment/application/refund.ts",
+      "sourceRange": {
+        "endColumn": 55,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "packages/modules/booking/index.ts"
+    },
+    {
+      "edgeKind": null,
+      "message": "packages/modules/payment/helpers.ts is under a module root but matches no module layer.",
+      "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+      "ruleId": "arch/place/module-layout",
+      "severity": "error",
+      "sourcePath": "packages/modules/payment/helpers.ts",
+      "sourceRange": null,
+      "status": "violation",
+      "targetPath": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "apps/api/src/main.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../../../packages/modules/booking/application/create-booking.ts",
+      "to": "packages/modules/booking/application/create-booking.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "apps/api/src/uses-test.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../../../packages/modules/booking/test/helper.ts",
+      "to": "packages/modules/booking/test/helper.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "packages/modules/booking/application/cancel.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../../payment/application/refund.ts",
+      "to": "packages/modules/payment/application/refund.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "packages/modules/booking/application/create-booking.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../domain/booking.ts",
+      "to": "packages/modules/booking/domain/booking.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "packages/modules/booking/application/create-booking.ts",
+      "kind": "import",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "../../payment/index.ts",
+      "to": "packages/modules/payment/index.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "packages/modules/booking/application/self.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../index.ts",
+      "to": "packages/modules/booking/index.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "packages/modules/booking/domain/booking.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "kata-fixture-validation",
+      "to": "external:kata-fixture-validation",
+      "typeOnly": false
+    },
+    {
+      "from": "packages/modules/booking/index.ts",
+      "kind": "reexport",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./application/create-booking.ts",
+      "to": "packages/modules/booking/application/create-booking.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "packages/modules/booking/index.ts",
+      "kind": "reexport",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "./domain/booking.ts",
+      "to": "packages/modules/booking/domain/booking.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "packages/modules/payment/application/refund.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../../booking/index.ts",
+      "to": "packages/modules/booking/index.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "packages/modules/payment/index.ts",
+      "kind": "reexport",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./application/charge.ts",
+      "to": "packages/modules/payment/application/charge.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "packages/modules/payment/index.ts",
+      "kind": "reexport",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "./application/refund.ts",
+      "to": "packages/modules/payment/application/refund.ts",
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "apps/api/src/main.ts",
+            "apps/api/src/uses-test.ts"
+          ],
+          "module": null
+        }
+      ]
+    },
+    {
+      "layer": "application",
+      "modules": [
+        {
+          "files": [
+            "packages/modules/booking/application/cancel.ts",
+            "packages/modules/booking/application/create-booking.ts",
+            "packages/modules/booking/application/self.ts"
+          ],
+          "module": "booking"
+        },
+        {
+          "files": [
+            "packages/modules/payment/application/charge.ts",
+            "packages/modules/payment/application/refund.ts"
+          ],
+          "module": "payment"
+        }
+      ]
+    },
+    {
+      "layer": "domain",
+      "modules": [
+        {
+          "files": [
+            "packages/modules/booking/domain/booking.ts"
+          ],
+          "module": "booking"
+        }
+      ]
+    },
+    {
+      "layer": "module-public",
+      "modules": [
+        {
+          "files": [
+            "packages/modules/booking/index.ts"
+          ],
+          "module": "booking"
+        },
+        {
+          "files": [
+            "packages/modules/payment/index.ts"
+          ],
+          "module": "payment"
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 12,
+    "filesInScope": 10,
+    "unknown": 1,
+    "violations": 8,
+    "waived": 1
+  }
+}

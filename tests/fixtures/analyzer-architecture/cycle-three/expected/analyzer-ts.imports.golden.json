@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:c65646e85d650f633442a774287751ade366781b22f8f01f93c5f8fb7ef621e9",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 6,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 6
+  },
+  "files": [
+    {
+      "lineCount": 3,
+      "path": "src/a.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/b.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 4,
+      "path": "src/c.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/d.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 5,
+      "path": "src/e.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 6,
+      "path": "src/f.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/a.ts",
+      "kind": "file",
+      "label": "src/a.ts",
+      "path": "src/a.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/b.ts",
+      "kind": "file",
+      "label": "src/b.ts",
+      "path": "src/b.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/c.ts",
+      "kind": "file",
+      "label": "src/c.ts",
+      "path": "src/c.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/d.ts",
+      "kind": "file",
+      "label": "src/d.ts",
+      "path": "src/d.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/e.ts",
+      "kind": "file",
+      "label": "src/e.ts",
+      "path": "src/e.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/f.ts",
+      "kind": "file",
+      "label": "src/f.ts",
+      "path": "src/f.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./b.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/a.ts",
+          "range": {
+            "endColumn": 28,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/a.ts",
+      "id": "imports|file:src/a.ts|file:src/b.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/b.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./c.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/b.ts",
+          "range": {
+            "endColumn": 28,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/b.ts",
+      "id": "imports|file:src/b.ts|file:src/c.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/c.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./a.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/c.ts",
+          "range": {
+            "endColumn": 28,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/c.ts",
+      "id": "imports|file:src/c.ts|file:src/a.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/a.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./a.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/d.ts",
+          "range": {
+            "endColumn": 28,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/d.ts",
+      "id": "imports|file:src/d.ts|file:src/a.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/a.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./f.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/e.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/e.ts",
+      "id": "imports|file:src/e.ts|file:src/f.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/f.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./e.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/f.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 2,
+            "startColumn": 1,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:src/f.ts",
+      "id": "imports|file:src/f.ts|file:src/e.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/e.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "./e.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "src/f.ts",
+          "range": {
+            "endColumn": 39,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/f.ts",
+      "id": "re-exports|file:src/f.ts|file:src/e.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/e.ts"
+    }
+  ],
+  "diagnostics": []
+}

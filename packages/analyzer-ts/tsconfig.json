@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "exactOptionalPropertyTypes": true,
+    // Type-check against the sources of the workspace dependencies so that `typecheck` does not need their dist.
+    // The build (tsconfig.build.json) resolves the built packages; scripts/ci/run-workspaces.ts builds them first.
+    "paths": {
+      "@katastudio/graph-contract": ["../graph-contract/src/index.ts"],
+      "@katastudio/analyzer-core": ["../analyzer-core/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
+}

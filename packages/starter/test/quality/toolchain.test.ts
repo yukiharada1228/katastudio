@@ -116,9 +116,10 @@ describe("TypeScript native for tsc, TypeScript 6 API for ESLint (edge: matches 
     expect(realpathSync(fromParser.resolve("typescript"))).toBe(realpathSync(createRequire(join(STARTER, "package.json")).resolve("typescript")));
   });
 
-  it("`tsc` on the PATH of npm scripts is the native TypeScript 7, and every typecheck runs it", () => {
-    expect(realpathSync(join(NM, ".bin", "tsc"))).toBe(realpathSync(join(NM, "@typescript/native/bin/tsc")));
-    const projects = [...manifest.scripts.typecheck.matchAll(/\btsc -p (\S+)/g)].map((m) => m[1]);
+  it("every typecheck runs the native TypeScript 7 by its path (not node_modules/.bin/tsc, see scripts/ci/toolchain.ts)", () => {
+    const steps = manifest.scripts.typecheck.split(" && ");
+    expect(steps.every((s) => s.startsWith("node node_modules/@typescript/native/bin/tsc -p "))).toBe(true);
+    const projects = steps.map((s) => s.split(" -p ")[1]);
     expect(projects).toEqual([
       "tsconfig.json",
       "tsconfig.inner.json",

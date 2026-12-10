@@ -1,0 +1,12 @@
+{
+  "id": "edge-kinds",
+  "title": "every dependency kind of docs/framework/conventions.md §4",
+  "issue": "E16-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "import (side effect, clause-level type, inline type), reexport (value and type), dynamic, require (import = require, import type = require), import-type, jsdoc-import and reference are all edges",
+    "type-only: import type, export type, import type = require, import('...').T, JSDoc @import, reference; `import { type B }` is a runtime edge"
+  ]
+}

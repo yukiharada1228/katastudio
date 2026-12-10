@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:19a47d69cf75d498bff660b8bd531db7e3fc4450bb13d36b83d91a4249a7422d",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 3,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 3
+  },
+  "files": [
+    {
+      "lineCount": 6,
+      "path": "src/application/make-reservation.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 5,
+      "path": "src/domain/reservation/reservation-id.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 14,
+      "path": "src/domain/reservation/reservation.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/application/make-reservation.ts",
+      "kind": "file",
+      "label": "src/application/make-reservation.ts",
+      "path": "src/application/make-reservation.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/domain/reservation/reservation-id.ts",
+      "kind": "file",
+      "label": "src/domain/reservation/reservation-id.ts",
+      "path": "src/domain/reservation/reservation-id.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/domain/reservation/reservation.ts",
+      "kind": "file",
+      "label": "src/domain/reservation/reservation.ts",
+      "path": "src/domain/reservation/reservation.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../domain/reservation/reservation-id.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/application/make-reservation.ts",
+          "range": {
+            "endColumn": 73,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/application/make-reservation.ts",
+      "id": "imports|file:src/application/make-reservation.ts|file:src/domain/reservation/reservation-id.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/domain/reservation/reservation-id.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../domain/reservation/reservation.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/application/make-reservation.ts",
+          "range": {
+            "endColumn": 82,
+            "endLine": 2,
+            "startColumn": 1,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:src/application/make-reservation.ts",
+      "id": "imports|file:src/application/make-reservation.ts|file:src/domain/reservation/reservation.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/domain/reservation/reservation.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./reservation-id.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/domain/reservation/reservation.ts",
+          "range": {
+            "endColumn": 58,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/domain/reservation/reservation.ts",
+      "id": "imports|file:src/domain/reservation/reservation.ts|file:src/domain/reservation/reservation-id.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/domain/reservation/reservation-id.ts"
+    }
+  ],
+  "diagnostics": []
+}

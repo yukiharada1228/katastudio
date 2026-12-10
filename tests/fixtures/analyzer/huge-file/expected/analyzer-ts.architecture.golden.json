@@ -1,0 +1,53 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": null,
+      "message": "src/generated/table.ts was not analyzed (huge); its imports could not be checked.",
+      "revision": "sha256:77fcb3682b6ad4370500c643128a10c406dafa57646b4742bff3994273b9eb38",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/generated/table.ts",
+      "sourceRange": null,
+      "status": "unknown",
+      "targetPath": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/use-table.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./generated/table.ts",
+      "to": "src/generated/table.ts",
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "src/generated/table.ts",
+            "src/use-table.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:77fcb3682b6ad4370500c643128a10c406dafa57646b4742bff3994273b9eb38",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 1,
+    "filesInScope": 2,
+    "unknown": 1,
+    "violations": 0,
+    "waived": 0
+  }
+}

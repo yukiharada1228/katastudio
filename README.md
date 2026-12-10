@@ -21,6 +21,6 @@ Software Engineering for Everyone. — Build. Understand. Evolve.
 - 必要なもの: Node.js 26（`.nvmrc`。`engines` と `.npmrc` の `engine-strict` により、他の版では `npm ci` が失敗する）、npm、Python 3（計画の検証）。
 - セットアップ: `npm ci`
 - 全検査: `npm run check`（toolchain、typecheck、lint、test、build、命名、ライセンス境界、秘密情報、計画の検証。CIの `.github/workflows/ci.yml` と同じ内容）
-- TypeScript: 型検査の `tsc` はnativeのTypeScript 7（`@typescript/native` という名前で `typescript@7` を導入）。ESLint（typescript-eslint）が使う `typescript` は、TypeScript 6のJS API（`@typescript/typescript6`）をaliasし、`overrides` で全依存に適用する。`npm run check:toolchain` がこの構成を検査する。
+- TypeScript: 型検査の `tsc` はnativeのTypeScript 7（`@typescript/native` という名前で `typescript@7` を導入）。ESLint（typescript-eslint）が使う `typescript` は、TypeScript 6のJS API（`@typescript/typescript6`）をaliasし、`overrides` で全依存に適用する。Analyzerの型エンジン `ts6`（typescript@6.0.3、ADR-052）も `tsc` というbinを持ち、`node_modules/.bin/tsc` にどちらが入るかはnpmのbinリンクの順で決まるため、scriptは `tsc` を名前で呼ばず `node <プロジェクトのルート>/node_modules/@typescript/native/bin/tsc` で呼ぶ（workspaceでは `node ../../node_modules/@typescript/native/bin/tsc`）。`npm run check:toolchain` がこの構成（全scriptの呼び方、そのパスがTS7であること、`ts6` が6.0.3であること）を検査する。
 - パッケージの追加: `apps/README.md`、`packages/README.md` を参照。`LICENSING.md` の区分表に無いパッケージはCIで拒否される。
 - fixtureとgolden: `tests/fixtures/README.md`
