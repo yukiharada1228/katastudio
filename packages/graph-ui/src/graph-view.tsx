@@ -4,7 +4,7 @@
 //   0 nodes             -> "no nodes" message
 //   otherwise           -> React Flow canvas, keyboard operation, detail panel, legend, analysis state
 import { ReactFlowProvider } from "@xyflow/react";
-import { useCallback, useEffect, useId, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { GraphCanvas, type NodeInteraction } from "./graph-canvas";
 import type { LayerAssignment, Layout, LayoutInput, LayoutView } from "./layout";
 import { createLayoutEngine, layoutKey, type LayoutEngine } from "./layout-engine";
@@ -110,8 +110,15 @@ function Interactive({ model, layout, onSelectionChange }: { model: RenderModel;
     setSelectedId(null);
   }, [order]);
 
+  // Move focus once per keyboard move (focusTarget.n). A re-render with an equal graph rebuilds domIdOf and re-runs
+  // this effect; without the guard it would pull focus back from wherever the user has moved it since.
+  const appliedFocus = useRef(0);
   useEffect(() => {
-    if (focusTarget) document.getElementById(domIdOf(focusTarget.id))?.focus();
+    if (!focusTarget || focusTarget.n === appliedFocus.current) return;
+    const el = document.getElementById(domIdOf(focusTarget.id));
+    if (!el) return; // not drawn yet: try again when the node ids change
+    appliedFocus.current = focusTarget.n;
+    el.focus();
   }, [focusTarget, domIdOf]);
 
   const select = useCallback(

@@ -245,6 +245,40 @@ describe("E20-01-AT03: keyboard only", () => {
     expect(first.getAttribute("aria-expanded")).toBe("false");
   });
 
+  it("does not pull focus back into the graph when it is re-rendered with an equal envelope", async () => {
+    const env = fixture("reservation-domain/analyzer-ts.imports");
+    const { container, rerender } = render(
+      <>
+        <GraphView graph={env} layoutEngine={mainThread()} />
+        <input aria-label="outside" />
+      </>,
+    );
+    const nodes = await drawn(container, nodeCount(env));
+    act(() => nodes.find((b) => b.tabIndex === 0)?.focus());
+    fireEvent.keyDown(document.activeElement as HTMLElement, { key: "ArrowRight" });
+    expect((document.activeElement as HTMLElement).classList.contains("kgraph-node")).toBe(true);
+    const outside = screen.getByLabelText("outside");
+    act(() => outside.focus());
+    expect(document.activeElement).toBe(outside);
+    for (let i = 0; i < 2; i++) {
+      rerender(
+        <>
+          <GraphView graph={structuredClone(env)} layoutEngine={mainThread()} />
+          <input aria-label="outside" />
+        </>,
+      );
+      await drawn(container, nodeCount(env));
+      expect(document.activeElement).toBe(outside);
+    }
+    // keyboard moves inside the graph still move focus after the refresh
+    const active = container.querySelector<HTMLButtonElement>("button.kgraph-node[tabindex='0']");
+    act(() => active?.focus());
+    const before = document.activeElement;
+    fireEvent.keyDown(document.activeElement as HTMLElement, { key: "ArrowRight" });
+    expect(document.activeElement).not.toBe(before);
+    expect((document.activeElement as HTMLElement).classList.contains("kgraph-node")).toBe(true);
+  });
+
   it("reaches all 300 nodes of the large graph", async () => {
     const { container } = render(<GraphView graph={syntheticEnvelope(290, { isolated: 10 })} layoutEngine={mainThread()} />);
     const nodes = await drawn(container, 300);
