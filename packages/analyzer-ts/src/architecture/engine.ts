@@ -122,7 +122,8 @@ const nodeRange = (sf: ts.SourceFile, n: ts.Node): SourceRange => rangeOf(sf, n.
  * Every dependency of the E10-01 extractor (spikes/e10-01/src/project.ts, docs/framework/conventions.md §4):
  * import / export…from declarations, `import()` calls, `import x = require()`, type-position `import('…')`,
  * JSDoc `@import` and `/// <reference path>`. A literal `require('…')` call is recorded as `require` too (C6 forbids
- * it, but it loads the module at runtime); a non-literal `import(x)` / `require(x)` has a null specifier.
+ * it, but it loads the module at runtime), whatever the number of arguments; a non-literal or missing first
+ * argument of `import(…)` / `require(…)` gives a null specifier (reported as unknown, never skipped).
  */
 export function collectImports(sf: ts.SourceFile): RawImport[] {
   const out: RawImport[] = [];
@@ -141,7 +142,8 @@ export function collectImports(sf: ts.SourceFile): RawImport[] {
       if (ts.isLiteralTypeNode(n.argument) && ts.isStringLiteralLike(n.argument.literal)) add('import-type', true, n.argument.literal, n);
     } else if (ts.isCallExpression(n)) {
       const isImport = n.expression.kind === ts.SyntaxKind.ImportKeyword;
-      const isRequire = ts.isIdentifier(n.expression) && n.expression.text === 'require' && n.arguments.length === 1;
+      // every `require(…)` call counts, whatever its arity: Node ignores extra arguments and still loads the first
+      const isRequire = ts.isIdentifier(n.expression) && n.expression.text === 'require';
       if (isImport || isRequire) {
         const kind: DependencyEdgeKind = isImport ? 'dynamic' : 'require';
         const a = n.arguments[0];

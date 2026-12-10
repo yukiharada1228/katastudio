@@ -5,9 +5,12 @@
 // - `node:` specifiers are builtins (external, by the full specifier).
 // - Everything else goes through `ts.resolveModuleName` with the Program's options and resolution mode, never
 //   through the symbol of the specifier.
-// - A bare specifier resolved into node_modules (or outside the root) is an external package named after the
-//   specifier (`@trpc/server/x` -> `@trpc/server`); resolved inside the root (tsconfig `paths`, a workspace package
-//   in the project) it is an edge to that file.
+// - A bare specifier whose resolved file's real path is under node_modules (or outside the root) is an external
+//   package named after the specifier (`@trpc/server/x` -> `@trpc/server`); a real path inside the root (tsconfig
+//   `paths`, a workspace package symlinked from node_modules to a project directory) is an edge to that file, even
+//   though TypeScript flags the latter `isExternalLibraryImport`.
+// - A code file reached by an edge but not in the Program is listed in otherCodeFiles (even when the enumeration
+//   ignores its directory) so that the evaluator fails it as unknown.
 // - Not resolved: a relative specifier to an existing non-TypeScript file (`./a.css`) is an edge to that file, other
 //   relative specifiers are `unresolved` (file-not-found). A bare specifier that matches a `paths` key is
 //   `unresolved` (module-not-found, a broken alias); any other bare specifier is an external package that is not
@@ -91,7 +94,7 @@ export function extractImports(root: string, options: ExtractOptions = {}): Extr
   const resolveImport = (raw: RawImport, sf: SourceFile): EdgeResolution => {
     const spec = raw.specifier;
     if (spec === null)
-      return { status: 'unknown', reason: 'dynamic-expression', detail: `the ${raw.kind === 'dynamic' ? 'import()' : 'require()'} argument is not a string literal` };
+      return { status: 'unknown', reason: 'dynamic-expression', detail: raw.kind === 'dynamic' ? 'the import() argument is not a string literal' : 'the first require() argument is missing or not a string literal' };
     if (spec.startsWith('node:')) return { status: 'resolved', target: { type: 'external', packageName: spec, installed: true } };
     const fromDir = dirname(sf.fileName);
     if (raw.kind === 'reference') {
@@ -103,9 +106,20 @@ export function extractImports(root: string, options: ExtractOptions = {}): Extr
     const pathLike = isPathSpecifier(spec);
     const r = project.resolveModule(spec, sf, raw.literal);
     if (r) {
-      const inNodeModules = relative(realRoot, r.fileName).split(sep).includes('node_modules');
-      if (!pathLike && (r.external || inNodeModules || relOf(r.fileName) === null))
-        return { status: 'resolved', target: { type: 'external', packageName: packageNameOf(spec), installed: true } };
+      if (!pathLike) {
+        // TypeScript marks a package reached through node_modules as an external library even when node_modules
+        // only holds a symlink to a directory of the project (a workspace package). Decide by the real path: inside
+        // the root and not under node_modules it is a project file, otherwise an external package.
+        let real = r.fileName;
+        try {
+          real = realpathSync(r.fileName);
+        } catch {
+          // keep the resolved name
+        }
+        const inRoot = relOf(real);
+        if (inRoot === null) return { status: 'resolved', target: { type: 'external', packageName: packageNameOf(spec), installed: true } };
+        return { status: 'resolved', target: { type: 'file', path: inRoot } };
+      }
       const rel = relOf(r.fileName, true);
       if (rel === null) return { status: 'unknown', reason: 'unsupported-syntax', detail: 'the import resolves to a file outside the project' };
       return { status: 'resolved', target: { type: 'file', path: rel } };
@@ -142,11 +156,19 @@ export function extractImports(root: string, options: ExtractOptions = {}): Extr
   const otherCodeFiles = enumerated.files.map((f) => f.path).filter((p) => isCodeFile(p) && !files.has(p));
   const otherSet = new Set(otherCodeFiles);
 
-  // targets outside the Program (assets, code files TypeScript did not include)
+  // targets outside the Program (assets, code files TypeScript did not include). A code target that the
+  // enumeration did not list (e.g. under an analyzer-core default-ignored directory such as build/ or dist/) is
+  // added to otherCodeFiles too, so that the evaluator fails it like any other unchecked code file: whatever an
+  // edge reaches is either analyzed or reported, never silently skipped.
   for (const e of edges)
     if (e.resolution.status === 'resolved' && e.resolution.target.type === 'file' && !files.has(e.resolution.target.path)) {
       const p = e.resolution.target.path;
-      files.set(p, { path: p, status: 'skipped', reason: otherSet.has(p) || isCodeFile(p) ? 'not-in-program' : 'asset', lineCount: null, error: null });
+      const code = otherSet.has(p) || isCodeFile(p);
+      files.set(p, { path: p, status: 'skipped', reason: code ? 'not-in-program' : 'asset', lineCount: null, error: null });
+      if (code && !otherSet.has(p)) {
+        otherSet.add(p);
+        otherCodeFiles.push(p);
+      }
     }
 
   // the revision covers every input of the result, read without following symlinks (analyzer-core)

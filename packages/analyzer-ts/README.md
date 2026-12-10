@@ -29,7 +29,7 @@ tsconfigのProgram（ADR-052、TS6 classic API）から、プロジェクト内�
 | `import … from`、`import '…'` | `import` | 宣言全体の `import type` だけ true。**`import { type X }` は false**（ADR-006 (3)。verbatimModuleSyntaxとNodeのtype strippingで `import {} from` になり実行時に読み込まれる。E13-03 §7が「ここで決める」とした点は、ADR-006の決定に従った） |
 | `export … from` | `reexport` | `export type` だけ true |
 | `import('…')` | `dynamic` | false |
-| `import x = require('…')`、リテラルの `require('…')` 呼出 | `require` | `import type x = require()` だけ true |
+| `import x = require('…')`、`require(…)` 呼出（引数の個数によらず第1引数。Nodeは余分な引数を無視して読み込む） | `require` | `import type x = require()` だけ true |
 | 型位置の `import('…').T` | `import-type` | true |
 | JSDocの `@import` | `jsdoc-import` | true |
 | `/// <reference path>` | `reference` | true |
@@ -39,17 +39,17 @@ tsconfigのProgram（ADR-052、TS6 classic API）から、プロジェクト内�
 | 場合 | 結果 |
 |---|---|
 | `node:` で始まる | `external`（`node:fs/promises` のまま） |
-| `ts.resolveModuleName`（Programと同じ設定・解決モード・キャッシュ）で解決し、指定子が裸でnode_modules内（またはルート外）に解決 | `external`。指定子のパッケージ名（`hono/body-limit` → `hono`） |
-| 同上でプロジェクト内に解決（相対、tsconfigの `paths`、ルート内のworkspace package、barrel） | `file`（解決後のファイル。指定子は書かれたまま残す） |
+| `ts.resolveModuleName`（Programと同じ設定・解決モード・キャッシュ）で解決し、指定子が裸で、解決先の実パスがnode_modules内（またはルート外） | `external`。指定子のパッケージ名（`hono/body-limit` → `hono`） |
+| 同上で実パスがプロジェクト内（相対、tsconfigの `paths`、node_modulesからルート内のディレクトリへsymlinkされたworkspace package、barrel。TSは後者を `isExternalLibraryImport` とするが、実パスで判定する） | `file`（解決後のファイル。指定子は書かれたまま残す） |
 | 未解決の相対指定子で、そのファイルが存在する（`./a.css`） | `file`（ADR-052: TSが解決しない非TSファイル） |
 | 未解決の相対指定子 | `unresolved`（file-not-found） |
 | 未解決の裸の指定子で、tsconfigの `paths` のキーに一致する | `unresolved`（module-not-found。壊れたalias） |
 | その他の未解決の裸の指定子 | `external`、`installed: false`（node_modules未導入でもパッケージ名は指定子から静的に分かる。結果が導入状態で変わらないようにする） |
-| 引数が文字列リテラルでない `import(x)`・`require(x)` | `unknown`（dynamic-expression。指定子はnull、推測しない） |
+| 第1引数が無い・文字列リテラルでない `import(x)`・`require(x)`・`require(x, y)`・`require()` | `unknown`（dynamic-expression。指定子はnull、推測しない） |
 | 構文エラーのファイルへの辺 | `unknown`（parse-error） |
 | ルート外のファイルへ解決した相対指定子 | `unknown`（unsupported-syntax） |
 
-ファイルの状態: 構文エラーは `failed`（そのファイルの辺は出さない）。`maxFileBytes`（既定はanalyzer-coreの1MiB）を超えるファイルはparseせず `skipped`（huge）。symlink（ファイル自体または途中のディレクトリ）はanalyzer-coreの方針で辿らず `skipped`（symlink）、その辺も出さない。Programに無いコードファイル（`.js` 等。analyzer-coreの列挙で見つけたもの）は `otherCodeFiles` に列挙する。
+ファイルの状態: 構文エラーは `failed`（そのファイルの辺は出さない）。`maxFileBytes`（既定はanalyzer-coreの1MiB）を超えるファイルはparseせず `skipped`（huge）。symlink（ファイル自体または途中のディレクトリ）はanalyzer-coreの方針で辿らず `skipped`（symlink）、その辺も出さない。Programに無いコードファイル（`.js` 等。analyzer-coreの列挙で見つけたもの、および辺が指す先で、analyzer-coreが既定で無視するディレクトリ（`build`・`dist`・`coverage` 等）にあって列挙されなかったもの）は `otherCodeFiles` に列挙する（評価側で対象内なら `arch/unknown/unresolved`。辺が届くコードは解析されるか報告されるかのどちらか）。
 
 revisionは、Programのファイル・辺の先のファイル・Programに無いコードファイル・tsconfigを `revisionOfFiles` でhashした値（rules.jsonは設定であり入らない）。
 
@@ -107,5 +107,5 @@ interface ArchitectureDiagnostic {
 ## 既知の制約
 
 - 解析はtsconfigの1つのProgram。project referencesの先・複数のtsconfigは扱わない（Programに無い対象内のコードファイルは不合格として報告する）
-- `node_modules` が無い環境では、裸の指定子は名前だけの外部パッケージ（`installed: false`）。node_modules経由のworkspace packageは、導入されていなければ外部パッケージとして `externals` で検査される（不合格側に倒れる）
+- `node_modules` が無い環境では、裸の指定子は名前だけの外部パッケージ（`installed: false`）。node_modules経由のworkspace packageも、symlinkが導入されていなければ外部パッケージ扱いになり、`externals` だけで検査される（レイヤー表・公開入口・モジュール対・循環は検査されない。`externals` にその名前があれば合格する）。conventions.md §1でP0のモジュールはworkspace packageではないため影響は限られる。導入済みなら実パスでファイルへの辺になる。workspace packageの `exports`/`types` がビルド済みの `dist/*.d.ts` を指す場合、その先はProgramに無いコードファイルとして `arch/unknown/unresolved` になる（不合格側）
 - 解析の時間・ファイル数・メモリの上限、Programの再利用はE17-01

@@ -1,7 +1,7 @@
 // Acceptance tests of E16-01 and the Test Plan (normal / edge / failure / security). The goldens (golden.test.ts)
 // pin the whole output; these tests state each acceptance criterion explicitly so that a golden update can not
 // silently change what the issue requires.
-import { existsSync, readFileSync, symlinkSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, symlinkSync } from 'node:fs';
 import { join } from 'node:path';
 import { formatGolden } from '@katastudio/analyzer-core';
 import { DEPENDENCY_EDGE_KINDS, validateEnvelope } from '@katastudio/graph-contract';
@@ -43,6 +43,20 @@ const SINGLE_LAYER_RULES = {
   publicEntry: { layers: ['module-public'], noSelfImport: true },
   chain: { procedureLayers: [], useCaseLayers: [] },
   exceptions: [],
+};
+
+const LAYERED_RULES = {
+  ...SINGLE_LAYER_RULES,
+  layers: [
+    { name: 'domain', include: ['src/domain/**'] },
+    { name: 'infrastructure', include: ['src/infrastructure/**'] },
+    { name: 'module-public', include: ['src/modules/{module}/index.ts'] },
+  ],
+  dependencies: [
+    { from: 'domain', rule: 'arch/dep/domain-pure', runtime: [] },
+    { from: 'infrastructure', rule: 'arch/dep/adapter-inward', runtime: ['domain'] },
+    { from: 'module-public', rule: 'arch/dep/adapter-inward', runtime: [] },
+  ],
 };
 
 describe('E16-01-AT01: positive fixture (reservation-domain)', () => {
@@ -252,6 +266,64 @@ describe('Test Plan failure', () => {
     if (!r.ok) throw new Error(JSON.stringify(r.issues));
     expect(r.extraction.otherCodeFiles).toEqual(['src/legacy.js']);
     expect(r.report.diagnostics.map((d) => [d.ruleId, d.sourcePath])).toEqual([['arch/unknown/unresolved', 'src/legacy.js']]);
+    expect(r.report.passed).toBe(false);
+  });
+
+  it('treats every require() call as a dependency, whatever its arity (review finding)', () => {
+    const root = tmpProject({
+      'tsconfig.json': TSCONFIG,
+      'src/domain/a.ts': [
+        'declare const require: (...a: unknown[]) => unknown;',
+        'declare const x: string;',
+        "export const db = require('../infrastructure/db.ts', 0);",
+        'export const d = require(x, 1);',
+        'export const e = require();',
+        '',
+      ].join('\n'),
+      'src/infrastructure/db.ts': 'export const db = 1;\n',
+    });
+    const r = checkArchitecture(root, { today: TODAY, rules: LAYERED_RULES });
+    if (!r.ok) throw new Error(JSON.stringify(r.issues));
+    expect(r.extraction.edges.map((e) => [e.kind, e.specifier, e.resolution.status])).toEqual([
+      ['require', '../infrastructure/db.ts', 'resolved'],
+      ['require', null, 'unknown'],
+      ['require', null, 'unknown'],
+    ]);
+    expect(r.report.diagnostics.map((d) => [d.ruleId, d.sourceRange?.startLine])).toEqual([
+      ['arch/dep/domain-pure', 3],
+      ['arch/unknown/unresolved', 4],
+      ['arch/unknown/unresolved', 5],
+    ]);
+    expect(r.report.passed).toBe(false);
+  });
+
+  it('fails a code file reached by an edge under a default-ignored directory (build/) that the Program does not include', () => {
+    const root = tmpProject({
+      'tsconfig.json': TSCONFIG,
+      'src/domain/a.ts': "import './build/evil.js';\nexport const a = 1;\n",
+      'src/domain/build/evil.js': "import '../../infrastructure/db.ts';\n",
+      'src/infrastructure/db.ts': 'export const db = 1;\n',
+    });
+    const r = checkArchitecture(root, { today: TODAY, rules: { ...LAYERED_RULES, sources: { include: ['src/**/*.ts', 'src/**/*.js'], exclude: [] } } });
+    if (!r.ok) throw new Error(JSON.stringify(r.issues));
+    expect(r.extraction.otherCodeFiles).toEqual(['src/domain/build/evil.js']);
+    expect(r.report.diagnostics.map((d) => [d.ruleId, d.sourcePath, d.status])).toEqual([['arch/unknown/unresolved', 'src/domain/build/evil.js', 'unknown']]);
+    expect(r.report.passed).toBe(false);
+  });
+
+  it('resolves a workspace package symlinked from node_modules into the project to its file', () => {
+    const root = tmpProject({
+      'tsconfig.json': TSCONFIG,
+      'src/domain/a.ts': "import { db } from '@app/infra';\nexport const a = db;\n",
+      'src/infrastructure/package.json': JSON.stringify({ name: '@app/infra', type: 'module', exports: { '.': './index.ts' } }),
+      'src/infrastructure/index.ts': 'export const db = 1;\n',
+    });
+    mkdirSync(join(root, 'node_modules', '@app'), { recursive: true });
+    symlinkSync(join(root, 'src', 'infrastructure'), join(root, 'node_modules', '@app', 'infra'), 'dir');
+    const r = checkArchitecture(root, { today: TODAY, rules: { ...LAYERED_RULES, externals: [{ from: 'domain', packages: ['@app/infra'] }] } });
+    if (!r.ok) throw new Error(JSON.stringify(r.issues));
+    expect(r.extraction.edges.map((e) => e.resolution)).toEqual([{ status: 'resolved', target: { type: 'file', path: 'src/infrastructure/index.ts' } }]);
+    expect(r.report.diagnostics.map((d) => [d.ruleId, d.targetPath])).toEqual([['arch/dep/domain-pure', 'src/infrastructure/index.ts']]);
     expect(r.report.passed).toBe(false);
   });
 
