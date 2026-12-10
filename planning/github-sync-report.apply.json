@@ -2,14 +2,14 @@
  "mode": "apply",
  "repository": "yukiharada1228/katastudio",
  "url": "https://github.com/yukiharada1228/katastudio",
- "at": "2026-12-10T14:17:38Z",
+ "at": "2026-12-10T15:42:22Z",
  "planned": {
   "labels": 47,
   "milestones": 6,
   "epics": 44,
-  "issues": 227,
-  "sub_issue_links": 227,
-  "dependency_links": 466
+  "issues": 229,
+  "sub_issue_links": 229,
+  "dependency_links": 468
  },
  "pending_actions": {
   "labels_create": 0,
@@ -17,16 +17,16 @@
   "milestones_create": 0,
   "milestones_update": 0,
   "epics_create": 0,
-  "issues_create": 0,
-  "issues_update": 2,
-  "sub_issue_links_add": 0,
-  "dependency_links_add": 0,
+  "issues_create": 2,
+  "issues_update": 13,
+  "sub_issue_links_add": 2,
+  "dependency_links_add": 2,
   "dependency_links_remove": 0,
   "unmanaged_issues_untouched": 0
  },
  "stats": {
-  "api_calls": 276,
-  "mutations": 2,
+  "api_calls": 295,
+  "mutations": 19,
   "rate_limit_waits": 0
  },
  "actions": {
@@ -35,27 +35,123 @@
   "milestones_create": [],
   "milestones_update": [],
   "epics_create": [],
-  "issues_create": [],
+  "issues_create": [
+   "E40-12",
+   "E40-13"
+  ],
   "issues_update": [
    {
-    "id": "E09-05",
-    "number": 102,
+    "id": "E40",
+    "number": 40,
     "fields": [
-     "body",
-     "labels"
+     "body"
     ]
    },
    {
-    "id": "E38-03",
-    "number": 105,
+    "id": "E40-08",
+    "number": 52,
     "fields": [
-     "body",
-     "labels"
+     "body"
+    ]
+   },
+   {
+    "id": "E40-01",
+    "number": 74,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-02",
+    "number": 75,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-05",
+    "number": 76,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-03",
+    "number": 82,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-09",
+    "number": 84,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-11",
+    "number": 85,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-10",
+    "number": 86,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-06",
+    "number": 92,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E06-02",
+    "number": 153,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-04",
+    "number": 218,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E40-07",
+    "number": 224,
+    "fields": [
+     "body"
     ]
    }
   ],
-  "sub_issue_links_add": [],
-  "dependency_links_add": [],
+  "sub_issue_links_add": [
+   [
+    "E40",
+    "E40-12"
+   ],
+   [
+    "E40",
+    "E40-13"
+   ]
+  ],
+  "dependency_links_add": [
+   [
+    "E06-02",
+    "E40-12"
+   ],
+   [
+    "E40-12",
+    "E40-13"
+   ]
+  ],
   "dependency_links_remove": [],
   "unmanaged_issues_untouched": []
  }

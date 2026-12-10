@@ -474,7 +474,7 @@
 
 ## E40 (#40) 信頼境界・egress・独立実行
 
-優先 P0 ／ 完了Milestone R2 ／ 要求: AG-02, AG-07, SEC-01, SEC-02, SEC-03, SEC-04
+優先 P0 ／ 完了Milestone R2 ／ 要求: AG-01, AG-02, AG-07, SEC-01, SEC-02, SEC-03, SEC-04
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
@@ -489,6 +489,8 @@
 | E40-09 (#84) | R0 | P0 | spike | critical | para+human | deferred | Agent／Execution別コンテナ構成の同期・実行契約 試作Spike | E40-01 |
 | E40-10 (#86) | R0 | P0 | spike | critical | para+human | deferred | egress中継構成下での公式ログイン・対話の完走試験 | E01-04, E40-02 |
 | E40-11 (#85) | R0 | P0 | spike | critical | para+human | deferred | 認証済みセッションを要する起動元での資格情報境界の負例 Spike | E01-04, E40-01 |
+| E40-12 (#337) | R5 | P2 | spike | high | para+human | blocked | unkernel（WebAssembly版Linux）をStudioの実行環境に使えるかのSpike | E06-02 |
+| E40-13 (#338) | R5 | P2 | documentation | high | para+human | blocked | unkernel採否の記録（ADR-050の補遺） | E40-12 |
 
 ## E41 (#41) 整合復元・アカウントライフサイクル
 

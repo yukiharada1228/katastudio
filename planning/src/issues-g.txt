@@ -580,3 +580,52 @@ A E40-03で未検証として残したsite分離の負例 | 確保したドメ�
 TN 各ドメインのワイルドカード名前解決とTLS証明書の有効性を確認する
 TE 2階層サブドメインが必要になる命名を採用していないことを確認する
 TF ドメインを確保できない場合にE19-01がblockedのままであることを確認する
+
+## E40-12 | R5 | P2 | spike | security,sandbox,agent | high | par human
+T unkernel（WebAssembly版Linux）をStudioの実行環境に使えるかのSpike
+R SEC-01, AG-01, AG-02
+D E40-01, E06-02
+ADR ADR-050, ADR-033
+REF §8, §29.4
+S unkernel（https://github.com/pithings/unkernel 、Linuxカーネルをwasmにしたもの。カーネルGPL-2.0、SDK MIT）の中で、利用者本人のClaude Code・生成アプリのdevサーバ・検査を動かし、ローカル版の隔離を強められるか、および「インストール不要」の形が成り立つかを実測する。ADR-050（ローカル実行）は変えない。運営者がClaude Codeを動かす・認証を中継する形にならないことを前提条件とする。
++ 性能: Node・npm ci・TypeScript 7（tsc）・Vite・workerd（wrangler dev）・Storybook用Chromiumがゲスト（aarch64、JITつき）で動くかと所要時間（ネイティブ比）。メモリ上限とディスク（OPFS・ローカルext4）
++ 隔離: E40-01の起動元×資産の行列をVM内で再実施し、ホストの資格情報・他プロセスの環境変数・Claude Code本体へ届かないことを確認する（SDKをNodeで使う形と、ブラウザのページで使う形を分ける）
++ 認証と通信: ゲスト内のClaude Codeを利用者本人が対話的にログインできるか。通信経路（Nodeのホストsocket、Wisp、tailnet）ごとに、運営者のサーバを経由しない構成が取れるか。運営者のWispプロキシを使う構成は認証の中継に当たるため不採用とする
++ 通信の出口の比較（2026-12-11の調査に基づく）: (a) 運営者のWispプロキシ（Cloudflare Workers等）、(b) 利用者のPCで動く小さな中継アプリ（署名付き単体バイナリ。Node不要）、(c) ChromeのDirect Sockets（Isolated Web App）、(d) 利用者のTailscale。各経路について、利用者の手数、運営者のサーバを経由するか、費用、到達できる宛先（api.anthropic.com、claude.aiのOAuth、registry.npmjs.org）を実測する
++ 資格情報への近さ: ページのJavaScript・SDKからゲストのディスク・メモリに届く範囲と、Studio本体が資格情報を読めない構成にできるか
++ ライセンス: カーネル（GPL-2.0）とディストリのイメージを配布・同梱する場合の義務を一次資料で整理する（法的助言ではない）
++ 合否基準（実測前にレビューを受ける）: 隔離の負例が全て拒否され、運営者のサーバを経由せず、主要コマンドが実用時間内（基準は着手時に決めてレビュー）に終わること
+- 本実装、ADR-050の変更、運営者がホストする提供
+- 所有者のClaudeアカウントの利用（認証済みの行は所有者の手動確認とする）
+> 2026-12-11に所有者の依頼で追加。unkernelは2026-11公開の若いプロジェクトで、既知の制約（外部からの接続不可、UDPほぼ不可、カーネルのwasm trapでセッション終了）がある
+> 結論がgoでも、採否はADRの追加（ADR-050の補遺）で決める
+> 2026-12-11調査: Isolated Web App とDirect Socketsは、一般の利用者（管理されていないWindows・Mac）にはまだ提供されていない。Direct SocketsはChromeOSのみ、IWAの手動インストールもChromeOS 150で管理者が許可した場合に限る（developer.chrome.com/docs/iwa/introduction、Chrome Enterpriseリリースノート、iwa-devの議論、2026-12-11取得）。運営者のサーバを使わない第一候補は(b)とする
+> 2026-12-11調査（未検証、要実測）: Cloudflare WorkersはWebSocketの受付と cloudflare:sockets の connect() による外向きTCPを持つが、外向きTCPはCloudflareのIP範囲へは遮断される（developers.cloudflare.com/workers/runtime-apis/tcp-sockets/）。registry.npmjs.org 等がCloudflare配下にある場合、Workers上のWispでは届かない可能性がある。Free planはCPU 10ms／呼出しのため長時間の中継には向かない。(a)は運営者が第三者向けに中継サービスを運用することになり、費用・公開・規約は所有者の判断事項（ADR-050の変更を伴う）
+F spikes/e40-12/
+F docs/spikes/E40-12.md
+A unkernelの固定版とAlpine／Debianのゲスト | npm ci・tsc・vite build・wrangler dev・vitestを実行する | 各コマンドの成否と所要時間（ネイティブ比）が記録されている
+A E40-01の起動元×資産の行列 | VM内で再実施する | ホストの資格情報・環境変数・Claude Code本体への到達が全て拒否される、または到達した経路が記録されている
+A 運営者のサーバを使わない通信構成 | ゲスト内のClaude Codeでログインと1回の対話を行う（所有者の手動確認） | 成立する構成、または成立しない理由が記録されている
+TN 正規の開発フロー（起動→編集→HMR→テスト）がVM内で成立する
+TE ディスク永続化（OPFS）の再読込、VMの保存と再開、メモリ不足時の挙動
+TF カーネルのwasm trapでセッションが終わった時に、作業ツリーと資格情報が失われる範囲
+TS canaryの資格情報をホストに置き、VM内のプロセスから読めないことを確認する
+RV 合否基準が実測前にレビューされているか。性能をネイティブと同じ条件で比べているか
+
+## E40-13 | R5 | P2 | documentation | security,sandbox | high | par human
+T unkernel採否の記録（ADR-050の補遺）
+R SEC-01
+D E40-12
+ADR ADR-050, ADR-033
+REF §8
+S E40-12の結論に基づき、unkernelを採用しない／ローカル版の任意の隔離として採用する／インストール不要の形として採用する、のいずれかをADR-050の補遺として記録し、所有者の承認を得る。運営者がClaude Codeを動かす・認証を中継する形は選択肢に含めない。
++ 採用する場合の条件（対応OS・ブラウザ、通信経路、資格情報の置き場所、GPL-2.0の義務）と、影響を受ける後続Issue（E06、E19、E40）へのNOTE
+- 本実装
+F docs/adr/ADR-050.md
+A E40-12の結論（go／conditional／no-go） | ADR-050に補遺を記録する | 採否・条件・理由・承認者と承認日が記録されている
+A E40-12がno-go | 補遺を記録する | 不採用の理由と再評価の条件が記録され、後続Issueが変わっていない
+TN 補遺が planning/src/adrs.txt から生成された docs/adr/ADR-050.md に反映されている
+TE conditionalの場合に、条件ごとに担当Issueが割り当てられている
+TF 所有者の承認が無い間は採用として扱われない
+TS 採用案が「運営者の環境で第三者のClaude Codeを動かす」「認証を中継する」に当たらないことを確認する
+RV 運営者サーバを経由する構成が紛れ込んでいないか
