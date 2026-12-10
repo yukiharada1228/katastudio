@@ -1,0 +1,114 @@
+[
+  {
+    "name": "db.transaction(): insert",
+    "ok": false,
+    "error": "DrizzleQueryError: Failed query: begin <- cause: Error: D1_ERROR: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing. <- cause: Error: To execute a transaction, please use the state.storage.transaction() or state.storage.transactionSync() APIs instead of the SQL BEGIN TRANSACTION or SAVEPOINT statements. The JavaScript API is safer because it will automatically roll back on exceptions, and because it interacts correctly with Durable Objects' automatic atomic write coalescing.",
+    "after": {
+      "txUserRows": 0
+    }
+  },
+  {
+    "name": "db.batch(): insert + UNIQUE violation",
+    "ok": false,
+    "error": "Error: D1_ERROR: UNIQUE constraint failed: users.email: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_UNIQUE) <- cause: Error: UNIQUE constraint failed: users.email: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_UNIQUE)",
+    "after": {
+      "u1Rows": 0
+    }
+  },
+  {
+    "name": "db.batch(): update + FOREIGN KEY violation",
+    "ok": false,
+    "error": "Error: D1_ERROR: FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_FOREIGNKEY) <- cause: Error: FOREIGN KEY constraint failed: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_FOREIGNKEY)",
+    "after": {
+      "baseName": "initial"
+    }
+  },
+  {
+    "name": "db.batch(): update + runtime error in SELECT",
+    "ok": false,
+    "error": "Error: D1_ERROR: malformed JSON: SQLITE_ERROR <- cause: Error: malformed JSON: SQLITE_ERROR",
+    "after": {
+      "baseName": "initial"
+    }
+  },
+  {
+    "name": "db.batch(): insert, update, select see each other",
+    "ok": true,
+    "result": [
+      {
+        "name": "updated-in-batch"
+      }
+    ]
+  },
+  {
+    "name": "conditional UPDATE (CAS) x2 concurrently",
+    "ok": true,
+    "result": {
+      "aRows": 1,
+      "bRows": 0
+    },
+    "after": {
+      "casName": "writer-a"
+    }
+  },
+  {
+    "name": "receipt-gated batch, precondition holds",
+    "ok": true,
+    "result": [
+      1,
+      1,
+      1
+    ],
+    "after": {
+      "secret": "applied",
+      "receipts": 0
+    }
+  },
+  {
+    "name": "receipt-gated batch, precondition fails",
+    "ok": true,
+    "result": [
+      0,
+      0,
+      0
+    ],
+    "after": {
+      "secret": "applied",
+      "receipts": 0
+    }
+  },
+  {
+    "name": "abort-on-precondition batch (NOT NULL guard)",
+    "ok": false,
+    "error": "Error: D1_ERROR: NOT NULL constraint failed: mutation_receipts.resource_id: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_NOTNULL) <- cause: Error: NOT NULL constraint failed: mutation_receipts.resource_id: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_NOTNULL)",
+    "after": {
+      "baseName": "initial",
+      "receipts": 0
+    }
+  },
+  {
+    "name": "idempotent insert (ON CONFLICT DO NOTHING) x2",
+    "ok": true,
+    "result": [
+      1,
+      0
+    ]
+  },
+  {
+    "name": "withMaterialized(): delete via MATERIALIZED CTE",
+    "ok": true,
+    "result": 2,
+    "after": {
+      "m1": 0,
+      "m2": 0
+    }
+  },
+  {
+    "name": "negative control: sequential awaits, insert + UNIQUE violation",
+    "ok": false,
+    "error": "DrizzleQueryError: Failed query: insert into \"users\" (\"id\", \"name\", \"email\", \"email_verified\", \"image\", \"created_at\", \"updated_at\", \"searchapi_api_key_encrypted\") values (?, ?, ?, ?, null, (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')), (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')), null) <- cause: Error: D1_ERROR: UNIQUE constraint failed: users.email: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_UNIQUE) <- cause: Error: UNIQUE constraint failed: users.email: SQLITE_CONSTRAINT (extended: SQLITE_CONSTRAINT_UNIQUE)",
+    "after": {
+      "seq1Rows": 1
+    }
+  }
+]

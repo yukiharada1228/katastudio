@@ -1,0 +1,103 @@
+
+### environment
+node v26.13.1, npm 11.20.0, Darwin arm64
+videoq HEAD 65e242ef48c6c46226ec3aea920aedfa115fe52d
+katastudio HEAD 7e5f8c468c6250895c59de8c040157358dddf558
+
+### AT02 sql classification
+{
+ "totals": {
+  "apps/api/src": {
+   "occurrences": 2058,
+   "files_with_sql": 149
+  },
+  "apps/api/src/persistence/d1": {
+   "occurrences": 1255,
+   "files_with_sql": 59
+  },
+  "apps/api/src/persistence/postgres": {
+   "occurrences": 499,
+   "files_with_sql": 51
+  },
+  "apps/api/src/db": {
+   "occurrences": 223,
+   "files_with_sql": 16
+  }
+ },
+ "manual": {
+  "expression": 51,
+  "hard": 14,
+  "postgres": 1,
+  "replaceable": 24
+ },
+ "manual_total": 90,
+ "heuristic_d1": {
+  "expression": 683,
+  "hard": 128,
+  "replaceable": 66,
+  "single-value wrapper": 378
+ },
+ "agreement": {
+  "compared": 89,
+  "same_class": 53,
+  "wrapper_split": {
+   "expression": 18,
+   "replaceable": 8
+  },
+  "mismatch_other": {
+   "expression->hard": 5,
+   "expression->replaceable": 5
+  }
+ }
+}
+
+### provenance
+{"verbatim": 13, "split": 9, "new": 12}
+
+### AT01 clean copy without node_modules and without VideoQ
+files copied: 58
+added 142 packages in 3s
+> tsc -p tsconfig.json && tsc -p tsconfig.node.json
+
+ ✓ test/e2e.test.ts > Better Auth on D1 (Drizzle adapter, transaction:false) > signs up with email+password: user, account (hashed password) and session rows are created 72ms
+ ✓ test/e2e.test.ts > Better Auth on D1 (Drizzle adapter, transaction:false) > rejects a duplicate sign-up and a wrong password 42ms
+ ✓ test/e2e.test.ts > Better Auth on D1 (Drizzle adapter, transaction:false) > signs in and resolves the cookie session 40ms
+ ✓ test/e2e.test.ts > Better Auth on D1 (Drizzle adapter, transaction:false) > tRPC: unauthenticated calls are rejected with UNAUTHORIZED 3ms
+ ✓ test/e2e.test.ts > Better Auth on D1 (Drizzle adapter, transaction:false) > tRPC: create / read / update / delete of the user's credential through use-case and D1 repository 23ms
+ ✓ test/e2e.test.ts > Better Auth on D1 (Drizzle adapter, transaction:false) > tRPC: input validation error is mapped (BAD_REQUEST / VALIDATION_ERROR) 2ms
+ ✓ test/e2e.test.ts > Better Auth on D1 (Drizzle adapter, transaction:false) > deletes the user through Better Auth; FK ON DELETE CASCADE removes account and session rows 49ms
+ ✓ test/e2e.test.ts > Better Auth on D1 (Drizzle adapter, transaction:false) > made no outbound network requests (Better Auth telemetry off, no external calls) 0ms
+ ✓ test/provenance.test.ts > provenance (PROVENANCE.json) > lists every file under app/ with its current sha256 4ms
+ ✓ test/provenance.test.ts > provenance (PROVENANCE.json) > verbatim copies are byte-identical to the recorded VideoQ file; split copies differ and say why 0ms
+ ✓ test/provenance.test.ts > provenance (PROVENANCE.json) > copied files are core/optional, have no non-author commit or line, and no Co-authored-by trailer 1ms
+ ✓ test/provenance.test.ts > provenance (PROVENANCE.json) > new files say so on their first line 0ms
+ ✓ test/provenance.test.ts > AT02 classification file > counts add up and refer to the inventory commit 0ms
+ ✓ test/provenance.test.ts > security: no canary or real e-mail address in the spike > has no canary marker 1ms
+ ✓ test/provenance.test.ts > security: no canary or real e-mail address in the spike > uses only reserved example domains in e-mail addresses 3ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > db.transaction() fails at BEGIN and writes nothing 1ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > batch: a UNIQUE violation rolls back the earlier insert 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > batch: a FOREIGN KEY violation rolls back the earlier update 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > batch: a runtime error in a later SELECT rolls back the earlier update 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > batch: statements run in order and see earlier writes 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > conditional UPDATE (compare-and-set): exactly one of two concurrent writers wins 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > receipt-gated batch applies the effect when the precondition holds and leaves no receipt 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > receipt-gated batch is a no-op (not an error) when the precondition fails 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > abort-on-precondition guard (NULL into NOT NULL) rolls back the whole batch 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > idempotent insert: the second ON CONFLICT DO NOTHING inserts nothing 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > negative control: without batch, the earlier insert survives the later failure 0ms
+ ✓ test/atomicity.test.ts > D1 on workerd: atomicity without interactive transactions > extracted withMaterialized() works on D1 0ms
+ ✓ test/user-secrets.contract.test.ts > D1 (workerd, Drizzle 1.0.0-rc.6): UserSecretsRepository contract > distinguishes absent users from users without a credential 181ms
+ ✓ test/user-secrets.contract.test.ts > D1 (workerd, Drizzle 1.0.0-rc.6): UserSecretsRepository contract > supports replacement, replay and removal without changing another user 193ms
+ Test Files  4 passed (4)
+      Tests  29 passed (29)
+
+### ADR-016 path: drizzle-kit check + wrangler d1 migrations apply --local
+Reading config file '<scratch>/clean/drizzle.config.ts'
+Everything's fine 🐶🔥
+│ name                              │ status │
+├───────────────────────────────────┼────────┤
+│ 20261210080224_init/migration.sql │ ✅     │
+└───────────────────────────────────┴────────┘
+✅ No migrations to apply!
+✅ No migrations to apply!
+account,d1_migrations,mutation_receipts,session,sqlite_sequence,users,verification

@@ -1,0 +1,20 @@
+{
+  // Tests and tooling (run in Node). D1 types come from test/d1-globals.d.ts, not the Workers globals,
+  // because @cloudflare/workers-types and @types/node declare conflicting URL/Response globals.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "paths": {
+      "@videoq/trpc": ["./app/packages/trpc/src/index.ts"]
+    }
+  },
+  "include": ["test/**/*.ts", "app/apps/api/test/**/*.ts", "drizzle.config.ts", "vitest.config.ts"]
+}

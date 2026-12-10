@@ -1,0 +1,792 @@
+{
+ "source": {
+  "repository": "https://github.com/videoq-jp/videoq",
+  "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d"
+ },
+ "counting_rule": "tools/sql_inventory.py: sql`...`, sql<T>`...`, sql.raw|join|identifier|param|placeholder|empty( ; comments and strings excluded",
+ "totals": {
+  "apps/api/src": {
+   "occurrences": 2058,
+   "files_with_sql": 149
+  },
+  "apps/api/src/persistence/d1": {
+   "occurrences": 1255,
+   "files_with_sql": 59
+  },
+  "apps/api/src/persistence/postgres": {
+   "occurrences": 499,
+   "files_with_sql": 51
+  },
+  "apps/api/src/db": {
+   "occurrences": 223,
+   "files_with_sql": 16
+  }
+ },
+ "manual": {
+  "files": [
+   "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "apps/api/src/persistence/d1/auth.ts",
+   "apps/api/src/persistence/d1/billing-repository.ts",
+   "apps/api/src/persistence/d1/credential-repository.ts",
+   "apps/api/src/persistence/d1/idempotency-retention-repository.ts",
+   "apps/api/src/persistence/d1/user-repository.ts",
+   "apps/api/src/persistence/d1/user-secrets.ts",
+   "apps/api/src/persistence/admin-policy-sql.ts",
+   "apps/api/src/persistence/billing-policy-sql.ts",
+   "apps/api/src/db/d1/query-builders.ts",
+   "apps/api/src/db/materialized-cte.ts",
+   "apps/api/src/db/sql-like.ts"
+  ],
+  "counts": {
+   "expression": 51,
+   "hard": 14,
+   "postgres": 1,
+   "replaceable": 24
+  },
+  "total": 90,
+  "occurrences": [
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 57,
+    "kind": "tag",
+    "text": "sql<number>`${billingAccountAvailable({ banned: sql`COALESCE(${users.banned},0)`, noExpiry: sql`${users.banExpires} IS NULL`, expires: sql`julianday(${users.ban",
+    "class": "replaceable",
+    "note": "wrapper only re-types an SQL value; return SQL<number> from the helper"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 57,
+    "kind": "tag",
+    "text": "sql`COALESCE(${users.banned},0)`",
+    "class": "expression",
+    "note": "COALESCE"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 57,
+    "kind": "tag",
+    "text": "sql`${users.banExpires} IS NULL`",
+    "class": "replaceable",
+    "note": "isNull(users.banExpires)"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 57,
+    "kind": "tag",
+    "text": "sql`julianday(${users.banExpires})`",
+    "class": "expression",
+    "note": "julianday()"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 57,
+    "kind": "tag",
+    "text": "sql`julianday('now')`",
+    "class": "expression",
+    "note": "julianday('now'): DB clock (alternative: bind an app-side timestamp)"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 150,
+    "kind": "tag",
+    "text": "sql`julianday(${activeSession.expiresAt})>julianday('now')`",
+    "class": "expression",
+    "note": "julianday() comparison"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 154,
+    "kind": "tag",
+    "text": "sql`coalesce(${actor.banned},0)`",
+    "class": "expression",
+    "note": "coalesce"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 156,
+    "kind": "tag",
+    "text": "sql`julianday(${actor.banExpires})`",
+    "class": "expression",
+    "note": "julianday()"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 157,
+    "kind": "tag",
+    "text": "sql`julianday('now')`",
+    "class": "expression",
+    "note": "julianday('now')"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 175,
+    "kind": "tag",
+    "text": "sql<number>`${authority}`",
+    "class": "replaceable",
+    "note": "authority is already SQL: select({ allowed: authority })"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 188,
+    "kind": "tag",
+    "text": "sql`${patch.is_active === false ? 1 : 0}`",
+    "class": "replaceable",
+    "note": "JS boolean as SQL literal: add the DELETE to the batch only when is_active === false"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 239,
+    "kind": "tag",
+    "text": "sql`strftime('%Y-%m-%dT%H:%M:%fZ','now')`",
+    "class": "expression",
+    "note": "strftime now (alternative: app clock)"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 256,
+    "kind": "tag",
+    "text": "sql`'sqs_job'`",
+    "class": "expression",
+    "note": "string literal in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 257,
+    "kind": "tag",
+    "text": "sql`${JSON.stringify({ message })}`",
+    "class": "expression",
+    "note": "bound value in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 258,
+    "kind": "tag",
+    "text": "sql`${dedupe}`",
+    "class": "expression",
+    "note": "bound value in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 274,
+    "kind": "tag",
+    "text": "sql`CASE WHEN json_type(${externalTasks.payload},'$.message.job_id')='text' AND length(json_extract(${externalTasks.payload},'$.message.job_id'))>0 THEN json_ex",
+    "class": "hard",
+    "note": "CASE over json_type/json_extract validating a JSON payload inside SQL"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 356,
+    "kind": "tag",
+    "text": "sql`${PLAN_CATALOG.pro.entitlements[key]}`",
+    "class": "expression",
+    "note": "bound value as CASE branch"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 357,
+    "kind": "tag",
+    "text": "sql`${PLAN_CATALOG.basic.entitlements[key]}`",
+    "class": "expression",
+    "note": "bound value as CASE branch"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 358,
+    "kind": "tag",
+    "text": "sql`${PLAN_CATALOG.free.entitlements[key]}`",
+    "class": "expression",
+    "note": "bound value as CASE branch"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+    "line": 366,
+    "kind": "tag",
+    "text": "sql`strftime('%Y-%m-%dT%H:%M:%fZ','now')`",
+    "class": "expression",
+    "note": "strftime now (alternative: app clock)"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 20,
+    "kind": "tag",
+    "text": "sql`COALESCE(${users.banned}, 0)`",
+    "class": "expression",
+    "note": "COALESCE"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 21,
+    "kind": "tag",
+    "text": "sql`${users.banExpires} IS NULL`",
+    "class": "replaceable",
+    "note": "isNull(users.banExpires)"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 22,
+    "kind": "tag",
+    "text": "sql`julianday(${users.banExpires})`",
+    "class": "expression",
+    "note": "julianday()"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 23,
+    "kind": "tag",
+    "text": "sql`julianday('now')`",
+    "class": "expression",
+    "note": "julianday('now')"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 47,
+    "kind": "tag",
+    "text": "sql<string>`CAST(${users.billingRevision} AS TEXT)`",
+    "class": "expression",
+    "note": "CAST"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 61,
+    "kind": "tag",
+    "text": "sql`coalesce(${users.stripeCustomerId},${customerId})`",
+    "class": "expression",
+    "note": "coalesce (keep existing value)"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 62,
+    "kind": "tag",
+    "text": "sql`strftime('%Y-%m-%dT%H:%M:%fZ','now')`",
+    "class": "expression",
+    "note": "strftime now"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 91,
+    "kind": "tag",
+    "text": "sql`${entitlements.maxVideoUploadSizeMb}`",
+    "class": "expression",
+    "note": "bound value as CASE branch"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 92,
+    "kind": "tag",
+    "text": "sql`${users.maxVideoUploadSizeMb}`",
+    "class": "replaceable",
+    "note": "column already SQLWrapper: widen the helper type"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 97,
+    "kind": "tag",
+    "text": "sql`${entitlements.monthlyUploadLimitGb}`",
+    "class": "expression",
+    "note": "bound value as CASE branch"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 98,
+    "kind": "tag",
+    "text": "sql`${users.monthlyUploadLimitGb}`",
+    "class": "replaceable",
+    "note": "column already SQLWrapper: widen the helper type"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 103,
+    "kind": "tag",
+    "text": "sql`${entitlements.storageLimitGb}`",
+    "class": "expression",
+    "note": "bound value as CASE branch"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 104,
+    "kind": "tag",
+    "text": "sql`${users.storageLimitGb}`",
+    "class": "replaceable",
+    "note": "column already SQLWrapper: widen the helper type"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 109,
+    "kind": "tag",
+    "text": "sql`${entitlements.processingLimitMinutes}`",
+    "class": "expression",
+    "note": "bound value as CASE branch"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 110,
+    "kind": "tag",
+    "text": "sql`${users.processingLimitMinutes}`",
+    "class": "replaceable",
+    "note": "column already SQLWrapper: widen the helper type"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 115,
+    "kind": "tag",
+    "text": "sql`${entitlements.aiAnswersLimit}`",
+    "class": "expression",
+    "note": "bound value as CASE branch"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 116,
+    "kind": "tag",
+    "text": "sql`${users.aiAnswersLimit}`",
+    "class": "replaceable",
+    "note": "column already SQLWrapper: widen the helper type"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 123,
+    "kind": "tag",
+    "text": "sql`CAST(${users.billingRevision} AS TEXT)=${update.expectedRevision}`",
+    "class": "expression",
+    "note": "CAST(revision AS TEXT) compare-and-set"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 134,
+    "kind": "tag",
+    "text": "sql`${event.id}`",
+    "class": "expression",
+    "note": "bound value in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 135,
+    "kind": "tag",
+    "text": "sql`${event.type}`",
+    "class": "expression",
+    "note": "bound value in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 147,
+    "kind": "tag",
+    "text": "sql`strftime('%Y-%m-%dT%H:%M:%fZ','now')`",
+    "class": "expression",
+    "note": "strftime now"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/billing-repository.ts",
+    "line": 149,
+    "kind": "tag",
+    "text": "sql`changes()=1`",
+    "class": "hard",
+    "note": "changes()=1 depends on the previous statement of the batch (connection state)"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 17,
+    "kind": "tag",
+    "text": "sql`julianday(${ltiCredentials.expiresAt})>julianday('now')`",
+    "class": "expression",
+    "note": "julianday() comparison"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 50,
+    "kind": "tag",
+    "text": "sql`CASE WHEN json_type(${ltiCredentials.payload},'$.scopeVideoIds') IS NULL THEN '[]' WHEN json_type(${ltiCredentials.payload},'$.scopeVideoIds')='array' THEN ",
+    "class": "hard",
+    "note": "CASE over json_type normalising a JSON array in SQL"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 54,
+    "kind": "tag",
+    "text": "sql`value`",
+    "class": "hard",
+    "note": "json_each() column `value`"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 55,
+    "kind": "tag",
+    "text": "sql<string>`type`",
+    "class": "hard",
+    "note": "json_each() column `type`"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 59,
+    "kind": "tag",
+    "text": "sql`json_each(${previous})`",
+    "class": "hard",
+    "note": "json_each() table-valued function in FROM"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 61,
+    "kind": "tag",
+    "text": "sql`json_each(${JSON.stringify(videoIds)})`",
+    "class": "hard",
+    "note": "json_each() table-valued function in FROM"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 66,
+    "kind": "tag",
+    "text": "sql`json_group_array(CASE WHEN ${scopes.type} IN('array','object') THEN json(${scopes.value}) WHEN ${scopes.type}='true' THEN json('true') WHEN ${scopes.type}='",
+    "class": "hard",
+    "note": "json_group_array aggregation with per-type JSON rebuild"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 73,
+    "kind": "tag",
+    "text": "sql`json_set(${ltiCredentials.payload},'$.scopeVideoIds',json((${merged})))`",
+    "class": "hard",
+    "note": "json_set rewrite of a JSON column"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 95,
+    "kind": "tag",
+    "text": "sql`julianday(${ltiCredentials.expiresAt})<=julianday('now')`",
+    "class": "expression",
+    "note": "julianday() comparison"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 106,
+    "kind": "tag",
+    "text": "sql`${id}`",
+    "class": "expression",
+    "note": "bound value in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 107,
+    "kind": "tag",
+    "text": "sql`'lti-feedback'`",
+    "class": "expression",
+    "note": "string literal in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 108,
+    "kind": "tag",
+    "text": "sql`${JSON.stringify({ sessionHash: proof.sessionHash, courseId, logId })}`",
+    "class": "expression",
+    "note": "bound value in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 109,
+    "kind": "tag",
+    "text": "sql`${new Date(expiresAt).toISOString()}`",
+    "class": "expression",
+    "note": "bound value in INSERT ... SELECT projection"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 119,
+    "kind": "tag",
+    "text": "sql`julianday(${session.expiresAt})>julianday('now')`",
+    "class": "expression",
+    "note": "julianday() comparison"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 120,
+    "kind": "tag",
+    "text": "sql`json_extract(${session.payload},'$.registrationId')=${proof.registrationId}`",
+    "class": "expression",
+    "note": "json_extract() = value"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/credential-repository.ts",
+    "line": 121,
+    "kind": "tag",
+    "text": "sql`json_extract(${session.payload},'$.subjectHash')=${proof.subjectHash}`",
+    "class": "expression",
+    "note": "json_extract() = value"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/idempotency-retention-repository.ts",
+    "line": 20,
+    "kind": "tag",
+    "text": "sql`julianday(${records.createdAt})<julianday('now')-${retentionDays}`",
+    "class": "expression",
+    "note": "julianday() arithmetic"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/user-repository.ts",
+    "line": 16,
+    "kind": "tag",
+    "text": "sql<number>`(${db .select({ value: sql<number>`count(*)` }) .from(videos) .where(eq(videos.userId, users.id))})`",
+    "class": "replaceable",
+    "note": "correlated count subquery: db.$count(videos, eq(videos.userId, users.id))"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/user-repository.ts",
+    "line": 17,
+    "kind": "tag",
+    "text": "sql<number>`count(*)`",
+    "class": "replaceable",
+    "note": "count()"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/user-repository.ts",
+    "line": 20,
+    "kind": "tag",
+    "text": "sql<number>`CASE WHEN strftime('%Y-%m', ${users.uploadUsagePeriodStart}) = strftime('%Y-%m', 'now') THEN ${users.usedUploadBytes} ELSE 0 END`",
+    "class": "expression",
+    "note": "CASE WHEN strftime(...)"
+   },
+   {
+    "file": "apps/api/src/persistence/d1/user-repository.ts",
+    "line": 22,
+    "kind": "tag",
+    "text": "sql<string>`strftime('%Y-%m-%dT%H:%M:%fZ', 'now', 'start of month', '+1 month')`",
+    "class": "expression",
+    "note": "strftime start of next month"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 5,
+    "kind": "tag",
+    "text": "sql<boolean>`COALESCE(${expected} = ANY(string_to_array(${role}, ',')), false)`",
+    "class": "postgres",
+    "note": "PostgreSQL ANY(string_to_array())"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 8,
+    "kind": "tag",
+    "text": "sql<number>`instr(','||coalesce(${role},'')||',',${',' + expected + ','})>0`",
+    "class": "expression",
+    "note": "instr() role token match"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 15,
+    "kind": "tag",
+    "text": "sql`NOT (${value})`",
+    "class": "replaceable",
+    "note": "not()"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 18,
+    "kind": "tag",
+    "text": "sql`${status} IN (${sql.join(allowed.map(value => sql`${value}`), sql`,`)})`",
+    "class": "replaceable",
+    "note": "inArray(status, allowed)"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 18,
+    "kind": "helper:join",
+    "text": "sql.join(allowed.map(value => sql`${value}`), sql`,`)})`,",
+    "class": "replaceable",
+    "note": "part of the IN list -> inArray"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 18,
+    "kind": "tag",
+    "text": "sql`${value}`",
+    "class": "replaceable",
+    "note": "part of the IN list -> inArray"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 18,
+    "kind": "tag",
+    "text": "sql`,`",
+    "class": "replaceable",
+    "note": "part of the IN list -> inArray"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 19,
+    "kind": "tag",
+    "text": "sql`${plan} = ${expected}`",
+    "class": "replaceable",
+    "note": "eq()"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 20,
+    "kind": "tag",
+    "text": "sql`(${left} AND ${right})`",
+    "class": "replaceable",
+    "note": "and()"
+   },
+   {
+    "file": "apps/api/src/persistence/admin-policy-sql.ts",
+    "line": 21,
+    "kind": "tag",
+    "text": "sql`CASE WHEN ${condition} THEN ${yes} ELSE ${no} END`",
+    "class": "expression",
+    "note": "CASE WHEN"
+   },
+   {
+    "file": "apps/api/src/persistence/billing-policy-sql.ts",
+    "line": 10,
+    "kind": "tag",
+    "text": "sql`${source} = ${expected}`",
+    "class": "replaceable",
+    "note": "eq()"
+   },
+   {
+    "file": "apps/api/src/persistence/billing-policy-sql.ts",
+    "line": 11,
+    "kind": "tag",
+    "text": "sql`CASE WHEN ${predicate} THEN ${yes} ELSE ${no} END`",
+    "class": "expression",
+    "note": "CASE WHEN"
+   },
+   {
+    "file": "apps/api/src/persistence/billing-policy-sql.ts",
+    "line": 14,
+    "kind": "tag",
+    "text": "sql`(${left} AND ${right})`",
+    "class": "replaceable",
+    "note": "and()"
+   },
+   {
+    "file": "apps/api/src/persistence/billing-policy-sql.ts",
+    "line": 15,
+    "kind": "tag",
+    "text": "sql`(${left} OR ${right})`",
+    "class": "replaceable",
+    "note": "or()"
+   },
+   {
+    "file": "apps/api/src/persistence/billing-policy-sql.ts",
+    "line": 16,
+    "kind": "tag",
+    "text": "sql`NOT (${value})`",
+    "class": "replaceable",
+    "note": "not()"
+   },
+   {
+    "file": "apps/api/src/persistence/billing-policy-sql.ts",
+    "line": 17,
+    "kind": "tag",
+    "text": "sql`${expires} >= ${now}`",
+    "class": "replaceable",
+    "note": "gte()"
+   },
+   {
+    "file": "apps/api/src/db/d1/query-builders.ts",
+    "line": 32,
+    "kind": "tag",
+    "text": "sql`${value}`",
+    "class": "expression",
+    "note": "helper: alias an arbitrary projection (INSERT ... SELECT)"
+   },
+   {
+    "file": "apps/api/src/db/d1/query-builders.ts",
+    "line": 37,
+    "kind": "tag",
+    "text": "sql`NULL`",
+    "class": "expression",
+    "note": "helper: NULL for an omitted column"
+   },
+   {
+    "file": "apps/api/src/db/d1/query-builders.ts",
+    "line": 38,
+    "kind": "tag",
+    "text": "sql`${is(fallback, SQL) ? fallback : sql.param(fallback, column)}`",
+    "class": "expression",
+    "note": "helper: default value as SQL"
+   },
+   {
+    "file": "apps/api/src/db/d1/query-builders.ts",
+    "line": 38,
+    "kind": "helper:param",
+    "text": "sql.param(fallback, column)}`",
+    "class": "expression",
+    "note": "helper: bind with the column's encoder"
+   },
+   {
+    "file": "apps/api/src/db/d1/query-builders.ts",
+    "line": 96,
+    "kind": "tag",
+    "text": "sql`${sql.param(value, columns[key])}`",
+    "class": "expression",
+    "note": "helper: bound value"
+   },
+   {
+    "file": "apps/api/src/db/d1/query-builders.ts",
+    "line": 96,
+    "kind": "helper:param",
+    "text": "sql.param(value, columns[key])}`,",
+    "class": "expression",
+    "note": "helper: bind with the column's encoder"
+   },
+   {
+    "file": "apps/api/src/db/materialized-cte.ts",
+    "line": 9,
+    "kind": "tag",
+    "text": "sql`WITH ${sql.join( ctes.map( ({ name, source }) => sql`${sql.identifier(name)} AS MATERIALIZED(${source.getSQL()})`, ), sql`, `, )} ${statement.getSQL()}`",
+    "class": "hard",
+    "note": "MATERIALIZED CTE (no builder option)"
+   },
+   {
+    "file": "apps/api/src/db/materialized-cte.ts",
+    "line": 9,
+    "kind": "helper:join",
+    "text": "sql.join(",
+    "class": "hard",
+    "note": "MATERIALIZED CTE list"
+   },
+   {
+    "file": "apps/api/src/db/materialized-cte.ts",
+    "line": 12,
+    "kind": "tag",
+    "text": "sql`${sql.identifier(name)} AS MATERIALIZED(${source.getSQL()})`",
+    "class": "hard",
+    "note": "MATERIALIZED CTE item"
+   },
+   {
+    "file": "apps/api/src/db/materialized-cte.ts",
+    "line": 12,
+    "kind": "helper:identifier",
+    "text": "sql.identifier(name)} AS MATERIALIZED(${source.getSQL()})`,",
+    "class": "hard",
+    "note": "CTE name"
+   },
+   {
+    "file": "apps/api/src/db/materialized-cte.ts",
+    "line": 14,
+    "kind": "tag",
+    "text": "sql`, `",
+    "class": "hard",
+    "note": "CTE separator"
+   }
+  ]
+ },
+ "heuristic_d1": {
+  "method": "text rules in classify_sql.py (HARD_RE, REPL_RE, WRAP_RE); estimate only",
+  "counts": {
+   "expression": 683,
+   "hard": 128,
+   "replaceable": 66,
+   "single-value wrapper": 378
+  },
+  "total": 1255,
+  "agreement_on_manual_set": {
+   "compared": 89,
+   "same_class": 53,
+   "wrapper_split": {
+    "expression": 18,
+    "replaceable": 8
+   },
+   "mismatch_other": {
+    "expression->hard": 5,
+    "expression->replaceable": 5
+   }
+  }
+ }
+}
