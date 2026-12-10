@@ -128,20 +128,12 @@ export type GenerateNameResult =
   | {
       ok: false;
       problem: GenerateNameProblem;
-      /** Which segment was refused. */
+      /**
+       * Which segment was refused. There is deliberately no "did you mean" spelling: any canonical form derived
+       * from the input (`SkLiveToken` -> `sk-live-token`) would echo the refused value (ADR-025, ADR-027 (4)).
+       */
       segment: 'name' | 'module' | 'action';
-      /** The canonical spelling when one exists; it is a suggestion only, never applied silently. */
-      suggestion: string | null;
     };
-
-/** Lower-case kebab form of a camel/Pascal/snake/space spelling, or null if that still is not canonical. */
-export function suggestGenerateName(raw: string): string | null {
-  const kebab = raw
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .replace(/[\s_]+/g, '-')
-    .toLowerCase();
-  return GENERATE_NAME_PATTERN.test(kebab) && kebab.length >= GENERATE_NAME_MIN && kebab.length <= GENERATE_NAME_MAX ? kebab : null;
-}
 
 function segmentProblem(s: string, role: 'module' | 'action'): GenerateNameProblem | null {
   if (!GENERATE_NAME_PATTERN.test(s)) return 'not-kebab-case';
@@ -166,11 +158,10 @@ function segmentProblem(s: string, role: 'module' | 'action'): GenerateNameProbl
  * case folding but spelled differently is a case collision (APFS and NTFS are case-insensitive by default).
  */
 export function parseGenerateTarget(kind: GenerateKind, raw: string, existingModules: readonly string[] = []): GenerateNameResult {
-  const fail = (problem: GenerateNameProblem, segment: 'name' | 'module' | 'action' = 'name', suggestion: string | null = null): GenerateNameResult => ({
+  const fail = (problem: GenerateNameProblem, segment: 'name' | 'module' | 'action' = 'name'): GenerateNameResult => ({
     ok: false,
     problem,
     segment,
-    suggestion,
   });
   if (raw.length === 0) return fail('empty');
   // eslint-disable-next-line no-control-regex
@@ -184,10 +175,10 @@ export function parseGenerateTarget(kind: GenerateKind, raw: string, existingMod
   if (parts.length !== (kind === 'use-case' ? 2 : 1)) return fail('wrong-arity');
   const [module, action] = parts as [string, string | undefined];
   const mp = segmentProblem(module, 'module');
-  if (mp) return fail(mp, 'module', mp === 'not-kebab-case' ? suggestGenerateName(module) : null);
+  if (mp) return fail(mp, 'module');
   if (action !== undefined) {
     const ap = segmentProblem(action, 'action');
-    if (ap) return fail(ap, 'action', ap === 'not-kebab-case' ? suggestGenerateName(action) : null);
+    if (ap) return fail(ap, 'action');
   }
   const folded = foldPath(module);
   if (existingModules.some((e) => foldPath(e) === folded && e !== module)) return fail('case-collision', 'module');

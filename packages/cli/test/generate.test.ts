@@ -241,10 +241,10 @@ describe('AT02: refused names', () => {
     expect(parseGenerateTarget('router', 'online-payment').ok).toBe(true);
   });
 
-  it('suggests the canonical spelling but never applies it', () => {
-    expect(parseGenerateTarget('domain', 'OnlinePayment')).toEqual({ ok: false, problem: 'not-kebab-case', segment: 'module', suggestion: 'online-payment' });
-    expect(parseGenerateTarget('use-case', 'booking/CancelAll')).toEqual({ ok: false, problem: 'not-kebab-case', segment: 'action', suggestion: 'cancel-all' });
-    expect(parseGenerateTarget('domain', '日本語')).toMatchObject({ ok: false, suggestion: null });
+  it('refuses a non-canonical spelling without rewriting it or offering a derived spelling', () => {
+    expect(parseGenerateTarget('domain', 'OnlinePayment')).toEqual({ ok: false, problem: 'not-kebab-case', segment: 'module' });
+    expect(parseGenerateTarget('use-case', 'booking/CancelAll')).toEqual({ ok: false, problem: 'not-kebab-case', segment: 'action' });
+    expect(parseGenerateTarget('domain', '日本語')).toEqual({ ok: false, problem: 'not-kebab-case', segment: 'module' });
   });
 
   it('never echoes the refused value (canary)', () => {
@@ -252,6 +252,22 @@ describe('AT02: refused names', () => {
       const r = parseGenerateTarget('domain', raw);
       expect(r.ok).toBe(false);
       expect(JSON.stringify(r).toLowerCase()).not.toContain(CANARY);
+    }
+  });
+
+  it('never echoes a refused value that has a canonical kebab form (canary)', () => {
+    // Every one of these converts cleanly to kebab-case, so a "did you mean" spelling would carry the value.
+    const named = ['KataCanarySecret', 'kata_canary_secret', 'Kata Canary Secret', 'KATACANARYSECRET'];
+    for (const raw of named) {
+      for (const [kind, arg] of [
+        ['domain', raw],
+        ['use-case', `booking/${raw}`],
+        ['use-case', `${raw}/create`],
+      ] as const) {
+        const r = parseGenerateTarget(kind, arg);
+        expect(r.ok).toBe(false);
+        expect(JSON.stringify(r)).not.toMatch(/canary|secret/i);
+      }
     }
   });
 
@@ -326,7 +342,7 @@ describe('generate --json output', () => {
       planDigest: null,
       changes: undefined,
       data: undefined,
-      diagnostics: [{ ruleId: 'kata/generate/invalid-name', severity: 'error', message: 'Name must be kebab-case (suggestion: online-payment).' }],
+      diagnostics: [{ ruleId: 'kata/generate/invalid-name', severity: 'error', message: 'Name must be kebab-case: lower-case letters and digits, words joined by single hyphens.' }],
     };
     expect(validate(GenerateOutputSchema, JSON.parse(JSON.stringify(o))).ok).toBe(true);
   });
