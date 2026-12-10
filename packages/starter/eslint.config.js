@@ -1,7 +1,14 @@
-// Minimal flat config for the API base (E09-02). The full quality setup is E38-03.
+// ESLint flat config of the template: type-aware typescript-eslint rules everywhere (E09-02), the inner-layer
+// import restrictions (E10-02) and the web rules (E38-03: React hooks, Vite fast refresh, browser globals).
+// ESLint runs on the TypeScript 6 API (`typescript`, TS 6.0.2 alias); `tsc` is the native TypeScript 7.
 import js from "@eslint/js";
 import { defineConfig } from "eslint/config";
+import reactHooks from "eslint-plugin-react-hooks";
+import reactRefresh from "eslint-plugin-react-refresh";
+import globals from "globals";
 import tseslint from "typescript-eslint";
+
+const WEB = ["apps/web/**/*.{ts,tsx}", "test/web/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"];
 
 // Interim import restrictions of the inner layers (E10-02, ADR-041). The rule analyzer of architecture/rules.json
 // (E16-01, `kata check`) replaces them; tsconfig.inner.json checks the same boundary at the type level.
@@ -45,18 +52,34 @@ const innerLayer = (pattern, outer) => ({
 });
 
 export default defineConfig(
-  { ignores: ["node_modules/**", "dist/**", ".wrangler/**", "architecture/no-external-packages.ts"] },
+  {
+    ignores: ["node_modules/**", "dist/**", ".wrangler/**", "storybook-static/**", "coverage/**", "architecture/no-external-packages.ts"],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   {
     languageOptions: {
       parserOptions: {
-        project: ["./tsconfig.json", "./tsconfig.test.json", "./tsconfig.node.json"],
+        project: [
+          "./tsconfig.json",
+          "./tsconfig.test.json",
+          "./tsconfig.node.json",
+          "./tsconfig.web.json",
+          "./tsconfig.web-test.json",
+          "./tsconfig.storybook.json",
+        ],
         tsconfigRootDir: import.meta.dirname,
       },
     },
     rules: { "@typescript-eslint/no-floating-promises": "error" },
   },
+  {
+    files: WEB,
+    extends: [reactHooks.configs.flat.recommended, reactRefresh.configs.vite],
+    languageOptions: { globals: globals.browser },
+  },
+  // Stories and the Storybook config export metadata next to components by design.
+  { files: ["**/*.stories.{ts,tsx}", ".storybook/**/*.{ts,tsx}"], rules: { "react-refresh/only-export-components": "off" } },
   innerLayer("packages/shared/**/*.ts", ["modules", "platform", "apps"]),
   innerLayer("packages/modules/*/domain/**/*.ts", ["application", "adapters", "contracts", "platform", "apps"]),
   innerLayer("packages/modules/*/application/**/*.ts", ["adapters", "contracts", "platform", "apps"]),

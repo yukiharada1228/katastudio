@@ -1,4 +1,5 @@
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import react from "@vitejs/plugin-react-swc";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -19,7 +20,7 @@ export default defineConfig({
         test: {
           name: "workers",
           include: ["test/**/*.test.ts"],
-          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "**/node_modules/**"],
+          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "test/quality/**", "**/node_modules/**"],
           // The tests run inside workerd, which has no access to a module cache on the host disk.
           fsModuleCache: false,
         },
@@ -40,6 +41,27 @@ export default defineConfig({
           environment: "node",
           include: ["test/boundaries/**/*.test.ts"],
           testTimeout: 180_000,
+        },
+      },
+      {
+        // Quality setup (E38-03): pinned toolchain versions, and tsc / ESLint failing on injected errors.
+        test: {
+          name: "quality",
+          environment: "node",
+          include: ["test/quality/**/*.test.ts"],
+          testTimeout: 180_000,
+        },
+      },
+      {
+        // Web components (E38-03): React in jsdom with Testing Library. Stories run in a real browser through
+        // vitest.storybook.config.ts (`npm run test:storybook`).
+        plugins: [react({ disableOxcRecommendation: true })],
+        test: {
+          name: "web",
+          environment: "jsdom",
+          include: ["apps/web/src/**/*.test.{ts,tsx}", "test/web/**/*.test.{ts,tsx}"],
+          setupFiles: ["test/web/setup.ts"],
+          css: true,
         },
       },
     ],

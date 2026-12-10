@@ -8,7 +8,7 @@ import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const STARTER = 'packages/starter';
-const SKIP = new Set(['node_modules', 'dist', '.wrangler']);
+const SKIP = new Set(['node_modules', 'dist', '.wrangler', 'storybook-static', 'logs']);
 
 type Mode = 'verbatim' | 'split' | 'new' | 'not-source';
 interface Entry {
