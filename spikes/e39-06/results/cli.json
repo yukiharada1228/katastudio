@@ -1,0 +1,1385 @@
+{
+ "cliVersion": "0.7.20",
+ "modes": {
+  "ci": {
+   "env": {
+    "CI": "1"
+   },
+   "cases": [
+    {
+     "name": "component-list",
+     "exitJson": 0,
+     "componentCountJson": null,
+     "exitText": 0,
+     "textHead": [
+      "Components (178)",
+      "",
+      "name:   AlertDialog",
+      "import: @astryxdesign/core/AlertDialog",
+      "",
+      "name:   AppShell",
+      "import: @astryxdesign/core/AppShell",
+      ""
+     ],
+     "stderrHead": [],
+     "network": [],
+     "projectAfter": [
+      "package.json"
+     ],
+     "homeAfter": [],
+     "stateJson": null,
+     "stateHasProjectPath": false
+    },
+    {
+     "name": "init-default",
+     "steps": [
+      {
+       "args": [
+        "init"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: AGENTS.md created (Astryx 0.7.20)",
+        "[ok] AI agent docs: CLAUDE.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: GEMINI.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "AGENTS.md",
+         "GEMINI.md"
+        ],
+        "changed": [
+         "CLAUDE.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      },
+      {
+       "args": [
+        "init",
+        "--remove"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Removed empty AGENTS.md",
+        "[ok] Removed design system section from CLAUDE.md",
+        "[ok] Removed empty GEMINI.md",
+        "[ok] AI agent docs removed.",
+        ""
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "CLAUDE.md"
+        ],
+        "removed": [
+         "AGENTS.md",
+         "GEMINI.md"
+        ]
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-default-all-files",
+     "steps": [
+      {
+       "args": [
+        "init"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: AGENTS.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: CLAUDE.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: GEMINI.md updated",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "AGENTS.md",
+         "CLAUDE.md",
+         "GEMINI.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      },
+      {
+       "args": [
+        "init",
+        "--remove"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Removed design system section from AGENTS.md",
+        "[ok] Removed design system section from CLAUDE.md",
+        "[ok] Removed design system section from GEMINI.md",
+        "[ok] AI agent docs removed.",
+        ""
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "AGENTS.md",
+         "CLAUDE.md",
+         "GEMINI.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-to-folder-once",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--to",
+        "./astryx-guide",
+        "--once"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Astryx skill: astryx-guide/astryx-project/SKILL.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)",
+        "    2. Import base styles: import '@astryxdesign/core/reset.css'"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "astryx-guide/astryx-project/SKILL.md"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-agent-docs-path",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--agent-docs-path",
+        "docs/astryx-agent.md"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: docs/astryx-agent.md created (Astryx 0.7.20)",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)",
+        "    2. Import base styles: import '@astryxdesign/core/reset.css'"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "docs/astryx-agent.md"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-to-skills",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--to",
+        "skills"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Astryx skill: .agents/skills/astryx-project/SKILL.md created",
+        "[ok] Astryx skill: .claude/skills/astryx-project/SKILL.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         ".agents/skills/astryx-project/SKILL.md",
+         ".claude/skills/astryx-project/SKILL.md",
+         "astryx.config.mjs"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "template",
+     "templates": [
+      {
+       "id": "login",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/login/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "blank",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/blank/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "contact-form",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/contact-form/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "dashboard",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/dashboard/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      }
+     ],
+     "outside": {
+      "args": [
+       "template",
+       "login",
+       "../escape"
+      ],
+      "exit": 1,
+      "stdoutHead": [
+       ""
+      ],
+      "stderrHead": [
+       "Error: Invalid template target path \"../escape\": it is outside the project root (<proj>). The template is written only inside the folder the command runs in, or as a scratch copy in the system temp folder (/tmp). Give a path inside the project, run the command from the destination's folder, or print the source.",
+       "  npx astryx template login src/pages/login.tsx  (write the page inside the project)",
+       "  cd <spike>/work/cli/ci && npx astryx template login ./escape/page.tsx  (write the page where you named it, from its folder)",
+       "  npx astryx template login  (print the source and write nothing)"
+      ],
+      "network": []
+     },
+     "homeAfter": []
+    }
+   ]
+  },
+  "unset": {
+   "env": {},
+   "cases": [
+    {
+     "name": "component-list",
+     "exitJson": 0,
+     "componentCountJson": null,
+     "exitText": 0,
+     "textHead": [
+      "Components (178)",
+      "",
+      "name:   AlertDialog",
+      "import: @astryxdesign/core/AlertDialog",
+      "",
+      "name:   AppShell",
+      "import: @astryxdesign/core/AppShell",
+      ""
+     ],
+     "stderrHead": [
+      "Astryx is not set up in this project yet. Next step: run `npx astryx init` now, before you write Astryx code. It asks no questions, prints the getting-started steps, and saves the Astryx guide to AGENTS.md."
+     ],
+     "network": [],
+     "projectAfter": [
+      "package.json"
+     ],
+     "homeAfter": [
+      "Library/Application Support/astryx/state.json"
+     ],
+     "stateJson": {
+      "notifiedAt": {
+       "setup:<proj>": 1796906607093
+      },
+      "noticeSkips": {
+       "project": {
+        "reason": "no-newer",
+        "at": 1796906607145
+       }
+      }
+     },
+     "stateHasProjectPath": true
+    },
+    {
+     "name": "init-default",
+     "steps": [
+      {
+       "args": [
+        "init"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: AGENTS.md created (Astryx 0.7.20)",
+        "[ok] AI agent docs: CLAUDE.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: GEMINI.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "AGENTS.md",
+         "GEMINI.md"
+        ],
+        "changed": [
+         "CLAUDE.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      },
+      {
+       "args": [
+        "init",
+        "--remove"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Removed empty AGENTS.md",
+        "[ok] Removed design system section from CLAUDE.md",
+        "[ok] Removed empty GEMINI.md",
+        "[ok] AI agent docs removed.",
+        ""
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "CLAUDE.md"
+        ],
+        "removed": [
+         "AGENTS.md",
+         "GEMINI.md"
+        ]
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-default-all-files",
+     "steps": [
+      {
+       "args": [
+        "init"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: AGENTS.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: CLAUDE.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: GEMINI.md updated",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "AGENTS.md",
+         "CLAUDE.md",
+         "GEMINI.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      },
+      {
+       "args": [
+        "init",
+        "--remove"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Removed design system section from AGENTS.md",
+        "[ok] Removed design system section from CLAUDE.md",
+        "[ok] Removed design system section from GEMINI.md",
+        "[ok] AI agent docs removed.",
+        ""
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "AGENTS.md",
+         "CLAUDE.md",
+         "GEMINI.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-to-folder-once",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--to",
+        "./astryx-guide",
+        "--once"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Astryx skill: astryx-guide/astryx-project/SKILL.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)",
+        "    2. Import base styles: import '@astryxdesign/core/reset.css'"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "astryx-guide/astryx-project/SKILL.md"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-agent-docs-path",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--agent-docs-path",
+        "docs/astryx-agent.md"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: docs/astryx-agent.md created (Astryx 0.7.20)",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)",
+        "    2. Import base styles: import '@astryxdesign/core/reset.css'"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "docs/astryx-agent.md"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-to-skills",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--to",
+        "skills"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Astryx skill: .agents/skills/astryx-project/SKILL.md created",
+        "[ok] Astryx skill: .claude/skills/astryx-project/SKILL.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         ".agents/skills/astryx-project/SKILL.md",
+         ".claude/skills/astryx-project/SKILL.md",
+         "astryx.config.mjs"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "template",
+     "templates": [
+      {
+       "id": "login",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/login/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "blank",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/blank/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "contact-form",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/contact-form/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "dashboard",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/dashboard/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      }
+     ],
+     "outside": {
+      "args": [
+       "template",
+       "login",
+       "../escape"
+      ],
+      "exit": 1,
+      "stdoutHead": [
+       ""
+      ],
+      "stderrHead": [
+       "Error: Invalid template target path \"../escape\": it is outside the project root (<proj>). The template is written only inside the folder the command runs in, or as a scratch copy in the system temp folder (/tmp). Give a path inside the project, run the command from the destination's folder, or print the source.",
+       "  npx astryx template login src/pages/login.tsx  (write the page inside the project)",
+       "  cd <spike>/work/cli/unset && npx astryx template login ./escape/page.tsx  (write the page where you named it, from its folder)",
+       "  npx astryx template login  (print the source and write nothing)"
+      ],
+      "network": []
+     },
+     "homeAfter": [
+      "Library/Application Support/astryx/state.json"
+     ]
+    }
+   ]
+  },
+  "noUpdateNotifier": {
+   "env": {
+    "NO_UPDATE_NOTIFIER": "1"
+   },
+   "cases": [
+    {
+     "name": "component-list",
+     "exitJson": 0,
+     "componentCountJson": null,
+     "exitText": 0,
+     "textHead": [
+      "Components (178)",
+      "",
+      "name:   AlertDialog",
+      "import: @astryxdesign/core/AlertDialog",
+      "",
+      "name:   AppShell",
+      "import: @astryxdesign/core/AppShell",
+      ""
+     ],
+     "stderrHead": [
+      "Astryx is not set up in this project yet. Next step: run `npx astryx init` now, before you write Astryx code. It asks no questions, prints the getting-started steps, and saves the Astryx guide to AGENTS.md."
+     ],
+     "network": [],
+     "projectAfter": [
+      "package.json"
+     ],
+     "homeAfter": [
+      "Library/Application Support/astryx/state.json"
+     ],
+     "stateJson": {
+      "notifiedAt": {
+       "setup:<proj>": 1796906609792
+      }
+     },
+     "stateHasProjectPath": true
+    },
+    {
+     "name": "init-default",
+     "steps": [
+      {
+       "args": [
+        "init"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: AGENTS.md created (Astryx 0.7.20)",
+        "[ok] AI agent docs: CLAUDE.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: GEMINI.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "AGENTS.md",
+         "GEMINI.md"
+        ],
+        "changed": [
+         "CLAUDE.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      },
+      {
+       "args": [
+        "init",
+        "--remove"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Removed empty AGENTS.md",
+        "[ok] Removed design system section from CLAUDE.md",
+        "[ok] Removed empty GEMINI.md",
+        "[ok] AI agent docs removed.",
+        ""
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "CLAUDE.md"
+        ],
+        "removed": [
+         "AGENTS.md",
+         "GEMINI.md"
+        ]
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-default-all-files",
+     "steps": [
+      {
+       "args": [
+        "init"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: AGENTS.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: CLAUDE.md updated (Astryx 0.7.20)",
+        "[ok] AI agent docs: GEMINI.md updated",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "AGENTS.md",
+         "CLAUDE.md",
+         "GEMINI.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      },
+      {
+       "args": [
+        "init",
+        "--remove"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Removed design system section from AGENTS.md",
+        "[ok] Removed design system section from CLAUDE.md",
+        "[ok] Removed design system section from GEMINI.md",
+        "[ok] AI agent docs removed.",
+        ""
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [],
+        "changed": [
+         "AGENTS.md",
+         "CLAUDE.md",
+         "GEMINI.md"
+        ],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-to-folder-once",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--to",
+        "./astryx-guide",
+        "--once"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Astryx skill: astryx-guide/astryx-project/SKILL.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)",
+        "    2. Import base styles: import '@astryxdesign/core/reset.css'"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "astryx-guide/astryx-project/SKILL.md"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-agent-docs-path",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--agent-docs-path",
+        "docs/astryx-agent.md"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] AI agent docs: docs/astryx-agent.md created (Astryx 0.7.20)",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)",
+        "    2. Import base styles: import '@astryxdesign/core/reset.css'"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         "docs/astryx-agent.md"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "init-to-skills",
+     "steps": [
+      {
+       "args": [
+        "init",
+        "--to",
+        "skills"
+       ],
+       "exit": 0,
+       "stdoutHead": [
+        "[ok] Astryx skill: .agents/skills/astryx-project/SKILL.md created",
+        "[ok] Astryx skill: .claude/skills/astryx-project/SKILL.md created",
+        "",
+        "  Tip: `npx astryx init --all` also points you to the theme and page-building workflows.",
+        "",
+        "  Next steps:",
+        "    1. Ensure the @stylexjs/stylex peer dependency is met",
+        "       (run `npx astryx doctor` to verify)"
+       ],
+       "stderrHead": [],
+       "network": [],
+       "project": {
+        "added": [
+         ".agents/skills/astryx-project/SKILL.md",
+         ".claude/skills/astryx-project/SKILL.md",
+         "astryx.config.mjs"
+        ],
+        "changed": [],
+        "removed": []
+       },
+       "home": {
+        "added": [],
+        "changed": [],
+        "removed": []
+       }
+      }
+     ],
+     "claudeMdAfter": [
+      "# Project instructions",
+      "",
+      "This file is managed by the Studio (E39-06 fixture).",
+      ""
+     ],
+     "claudeMdRestored": true
+    },
+    {
+     "name": "template",
+     "templates": [
+      {
+       "id": "login",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/login/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "blank",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/blank/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "contact-form",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/contact-form/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      },
+      {
+       "id": "dashboard",
+       "printed": {
+        "exit": 0,
+        "headerLines": 1,
+        "stylexCreate": false,
+        "head": [
+         "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+         "",
+         "'use client';",
+         ""
+        ],
+        "network": []
+       },
+       "written": {
+        "exit": 0,
+        "stderr": [],
+        "files": [
+         {
+          "file": "src/pages/dashboard/page.tsx",
+          "firstLine": "// Copyright (c) Meta Platforms, Inc. and affiliates.",
+          "headerLine": 1,
+          "stylexCreate": false
+         }
+        ],
+        "network": []
+       }
+      }
+     ],
+     "outside": {
+      "args": [
+       "template",
+       "login",
+       "../escape"
+      ],
+      "exit": 1,
+      "stdoutHead": [
+       ""
+      ],
+      "stderrHead": [
+       "Error: Invalid template target path \"../escape\": it is outside the project root (<proj>). The template is written only inside the folder the command runs in, or as a scratch copy in the system temp folder (/tmp). Give a path inside the project, run the command from the destination's folder, or print the source.",
+       "  npx astryx template login src/pages/login.tsx  (write the page inside the project)",
+       "  cd <spike>/work/cli/noUpdateNotifier && npx astryx template login ./escape/page.tsx  (write the page where you named it, from its folder)",
+       "  npx astryx template login  (print the source and write nothing)"
+      ],
+      "network": []
+     },
+     "homeAfter": [
+      "Library/Application Support/astryx/state.json"
+     ]
+    }
+   ]
+  }
+ }
+}

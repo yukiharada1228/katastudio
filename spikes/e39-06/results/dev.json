@@ -1,0 +1,128 @@
+{
+ "contract": {
+  "serverUp": true,
+  "rendered": true,
+  "inspect": {
+   "layerOrderCSSOM": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "4px"
+   },
+   "button": {
+    "borderTopLeftRadius": "0px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0.06)",
+    "borderTopLeftRadius": "10px",
+    "paddingLeft": "12px",
+    "color": "rgb(0, 0, 0)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "surfaceToken": "rgb(255, 255, 255)"
+   },
+   "html": {
+    "dataTheme": null,
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light dark"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+  },
+  "verdict": {
+   "utilitiesWin": true,
+   "utilityBeatsAstryxBase": true,
+   "bridgeResolves": true,
+   "astryxButtonStyled": true
+  },
+  "hmr": {
+   "updated": true,
+   "ms": 144,
+   "sameDocument": true
+  },
+  "cssHmr": {
+   "updated": true,
+   "sameDocument": true,
+   "layerOrderAfter": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ]
+  },
+  "errors": [],
+  "serverLog": []
+ },
+ "wrong": {
+  "serverUp": true,
+  "rendered": true,
+  "inspect": {
+   "layerOrderCSSOM": [
+    "properties",
+    "reset",
+    "astryx-base",
+    "astryx-theme",
+    "theme",
+    "base",
+    "components",
+    "utilities"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "4px"
+   },
+   "button": {
+    "borderTopLeftRadius": "0px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopLeftRadius": "0px",
+    "paddingLeft": "0px",
+    "color": "rgb(0, 0, 0)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "surfaceToken": "rgb(255, 255, 255)"
+   },
+   "html": {
+    "dataTheme": null,
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light dark"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+  },
+  "verdict": {
+   "utilitiesWin": true,
+   "utilityBeatsAstryxBase": true,
+   "bridgeResolves": true,
+   "astryxButtonStyled": false
+  },
+  "errors": [],
+  "serverLog": []
+ },
+ "source": {
+  "serverUp": true,
+  "rendered": false,
+  "errors": [
+   "Unexpected 'stylex.defineVars' call at runtime. Styles must be compiled by '@stylexjs/babel-plugin'."
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "spike-e39-06",
+  "private": true,
+  "description": "E39-06 spike: Astryx 0.7.20 x Vite 8 (SWC) x Tailwind 4 (@tailwindcss/postcss) x Storybook 10 real build",
+  "license": "SEE LICENSE IN ../../LICENSING.md",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5186 --strictPort --host 127.0.0.1",
+    "build": "vite build",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:ts6": "node node_modules/typescript/bin/tsc6 -p tsconfig.json --noEmit",
+    "build-storybook": "storybook build -o storybook-static --quiet",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.20",
+    "@astryxdesign/theme-neutral": "0.7.20",
+    "@stylexjs/stylex": "0.19.2",
+    "lucide-react": "1.77.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.20",
+    "@storybook/react-vite": "10.6.9",
+    "@tailwindcss/postcss": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@typescript/native": "npm:typescript@7.0.2",
+    "@vitejs/plugin-react-swc": "4.3.3",
+    "playwright": "1.65.1",
+    "storybook": "10.6.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "vite": "8.3.8"
+  }
+}

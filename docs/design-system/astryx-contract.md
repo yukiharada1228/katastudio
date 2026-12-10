@@ -2,7 +2,7 @@
 
 Issue E39-01（#89）。2026-12-10、委任に基づく決定（`docs/planning/delegation.md`）。決定の記録は `planning/src/adrs.txt` の ADR-032・ADR-043（`docs/adr/` は生成物）。
 
-この文書は、KataStudioのStudio画面（`packages/studio-ui`）と生成アプリ（`packages/starter`、`packages/starter-ui`）がAstryxをどう使うかの契約である。**机上の契約で、install・build・ブラウザ表示は一切実行していない。** 実ビルドの検証はE39-06、CLI・旧UI再導入の検出はE39-04、日本語表示はE39-07、更新手順はE39-08で行う。
+この文書は、KataStudioのStudio画面（`packages/studio-ui`）と生成アプリ（`packages/starter`、`packages/starter-ui`）がAstryxをどう使うかの契約である。当初は机上の契約で、install・build・ブラウザ表示はE39-06（`docs/spikes/E39-06.md`、2026-12-10、条件付き成立）で実測した。実ビルドの検証はE39-06、CLI・旧UI再導入の検出はE39-04、日本語表示はE39-07、更新手順はE39-08で行う。
 
 名称の表記、Astryx由来のソースのライセンス表示、同梱・再配布の3点（第10節）は、当初は規約・ライセンスの解釈が変わる判断として所有者確認待ちにしていたが、2026-12-10に所有者が個別に委任し、一次資料に基づいて決定した（Issue E39-01の追補）。**第10節は法的助言ではない。**
 
@@ -127,7 +127,7 @@ F5 は F1 で検出する（テンプレートの中身が `stylex.create` を�
 | `node --conditions=source a.mjs` | `src/Button/index.ts` | `src/index.ts` |
 | `tsc`（`moduleResolution: nodenext`、`customConditions: ["source"]`、`traceResolution`） | `dist/Button/index.d.ts` | （未測定） |
 
-tsc は条件を exports のキー順に見るため、先頭の `types` が先に一致し、`customConditions` を足しても型の解決は dist のまま（上の測定）。それでも tsconfig の `customConditions` を F10 に含めるのは、tsconfig の条件を読む他のツールが同じ設定で実行時の解決を変えうるための予防である（推測。個別のツールは確かめていない）。Vite（`resolve.conditions`）・esbuild（`conditions`）での解決は実測していない（E39-06で確かめる）が、いずれも exports の条件一致の規則（Node.js の仕様）に従う前提で、Node の測定と同じ結果になると見込む（推測）。
+tsc は条件を exports のキー順に見るため、先頭の `types` が先に一致し、`customConditions` を足しても型の解決は dist のまま（上の測定）。それでも tsconfig の `customConditions` を F10 に含めるのは、tsconfig の条件を読む他のツールが同じ設定で実行時の解決を変えうるための予防である（推測。個別のツールは確かめていない）。Vite（`resolve.conditions`）・esbuild（`conditions`）での解決はE39-06で実測し、Node の測定と同じだった: Vite 8.3.8 で `conditions: ['source', ...defaultClientConditions]` にすると `vite build` は成功するが、`@astryxdesign/core` のモジュール428件すべてが `src/` に解決され、実行時に `Unexpected 'stylex.defineVars' call at runtime` で描画されない。esbuild 0.28.2 の `conditions: ['source']` も428件すべてが `src/`（既定ではどちらも428件すべて `dist/`）。ビルドが警告しないため F10 の静的検出が要る。
 
 ## 3. CSSの読込順（Tailwind CSS v4との併用）
 
@@ -151,7 +151,7 @@ tsc は条件を exports のキー順に見るため、先頭の `types` が先�
 3. `@astryxdesign/core/tailwind-theme.css`（Tailwindブリッジ）は入れる。新規アプリで、Tailwindをレイアウト・補助用に限り、並行デザインシステムを作らないため（設計書§28.2）。
 4. アプリの `@theme` や `:root` で、Astryxのトークン名（`--color-*`、`--spacing-*`、`--radius-*`、`--font-*` 等）と、`--_` で始まるAstryx内部変数を再定義しない。VideoQのshadcn系トークン（`--color-border`、`--radius-sm/md/lg` 等）は名前が重なるため継承しない。
 5. `@astryxdesign/theme-neutral/fonts.css` は読む（第8節）。読む場合は `@layer` 行の後、`reset.css` の前に置く。
-6. Tailwindの統合は ADR-031 の固定版（`tailwindcss`・`@tailwindcss/postcss` 4.3.5）を維持する。公式例は `@tailwindcss/vite` で、PostCSS経路で上の分割importとレイヤ順が成り立つかは**未検証**（E39-06）。成り立たない場合は `@tailwindcss/vite` への変更を ADR-031 の追加手順で扱う。
+6. Tailwindの統合は ADR-031 の固定版（`tailwindcss`・`@tailwindcss/postcss` 4.3.5）を維持する。公式例は `@tailwindcss/vite` だが、PostCSS経路でも上の分割importとレイヤ順が成り立つことをE39-06で確かめた（ビルド出力と実ブラウザのCSSOMの実効順が `reset > theme > base > astryx-base > astryx-theme > components > utilities`）。ただし本番ビルドではTailwindの optimize が先頭の `@layer` 行を消し、各層の最初の出現順だけが残る（順序の意味は同じ）。検査は出力の先頭行ではなく実効順で行う（ADR-032 DEC (13)）。
 
 ## 4. テーマの適用
 
@@ -207,7 +207,10 @@ package.json の script:
 | `theme add/use/remove/build/eject`、`upgrade --apply` | 更新手順（第9節、E39-08）の中だけで使う |
 | `init`（既定形） | **Studioもstarterも実行しない**（下記） |
 | `init --user`、`--to user` | 使わない（`~/.agents/skills/astryx/SKILL.md` と `~/.claude/skills` へのリンクを書き、プロジェクトの外を変える） |
+| グローバル導入（`npm install -g @astryxdesign/cli`） | 使わない・案内しない（E39-06: `CI=1` でも `~/.claude/skills/astryx/SKILL.md` 等の利用者単位の Skill を書き、`CI` が無いと切り離されたワーカーで registry へ通信する） |
 | `mcp`、`blog`、`gap-report` | 使わない（第6節） |
+
+実行環境（ADR-032 DEC (15)、E39-06 §3.9）: CLI はプロジェクトに入れた固定版を npm script `astryx`（E39-04 のラッパー）経由で、環境変数 `CI=1` を付けて呼ぶ。0.7.20 は `CI` が無いと、利用者の設定フォルダ（macOS は `~/Library/Application Support/astryx/state.json`）に実行したプロジェクトの絶対パスを書く。`NO_UPDATE_NOTIFIER` ではこの記録は止まらない。プロジェクトの版は `CI` の有無によらず外部通信と背景ワーカーが無かった。
 
 `astryx init` への対処:
 
@@ -289,18 +292,19 @@ package.json の script:
 - `@astryxdesign/theme-neutral@0.7.20` の `fonts/figtree.LICENSE.txt`（93行、SHA-256 `ee23e6c84000126692e112ff067b456470493349f993ceaa8b4d3766dd6fad5d`、SIL Open Font License 1.1、Copyright 2022 The Figtree Project Authors）。https://github.com/google/fonts の `ofl/figtree/OFL.txt`（main、2026-12-10取得）と、1行目（Italic の著作権行の追記）と行末の空白以外は一致した。
 - MIT License の本文: https://opensource.org/license/mit （「shall be included in all copies or substantial portions of the Software」）。
 
-未確認・推測: `astryx template` の出力ファイルが先頭の著作権表示行を保持するかは実行していない（`api/template/copy/copy.mjs` はデモ素材の参照を除いてから書くとあり、推測では保持する。E39-04 で確かめる）。商標の登録状況（「Astryx」が登録商標か）は調べていない。保守的に、登録の有無にかかわらず上記の規則を守る。
+`astryx template` の出力は先頭の著作権表示行を保つ（E39-06、0.7.20。login・blank・contact-form・dashboard の4つで、標準出力の1行目とパス指定で書いた `page.tsx` の1行目が `// Copyright (c) Meta Platforms, Inc. and affiliates.`）。複数ファイル・JSONを書くテンプレートは未確認（E39-04）。未確認:商標の登録状況（「Astryx」が登録商標か）は調べていない。保守的に、登録の有無にかかわらず上記の規則を守る。
 
 ## 11. 未検証事項と残余リスク
 
-- install・`vite build`・HMR・Storybook build・ブラウザ描画は一切実行していない。VideoQの構成（`@vitejs/plugin-react-swc` 4.3.3、`@tailwindcss/postcss` 4.3.5、Vite 8.3.8、TypeScript 6.0.2／native 7.0.2、Storybook 10.6.9）はAstryx公式例（`@vitejs/plugin-react`、`@tailwindcss/vite`）の外にある（E39-06）。
-- CSSのレイヤ順の誤りはビルドもlintも検出しない。静的検査と実ブラウザの計算スタイルでの検査の組はE39-06・E39-04で作る。
+- install・`vite build`・HMR・Storybook build・ブラウザ描画は、VideoQの構成（`@vitejs/plugin-react-swc` 4.3.3、`@tailwindcss/postcss` 4.3.5、Vite 8.3.8、TypeScript 6.0.2／native 7.0.2、Storybook 10.6.9）でE39-06が実測し成立した（macOS arm64・Chromium 159のみ）。型検査は Storybook 10.6.9 の型定義が `skipLibCheck: false` で失敗するため、Storybook の設定と Story だけを別の tsconfig で `skipLibCheck: true` にし、アプリと Node 側の設定は型定義も検査する（ADR-032 DEC (14)）。実際のOSのIME、Firefox・WebKit、Windows・Linux は未確認（`docs/spikes/E39-06.md` §7）。
+- CSSのレイヤ順の誤りはビルドもlintも検出しない（E39-06で再現: `@layer` 行を後ろに置くとPostCSS経路では Tailwind の preflight が Astryx の部品スタイルに勝ち、一括 `@import "tailwindcss"` では Astryx の reset と部品スタイルがユーティリティに勝つ）。ビルド出力の実効レイヤ順の静的検査（`@media`・`@supports`・`@container` の中の `@layer` も数え、ページが読む順に判定する）と、実ブラウザの計算スタイルのプローブの組（参考実装 `spikes/e39-06/`、ADR-032 DEC (13)）をE39-04・E39-02で採り入れる。
 - `astryx.css` は全部品込みの単一ファイル 331,707 bytes（非圧縮）。pre-built経路ではCSSのtree-shakingが無い。
 - 依存するCSS・DOM機能（`light-dark()`、`@property`、`@starting-style`、`:has`、container query、anchor positioning、Popover API、`<dialog>`）について、公式の対応ブラウザ表は確認できていない。
 - Beta（0.x）で、約5.5か月に安定版56回（`docs/planning/research/06-astryx.md` §1.2）。版固定と更新手順（第9節）で扱う。
 - Claude Code が postinstall の案内を見て `astryx init` を実行しうる（第7節、検出はE39-04）。
+- ラッパーを通らずに `CI` なしで CLI が呼ばれると、利用者の設定フォルダにプロジェクトの絶対パスが残る。利用者が自分でグローバル導入した版は KataStudio の側で止められない（第7節、E39-04）。
 - Astryx由来のファイルの検出（第10.2節）は、ラッパー `astryx.mjs` の由来の記録と著作権表示行の検索に頼る。ラッパーを通らずに取り込まれ、かつ行を持たない（行を消した、コメントを持てないJSON。固定版テンプレートでは13件）ファイルは偽陰性になり、`THIRD_PARTY_NOTICES.md` 無しで検査が通る。CLI の receipt を機械可読で受け取れるか、`theme` 系のコマンドがテンプレートのJSONを生成アプリへ書くかは未確認（E39-04 で測る）。
-- 禁止パターン（第2節）は正規表現で、文字列の実行時組立・別ファイル経由の設定の合成等の意図的な回避は検出できない。`source` 条件を Vite・esbuild で有効にした場合の解決先は実測していない（Node の `--conditions` でのみ測定、第2.1節）。
+- 禁止パターン（第2節）は正規表現で、文字列の実行時組立・別ファイル経由の設定の合成等の意図的な回避は検出できない。`source` 条件を Vite・esbuild で有効にした場合の解決先はE39-06で実測した（第2.1節。ビルドは警告なしに成功し、実行時に落ちる）。
 
 ## 12. 一次資料
 

@@ -1,0 +1,381 @@
+{
+ "chromium": "159.0.8154.6",
+ "variants": {
+  "contract-postcss": {
+   "rendered": true,
+   "errors": [],
+   "externalRequests": [],
+   "layerOrderCSSOM": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "4px"
+   },
+   "button": {
+    "borderTopLeftRadius": "0px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0.06)",
+    "borderTopLeftRadius": "10px",
+    "paddingLeft": "12px",
+    "color": "rgb(0, 0, 0)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "surfaceToken": "rgb(255, 255, 255)"
+   },
+   "html": {
+    "dataTheme": null,
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light dark"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "verdict": {
+    "utilitiesWin": true,
+    "utilityBeatsAstryxBase": true,
+    "bridgeResolves": true,
+    "astryxButtonStyled": true
+   }
+  },
+  "wrong-postcss": {
+   "rendered": true,
+   "errors": [],
+   "externalRequests": [],
+   "layerOrderCSSOM": [
+    "properties",
+    "reset",
+    "astryx-base",
+    "astryx-theme",
+    "theme",
+    "base",
+    "components",
+    "utilities"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "4px"
+   },
+   "button": {
+    "borderTopLeftRadius": "0px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "borderTopLeftRadius": "0px",
+    "paddingLeft": "0px",
+    "color": "rgb(0, 0, 0)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "surfaceToken": "rgb(255, 255, 255)"
+   },
+   "html": {
+    "dataTheme": null,
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light dark"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "verdict": {
+    "utilitiesWin": true,
+    "utilityBeatsAstryxBase": true,
+    "bridgeResolves": true,
+    "astryxButtonStyled": false
+   }
+  },
+  "bundle-postcss": {
+   "rendered": true,
+   "errors": [],
+   "externalRequests": [],
+   "layerOrderCSSOM": [
+    "properties",
+    "theme",
+    "base",
+    "components",
+    "utilities",
+    "reset",
+    "astryx-base",
+    "astryx-theme"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "0px"
+   },
+   "button": {
+    "borderTopLeftRadius": "10px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0.06)",
+    "borderTopLeftRadius": "10px",
+    "paddingLeft": "12px",
+    "color": "rgb(0, 0, 0)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "surfaceToken": "rgb(255, 255, 255)"
+   },
+   "html": {
+    "dataTheme": null,
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light dark"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "verdict": {
+    "utilitiesWin": false,
+    "utilityBeatsAstryxBase": false,
+    "bridgeResolves": true,
+    "astryxButtonStyled": true
+   }
+  },
+  "contract-twvite": {
+   "rendered": true,
+   "errors": [],
+   "externalRequests": [],
+   "layerOrderCSSOM": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "4px"
+   },
+   "button": {
+    "borderTopLeftRadius": "0px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0.06)",
+    "borderTopLeftRadius": "10px",
+    "paddingLeft": "12px",
+    "color": "rgb(0, 0, 0)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "surfaceToken": "rgb(255, 255, 255)"
+   },
+   "html": {
+    "dataTheme": null,
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light dark"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "verdict": {
+    "utilitiesWin": true,
+    "utilityBeatsAstryxBase": true,
+    "bridgeResolves": true,
+    "astryxButtonStyled": true
+   }
+  },
+  "wrong-twvite": {
+   "rendered": true,
+   "errors": [],
+   "externalRequests": [],
+   "layerOrderCSSOM": [
+    "properties",
+    "theme",
+    "base",
+    "reset",
+    "astryx-base",
+    "astryx-theme",
+    "utilities",
+    "components"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "4px"
+   },
+   "button": {
+    "borderTopLeftRadius": "0px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0.06)",
+    "borderTopLeftRadius": "10px",
+    "paddingLeft": "12px",
+    "color": "rgb(0, 0, 0)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "surfaceToken": "rgb(255, 255, 255)"
+   },
+   "html": {
+    "dataTheme": null,
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light dark"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "verdict": {
+    "utilitiesWin": true,
+    "utilityBeatsAstryxBase": true,
+    "bridgeResolves": true,
+    "astryxButtonStyled": true
+   }
+  },
+  "source-condition": {
+   "rendered": false,
+   "errors": [
+    "Unexpected 'stylex.defineVars' call at runtime. Styles must be compiled by '@stylexjs/babel-plugin'."
+   ],
+   "externalRequests": [],
+   "verdict": null
+  }
+ },
+ "contractDetails": {
+  "theme": {
+   "systemUnderLightScheme": {
+    "dataTheme": null,
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light dark"
+   },
+   "darkClicked": {
+    "dataTheme": "dark",
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "dark"
+   },
+   "lightClicked": {
+    "dataTheme": "light",
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light"
+   },
+   "bodyBg": {
+    "system": "rgba(0, 0, 0, 0)",
+    "dark": "rgba(0, 0, 0, 0)",
+    "light": "rgba(0, 0, 0, 0)"
+   },
+   "surfaceToken": {
+    "dark": "rgb(38, 38, 38)",
+    "light": "rgb(255, 255, 255)"
+   },
+   "systemUnderDarkScheme": {
+    "html": {
+     "dataTheme": null,
+     "dataAstryxTheme": "neutral",
+     "colorScheme": "light dark"
+    },
+    "surfaceToken": "rgb(38, 38, 38)"
+   }
+  },
+  "japaneseFont": {
+   "fontFamily": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "platformFonts": [
+    {
+     "familyName": "Hiragino Kaku Gothic ProN",
+     "postScriptName": "HiraKakuProN-W6",
+     "isCustomFont": false,
+     "glyphCount": 17
+    }
+   ]
+  },
+  "ime": {
+   "echoDuringComposition": "",
+   "inputValue": "日本語",
+   "echo": "日本語"
+  },
+  "dialog": {
+   "dialogElement": true,
+   "open": true,
+   "modal": true,
+   "insideRoot": true,
+   "zIndex": "auto",
+   "bodyVisible": true,
+   "topmostIsDialogContent": true
+  },
+  "menu": {
+   "found": true,
+   "visible": true,
+   "topmostIsItem": true,
+   "inTopLayer": true,
+   "topLayerKind": "popover",
+   "insideRoot": true,
+   "nearestZIndex": null
+  },
+  "iframe": {
+   "crossOrigin": true,
+   "inspect": {
+    "layerOrderCSSOM": [
+     "properties",
+     "reset",
+     "theme",
+     "base",
+     "astryx-base",
+     "astryx-theme",
+     "components",
+     "utilities"
+    ],
+    "utility": {
+     "paddingTop": "24px",
+     "marginTop": "12px",
+     "borderTopWidth": "4px"
+    },
+    "button": {
+     "borderTopLeftRadius": "0px",
+     "hasTestId": true
+    },
+    "primaryButton": {
+     "backgroundColor": "rgba(0, 0, 0, 0.06)",
+     "borderTopLeftRadius": "10px",
+     "paddingLeft": "12px",
+     "color": "rgb(0, 0, 0)"
+    },
+    "bridge": {
+     "backgroundColor": "rgb(255, 255, 255)",
+     "surfaceToken": "rgb(255, 255, 255)"
+    },
+    "html": {
+     "dataTheme": null,
+     "dataAstryxTheme": "neutral",
+     "colorScheme": "light dark"
+    },
+    "bodyBg": "rgba(0, 0, 0, 0)",
+    "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+   },
+   "dialog": {
+    "open": true,
+    "modal": true,
+    "withinViewport": true
+   },
+   "hostHtmlDataTheme": null,
+   "errors": [],
+   "verdict": {
+    "utilitiesWin": true,
+    "utilityBeatsAstryxBase": true,
+    "bridgeResolves": true,
+    "astryxButtonStyled": true
+   },
+   "menu": {
+    "found": true,
+    "visible": true,
+    "topmostIsItem": true,
+    "inTopLayer": true,
+    "topLayerKind": "popover",
+    "insideRoot": true,
+    "nearestZIndex": null
+   }
+  }
+ }
+}

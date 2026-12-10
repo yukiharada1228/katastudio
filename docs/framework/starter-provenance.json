@@ -123,7 +123,7 @@
   },
   {
    "path": "package.json",
-   "local_sha256": "0dc21e640617441a22ac721d183a2620120a7e6c0b957b0bd08b1fc024e1d043",
+   "local_sha256": "30a15ba79ec9587f8f414c44f4974feb7ea437c1124762ad3fa47a580a5fdbd9",
    "mode": "new",
    "lines_also_in_videoq": [
     {
