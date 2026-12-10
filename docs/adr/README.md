@@ -24,19 +24,19 @@
 | [ADR-016](ADR-016.md) | Drizzle／Wranglerの固定版・生成物配置・適用履歴 | accepted | E26-03 | DB-01, DB-02, DB-06 |
 | [ADR-017](ADR-017.md) | DBバックアップ・復元・本番expand／contract | accepted | E26-05, E27-02 | DB-03, DB-04 |
 | [ADR-018](ADR-018.md) | 全Skill同期・ライセンス・発見制限と更新方式 | proposed | E01-08, E12-02, E12-01 | AG-03, AG-04, INIT-03 |
-| [ADR-019](ADR-019.md) | Drizzle必須・生SQL例外・永続化依存境界・静的検査の限界 | proposed | E29-07 | DB-08, DB-09, DB-10, DB-13 |
+| [ADR-019](ADR-019.md) | Drizzle必須・生SQL例外・永続化依存境界・静的検査の限界 | accepted | E29-07 | DB-08, DB-09, DB-10, DB-13 |
 | [ADR-020](ADR-020.md) | Better Auth Google OAuth・session・三認証境界 | deferred | E05-S01 | AUTH-01, AUTH-04 |
 | [ADR-021](ADR-021.md) | 初期テンプレート版・初期化冪等性・readiness | proposed | E09-04, E30-01, E30-02 | INIT-01, INIT-02, INIT-04 |
 | [ADR-022](ADR-022.md) | owner／project隔離・user／global quota・別端末復元 | proposed | E04-03, E22-01 | AUTH-02, AUTH-03, TENANT-01 |
 | [ADR-023](ADR-023.md) | 公式モジュール配布・manifest／lock・ソース配置 | proposed | E32-01 | MOD-01, MOD-02 |
-| [ADR-024](ADR-024.md) | 追加の排他・journal・復旧とDBの整合 | proposed | E32-12, E32-03 | MOD-03 |
+| [ADR-024](ADR-024.md) | 追加の排他・journal・復旧とDBの整合 | accepted | E32-12, E32-03 | MOD-03 |
 | [ADR-025](ADR-025.md) | CLI独立実行と外部権限・秘密境界 | proposed | E32-01, E32-04 | MOD-01, MOD-05 |
 | [ADR-026](ADR-026.md) | モジュール更新・削除・第三者registryの信頼モデル | proposed | E34-04, E34-05 | MOD-08, MOD-10 |
 | [ADR-027](ADR-027.md) | 機能生成CLI・構造契約・粒度 | proposed | E35-01 | ARC-01 |
 | [ADR-028](ADR-028.md) | Claude Code Hooksの対応版・診断返却・停止条件 | proposed | E37-01 | AG-06 |
 | [ADR-029](ADR-029.md) | 独立した品質ゲートと信頼境界 | proposed | E36-03 | AG-07 |
 | [ADR-030](ADR-030.md) | AI自律操作の受入評価・非決定性 | proposed | E37-06, E37-04 | AG-05, AG-08 |
-| [ADR-031](ADR-031.md) | VideoQ由来の依存選定・固定commit・追加依存の承認 | proposed | E38-01 | FE-01, FE-04 |
+| [ADR-031](ADR-031.md) | VideoQ由来の依存選定・固定commit・追加依存の承認 | accepted | E38-01 | FE-01, FE-04 |
 | [ADR-032](ADR-032.md) | Astryx採用・固定版・テーマとCSS統合・旧UI除外 | proposed | E39-01 | DS-01, DS-02 |
 | [ADR-033](ADR-033.md) | Agent／Execution資格情報境界 | proposed | E40-06, E40-01, E40-09, E40-11 | SEC-01 |
 | [ADR-034](ADR-034.md) | 正規認証とegress | proposed | E40-06, E40-02, E40-10 | SEC-02, AG-02 |
@@ -45,7 +45,7 @@
 | [ADR-037](ADR-037.md) | module保存manifest | proposed | E32-01, E41-01 | PER-01 |
 | [ADR-038](ADR-038.md) | リリース段階 | proposed | E44-03, E44-02 | REL-01 |
 | [ADR-039](ADR-039.md) | 計画schema | proposed | E44-01 | PLAN-01 |
-| [ADR-040](ADR-040.md) | inspectと競合復旧 | proposed | E32-12, E32-08, E32-09 | CLI-01 |
+| [ADR-040](ADR-040.md) | inspectと競合復旧 | accepted | E32-12, E32-08, E32-09 | CLI-01 |
 | [ADR-041](ADR-041.md) | ドメイン単位構成 | proposed | E10-01 | ARC-05 |
 | [ADR-042](ADR-042.md) | evidence graph | accepted | E13-01, E16-03 | AN-08, AN-09 |
 | [ADR-043](ADR-043.md) | UI責務分離 | proposed | E39-01, E39-02 | DS-05 |
