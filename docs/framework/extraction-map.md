@@ -1,6 +1,6 @@
-# VideoQ → starter 抽出対応表（E09-02: API基盤）
+# VideoQ → starter 抽出対応表（E09-02: API基盤、E09-05: D1永続化基盤）
 
-- Issue: E09-02（GitHub #95）
+- Issue: E09-02（GitHub #95）。E09-05（GitHub #102）の追記は第10節
 - 実施日: 2026-12-10
 - 抽出元: `videoq-jp/videoq@65e242ef48c6c46226ec3aea920aedfa115fe52d`（https://github.com/videoq-jp/videoq/tree/65e242ef48c6c46226ec3aea920aedfa115fe52d 、2026-12-10にcloneした作業ツリーの外の読み取り専用コピー。変更・pushしていない）
 - 抽出先: `packages/starter`（MIT、LICENSING.md・ADR-049）。配置は ADR-041（B: `packages/modules/<context>/…`、`packages/platform`、`packages/shared`、`apps/api/src/{router,composition}.ts`）
@@ -77,7 +77,7 @@ ADR-005 条件(1)（`spikes/e09-03/tools/provenance.py` と同じ条件）: inve
 | `platform/trpc/error-mapping.ts` | `HandlersFor`・`createRpcCaller`（use-case bus）、better-auth の `isAPIError` 分岐（auth module、E33-01） | `asApiError` を新規の `../http/errors` の `toHttpError` に置換（VideoQ の `shared/errors.ts` は複製不可のため）。`toTrpcFailure`（失敗した procedure の cause に `normalizeError` を適用）を追加。`normalizeError` は `expose: false` の `details` を渡さない（VideoQ は常に渡していた。HTTP 側の `error-handler.ts` と揃えた、レビュー指摘） |
 | `platform/validation/text-value.ts` | なし | import を `@videoq/domain/text-value` から相対パス `../../shared/text-value` へ（scope の「`@videoq/*` の改名」。starter はモノレポ内パッケージを持たないため、名前ではなく相対パスにした） |
 
-Drizzle 1.0.0-rc.6（ADR-016）との差: 本Issueで使う `drizzle-orm/d1` の `drizzle(database)` は無変更でtypecheck・testが通った【実測】。E09-03 で記録した `query-builders.ts` の変更（`SQLiteSyncDialect`→`SQLiteDialect`、`T["$inferInsert"]`→`InferInsertModel<T>`）・drizzle-kit 設定の `strict` 削除・migration 読込の変更は、それらのファイルを持ち込む E09-05 で適用する（本Issueでは該当ファイルを抽出していない）。
+Drizzle 1.0.0-rc.6（ADR-016）との差: 本Issueで使う `drizzle-orm/d1` の `drizzle(database)` は無変更でtypecheck・testが通った【実測】。E09-03 で記録した `query-builders.ts` の変更（`SQLiteSyncDialect`→`SQLiteDialect`、`T["$inferInsert"]`→`InferInsertModel<T>`）・drizzle-kit 設定の `strict` 削除・migration 読込の変更は、それらのファイルを持ち込む E09-05 で適用する（本Issueでは該当ファイルを抽出していない）。E09-05 ではこれらのファイルを抽出しなかった（第10.2節）。
 
 ## 4. 新規に書いたファイル
 
@@ -102,7 +102,7 @@ Drizzle 1.0.0-rc.6（ADR-016）との差: 本Issueで使う `drizzle-orm/d1` の
 | VideoQ | 扱い |
 |---|---|
 | `application/use-case-bus.ts`（core）、`packages/trpc/src/contracts.ts` | 継承しない（ADR-041: procedure は use-case を直接呼ぶ）。contracts.ts は inventory を修正（第6節） |
-| `db/d1/query-builders.ts`、`db/materialized-cte.ts`、`db/schema/sqlite/{columns,mutation-receipts,index}.ts`、`drizzle.d1.config.ts`、`test/persistence/d1-fixture.ts` | E09-05（D1 永続化と CRUD fixture）。Drizzle 1.0 rc の変更点は E09-03 第6.1節 |
+| `db/d1/query-builders.ts`、`db/materialized-cte.ts`、`db/schema/sqlite/{columns,mutation-receipts,index}.ts`、`drizzle.d1.config.ts`、`test/persistence/d1-fixture.ts` | E09-05（D1 永続化と CRUD fixture）。複製したのは `mutation-receipts.ts`（分割）だけで、他は理由つきで抽出していない（第10節） |
 | `lib/auth.ts`、`middleware/auth.ts`、`persistence/d1/auth.ts`、`db/schema/sqlite/better-auth.ts`、better-auth 系の依存 | E33-01（auth module）。`protectedProcedure` と `TrpcContext.userId` は形だけ残し、starter の既定では常に匿名（`userId: null`） |
 | `middleware/{request-id,logger,cors,security-headers}.ts` | 本Issueでは持ち込まない（どれも Co-authored-by があり、書くなら新規）。CORS・Host 許可は E09-04（脅威モデル T-28） |
 | `packages/trpc/src/{resource-id,schema}.ts` | 使う手続きが無いため持ち込まない（schema.ts は大半が業務 schema） |
@@ -165,3 +165,76 @@ composition root: `createPlatform(env).db.$client === env.DB`（D1 binding か�
 - Issue の expected_files は旧構成（`packages/starter/packages/{domain,application,adapters,infrastructure}`）を書いているが、ADR-041（accepted）の配置に従った。
 - VideoQ の後続commitは反映しない（固定commit `65e242ef`）。
 - 由来の再生成: `python3 -I scripts/framework/starter_provenance.py <固定commitのclone>`（`--check` で照合のみ）。複製したファイルを変えた場合は `COPIED` の変更内容を直して再生成する（CI の試験が sha256 の食い違いで止まる）。
+
+
+## 10. E09-05: D1永続化基盤とCRUD fixture（schema・Repository）
+
+- Issue: E09-05（GitHub #102）。実施日: 2026-12-10。抽出元は同じ固定commit（`65e242ef48c6c46226ec3aea920aedfa115fe52d`、作業ツリーの外の読み取り専用clone）
+- 参照ADR: ADR-005（D1経路のみ、条件(1)〜(5)）、ADR-019（許容するsqlの形、禁止API。`db.transaction` は【不可】、複数文の原子性は `db.batch`）、ADR-016（drizzle-orm 1.0.0-rc.6、起動時DDL・自動適用の再構築migrationなし）、ADR-041（配置）、ADR-049（MIT）
+- 配置（ADR-041）: Issue の expected_files（`packages/starter/packages/infrastructure/database/`、`tests/fixtures/crud-booking/`）は旧構成のため、次のとおり置いた。platform の部品は `packages/starter/packages/platform/db/`、モジュールの表は `packages/modules/<ctx>/adapters/schema.ts`、表の列挙は `apps/api/src/db-schema.ts`
+- **CRUD fixture の置き場所（判断）: E10-02 の `packages/starter/test/fixtures/booking/` を拡張した。`tests/fixtures/crud-booking/` は作らない。** 理由: 同じ例示モジュールで境界（E10-02）と永続化（E09-05）の両方を示せば、例示業務が1つで済み、生成アプリの形（`apps/api/src`・`packages/modules/booking`）も1つで済む。starter の外（ルートの `tests/fixtures/`）に置くと、starter の依存（drizzle-orm・workerd）なしでは型検査も試験もできない
+
+### 10.1 複製したファイル（ADR-005 条件(1)）
+
+| VideoQのパス | 抽出先 | 区分 | inventory | VideoQ側のsha256 |
+|---|---|---|---|---|
+| `apps/api/src/db/schema/sqlite/mutation-receipts.ts` | `packages/starter/packages/platform/db/mutation-receipts.ts` | 分割 | optional／split | `53ab19df36cc936a863999c7a1b9fb2896ce63a735ce6c6a61956c3599580450` |
+
+作者以外のcommit・残存行・Co-authored-by なし（`starter_provenance.py` が clone で検査、`starter-extraction.test.ts` が inventory と再照合）。変えた部分: 表 `mutationReceipts` を列の関数 `mutationReceiptColumns()` にした（`sqliteTable` の import を除いた）。ADR-041 では `apps/api/src/db-schema.ts` がモジュールの `index.ts` からだけ表を列挙するため（architecture/rules.json の `db-schema` は `module-public` だけに依存できる）、受領記録の表は使うモジュールが `sqliteTable("<module>_mutation_receipts", mutationReceiptColumns())` で自分の schema に宣言する。これで starter 本体は表を持たない（AT03）。`resource_id` を integer から text にした（生成アプリのIDは text）。コメントと他の列は無変更。`starter-provenance.json` を再生成した（`updated_by: ["E09-05"]`。E10-02 の fixture を含む全ファイルが入った）。
+
+### 10.2 抽出しなかったもの（理由）
+
+| VideoQ | inventory | 理由 |
+|---|---|---|
+| `db/d1/query-builders.ts` の `prepareD1Query`・`runD1Batch` | core／whole | D1 binding の `prepare`・`batch` を直接呼ぶ。ADR-019 D-2(a)【不可】。Drizzle の `db.batch` で同じことができる |
+| 同 `withMaterialized`・`withMaterializedCtes`、`db/materialized-cte.ts` | core／whole | `sql.join`・`sql.identifier`・`.getSQL()` を使う。ADR-019 D-2(c) で禁止（MATERIALIZED CTE は E09-03 の「置換困難」。必要になれば例外レジストリ） |
+| 同 `insertSelectFields`・`insertSelectValues` | core／whole | 2点で不要・不適合と判断した。(1) VideoQ（drizzle-orm 0.45）では INSERT…SELECT の列リストが表の全列になるため全列の射影が要った。1.0.0-rc.6 は選んだキーだけを列リストにする（`node_modules/drizzle-orm/sqlite-core/dialect.js` の `buildInsertQuery`、`getSelectedFields()` のキー）【確認】。省いた列は SQL の DEFAULT になる【実測: `booking-repository.test.ts` が `insert into "booking_mutation_receipts" ("token", "kind", "resource_id") select …` を確認し、`effect_applied` は DEFAULT false で入る】。(2) 本体が Column・SQL・Param を `sql` タグで包む。E29-07 の試作検査器はこれを `db-policy/sql-replaceable` として3件報告した【実測: 最初の版で `packages/platform/db/query-builders.ts` 25・31・49行】。JSだけの `$defaultFn` を INSERT…SELECT で埋める用途は残るが、starter にその列は無い |
+| `db/schema/sqlite/columns.ts`（`isoDate`） | core／whole | Better Auth 用。auth module（E33-01）で扱う |
+| `db/schema/sqlite/index.ts` | core／split | VideoQ の表の集約。ADR-041 では `apps/api/src/db-schema.ts`（モジュールの公開入口から列挙）が代わる |
+| `drizzle.d1.config.ts` | core／whole | drizzle-kit の設定。starter はまだ drizzle-kit を依存に持たず、migration の生成は E26-02（`db:generate`）、初期migrationは E09-04。E09-03 の記録（rc.6 では `strict` 削除）はそこで適用する |
+| `test/persistence/d1-fixture.ts` | core／split | Node から Miniflare を起動して migration を適用する試験補助。starter の試験は `@cloudflare/vitest-plugin` で workerd 内のローカルD1を使い、migration はまだ無い（E09-04） |
+| `persistence/d1/*` の業務Repository | excluded | VideoQ業務。受領記録で条件付けた batch の形は、VideoQ のコードを複製せず新規に書いた（10.3） |
+
+### 10.3 新規に書いたもの
+
+| 抽出先（`packages/starter/`） | 内容 |
+|---|---|
+| `packages/platform/db/d1-binding.ts` | `MissingD1BindingError`（name が `MissingD1BindingError`、message が `"DB"` と `wrangler.jsonc` を示す） |
+| `apps/api/src/composition.ts`（変更） | `env.DB` が無ければ `MissingD1BindingError` を投げる。D1 binding を `drizzle()`（`drizzle-orm/d1`）へ直接渡す。E09-02 の `createD1Connection(env.DB)` は、試作検査器が `db-policy/d1-binding-escape`（ADR-019 D-2(a)【不可】: binding を渡せるのは composition root の `drizzle()` だけ）と報告する【実測: `starter_db_policy.sh --negative`】。`platform/db/d1-connection.ts`（VideoQ の無変更の複製）は `Db` 型の定義と試験のために残した |
+| `test/fixtures/booking/…`（拡張） | domain `rescheduleActiveBooking`、use-case `listBookings`・`updateBooking`・`deleteBooking`、Port `list`・`reschedule`・`remove`、Drizzle とインメモリの実装、tRPC `booking.list`・`booking.update`・`booking.delete`、Zod 契約、表 `booking_changes`（`bookings` への FK）・`booking_mutation_receipts` |
+| `test/crud-fixture.test.ts` | AT01（型付き caller と HTTP の両方）、入力不正、空DB、最大長、binding 未設定 |
+| `test/fixtures/booking/packages/modules/booking/test/{crud-scenario.ts,crud.unit.test.ts}`、`booking-repository.test.ts`（拡張） | CRUDシナリオを両 adapter で同じ結果にする試験、batch の原子性・前提不成立・並行・FK、試験用DDLと Drizzle schema の列ごとの照合 |
+| `tests/framework/starter-persistence.test.ts`（ルート） | AT02・AT03 の検索（負例つき）。starter の依存なしで動く |
+| `scripts/framework/starter_db_policy.sh` | E29-07 の試作検査器（型情報つき）を starter と fixture に当てる。結果は `docs/framework/starter-db-policy-run.txt` |
+
+受領記録で条件付けた batch（`reschedule`、ADR-005 条件(5)）: 1つの `db.batch` に (1) `INSERT INTO booking_mutation_receipts … SELECT … FROM bookings WHERE id = ? AND status = 'active'`（前提が成り立つときだけ受領記録を作る）、(2) 受領記録が指す行だけの `UPDATE bookings`（`inArray(bookings.id, <受領記録のselect>)`）、(3) 受領記録から作る `INSERT INTO booking_changes … SELECT`、(4) 受領記録の `DELETE … RETURNING` を入れる。(4) が1行を返せば適用、0行なら前提不成立で、全文が0行の変更になる（エラーにしない）。途中の文が失敗すると batch 全体が無効になる。`db.transaction` は使わない。定数は ADR-019 D-3 の形K（primitive の補間1つ）に別名を付けて select に入れ、ブランド型の値は string・number にしてから渡す（試作検査器はブランド型の補間を `sql-interpolation` と報告した【実測、最初の版】）。
+
+### 10.4 受入試験と試験計画の結果
+
+環境: macOS 26.5（arm64）、Node.js v26.13.1、npm 11.20.0。starter の版は第7節と同じ（drizzle-orm 1.0.0-rc.6、wrangler 4.167.0、@cloudflare/vitest-plugin 1.9.0・workerd 1.20261119.1、vitest 5.0.5）。試作検査器は `spikes/e29-07`（typescript = @typescript/typescript6@6.0.2）。
+
+| ID | 実行した内容 | 結果 |
+|---|---|---|
+| AT01 | workerd 内のローカルD1に対し、fixture の tRPC router を `createCaller`（型検査される）と HTTP（starter の Hono app、`/api/trpc`）で create → list → update → delete | 【実測】どちらも成功し、行がD1に入り・消えることを SQL で確認。入力型は Zod 契約から推論される（`expectTypeOf`）。入力不正（項目欠落・型違い・65文字のID・17文字以上のslot・空ID・limit 0／101／1.5／文字列）は HTTP 400・`applicationCode: VALIDATION_ERROR`、domain 規則違反は 400 `INVALID_SLOT`／`INVALID_PARTY_SIZE`、取消済みの更新は 409、未知のIDは 404。caller では `BAD_REQUEST` |
+| AT02 | 永続化層のソース（starter と fixture の `apps/api/src`・`packages`、モジュールの `test/` を除く）で `db.transaction`・`sql.raw`・D1 binding の直接呼出を検索 | 【実測】0件（`tests/framework/starter-persistence.test.ts`。ほかに `sql.identifier/join/empty/fromList/comment`・`.getSQL()`・`.append()`・`db.run/all/get/values`・`$client`・driver import・層外の `sql` タグ・D1型・`drizzle-orm/d1` の位置も0件。負例13件で各規則が反応する）。型情報つきの試作検査器でも所見0件・exit 0。負例（`db.transaction`・`db.run(sql.raw())`・`d1.prepare().run()`・`db.$client`・`createD1Connection(env.DB)`）を足すと7件・exit 1（`docs/framework/starter-db-policy-run.txt`） |
+| AT03 | starter 本体（`test/` の外）で例示業務テーブルと seed データを検索 | 【実測】0件（同じ試験。`sqliteTable(`・`CREATE TABLE`・`INSERT INTO`・`.insert(`・seed／fixture／migration／`.sql` ファイル・例示業務名。負例6件で反応する）。表と行は `test/fixtures/booking` だけにある |
+
+| 分類 | 内容 | 結果 |
+|---|---|---|
+| Normal | CRUD fixture の統合試験が workerd 上で成功する | 【実測】starter の `npm test`: 10ファイル 141件成功（workers・unit・boundaries）。CRUDシナリオ（18手順）はインメモリと Drizzle で同じ結果 |
+| Edge | 空DB・0件・最大長入力 | 【実測】空DBの list（input なし・`limit` あり）は `[]`、全件削除後も `[]`。101件から `limit 100` で100件（slot・id 順）。64文字のIDの保存・読込・削除、16文字の slot、party 8 を受け付け、65文字・17文字以上・9 は 400 |
+| Failure | D1 binding 未設定時に起動時エラーが明示される | 【実測】`createPlatform`・`compose`（starter・fixture）が `MissingD1BindingError`（message に `"DB"` と `wrangler.jsonc`）を投げる。HTTP では固定の 500 で、ログは `"errorName":"MissingD1BindingError"`、応答に設定の詳細を出さない。batch の途中失敗（change ID の重複）で booking の更新も受領記録も残らない、前提不成立（取消済み・不在）は `stale` で何も変わらない、FK 違反は拒否、取消と2件の更新の並行実行で「updated」1件につき change 1行。負例: batch を順次の await に変えると3件、前提条件を外すと1件の試験が失敗した（作業ツリーで一時的に改変し、戻した） |
+| Security | canary と個人情報が成果物・ログ・コミット・PR本文に含まれない | 【実測】adapter の例外（canary を含む）は use-case の値・応答に出ない（`crud.unit.test.ts`）。`starter-extraction.test.ts`（VideoQ の名前・メールアドレス・UUID・canary 接頭辞・資格情報・非ローカルURL）が全テキストファイルで0件。ルートの `check:secrets` が成功 |
+| Regression | 既存CIの全ジョブが成功し、既存 fixture の golden が意図せず変わらない | 【実測】ルートの `npm run check` 成功、starter の typecheck・lint・test・build（`wrangler deploy --dry-run`）成功。E10-02 のシナリオ（`booking-scenario.ts` の期待値）は変更せず、CRUD は別のシナリオにした。E10-02 の試験で変えたのは、Port のメソッド一覧（composition の試験）と、Port を手で書く試験の3メソッドの追加だけ |
+
+### 10.5 残余リスク・後続
+
+- AT02・AT03 のルートの試験は文字列の検索で、別名・計算されたメンバー等は見ない（それは試作検査器の範囲）。試作検査器は spike の依存を使うため CI では動かしていない。本番の検査器は E29-02（ESLint 規則）、`db:policy` は E29-05。
+- 試験用の表は手書きのDDL（`test/d1-table.ts`）。列名・主キー・NOT NULL は Drizzle schema と照合するが、型・DEFAULT・FK は照合しない。migration の生成（E26-02）と初期migration（E09-04）の後は、`applyD1Migrations` で生成したSQLを使う形に替えるのがよい。
+- Workers には env を受け取る起動時フックが無いため、binding の検査はリクエストごとの composition で行う。最初のリクエストが 500 になる。`/health` は router を組み立てないので binding が無くても 200 を返す（health の意味は E09-04 で決める）。
+- ローカルD1の並行試験は同じ isolate 内の逐次実行に近く、本番の並行性を示すものではない（D1 は1つのDBへの書込を直列化する【確認: E09-03 の記録】）。
+- 受領記録の表はモジュールごとに作る（表名の衝突を避けるため）。複数モジュールにまたがる batch で受領記録を共有する形は、使う場面が出た時に決める（E29-01 の標準Repository）。
+- `starter-provenance.json` は全ファイルの sha256 を持つため、並行して starter を変える PR（E38-02・E38-03）と衝突しやすい。衝突時は `starter_provenance.py` で再生成する。
+- drizzle-orm は rc 版（ADR-016 条件(5)）。INSERT…SELECT の列リストの挙動は rc.6 のソースと試験で確認したもので、版を上げるときは `booking-repository.test.ts` の SQL の試験が変化を検出する。
+
+再現: `cd packages/starter && npm ci --ignore-scripts && npm run typecheck && npm run lint && npm test && npm run build`、ルートで `npx vitest run tests/framework`、`(cd spikes/e29-07 && npm ci --ignore-scripts) && sh scripts/framework/starter_db_policy.sh [--negative]`、由来は `python3 -I scripts/framework/starter_provenance.py <clone> --check`。

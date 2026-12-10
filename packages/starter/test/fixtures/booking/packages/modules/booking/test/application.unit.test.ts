@@ -48,6 +48,9 @@ describe("booking use-cases with the in-memory port", () => {
       findById: () => Promise.resolve(null),
       add: () => Promise.reject(new Error("must not be called")),
       markCancelled: () => Promise.reject(new Error("must not be called")),
+      list: () => Promise.reject(new Error("must not be called")),
+      reschedule: () => Promise.reject(new Error("must not be called")),
+      remove: () => Promise.reject(new Error("must not be called")),
     };
     const d = deps(untouched);
     expect(await getBooking(d, "nope")).toEqual({ ok: false, error: { kind: "not-found" } });

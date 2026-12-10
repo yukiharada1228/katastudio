@@ -46,7 +46,7 @@ describe("composition root of the booking fixture", () => {
     const platform = createPlatform(env);
     expect(platform.db.$client).toBe(env.DB);
     const deps = compose(env, { db: platform.db, newId: () => "bk-1" });
-    expect(Object.keys(deps.booking.bookings).sort()).toEqual(["add", "findById", "markCancelled"]);
+    expect(Object.keys(deps.booking.bookings).sort()).toEqual(["add", "findById", "list", "markCancelled", "remove", "reschedule"]);
     expect(deps.booking.newId()).toBe("bk-1");
   });
 

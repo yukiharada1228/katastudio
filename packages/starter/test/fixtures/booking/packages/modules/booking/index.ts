@@ -6,5 +6,5 @@
 // new file in the module never becomes public by accident and an import of this entry loads as little as possible.
 export { bookingRouter } from "./adapters/router";
 export { createDrizzleBookingRepository } from "./adapters/drizzle-booking-repository";
-export { bookings } from "./adapters/schema";
+export { bookingChanges, bookingReceipts, bookings } from "./adapters/schema";
 export type { BookingDeps, BookingRepository } from "./application/ports";
