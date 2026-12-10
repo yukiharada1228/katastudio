@@ -1,0 +1,9 @@
+{
+  // The Storybook configuration and the stories only, with skipLibCheck: true (Storybook 10.6.9's own type definitions
+  // fail with skipLibCheck: false; ADR-032 (14), docs/spikes/E39-06.md §3.1), as in packages/studio-ui.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": true
+  },
+  "include": [".storybook/*.ts", "stories/**/*.tsx"]
+}

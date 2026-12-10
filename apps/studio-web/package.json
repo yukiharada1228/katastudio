@@ -1,0 +1,43 @@
+{
+  "name": "@katastudio/studio-web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The Studio screens (single-page app) served by the Studio local server on the user's PC: shell, routing, the API client over the management API contract, and the home screen (local project list, empty state, new project)",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "scripts": {
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json && node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "vite build && node ../../packages/studio-ui/scripts/check-css.ts dist && npm run build-storybook",
+    "build-storybook": "storybook build --output-dir storybook-static --quiet && node ../../packages/studio-ui/scripts/check-css.ts storybook-static"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.20",
+    "@katastudio/control-contracts": "0.0.0",
+    "@katastudio/studio-ui": "0.0.0",
+    "@tanstack/react-query": "5.108.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@katastudio/starter-ui": "0.0.0",
+    "@storybook/react-vite": "10.6.9",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.13",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.1",
+    "jsdom": "31.0.1",
+    "msw": "3.0.8",
+    "storybook": "10.6.9",
+    "tailwindcss": "4.3.5",
+    "vite": "8.4.2"
+  }
+}
