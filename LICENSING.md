@@ -41,7 +41,7 @@ VideoQ（PolyForm Noncommercial 1.0.0）から抽出してMIT対象へ含める�
 |---|---|
 | engineering-video-skills | 原著部分はMITで両立する。referencesに含まれる第三者資料はMITの対象外。E01-08（2026-12-09）で、全118 Skillをreferencesを含めて無改変で同梱し、上流の `LICENSE`（追記を含む）と通知文 `NOTICE.md` を同梱すると決定した（`docs/legal/skills-redistribution.md`、`packages/skills/`） |
 | Astryx（MIT）、Figtree（OFL-1.1） | 生成アプリの依存として利用できる。同梱する場合はAstryxのLICENSEと配色の第三者表示、FigtreeのOFLを保持 |
-| npm・PyPIの依存（Drizzle、Better Auth、Hono、tRPC、Zod、React、StyleX、FastAPI等） | 未決。生成アプリの依存として参照するが、原文の照合（Issue E38-01）までは同梱・再配布を保留する。メタデータ上はいずれも許容的ライセンス |
+| npm・PyPIの依存（Drizzle、Better Auth、Hono、tRPC、Zod、React、StyleX、FastAPI等） | 未決（受入と同梱・再配布の扱いは所有者の判断待ち）。生成アプリの依存として参照するが、同梱・再配布は引き続き保留する。npmの直接依存はE38-01（2026-12-10、ADR-031）で版を固定し（`packages/starter/dependency-allowlist.json`）、配布物のライセンス本文を照合した: 許可リスト88件のうち66件は本文と宣言が一致、4件（`@swc/core-linux-*`、宣言 Apache-2.0 AND MIT）はApache-2.0の本文だけ、18件は配布物に本文が無くpackage.jsonの宣言だけが根拠、食い違いは0件。委任で許可したのは許容的ライセンス（MIT、ISC、Apache-2.0、MIT OR Apache-2.0、Apache-2.0 AND MIT）の直接依存だけで、MPL-2.0の直接依存（`lightningcss-linux-*` 4件、tailwindcssのビルド用）と、依存閉包にあるLGPL-3.0-or-later（sharpのlibvips等14件、wrangler・miniflare経由）・MPL-2.0（13件）・CC-BY-4.0（caniuse-lite）を受け入れるかは所有者が決める（ADR-031のHUM）。PyPIの依存は未照合 |
 | ELK.js（EPL-2.0 OR GPL-3.0-or-later） | 採用しない（`@dagrejs/dagre`、MITに変更） |
 | Claude Code | KataStudioにも生成アプリにも同梱しない。利用者が公式の手順で導入する（ADR-050） |
 

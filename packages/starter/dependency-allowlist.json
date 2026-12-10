@@ -1,0 +1,5304 @@
+{
+  "schema_version": 1,
+  "issue": "E38-01",
+  "adr": "ADR-031",
+  "status": "initial",
+  "description": "生成アプリ（starter）が直接依存してよいnpmパッケージと固定版の初版。VideoQ固定commitのlockfile解決版を契約とし（ADR-031 A）、accepted ADRによる例外を version_basis に記録する。ここに無いパッケージ・excluded のパッケージ・版の違う宣言は未承認依存として扱う。",
+  "source": {
+    "repository": "https://github.com/videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "lockfile": "package-lock.json",
+    "lockfile_version": 3,
+    "lockfile_sha256": "c5f17adf752990d7310f2e315b27cd43a716e4643e78502ab08d7885893496f2",
+    "lockfile_packages": 2520,
+    "inventory": "tests/fixtures/videoq-inventory.json",
+    "retrieved": "2026-12-10",
+    "check": "python3 -I scripts/framework/check_starter_allowlist.py <VideoQ固定commitの展開先>"
+  },
+  "policy": {
+    "pinning": "exact",
+    "unlisted_direct_dependency": "reject",
+    "excluded_direct_dependency": "reject",
+    "version_mismatch": "reject",
+    "optional": "公式モジュール（module欄）を追加するときだけ宣言してよい",
+    "transitive": "推移的な依存は本リストで個別に許可しない。lockfile の取得元・install script・既知脆弱性は ADR-048 の検査で扱う",
+    "additions": "追加・版の変更は理由・互換性・ライセンス・テストを ADR-031 に追記し、本ファイルと同じPRで変更する（ADR-048）",
+    "allowed_direct_licenses": [
+      "MIT",
+      "ISC",
+      "Apache-2.0",
+      "MIT OR Apache-2.0",
+      "Apache-2.0 AND MIT"
+    ],
+    "not_a_security_boundary": "任意コードを実行できる環境の境界ではなく品質規約（設計書§26.6）",
+    "license_scope": "委任に基づき決めたのは版の契約と、許容的ライセンス（allowed_direct_licenses）の直接依存の許可だけ。LICENSING.md が「未決」とするnpm依存の同梱・再配布と、コピーレフト等のライセンス（licenses_pending_owner と closure の not_permissive）を生成アプリの依存として受け入れるかは、規約・ライセンスの解釈が変わる判断として所有者に残す（docs/planning/delegation.md、ADR-049）",
+    "licenses_pending_owner": {
+      "MPL-2.0": "lightningcss の Linux 用バイナリ4件（tailwindcss のビルドが使う）。版の契約には含めるが、ライセンスの受入は所有者の判断待ち（license_approval: pending-owner）。npmから取得するだけで改変・同梱しない、という前提の事実だけを記録する"
+    }
+  },
+  "packages": [
+    {
+      "name": "@better-auth/api-key",
+      "classification": "optional",
+      "version": "1.7.29",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "Better Auth api-key plugin（auth module）",
+      "module": "auth-api-key",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.7.29",
+            "resolved": "1.7.29"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^1.7.29",
+            "resolved": "1.7.29"
+          }
+        ],
+        "lockfile_versions": [
+          "1.7.29"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@better-auth/core",
+      "classification": "core",
+      "version": "1.7.29",
+      "version_basis": "E09-03",
+      "license": "MIT",
+      "dependency_type": "overrides",
+      "usage": "override-pin",
+      "reason": "better-auth 1.7.29 は @better-auth/core 1.7.29 を完全一致で要求し、@better-auth/drizzle-adapter 1.7.29 は peer で ^1.7.29 を要求する。新しい core（1.7.30、2026-12-07公開）が出ると npm は最上位に新しい版を置き、better-auth の下に 1.7.29 が入り型が2つに割れる（E09-03で 1.7.28 の組で実測）。overrides で better-auth と同じ版に固定する",
+      "note": "VideoQのlockfileでは 1.7.29 の1版だけ（node_modules/@better-auth/core）。VideoQの直接依存ではない",
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@better-auth/drizzle-adapter",
+      "classification": "core",
+      "version": "1.7.29",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "Better AuthとDrizzle（sqlite、transaction false）の接続（§26.5）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.7.18",
+            "resolved": "1.7.29"
+          }
+        ],
+        "lockfile_versions": [
+          "1.7.29"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 8,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@cloudflare/vitest-plugin",
+      "classification": "core",
+      "version": "1.9.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "workerd/Miniflare上のD1契約テスト",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^1.9.0",
+            "resolved": "1.9.0"
+          }
+        ],
+        "lockfile_versions": [
+          "1.9.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@cloudflare/workers-types",
+      "classification": "core",
+      "version": "5.20261129.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT OR Apache-2.0",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Workersの型",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^5.20261123.1",
+            "resolved": "5.20261129.1"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "5.20261129.1",
+            "resolved": "5.20261129.1"
+          }
+        ],
+        "lockfile_versions": [
+          "5.20261129.1"
+        ],
+        "licenses": [
+          "MIT OR Apache-2.0"
+        ],
+        "import_files": 40,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@dnd-kit/core",
+      "classification": "optional",
+      "version": "6.3.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "drag and drop（§26.2 optional）",
+      "module": "drag-and-drop",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^6.3.1",
+            "resolved": "6.3.1"
+          }
+        ],
+        "lockfile_versions": [
+          "6.3.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@dnd-kit/sortable",
+      "classification": "optional",
+      "version": "10.0.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "drag and drop（§26.2 optional）",
+      "module": "drag-and-drop",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^10.0.0",
+            "resolved": "10.0.0"
+          }
+        ],
+        "lockfile_versions": [
+          "10.0.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@dnd-kit/utilities",
+      "classification": "optional",
+      "version": "3.2.2",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "drag and drop（§26.2 optional）",
+      "module": "drag-and-drop",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^3.2.2",
+            "resolved": "3.2.2"
+          }
+        ],
+        "lockfile_versions": [
+          "3.2.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@esbuild/linux-arm64",
+      "classification": "optional",
+      "version": "0.28.2",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "0.28.2",
+            "resolved": "0.28.2"
+          }
+        ],
+        "lockfile_versions": [
+          "0.25.12",
+          "0.28.1",
+          "0.28.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@esbuild/linux-x64",
+      "classification": "optional",
+      "version": "0.28.2",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "0.28.2",
+            "resolved": "0.28.2"
+          }
+        ],
+        "lockfile_versions": [
+          "0.25.12",
+          "0.28.1",
+          "0.28.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@eslint/js",
+      "classification": "core",
+      "version": "10.0.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "ESLint recommended設定",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^10.0.1",
+            "resolved": "10.0.1"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "^10.0.1",
+            "resolved": "10.0.1"
+          }
+        ],
+        "lockfile_versions": [
+          "10.0.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@hono/node-server",
+      "classification": "optional",
+      "version": "2.1.11",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "DB無しprototype runtime（runtime/prototype.ts、optional）をNodeで起動する。オンプレ用途（runtime/node.ts）は除外",
+      "module": "node-runtime",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^2.1.8",
+            "resolved": "2.1.11"
+          }
+        ],
+        "lockfile_versions": [
+          "2.1.11"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@hono/trpc-server",
+      "classification": "core",
+      "version": "0.4.2",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "HonoへtRPCを載せる（§26.5）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^0.4.2",
+            "resolved": "0.4.2"
+          }
+        ],
+        "lockfile_versions": [
+          "0.4.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@rollup/rollup-linux-arm64-gnu",
+      "classification": "optional",
+      "version": "4.68.8",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "4.68.8",
+            "resolved": "4.68.8"
+          }
+        ],
+        "lockfile_versions": [
+          "4.68.8"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@rollup/rollup-linux-arm64-musl",
+      "classification": "optional",
+      "version": "4.68.8",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "4.68.8",
+            "resolved": "4.68.8"
+          }
+        ],
+        "lockfile_versions": [
+          "4.68.8"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@rollup/rollup-linux-x64-gnu",
+      "classification": "optional",
+      "version": "4.68.8",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "4.68.8",
+            "resolved": "4.68.8"
+          }
+        ],
+        "lockfile_versions": [
+          "4.68.8"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@rollup/rollup-linux-x64-musl",
+      "classification": "optional",
+      "version": "4.68.8",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "4.68.8",
+            "resolved": "4.68.8"
+          }
+        ],
+        "lockfile_versions": [
+          "4.68.8"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@storybook/addon-a11y",
+      "classification": "core",
+      "version": "10.6.9",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "config",
+      "reason": "Storybook（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^10.6.9",
+            "resolved": "10.6.9"
+          }
+        ],
+        "lockfile_versions": [
+          "10.6.9"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@storybook/addon-docs",
+      "classification": "core",
+      "version": "10.6.9",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "config",
+      "reason": "Storybook（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^10.6.9",
+            "resolved": "10.6.9"
+          }
+        ],
+        "lockfile_versions": [
+          "10.6.9"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@storybook/addon-vitest",
+      "classification": "core",
+      "version": "10.6.9",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Storybook test（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^10.6.9",
+            "resolved": "10.6.9"
+          }
+        ],
+        "lockfile_versions": [
+          "10.6.9"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@storybook/react-vite",
+      "classification": "core",
+      "version": "10.6.9",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Storybook（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^10.6.9",
+            "resolved": "10.6.9"
+          }
+        ],
+        "lockfile_versions": [
+          "10.6.9"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 68,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "@swc/core-linux-arm64-gnu",
+      "classification": "optional",
+      "version": "1.16.22",
+      "version_basis": "videoq-lockfile",
+      "license": "Apache-2.0 AND MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "1.16.22",
+            "resolved": "1.16.22"
+          }
+        ],
+        "lockfile_versions": [
+          "1.16.13",
+          "1.16.22"
+        ],
+        "licenses": [
+          "Apache-2.0 AND MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "Apache-2.0"
+        ],
+        "status": "text_partial"
+      }
+    },
+    {
+      "name": "@swc/core-linux-arm64-musl",
+      "classification": "optional",
+      "version": "1.16.22",
+      "version_basis": "videoq-lockfile",
+      "license": "Apache-2.0 AND MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "1.16.22",
+            "resolved": "1.16.22"
+          }
+        ],
+        "lockfile_versions": [
+          "1.16.13",
+          "1.16.22"
+        ],
+        "licenses": [
+          "Apache-2.0 AND MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "Apache-2.0"
+        ],
+        "status": "text_partial"
+      }
+    },
+    {
+      "name": "@swc/core-linux-x64-gnu",
+      "classification": "optional",
+      "version": "1.16.22",
+      "version_basis": "videoq-lockfile",
+      "license": "Apache-2.0 AND MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "1.16.22",
+            "resolved": "1.16.22"
+          }
+        ],
+        "lockfile_versions": [
+          "1.16.13",
+          "1.16.22"
+        ],
+        "licenses": [
+          "Apache-2.0 AND MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "Apache-2.0"
+        ],
+        "status": "text_partial"
+      }
+    },
+    {
+      "name": "@swc/core-linux-x64-musl",
+      "classification": "optional",
+      "version": "1.16.22",
+      "version_basis": "videoq-lockfile",
+      "license": "Apache-2.0 AND MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "1.16.22",
+            "resolved": "1.16.22"
+          }
+        ],
+        "lockfile_versions": [
+          "1.16.13",
+          "1.16.22"
+        ],
+        "licenses": [
+          "Apache-2.0 AND MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "Apache-2.0"
+        ],
+        "status": "text_partial"
+      }
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-arm64-gnu",
+      "classification": "optional",
+      "version": "4.3.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "4.3.5",
+            "resolved": "4.3.5"
+          }
+        ],
+        "lockfile_versions": [
+          "4.3.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-arm64-musl",
+      "classification": "optional",
+      "version": "4.3.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "4.3.5",
+            "resolved": "4.3.5"
+          }
+        ],
+        "lockfile_versions": [
+          "4.3.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-x64-gnu",
+      "classification": "optional",
+      "version": "4.3.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "4.3.5",
+            "resolved": "4.3.5"
+          }
+        ],
+        "lockfile_versions": [
+          "4.3.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@tailwindcss/oxide-linux-x64-musl",
+      "classification": "optional",
+      "version": "4.3.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "4.3.5",
+            "resolved": "4.3.5"
+          }
+        ],
+        "lockfile_versions": [
+          "4.3.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@tailwindcss/postcss",
+      "classification": "core",
+      "version": "4.3.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "config",
+      "reason": "Tailwind 4（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^4.3.5",
+            "resolved": "4.3.5"
+          }
+        ],
+        "lockfile_versions": [
+          "4.3.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@tanstack/react-query",
+      "classification": "core",
+      "version": "5.108.3",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "server state（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^5.108.3",
+            "resolved": "5.108.3"
+          }
+        ],
+        "lockfile_versions": [
+          "5.108.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 76,
+        "import_files_extracted": 8
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@tanstack/react-query-devtools",
+      "classification": "optional",
+      "version": "5.108.3",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Query devtools（設計書に記載なし。開発時のみ）",
+      "module": "devtools",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^5.108.3",
+            "resolved": "5.108.3"
+          }
+        ],
+        "lockfile_versions": [
+          "5.108.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@testing-library/jest-dom",
+      "classification": "core",
+      "version": "7.0.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Testing Library（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^7.0.1",
+            "resolved": "7.0.1"
+          }
+        ],
+        "lockfile_versions": [
+          "6.9.1",
+          "7.0.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@testing-library/react",
+      "classification": "core",
+      "version": "16.3.3",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Testing Library（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^16.3.3",
+            "resolved": "16.3.3"
+          }
+        ],
+        "lockfile_versions": [
+          "16.3.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 100,
+        "import_files_extracted": 4
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@testing-library/user-event",
+      "classification": "core",
+      "version": "14.6.13",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "Testing Library（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^14.6.12",
+            "resolved": "14.6.13"
+          }
+        ],
+        "lockfile_versions": [
+          "14.6.13"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 7,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@trpc/client",
+      "classification": "core",
+      "version": "11.32.2",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "tRPC client（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^11.32.2",
+            "resolved": "11.32.2"
+          }
+        ],
+        "lockfile_versions": [
+          "11.32.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 4,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@trpc/server",
+      "classification": "core",
+      "version": "11.32.2",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "tRPC server（§26.2/26.5）。webは型importのみで使う",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^11.32.2",
+            "resolved": "11.32.2"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^11.32.2",
+            "resolved": "11.32.2"
+          },
+          {
+            "manifest": "packages/trpc/package.json",
+            "section": "dependencies",
+            "range": "^11.32.2",
+            "resolved": "11.32.2"
+          }
+        ],
+        "lockfile_versions": [
+          "11.32.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 9,
+        "import_files_extracted": 5
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@trpc/tanstack-react-query",
+      "classification": "core",
+      "version": "11.32.2",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "tRPCとTanStack Queryの統合（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "11.32.2",
+            "resolved": "11.32.2"
+          }
+        ],
+        "lockfile_versions": [
+          "11.32.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 3,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@types/node",
+      "classification": "core",
+      "version": "26.6.6",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "types",
+      "reason": "Node.jsの型（設定ファイル・script用）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^26.6.6",
+            "resolved": "26.6.6"
+          },
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "devDependencies",
+            "range": "^26.6.6",
+            "resolved": "26.6.6"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^26.6.6",
+            "resolved": "26.6.6"
+          }
+        ],
+        "lockfile_versions": [
+          "17.0.45",
+          "18.19.130",
+          "26.5.1",
+          "26.6.6"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@types/react",
+      "classification": "core",
+      "version": "19.3.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "types",
+      "reason": "Reactの型",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^19.2.5",
+            "resolved": "19.3.0"
+          }
+        ],
+        "lockfile_versions": [
+          "19.3.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@types/react-dom",
+      "classification": "core",
+      "version": "19.3.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "types",
+      "reason": "React DOMの型",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^19.3.0",
+            "resolved": "19.3.0"
+          }
+        ],
+        "lockfile_versions": [
+          "19.3.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@typescript/native",
+      "classification": "core",
+      "version": "7.0.2",
+      "version_basis": "videoq-lockfile",
+      "license": "Apache-2.0",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "native TypeScript 7（npm:typescript）。tscの実体（§26.4）",
+      "alias_of": "typescript",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "npm:typescript@^7.0.2",
+            "resolved": "7.0.2"
+          },
+          {
+            "manifest": "apps/demo-video/package.json",
+            "section": "devDependencies",
+            "range": "npm:typescript@^7.0.2",
+            "resolved": "7.0.2"
+          },
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "devDependencies",
+            "range": "npm:typescript@^7.0.2",
+            "resolved": "7.0.2"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "npm:typescript@^7.0.2",
+            "resolved": "7.0.2"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "npm:typescript@^7.0.2",
+            "resolved": "7.0.2"
+          },
+          {
+            "manifest": "packages/trpc/package.json",
+            "section": "devDependencies",
+            "range": "npm:typescript@^7.0.2",
+            "resolved": "7.0.2"
+          }
+        ],
+        "lockfile_versions": [
+          "7.0.2"
+        ],
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "Apache-2.0"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@vitejs/plugin-react-swc",
+      "classification": "core",
+      "version": "4.3.3",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Vite React plugin（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^4.3.3",
+            "resolved": "4.3.3"
+          }
+        ],
+        "lockfile_versions": [
+          "4.3.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 3,
+        "import_files_extracted": 3
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@vitest/browser",
+      "classification": "core",
+      "version": "5.0.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "peer",
+      "reason": "Vitest browser mode（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^5.0.5",
+            "resolved": "5.0.5"
+          }
+        ],
+        "lockfile_versions": [
+          "5.0.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@vitest/browser-playwright",
+      "classification": "core",
+      "version": "5.0.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Vitest browser provider（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^5.0.5",
+            "resolved": "5.0.5"
+          }
+        ],
+        "lockfile_versions": [
+          "5.0.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@vitest/coverage-v8",
+      "classification": "core",
+      "version": "5.0.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "cli",
+      "reason": "coverage（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^5.0.5",
+            "resolved": "5.0.5"
+          }
+        ],
+        "lockfile_versions": [
+          "5.0.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "@vitest/ui",
+      "classification": "optional",
+      "version": "5.0.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "cli",
+      "reason": "Vitest UI（設計書に記載なし。開発時のみ）",
+      "module": "devtools",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^5.0.5",
+            "resolved": "5.0.5"
+          }
+        ],
+        "lockfile_versions": [
+          "5.0.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "better-auth",
+      "classification": "core",
+      "version": "1.7.29",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "認証（§26.2/26.5）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.7.25",
+            "resolved": "1.7.29"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^1.7.7",
+            "resolved": "1.7.29"
+          }
+        ],
+        "lockfile_versions": [
+          "1.7.29"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 32,
+        "import_files_extracted": 9
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "drizzle-kit",
+      "classification": "core",
+      "version": "1.0.0-rc.6",
+      "version_basis": "ADR-016",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "migration生成（§26.5）。D1経路はdrizzle.d1.config.tsで使う",
+      "note": "ADR-016（accepted）。非TTYで判断が要る差分を exit 2 と --hints で扱える。1.0.0-rc.6 は依存を持たない（npm view、2026-12-10）ため VideoQ の @esbuild-kit 経由の esbuild 0.25 系は入らない",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^0.31.11",
+            "resolved": "0.31.11"
+          }
+        ],
+        "lockfile_versions": [
+          "0.31.11"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 44,
+        "import_files_extracted": 4
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "drizzle-orm",
+      "classification": "core",
+      "version": "1.0.0-rc.6",
+      "version_basis": "ADR-016",
+      "license": "Apache-2.0",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "ORM（§26.5）。D1経路で使う",
+      "note": "ADR-016（accepted）で 1.0.0-rc.6 を完全固定。VideoQ 0.45.4 から query-builders 等の移行が必要（E09-03で実測）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^0.45.4",
+            "resolved": "0.45.4"
+          }
+        ],
+        "lockfile_versions": [
+          "0.45.4"
+        ],
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "import_files": 205,
+        "import_files_extracted": 17
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "eslint",
+      "classification": "core",
+      "version": "10.15.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "lint（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^10.15.0",
+            "resolved": "10.15.0"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "^10.15.0",
+            "resolved": "10.15.0"
+          }
+        ],
+        "lockfile_versions": [
+          "10.15.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 4
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "eslint-plugin-react-hooks",
+      "classification": "core",
+      "version": "7.1.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "React hooksのlint（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^7.1.1",
+            "resolved": "7.1.1"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "^7.1.1",
+            "resolved": "7.1.1"
+          }
+        ],
+        "lockfile_versions": [
+          "7.1.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "eslint-plugin-react-refresh",
+      "classification": "core",
+      "version": "0.5.8",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Vite HMRのlint（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^0.5.8",
+            "resolved": "0.5.8"
+          }
+        ],
+        "lockfile_versions": [
+          "0.5.8"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "eventsource-parser",
+      "classification": "optional",
+      "version": "4.1.3",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "SSE（§26.2 optional）。VideoQではchat streamで使用",
+      "module": "sse",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "4.1.3",
+            "resolved": "4.1.3"
+          }
+        ],
+        "lockfile_versions": [
+          "3.1.0",
+          "4.1.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "globals",
+      "classification": "core",
+      "version": "17.14.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "ESLintのglobals定義",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^17.14.0",
+            "resolved": "17.14.0"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "^17.14.0",
+            "resolved": "17.14.0"
+          }
+        ],
+        "lockfile_versions": [
+          "17.14.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "license"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "hono",
+      "classification": "core",
+      "version": "4.13.21",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "HTTP framework（§26.5）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^4.13.19",
+            "resolved": "4.13.21"
+          }
+        ],
+        "lockfile_versions": [
+          "4.13.21"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 74,
+        "import_files_extracted": 19
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "i18next",
+      "classification": "core",
+      "version": "27.2.4",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "i18n（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^27.2.4",
+            "resolved": "27.2.4"
+          }
+        ],
+        "lockfile_versions": [
+          "27.2.4"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 3,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "jose",
+      "classification": "optional",
+      "version": "6.2.18",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "JWTの解析。importの大半はLTI・LMS連携（除外）だが、lib/auth-access.ts（optional）とtest/auth-google.test.ts（core、分割）も使う",
+      "module": "auth",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^6.2.18",
+            "resolved": "6.2.18"
+          }
+        ],
+        "lockfile_versions": [
+          "6.2.18"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 30,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "jsdom",
+      "classification": "core",
+      "version": "31.0.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "config",
+      "reason": "unitテストのDOM環境（設計書§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^31.0.1",
+            "resolved": "31.0.1"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "^31.0.1",
+            "resolved": "31.0.1"
+          }
+        ],
+        "lockfile_versions": [
+          "31.0.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.txt"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "katex",
+      "classification": "optional",
+      "version": "0.19.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "数式表示（§26.2 optional）",
+      "module": "markdown",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^0.19.1",
+            "resolved": "0.19.1"
+          }
+        ],
+        "lockfile_versions": [
+          "0.18.10",
+          "0.19.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "lightningcss-linux-arm64-gnu",
+      "classification": "optional",
+      "version": "1.33.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MPL-2.0",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "1.33.0",
+            "resolved": "1.33.0"
+          }
+        ],
+        "lockfile_versions": [
+          "1.33.0"
+        ],
+        "licenses": [
+          "MPL-2.0"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MPL-2.0"
+        ],
+        "status": "text_matches"
+      },
+      "license_approval": "pending-owner"
+    },
+    {
+      "name": "lightningcss-linux-arm64-musl",
+      "classification": "optional",
+      "version": "1.33.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MPL-2.0",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "1.33.0",
+            "resolved": "1.33.0"
+          }
+        ],
+        "lockfile_versions": [
+          "1.33.0"
+        ],
+        "licenses": [
+          "MPL-2.0"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MPL-2.0"
+        ],
+        "status": "text_matches"
+      },
+      "license_approval": "pending-owner"
+    },
+    {
+      "name": "lightningcss-linux-x64-gnu",
+      "classification": "optional",
+      "version": "1.33.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MPL-2.0",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "1.33.0",
+            "resolved": "1.33.0"
+          }
+        ],
+        "lockfile_versions": [
+          "1.33.0"
+        ],
+        "licenses": [
+          "MPL-2.0"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MPL-2.0"
+        ],
+        "status": "text_matches"
+      },
+      "license_approval": "pending-owner"
+    },
+    {
+      "name": "lightningcss-linux-x64-musl",
+      "classification": "optional",
+      "version": "1.33.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MPL-2.0",
+      "dependency_type": "optionalDependencies",
+      "usage": "platform-binary",
+      "reason": "web optionalDependenciesでlinux用native binaryを版固定（CIのnpm ci --ignore-scripts対策とみられる。推測）。生成アプリは対象platformを決めてから同じ方式を採るか判断する",
+      "module": "linux-native-binaries",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "optionalDependencies",
+            "range": "1.33.0",
+            "resolved": "1.33.0"
+          }
+        ],
+        "lockfile_versions": [
+          "1.33.0"
+        ],
+        "licenses": [
+          "MPL-2.0"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MPL-2.0"
+        ],
+        "status": "text_matches"
+      },
+      "license_approval": "pending-owner"
+    },
+    {
+      "name": "lucide-react",
+      "classification": "core",
+      "version": "1.77.0",
+      "version_basis": "videoq-lockfile",
+      "license": "ISC",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "icon（§26.2 core）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^1.77.0",
+            "resolved": "1.77.0"
+          }
+        ],
+        "lockfile_versions": [
+          "1.77.0"
+        ],
+        "licenses": [
+          "ISC"
+        ],
+        "import_files": 34,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "ISC",
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "miniflare",
+      "classification": "core",
+      "version": "5.20261123.0-beta",
+      "version_basis": "ADR-016",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "D1契約テストのfixture（test/persistence/d1-fixture.ts）が直接importする。lockfileにはwrangler 2版・api直接依存の計3版が共存",
+      "note": "wrangler 4.167.0 の依存（miniflare 5.20261123.0-beta、npm view wrangler@4.167.0 dependencies、2026-12-10）に揃える。E09-03 と同じ版",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^5.20261101.0-beta",
+            "resolved": "5.20261101.0-beta"
+          }
+        ],
+        "lockfile_versions": [
+          "5.20261101.0-beta",
+          "5.20261119.0-beta",
+          "5.20261127.1-beta"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "msw",
+      "classification": "core",
+      "version": "3.0.8",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "Storybookのmock（§26.4）。VideoQではStorybook専用",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^3.0.6",
+            "resolved": "3.0.8"
+          }
+        ],
+        "lockfile_versions": [
+          "3.0.8"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 16,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "msw-storybook-addon",
+      "classification": "core",
+      "version": "3.0.3",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "StorybookとMSWの統合（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^3.0.3",
+            "resolved": "3.0.3"
+          }
+        ],
+        "lockfile_versions": [
+          "3.0.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "parse5",
+      "classification": "optional",
+      "version": "8.1.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "HTML解析。importはscripts/javascript-budget.mjs（optional）と、除外対象のhtml-text.mjs・public-document.mjs",
+      "module": "web-build-scripts",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "8.1.1",
+            "resolved": "8.1.1"
+          }
+        ],
+        "lockfile_versions": [
+          "7.3.0",
+          "8.1.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 4,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "playwright",
+      "classification": "core",
+      "version": "1.65.1",
+      "version_basis": "videoq-lockfile",
+      "license": "Apache-2.0",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Vitest browser provider（Storybook test）で使う。E2Eスイートは無い（§26.4、調査01のC3）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^1.65.1",
+            "resolved": "1.65.1"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^1.65.1",
+            "resolved": "1.65.1"
+          }
+        ],
+        "lockfile_versions": [
+          "1.64.0",
+          "1.65.1"
+        ],
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "import_files": 20,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "Apache-2.0"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "react",
+      "classification": "core",
+      "version": "19.3.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "UI（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/demo-video/package.json",
+            "section": "dependencies",
+            "range": "^19.3.1",
+            "resolved": "19.3.1"
+          },
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "dependencies",
+            "range": "^19.3.1",
+            "resolved": "19.3.1"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "19.3.1",
+            "resolved": "19.3.1"
+          }
+        ],
+        "lockfile_versions": [
+          "19.3.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 185,
+        "import_files_extracted": 10
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "react-dom",
+      "classification": "core",
+      "version": "19.3.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "UI（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/demo-video/package.json",
+            "section": "dependencies",
+            "range": "^19.3.1",
+            "resolved": "19.3.1"
+          },
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "dependencies",
+            "range": "^19.3.1",
+            "resolved": "19.3.1"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "19.3.1",
+            "resolved": "19.3.1"
+          }
+        ],
+        "lockfile_versions": [
+          "19.3.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 12,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "react-i18next",
+      "classification": "core",
+      "version": "18.0.3",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "i18n（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^18.0.3",
+            "resolved": "18.0.3"
+          }
+        ],
+        "lockfile_versions": [
+          "18.0.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 111,
+        "import_files_extracted": 5
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "react-markdown",
+      "classification": "optional",
+      "version": "10.1.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "Markdown表示（§26.2 optional）",
+      "module": "markdown",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^10.1.0",
+            "resolved": "10.1.0"
+          }
+        ],
+        "lockfile_versions": [
+          "10.1.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "license"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "react-router",
+      "classification": "core",
+      "version": "8.5.3",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "Router（§26.2。declarative modeで使用）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "8.5.3",
+            "resolved": "8.5.3"
+          }
+        ],
+        "lockfile_versions": [
+          "5.3.4",
+          "8.5.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 45,
+        "import_files_extracted": 5
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "recharts",
+      "classification": "optional",
+      "version": "3.11.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "chart（§26.2 optional）",
+      "module": "charts",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^3.11.0",
+            "resolved": "3.11.0"
+          }
+        ],
+        "lockfile_versions": [
+          "3.11.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "remark-cjk-friendly",
+      "classification": "optional",
+      "version": "2.3.4",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "Markdown（§26.2 optional）",
+      "module": "markdown",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^2.3.4",
+            "resolved": "2.3.4"
+          }
+        ],
+        "lockfile_versions": [
+          "2.3.4"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "remark-gfm",
+      "classification": "optional",
+      "version": "4.0.1",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "imported-only-by-excluded-files",
+      "reason": "Markdown（§26.2 optional）",
+      "module": "markdown",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^4.0.1",
+            "resolved": "4.0.1"
+          }
+        ],
+        "lockfile_versions": [
+          "4.0.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [
+          "license"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "storybook",
+      "classification": "core",
+      "version": "10.6.9",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "Storybook（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^10.6.1",
+            "resolved": "10.6.9"
+          }
+        ],
+        "lockfile_versions": [
+          "10.6.9"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 65,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "stripe",
+      "classification": "optional",
+      "version": "23.2.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "billing module（§26.5「必要時追加」）",
+      "module": "billing",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^23.2.0",
+            "resolved": "23.2.0"
+          }
+        ],
+        "lockfile_versions": [
+          "23.2.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 11,
+        "import_files_extracted": 10
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "tailwindcss",
+      "classification": "core",
+      "version": "4.3.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "styling（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^4.1.18",
+            "resolved": "4.3.5"
+          }
+        ],
+        "lockfile_versions": [
+          "4.3.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "tw-animate-css",
+      "classification": "core",
+      "version": "1.4.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "CSS animation（§26.2 core）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^1.4.0",
+            "resolved": "1.4.0"
+          }
+        ],
+        "lockfile_versions": [
+          "1.4.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 1
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "typescript",
+      "classification": "core",
+      "version": "6.0.2",
+      "version_basis": "videoq-lockfile",
+      "license": "Apache-2.0",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "TypeScript 6 API（npm:@typescript/typescript6）のalias。ESLint・typescript-eslint等が使う（§26.4）",
+      "alias_of": "@typescript/typescript6",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "npm:@typescript/typescript6@^6.0.2",
+            "resolved": "6.0.2"
+          },
+          {
+            "manifest": "apps/demo-video/package.json",
+            "section": "devDependencies",
+            "range": "npm:@typescript/typescript6@^6.0.2",
+            "resolved": "6.0.2"
+          },
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "devDependencies",
+            "range": "npm:@typescript/typescript6@^6.0.2",
+            "resolved": "6.0.2"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "npm:@typescript/typescript6@^6.0.2",
+            "resolved": "6.0.2"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "npm:@typescript/typescript6@^6.0.2",
+            "resolved": "6.0.2"
+          },
+          {
+            "manifest": "packages/trpc/package.json",
+            "section": "devDependencies",
+            "range": "npm:@typescript/typescript6@^6.0.2",
+            "resolved": "6.0.2"
+          }
+        ],
+        "lockfile_versions": [
+          "6.0.2"
+        ],
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "import_files": 17,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.txt"
+        ],
+        "recognised": [
+          "Apache-2.0"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "typescript-eslint",
+      "classification": "core",
+      "version": "8.73.0",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "型情報lint（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^8.73.0",
+            "resolved": "8.73.0"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "^8.73.0",
+            "resolved": "8.73.0"
+          }
+        ],
+        "lockfile_versions": [
+          "8.73.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "vite",
+      "classification": "core",
+      "version": "8.3.8",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "build（§26.2）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^8.3.8",
+            "resolved": "8.3.8"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^8.3.8",
+            "resolved": "8.3.8"
+          }
+        ],
+        "lockfile_versions": [
+          "8.3.4",
+          "8.3.8"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 2
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "BSD-2-Clause",
+          "ISC",
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "vitest",
+      "classification": "core",
+      "version": "5.0.5",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "devDependencies",
+      "usage": "import",
+      "reason": "test runner（§26.4）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^5.0.5",
+            "resolved": "5.0.5"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "^5.0.5",
+            "resolved": "5.0.5"
+          }
+        ],
+        "lockfile_versions": [
+          "5.0.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 607,
+        "import_files_extracted": 40
+      },
+      "license_text": {
+        "files": [
+          "LICENSE.md"
+        ],
+        "recognised": [
+          "BSD-2-Clause",
+          "ISC",
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    },
+    {
+      "name": "wrangler",
+      "classification": "core",
+      "version": "4.167.0",
+      "version_basis": "ADR-016",
+      "license": "MIT OR Apache-2.0",
+      "dependency_type": "devDependencies",
+      "usage": "cli",
+      "reason": "Workers・ローカルD1（§26.5）",
+      "note": "ADR-016（accepted）で 4.167.0。VideoQ は apps/api 4.166.0・apps/web 4.169.1 の2版が共存しており、starterでは1版にする（差分 D05）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^4.166.0",
+            "resolved": "4.166.0"
+          },
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "devDependencies",
+            "range": "^4.166.0",
+            "resolved": "4.166.0"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "4.169.1",
+            "resolved": "4.169.1"
+          }
+        ],
+        "lockfile_versions": [
+          "4.166.0",
+          "4.169.1"
+        ],
+        "licenses": [
+          "MIT OR Apache-2.0"
+        ],
+        "import_files": 13,
+        "import_files_extracted": 0
+      },
+      "license_text": {
+        "files": [],
+        "recognised": [],
+        "status": "no_license_file"
+      }
+    },
+    {
+      "name": "zod",
+      "classification": "core",
+      "version": "4.6.7",
+      "version_basis": "videoq-lockfile",
+      "license": "MIT",
+      "dependency_type": "dependencies",
+      "usage": "import",
+      "reason": "入出力schema（§26.5）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^4.6.7",
+            "resolved": "4.6.7"
+          },
+          {
+            "manifest": "packages/trpc/package.json",
+            "section": "dependencies",
+            "range": "^4.6.5",
+            "resolved": "4.6.7"
+          }
+        ],
+        "lockfile_versions": [
+          "4.6.7"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 129,
+        "import_files_extracted": 13
+      },
+      "license_text": {
+        "files": [
+          "LICENSE"
+        ],
+        "recognised": [
+          "MIT"
+        ],
+        "status": "text_matches"
+      }
+    }
+  ],
+  "workspace_packages": [
+    {
+      "name": "@videoq/domain",
+      "classification": "core",
+      "reason": "workspace内の共有カーネル（link）。汎用部分のみ抽出し改名する（§26.2 Internal）",
+      "rename": "生成アプリ用の名前へ変更する（名前はE38-02／E09-02で決める）",
+      "license": "MIT（ADR-049: VideoQの作者がMITでの提供を許諾。VideoQのlockfileにはlicense欄が無い）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "0.1.0",
+            "resolved": "link:packages/domain"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "0.1.0",
+            "resolved": "link:packages/domain"
+          },
+          {
+            "manifest": "packages/trpc/package.json",
+            "section": "dependencies",
+            "range": "0.1.0",
+            "resolved": "link:packages/domain"
+          }
+        ],
+        "lockfile_versions": [],
+        "licenses": [
+          "UNKNOWN"
+        ],
+        "import_files": 100,
+        "import_files_extracted": 4
+      }
+    },
+    {
+      "name": "@videoq/trpc",
+      "classification": "core",
+      "reason": "workspace内の契約パッケージ（link）。構造のみ抽出し改名する（§26.2 Internal）",
+      "rename": "生成アプリ用の名前へ変更する（名前はE38-02／E09-02で決める）",
+      "license": "MIT（ADR-049: VideoQの作者がMITでの提供を許諾。VideoQのlockfileにはlicense欄が無い）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "0.1.0",
+            "resolved": "link:packages/trpc"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "0.1.0",
+            "resolved": "link:packages/trpc"
+          }
+        ],
+        "lockfile_versions": [],
+        "licenses": [
+          "UNKNOWN"
+        ],
+        "import_files": 145,
+        "import_files_extracted": 12
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "name": "@better-auth/oauth-provider",
+      "reason": "MCP用OAuth認可サーバのplugin（MCPは除外対象）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.7.29",
+            "resolved": "1.7.29"
+          },
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^1.7.29",
+            "resolved": "1.7.29"
+          }
+        ],
+        "lockfile_versions": [
+          "1.7.29"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 6,
+        "import_files_extracted": 5
+      }
+    },
+    {
+      "name": "@docusaurus/core",
+      "reason": "apps/docs（文書サイト）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "dependencies",
+            "range": "3.10.2",
+            "resolved": "3.10.2"
+          }
+        ],
+        "lockfile_versions": [
+          "3.10.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@docusaurus/module-type-aliases",
+      "reason": "apps/docs",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "devDependencies",
+            "range": "3.10.2",
+            "resolved": "3.10.2"
+          }
+        ],
+        "lockfile_versions": [
+          "3.10.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@docusaurus/plugin-content-docs",
+      "reason": "apps/docs",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "devDependencies",
+            "range": "3.10.2",
+            "resolved": "3.10.2"
+          }
+        ],
+        "lockfile_versions": [
+          "3.10.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@docusaurus/preset-classic",
+      "reason": "apps/docs",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "dependencies",
+            "range": "3.10.2",
+            "resolved": "3.10.2"
+          }
+        ],
+        "lockfile_versions": [
+          "3.10.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@docusaurus/theme-mermaid",
+      "reason": "apps/docs",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "dependencies",
+            "range": "3.10.2",
+            "resolved": "3.10.2"
+          }
+        ],
+        "lockfile_versions": [
+          "3.10.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@docusaurus/tsconfig",
+      "reason": "apps/docs",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "devDependencies",
+            "range": "3.10.2",
+            "resolved": "3.10.2"
+          }
+        ],
+        "lockfile_versions": [
+          "3.10.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@docusaurus/types",
+      "reason": "apps/docs",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "devDependencies",
+            "range": "3.10.2",
+            "resolved": "3.10.2"
+          }
+        ],
+        "lockfile_versions": [
+          "3.10.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@easyops-cn/docusaurus-search-local",
+      "reason": "apps/docs",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "dependencies",
+            "range": "0.55.3",
+            "resolved": "0.55.3"
+          }
+        ],
+        "lockfile_versions": [
+          "0.55.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@hono/mcp",
+      "reason": "MCP server（除外対象）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^0.3.5",
+            "resolved": "0.3.5"
+          }
+        ],
+        "lockfile_versions": [
+          "0.3.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@langchain/core",
+      "reason": "LangChain系（RAG固有。§26.5でcoreへ導入しない）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.5.1",
+            "resolved": "1.5.1"
+          }
+        ],
+        "lockfile_versions": [
+          "1.5.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 24,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@langchain/langgraph",
+      "reason": "LangChain系（RAG固有）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.7.5",
+            "resolved": "1.7.5"
+          }
+        ],
+        "lockfile_versions": [
+          "1.7.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 8,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@langchain/langgraph-checkpoint",
+      "reason": "LangChain系（RAG固有）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.2.3",
+            "resolved": "1.2.3"
+          }
+        ],
+        "lockfile_versions": [
+          "1.2.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 11,
+        "import_files_extracted": 2
+      }
+    },
+    {
+      "name": "@langchain/langgraph-checkpoint-postgres",
+      "reason": "LangChain系かつPostgreSQL（除外対象）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.1.3",
+            "resolved": "1.1.4"
+          }
+        ],
+        "lockfile_versions": [
+          "1.1.4"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 9,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@langchain/openai",
+      "reason": "LangChain系・OpenAI（除外対象）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.8.5",
+            "resolved": "1.8.5"
+          }
+        ],
+        "lockfile_versions": [
+          "1.8.5"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@mdx-js/react",
+      "reason": "apps/docs",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "dependencies",
+            "range": "^3.0.1",
+            "resolved": "3.1.1"
+          }
+        ],
+        "lockfile_versions": [
+          "3.1.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@mermaid-js/layout-elk",
+      "reason": "apps/docs（elkjs EPL-2.0を含む）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/docs/package.json",
+            "section": "dependencies",
+            "range": "0.1.9",
+            "resolved": "0.1.9"
+          }
+        ],
+        "lockfile_versions": [
+          "0.1.9"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@modelcontextprotocol/sdk",
+      "reason": "MCP（除外対象）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.32.2",
+            "resolved": "1.32.2"
+          }
+        ],
+        "lockfile_versions": [
+          "1.32.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 16,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@radix-ui/react-checkbox",
+      "reason": "デジタル庁DS由来のcomponents/uiだけが使う（§26.2 excluded）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^1.4.1",
+            "resolved": "1.4.1"
+          }
+        ],
+        "lockfile_versions": [
+          "1.4.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@radix-ui/react-select",
+      "reason": "デジタル庁DS由来のcomponents/uiだけが使う",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^2.4.1",
+            "resolved": "2.4.1"
+          }
+        ],
+        "lockfile_versions": [
+          "2.4.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@radix-ui/react-slot",
+      "reason": "デジタル庁DS由来のcomponents/uiだけが使う",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^1.2.3",
+            "resolved": "1.5.0"
+          }
+        ],
+        "lockfile_versions": [
+          "1.5.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 6,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@remotion/bundler",
+      "reason": "apps/demo-video（Remotion独自ライセンス）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/demo-video/package.json",
+            "section": "dependencies",
+            "range": "4.0.547",
+            "resolved": "4.0.547"
+          }
+        ],
+        "lockfile_versions": [
+          "4.0.547"
+        ],
+        "licenses": [
+          "SEE LICENSE IN LICENSE.md"
+        ],
+        "import_files": 3,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@remotion/cli",
+      "reason": "apps/demo-video",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/demo-video/package.json",
+            "section": "dependencies",
+            "range": "4.0.547",
+            "resolved": "4.0.547"
+          }
+        ],
+        "lockfile_versions": [
+          "4.0.547"
+        ],
+        "licenses": [
+          "SEE LICENSE IN LICENSE.md"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@remotion/renderer",
+      "reason": "apps/demo-video",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/demo-video/package.json",
+            "section": "dependencies",
+            "range": "4.0.547",
+            "resolved": "4.0.547"
+          }
+        ],
+        "lockfile_versions": [
+          "4.0.547"
+        ],
+        "licenses": [
+          "SEE LICENSE IN LICENSE.md"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@types/pg",
+      "reason": "pgの型（PostgreSQL経路）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^8.23.1",
+            "resolved": "8.23.1"
+          }
+        ],
+        "lockfile_versions": [
+          "8.23.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@videoq-jp/langchainjs-cloudflare",
+      "reason": "LangChain系（RAG固有）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^0.1.3",
+            "resolved": "0.1.3"
+          }
+        ],
+        "lockfile_versions": [
+          "0.1.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 7,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "@videoq-jp/langchainjs-postgres",
+      "reason": "LangChain系かつPostgreSQL（除外対象）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^0.3.3",
+            "resolved": "0.3.3"
+          }
+        ],
+        "lockfile_versions": [
+          "0.3.3"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "acorn",
+      "reason": "importはscripts/retain-versioned-assets.mjs（VideoQ配信の旧asset保持）とそのテストのみ",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "devDependencies",
+            "range": "8.18.0",
+            "resolved": "8.18.0"
+          }
+        ],
+        "lockfile_versions": [
+          "8.18.0"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 2,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "aws4fetch",
+      "reason": "S3/SQS署名（動画アップロード・worker連携）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.0.20",
+            "resolved": "1.0.20"
+          }
+        ],
+        "lockfile_versions": [
+          "1.0.20"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 9,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "class-variance-authority",
+      "reason": "importはcomponents/ui（デジタル庁DS由来）のみ。§26.2はoptionalだが、旧UI除去後は参照0（調査01のC9）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^0.7.1",
+            "resolved": "0.7.1"
+          }
+        ],
+        "lockfile_versions": [
+          "0.7.1"
+        ],
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "import_files": 18,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "clsx",
+      "reason": "importはlib/digital-agency/cn.ts経由のみ。§26.2はoptionalだが、旧UI除去後は参照0（調査01のC9）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^2.1.1",
+            "resolved": "2.1.1"
+          }
+        ],
+        "lockfile_versions": [
+          "2.1.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "dotenv",
+      "reason": "apps/apiのscript（PG migration・移行運用）用",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^18.0.10",
+            "resolved": "18.0.10"
+          }
+        ],
+        "lockfile_versions": [
+          "16.3.1",
+          "17.3.1",
+          "18.0.10"
+        ],
+        "licenses": [
+          "BSD-2-Clause"
+        ],
+        "import_files": 7,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "esbuild",
+      "reason": "apps/apiのNode build（オンプレ、scripts/build-node.mjs）用",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^0.28.2",
+            "resolved": "0.28.2"
+          }
+        ],
+        "lockfile_versions": [
+          "0.25.12",
+          "0.28.1",
+          "0.28.2"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "js-tiktoken",
+      "reason": "LLMのtoken計数（RAG固有）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "1.0.21",
+            "resolved": "1.0.21"
+          }
+        ],
+        "lockfile_versions": [
+          "1.0.21"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "langchain",
+      "reason": "LangChain系（RAG固有）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^1.6.8",
+            "resolved": "1.6.8"
+          }
+        ],
+        "lockfile_versions": [
+          "1.6.8"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 5,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "langsmith",
+      "reason": "LangChainの計測（RAG固有）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "0.13.1",
+            "resolved": "0.13.1"
+          }
+        ],
+        "lockfile_versions": [
+          "0.13.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "mediabunny",
+      "reason": "動画処理（MPL-2.0。§26.2 excluded）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^1.66.2",
+            "resolved": "1.66.2"
+          }
+        ],
+        "lockfile_versions": [
+          "1.66.0",
+          "1.66.2"
+        ],
+        "licenses": [
+          "MPL-2.0"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "openai",
+      "reason": "OpenAI SDK（除外対象）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^7.62.0",
+            "resolved": "7.62.0"
+          }
+        ],
+        "lockfile_versions": [
+          "7.62.0"
+        ],
+        "licenses": [
+          "Apache-2.0"
+        ],
+        "import_files": 4,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "pg",
+      "reason": "PostgreSQL client（PostgreSQL経路は抽出しない）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "^8.23.1",
+            "resolved": "8.23.1"
+          }
+        ],
+        "lockfile_versions": [
+          "8.23.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 136,
+        "import_files_extracted": 3
+      }
+    },
+    {
+      "name": "remotion",
+      "reason": "apps/demo-video",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/demo-video/package.json",
+            "section": "dependencies",
+            "range": "4.0.547",
+            "resolved": "4.0.547"
+          }
+        ],
+        "lockfile_versions": [
+          "4.0.547"
+        ],
+        "licenses": [
+          "SEE LICENSE IN LICENSE.md"
+        ],
+        "import_files": 7,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "tailwind-merge",
+      "reason": "importはlib/digital-agency/cn.tsのみ。§26.2はoptionalだが、旧UI除去後は参照0（調査01のC9）",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/web/package.json",
+            "section": "dependencies",
+            "range": "^3.7.1",
+            "resolved": "3.7.1"
+          }
+        ],
+        "lockfile_versions": [
+          "3.7.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 1,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "tsx",
+      "reason": "TypeScript の実行用（devDependencies）。VideoQ では apps/api の package.json script 23件が tsx で起動し、大半は excluded の scripts/（PG migration・PG→D1移行・運用）だが、optional・分割抽出の2件（dev:prototype → src/runtime/prototype.ts、use-case:run → scripts/run-use-case.mjs。後者は ../src/integrations/generated/registry.ts を直接 import する）も tsx で動く。import されないため実importの走査では0件",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^4.23.15",
+            "resolved": "4.23.15"
+          }
+        ],
+        "lockfile_versions": [
+          "4.23.13",
+          "4.23.15"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 0,
+        "import_files_extracted": 0
+      },
+      "non_import_uses": [
+        {
+          "kind": "script",
+          "manifest": "apps/api/package.json",
+          "script": "dev:prototype",
+          "command": "tsx src/runtime/prototype.ts",
+          "files": [
+            "apps/api/src/runtime/prototype.ts"
+          ]
+        },
+        {
+          "kind": "script",
+          "manifest": "apps/api/package.json",
+          "script": "use-case:run",
+          "command": "tsx scripts/run-use-case.mjs",
+          "files": [
+            "apps/api/scripts/run-use-case.mjs"
+          ]
+        }
+      ],
+      "on_extraction": "2件の起動は tsx を持ち込まずに抽出する（E38-02・E09-02）。Node 26 は .ts を型除去で直接実行できるが、相対importに拡張子が必要（Node 26.13.1 で './b' は ERR_MODULE_NOT_FOUND、'./b.ts' は実行できることを確認）。VideoQ の prototype.ts は './prototype-app' のように拡張子なしで import するため、抽出時に拡張子付きへ書き換えて node で起動する。それで足りない場合（型除去できない構文等。未確認）は、tsx を ADR-031 の追加手順（理由・互換性・ライセンス・テストの追記と、本ファイル・lockfileの同時変更）で optional に追加する。inventory（E09-01）の分類 excluded は変えない"
+    },
+    {
+      "name": "undici",
+      "reason": "importはruntime/llm-transport.ts（Node上のLLM通信）とそのテストのみ。RAG・オンプレ固有",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "dependencies",
+            "range": "8.13.1",
+            "resolved": "8.13.1"
+          },
+          {
+            "manifest": "package.json",
+            "section": "devDependencies",
+            "range": "^8.13.1",
+            "resolved": "8.13.1"
+          }
+        ],
+        "lockfile_versions": [
+          "7.30.1",
+          "7.30.2",
+          "8.13.1"
+        ],
+        "licenses": [
+          "MIT"
+        ],
+        "import_files": 3,
+        "import_files_extracted": 0
+      }
+    },
+    {
+      "name": "yaml",
+      "reason": "apps/apiのscript（受入試験・運用）でYAMLを読むため",
+      "videoq": {
+        "declared": [
+          {
+            "manifest": "apps/api/package.json",
+            "section": "devDependencies",
+            "range": "^2.9.1",
+            "resolved": "2.9.1"
+          }
+        ],
+        "lockfile_versions": [
+          "2.9.1"
+        ],
+        "licenses": [
+          "ISC"
+        ],
+        "import_files": 7,
+        "import_files_extracted": 0
+      }
+    }
+  ],
+  "pending": [
+    {
+      "name": "@astryxdesign/cli",
+      "adr": "ADR-032",
+      "reason": "ADR-032（Astryx採用・固定版）が proposed のため未許可。決定後に版とライセンスを確認して追加する"
+    },
+    {
+      "name": "@astryxdesign/core",
+      "adr": "ADR-032",
+      "reason": "ADR-032（Astryx採用・固定版）が proposed のため未許可。決定後に版とライセンスを確認して追加する"
+    },
+    {
+      "name": "@astryxdesign/theme-neutral",
+      "adr": "ADR-032",
+      "reason": "ADR-032（Astryx採用・固定版）が proposed のため未許可。決定後に版とライセンスを確認して追加する"
+    },
+    {
+      "name": "@stylexjs/stylex",
+      "adr": "ADR-032",
+      "reason": "ADR-032（Astryx採用・固定版）が proposed のため未許可。決定後に版とライセンスを確認して追加する"
+    }
+  ],
+  "overrides": {
+    "videoq": [
+      {
+        "key": "vitest",
+        "value": "^5.0.3",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "vitest系の版を揃える。starterの直接依存は 5.0.5 に完全固定"
+      },
+      {
+        "key": "@vitest/browser",
+        "value": "^5.0.3",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "vitest系の版を揃える（vitest 5.0.5 と完全一致のpeer）"
+      },
+      {
+        "key": "@vitest/coverage-v8",
+        "value": "^5.0.3",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "vitest系の版を揃える（vitest 5.0.5 と完全一致のpeer）"
+      },
+      {
+        "key": "@vitest/ui",
+        "value": "^5.0.3",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "vitest系の版を揃える（vitest 5.0.5 と完全一致のpeer）"
+      },
+      {
+        "key": "@esbuild-kit/core-utils > esbuild",
+        "value": "^0.25.0",
+        "in_starter_closure": true,
+        "decision": "drop",
+        "reason": "drizzle-kit 0.31 の @esbuild-kit/esm-loader 経由。ADR-016 の drizzle-kit 1.0.0-rc.6 は依存を持たないため対象が無くなる"
+      },
+      {
+        "key": "serialize-javascript",
+        "value": "^7.1.4",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "starterの依存閉包に無い（Docusaurus 経由）"
+      },
+      {
+        "key": "sockjs > uuid",
+        "value": "^11.1.1",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "starterの依存閉包に無い（Docusaurus の dev server 経由）"
+      },
+      {
+        "key": "@docusaurus/core > tinypool",
+        "value": "^2.1.2",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "Docusaurus（excluded）"
+      },
+      {
+        "key": "mermaid > katex",
+        "value": "^0.18.6",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "Docusaurus の mermaid（excluded）"
+      },
+      {
+        "key": "miniflare > sharp",
+        "value": "~0.35.5",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "miniflare の sharp を ~0.35.5 に保つ。miniflare 5.20261123.0-beta も sharp 0.35.5 を要求する（npm view、2026-12-10）"
+      },
+      {
+        "key": "postcss-selector-parser",
+        "value": "^7.1.6",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "starterの依存閉包に無い"
+      },
+      {
+        "key": "undici@7",
+        "value": "^7.30.1",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "wrangler・miniflare・@cloudflare/vitest-plugin の undici 7系"
+      },
+      {
+        "key": "fast-uri",
+        "value": "3.1.9",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "starterの依存閉包に無い"
+      },
+      {
+        "key": "qs",
+        "value": "6.16.2",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "starterの依存閉包に無い"
+      },
+      {
+        "key": "zod",
+        "value": "^4.6.5",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "zod を1版に保つ（@cloudflare/vitest-plugin 1.9.0 は zod 4.6.6 を完全一致で要求する）"
+      },
+      {
+        "key": "typescript",
+        "value": "$typescript",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "TypeScript二本立て: typescript（TS 6.0.2 の alias）を全依存のpeerに使わせる。typescript-eslint 8.73.0 の peer が <6.1.0 のため"
+      },
+      {
+        "key": "minimatch",
+        "value": "^11.0.7",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "starterの依存閉包にある"
+      },
+      {
+        "key": "serve-handler > minimatch",
+        "value": "3.1.5",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "starterの依存閉包に無い"
+      },
+      {
+        "key": "glob",
+        "value": "^14.0.6",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "starterの依存閉包にある"
+      },
+      {
+        "key": "ws@8",
+        "value": "8.23.0",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "starterの依存閉包にある（miniflare 等）"
+      },
+      {
+        "key": "ws@7",
+        "value": "7.5.14",
+        "in_starter_closure": true,
+        "decision": "inherit",
+        "reason": "starterの依存閉包にある"
+      },
+      {
+        "key": "websocket-driver",
+        "value": "^0.8.2",
+        "in_starter_closure": false,
+        "decision": "drop",
+        "reason": "starterの依存閉包に無い（sockjs 経由）"
+      }
+    ],
+    "added": [
+      {
+        "key": "@better-auth/core",
+        "value": "1.7.29",
+        "reason": "better-auth・@better-auth/drizzle-adapter と同じ版に固定（E09-03 第6.3節）"
+      }
+    ]
+  },
+  "peer_constraints": [
+    {
+      "package": "typescript-eslint",
+      "peer": "typescript",
+      "videoq_range": ">=4.8.4 <6.1.0",
+      "note": "TypeScript二本立ての理由。typescript は TS 6.0.2（npm:@typescript/typescript6）、tsc は @typescript/native（TS 7.0.2）"
+    },
+    {
+      "package": "i18next",
+      "peer": "typescript",
+      "videoq_range": "^5 || ^6 || ^7"
+    },
+    {
+      "package": "msw",
+      "peer": "typescript",
+      "videoq_range": ">=5.9.x",
+      "note": "typescript（TS 6.0.2 alias）で満たす"
+    },
+    {
+      "package": "@better-auth/drizzle-adapter",
+      "peer": "@better-auth/core",
+      "videoq_range": "^1.7.29",
+      "note": "新しい core が出ると2版に割れる（overrides で固定）"
+    },
+    {
+      "package": "@better-auth/drizzle-adapter",
+      "peer": "drizzle-orm",
+      "videoq_range": "^0.45.2 || >=1.0.0-rc.1 <2.0.0",
+      "note": "ADR-016 の 1.0.0-rc.6 を含む"
+    },
+    {
+      "package": "better-auth",
+      "peer": "drizzle-orm",
+      "videoq_range": "^0.45.2 || >=1.0.0-rc.1 <2.0.0",
+      "note": "ADR-016 の 1.0.0-rc.6 を含む"
+    },
+    {
+      "package": "better-auth",
+      "peer": "drizzle-kit",
+      "videoq_range": ">=0.31.4 || >=1.0.0-beta.1",
+      "note": "ADR-016 の 1.0.0-rc.6 を含む"
+    },
+    {
+      "package": "@trpc/client",
+      "peer": "@trpc/server",
+      "videoq_range": "11.32.2",
+      "note": "完全一致。tRPC の3パッケージは同じ版にする"
+    },
+    {
+      "package": "@trpc/tanstack-react-query",
+      "peer": "@trpc/client",
+      "videoq_range": "11.32.2",
+      "note": "完全一致"
+    },
+    {
+      "package": "@trpc/tanstack-react-query",
+      "peer": "@tanstack/react-query",
+      "videoq_range": "^5.106.0"
+    },
+    {
+      "package": "@hono/trpc-server",
+      "peer": "@trpc/server",
+      "videoq_range": "^10.10.0 || >11.0.0-rc"
+    },
+    {
+      "package": "@vitest/browser",
+      "peer": "vitest",
+      "videoq_range": "5.0.5",
+      "note": "完全一致。@vitest/* は vitest と同じ版にする"
+    },
+    {
+      "package": "@vitest/browser-playwright",
+      "peer": "vitest",
+      "videoq_range": "5.0.5",
+      "note": "完全一致"
+    },
+    {
+      "package": "@vitest/browser-playwright",
+      "peer": "playwright",
+      "videoq_range": "*",
+      "note": "Playwright は Vitest の browser provider として使う"
+    },
+    {
+      "package": "@vitest/coverage-v8",
+      "peer": "vitest",
+      "videoq_range": "5.0.5",
+      "note": "完全一致"
+    },
+    {
+      "package": "@vitest/ui",
+      "peer": "vitest",
+      "videoq_range": "5.0.5",
+      "note": "完全一致"
+    },
+    {
+      "package": "@storybook/addon-vitest",
+      "peer": "vitest",
+      "videoq_range": "^4.0.0 || ^5.0.0"
+    },
+    {
+      "package": "@storybook/addon-vitest",
+      "peer": "storybook",
+      "videoq_range": "^10.6.9"
+    },
+    {
+      "package": "@cloudflare/vitest-plugin",
+      "peer": "vitest",
+      "videoq_range": "^4.1.0 || ^5.0.0"
+    },
+    {
+      "package": "msw-storybook-addon",
+      "peer": "msw",
+      "videoq_range": ">=2"
+    },
+    {
+      "package": "react-dom",
+      "peer": "react",
+      "videoq_range": "^19.3.1"
+    },
+    {
+      "package": "react-router",
+      "peer": "react",
+      "videoq_range": ">=19.2.7"
+    },
+    {
+      "package": "wrangler",
+      "peer": "@cloudflare/workers-types",
+      "videoq_range": "^5.20261119.1",
+      "note": "VideoQ の wrangler 4.166.0。契約の wrangler 4.167.0 は ^5.20261123.1（npm view、2026-12-10）で、@cloudflare/workers-types 5.20261129.1 が満たす"
+    }
+  ],
+  "multiple_versions": [
+    {
+      "name": "vite",
+      "videoq": {
+        "root": "8.3.4",
+        "root_is_peer": true,
+        "declared": {
+          "apps/api/package.json": "8.3.8",
+          "apps/web/package.json": "8.3.8"
+        }
+      },
+      "handling": "apps/web・apps/api は 8.3.8、最上位の 8.3.4 は vitest・msw・@storybook/react-vite 等の peer として入った版（lockfile の \"peer\": true）。VideoQ の vitest は 8.3.4 を解決する。starterは 8.3.8 の1版にする。E38-03 で vitest・Storybook が 8.3.8 で動くことを確かめる"
+    },
+    {
+      "name": "playwright",
+      "videoq": {
+        "root": "1.64.0",
+        "root_is_peer": true,
+        "declared": {
+          "apps/api/package.json": "1.65.1",
+          "apps/web/package.json": "1.65.1"
+        }
+      },
+      "handling": "apps/web・apps/api は 1.65.1、最上位の 1.64.0 は @vitest/browser-playwright（最上位）の peer \"*\" として入った版。VideoQ の Storybook ブラウザテストは 1.64.0 で動いていた。starterは 1.65.1 の1版にし、E38-03 でブラウザテストを 1.65.1 で再現する"
+    },
+    {
+      "name": "wrangler",
+      "videoq": {
+        "root": "4.166.0",
+        "root_is_peer": false,
+        "declared": {
+          "apps/api/package.json": "4.166.0",
+          "apps/docs/package.json": "4.166.0",
+          "apps/web/package.json": "4.169.1"
+        }
+      },
+      "handling": "apps/api 4.166.0・apps/web 4.169.1。starterは ADR-016 の 4.167.0 の1版にする"
+    },
+    {
+      "name": "@testing-library/jest-dom",
+      "videoq": {
+        "root": "6.9.1",
+        "root_is_peer": false,
+        "declared": {
+          "apps/web/package.json": "7.0.1"
+        }
+      },
+      "handling": "apps/web は 7.0.1、最上位の 6.9.1 は storybook 10.6.9 の依存。共存を受け入れる（storybook の内部依存）"
+    },
+    {
+      "name": "@types/node",
+      "videoq": {
+        "root": "26.5.1",
+        "root_is_peer": false,
+        "declared": {
+          "apps/api/package.json": "26.6.6",
+          "apps/docs/package.json": "26.6.6",
+          "apps/web/package.json": "26.6.6"
+        }
+      },
+      "handling": "workspace は 26.6.6、最上位の 26.5.1 は他パッケージの依存。starterの直接依存は 26.6.6"
+    },
+    {
+      "name": "eventsource-parser",
+      "videoq": {
+        "root": "3.1.0",
+        "root_is_peer": false,
+        "declared": {
+          "apps/web/package.json": "4.1.3"
+        }
+      },
+      "handling": "apps/web は 4.1.3、最上位の 3.1.0 は @modelcontextprotocol/sdk・eventsource（excluded）経由"
+    },
+    {
+      "name": "katex",
+      "videoq": {
+        "root": "0.18.10",
+        "root_is_peer": false,
+        "declared": {
+          "apps/web/package.json": "0.19.1"
+        }
+      },
+      "handling": "apps/web は 0.19.1、最上位の 0.18.10 は mermaid（Docusaurus、excluded）経由"
+    },
+    {
+      "name": "parse5",
+      "videoq": {
+        "root": "7.3.0",
+        "root_is_peer": false,
+        "declared": {
+          "apps/web/package.json": "8.1.1"
+        }
+      },
+      "handling": "apps/web は 8.1.1、最上位の 7.3.0 は cheerio 等（Docusaurus、excluded）経由"
+    },
+    {
+      "name": "react-router",
+      "videoq": {
+        "root": "5.3.4",
+        "root_is_peer": false,
+        "declared": {
+          "apps/web/package.json": "8.5.3"
+        }
+      },
+      "handling": "apps/web は 8.5.3、最上位の 5.3.4 は Docusaurus（excluded）経由"
+    },
+    {
+      "name": "@swc/core-linux-arm64-gnu",
+      "videoq": {
+        "root": "1.16.13",
+        "root_is_peer": false,
+        "declared": {
+          "apps/web/package.json": "1.16.22"
+        }
+      },
+      "handling": "apps/web は 1.16.22、最上位の 1.16.13 は @swc/core（@vitejs/plugin-react-swc 経由）の任意依存。他の @swc/core-linux-* 3件も同じ"
+    }
+  ],
+  "closure": {
+    "packages": 1133,
+    "licenses": {
+      "(MIT OR CC0-1.0)": 1,
+      "0BSD": 2,
+      "Apache-2.0": 93,
+      "Apache-2.0 AND LGPL-3.0-or-later": 3,
+      "Apache-2.0 AND LGPL-3.0-or-later AND MIT": 1,
+      "Apache-2.0 AND MIT": 15,
+      "BSD-2-Clause": 15,
+      "BSD-3-Clause": 6,
+      "BlueOak-1.0.0": 7,
+      "CC-BY-4.0": 1,
+      "CC0-1.0": 1,
+      "ISC": 33,
+      "LGPL-3.0-or-later": 10,
+      "MIT": 922,
+      "MIT AND ISC": 1,
+      "MIT OR Apache-2.0": 7,
+      "MPL-2.0": 13,
+      "UNKNOWN": 2
+    },
+    "not_permissive": {
+      "Apache-2.0 AND LGPL-3.0-or-later": [
+        "@img/sharp-win32-arm64@0.35.5",
+        "@img/sharp-win32-ia32@0.35.5",
+        "@img/sharp-win32-x64@0.35.5"
+      ],
+      "Apache-2.0 AND LGPL-3.0-or-later AND MIT": [
+        "@img/sharp-wasm32@0.35.5"
+      ],
+      "CC-BY-4.0": [
+        "caniuse-lite@1.0.30001810"
+      ],
+      "LGPL-3.0-or-later": [
+        "@img/sharp-libvips-darwin-arm64@1.3.4",
+        "@img/sharp-libvips-darwin-x64@1.3.4",
+        "@img/sharp-libvips-linux-arm64@1.3.4",
+        "@img/sharp-libvips-linux-arm@1.3.4",
+        "@img/sharp-libvips-linux-ppc64@1.3.4",
+        "@img/sharp-libvips-linux-riscv64@1.3.4",
+        "@img/sharp-libvips-linux-s390x@1.3.4",
+        "@img/sharp-libvips-linux-x64@1.3.4",
+        "@img/sharp-libvips-linuxmusl-arm64@1.3.4",
+        "@img/sharp-libvips-linuxmusl-x64@1.3.4"
+      ],
+      "MPL-2.0": [
+        "axe-core@4.13.0",
+        "lightningcss-android-arm64@1.33.0",
+        "lightningcss-darwin-arm64@1.33.0",
+        "lightningcss-darwin-x64@1.33.0",
+        "lightningcss-freebsd-x64@1.33.0",
+        "lightningcss-linux-arm-gnueabihf@1.33.0",
+        "lightningcss-linux-arm64-gnu@1.33.0",
+        "lightningcss-linux-arm64-musl@1.33.0",
+        "lightningcss-linux-x64-gnu@1.33.0",
+        "lightningcss-linux-x64-musl@1.33.0",
+        "lightningcss-win32-arm64-msvc@1.33.0",
+        "lightningcss-win32-x64-msvc@1.33.0",
+        "lightningcss@1.33.0"
+      ],
+      "UNKNOWN": [
+        "packages/domain@0.1.0",
+        "packages/trpc@0.1.0"
+      ]
+    }
+  },
+  "closure_license_notes": {
+    "_decision": "以下は事実と前提の記録で、受入の判断ではない。依存閉包のコピーレフト等（LGPL-3.0-or-later、MPL-2.0、CC-BY-4.0）を生成アプリの依存として受け入れるかは所有者の判断（ADR-031 HUM、LICENSING.md）",
+    "LGPL-3.0-or-later": "@img/sharp-libvips-*（miniflare → sharp の任意依存のネイティブライブラリ）。ローカルの開発ツール（wrangler・miniflare）が実行時に使い、生成アプリのbuild出力には含まれない",
+    "Apache-2.0 AND LGPL-3.0-or-later": "@img/sharp-win32-*（同上）",
+    "Apache-2.0 AND LGPL-3.0-or-later AND MIT": "@img/sharp-wasm32（同上）",
+    "MPL-2.0": "lightningcss（tailwindcss のビルド）と axe-core（@storybook/addon-a11y）。改変しない開発ツール",
+    "CC-BY-4.0": "caniuse-lite（browserslist のデータ）。ビルド時のみ",
+    "UNKNOWN": "VideoQ の workspace（packages/domain・packages/trpc）。ADR-049 により抽出部分は MIT"
+  },
+  "design_diffs": [
+    {
+      "id": "D01",
+      "design": "§26.2/26.4/26.5 の版は manifest の宣言値（範囲）",
+      "status": "differs",
+      "videoq": "lockfile の解決版が宣言の下限と異なる（設計書記載分）: @better-auth/drizzle-adapter、@radix-ui/react-slot、@testing-library/user-event、better-auth、hono、msw、storybook、tailwindcss、zod",
+      "handling": "固定版契約は lockfile の解決版（完全一致の版）とする。範囲の下限へは戻さない",
+      "packages": [
+        "@better-auth/drizzle-adapter",
+        "@radix-ui/react-slot",
+        "@testing-library/user-event",
+        "better-auth",
+        "hono",
+        "msw",
+        "storybook",
+        "tailwindcss",
+        "zod"
+      ]
+    },
+    {
+      "id": "D02",
+      "design": "§26.2 class-variance-authority・clsx・tailwind-merge は optional",
+      "status": "differs",
+      "videoq": "import は旧UI（デジタル庁DS由来、excluded）に限られる",
+      "handling": "excluded。必要になれば根拠を付けて追加を申請する",
+      "packages": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    {
+      "id": "D03",
+      "design": "§26.2 @better-auth/oauth-provider は auth module の必要範囲",
+      "status": "differs",
+      "videoq": "MCP用のOAuth認可サーバとして使われている（MCPは除外）。core／optional の分割抽出ファイル5件が import する",
+      "handling": "excluded。分割時に import を除く",
+      "packages": [
+        "@better-auth/oauth-provider"
+      ]
+    },
+    {
+      "id": "D04",
+      "design": "§26.5 Drizzle ORM ^0.45.4・Drizzle Kit ^0.31.11",
+      "status": "differs",
+      "videoq": "drizzle-orm 0.45.4・drizzle-kit 0.31.11",
+      "handling": "ADR-016 により 1.0.0-rc.6 に完全固定（例外）",
+      "packages": [
+        "drizzle-orm",
+        "drizzle-kit"
+      ]
+    },
+    {
+      "id": "D05",
+      "design": "§26.5 Wrangler ^4.166.0（web 4.169.1）",
+      "status": "differs",
+      "videoq": "apps/api 4.166.0・apps/web 4.169.1 が共存、miniflare は直接依存 5.20261101.0-beta と wrangler・@cloudflare/vitest-plugin の入れ子 5.20261119.0-beta",
+      "handling": "ADR-016 の 4.167.0 の1版、miniflare は wrangler 4.167.0 の依存版 5.20261123.0-beta（例外）。@cloudflare/vitest-plugin 1.9.0 の入れ子 miniflare 5.20261119.0-beta の共存は受け入れる",
+      "packages": [
+        "wrangler",
+        "miniflare"
+      ]
+    },
+    {
+      "id": "D06",
+      "design": "§5・§26.5 Neon PostgreSQL、D1は別途移植",
+      "status": "differs",
+      "videoq": "固定commitはD1実装を持ち本番もD1",
+      "handling": "D1経路のみ（ADR-005）。pg・@types/pg・@langchain/langgraph-checkpoint-postgres 等は excluded",
+      "packages": [
+        "pg",
+        "@types/pg"
+      ]
+    },
+    {
+      "id": "D07",
+      "design": "§26.2 Astryx（@astryxdesign/core・theme-neutral・cli、@stylexjs/stylex）は core、ADR-032 で固定",
+      "status": "differs",
+      "videoq": "VideoQ に Astryx は無い。ADR-032 は proposed",
+      "handling": "許可リストに入れず pending とする。ADR-032 の決定後に追加する",
+      "packages": [
+        "@astryxdesign/core",
+        "@astryxdesign/theme-neutral",
+        "@astryxdesign/cli",
+        "@stylexjs/stylex"
+      ]
+    },
+    {
+      "id": "D08",
+      "design": "§26.2 フォームは既存VideoQの実装を調査し ReactとZod を基本にする（フォームライブラリを標準採用しない）",
+      "status": "matches",
+      "videoq": "lockfile にフォームライブラリ（react-hook-form・formik・@tanstack/react-form・final-form・react-final-form・@hookform/resolvers）は0件",
+      "handling": "フォームライブラリは許可しない",
+      "videoq_fact": {
+        "key": "form_libraries_in_lockfile",
+        "value": []
+      }
+    },
+    {
+      "id": "D09",
+      "design": "§26.2 フォームは React と Zod を基本にする",
+      "status": "differs",
+      "videoq": "apps/web は zod を宣言も import もしない（schema は @videoq/trpc 経由で使う）",
+      "handling": "zod は api・契約パッケージの core。web から直接 import しない構成を継承する（web が直接使う場合は宣言を追加する）",
+      "videoq_fact": {
+        "key": "web_zod_importers",
+        "value": []
+      },
+      "packages": [
+        "zod"
+      ]
+    },
+    {
+      "id": "D10",
+      "design": "§26.4 MSW ^3.0.6 を品質基盤とする",
+      "status": "differs",
+      "videoq": "msw の import 16 ファイルはすべて apps/web/.storybook/ と *.stories.* で、unitテストでは使っていない",
+      "handling": "msw は Storybook 用の core。unitテストのMSWは新設扱い（E38-03）",
+      "videoq_fact": {
+        "key": "msw_importers_outside_storybook",
+        "value": []
+      },
+      "packages": [
+        "msw",
+        "msw-storybook-addon"
+      ]
+    },
+    {
+      "id": "D11",
+      "design": "§26.4 Playwright ^1.65.1、CIでブラウザE2Eを再現",
+      "status": "differs",
+      "videoq": "@playwright/test は無く E2E は無い。Vitest の browser provider（@vitest/browser-playwright、apps/web/vitest.storybook.config.ts）として使う。ほかに chromium を直接使うのは optional の CSP 監査スクリプト2件と excluded のテスト・運用スクリプト",
+      "handling": "playwright は provider 用の core。CSP監査スクリプトは optional の分割抽出。ブラウザE2Eは新設扱い（E38-03）",
+      "videoq_fact": {
+        "key": "playwright_importers_extracted",
+        "value": [
+          "apps/web/scripts/csp-audit.mjs",
+          "apps/web/scripts/test-csp-audit.mjs"
+        ]
+      },
+      "packages": [
+        "playwright",
+        "@vitest/browser-playwright"
+      ]
+    },
+    {
+      "id": "D12",
+      "design": "§26.4 ルートoverridesも含め解決版を検証し、版の違いを勝手に解消しない",
+      "status": "differs",
+      "videoq": "vite と playwright は workspace の版（8.3.8／1.65.1）と、最上位の vitest・@vitest/browser-playwright 等が peer で解決する版（8.3.4／1.64.0）が異なる",
+      "handling": "starterは1版（8.3.8／1.65.1）にする。差は multiple_versions に記録し、E38-03 でこの版で動くことを確かめる",
+      "packages": [
+        "vite",
+        "playwright"
+      ]
+    },
+    {
+      "id": "D13",
+      "design": "§26.4/26.5 ルートoverrides と peer dependencies を lockfile で検証",
+      "status": "differs",
+      "videoq": "ルートoverrides 22 件のうち starter の依存閉包に対象があるものは 13 件",
+      "handling": "閉包に対象が無いもの・ADR-016 で対象が無くなるものは継承しない。@better-auth/core の固定を追加する（overrides）"
+    },
+    {
+      "id": "D14",
+      "design": "§26.2/26.4/26.5 に記載の無い依存",
+      "status": "differs",
+      "videoq": "設計書に無い直接依存がある",
+      "handling": "本許可リストで core／optional／excluded に分類した",
+      "packages": [
+        "@cloudflare/vitest-plugin",
+        "@cloudflare/workers-types",
+        "@esbuild/linux-arm64",
+        "@esbuild/linux-x64",
+        "@eslint/js",
+        "@hono/node-server",
+        "@rollup/rollup-linux-arm64-gnu",
+        "@rollup/rollup-linux-arm64-musl",
+        "@rollup/rollup-linux-x64-gnu",
+        "@rollup/rollup-linux-x64-musl",
+        "@swc/core-linux-arm64-gnu",
+        "@swc/core-linux-arm64-musl",
+        "@swc/core-linux-x64-gnu",
+        "@swc/core-linux-x64-musl",
+        "@tailwindcss/oxide-linux-arm64-gnu",
+        "@tailwindcss/oxide-linux-arm64-musl",
+        "@tailwindcss/oxide-linux-x64-gnu",
+        "@tailwindcss/oxide-linux-x64-musl",
+        "@tanstack/react-query-devtools",
+        "@types/node",
+        "@types/react",
+        "@types/react-dom",
+        "@vitest/ui",
+        "globals",
+        "jose",
+        "lightningcss-linux-arm64-gnu",
+        "lightningcss-linux-arm64-musl",
+        "lightningcss-linux-x64-gnu",
+        "lightningcss-linux-x64-musl",
+        "miniflare",
+        "parse5"
+      ]
+    },
+    {
+      "id": "D15",
+      "design": "§26.5 Better Auth ^1.7.25 と @better-auth/drizzle-adapter ^1.7.18",
+      "status": "differs",
+      "videoq": "better-auth・adapter・@better-auth/core はすべて 1.7.29。adapter の peer（@better-auth/core ^1.7.29）で新しい core が入ると型が2つに割れる（E09-03）",
+      "handling": "3つとも 1.7.29 に固定し、@better-auth/core を overrides で固定",
+      "packages": [
+        "better-auth",
+        "@better-auth/drizzle-adapter",
+        "@better-auth/core"
+      ]
+    },
+    {
+      "id": "D16",
+      "design": "§26.4 Native TypeScript と ESLint互換用 TypeScript の併用",
+      "status": "matches",
+      "videoq": "typescript = npm:@typescript/typescript6 6.0.2、@typescript/native = npm:typescript 7.0.2、overrides \"typescript\": \"$typescript\"。typescript-eslint 8.73.0 の peer は typescript >=4.8.4 <6.1.0",
+      "handling": "二本立てを継承する",
+      "packages": [
+        "typescript",
+        "@typescript/native",
+        "typescript-eslint"
+      ]
+    },
+    {
+      "id": "D17",
+      "design": "§26.2 @videoq/domain・@videoq/trpc は汎用契約のみ抽出し名前を変更",
+      "status": "matches",
+      "videoq": "workspace の link。lockfile に license 欄が無い（VideoQ は PolyForm Noncommercial）",
+      "handling": "workspace として名前を変えて抽出し、ADR-049 により MIT。npm からは取得しない",
+      "packages": [
+        "@videoq/domain",
+        "@videoq/trpc"
+      ]
+    }
+  ]
+}
