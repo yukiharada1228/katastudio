@@ -1424,7 +1424,7 @@
   },
   {
    "path": "test/e2e/fixture/vite.config.ts",
-   "local_sha256": "4b1ed1c5db5d93791091f1662b4cadad8a45d43d1f65f797e77e824a36a4129b",
+   "local_sha256": "ba3d836bc85aeb9cbaa5c0ec0c5a5e00d795ace0098cfd542411df19f83a08b2",
    "mode": "new",
    "lines_also_in_videoq": [
     {
