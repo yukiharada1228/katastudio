@@ -39,6 +39,7 @@ Pythonは、TypeScript側で独自に構文解析せず、**CPython 3.14 の `as
 | 標準ライブラリ（解釈系の `sys.stdlib_module_names`） | 辺にしない（schemaVersion 1に標準ライブラリのnodeが無い）。reportの `stdlibImports` に列挙 |
 | ローカルのパッケージに無いサブモジュール | `unresolved`（module-not-found） |
 | どこにも無いもの（uv.lockに無い） | `unresolved`（package-not-installed）。import名と配布物名が異なる配布物（例: `opentelemetry` 名前空間）もここに入る（残余リスク） |
+| 列挙で見えなかった部分（読めないディレクトリ、symlink、大小文字衝突・深さ上限、ファイル数上限）に在り得るもの | `unknown`（limit-exceeded）。「見つからない」とは推測しない |
 | 名前空間パッケージ自体（`__init__.py` の無いディレクトリ） | `unknown`（unsupported-syntax） |
 | `importlib.import_module`、`__import__`、`importlib.__import__`、`runpy.run_module`／`run_path`、`importlib.util.spec_from_file_location`（別名importを含む） | `unknown`（dynamic-expression）。引数が文字列リテラルでも解決しない（§10.3「動的importは未解決」）。リテラルはspecifierとして残す |
 | `if TYPE_CHECKING:` の中 | `typeOnly: true` |
@@ -61,9 +62,9 @@ Pythonは、TypeScript側で独自に構文解析せず、**CPython 3.14 の `as
 | `route`（routeKind: http） | openapi.jsonの操作ごとに1つ。IDは `route:<openapi.jsonのpath>#<METHOD> <path>`。sourcesは openapi.json の宣言と、一致したクライアントの宣言 |
 | `contains`（openapi.json → route） | 操作の宣言 |
 
-契約の不足（`contract.gap`、info）: schemaVersion 1には、TypeScriptのファイルからrouteへの辺の種類が無い（`calls-procedure` はtRPCのprocedureにしか向かず、種類の追加はschemaVersionの更新になる。graph-contractの互換規則）。そのため、生成クライアントと契約の対応は、routeのsourcesにクライアントの宣言を並べることと、reportの `correspondences` で表す。TRACE、route patternに使えない文字を含むpathの操作もreportだけに出し、`contract.gap` で報告する。
+契約の不足（`contract.gap`、info）: schemaVersion 1には、TypeScriptのファイルからrouteへの辺の種類が無い（`calls-procedure` はtRPCのprocedureにしか向かず、種類の追加はschemaVersionの更新になる。graph-contractの互換規則）。そのため、生成クライアントと契約の対応は、routeのsourcesにクライアントの宣言を並べることと、reportの `correspondences` で表す。issueのスコープ「openapi.jsonとTS生成クライアントの対応edge」は辺としては未達（部分達成）で、辺の種類を追加するか（graph-contract、ADR-014）はオーナー判断のフォローアップとする。TRACE、route patternに使えない文字を含むpathの操作もreportだけに出し、`contract.gap` で報告する。
 
-status: 解析できなかった入力（`failed`・`skipped` のファイル、解釈系なし、読めない契約・クライアント、`.python-version` が3.14以外）があれば `partial`。契約の不一致は解析の欠落ではないため、それだけでは `complete`（診断で示す）。Pythonファイルも契約も無い（Pythonモジュール未導入）場合は、空の `complete` に `python.no-target`（info、「対象なし」）。
+status: 解析できなかった入力（`failed`・`skipped` のファイル、列挙できなかった部分とgraphに出せない名前の対象ファイル（`enumeration-incomplete` 警告。名前は表示せず `\u003c` 等に置換）、解釈系なし、読めない契約・クライアント、`.python-version` が3.14以外）があれば `partial`。契約の不一致は解析の欠落ではないため、それだけでは `complete`（診断で示す）。Pythonファイルも契約も無い（Pythonモジュール未導入）場合は、空の `complete` に `python.no-target`（info、「対象なし」）。
 
 ## 試験
 

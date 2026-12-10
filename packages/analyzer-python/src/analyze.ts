@@ -15,10 +15,14 @@
 //   site-packages, the environment or the network.
 // - `importlib.import_module`, `__import__`, `runpy` and `spec_from_file_location` calls are unknown edges
 //   (dynamic-expression), even with a literal argument (design §10.3: "動的importは未解決").
+// - What the enumeration could not see is never "not found": an unreadable directory, a skipped entry (symlink,
+//   case collision, depth limit), a name that is not a valid path, the file limit, and a relevant file whose name
+//   cannot be shown in the graph (`<`/`>`, surrounding spaces) are `enumeration-incomplete` warnings (the envelope is
+//   partial), and an import that could lead there is an unknown edge (limit-exceeded) instead of an unresolved one.
 import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { arrange, countLines, DEFAULT_LIMITS, enumerateFiles, revisionOfFiles, type VisitOrder } from '@katastudio/analyzer-core';
-import { compareStrings, toContractPath } from '@katastudio/graph-contract';
+import { compareStrings, safeTextProblem, toContractPath } from '@katastudio/graph-contract';
 import { readClient, readOpenApi, type ContractProblem } from './contract.ts';
 import { findInterpreter, parsePythonFiles, PYTHON_PARSER_VERSION, type HelperResult } from './python.ts';
 import type {
@@ -53,6 +57,8 @@ export interface AnalyzeOptions {
   python?: string | null;
   /** files above this size are not parsed (`huge`); default analyzer-core DEFAULT_LIMITS.maxFileBytes */
   maxFileBytes?: number;
+  /** at most this many project files are enumerated (more: partial); default analyzer-core DEFAULT_LIMITS.maxFiles */
+  maxFiles?: number;
   /** visit order of the files (determinism tests); the output must not depend on it */
   order?: VisitOrder;
 }
@@ -68,6 +74,10 @@ const IDENT = /^[A-Za-z_][A-Za-z0-9_]*$/;
 const DOTTED = /^\.*[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*$/;
 const show = (s: string): string => (IDENT.test(s) ? s : '(non-identifier)');
 const showPath = (s: string): string => (/^\/[A-Za-z0-9_\-./{}]*$/.test(s) ? s : '(unprintable path)');
+/** A project path as diagnostic text: as is when the graph can show it, else JSON-quoted with `<`/`>` escaped. */
+export const showFile = (p: string): string => (safeTextProblem(p) === null ? p : JSON.stringify(p).replace(/</g, '\\u003c').replace(/>/g, '\\u003e'));
+/** Names of the files whose path the graph could not show and the analyzer would read. */
+const isRelevantName = (p: string): boolean => /\.py$/.test(p) || /(?:^|\/)(?:pyproject\.toml|uv\.lock|\.python-version|openapi\.json)$/.test(p);
 
 const compareRange = (a: SourceRange, b: SourceRange): number =>
   a.startLine - b.startLine || a.startColumn - b.startColumn || a.endLine - b.endLine || a.endColumn - b.endColumn;
@@ -102,14 +112,50 @@ export function analyzePython(root: string, options: AnalyzeOptions = {}): Pytho
 
   const contractPath = (raw: string, what: string): string => {
     const c = toContractPath(raw);
-    if (!c.ok) throw new PythonInputError(`invalid ${what} path ${JSON.stringify(raw)}: ${c.problem.message}`);
+    if (!c.ok) throw new PythonInputError(`invalid ${what} path ${showFile(raw)}: ${c.problem.message}`);
+    const unsafe = safeTextProblem(c.path);
+    if (unsafe) throw new PythonInputError(`invalid ${what} path ${showFile(c.path)}: ${unsafe.message}`);
     return c.path;
   };
   const configured = options.contracts?.map((c) => ({ openapi: contractPath(c.openapi, 'openapi'), clients: [...new Set((c.clients ?? []).map((x) => contractPath(x, 'client')))].sort(compareStrings) }));
 
   // the file set ---------------------------------------------------------------------------------------------------
-  const enumerated = enumerateFiles(realRoot);
-  const fsPathOf = new Map(enumerated.files.map((f) => [f.path, f.fsPath]));
+  const enumerated = enumerateFiles(realRoot, { maxFiles: options.maxFiles ?? DEFAULT_LIMITS.maxFiles });
+  // the parts of the project that were not seen: imports that could lead there are unknown, never "not found"
+  const blindPrefixes = new Set<string>();
+  let blindEverywhere = false;
+  const decode = (p: string): string => {
+    if (!p.startsWith('"')) return p;
+    try {
+      return String(JSON.parse(p)).normalize('NFC');
+    } catch {
+      return p;
+    }
+  };
+  for (const s of enumerated.skipped) {
+    blindPrefixes.add(s.path);
+    if (s.reason !== 'symlink' && s.reason !== 'special')
+      diag({ code: 'enumeration-incomplete', severity: 'warning', message: `${showFile(s.path)} was not enumerated (${s.reason}); imports that could lead there are unknown.`, source: null });
+  }
+  for (const pr of enumerated.problems) {
+    const p = decode(pr.path);
+    if (pr.code === 'file-limit' || p === '.') blindEverywhere = true;
+    else blindPrefixes.add(p);
+    diag({ code: 'enumeration-incomplete', severity: 'warning', message: `${showFile(p)}: ${pr.code} (${pr.message}); imports that could lead there are unknown.`, source: null });
+  }
+  const visible = enumerated.files.filter((f) => {
+    if (safeTextProblem(f.path) === null) return true;
+    if (isRelevantName(f.path)) {
+      blindPrefixes.add(f.path);
+      diag({ code: 'enumeration-incomplete', severity: 'warning', message: `${showFile(f.path)} was not analyzed: its name cannot be shown in the graph (markup or surrounding spaces); imports that could lead there are unknown.`, source: null });
+    }
+    return false;
+  });
+  const enumerationIncomplete = blindEverywhere || diagnostics.some((d) => d.code === 'enumeration-incomplete');
+  /** whether a module at `p` (`p.py`, `p/__init__.py`, anything below `p`) could be in a part that was not seen */
+  const blindAt = (p: string, everywhere = true): boolean =>
+    (everywhere && blindEverywhere) || [...blindPrefixes].some((b) => b === p || b === `${p}.py` || b.startsWith(`${p}/`) || p.startsWith(`${b}/`) || (p === '' && b !== ''));
+  const fsPathOf = new Map(visible.map((f) => [f.path, f.fsPath]));
   const all = [...fsPathOf.keys()];
   const exists = (p: string): boolean => fsPathOf.has(p);
   const dirs = new Set<string>();
@@ -129,7 +175,7 @@ export function analyzePython(root: string, options: AnalyzeOptions = {}): Pytho
   for (const c of contracts) {
     for (const [p, role] of [[c.openapi, 'openapi'], ...c.clients.map((x) => [x, 'client'])] as [string, FileRole][]) {
       if (exists(p)) roles.set(p, role);
-      else diag({ code: 'contract.file-missing', severity: 'error', message: `${p} (the ${role === 'openapi' ? 'OpenAPI document' : 'TypeScript client'} of a contract) does not exist, is ignored or is behind a symlink.`, source: null });
+      else diag({ code: 'contract.file-missing', severity: 'error', message: `${showFile(p)} (the ${role === 'openapi' ? 'OpenAPI document' : 'TypeScript client'} of a contract) does not exist, is ignored or is behind a symlink.`, source: null });
     }
   }
 
@@ -145,7 +191,7 @@ export function analyzePython(root: string, options: AnalyzeOptions = {}): Pytho
     const reason = skippedPaths.some((s) => p === s || p.startsWith(`${s}/`)) ? 'symlink' : unreadable.has(p) ? 'unreadable' : kinds.get(p) === 'huge' ? 'huge' : kinds.get(p) === 'binary' ? 'binary' : null;
     if (reason) {
       files.set(p, { path: p, role, status: 'skipped', reason, lineCount: null });
-      diag({ code: 'file-skipped', severity: 'warning', message: `${p} was not analyzed (${reason}).`, source: null });
+      diag({ code: 'file-skipped', severity: 'warning', message: `${showFile(p)} was not analyzed (${reason}).`, source: null });
       continue;
     }
     const data = readFileSync(fsPathOf.get(p) as string);
@@ -224,10 +270,14 @@ export function analyzePython(root: string, options: AnalyzeOptions = {}): Pytho
     if (hits.length === 1) return { status: 'resolved', kind: 'file', path: hits[0] as string };
     if (hits.length > 1) return { status: 'ambiguous', candidates: hits.sort(compareStrings) };
     if (namespace) return { status: 'unknown', reason: 'unsupported-syntax' };
-    if (localTop) return { status: 'unresolved', reason: 'module-not-found' };
+    const bases = [r, join(r, 'src')];
+    if (localTop) return bases.some((b) => blindAt(join(b, ...parts))) ? { status: 'unknown', reason: 'limit-exceeded' } : { status: 'unresolved', reason: 'module-not-found' };
+    // a hidden local directory or file of that name (an unreadable `svc/`) would shadow the standard library
+    if (bases.some((b) => blindAt(join(b, top), false))) return { status: 'unknown', reason: 'limit-exceeded' };
     if (parsed?.stdlib.has(top)) return { status: 'stdlib' };
     const dist = locks.get(r)?.get(normalizeDist(top));
     if (dist) return { status: 'resolved', kind: 'external', packageName: dist };
+    if (blindEverywhere) return { status: 'unknown', reason: 'limit-exceeded' };
     return { status: 'unresolved', reason: 'package-not-installed' };
   };
 
@@ -237,7 +287,7 @@ export function analyzePython(root: string, options: AnalyzeOptions = {}): Pytho
     if (!result.ok) {
       fail(p, 'parse-error');
       const range = lineRange(p, result.error.line);
-      diag({ code: 'parse-error', severity: 'error', message: `${p}: ${show(result.error.kind)} at line ${String(range?.startLine ?? 1)} (CPython ${parsed?.version ?? PYTHON_PARSER_VERSION} ast)`, source: range ? { path: p, range } : null });
+      diag({ code: 'parse-error', severity: 'error', message: `${showFile(p)}: ${show(result.error.kind)} at line ${String(range?.startLine ?? 1)} (CPython ${parsed?.version ?? PYTHON_PARSER_VERSION} ast)`, source: range ? { path: p, range } : null });
       continue;
     }
     const r = rootOf(p);
@@ -252,6 +302,7 @@ export function analyzePython(root: string, options: AnalyzeOptions = {}): Pytho
         const sub = /\.$/.test(spec) ? `${spec}${n}` : `${spec}.${n}`;
         const l = lookup(dir, [n]);
         if (l && 'file' in l) add({ specifier: sub, form: 'submodule', typeOnly, callee: null, target: { status: 'resolved', kind: 'file', path: l.file }, source });
+        else if (!l && blindAt(join(dir, n))) add({ specifier: sub, form: 'submodule', typeOnly, callee: null, target: { status: 'unknown', reason: 'limit-exceeded' }, source });
         else if (namespace) add({ specifier: sub, form: 'submodule', typeOnly, callee: null, target: l ? { status: 'unknown', reason: 'unsupported-syntax' } : { status: 'unresolved', reason: 'module-not-found' }, source });
       }
     };
@@ -290,7 +341,8 @@ export function analyzePython(root: string, options: AnalyzeOptions = {}): Pytho
       } else if (l) {
         if (parts.length > 0) add({ specifier: spec, form: 'from', typeOnly: im.typeOnly, callee: null, target: { status: 'unknown', reason: 'unsupported-syntax' }, source });
         submodules(join(base, ...parts), spec, im.names, im.typeOnly, source, true);
-      } else add({ specifier: spec, form: 'from', typeOnly: im.typeOnly, callee: null, target: { status: 'unresolved', reason: 'module-not-found' }, source });
+      } else
+        add({ specifier: spec, form: 'from', typeOnly: im.typeOnly, callee: null, target: blindAt(join(base, ...parts)) ? { status: 'unknown', reason: 'limit-exceeded' } : { status: 'unresolved', reason: 'module-not-found' }, source });
     }
     for (const d of result.dynamic) {
       const literal = d.literal !== null && DOTTED.test(d.literal) && d.literal.length <= 256 ? d.literal : null;
@@ -347,7 +399,7 @@ export function analyzePython(root: string, options: AnalyzeOptions = {}): Pytho
   if (pyFiles.length === 0 && contracts.length === 0)
     diag({ code: 'python.no-target', severity: 'info', message: 'no Python file and no OpenAPI contract: the optional Python service is not part of this project (nothing to analyze).', source: null });
 
-  const revisionPartial = rev.partial || !rev.stable;
+  const revisionPartial = rev.partial || !rev.stable || enumerationIncomplete;
   if (revisionPartial)
     diag({ code: 'revision-partial', severity: 'warning', message: 'the revision hash does not cover the whole input (limits, unreadable files or a change while hashing).', source: null });
 

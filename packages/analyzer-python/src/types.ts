@@ -36,8 +36,10 @@ export type ImportTarget =
   /** module-not-found: a local package / relative import that has no such module; package-not-installed: not local,
    *  not standard library and no distribution of that name in the project's uv.lock */
   | { status: 'unresolved'; reason: 'module-not-found' | 'package-not-installed' }
-  /** dynamic-expression: importlib.import_module / __import__ / runpy; unsupported-syntax: a namespace package */
-  | { status: 'unknown'; reason: 'dynamic-expression' | 'unsupported-syntax' };
+  /** dynamic-expression: importlib.import_module / __import__ / runpy; unsupported-syntax: a namespace package;
+   *  limit-exceeded: the module could be in a part of the project that was not enumerated (an unreadable directory,
+   *  a symlink, the file limit, a name that cannot be shown), so "not found" would be a guess */
+  | { status: 'unknown'; reason: 'dynamic-expression' | 'unsupported-syntax' | 'limit-exceeded' };
 
 export interface PythonImport {
   /** the importing file */
@@ -105,6 +107,7 @@ export interface ContractReport {
 export type DiagnosticCode =
   | 'parse-error'
   | 'file-skipped'
+  | 'enumeration-incomplete'
   | 'revision-partial'
   | 'python.no-target'
   | 'python.interpreter-unavailable'

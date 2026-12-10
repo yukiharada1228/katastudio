@@ -1,10 +1,10 @@
 // Acceptance tests of E16-02 and the Test Plan items (normal / edge / failure / security), stated on the report and on
 // the graph envelope. The goldens (golden.test.ts) pin the full output; these tests name the facts.
-import { chmodSync, existsSync, symlinkSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { GraphEdge, GraphEnvelope } from '@katastudio/graph-contract';
 import { describe, expect, it } from 'vitest';
-import { analyzePython, PythonInputError, type PythonReport } from '../src/index.ts';
+import { analyzePython, PythonInputError, toPythonGraph, type PythonReport } from '../src/index.ts';
 import { analyzeCase, CANARY, caseDir, caseOptions, graphText, interpreter, reportText, tmpProject, validGraph } from './helpers.ts';
 
 const edgesOf = (g: GraphEnvelope, kind?: string): GraphEdge[] => g.edges.filter((e) => kind === undefined || e.kind === kind);
@@ -320,5 +320,88 @@ describe('Test Plan: security', () => {
     expect(codes(r)).toEqual(['contract.file-missing', 'contract.no-client']);
     const text = reportText(r) + graphText(r);
     for (const leaked of ['leaked_module', 'venv_leak', 'cache_leak', CANARY]) expect(text).not.toContain(leaked);
+  });
+
+  it('shows a file whose name holds markup nowhere in the graph: the analysis leaves it out as incomplete (partial)', () => {
+    const root = tmpProject({ ...PY_PROJECT, 'svc/__init__.py': '', 'svc/main.py': 'import svc.x\n', 'svc/<img src=x onerror=alert(1)>.py': 'import svc\n', ' padded.py': '' });
+    const r = analyzePython(root, { python: interpreter() });
+    expect(r.files.map((f) => f.path)).toEqual(['pyproject.toml', 'svc/__init__.py', 'svc/main.py']);
+    expect(r.diagnostics.filter((d) => d.code === 'enumeration-incomplete')).toHaveLength(2);
+    expect(r.revisionPartial).toBe(true);
+    // such a name is not a Python identifier, so it cannot be the module svc.x
+    expect(r.imports.find((i) => i.specifier === 'svc.x')?.target).toEqual({ status: 'unresolved', reason: 'module-not-found' });
+    const g = validGraph(r);
+    expect(g.status).toBe('partial');
+    expect(JSON.stringify(g)).not.toMatch(/<img|>\.py/);
+    expect(reportText(r)).not.toMatch(/<img/);
+  });
+
+  it('keeps an envelope valid when a report holds a file name with markup (graph guard)', () => {
+    const r = analyzePython(tmpProject({ ...PY_PROJECT, 'svc/__init__.py': '', 'svc/a.py': 'import svc\n' }), { python: interpreter() });
+    const bad = 'svc/<img src=x onerror=alert(1)>.py';
+    const src = { path: bad, range: { startLine: 1, startColumn: 1, endLine: 1, endColumn: 1 } };
+    const forged: PythonReport = {
+      ...r,
+      files: [...r.files, { path: bad, role: 'python', status: 'analyzed', reason: null, lineCount: 1 }],
+      imports: [...r.imports, { path: bad, specifier: 'svc', form: 'import', typeOnly: false, callee: null, target: { status: 'resolved', kind: 'file', path: 'svc/__init__.py' }, source: src }],
+      diagnostics: [...r.diagnostics, { code: 'parse-error', severity: 'error', message: 'x', source: src, operation: null }],
+    };
+    const g = validGraph(forged);
+    expect(g.status).toBe('partial');
+    expect(JSON.stringify(g)).not.toMatch(/<img/);
+    expect(g.diagnostics.map((d) => d.code)).toContain('enumeration-incomplete');
+    expect(toPythonGraph(forged).files.map((f) => f.path)).toEqual(['pyproject.toml', 'svc/__init__.py', 'svc/a.py']);
+  });
+});
+
+describe('Test Plan: failure (enumeration)', () => {
+  it('an unreadable directory is reported, the envelope is partial, and an import into it is unknown (not unresolved)', () => {
+    const root = tmpProject({ ...PY_PROJECT, 'svc/__init__.py': '', 'svc/main.py': 'import svc.hidden.m\nimport svc.gone\n', 'svc/hidden/m.py': '' });
+    chmodSync(join(root, 'svc', 'hidden'), 0o000);
+    try {
+      const r = analyzePython(root, { python: interpreter() });
+      expect(r.diagnostics.filter((d) => d.code === 'enumeration-incomplete').map((d) => d.message)).toEqual([
+        'svc/hidden: unreadable (cannot read directory: EACCES); imports that could lead there are unknown.',
+      ]);
+      expect(r.revisionPartial).toBe(true);
+      expect(r.imports.map((i) => [i.specifier, i.target])).toEqual([
+        ['svc.hidden.m', { status: 'unknown', reason: 'limit-exceeded' }],
+        ['svc.gone', { status: 'unresolved', reason: 'module-not-found' }],
+      ]);
+      const g = validGraph(r);
+      expect(g.status).toBe('partial');
+      expect(g.edges.find((e) => e.resolutionStatus === 'unknown')).toMatchObject({ reason: 'limit-exceeded', target: { specifier: 'svc.hidden.m', symbol: 'module not enumerated' } });
+    } finally {
+      chmodSync(join(root, 'svc', 'hidden'), 0o755);
+    }
+  });
+
+  it('more files than the limit: partial, and a module that is not found may be among the files not enumerated (unknown)', () => {
+    const root = tmpProject({ ...PY_PROJECT, 'svc/__init__.py': '', 'svc/a.py': 'import svc.zz\nimport json\nimport not_declared\n', 'svc/zz.py': '' });
+    const r = analyzePython(root, { python: interpreter(), maxFiles: 3 });
+    expect(r.diagnostics.filter((d) => d.code === 'enumeration-incomplete').map((d) => d.message)).toEqual([
+      'svc/zz.py: file-limit (more than 3 files; the rest is not analysed); imports that could lead there are unknown.',
+    ]);
+    expect(r.revisionPartial).toBe(true);
+    expect(r.imports.map((i) => [i.specifier, i.target])).toEqual([
+      ['svc.zz', { status: 'unknown', reason: 'limit-exceeded' }],
+      ['not_declared', { status: 'unknown', reason: 'limit-exceeded' }],
+    ]);
+    expect(r.stdlibImports.map((s) => s.module)).toEqual(['json']);
+    expect(validGraph(r).status).toBe('partial');
+  });
+
+  it('an import of a symlinked package is unknown, not "not found" (symlinks are not followed)', () => {
+    const outside = tmpProject({ 'linked/__init__.py': '', 'linked/m.py': '' });
+    const root = tmpProject({ ...PY_PROJECT, 'svc/__init__.py': '', 'svc/a.py': 'import svc.linked.m\nfrom svc import linked\n' });
+    mkdirSync(join(root, 'svc'), { recursive: true });
+    symlinkSync(join(outside, 'linked'), join(root, 'svc', 'linked'));
+    const r = analyzePython(root, { python: interpreter() });
+    expect(r.imports.map((i) => [i.specifier, i.target])).toEqual([
+      ['svc.linked.m', { status: 'unknown', reason: 'limit-exceeded' }],
+      ['svc', { status: 'resolved', kind: 'file', path: 'svc/__init__.py' }],
+      ['svc.linked', { status: 'unknown', reason: 'limit-exceeded' }],
+    ]);
+    validGraph(r);
   });
 });

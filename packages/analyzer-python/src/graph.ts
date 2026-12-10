@@ -15,11 +15,16 @@
 // report's `correspondences` list every operation (matched, only in openapi.json, only in the client). Operations
 // whose method or path the route node cannot hold (TRACE, characters outside a route pattern) are reported the same
 // way.
+//
+// File paths are graph text: a report file whose path the graph cannot show (`<`/`>`, surrounding spaces; analyzePython
+// never reports one) is left out of the envelope with an `enumeration-incomplete` warning (partial), together with
+// every edge, evidence and diagnostic source in it, so that the envelope stays valid and carries no markup.
 import {
   canonicalizeEnvelope,
   HTTP_METHODS,
   makeEdgeId,
   makeNodeId,
+  safeTextProblem,
   SCHEMA_VERSION,
   type Diagnostic,
   type Evidence,
@@ -40,6 +45,7 @@ const SPECIFIER = /^[^\t\n\v\f\r<>"'`\\\s]+$/;
 const INCOMPLETE: ReadonlySet<DiagnosticCode> = new Set<DiagnosticCode>([
   'parse-error',
   'file-skipped',
+  'enumeration-incomplete',
   'revision-partial',
   'python.interpreter-unavailable',
   'python.version-differs',
@@ -62,12 +68,18 @@ function languageOf(f: AnalyzedFile): 'python' | 'json' | 'typescript' | 'tsx' {
   return f.path.endsWith('.tsx') ? 'tsx' : 'typescript';
 }
 
-export function toPythonGraph(report: PythonReport): GraphEnvelope {
+export function toPythonGraph(input: PythonReport): GraphEnvelope {
   const nodes = new Map<string, GraphNode>();
   const edges = new Map<string, GraphEdge>();
   const diagnostics: Diagnostic[] = [];
   const gaps: { message: string; source: SourceRef | null; relatedIds: string[] }[] = [];
+  const shown = (p: string): boolean => safeTextProblem(p) === null;
+  const hidden = input.files.filter((f) => !shown(f.path));
+  const report: PythonReport = { ...input, files: input.files.filter((f) => shown(f.path)) };
+  if (hidden.length > 0)
+    diagnostics.push({ code: 'enumeration-incomplete', severity: 'warning', message: `${String(hidden.length)} file(s) whose name cannot be shown in the graph (markup or surrounding spaces) were left out.`, evidence: [], relatedIds: [] });
   const status = new Map(report.files.map((f) => [f.path, f.status]));
+  const safeSource = (s: SourceRef | null): SourceRef | null => (s && shown(s.path) ? s : null);
 
   for (const f of report.files) {
     if (f.role === 'python-project') continue;
@@ -90,6 +102,7 @@ export function toPythonGraph(report: PythonReport): GraphEnvelope {
     const attributes = { specifier, typeOnly: i.typeOnly, dynamic: i.form === 'dynamic' };
     const ev = [evidence(i.source, i.form === 'dynamic' ? 'dynamic-import' : 'import-declaration')];
     const t = i.target;
+    if (t.status === 'resolved' && t.kind === 'file' && !shown(t.path)) continue;
     if (t.status === 'resolved' && t.kind === 'file' && status.get(t.path) !== 'analyzed') {
       // the imported file was not analyzed: the edge is not guessed (as analyzer-ts does for a file with syntax errors)
       const target = { specifier: specifier ?? '(module)' };
@@ -113,7 +126,7 @@ export function toPythonGraph(report: PythonReport): GraphEnvelope {
       const target = { specifier: specifier ?? '(module)' };
       addEdge({ id: makeEdgeId({ kind: 'imports', from, resolutionStatus: 'unresolved', to: null, target }), kind: 'imports', from, resolutionStatus: 'unresolved', to: null, target, reason: t.reason, evidence: ev, attributes }, i.typeOnly);
     } else {
-      const symbol = i.form === 'dynamic' ? (i.callee ?? 'dynamic import') : 'namespace package';
+      const symbol = i.form === 'dynamic' ? (i.callee ?? 'dynamic import') : t.reason === 'limit-exceeded' ? 'module not enumerated' : 'namespace package';
       const target = specifier !== null ? { specifier, symbol } : { symbol };
       addEdge({ id: makeEdgeId({ kind: 'imports', from, resolutionStatus: 'unknown', to: null, target }), kind: 'imports', from, resolutionStatus: 'unknown', to: null, target, reason: t.reason, evidence: ev, attributes }, i.typeOnly);
     }
@@ -168,11 +181,12 @@ export function toPythonGraph(report: PythonReport): GraphEnvelope {
       const id = routeNodeId(d.operation.openapi, d.operation.method, d.operation.pattern);
       if (nodes.has(id)) related.push(id);
     }
-    diagnostics.push({ code: d.code, severity: d.severity, message: d.message, evidence: d.source ? [evidence(d.source, 'declaration')] : [], relatedIds: related });
+    const source = safeSource(d.source);
+    diagnostics.push({ code: d.code, severity: d.severity, message: d.message, evidence: source ? [evidence(source, 'declaration')] : [], relatedIds: related });
   }
 
   const count = (s: string) => report.files.filter((f) => f.status === s).length;
-  const incomplete = report.files.some((f) => f.status !== 'analyzed') || report.diagnostics.some((d) => d.severity !== 'info' && INCOMPLETE.has(d.code));
+  const incomplete = hidden.length > 0 || report.files.some((f) => f.status !== 'analyzed') || report.diagnostics.some((d) => d.severity !== 'info' && INCOMPLETE.has(d.code));
   return canonicalizeEnvelope({
     schemaVersion: SCHEMA_VERSION,
     analyzerVersion: ANALYZER_VERSION,
