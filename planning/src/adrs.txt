@@ -18,12 +18,15 @@ HUM 承認者: 所有者（2026-12-09）。発言の記録: 「ブラウザ上�
 FIND 18歳以上が条件。認証方式を remove／disable／restrict しないことが条件に含まれる
 
 # ADR-002 | Sandbox SDK現行版・実行基盤の構成
+STATUS accepted
+DEC 2026-12-10、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではDを採用する。A・B・C（Sandbox SDK・Cloudflare Containers・別の実行基盤）はホスト提供専用のため、ホスト提供とともに対象外（deferred）とする。利用者のPC上でStudioのローカルサーバが生成アプリの開発プロセス（devサーバ等）を子プロセスとして管理し（E06-02）、そのライフサイクルは実行基盤に依存しない純粋なドメイン（packages/control-domain）とPort（packages/control-application の SandboxRuntime・Clock・WorkspaceRepository）で表す。設計書§7の状態機械（new→provisioning→running→stopping→stopped→provisioning、error、deleting→deleted）をそのまま使い、次の規則をドメインに持たせる。(1) 世代はライフサイクルを変える操作（start・stop・delete・再試行の起動）ごとに1つ進み、effectと完了通知は発行時の世代を持つ。現在と異なる世代の通知は拒否して状態を変えず、古い起動完了には当該世代だけを止めるreapを補償として返す。(2) 停止・削除は起動に優先する（stopping・deleting中のstartは拒否し、待たせない。provisioning中のstop・deleteは起動を上書きする）。backoff中のstopもterminateを出す。(3) 起動失敗は指数バックオフ（初期値1秒・上限30秒・5回）で再試行し、上限でerrorにする。(4) idempotencyは(owner, operation, key)を範囲とし、同じrequest hashは保存済みの応答を返し、異なるhashは409相当とする（期限の初期値24時間、成功した応答だけを記録）。(5) 状態と冪等性レコードは1回のcommitで楽観的排他により保存し、その後にeffectを実行する（分散トランザクションは置かない）。leaseとfencing token（設計書§29.14、E04-02のDO）は、利用者1人・Studioのプロセス1つのローカル版では置かず、世代照合とcommitの楽観的排他で代える。Issueのlocal_adaptationの「世代管理は不要」は、ホスト版のDOによる世代・leaseの管理を指すと解し、遅れた完了通知の拒否には世代を使う（devサーバの再起動で旧プロセスの終了・起動完了通知が遅れて届くため）。理由: E04-01の実装とプロパティテスト（2つのworkspace、各40操作の1,000系列。完了順の入替え、失敗、重複・偽の通知、クラッシュ、投入の拒否、タイマー）で、世代が減らない・存在しない世代のプロセスが生きない・deletedが最終・収束後に生存プロセスが高々1つで状態と一致する、が成立した。テスト用runtimeは独自のfencingを持たず、ドメインの拒否と補償だけで成立することを示した。補償を外すと同じテストが失敗した（生存プロセス2つ等）。また、backoff中のstopで外部操作を出さない当初の設計は、停止失敗で残ったプロセスを止めないことをプロパティテストが見つけたため改めた。A（Sandbox SDK 1.x）・B・CはADR-001を改めて決定してホスト提供を再開する場合に再検討する（その場合も本ドメインとPortは流用でき、SandboxRuntimeの実装を差し替える）
 CTX Sandbox SDKは1.0で全面書換えされ、preview URL発行・session・sleepAfter等が無い。自前DO＋ctx.containerで、中継・プロセス管理・idle判定・停止時保存を自作する必要がある。
 OPT A: Sandbox SDK 1.x（自作コンポーネントを追加）
 OPT B: Cloudflare Containersを直接利用
 OPT C: 別の実行基盤
+OPT D: ローカル: 実行基盤を置かず、Studioのローカルサーバが利用者のPC上で開発プロセスを子プロセスとして管理する。ライフサイクルは実行基盤に依存しない純粋なドメインとPort（SandboxRuntime）で表す
 CRIT PTY・IDE・Previewの成立、隔離単位、egress制御、費用、beta依存の度合い
-REC Spike（E02-01〜04）の実測後に決定。現時点の候補はA。
+REC D（ローカル実行版）。ホスト提供を再開する場合はSpike（E02-01〜04）の実測後に決定し、その時点の候補はA。
 RISK public beta機能への依存、非rootが隔離境界にならない、ディスク揮発
 VER E02-01〜04のSpike報告
 OWN E02-05
@@ -31,6 +34,7 @@ REQ SB-01, SB-02
 REL ADR-010, ADR-033
 HUM beta依存の受容
 FIND npm @cloudflare/sandbox 1.0.3。境界はコンテナ（microVM）単位のみ
+FIND E04-01（2026-12-10）: packages/control-domain（依存なし、src/はI/O・時刻・乱数を使わないことを静的検査）と packages/control-application（zod 4.6.7）。プロパティテストはfast-checkを追加せず、既存の慣行（packages/graph-contract）どおり固定seedの擬似乱数（mulberry32）で1,000系列を実行（ドメイン単体60入力×1,000系列、use-case 40操作×1,000系列）。stale通知の補償（reap）を外すと、use-caseのプロパティテストがseed 1で生存プロセス2つを検出して失敗した
 
 # ADR-003 | PTY・IDE・Previewの中継と認証方式
 STATUS accepted
