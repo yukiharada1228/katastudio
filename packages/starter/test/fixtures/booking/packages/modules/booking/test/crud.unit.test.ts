@@ -6,8 +6,11 @@ import { createBooking } from "../application/create-booking";
 import { deleteBooking } from "../application/delete-booking";
 import { listBookings, MAX_LIST_LIMIT } from "../application/list-bookings";
 import type { BookingDeps, BookingRepository } from "../application/ports";
+import { getBookingHistory } from "../application/get-booking-history";
+import { summarizeBookings } from "../application/summarize-bookings";
 import { updateBooking } from "../application/update-booking";
 import { placeBooking, rescheduleActiveBooking } from "../domain/booking";
+import { PersistenceError } from "../../../shared/persistence-error";
 
 function deps(bookings: BookingRepository = createInMemoryBookingRepository()): BookingDeps {
   let n = 0;
@@ -65,5 +68,27 @@ describe("list / update / delete use-cases", () => {
     ];
     expect(results.filter((r) => !r.ok)).toEqual([{ ok: false, error: { kind: "storage-unavailable" } }]);
     expect(JSON.stringify(results)).not.toContain("canary-91c2");
+  });
+});
+
+describe("history / summary use-cases (E29-01)", () => {
+  it("returns the history of a booking, not-found for a missing one, and the totals", async () => {
+    const d = deps();
+    await createBooking(d, { slot: "2026-12-24T19:00", partySize: 2 });
+    await updateBooking(d, "id-1", { slot: "2026-12-25T19:00", partySize: 3 });
+    expect(await getBookingHistory(d, "id-1")).toEqual({
+      ok: true,
+      value: { booking: { id: "id-1", slot: "2026-12-25T19:00", partySize: 3, status: "active" }, changes: [{ id: "id-2", slot: "2026-12-25T19:00", partySize: 3 }] },
+    });
+    expect(await getBookingHistory(d, "missing")).toEqual({ ok: false, error: { kind: "not-found" } });
+    expect(await summarizeBookings(d)).toEqual({ ok: true, value: { activeBookings: 1, cancelledBookings: 0, activeGuests: 3, changes: 1, changedBookings: 1 } });
+  });
+
+  it.each(["findHistory", "summarize"] as const)("%s rejecting with a PersistenceError becomes storage-unavailable", async (method) => {
+    const inner = createInMemoryBookingRepository();
+    const d = deps({ ...inner, [method]: () => Promise.reject(new PersistenceError("unavailable")) });
+    await createBooking(d, { slot: "2026-12-24T19:00", partySize: 2 });
+    const results = [await getBookingHistory(d, "id-1"), await summarizeBookings(d)];
+    expect(results.filter((r) => !r.ok)).toEqual([{ ok: false, error: { kind: "storage-unavailable" } }]);
   });
 });

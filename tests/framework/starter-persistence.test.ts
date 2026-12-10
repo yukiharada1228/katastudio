@@ -111,7 +111,8 @@ describe('AT02: persistence sources use the ADR-019 forms only', () => {
 
   it('uses db.batch for the multi-statement writes of the fixture adapter', () => {
     const adapter = tree['test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts'] ?? '';
-    expect(adapter.match(/\bdb\.batch\(/g)?.length).toBe(2);
+    // reschedule and remove (writes), summarize (the aggregations read in one round trip, E29-01).
+    expect(adapter.match(/\bdb\.batch\(/g)?.length).toBe(3);
   });
 
   it.each([

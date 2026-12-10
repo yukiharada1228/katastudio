@@ -7,8 +7,9 @@ persistence base with a full CRUD on the local D1 (E09-05: create, get, list, up
 |---|---|---|
 | `packages/modules/booking/domain/booking.ts` | domain | States, values, errors and operations, declared with `packages/shared/domain-kit.ts` (ADR-007). Pure: no package, no I/O, no clock |
 | `packages/modules/booking/application/ports.ts` | application | `BookingRepository` and the deps of the use-cases, in domain types only |
-| `packages/modules/booking/application/*-booking(s).ts` | application | Use-cases (create, get, list, update, cancel, delete). They return `Result` values; a port that throws becomes `storage-unavailable` |
-| `packages/modules/booking/adapters/drizzle-booking-repository.ts` | adapter | The port on Drizzle (D1). `reschedule` is a receipt-gated `db.batch` (booking update + change record + guard), `remove` a two-statement `db.batch` |
+| `packages/modules/booking/application/*-booking(s).ts` | application | Use-cases (create, get, list, update, cancel, delete, history, summary). They return `Result` values; a port that throws becomes `storage-unavailable` |
+| `packages/modules/booking/adapters/drizzle-booking-repository.ts` | adapter | The port on Drizzle (D1). `reschedule` is a receipt-gated `db.batch` (booking update + change record + guard), `remove` a two-statement `db.batch`, `findHistory` a LEFT JOIN, `summarize` COUNT / SUM / COUNT DISTINCT read in one `db.batch` (E29-01). Wrapped with `withPersistenceErrors` |
+| `packages/modules/booking/adapters/booking-mapper.ts` | adapter | Rows → domain values and read models (history, summary). The row types stay in the adapters |
 | `packages/modules/booking/adapters/in-memory-booking-repository.ts` | adapter | The port in memory, for tests |
 | `packages/modules/booking/adapters/schema.ts` | adapter | The tables: `bookings`, `booking_changes` (one row per update, FK to `bookings`) and the guard table `booking_mutation_receipts` |
 | `packages/modules/booking/adapters/router.ts` | http-adapter | tRPC procedures calling the use-cases; failures become application errors |
@@ -16,7 +17,7 @@ persistence base with a full CRUD on the local D1 (E09-05: create, get, list, up
 | `packages/modules/booking/index.ts` | module-public | The public entry (see "Public entry") |
 | `apps/api/src/composition.ts` | composition | D1 binding → Drizzle → adapter → port. Runs no query |
 | `apps/api/src/router.ts`, `apps/api/src/db-schema.ts` | api-router, db-schema | Aggregation of the routers and the tables |
-| `packages/modules/booking/test/` | (tests) | Domain and use-case tests (Node, `*.unit.test.ts`), the adapter contract with the E10-02 scenario and the E09-05 CRUD scenario, the batch tests and the DDL check (workerd, local D1) |
+| `packages/modules/booking/test/` | (tests) | Domain and use-case tests (Node, `*.unit.test.ts`), the adapter contract with the E10-02 scenario and the E09-05 CRUD scenario, the E29-01 JOIN / aggregation scenario (`query-scenario.ts`), the PersistenceError contract, the batch tests and the DDL check (workerd, local D1) |
 | `apps/web/src/routes.tsx`, `app.tsx` | web | Screens of the module (E38-02): route table and the app below the router |
 | `apps/web/src/pages/` | web | List with create form and cancel, booking detail, sign-in placeholder (the 401 target) |
 | `apps/web/src/lib/trpc.ts` | web | tRPC client and options proxy bound to this app's `AppRouter` (type import only) |
