@@ -187,5 +187,30 @@
  "E09-05": {
   "status": "done",
   "pr": "#329"
+ },
+ "E38-02": {
+  "status": "done",
+  "pr": "#330"
+ },
+ "E32-05": {
+  "status": "done",
+  "pr": "#336"
+ },
+ "E15-01": {
+  "status": "done",
+  "pr": "#334"
+ },
+ "E35-01": {
+  "status": "done",
+  "outcome": "go",
+  "pr": "#335"
+ },
+ "E14-01": {
+  "status": "done",
+  "pr": "#339"
+ },
+ "E11-01": {
+  "status": "done",
+  "pr": "#333"
  }
 }
