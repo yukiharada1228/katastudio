@@ -2,9 +2,12 @@
 
 Looks at three places:
   1. uv.lock and pyproject.toml: no locked or declared package is a database driver, ORM or LLM SDK;
-  2. the Python sources: no `import`/`from ... import` of such a module, and no `importlib.import_module("...")`
-     or `__import__("...")` with a literal name (other dynamic imports are not resolved: this is a static check,
-     not run-time isolation; the full import checker is E29-03);
+  2. every `*.py` under the project root except `.venv`: no `import`/`from ... import` of such a module, and no
+     call of `importlib.import_module`, `importlib.__import__` or `__import__` (also through an alias such as
+     `from importlib import import_module as im`, `import importlib as il` or `f = importlib.import_module`) whose
+     module name, positional or `name=`, is a constant string (string literals joined with `+` or an f-string
+     without placeholders count as constants). Names computed at run time are not resolved: this is a static
+     check, not run-time isolation; the full import checker is E29-03;
   3. the settings: no environment variable name that looks like a database URL, DSN or credential.
 
     uv run python scripts/check_no_db.py   # exit 1 and list the findings if any
@@ -45,7 +48,7 @@ FORBIDDEN_LLM_PACKAGES = frozenset(
 # Top-level module names. sqlite3, dbm and shelve are in the standard library, so only the import check sees them.
 FORBIDDEN_MODULES = frozenset(
     {
-        "sqlite3", "_sqlite3", "dbm", "shelve", "sqlalchemy", "alembic", "sqlmodel", "flask_sqlalchemy",
+        "sqlite3", "_sqlite3", "dbm", "_dbm", "_gdbm", "shelve", "sqlalchemy", "alembic", "sqlmodel", "flask_sqlalchemy",
         "databases", "peewee", "pony", "tortoise", "ormar", "piccolo", "django", "psycopg", "psycopg_pool",
         "psycopg2", "asyncpg", "pg8000", "aiopg", "aiosqlite", "apsw", "sqlite_utils", "pysqlite3", "libsql",
         "libsql_client", "libsql_experimental", "pymysql", "MySQLdb", "mysql", "aiomysql", "asyncmy", "pymongo",
@@ -64,9 +67,6 @@ DB_SETTING_NAME = re.compile(
     r"CONNECTION_STRING|CONN_STR|HYPERDRIVE|SUPABASE|TURSO|LIBSQL)",
     re.IGNORECASE,
 )
-
-SOURCE_DIRS = ("app", "scripts", "tests")
-
 
 def normalize(name: str) -> str:
     return re.sub(r"[-_.]+", "-", name).lower()
@@ -95,20 +95,74 @@ def _forbidden_module(name: str) -> bool:
     return name.split(".")[0] in FORBIDDEN_MODULES or any(name == d or name.startswith(d + ".") for d in FORBIDDEN_DOTTED)
 
 
+_IMPORT_FUNCTIONS = frozenset({"import_module", "__import__"})
+
+
+def _constant_string(node: ast.expr | None) -> str | None:
+    """The value of a string literal, of literals joined with `+`, or of an f-string without placeholders."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return node.value
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+        left, right = _constant_string(node.left), _constant_string(node.right)
+        return None if left is None or right is None else left + right
+    if isinstance(node, ast.JoinedStr):
+        parts = [_constant_string(v) for v in node.values]
+        return None if any(p is None for p in parts) else "".join(p for p in parts if p is not None)
+    return None
+
+
+def _import_function_names(tree: ast.AST) -> set[str]:
+    """Bare names bound to an import function: `__import__`, `from importlib import import_module [as x]`,
+    `from builtins import __import__ [as x]`, and plain assignments such as `f = importlib.import_module`."""
+    names = {"__import__"}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module in ("importlib", "builtins"):
+            names |= {a.asname or a.name for a in node.names if a.name in _IMPORT_FUNCTIONS}
+    changed = True
+    while changed:
+        changed = False
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Assign):
+                targets, value = node.targets, node.value
+            elif isinstance(node, (ast.AnnAssign, ast.NamedExpr)) and node.value is not None:
+                targets, value = [node.target], node.value
+            else:
+                continue
+            bound = {t.id for t in targets if isinstance(t, ast.Name)}
+            if bound and not bound <= names and _is_import_function(value, names):
+                names |= bound
+                changed = True
+    return names
+
+
+def _is_import_function(func: ast.expr, names: set[str]) -> bool:
+    if isinstance(func, ast.Name):
+        return func.id in names
+    # `importlib.import_module`, `il.import_module` (any module alias), `builtins.__import__`, ...
+    return isinstance(func, ast.Attribute) and func.attr in _IMPORT_FUNCTIONS
+
+
+def _dynamic_import_name(node: ast.Call, names: set[str]) -> str | None:
+    if not _is_import_function(node.func, names):
+        return None
+    arg = node.args[0] if node.args else next((k.value for k in node.keywords if k.arg == "name"), None)
+    return _constant_string(arg)
+
+
 def forbidden_imports(source: str, filename: str = "<source>") -> list[str]:
-    """`file:line: module` for every import of a forbidden module (static imports and literal dynamic imports)."""
+    """`file:line: module` for every import of a forbidden module (static imports and constant dynamic imports)."""
     found: list[str] = []
-    for node in ast.walk(ast.parse(source, filename)):
+    tree = ast.parse(source, filename)
+    functions = _import_function_names(tree)
+    for node in ast.walk(tree):
         names: list[str] = []
         if isinstance(node, ast.Import):
             names = [a.name for a in node.names]
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
             names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
-        elif isinstance(node, ast.Call) and node.args and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str):
-            func = node.func
-            callee = func.attr if isinstance(func, ast.Attribute) else func.id if isinstance(func, ast.Name) else ""
-            if callee in ("import_module", "__import__"):
-                names = [node.args[0].value]
+        elif isinstance(node, ast.Call):
+            name = _dynamic_import_name(node, functions)
+            names = [name] if name is not None else []
         for name in names:
             if _forbidden_module(name):
                 found.append(f"{filename}:{node.lineno}: {name}")
@@ -121,7 +175,8 @@ def db_like_setting_names(names: Iterable[str]) -> list[str]:
 
 
 def python_sources(root: Path = ROOT) -> list[Path]:
-    return sorted(p for d in SOURCE_DIRS for p in (root / d).rglob("*.py") if ".venv" not in p.parts)
+    """Every `*.py` under the project root, except the virtual environment `.venv` (installed packages)."""
+    return sorted(p for p in root.rglob("*.py") if ".venv" not in p.relative_to(root).parts)
 
 
 def check(root: Path = ROOT) -> list[str]:

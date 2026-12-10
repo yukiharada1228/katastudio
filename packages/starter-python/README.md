@@ -15,8 +15,10 @@ It runs on your own PC next to the app (`127.0.0.1`); nothing is hosted. An app 
 - no LLM SDK (ADR-050);
 - no Studio credential, management endpoint or Studio session.
 
-`scripts/check_no_db.py` (also run by the tests) checks the lockfile, the declared dependencies, the imports and the
-settings. It is a static check, not run-time isolation; dynamic imports with a computed name are not resolved.
+`scripts/check_no_db.py` (also run by the tests) checks the lockfile, the declared dependencies, the imports of
+every `*.py` under this directory except `.venv`, and the settings. Imports include `importlib.import_module` and
+`__import__` calls, also through an alias or with `name=`, when the module name is a constant string. It is a static
+check, not run-time isolation; module names computed at run time are not resolved.
 
 ## Commands
 
@@ -51,7 +53,7 @@ Every error has one shape, `{"error": {"code", "message", "details"}}`:
 |---|---|---|
 | 413 | `payload_too_large` | the body exceeds `KATA_COMPUTE_MAX_BODY_BYTES` (checked before the app reads it, also for chunked bodies) |
 | 422 | `validation_error` | the input does not match the contract (`details` has `loc`, `msg`, `type`; the input is not echoed) |
-| 422 | `computation_error` | valid input whose result cannot be represented (e.g. overflow) |
+| 422 | `computation_error` | valid input whose result cannot be represented (e.g. overflow); the sample scales by a power of two before summing and squaring, so finite input does not overflow |
 | 500 | `internal_error` | an unexpected exception; no stack trace or message is returned |
 
 Timeouts, cancellation and long-running jobs are defined with the TypeScript port and adapter (E11-02, E11-03).

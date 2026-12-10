@@ -147,9 +147,51 @@ def test_unexpected_exception_is_500_without_internals() -> None:
     assert error["details"] == []
 
 
-def test_overflow_is_a_defined_computation_error(client: TestClient) -> None:
-    error = assert_error(client.post("/v1/summary", json={"values": [1e308, 1e308, -1e308]}), 422, "computation_error")
-    assert "overflow" in error["message"]
+MAX_FLOAT = 1.7976931348623157e308
+
+
+@pytest.mark.parametrize(
+    ("values", "mean", "stdev"),
+    [
+        # the sum of squares overflows in a plain pstdev (ValueError on Python 3.14), but the results are representable
+        ([1e200, -1e200], 0.0, 1e200),
+        ([1e300, 0.0], 5e299, 5e299),
+        ([1e160, 0.0], 5e159, 5e159),
+        ([MAX_FLOAT, -MAX_FLOAT], 0.0, MAX_FLOAT),
+        # the sum overflows in a plain fmean (OverflowError)
+        ([1e308, 1e308, -1e308], 1e308 / 3, math.sqrt(8) / 3 * 1e308),
+    ],
+)
+def test_large_finite_values_give_representable_results(
+    client: TestClient, values: list[float], mean: float, stdev: float
+) -> None:
+    response = client.post("/v1/summary", json={"values": values})
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["mean"] == pytest.approx(mean, rel=1e-15, abs=0.0)
+    assert body["stdev"] == pytest.approx(stdev, rel=1e-15)
+    assert (body["min"], body["max"]) == (min(values), max(values))
+
+
+def test_scaling_does_not_change_ordinary_results() -> None:
+    for values in ([1.0, 2.0, 3.0, 4.0], [0.1, 0.2, 0.3], [-5.5, 1e-3, 42.0, 7.25], [3.0]):
+        mean = statistics.fmean(values)
+        result = summarize(values)
+        assert result.mean == mean
+        assert result.stdev == statistics.pstdev(values, mu=mean)
+
+
+def test_computation_error_is_422_with_its_message() -> None:
+    app = create_app(Settings())
+
+    def unrepresentable(_: Sequence[float]) -> SummaryResponse:
+        raise ComputationError("the result overflows a 64-bit float")
+
+    app.dependency_overrides[get_summarizer] = lambda: unrepresentable
+    with TestClient(app, raise_server_exceptions=False) as c:
+        error = assert_error(c.post("/v1/summary", json={"values": [1, 2]}), 422, "computation_error")
+    assert error["message"] == "the result overflows a 64-bit float"
+    assert error["details"] == []
 
 
 def test_unknown_path_and_method_use_the_error_shape(client: TestClient) -> None:
