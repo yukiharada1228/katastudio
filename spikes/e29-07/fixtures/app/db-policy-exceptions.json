@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "exceptions": [
+    {
+      "id": "EX-0001",
+      "file": "src/infrastructure/backup/sqlite-backup.ts",
+      "rules": ["db-policy/driver-import"],
+      "apis": ["node:sqlite"],
+      "purpose": "backup-restore",
+      "reason": "Drizzle and wrangler have no consistent online backup of the local D1 file (E26-05, ADR-017)",
+      "parameterization": "no values are embedded; identifiers come from sqlite_schema and are double-quote escaped; no arbitrary-SQL API is exported",
+      "leastPrivilege": "the live file is opened read-only; writes go to the temporary copy only",
+      "expires": "2027-06-01",
+      "tests": ["test/sqlite-backup.test.ts"],
+      "approval": { "by": "repository-owner", "date": "2026-12-10", "evidence": "fixture only (not a real approval)" }
+    }
+  ]
+}

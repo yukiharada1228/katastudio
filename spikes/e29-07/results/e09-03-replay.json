@@ -1,0 +1,1181 @@
+{
+ "source": "spikes/e09-03/results/sql-classification.json (videoq@65e242ef, 90 occurrences)",
+ "caveat": "interpolation kinds are a textual guess (tools/replay-e09-03.ts guessKind), not type information",
+ "matrix": {
+  "replaceable": {
+   "not-replayed (text truncated at 160 chars)": 1,
+   "rejected:db-policy/sql-replaceable": 19,
+   "allowed-K": 1,
+   "rejected:db-policy/sql-interpolation": 1,
+   "rejected:db-policy/sql-unsupported-function": 1,
+   "helper": 1
+  },
+  "expression": {
+   "allowed-E": 14,
+   "rejected:db-policy/sql-db-clock": 14,
+   "allowed-K": 18,
+   "rejected:db-policy/sql-replaceable": 3,
+   "helper": 2
+  },
+  "hard": {
+   "not-replayed (text truncated at 160 chars)": 3,
+   "rejected:db-policy/sql-unsupported-function": 4,
+   "rejected:db-policy/sql-bare-identifier": 2,
+   "rejected:db-policy/sql-statement": 2,
+   "helper": 2,
+   "rejected:db-policy/sql-replaceable": 1
+  },
+  "postgres": {
+   "rejected:db-policy/sql-unsupported-function": 1
+  }
+ },
+ "rows": [
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 57,
+   "class": "replaceable",
+   "text": "sql<number>`${billingAccountAvailable({ banned: sql`COALESCE(${users.banned},0)`, noExpiry: sql`${users.banExpires} IS NULL`, expires: sql`julianday(${users.ban",
+   "note": "wrapper only re-types an SQL value; return SQL<number> from the helper",
+   "verdict": "not-replayed (text truncated at 160 chars)",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 57,
+   "class": "expression",
+   "text": "sql`COALESCE(${users.banned},0)`",
+   "note": "COALESCE",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 57,
+   "class": "replaceable",
+   "text": "sql`${users.banExpires} IS NULL`",
+   "note": "isNull(users.banExpires)",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 57,
+   "class": "expression",
+   "text": "sql`julianday(${users.banExpires})`",
+   "note": "julianday()",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 57,
+   "class": "expression",
+   "text": "sql`julianday('now')`",
+   "note": "julianday('now'): DB clock (alternative: bind an app-side timestamp)",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 150,
+   "class": "expression",
+   "text": "sql`julianday(${activeSession.expiresAt})>julianday('now')`",
+   "note": "julianday() comparison",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 154,
+   "class": "expression",
+   "text": "sql`coalesce(${actor.banned},0)`",
+   "note": "coalesce",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 156,
+   "class": "expression",
+   "text": "sql`julianday(${actor.banExpires})`",
+   "note": "julianday()",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 157,
+   "class": "expression",
+   "text": "sql`julianday('now')`",
+   "note": "julianday('now')",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 175,
+   "class": "replaceable",
+   "text": "sql<number>`${authority}`",
+   "note": "authority is already SQL: select({ allowed: authority })",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 188,
+   "class": "replaceable",
+   "text": "sql`${patch.is_active === false ? 1 : 0}`",
+   "note": "JS boolean as SQL literal: add the DELETE to the batch only when is_active === false",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 239,
+   "class": "expression",
+   "text": "sql`strftime('%Y-%m-%dT%H:%M:%fZ','now')`",
+   "note": "strftime now (alternative: app clock)",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 256,
+   "class": "expression",
+   "text": "sql`'sqs_job'`",
+   "note": "string literal in INSERT ... SELECT projection",
+   "kinds": [],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 257,
+   "class": "expression",
+   "text": "sql`${JSON.stringify({ message })}`",
+   "note": "bound value in INSERT ... SELECT projection",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 258,
+   "class": "expression",
+   "text": "sql`${dedupe}`",
+   "note": "bound value in INSERT ... SELECT projection",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 274,
+   "class": "hard",
+   "text": "sql`CASE WHEN json_type(${externalTasks.payload},'$.message.job_id')='text' AND length(json_extract(${externalTasks.payload},'$.message.job_id'))>0 THEN json_ex",
+   "note": "CASE over json_type/json_extract validating a JSON payload inside SQL",
+   "verdict": "not-replayed (text truncated at 160 chars)",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 356,
+   "class": "expression",
+   "text": "sql`${PLAN_CATALOG.pro.entitlements[key]}`",
+   "note": "bound value as CASE branch",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 357,
+   "class": "expression",
+   "text": "sql`${PLAN_CATALOG.basic.entitlements[key]}`",
+   "note": "bound value as CASE branch",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 358,
+   "class": "expression",
+   "text": "sql`${PLAN_CATALOG.free.entitlements[key]}`",
+   "note": "bound value as CASE branch",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/admin-user-repository.ts",
+   "line": 366,
+   "class": "expression",
+   "text": "sql`strftime('%Y-%m-%dT%H:%M:%fZ','now')`",
+   "note": "strftime now (alternative: app clock)",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 20,
+   "class": "expression",
+   "text": "sql`COALESCE(${users.banned}, 0)`",
+   "note": "COALESCE",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 21,
+   "class": "replaceable",
+   "text": "sql`${users.banExpires} IS NULL`",
+   "note": "isNull(users.banExpires)",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 22,
+   "class": "expression",
+   "text": "sql`julianday(${users.banExpires})`",
+   "note": "julianday()",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 23,
+   "class": "expression",
+   "text": "sql`julianday('now')`",
+   "note": "julianday('now')",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 47,
+   "class": "expression",
+   "text": "sql<string>`CAST(${users.billingRevision} AS TEXT)`",
+   "note": "CAST",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 61,
+   "class": "expression",
+   "text": "sql`coalesce(${users.stripeCustomerId},${customerId})`",
+   "note": "coalesce (keep existing value)",
+   "kinds": [
+    "column",
+    "primitive"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 62,
+   "class": "expression",
+   "text": "sql`strftime('%Y-%m-%dT%H:%M:%fZ','now')`",
+   "note": "strftime now",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 91,
+   "class": "expression",
+   "text": "sql`${entitlements.maxVideoUploadSizeMb}`",
+   "note": "bound value as CASE branch",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 92,
+   "class": "replaceable",
+   "text": "sql`${users.maxVideoUploadSizeMb}`",
+   "note": "column already SQLWrapper: widen the helper type",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 97,
+   "class": "expression",
+   "text": "sql`${entitlements.monthlyUploadLimitGb}`",
+   "note": "bound value as CASE branch",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 98,
+   "class": "replaceable",
+   "text": "sql`${users.monthlyUploadLimitGb}`",
+   "note": "column already SQLWrapper: widen the helper type",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 103,
+   "class": "expression",
+   "text": "sql`${entitlements.storageLimitGb}`",
+   "note": "bound value as CASE branch",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 104,
+   "class": "replaceable",
+   "text": "sql`${users.storageLimitGb}`",
+   "note": "column already SQLWrapper: widen the helper type",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 109,
+   "class": "expression",
+   "text": "sql`${entitlements.processingLimitMinutes}`",
+   "note": "bound value as CASE branch",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 110,
+   "class": "replaceable",
+   "text": "sql`${users.processingLimitMinutes}`",
+   "note": "column already SQLWrapper: widen the helper type",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 115,
+   "class": "expression",
+   "text": "sql`${entitlements.aiAnswersLimit}`",
+   "note": "bound value as CASE branch",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 116,
+   "class": "replaceable",
+   "text": "sql`${users.aiAnswersLimit}`",
+   "note": "column already SQLWrapper: widen the helper type",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 123,
+   "class": "expression",
+   "text": "sql`CAST(${users.billingRevision} AS TEXT)=${update.expectedRevision}`",
+   "note": "CAST(revision AS TEXT) compare-and-set",
+   "kinds": [
+    "column",
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 134,
+   "class": "expression",
+   "text": "sql`${event.id}`",
+   "note": "bound value in INSERT ... SELECT projection",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 135,
+   "class": "expression",
+   "text": "sql`${event.type}`",
+   "note": "bound value in INSERT ... SELECT projection",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 147,
+   "class": "expression",
+   "text": "sql`strftime('%Y-%m-%dT%H:%M:%fZ','now')`",
+   "note": "strftime now",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/billing-repository.ts",
+   "line": 149,
+   "class": "hard",
+   "text": "sql`changes()=1`",
+   "note": "changes()=1 depends on the previous statement of the batch (connection state)",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-unsupported-function"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 17,
+   "class": "expression",
+   "text": "sql`julianday(${ltiCredentials.expiresAt})>julianday('now')`",
+   "note": "julianday() comparison",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 50,
+   "class": "hard",
+   "text": "sql`CASE WHEN json_type(${ltiCredentials.payload},'$.scopeVideoIds') IS NULL THEN '[]' WHEN json_type(${ltiCredentials.payload},'$.scopeVideoIds')='array' THEN ",
+   "note": "CASE over json_type normalising a JSON array in SQL",
+   "verdict": "not-replayed (text truncated at 160 chars)",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 54,
+   "class": "hard",
+   "text": "sql`value`",
+   "note": "json_each() column `value`",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-bare-identifier"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 55,
+   "class": "hard",
+   "text": "sql<string>`type`",
+   "note": "json_each() column `type`",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-bare-identifier"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 59,
+   "class": "hard",
+   "text": "sql`json_each(${previous})`",
+   "note": "json_each() table-valued function in FROM",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-unsupported-function"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 61,
+   "class": "hard",
+   "text": "sql`json_each(${JSON.stringify(videoIds)})`",
+   "note": "json_each() table-valued function in FROM",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-unsupported-function"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 66,
+   "class": "hard",
+   "text": "sql`json_group_array(CASE WHEN ${scopes.type} IN('array','object') THEN json(${scopes.value}) WHEN ${scopes.type}='true' THEN json('true') WHEN ${scopes.type}='",
+   "note": "json_group_array aggregation with per-type JSON rebuild",
+   "verdict": "not-replayed (text truncated at 160 chars)",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 73,
+   "class": "hard",
+   "text": "sql`json_set(${ltiCredentials.payload},'$.scopeVideoIds',json((${merged})))`",
+   "note": "json_set rewrite of a JSON column",
+   "kinds": [
+    "column",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-unsupported-function"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 95,
+   "class": "expression",
+   "text": "sql`julianday(${ltiCredentials.expiresAt})<=julianday('now')`",
+   "note": "julianday() comparison",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 106,
+   "class": "expression",
+   "text": "sql`${id}`",
+   "note": "bound value in INSERT ... SELECT projection",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 107,
+   "class": "expression",
+   "text": "sql`'lti-feedback'`",
+   "note": "string literal in INSERT ... SELECT projection",
+   "kinds": [],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 108,
+   "class": "expression",
+   "text": "sql`${JSON.stringify({ sessionHash: proof.sessionHash, courseId, logId })}`",
+   "note": "bound value in INSERT ... SELECT projection",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 109,
+   "class": "expression",
+   "text": "sql`${new Date(expiresAt).toISOString()}`",
+   "note": "bound value in INSERT ... SELECT projection",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 119,
+   "class": "expression",
+   "text": "sql`julianday(${session.expiresAt})>julianday('now')`",
+   "note": "julianday() comparison",
+   "kinds": [
+    "column"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 120,
+   "class": "expression",
+   "text": "sql`json_extract(${session.payload},'$.registrationId')=${proof.registrationId}`",
+   "note": "json_extract() = value",
+   "kinds": [
+    "column",
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/credential-repository.ts",
+   "line": 121,
+   "class": "expression",
+   "text": "sql`json_extract(${session.payload},'$.subjectHash')=${proof.subjectHash}`",
+   "note": "json_extract() = value",
+   "kinds": [
+    "column",
+    "column"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/d1/idempotency-retention-repository.ts",
+   "line": 20,
+   "class": "expression",
+   "text": "sql`julianday(${records.createdAt})<julianday('now')-${retentionDays}`",
+   "note": "julianday() arithmetic",
+   "kinds": [
+    "column",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/user-repository.ts",
+   "line": 16,
+   "class": "replaceable",
+   "text": "sql<number>`(${db .select({ value: sql<number>`count(*)` }) .from(videos) .where(eq(videos.userId, users.id))})`",
+   "note": "correlated count subquery: db.$count(videos, eq(videos.userId, users.id))",
+   "kinds": [
+    "other"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-interpolation"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/user-repository.ts",
+   "line": 17,
+   "class": "replaceable",
+   "text": "sql<number>`count(*)`",
+   "note": "count()",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-unsupported-function"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/user-repository.ts",
+   "line": 20,
+   "class": "expression",
+   "text": "sql<number>`CASE WHEN strftime('%Y-%m', ${users.uploadUsagePeriodStart}) = strftime('%Y-%m', 'now') THEN ${users.usedUploadBytes} ELSE 0 END`",
+   "note": "CASE WHEN strftime(...)",
+   "kinds": [
+    "column",
+    "column"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/d1/user-repository.ts",
+   "line": 22,
+   "class": "expression",
+   "text": "sql<string>`strftime('%Y-%m-%dT%H:%M:%fZ', 'now', 'start of month', '+1 month')`",
+   "note": "strftime start of next month",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-db-clock"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 5,
+   "class": "postgres",
+   "text": "sql<boolean>`COALESCE(${expected} = ANY(string_to_array(${role}, ',')), false)`",
+   "note": "PostgreSQL ANY(string_to_array())",
+   "kinds": [
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-unsupported-function"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 8,
+   "class": "expression",
+   "text": "sql<number>`instr(','||coalesce(${role},'')||',',${',' + expected + ','})>0`",
+   "note": "instr() role token match",
+   "kinds": [
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 15,
+   "class": "replaceable",
+   "text": "sql`NOT (${value})`",
+   "note": "not()",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 18,
+   "class": "replaceable",
+   "text": "sql`${status} IN (${sql.join(allowed.map(value => sql`${value}`), sql`,`)})`",
+   "note": "inArray(status, allowed)",
+   "kinds": [
+    "primitive",
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 18,
+   "class": "replaceable",
+   "text": "sql.join(allowed.map(value => sql`${value}`), sql`,`)})`,",
+   "note": "part of the IN list -> inArray",
+   "verdict": "helper",
+   "rules": [
+    "sql.join"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 18,
+   "class": "replaceable",
+   "text": "sql`${value}`",
+   "note": "part of the IN list -> inArray",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 18,
+   "class": "replaceable",
+   "text": "sql`,`",
+   "note": "part of the IN list -> inArray",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 19,
+   "class": "replaceable",
+   "text": "sql`${plan} = ${expected}`",
+   "note": "eq()",
+   "kinds": [
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 20,
+   "class": "replaceable",
+   "text": "sql`(${left} AND ${right})`",
+   "note": "and()",
+   "kinds": [
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/admin-policy-sql.ts",
+   "line": 21,
+   "class": "expression",
+   "text": "sql`CASE WHEN ${condition} THEN ${yes} ELSE ${no} END`",
+   "note": "CASE WHEN",
+   "kinds": [
+    "primitive",
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/billing-policy-sql.ts",
+   "line": 10,
+   "class": "replaceable",
+   "text": "sql`${source} = ${expected}`",
+   "note": "eq()",
+   "kinds": [
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/billing-policy-sql.ts",
+   "line": 11,
+   "class": "expression",
+   "text": "sql`CASE WHEN ${predicate} THEN ${yes} ELSE ${no} END`",
+   "note": "CASE WHEN",
+   "kinds": [
+    "primitive",
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "allowed-E",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/persistence/billing-policy-sql.ts",
+   "line": 14,
+   "class": "replaceable",
+   "text": "sql`(${left} AND ${right})`",
+   "note": "and()",
+   "kinds": [
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/billing-policy-sql.ts",
+   "line": 15,
+   "class": "replaceable",
+   "text": "sql`(${left} OR ${right})`",
+   "note": "or()",
+   "kinds": [
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/billing-policy-sql.ts",
+   "line": 16,
+   "class": "replaceable",
+   "text": "sql`NOT (${value})`",
+   "note": "not()",
+   "kinds": [
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/persistence/billing-policy-sql.ts",
+   "line": 17,
+   "class": "replaceable",
+   "text": "sql`${expires} >= ${now}`",
+   "note": "gte()",
+   "kinds": [
+    "primitive",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/d1/query-builders.ts",
+   "line": 32,
+   "class": "expression",
+   "text": "sql`${value}`",
+   "note": "helper: alias an arbitrary projection (INSERT ... SELECT)",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/d1/query-builders.ts",
+   "line": 37,
+   "class": "expression",
+   "text": "sql`NULL`",
+   "note": "helper: NULL for an omitted column",
+   "kinds": [],
+   "verdict": "allowed-K",
+   "rules": []
+  },
+  {
+   "file": "apps/api/src/db/d1/query-builders.ts",
+   "line": 38,
+   "class": "expression",
+   "text": "sql`${is(fallback, SQL) ? fallback : sql.param(fallback, column)}`",
+   "note": "helper: default value as SQL",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/d1/query-builders.ts",
+   "line": 38,
+   "class": "expression",
+   "text": "sql.param(fallback, column)}`",
+   "note": "helper: bind with the column's encoder",
+   "verdict": "helper",
+   "rules": [
+    "sql.param"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/d1/query-builders.ts",
+   "line": 96,
+   "class": "expression",
+   "text": "sql`${sql.param(value, columns[key])}`",
+   "note": "helper: bound value",
+   "kinds": [
+    "sql"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/d1/query-builders.ts",
+   "line": 96,
+   "class": "expression",
+   "text": "sql.param(value, columns[key])}`,",
+   "note": "helper: bind with the column's encoder",
+   "verdict": "helper",
+   "rules": [
+    "sql.param"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/materialized-cte.ts",
+   "line": 9,
+   "class": "hard",
+   "text": "sql`WITH ${sql.join( ctes.map( ({ name, source }) => sql`${sql.identifier(name)} AS MATERIALIZED(${source.getSQL()})`, ), sql`, `, )} ${statement.getSQL()}`",
+   "note": "MATERIALIZED CTE (no builder option)",
+   "kinds": [
+    "sql",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-statement"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/materialized-cte.ts",
+   "line": 9,
+   "class": "hard",
+   "text": "sql.join(",
+   "note": "MATERIALIZED CTE list",
+   "verdict": "helper",
+   "rules": [
+    "sql.join"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/materialized-cte.ts",
+   "line": 12,
+   "class": "hard",
+   "text": "sql`${sql.identifier(name)} AS MATERIALIZED(${source.getSQL()})`",
+   "note": "MATERIALIZED CTE item",
+   "kinds": [
+    "sql",
+    "primitive"
+   ],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-statement"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/materialized-cte.ts",
+   "line": 12,
+   "class": "hard",
+   "text": "sql.identifier(name)} AS MATERIALIZED(${source.getSQL()})`,",
+   "note": "CTE name",
+   "verdict": "helper",
+   "rules": [
+    "sql.identifier"
+   ]
+  },
+  {
+   "file": "apps/api/src/db/materialized-cte.ts",
+   "line": 14,
+   "class": "hard",
+   "text": "sql`, `",
+   "note": "CTE separator",
+   "kinds": [],
+   "verdict": "rejected",
+   "rules": [
+    "db-policy/sql-replaceable"
+   ]
+  }
+ ]
+}

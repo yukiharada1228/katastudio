@@ -1,0 +1,5 @@
+{
+  "persistence": ["src/persistence"],
+  "schema": ["src/db/schema"],
+  "compositionRoot": ["src/composition"]
+}
