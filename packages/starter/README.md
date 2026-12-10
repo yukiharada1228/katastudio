@@ -46,7 +46,7 @@ added by later steps.
   `test/boundaries/` (both fail on an injected drizzle-orm / hono import; a relative path into `node_modules` and
   triple-slash references are caught by ESLint only). See `test/fixtures/booking/README.md`.
 
-## Persistence (E09-05)
+## Persistence (E09-05, E29-01)
 
 Drizzle ORM (`drizzle-orm` 1.0.0-rc.6, ADR-016) on the D1 binding `DB`, local only (ADR-050).
 
@@ -54,8 +54,20 @@ Drizzle ORM (`drizzle-orm` 1.0.0-rc.6, ADR-016) on the D1 binding `DB`, local on
 |---|---|
 | `packages/platform/db/db.ts` | The `Db` type that persistence adapters receive. Only the composition root (`apps/api/src/composition.ts`) creates the database, with `drizzle(env.DB)`; it is the only file that imports `drizzle-orm/d1` or passes the binding (ADR-019 D-2 (a)/(e)), so there is no connection helper to call |
 | `packages/platform/db/d1-binding.ts` | `MissingD1BindingError`: the composition root throws it when `DB` is not bound, so the API fails by name (logged as `"errorName":"MissingD1BindingError"`, answered with the fixed 500) instead of at the first query |
+| `packages/platform/db/persistence-errors.ts` | `withPersistenceErrors(repository)`: the standard wrapper of a Drizzle repository; every method then rejects with `PersistenceError` only. `toPersistenceError(error)` classifies a Drizzle / D1 error by its SQLite constraint text (E29-01) |
+| `packages/shared/persistence-error.ts` | `PersistenceError` (`unique-violation`, `foreign-key-violation`, `not-null-violation`, `check-violation`, `unavailable`, and the constraint's `table.column` target). Pure, so a use-case can tell the kinds apart; it carries no SQL, no parameter, no driver message and no cause |
 | `packages/platform/db/mutation-receipts.ts` | Columns of a guard table for receipt-gated batches. A module that needs one declares `sqliteTable("<module>_mutation_receipts", mutationReceiptColumns())` in its `adapters/schema.ts` |
 | `packages/modules/<context>/adapters/schema.ts` | The module's tables; `apps/api/src/db-schema.ts` re-exports them from each module's `index.ts` |
+| `packages/modules/<context>/adapters/drizzle-<x>-repository.ts`, `<x>-mapper.ts` | The standard repository: the port implemented with Drizzle builders, wrapped with `withPersistenceErrors`; the mapper turns rows (`$inferSelect`) into domain values and port read models, so no Drizzle type reaches the port |
+
+The standard repository (E29-01; the booking fixture is the reference: `test/fixtures/booking/packages/modules/booking/adapters/`):
+
+- The port (`application/ports.ts`) is in domain types; the Drizzle adapter implements it and an in-memory adapter
+  implements the same contract for use-case tests. Both run the same scenarios (CRUD, JOIN, aggregations, errors).
+- Reads: builders with joins (`leftJoin` → a null child), `count()`, `sum()` (a string, NULL over no row: the mapper
+  makes it 0), `countDistinct()`. Several reads that belong together go in one `db.batch` (one round trip).
+- Writes of several statements: one `db.batch`, receipt-gated when there is a precondition (below).
+- Errors: the port rejects with `PersistenceError` only; the use-case turns it into its own failure.
 
 The starter itself has no table and no data: the example CRUD lives in `test/fixtures/booking/`. Its one migration,
 `migrations/20261210171550_init/`, contains only comments: it starts the migration history (Wrangler's
@@ -76,6 +88,17 @@ Rules (ADR-019, ADR-005 condition (5)):
   last one deletes the guard with `returning`: one row back means the batch applied, none means the precondition did
   not hold and nothing changed. See `reschedule` in
   `test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts`.
+- Checked (E29-01): `npm run lint` restricts Drizzle to persistence adapters (`adapters/`, not `router.ts`),
+  `packages/platform/db` and the composition root; `drizzle-orm/d1` to the composition root, which may not call a
+  builder, a D1 binding method or import an operator (it injects bindings only); DB drivers everywhere; and
+  `transaction`, `$client`, `sql.raw` / `identifier` / `join` / `empty` / `fromList` / `comment`, `.getSQL()` in all
+  app code. The import rules cover static imports, `export … from`, dynamic `import("…")`, `require("…")` and
+  `import x = require("…")` when the specifier is a string literal (or a template literal without expressions). A
+  computed specifier, an alias of `require`, `createRequire`, `process.getBuiltinModule`, aliased or destructured
+  members and type-based cases are not seen. These rules are syntactic and interim; the type-aware forbidden-API
+  checker is E29-02 (ADR-019 D-2 … D-7). `test/boundaries/persistence.test.ts` injects 22 violations; `test/boundaries/orm-types.test.ts` resolves every
+  identifier and node type of shared, domain and application with the type checker and requires 0 references to a
+  declaration of `drizzle-orm` (E29-01-AT02); the runtime tests record every D1 call made while composing.
 - Tables come from migrations generated by drizzle-kit (`npm run db:generate`) and applied by wrangler
   (`npm run db:migrate:local`, ADR-016). Nothing creates tables at startup, and `drizzle-kit push` and Drizzle's
   migrator are not used (`npm run db:check` fails on the usual spellings of them; it is a static check, see below). A migration must not contain `DROP TABLE`, a rebuilt `__new_` table,
@@ -128,6 +151,7 @@ and sets `WRANGLER_SEND_METRICS=false`, `WRANGLER_HIDE_BANNER=true` and `CLOUDFL
 | `db:status` | Reads the local D1 database read-only: applied and pending migrations (in Wrangler's order), whether each pending one is applied automatically, the difference between the schema the newest snapshot declares and the database (tables, columns, indexes), and schema changes not generated yet. `--json` for tools, `--persist-to <dir>` | Exit 0 with the state (pending included). Exit 1 with `"status": "unknown"` when the database cannot be read: never reported as "nothing to apply" |
 | `db:migrate:local` | Checks the history, reads the pending migrations, then `wrangler d1 migrations apply DB --local`. A pending migration with `DROP TABLE`, a rebuilt `__new_` table, `PRAGMA foreign_keys`, `REPLACE` or `DELETE` (other than a foreign key's `ON DELETE`) is not applied unless named: `--allow-flagged <id>` (ADR-016 condition (3), interim rule until the danger rules of E27-01) | Wrangler's table of applied migrations, or `No migrations to apply.`; exit 2 (nothing applied) for an unnamed flagged migration; exit 1 when the database is unknown |
 | `architecture:check` | Reserved (the dependency-rule analyzer); `typecheck` and `lint` check the layer boundaries meanwhile | exit 2 |
+| `deps:check` | `node scripts/check-dependencies.mjs`: `package.json` and `package-lock.json` against `dependency-allowlist.json` (exact versions, sections, overrides, peer ranges, forbidden packages, dated exceptions; see "Dependency allowlist"). Offline, needs no `npm ci` | one line per unapproved dependency, exit 1; exit 2 when the allowlist or a manifest cannot be read |
 | `storybook`, `build-storybook`, `test:storybook` | Storybook dev server on 127.0.0.1:6006, static build, stories as browser tests | see "Quality setup" |
 
 Extra arguments go after `--`, e.g. `npm run db:status -- --persist-to /tmp/state` (the tests use their own state
@@ -144,6 +168,30 @@ npm run db:migrate:local  # apply the migrations to the local D1 database (.wran
 npm run db:status         # what is applied, what is pending, and how the database differs
 npx playwright install chromium   # once, for the story tests
 ```
+
+## Dependency allowlist (E38-04, ADR-031)
+
+`npm run deps:check` rejects a direct dependency that `dependency-allowlist.json` does not list in `packages`, one
+it lists as `excluded`, one in `forbidden` (another router such as TanStack Router, another state library such as
+Zustand, the old UI: shadcn/ui, the Digital Agency design system), a version other than the exact pinned one (an
+npm alias must be `npm:<alias_of>@<version>`), a section other than its `dependency_type`, an `overrides` entry the
+allowlist does not inherit or add, a lockfile that is out of date or installs another version, and a
+`peer_constraints` pair whose installed peer is outside the range in the lockfile. A package of the project itself
+(`file:`, `workspace:`, a workspace name) is not checked. Direct dependencies include `peerDependencies`: npm 7 and
+later installs a project's own peers, so a declared peer gets the same checks and, as no allowlisted package has
+`dependency_type` `peerDependencies`, fails unless an exception names it. CI runs it before `npm ci`.
+
+To add a dependency, follow ADR-031 (reason, compatibility, license, tests) and change the allowlist, `package.json`
+and the lockfile in one pull request. A temporary exception goes in `exceptions`:
+
+```json
+{ "name": "some-package", "version": "1.2.3", "dependency_type": "dependencies",
+  "reason": "why, and the issue that removes or approves it", "approver": "role or account name", "expires": "2027-01-31" }
+```
+
+It allows that one declaration through the `expires` day (UTC); after it the check fails until the dependency is
+removed or the exception is renewed. A `forbidden` package cannot be excepted. This is a quality rule of the
+template, not a security boundary (design §26.6).
 
 ## Quality setup (E38-03)
 

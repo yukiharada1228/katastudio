@@ -1,0 +1,25 @@
+Usage: kata add <module> [options]
+
+Resolves <module> (or <module>@<version>) and the modules it requires against the registry bundled with kata and the module lock, and prints the add plan: the modules in install order, every file with its preimage and postimage SHA-256, the integration points, dependencies, migrations and secret names, and the planDigest that binds them. The same project state always gives the same plan and planDigest.
+
+A dependency cycle, a core version outside the module's coreCompatibility, an unknown module, a capability conflict or an unsafe target (a symlink, a path outside the project) is refused with the reason (exit 2). A file the module would place that already exists with other content is a conflict (exit 3); nothing is overwritten.
+
+Only --dry-run is available in this version: nothing is written to the project, its Git index or its database.
+
+Arguments:
+  module  module name, optionally with @<version>
+
+Options:
+      --dry-run  plan only and print the plan; write nothing (required in this version)
+      --json     print exactly one JSON document (schemaVersion 1) on stdout; logs go to stderr
+  -h, --help     show help
+
+Runs inside a kata project: the nearest directory upward with .studio/modules.lock.json or package.json declaring @katastudio/cli.
+
+Exit codes:
+  0  success (a report with drift or warnings is still a success)
+  1  internal error: a bug, a damaged kata installation (bundled registry self-check failed) or the environment
+  2  invalid input or incompatible request; nothing changed
+  3  conflict; nothing of yours was overwritten
+  4  verification failed; the project is unchanged or rolled back
+  5  recovery required (for example an unreadable module lock)

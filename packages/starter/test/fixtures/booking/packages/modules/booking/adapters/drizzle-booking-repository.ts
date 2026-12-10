@@ -1,22 +1,18 @@
-// BookingRepository on Drizzle (D1). Rows become domain values here; no Drizzle type leaves this file.
-// Multi-statement writes use db.batch (one implicit transaction in D1); db.transaction always fails on D1
-// (ADR-005 condition (5), ADR-016 condition (4), ADR-019 D-2 (b)).
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+// BookingRepository on Drizzle (D1): the standard repository of E29-01 (starter README "Persistence").
+// - Queries are Drizzle builders only (select / insert / update / delete, joins, count / sum / countDistinct).
+// - Rows become domain values in booking-mapper.ts; no Drizzle type leaves the adapters.
+// - Multi-statement writes use db.batch (one implicit transaction in D1); db.transaction always fails on D1
+//   (ADR-005 condition (5), ADR-016 condition (4), ADR-019 D-2 (b)).
+// - withPersistenceErrors: every method rejects with the shared PersistenceError only.
+import { and, asc, count, countDistinct, eq, inArray, sql, sum } from "drizzle-orm";
 import type { Db } from "../../../platform/db/db";
+import { withPersistenceErrors } from "../../../platform/db/persistence-errors";
 import type { BookingRepository } from "../application/ports";
-import type { Booking, BookingId, PartySize, Slot } from "../domain/booking";
+import { toBooking, toBookingHistory, toBookingSummary } from "./booking-mapper";
 import { bookingChanges, bookingReceipts, bookings } from "./schema";
 
-type Row = typeof bookings.$inferSelect;
-
-function toBooking(row: Row): Booking {
-  // Rows were written from domain values by this adapter, so they are not parsed again.
-  const fields = { id: row.id as BookingId, slot: row.slot as Slot, partySize: row.partySize as PartySize };
-  return row.status === "active" ? { ...fields, status: "active" } : { ...fields, status: "cancelled" };
-}
-
 export function createDrizzleBookingRepository(db: Db): BookingRepository {
-  return {
+  return withPersistenceErrors<BookingRepository>({
     async findById(id) {
       const rows = await db.select().from(bookings).where(eq(bookings.id, id)).limit(1);
       const row = rows[0];
@@ -76,5 +72,28 @@ export function createDrizzleBookingRepository(db: Db): BookingRepository {
       ]);
       return removed.length === 1 ? "deleted" : "missing";
     },
-  };
+    async findHistory(id) {
+      // JOIN: one row per change, or one row with a null change (LEFT JOIN) for a booking without change.
+      const rows = await db
+        .select({ booking: bookings, change: bookingChanges })
+        .from(bookings)
+        .leftJoin(bookingChanges, eq(bookingChanges.bookingId, bookings.id))
+        .where(eq(bookings.id, id))
+        .orderBy(asc(bookingChanges.id));
+      return toBookingHistory(rows);
+    },
+    async summarize() {
+      // Aggregations, read in one batch (one round trip, one snapshot). COUNT over no row is 0, SUM is NULL;
+      // COUNT(column) and COUNT(DISTINCT column) skip the NULLs of the LEFT JOIN (bookings without change).
+      const [active, cancelled, changes] = await db.batch([
+        db.select({ bookings: count(), guests: sum(bookings.partySize) }).from(bookings).where(eq(bookings.status, "active")),
+        db.select({ bookings: count() }).from(bookings).where(eq(bookings.status, "cancelled")),
+        db
+          .select({ changes: count(bookingChanges.id), changedBookings: countDistinct(bookingChanges.bookingId) })
+          .from(bookings)
+          .leftJoin(bookingChanges, eq(bookingChanges.bookingId, bookings.id)),
+      ]);
+      return toBookingSummary({ active: active[0], cancelled: cancelled[0], changes: changes[0] });
+    },
+  });
 }

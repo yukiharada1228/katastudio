@@ -14,14 +14,18 @@ import { createBooking } from "../application/create-booking";
 import { deleteBooking } from "../application/delete-booking";
 import type { BookingFailure } from "../application/failures";
 import { getBooking } from "../application/get-booking";
+import { getBookingHistory } from "../application/get-booking-history";
 import { listBookings } from "../application/list-bookings";
-import type { BookingDeps } from "../application/ports";
+import type { BookingDeps, BookingSummary } from "../application/ports";
+import { summarizeBookings } from "../application/summarize-bookings";
 import { updateBooking } from "../application/update-booking";
 import type { Booking } from "../domain/booking";
 import {
+  bookingHistoryOutput,
   bookingIdInput,
   bookingListOutput,
   bookingOutput,
+  bookingSummaryOutput,
   createBookingInput,
   deletedBookingOutput,
   listBookingsInput,
@@ -95,5 +99,15 @@ export function bookingRouter(deps: BookingDeps) {
       .input(bookingIdInput)
       .output(deletedBookingOutput)
       .mutation(async ({ input }): Promise<{ id: string }> => unwrap(await deleteBooking(deps, input.id))),
+    history: publicProcedure
+      .input(bookingIdInput)
+      .output(bookingHistoryOutput)
+      .query(async ({ input }) => {
+        const { booking, changes } = unwrap(await getBookingHistory(deps, input.id));
+        return { booking: toView(booking), changes: changes.map(({ id, slot, partySize }) => ({ id, slot, partySize })) };
+      }),
+    summary: publicProcedure
+      .output(bookingSummaryOutput)
+      .query(async (): Promise<BookingSummary> => unwrap(await summarizeBookings(deps))),
   });
 }

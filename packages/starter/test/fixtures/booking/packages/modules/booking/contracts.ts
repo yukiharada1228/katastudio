@@ -28,3 +28,16 @@ export const bookingOutput = z.object({
 export const bookingListOutput = z.array(bookingOutput);
 
 export const deletedBookingOutput = z.object({ id: z.string() });
+
+export const bookingHistoryOutput = z.object({
+  booking: bookingOutput,
+  changes: z.array(z.object({ id: z.string(), slot: z.string(), partySize: z.number().int() })),
+});
+
+export const bookingSummaryOutput = z.object({
+  activeBookings: z.number().int(),
+  cancelledBookings: z.number().int(),
+  activeGuests: z.number().int(),
+  changes: z.number().int(),
+  changedBookings: z.number().int(),
+});

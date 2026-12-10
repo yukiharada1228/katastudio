@@ -1,7 +1,7 @@
 // E10-02-AT02: the same use-case scenario with the in-memory port and the Drizzle adapter (local D1 in workerd)
 // gives the same results. E09-05: the CRUD scenario, the receipt-gated batch and the table DDL.
 import { env } from "cloudflare:test";
-import { sql } from "drizzle-orm";
+import { count, countDistinct, eq, sql, sum } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { getTableConfig } from "drizzle-orm/sqlite-core";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -10,9 +10,11 @@ import { createInMemoryBookingRepository } from "../adapters/in-memory-booking-r
 import { bookingChanges, bookingReceipts, bookings } from "../adapters/schema";
 import type { BookingRepository } from "../application/ports";
 import type { ActiveBooking, BookingId, CancelledBooking } from "../domain/booking";
+import { PersistenceError } from "../../../shared/persistence-error";
 import { resetBookingsTable } from "./d1-table";
 import { expectedTranscript, runBookingScenario } from "./booking-scenario";
 import { expectedCrudTranscript, runCrudScenario } from "./crud-scenario";
+import { expectedQueryTranscript, runQueryScenario } from "./query-scenario";
 
 const drizzleRepo = () => createDrizzleBookingRepository(drizzle(env.DB));
 const adapters: [string, () => BookingRepository][] = [
@@ -169,6 +171,96 @@ describe("receipt-gated batch of the Drizzle adapter (ADR-005 condition (5))", (
     await expect(
       env.DB.prepare("INSERT INTO booking_changes (id, booking_id, slot, party_size) VALUES ('ch-x', 'nope', '2026-12-24T19:00', 1)").run(),
     ).rejects.toThrow(/FOREIGN KEY/);
+  });
+});
+
+describe("JOIN and aggregations (E29-01)", () => {
+  it.each(adapters)("%s: the query scenario gives the expected transcript", async (_name, make) => {
+    expect(await runQueryScenario(make())).toEqual(expectedQueryTranscript);
+  });
+
+  it("both adapters give the same transcript", async () => {
+    const memory = await runQueryScenario(createInMemoryBookingRepository());
+    const drizzle = await runQueryScenario(drizzleRepo());
+    expect(drizzle).toEqual(memory);
+  });
+
+  it.each(adapters)("%s: totals over many bookings (600 bookings, 120 with a change)", async (_name, make) => {
+    const repo = make();
+    const count = 600;
+    let guests = 0;
+    for (let i = 0; i < count; i++) {
+      const partySize = (i % 8) + 1;
+      await repo.add(active(`bk-${String(i).padStart(4, "0")}`, "2026-12-24T19:00", partySize));
+      if (i % 5 === 0) {
+        await repo.reschedule(active(`bk-${String(i).padStart(4, "0")}`, "2026-12-24T20:00", 8), `ch-${i}`);
+        guests += 8;
+      } else if (i % 7 === 0) {
+        await repo.markCancelled({ ...active(`bk-${String(i).padStart(4, "0")}`, "2026-12-24T19:00", partySize), status: "cancelled" } as unknown as CancelledBooking);
+      } else {
+        guests += partySize;
+      }
+    }
+    const cancelled = Array.from({ length: count }, (_, i) => i).filter((i) => i % 5 !== 0 && i % 7 === 0).length;
+    expect(await repo.summarize()).toEqual({
+      activeBookings: count - cancelled,
+      cancelledBookings: cancelled,
+      activeGuests: guests,
+      changes: count / 5,
+      changedBookings: count / 5,
+    });
+  });
+
+  it("the Drizzle adapter reads them through the Drizzle builders (LEFT JOIN, COUNT, SUM, COUNT DISTINCT)", () => {
+    const db = drizzle(env.DB);
+    const history = db
+      .select({ booking: bookings, change: bookingChanges })
+      .from(bookings)
+      .leftJoin(bookingChanges, eq(bookingChanges.bookingId, bookings.id))
+      .toSQL().sql;
+    expect(history).toMatch(/ from "bookings" left join "booking_changes" on "booking_changes"\."booking_id" = "bookings"\."id"/);
+    const totals = db
+      .select({ n: count(), guests: sum(bookings.partySize), changed: countDistinct(bookingChanges.bookingId) })
+      .from(bookings)
+      .leftJoin(bookingChanges, eq(bookingChanges.bookingId, bookings.id))
+      .toSQL().sql;
+    expect(totals).toMatch(/count\(\*\).*sum\("bookings"\."party_size"\).*count\(distinct "booking_changes"\."booking_id"\) from "bookings" left join/);
+  });
+});
+
+describe("errors of the port: PersistenceError only (E29-01)", () => {
+  const canary = "canary-e29-01-5b7d";
+
+  it.each(adapters)("%s: a duplicate id rejects with unique-violation on bookings.id, without the value", async (_name, make) => {
+    const repo = make();
+    await repo.add(active(canary));
+    const error: unknown = await repo.add(active(canary)).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(PersistenceError);
+    expect(error).toMatchObject({ name: "PersistenceError", kind: "unique-violation", target: "bookings.id" });
+    expect(String(error)).not.toContain(canary);
+    expect(JSON.stringify(error)).not.toContain(canary);
+    expect((error as Error).message).not.toMatch(/insert|select|params/i);
+    expect((error as Error).cause).toBeUndefined();
+  });
+
+  it.each(adapters)("%s: a failing batch (duplicate change id) rejects with unique-violation on booking_changes.id", async (_name, make) => {
+    const repo = make();
+    await repo.add(active("bk-1"));
+    await repo.add(active("bk-2"));
+    expect(await repo.reschedule(active("bk-1", "2026-12-30T10:00", 1), "ch-1")).toBe("updated");
+    const error: unknown = await repo.reschedule(active("bk-2", "2026-12-31T20:00", 5), "ch-1").catch((e: unknown) => e);
+    expect(error).toMatchObject({ name: "PersistenceError", kind: "unique-violation", target: "booking_changes.id" });
+    // Nothing of the failed batch is stored (E29-01-AT03).
+    expect(await repo.findById("bk-2" as BookingId)).toEqual(active("bk-2"));
+    expect(await repo.summarize()).toEqual({ activeBookings: 2, cancelledBookings: 0, activeGuests: 3, changes: 1, changedBookings: 1 });
+  });
+
+  it("the Drizzle adapter turns a missing table into unavailable", async () => {
+    await env.DB.prepare("DROP TABLE booking_mutation_receipts").run();
+    await env.DB.prepare("DROP TABLE booking_changes").run();
+    const repo = drizzleRepo();
+    await expect(repo.summarize()).rejects.toMatchObject({ name: "PersistenceError", kind: "unavailable" });
+    await expect(repo.findHistory("bk-1" as BookingId)).rejects.toMatchObject({ name: "PersistenceError", kind: "unavailable" });
   });
 });
 

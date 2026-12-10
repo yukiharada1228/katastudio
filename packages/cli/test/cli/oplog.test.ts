@@ -32,6 +32,9 @@ import { buildRegistry, kata, makeProject, tempDir } from './helpers.ts';
 const registry = buildRegistry(tempDir('oplog-registry'));
 const PACKAGE = fileURLToPath(new URL('../../', import.meta.url));
 const BIN = join(PACKAGE, 'src', 'bin.ts');
+// src/bin.ts runs from source: `--conditions=source` resolves the workspace dependency @katastudio/module-engine
+// (E32-02) to its TypeScript source, as in bin.test.ts; the published package runs dist/ without it.
+const FROM_SOURCE = '--conditions=source';
 const OPLOG_MODULE = pathToFileURL(join(PACKAGE, 'src', 'oplog.ts')).href;
 
 const logPath = (project: string, file = OPLOG_FILE) => join(project, ...OPLOG_DIR.split('/'), file);
@@ -112,7 +115,7 @@ describe('AT01: every kata command appends one line', () => {
 
   it('the real executable appends the same record as its --json output', () => {
     const project = makeProject(tempDir('oplog-bin'));
-    const r = spawnSync(process.execPath, [BIN, 'list', '--json'], { cwd: project, encoding: 'utf8', timeout: 30_000, env: cleanEnv() });
+    const r = spawnSync(process.execPath, [FROM_SOURCE, BIN, 'list', '--json'], { cwd: project, encoding: 'utf8', timeout: 30_000, env: cleanEnv() });
     expect(r.status).toBe(0);
     expect(r.stderr).toBe('');
     const out = JSON.parse(r.stdout) as { operationId: string };
@@ -127,7 +130,10 @@ describe('test plan normal: dry-run and apply are separate operations', () => {
     await kata(['add', 'auth'], { cwd: project, registry, randomOperationId: true, env: {} });
     const [dry, apply] = readLog(project);
     expect(dry!.operationId).not.toBe(apply!.operationId);
-    expect([dry!.dryRun, dry!.planDigest, apply!.dryRun]).toEqual([false, null, false]);
+    // kata add --dry-run (E32-02) reports dryRun true; this project has no module lock, so the plan is refused
+    // (incompatible, no planDigest). Applying is not available yet (invalid-input, dryRun false).
+    expect([dry!.command, dry!.status, dry!.dryRun, dry!.planDigest]).toEqual(['add', 'incompatible', true, null]);
+    expect([apply!.command, apply!.status, apply!.dryRun, apply!.planDigest]).toEqual(['add', 'invalid-input', false, null]);
     // The record keeps what the output reported; a planning command's record carries its dryRun and planDigest.
     const digest = 'a'.repeat(64);
     const root = tempDir('oplog-plan');
@@ -329,10 +335,10 @@ describe('AT04: the invoker is recorded', () => {
 
   it('the real executable: a hook run and a run on a real terminal (pseudo-terminal via script(1))', () => {
     const project = makeProject(tempDir('oplog-invoker-bin'));
-    const hook = spawnSync(process.execPath, [BIN, 'list'], { cwd: project, encoding: 'utf8', timeout: 30_000, env: cleanEnv({ KATA_INVOKER: 'hook' }) });
+    const hook = spawnSync(process.execPath, [FROM_SOURCE, BIN, 'list'], { cwd: project, encoding: 'utf8', timeout: 30_000, env: cleanEnv({ KATA_INVOKER: 'hook' }) });
     expect(hook.status).toBe(0);
     // script(1) gives the child a pseudo-terminal; BSD/macOS and util-linux take different arguments.
-    const args = process.platform === 'darwin' ? ['-q', '/dev/null', process.execPath, BIN, 'list'] : ['-q', '-e', '-c', `"${process.execPath}" "${BIN}" list`, '/dev/null'];
+    const args = process.platform === 'darwin' ? ['-q', '/dev/null', process.execPath, FROM_SOURCE, BIN, 'list'] : ['-q', '-e', '-c', `"${process.execPath}" ${FROM_SOURCE} "${BIN}" list`, '/dev/null'];
     const tty = spawnSync('script', args, { cwd: project, encoding: 'utf8', timeout: 30_000, env: cleanEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
     const kinds = readLog(project).map((r) => r.invoker.kind);
     expect(kinds[0]).toBe('hook');

@@ -15,5 +15,5 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["vitest.config.ts", "eslint.config.js", "drizzle.config.ts", "postcss.config.mjs", "apps/web/vite.config.ts", "test/boundaries/**/*.ts", "test/quality/**/*.ts", "test/contract/**/*.ts", "scripts/**/*.ts"]
+  "include": ["vitest.config.ts", "eslint.config.js", "drizzle.config.ts", "postcss.config.mjs", "apps/web/vite.config.ts", "test/boundaries/**/*.ts", "test/quality/**/*.ts", "test/contract/**/*.ts", "scripts/**/*.ts", "scripts/**/*.mjs"]
 }
