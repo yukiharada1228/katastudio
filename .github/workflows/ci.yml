@@ -55,6 +55,37 @@ jobs:
       - name: plan tool tests (validator negative fixtures, status sync)
         run: python3 -m unittest discover -s planning/tests
 
+  # The generated-app template (E09-02) is its own npm project (not a root workspace): clean install from its own
+  # lockfile without VideoQ, then typecheck, lint, test (inside workerd, local D1) and build (bundle only, no upload).
+  starter:
+    name: starter (generated-app template)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/starter
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: packages/starter/package-lock.json
+      - name: install (lockfile only, no install scripts)
+        run: npm ci --ignore-scripts
+      - name: typecheck
+        run: npm run typecheck
+      - name: lint
+        run: npm run lint
+      - name: test (workerd)
+        run: npm test
+      - name: build (wrangler --dry-run)
+        run: npm run build
+
   # Analyzer determinism on two OSes (E13-02, design §10.4): the same fixtures must enumerate and hash to the
   # committed golden (tests/fixtures/analyzer/revisions.golden.json) on Linux and macOS.
   determinism:

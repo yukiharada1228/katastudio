@@ -25,19 +25,41 @@ export function readManifest(path: string): PackageManifest {
   return JSON.parse(readFileSync(path, 'utf8')) as PackageManifest;
 }
 
-/** Only the `<dir>/*` form is supported; anything else is rejected so that a new pattern is not silently ignored. */
-export function listWorkspaces(root: string): Workspace[] {
-  const patterns = readManifest(join(root, 'package.json')).workspaces ?? [];
-  const out: Workspace[] = [];
+/**
+ * Only two forms are supported; anything else is rejected so that a new pattern is not silently ignored:
+ * `<dir>/*` (every `<dir>/<name>` with a package.json) and `!<dir>/<name>` (npm's negation: that directory is not a
+ * workspace, e.g. packages/starter, the generated-app template with its own lockfile). As in npm, a negation only
+ * removes what an earlier pattern matched, so it must come after the `<dir>/*` it narrows.
+ */
+export function parseWorkspacePatterns(patterns: string[]): { bases: string[]; excluded: Set<string> } {
+  const bases: string[] = [];
+  const excluded = new Set<string>();
   for (const pattern of patterns) {
-    const m = /^([A-Za-z0-9_.-]+)\/\*$/.exec(pattern);
-    if (!m?.[1]) throw new Error(`unsupported workspace pattern: ${pattern}`);
-    const base = join(root, m[1]);
+    const include = /^([A-Za-z0-9_.-]+)\/\*$/.exec(pattern);
+    if (include?.[1]) {
+      bases.push(include[1]);
+      continue;
+    }
+    const exclude = /^!(([A-Za-z0-9_.-]+)\/[A-Za-z0-9_.-]+)$/.exec(pattern);
+    if (exclude?.[1] && exclude[2] && bases.includes(exclude[2])) {
+      excluded.add(exclude[1]);
+      continue;
+    }
+    throw new Error(`unsupported workspace pattern: ${pattern}`);
+  }
+  return { bases, excluded };
+}
+
+export function listWorkspaces(root: string): Workspace[] {
+  const { bases, excluded } = parseWorkspacePatterns(readManifest(join(root, 'package.json')).workspaces ?? []);
+  const out: Workspace[] = [];
+  for (const dir of bases) {
+    const base = join(root, dir);
     if (!existsSync(base)) continue;
     for (const entry of readdirSync(base, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
+      if (!entry.isDirectory() || excluded.has(`${dir}/${entry.name}`)) continue;
       const manifestPath = join(base, entry.name, 'package.json');
-      if (existsSync(manifestPath)) out.push({ dir: `${m[1]}/${entry.name}`, manifest: readManifest(manifestPath) });
+      if (existsSync(manifestPath)) out.push({ dir: `${dir}/${entry.name}`, manifest: readManifest(manifestPath) });
     }
   }
   return out.sort((a, b) => a.dir.localeCompare(b.dir));

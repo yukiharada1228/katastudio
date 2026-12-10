@@ -30,6 +30,21 @@ describe('workspaces', () => {
     const bad = tmpRepo({ 'package.json': { workspaces: ['packages/**'] } });
     expect(() => listWorkspaces(bad)).toThrow(/unsupported workspace pattern/);
   });
+
+  it('leaves out a directory negated after its pattern (packages/starter is a template with its own lockfile)', () => {
+    const files = { 'packages/a/package.json': { name: 'a' }, 'packages/starter/package.json': { name: 'kata-starter' } };
+    const root = tmpRepo({ 'package.json': { workspaces: ['packages/*', '!packages/starter'] }, ...files });
+    expect(listWorkspaces(root).map((w) => w.dir)).toEqual(['packages/a']);
+    // npm applies a negation only to what an earlier pattern matched; other forms stay unsupported
+    for (const workspaces of [['!packages/starter', 'packages/*'], ['packages/*', '!packages/*'], ['packages/*', '!apps/x'], ['packages/*', '!packages/a/b']])
+      expect(() => listWorkspaces(tmpRepo({ 'package.json': { workspaces }, ...files })), workspaces.join(' ')).toThrow(/unsupported workspace pattern/);
+  });
+
+  it('matches what npm itself treats as workspaces in this repository', () => {
+    const dirs = listWorkspaces(process.cwd()).map((w) => w.dir);
+    expect(dirs).not.toContain('packages/starter');
+    expect(dirs).toContain('packages/analyzer-core');
+  });
 });
 
 describe('run-workspaces', () => {

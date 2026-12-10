@@ -9,7 +9,8 @@
   },
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "!packages/starter"
   ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.json && node scripts/ci/run-workspaces.ts typecheck",
