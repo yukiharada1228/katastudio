@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkLockfile, checkNpmrc, checkRepository, dependencyFieldsChanged, lockfileOnlyChanges } from '../../scripts/ci/check-lockfile.ts';
+import { checkLockfile, checkNpmrc, checkRepository, dependencyFieldsChanged, installedEntriesChanged, lockfileOnlyChanges } from '../../scripts/ci/check-lockfile.ts';
 import type { Lockfile } from '../../scripts/ci/lockfile.ts';
 import { tmpRepo } from '../helpers/tmp-repo.ts';
 
@@ -93,6 +93,20 @@ describe('lockfile check (E03-04-AT01)', () => {
     expect(lockfileOnlyChanges(['package-lock.json', 'package.json'], { dependencyChanged: () => true })).toEqual([]);
   });
 
+  it('does not count a lockfile change limited to workspace and root entries', () => {
+    const base = { 'node_modules/a': reg('a', '1.0.0'), 'node_modules/p': { resolved: 'packages/p', link: true }, 'packages/p': { name: 'p', version: '0.0.0' } };
+    const before = JSON.stringify(lock(base));
+    // a new bin of a workspace: npm copies it into the workspace entry only
+    expect(installedEntriesChanged(before, JSON.stringify(lock({ ...base, 'packages/p': { name: 'p', version: '0.0.0', bin: { p: 'dist/bin.js' } } })))).toBe(false);
+    expect(installedEntriesChanged(before, JSON.stringify(lock({ ...base, 'node_modules/a': reg('a', '1.0.1') })))).toBe(true);
+    expect(installedEntriesChanged(before, JSON.stringify(lock({ ...base, 'node_modules/b': reg('b', '1.0.0') })))).toBe(true);
+    expect(installedEntriesChanged(before, JSON.stringify(lock({ ...base, 'node_modules/p': { resolved: 'packages/q', link: true } })))).toBe(true);
+    expect(installedEntriesChanged(undefined, before)).toBe(true);
+    expect(installedEntriesChanged(before, '{')).toBe(true);
+    expect(lockfileOnlyChanges(['package-lock.json', 'README.md'], { installedChanged: () => false })).toEqual([]);
+    expect(lockfileOnlyChanges(['package-lock.json', 'README.md'], { installedChanged: () => true })).toEqual(['package-lock.json']);
+  });
+
   it('applies the rule against a git base in the CLI', () => {
     const root = tmpRepo({
       'package.json': { name: 'r', private: true, workspaces: ['packages/*'], scripts: { a: 'x' }, devDependencies: { a: '1.0.0' } },
@@ -109,6 +123,13 @@ describe('lockfile check (E03-04-AT01)', () => {
     const swapLock = (v: string) => writeFileSync(join(root, 'package-lock.json'), JSON.stringify(lock({ 'node_modules/a': reg('a', '1.0.0'), 'node_modules/b': reg('b', v) })));
     const edit = (file: string, body: object) => writeFileSync(join(root, file), JSON.stringify(body));
     const commit = () => { git('add', '-A'); git('commit', '-qm', 'c'); };
+
+    // a workspace gains a bin: only its workspace entry in the lockfile changes, no installed entry
+    edit('packages/p/package.json', { name: 'p', version: '0.0.0', bin: { p: 'dist/bin.js' } });
+    writeFileSync(join(root, 'package-lock.json'), JSON.stringify(lock({ 'node_modules/a': reg('a', '1.0.0'), 'packages/p': { name: 'p', version: '0.0.0', bin: { p: 'dist/bin.js' } } })));
+    commit();
+    expect(run().status).toBe(0);
+    edit('packages/p/package.json', { name: 'p', version: '0.0.0' });
 
     swapLock('1.0.0');
     edit('spikes/s/package.json', { name: 's', private: true, dependencies: { b: '1.0.0' } });

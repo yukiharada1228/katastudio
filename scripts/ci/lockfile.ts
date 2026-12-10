@@ -20,6 +20,7 @@ export interface LockEntry {
   inBundle?: boolean;
   hasInstallScript?: boolean;
   license?: string;
+  bin?: string | Record<string, string>; // workspace entries copy it from their package.json
   dependencies?: Record<string, string>;
   devDependencies?: Record<string, string>;
   optionalDependencies?: Record<string, string>;
