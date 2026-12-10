@@ -326,7 +326,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E29-07 (#88) | R0 | P0 | adr | high | para+human | done | Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019） | E26-03, E09-03 |
 | E29-01 (#113) | R1 | P0 | feature | medium | para | done | Drizzle標準Repositoryと永続化境界 | E09-05, E10-02 |
-| E29-02 (#127) | R1 | P0 | feature | high | para | ready | 禁止SQL・直接driver・ORM境界違反の静的検査器 | E16-01, E29-01 |
+| E29-02 (#127) | R1 | P0 | feature | high | para | done | 禁止SQL・直接driver・ORM境界違反の静的検査器 | E16-01, E29-01 |
 | E29-03 (#125) | R1 | P0 | feature | medium | para | done | PythonのDB非依存検査（禁止import・接続情報・binding） | E11-01 |
 | E29-04 (#139) | R1 | P0 | feature | medium | para | blocked | SQL例外の明示管理とmigration境界 | E26-06, E29-02 |
 | E29-05 (#150) | R1 | P0 | feature | medium | para | blocked | db:policy統一コマンドと生成プロジェクト・export先CIへの組込み | E29-03, E29-04 |
@@ -367,7 +367,7 @@
 | E32-12 (#61) | R1 | P0 | spike | high | para | done | module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合） | E03-01 |
 | E32-01 (#101) | R1 | P0 | adr | medium | para+human | done | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
 | E32-05 (#107) | R1 | P0 | feature | medium | excl | done | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
-| E32-06 (#129) | R1 | P0 | feature | medium | para | ready | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
+| E32-06 (#129) | R1 | P0 | feature | medium | para | done | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
 | E32-07 (#123) | R1 | P0 | feature | low | para | blocked | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
 | E32-02 (#118) | R1 | P0 | feature | medium | para | done | 依存resolver・決定的な追加計画・dry-run・競合検出 | E32-05 |
 | E32-10 (#134) | R1 | P0 | feature | medium | para | ready | integration point機構（CLI所有の生成登録ファイル） | E32-02 |
@@ -376,7 +376,7 @@
 | E32-09 (#169) | R1 | P0 | test | high | para | blocked | kata add の障害注入・クラッシュ復旧・並行編集試験 | E32-14 |
 | E32-11 (#158) | R1 | P0 | feature | medium | para | blocked | kata check --json 統一入口（型・Lint・テスト・build・db:policy・依存検査の集約） | E32-05, E38-04, E29-05 |
 | E32-04 (#181) | R1 | P0 | test | medium | para | blocked | standalone CLI試験と外部権限・秘密の制限検証 | E32-13, E32-07, E32-06, E32-08, E32-11, E32-09 |
-| E32-13 (#119) | R1 | P0 | feature | high | para+human | ready | kata CLI・検査プラグイン・Analyzerの配布方式（ADR-053）とモノレポ外install検証 | E32-05 |
+| E32-13 (#119) | R1 | P0 | feature | high | para+human | done | kata CLI・検査プラグイン・Analyzerの配布方式（ADR-053）とモノレポ外install検証 | E32-05 |
 | E32-14 (#157) | R1 | P0 | feature | high | para | blocked | kata add のmigration連携（schema変更を伴うモジュールの適用と復元点） | E32-03, E27-03 |
 
 ## E33 (#33) 公式モジュール
@@ -454,7 +454,7 @@
 | E38-03 (#105) | R1 | P0 | refactor | medium | excl | done | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
 | E38-06 (#116) | R1 | P0 | feature | medium | para | ready | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
 | E38-04 (#115) | R1 | P0 | feature | low | para | done | 未承認依存の検出CI（依存許可リストと例外管理） | E38-02 |
-| E38-07 (#131) | R3 | P0 | documentation | medium | para | ready | 固定依存の更新・脆弱性対応手順と互換fixture | E03-04, E38-04 |
+| E38-07 (#131) | R3 | P0 | documentation | medium | para | done | 固定依存の更新・脆弱性対応手順と互換fixture | E03-04, E38-04 |
 | E38-05 (#234) | R2 | P0 | test | medium | para | blocked | フロントエンド独立再現試験（新規プロジェクトとexport先） | E38-06, E39-05 |
 
 ## E39 (#39) Astryxデザインシステム統合・旧UI除外
