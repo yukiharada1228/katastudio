@@ -7,7 +7,11 @@ import type { SourceRange } from '../architecture/types.ts';
 export type DomainElementKind = 'entity' | 'value-object' | 'state' | 'error' | 'operation';
 
 export interface DomainElement {
-  /** `<path>#<exported name>`: unique per declaration (two contexts may declare the same name) */
+  /**
+   * `<path>#type:<exported name>` (entity, value object, state, error: type aliases) or `<path>#value:<exported name>`
+   * (operation: a `const`). Unique per declaration: two contexts may declare the same name, and one file may declare a
+   * type and a value of the same name (a module exports at most one declaration per name and space).
+   */
   id: string;
   /** the `<context>` of `packages/modules/<context>/domain/` (ADR-041) */
   context: string;

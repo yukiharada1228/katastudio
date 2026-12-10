@@ -250,6 +250,13 @@ export interface DomainSource {
   exportsOf(fileName: string): ExportedDecl[];
   /** the declared body of a non-generic type alias outside `.d.ts` files; null for anything else */
   bodyOf(key: string): TypeExpr | null;
+  /**
+   * The declared member types of a non-generic interface or class without heritage outside `.d.ts` files: the
+   * annotated types of its instance properties (constructor parameter properties included). null when the shape
+   * cannot be read from its declaration alone: another form, a merged declaration, a method, accessor, index or call
+   * signature, a computed name or a property without a type annotation (never inferred).
+   */
+  shapeOf(key: string): TypeExpr[] | null;
 }
 
 const MAX_TYPE_TEXT = 200;
@@ -290,9 +297,11 @@ export function openDomainSource(project: LoadedProject, kitFileName: string): D
     if (name) markers.set(resolveSymbol(s), name);
   }
 
+  const symbols = new Map<string, ts.Symbol>();
   const infoOf = (d: ts.Declaration, s: ts.Symbol): DeclInfo => {
     const key = keyOf(d);
     declarations.set(key, d);
+    symbols.set(key, s);
     const generic =
       (ts.isTypeAliasDeclaration(d) || ts.isInterfaceDeclaration(d) || ts.isClassDeclaration(d) || ts.isFunctionDeclaration(d)) && !!d.typeParameters?.length;
     const heritage = (ts.isInterfaceDeclaration(d) || ts.isClassDeclaration(d)) && !!d.heritageClauses?.length;
@@ -387,6 +396,33 @@ export function openDomainSource(project: LoadedProject, kitFileName: string): D
       const d = declarations.get(key);
       if (!d || !ts.isTypeAliasDeclaration(d) || d.typeParameters?.length || d.getSourceFile().isDeclarationFile) return null;
       return exprOf(d.type);
+    },
+    shapeOf(key) {
+      const d = declarations.get(key);
+      if (!d || (!ts.isInterfaceDeclaration(d) && !ts.isClassDeclaration(d))) return null;
+      if (d.typeParameters?.length || d.heritageClauses?.length || d.getSourceFile().isDeclarationFile) return null;
+      // a merged declaration (interface + interface, class + interface, a namespace) may add members elsewhere
+      if ((symbols.get(key)?.declarations?.length ?? 0) !== 1) return null;
+      const out: TypeExpr[] = [];
+      const isStatic = (m: ts.Node): boolean => ts.canHaveModifiers(m) && !!ts.getModifiers(m)?.some((x) => x.kind === ts.SyntaxKind.StaticKeyword);
+      for (const m of d.members as ts.NodeArray<ts.Node>) {
+        if (ts.isClassStaticBlockDeclaration(m) || isStatic(m) || ts.isSemicolonClassElement(m)) continue; // not part of the instance type
+        if (ts.isPropertySignature(m) || ts.isPropertyDeclaration(m)) {
+          if (!m.type || ts.isComputedPropertyName(m.name) || ts.isPrivateIdentifier(m.name)) return null;
+          out.push(exprOf(m.type));
+          continue;
+        }
+        if (ts.isConstructorDeclaration(m)) {
+          for (const p of m.parameters) {
+            if (!ts.isParameterPropertyDeclaration(p, m)) continue;
+            if (!p.type) return null;
+            out.push(exprOf(p.type));
+          }
+          continue;
+        }
+        return null;
+      }
+      return out;
     },
   };
 }

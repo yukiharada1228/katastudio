@@ -37,7 +37,7 @@
     },
     {
       "code": "domain/transition/unresolved-input",
-      "message": "input member Missing cannot be resolved to a declared state: no candidate from it",
+      "message": "input member Missing cannot be resolved to declared states or to a type that holds none: no candidate from it",
       "path": "packages/modules/orders/domain/order.ts",
       "range": {
         "endColumn": 24,
@@ -50,7 +50,7 @@
     },
     {
       "code": "domain/transition/unresolved-input",
-      "message": "input member Missing cannot be resolved to a declared state: no candidate from it",
+      "message": "input member Missing cannot be resolved to declared states or to a type that holds none: no candidate from it",
       "path": "packages/modules/orders/domain/order.ts",
       "range": {
         "endColumn": 26,
@@ -66,7 +66,7 @@
     {
       "context": "orders",
       "declaredName": "Order",
-      "id": "packages/modules/orders/domain/order.ts#OpenOrder",
+      "id": "packages/modules/orders/domain/order.ts#type:OpenOrder",
       "kind": "state",
       "name": "OpenOrder",
       "path": "packages/modules/orders/domain/order.ts",
@@ -80,7 +80,7 @@
     {
       "context": "orders",
       "declaredName": "Order",
-      "id": "packages/modules/orders/domain/order.ts#ClosedOrder",
+      "id": "packages/modules/orders/domain/order.ts#type:ClosedOrder",
       "kind": "state",
       "name": "ClosedOrder",
       "path": "packages/modules/orders/domain/order.ts",
@@ -94,7 +94,7 @@
     {
       "context": "orders",
       "declaredName": null,
-      "id": "packages/modules/orders/domain/order.ts#closeOrder",
+      "id": "packages/modules/orders/domain/order.ts#value:closeOrder",
       "kind": "operation",
       "name": "closeOrder",
       "path": "packages/modules/orders/domain/order.ts",
@@ -108,7 +108,7 @@
     {
       "context": "orders",
       "declaredName": null,
-      "id": "packages/modules/orders/domain/order.ts#archiveOrder",
+      "id": "packages/modules/orders/domain/order.ts#value:archiveOrder",
       "kind": "operation",
       "name": "archiveOrder",
       "path": "packages/modules/orders/domain/order.ts",
@@ -130,7 +130,7 @@
   ],
   "operations": [
     {
-      "element": "packages/modules/orders/domain/order.ts#archiveOrder",
+      "element": "packages/modules/orders/domain/order.ts#value:archiveOrder",
       "error": [
         {
           "element": null,
@@ -139,13 +139,13 @@
       ],
       "input": [
         {
-          "element": "packages/modules/orders/domain/order.ts#OpenOrder",
+          "element": "packages/modules/orders/domain/order.ts#type:OpenOrder",
           "name": "OpenOrder"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/orders/domain/order.ts#ClosedOrder",
+          "element": "packages/modules/orders/domain/order.ts#type:ClosedOrder",
           "name": "ClosedOrder"
         }
       ],
@@ -156,7 +156,7 @@
       }
     },
     {
-      "element": "packages/modules/orders/domain/order.ts#closeOrder",
+      "element": "packages/modules/orders/domain/order.ts#value:closeOrder",
       "error": [
         {
           "element": null,
@@ -166,7 +166,7 @@
       "input": [],
       "output": [
         {
-          "element": "packages/modules/orders/domain/order.ts#ClosedOrder",
+          "element": "packages/modules/orders/domain/order.ts#type:ClosedOrder",
           "name": "ClosedOrder"
         }
       ],
@@ -184,10 +184,10 @@
     {
       "context": "orders",
       "derivation": "declared-signature",
-      "from": "packages/modules/orders/domain/order.ts#OpenOrder",
+      "from": "packages/modules/orders/domain/order.ts#type:OpenOrder",
       "kind": "candidate",
-      "operation": "packages/modules/orders/domain/order.ts#archiveOrder",
-      "to": "packages/modules/orders/domain/order.ts#ClosedOrder"
+      "operation": "packages/modules/orders/domain/order.ts#value:archiveOrder",
+      "to": "packages/modules/orders/domain/order.ts#type:ClosedOrder"
     }
   ],
   "tsconfig": "tsconfig.json"

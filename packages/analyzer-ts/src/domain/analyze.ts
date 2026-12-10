@@ -10,8 +10,10 @@
 // - Transition candidates: between `State` elements only, from the type arguments of `Operation<I, O, E>`
 //   (`derivation: 'declared-signature'`, `kind: 'candidate'`). Unions are expanded, parentheses and non-generic local
 //   aliases followed (cycle-guarded); an entity, a generic reference, a type literal, `any`, `unknown`, an
-//   interface or class with a heritage clause and anything unresolvable are diagnostics, never dropped silently
-//   and never guessed.
+//   interface or class that holds a state or an entity or whose members cannot be read from its declaration (heritage,
+//   methods, merged or unannotated members), and anything unresolvable are diagnostics, never dropped silently and
+//   never guessed. An interface or class is a known non-state only when every member type is known and holds neither.
+// - Element ids are `<path>#type:<name>` / `<path>#value:<name>` (declaration space), unique per declaration.
 //
 // The analyzed code is parsed and type-resolved by the engine; it is never imported or executed.
 import { existsSync, realpathSync } from 'node:fs';
@@ -182,7 +184,8 @@ export function analyzeDomain(root: string, options: DomainOptions = {}): Domain
         }
         const first = m.args[0];
         const element: DomainElement = {
-          id: `${rel}#${d.name}`,
+          // the declaration space keeps a type and a value of the same name apart (`type X = State<…>` + `const X: Operation<…>`)
+          id: `${rel}#${isOperation ? 'value' : 'type'}:${d.name}`,
           context,
           kind: MARKER_KIND[m.marker],
           name: d.name,
@@ -213,6 +216,7 @@ export function analyzeDomain(root: string, options: DomainOptions = {}): Domain
     diag('domain/kit/missing', DOMAIN_KIT_PATH, null, null, 'the domain kit is not in the Program: no declaration can carry a marker');
 
   // ---- signatures and transition candidates --------------------------------------------------------------------
+  const kindOf = (key: string | null): DomainElementKind | null => (key ? (elementsByKey.get(key)?.kind ?? null) : null);
   const membersOf = (e: TypeExpr | undefined, seen: ReadonlySet<string> = new Set()): Members => {
     if (!e) return { names: [], unknown: [] };
     switch (e.t) {
@@ -228,18 +232,34 @@ export function analyzeDomain(root: string, options: DomainOptions = {}): Domain
         const t = e.target;
         if (!t || e.typeArgs) return { names: [], unknown: [e.text] };
         if (elementsByKey.has(t.key)) return { names: [{ name: t.name, key: t.key }], unknown: [] };
-        if (t.form === 'type-alias' && !t.generic && !t.ambient) {
+        const known = { names: [{ name: t.name, key: null }], unknown: [] };
+        if (t.generic) return { names: [], unknown: [e.text] };
+        // a library declaration (lib, node_modules, outside the root) cannot hold a state of the project
+        if (t.ambient) return relOf(t.fileName) === null ? known : { names: [], unknown: [e.text] };
+        if (t.form === 'type-alias') {
           const body = seen.has(t.key) ? null : source.bodyOf(t.key);
           return body ? membersOf(body, new Set([...seen, t.key])) : { names: [], unknown: [e.text] };
         }
-        // an interface / class that extends something may be a state in disguise: not guessed
-        if (t.heritage || t.generic || t.form === 'other') return { names: [], unknown: [e.text] };
-        return { names: [{ name: t.name, key: null }], unknown: [] };
+        if (t.form === 'enum') return known;
+        // an interface / class is a known non-state only when every declared member type is known and holds neither a
+        // state nor an entity; a heritage clause, a method or an unannotated member may hide one: not guessed
+        if (t.form === 'interface' || t.form === 'class') {
+          if (seen.has(t.key)) return known; // a recursive shape: its members are being checked
+          return holdsNoState(t.key, new Set([...seen, t.key])) ? known : { names: [], unknown: [e.text] };
+        }
+        return { names: [], unknown: [e.text] };
       }
     }
   };
+  const holdsNoState = (key: string, seen: ReadonlySet<string>): boolean => {
+    const shape = source.shapeOf(key);
+    if (!shape) return false;
+    return shape.every((m) => {
+      const r = membersOf(m, seen);
+      return r.unknown.length === 0 && !r.names.some((x) => kindOf(x.key) === 'state' || kindOf(x.key) === 'entity');
+    });
+  };
   const toMember = (m: { name: string; key: string | null }): SignatureMember => ({ name: m.name, element: m.key ? (elementsByKey.get(m.key)?.id ?? null) : null });
-  const kindOf = (key: string | null): DomainElementKind | null => (key ? (elementsByKey.get(key)?.kind ?? null) : null);
 
   const operations: DomainOperation[] = [];
   const transitions: TransitionCandidate[] = [];
@@ -261,8 +281,8 @@ export function analyzeDomain(root: string, options: DomainOptions = {}): Domain
       output: outs.names.map(toMember),
       error: [...errs.names.map(toMember), ...errs.unknown.map((name) => ({ name, element: null }))],
     });
-    for (const u of ins.unknown) note('domain/transition/unresolved-input', `input member ${u} cannot be resolved to a declared state: no candidate from it`);
-    for (const u of outs.unknown) note('domain/transition/unresolved-output', `output member ${u} cannot be resolved to a declared state: no candidate to it`);
+    for (const u of ins.unknown) note('domain/transition/unresolved-input', `input member ${u} cannot be resolved to declared states or to a type that holds none: no candidate from it`);
+    for (const u of outs.unknown) note('domain/transition/unresolved-output', `output member ${u} cannot be resolved to declared states or to a type that holds none: no candidate to it`);
     for (const n of ins.names.filter((x) => kindOf(x.key) === 'entity'))
       note('domain/transition/entity-input', `input ${n.name} is an entity: which of its states is meant is not declared, no candidate from it`);
     for (const n of outs.names.filter((x) => kindOf(x.key) === 'entity'))

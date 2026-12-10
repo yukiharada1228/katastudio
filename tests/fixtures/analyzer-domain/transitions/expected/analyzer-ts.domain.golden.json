@@ -13,7 +13,7 @@
   "diagnostics": [
     {
       "code": "domain/transition/unresolved-output",
-      "message": "output member RushedBooking cannot be resolved to a declared state: no candidate to it",
+      "message": "output member RushedBooking cannot be resolved to declared states or to a type that holds none: no candidate to it",
       "path": "packages/modules/booking/domain/more.ts",
       "range": {
         "endColumn": 25,
@@ -26,7 +26,7 @@
     },
     {
       "code": "domain/transition/unresolved-output",
-      "message": "output member Outcomes['done'] cannot be resolved to a declared state: no candidate to it",
+      "message": "output member Outcomes['done'] cannot be resolved to declared states or to a type that holds none: no candidate to it",
       "path": "packages/modules/booking/domain/more.ts",
       "range": {
         "endColumn": 27,
@@ -39,7 +39,7 @@
     },
     {
       "code": "domain/transition/unresolved-output",
-      "message": "output member PendingBooking[] cannot be resolved to a declared state: no candidate to it",
+      "message": "output member PendingBooking[] cannot be resolved to declared states or to a type that holds none: no candidate to it",
       "path": "packages/modules/booking/domain/more.ts",
       "range": {
         "endColumn": 26,
@@ -52,7 +52,7 @@
     },
     {
       "code": "domain/transition/unresolved-output",
-      "message": "output member Loop cannot be resolved to a declared state: no candidate to it",
+      "message": "output member Loop cannot be resolved to declared states or to a type that holds none: no candidate to it",
       "path": "packages/modules/booking/domain/more.ts",
       "range": {
         "endColumn": 25,
@@ -104,7 +104,7 @@
     },
     {
       "code": "domain/transition/unresolved-output",
-      "message": "output member { readonly status: 'retry' } cannot be resolved to a declared state: no candidate to it",
+      "message": "output member { readonly status: 'retry' } cannot be resolved to declared states or to a type that holds none: no candidate to it",
       "path": "packages/modules/booking/domain/operations.ts",
       "range": {
         "endColumn": 24,
@@ -117,7 +117,7 @@
     },
     {
       "code": "domain/transition/unresolved-input",
-      "message": "input member { readonly raw: string } cannot be resolved to a declared state: no candidate from it",
+      "message": "input member { readonly raw: string } cannot be resolved to declared states or to a type that holds none: no candidate from it",
       "path": "packages/modules/booking/domain/operations.ts",
       "range": {
         "endColumn": 27,
@@ -130,7 +130,7 @@
     },
     {
       "code": "domain/transition/unresolved-output",
-      "message": "output member Maybe<ConfirmedBooking> cannot be resolved to a declared state: no candidate to it",
+      "message": "output member Maybe<ConfirmedBooking> cannot be resolved to declared states or to a type that holds none: no candidate to it",
       "path": "packages/modules/booking/domain/operations.ts",
       "range": {
         "endColumn": 25,
@@ -185,7 +185,7 @@
     {
       "context": "booking",
       "declaredName": "Booking",
-      "id": "packages/modules/booking/domain/booking.ts#PendingBooking",
+      "id": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
       "kind": "state",
       "name": "PendingBooking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -199,7 +199,7 @@
     {
       "context": "booking",
       "declaredName": "Booking",
-      "id": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+      "id": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
       "kind": "state",
       "name": "ConfirmedBooking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -213,7 +213,7 @@
     {
       "context": "booking",
       "declaredName": "Booking",
-      "id": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+      "id": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
       "kind": "state",
       "name": "CancelledBooking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -227,7 +227,7 @@
     {
       "context": "booking",
       "declaredName": "Booking",
-      "id": "packages/modules/booking/domain/booking.ts#Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:Booking",
       "kind": "entity",
       "name": "Booking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -241,7 +241,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/more.ts#rushBooking",
+      "id": "packages/modules/booking/domain/more.ts#value:rushBooking",
       "kind": "operation",
       "name": "rushBooking",
       "path": "packages/modules/booking/domain/more.ts",
@@ -255,7 +255,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/more.ts#walkIn",
+      "id": "packages/modules/booking/domain/more.ts#value:walkIn",
       "kind": "operation",
       "name": "walkIn",
       "path": "packages/modules/booking/domain/more.ts",
@@ -269,7 +269,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/more.ts#finishBooking",
+      "id": "packages/modules/booking/domain/more.ts#value:finishBooking",
       "kind": "operation",
       "name": "finishBooking",
       "path": "packages/modules/booking/domain/more.ts",
@@ -283,7 +283,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/more.ts#splitBooking",
+      "id": "packages/modules/booking/domain/more.ts#value:splitBooking",
       "kind": "operation",
       "name": "splitBooking",
       "path": "packages/modules/booking/domain/more.ts",
@@ -297,7 +297,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/more.ts#restoreBooking",
+      "id": "packages/modules/booking/domain/more.ts#value:restoreBooking",
       "kind": "operation",
       "name": "restoreBooking",
       "path": "packages/modules/booking/domain/more.ts",
@@ -311,7 +311,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/more.ts#describeBooking",
+      "id": "packages/modules/booking/domain/more.ts#value:describeBooking",
       "kind": "operation",
       "name": "describeBooking",
       "path": "packages/modules/booking/domain/more.ts",
@@ -325,7 +325,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/more.ts#loopBooking",
+      "id": "packages/modules/booking/domain/more.ts#value:loopBooking",
       "kind": "operation",
       "name": "loopBooking",
       "path": "packages/modules/booking/domain/more.ts",
@@ -339,7 +339,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/more.ts#halfBooking",
+      "id": "packages/modules/booking/domain/more.ts#value:halfBooking",
       "kind": "operation",
       "name": "halfBooking",
       "path": "packages/modules/booking/domain/more.ts",
@@ -353,7 +353,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#settleBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:settleBooking",
       "kind": "operation",
       "name": "settleBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -367,7 +367,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#voidBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:voidBooking",
       "kind": "operation",
       "name": "voidBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -381,7 +381,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#decideBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:decideBooking",
       "kind": "operation",
       "name": "decideBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -395,7 +395,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#withdrawBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:withdrawBooking",
       "kind": "operation",
       "name": "withdrawBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -409,7 +409,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#parenBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:parenBooking",
       "kind": "operation",
       "name": "parenBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -423,7 +423,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#touchBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:touchBooking",
       "kind": "operation",
       "name": "touchBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -437,7 +437,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#closeBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:closeBooking",
       "kind": "operation",
       "name": "closeBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -451,7 +451,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#tryBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:tryBooking",
       "kind": "operation",
       "name": "tryBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -465,7 +465,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#importBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:importBooking",
       "kind": "operation",
       "name": "importBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -479,7 +479,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#quoteBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:quoteBooking",
       "kind": "operation",
       "name": "quoteBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -493,7 +493,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/operations.ts#peekBooking",
+      "id": "packages/modules/booking/domain/operations.ts#value:peekBooking",
       "kind": "operation",
       "name": "peekBooking",
       "path": "packages/modules/booking/domain/operations.ts",
@@ -507,7 +507,7 @@
     {
       "context": "booking",
       "declaredName": "BookingId",
-      "id": "packages/modules/booking/domain/values.ts#BookingId",
+      "id": "packages/modules/booking/domain/values.ts#type:BookingId",
       "kind": "value-object",
       "name": "BookingId",
       "path": "packages/modules/booking/domain/values.ts",
@@ -521,7 +521,7 @@
     {
       "context": "booking",
       "declaredName": "Money",
-      "id": "packages/modules/booking/domain/values.ts#Money",
+      "id": "packages/modules/booking/domain/values.ts#type:Money",
       "kind": "value-object",
       "name": "Money",
       "path": "packages/modules/booking/domain/values.ts",
@@ -535,7 +535,7 @@
     {
       "context": "booking",
       "declaredName": "NotificationChannel",
-      "id": "packages/modules/booking/domain/values.ts#NotificationChannel",
+      "id": "packages/modules/booking/domain/values.ts#type:NotificationChannel",
       "kind": "value-object",
       "name": "NotificationChannel",
       "path": "packages/modules/booking/domain/values.ts",
@@ -549,7 +549,7 @@
     {
       "context": "booking",
       "declaredName": "BookingError",
-      "id": "packages/modules/booking/domain/values.ts#BookingError",
+      "id": "packages/modules/booking/domain/values.ts#type:BookingError",
       "kind": "error",
       "name": "BookingError",
       "path": "packages/modules/booking/domain/values.ts",
@@ -563,7 +563,7 @@
     {
       "context": "booking",
       "declaredName": "SlotUnavailable",
-      "id": "packages/modules/booking/domain/values.ts#SlotUnavailable",
+      "id": "packages/modules/booking/domain/values.ts#type:SlotUnavailable",
       "kind": "error",
       "name": "SlotUnavailable",
       "path": "packages/modules/booking/domain/values.ts",
@@ -585,7 +585,7 @@
   ],
   "operations": [
     {
-      "element": "packages/modules/booking/domain/more.ts#describeBooking",
+      "element": "packages/modules/booking/domain/more.ts#value:describeBooking",
       "error": [
         {
           "element": null,
@@ -594,11 +594,11 @@
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         },
         {
-          "element": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
           "name": "CancelledBooking"
         }
       ],
@@ -615,16 +615,16 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/more.ts#finishBooking",
+      "element": "packages/modules/booking/domain/more.ts#value:finishBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
@@ -636,16 +636,16 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/more.ts#loopBooking",
+      "element": "packages/modules/booking/domain/more.ts#value:loopBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
@@ -657,10 +657,10 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/more.ts#restoreBooking",
+      "element": "packages/modules/booking/domain/more.ts#value:restoreBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
@@ -672,7 +672,7 @@
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
@@ -683,16 +683,16 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/more.ts#rushBooking",
+      "element": "packages/modules/booking/domain/more.ts#value:rushBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
@@ -704,16 +704,16 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/more.ts#splitBooking",
+      "element": "packages/modules/booking/domain/more.ts#value:splitBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
@@ -725,10 +725,10 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/more.ts#walkIn",
+      "element": "packages/modules/booking/domain/more.ts#value:walkIn",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
@@ -740,7 +740,7 @@
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
@@ -751,22 +751,22 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#closeBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:closeBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#Booking",
+          "element": "packages/modules/booking/domain/booking.ts#type:Booking",
           "name": "Booking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
           "name": "CancelledBooking"
         }
       ],
@@ -777,26 +777,26 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#decideBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:decideBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
           "name": "ConfirmedBooking"
         },
         {
-          "element": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
           "name": "CancelledBooking"
         }
       ],
@@ -807,17 +807,17 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#importBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:importBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
@@ -828,22 +828,22 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#parenBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:parenBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
           "name": "ConfirmedBooking"
         }
       ],
@@ -854,16 +854,16 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#peekBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:peekBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
@@ -875,22 +875,22 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#quoteBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:quoteBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/values.ts#Money",
+          "element": "packages/modules/booking/domain/values.ts#type:Money",
           "name": "Money"
         }
       ],
@@ -901,26 +901,26 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#settleBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:settleBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
           "name": "ConfirmedBooking"
         },
         {
-          "element": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
           "name": "CancelledBooking"
         }
       ],
@@ -931,22 +931,22 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#touchBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:touchBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#Booking",
+          "element": "packages/modules/booking/domain/booking.ts#type:Booking",
           "name": "Booking"
         }
       ],
@@ -957,22 +957,22 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#tryBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:tryBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
           "name": "ConfirmedBooking"
         }
       ],
@@ -983,22 +983,22 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#voidBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:voidBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
           "name": "ConfirmedBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
           "name": "CancelledBooking"
         }
       ],
@@ -1009,26 +1009,26 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/operations.ts#withdrawBooking",
+      "element": "packages/modules/booking/domain/operations.ts#value:withdrawBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/values.ts#BookingError",
+          "element": "packages/modules/booking/domain/values.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#PendingBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
           "name": "PendingBooking"
         },
         {
-          "element": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
           "name": "ConfirmedBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
           "name": "CancelledBooking"
         }
       ],
@@ -1048,88 +1048,88 @@
       "derivation": "declared-signature",
       "from": null,
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/more.ts#restoreBooking",
-      "to": "packages/modules/booking/domain/booking.ts#PendingBooking"
+      "operation": "packages/modules/booking/domain/more.ts#value:restoreBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:PendingBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
       "from": null,
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/more.ts#walkIn",
-      "to": "packages/modules/booking/domain/booking.ts#PendingBooking"
+      "operation": "packages/modules/booking/domain/more.ts#value:walkIn",
+      "to": "packages/modules/booking/domain/booking.ts#type:PendingBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#PendingBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#decideBooking",
-      "to": "packages/modules/booking/domain/booking.ts#CancelledBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:decideBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#PendingBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#decideBooking",
-      "to": "packages/modules/booking/domain/booking.ts#ConfirmedBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:decideBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#PendingBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#parenBooking",
-      "to": "packages/modules/booking/domain/booking.ts#ConfirmedBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:parenBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#PendingBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#settleBooking",
-      "to": "packages/modules/booking/domain/booking.ts#CancelledBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:settleBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#PendingBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#settleBooking",
-      "to": "packages/modules/booking/domain/booking.ts#ConfirmedBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:settleBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#PendingBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#tryBooking",
-      "to": "packages/modules/booking/domain/booking.ts#ConfirmedBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:tryBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#voidBooking",
-      "to": "packages/modules/booking/domain/booking.ts#CancelledBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:voidBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#ConfirmedBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:ConfirmedBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#withdrawBooking",
-      "to": "packages/modules/booking/domain/booking.ts#CancelledBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:withdrawBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#PendingBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:PendingBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/operations.ts#withdrawBooking",
-      "to": "packages/modules/booking/domain/booking.ts#CancelledBooking"
+      "operation": "packages/modules/booking/domain/operations.ts#value:withdrawBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
     }
   ],
   "tsconfig": "tsconfig.json"

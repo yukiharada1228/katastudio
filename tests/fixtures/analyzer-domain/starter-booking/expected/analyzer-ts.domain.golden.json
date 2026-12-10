@@ -36,7 +36,7 @@
     },
     {
       "code": "domain/transition/unresolved-input",
-      "message": "input member { readonly booking: ActiveBooking; readonly change: RescheduleRequest } cannot be resolved to a declared state: no candidate from it",
+      "message": "input member { readonly booking: ActiveBooking; readonly change: RescheduleRequest } cannot be resolved to declared states or to a type that holds none: no candidate from it",
       "path": "packages/modules/booking/domain/booking.ts",
       "range": {
         "endColumn": 37,
@@ -52,7 +52,7 @@
     {
       "context": "booking",
       "declaredName": "BookingId",
-      "id": "packages/modules/booking/domain/booking.ts#BookingId",
+      "id": "packages/modules/booking/domain/booking.ts#type:BookingId",
       "kind": "value-object",
       "name": "BookingId",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -66,7 +66,7 @@
     {
       "context": "booking",
       "declaredName": "Slot",
-      "id": "packages/modules/booking/domain/booking.ts#Slot",
+      "id": "packages/modules/booking/domain/booking.ts#type:Slot",
       "kind": "value-object",
       "name": "Slot",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -80,7 +80,7 @@
     {
       "context": "booking",
       "declaredName": "PartySize",
-      "id": "packages/modules/booking/domain/booking.ts#PartySize",
+      "id": "packages/modules/booking/domain/booking.ts#type:PartySize",
       "kind": "value-object",
       "name": "PartySize",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -94,7 +94,7 @@
     {
       "context": "booking",
       "declaredName": "Booking",
-      "id": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+      "id": "packages/modules/booking/domain/booking.ts#type:ActiveBooking",
       "kind": "state",
       "name": "ActiveBooking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -108,7 +108,7 @@
     {
       "context": "booking",
       "declaredName": "Booking",
-      "id": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+      "id": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
       "kind": "state",
       "name": "CancelledBooking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -122,7 +122,7 @@
     {
       "context": "booking",
       "declaredName": "Booking",
-      "id": "packages/modules/booking/domain/booking.ts#Booking",
+      "id": "packages/modules/booking/domain/booking.ts#type:Booking",
       "kind": "entity",
       "name": "Booking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -136,7 +136,7 @@
     {
       "context": "booking",
       "declaredName": "BookingError",
-      "id": "packages/modules/booking/domain/booking.ts#BookingError",
+      "id": "packages/modules/booking/domain/booking.ts#type:BookingError",
       "kind": "error",
       "name": "BookingError",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -150,7 +150,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/booking.ts#placeBooking",
+      "id": "packages/modules/booking/domain/booking.ts#value:placeBooking",
       "kind": "operation",
       "name": "placeBooking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -164,7 +164,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/booking.ts#rescheduleActiveBooking",
+      "id": "packages/modules/booking/domain/booking.ts#value:rescheduleActiveBooking",
       "kind": "operation",
       "name": "rescheduleActiveBooking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -178,7 +178,7 @@
     {
       "context": "booking",
       "declaredName": null,
-      "id": "packages/modules/booking/domain/booking.ts#cancelActiveBooking",
+      "id": "packages/modules/booking/domain/booking.ts#value:cancelActiveBooking",
       "kind": "operation",
       "name": "cancelActiveBooking",
       "path": "packages/modules/booking/domain/booking.ts",
@@ -200,7 +200,7 @@
   ],
   "operations": [
     {
-      "element": "packages/modules/booking/domain/booking.ts#cancelActiveBooking",
+      "element": "packages/modules/booking/domain/booking.ts#value:cancelActiveBooking",
       "error": [
         {
           "element": null,
@@ -209,13 +209,13 @@
       ],
       "input": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ActiveBooking",
           "name": "ActiveBooking"
         }
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:CancelledBooking",
           "name": "CancelledBooking"
         }
       ],
@@ -226,10 +226,10 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/booking.ts#placeBooking",
+      "element": "packages/modules/booking/domain/booking.ts#value:placeBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#BookingError",
+          "element": "packages/modules/booking/domain/booking.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
@@ -241,7 +241,7 @@
       ],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ActiveBooking",
           "name": "ActiveBooking"
         }
       ],
@@ -252,17 +252,17 @@
       }
     },
     {
-      "element": "packages/modules/booking/domain/booking.ts#rescheduleActiveBooking",
+      "element": "packages/modules/booking/domain/booking.ts#value:rescheduleActiveBooking",
       "error": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#BookingError",
+          "element": "packages/modules/booking/domain/booking.ts#type:BookingError",
           "name": "BookingError"
         }
       ],
       "input": [],
       "output": [
         {
-          "element": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+          "element": "packages/modules/booking/domain/booking.ts#type:ActiveBooking",
           "name": "ActiveBooking"
         }
       ],
@@ -280,18 +280,18 @@
     {
       "context": "booking",
       "derivation": "declared-signature",
-      "from": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+      "from": "packages/modules/booking/domain/booking.ts#type:ActiveBooking",
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/booking.ts#cancelActiveBooking",
-      "to": "packages/modules/booking/domain/booking.ts#CancelledBooking"
+      "operation": "packages/modules/booking/domain/booking.ts#value:cancelActiveBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:CancelledBooking"
     },
     {
       "context": "booking",
       "derivation": "declared-signature",
       "from": null,
       "kind": "candidate",
-      "operation": "packages/modules/booking/domain/booking.ts#placeBooking",
-      "to": "packages/modules/booking/domain/booking.ts#ActiveBooking"
+      "operation": "packages/modules/booking/domain/booking.ts#value:placeBooking",
+      "to": "packages/modules/booking/domain/booking.ts#type:ActiveBooking"
     }
   ],
   "tsconfig": "../../../tsconfig.inner.json"
