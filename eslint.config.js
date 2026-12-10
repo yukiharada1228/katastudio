@@ -18,7 +18,9 @@ export default defineConfig(
   // The UI packages' Storybook files are outside their tsconfig.json (Storybook's type definitions need skipLibCheck,
   // ADR-032 (14)); they are linted with the package's tsconfig.storybook.json.
   {
-    files: ['packages/*/.storybook/**/*.ts', 'packages/*/stories/**/*.tsx'],
-    languageOptions: { parserOptions: { projectService: false, project: ['packages/*/tsconfig.storybook.json'], tsconfigRootDir: import.meta.dirname } },
+    files: ['packages/*/.storybook/**/*.ts', 'packages/*/stories/**/*.tsx', 'apps/*/.storybook/**/*.ts', 'apps/*/stories/**/*.tsx'],
+    languageOptions: {
+      parserOptions: { projectService: false, project: ['packages/*/tsconfig.storybook.json', 'apps/*/tsconfig.storybook.json'], tsconfigRootDir: import.meta.dirname },
+    },
   },
 );
