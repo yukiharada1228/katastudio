@@ -50,17 +50,18 @@
  {
   "id": "ADR-002",
   "title": "Sandbox SDK現行版・実行基盤の構成",
-  "status": "deferred",
+  "status": "accepted",
   "context": "Sandbox SDKは1.0で全面書換えされ、preview URL発行・session・sleepAfter等が無い。自前DO＋ctx.containerで、中継・プロセス管理・idle判定・停止時保存を自作する必要がある。",
   "options": [
    "A: Sandbox SDK 1.x（自作コンポーネントを追加）",
    "B: Cloudflare Containersを直接利用",
-   "C: 別の実行基盤"
+   "C: 別の実行基盤",
+   "D: ローカル: 実行基盤を置かず、Studioのローカルサーバが利用者のPC上で開発プロセスを子プロセスとして管理する。ライフサイクルは実行基盤に依存しない純粋なドメインとPort（SandboxRuntime）で表す"
   ],
   "criteria": [
    "PTY・IDE・Previewの成立、隔離単位、egress制御、費用、beta依存の度合い"
   ],
-  "recommendation": "Spike（E02-01〜04）の実測後に決定。現時点の候補はA。",
+  "recommendation": "D（ローカル実行版）。ホスト提供を再開する場合はSpike（E02-01〜04）の実測後に決定し、その時点の候補はA。",
   "risks": [
    "public beta機能への依存、非rootが隔離境界にならない、ディスク揮発"
   ],
@@ -80,10 +81,11 @@
   ],
   "human_approval": "beta依存の受容",
   "research_findings": [
-   "npm @cloudflare/sandbox 1.0.3。境界はコンテナ（microVM）単位のみ"
+   "npm @cloudflare/sandbox 1.0.3。境界はコンテナ（microVM）単位のみ",
+   "E04-01（2026-12-10）: packages/control-domain（依存なし、src/はI/O・時刻・乱数を使わないことを静的検査）と packages/control-application（zod 4.6.7）。プロパティテストはfast-checkを追加せず、既存の慣行（packages/graph-contract）どおり固定seedの擬似乱数（mulberry32）で1,000系列を実行（ドメイン単体60入力×1,000系列、use-case 40操作×1,000系列）。stale通知の補償（reap）を外すと、use-caseのプロパティテストがseed 1で生存プロセス2つを検出して失敗した"
   ],
+  "decision": "2026-12-10、委任に基づく決定（docs/planning/delegation.md）: ローカル実行版（ADR-050）ではDを採用する。A・B・C（Sandbox SDK・Cloudflare Containers・別の実行基盤）はホスト提供専用のため、ホスト提供とともに対象外（deferred）とする。利用者のPC上でStudioのローカルサーバが生成アプリの開発プロセス（devサーバ等）を子プロセスとして管理し（E06-02）、そのライフサイクルは実行基盤に依存しない純粋なドメイン（packages/control-domain）とPort（packages/control-application の SandboxRuntime・Clock・WorkspaceRepository）で表す。設計書§7の状態機械（new→provisioning→running→stopping→stopped→provisioning、error、deleting→deleted）をそのまま使い、次の規則をドメインに持たせる。(1) 世代はライフサイクルを変える操作（start・stop・delete・再試行の起動）ごとに1つ進み、effectと完了通知は発行時の世代を持つ。現在と異なる世代の通知は拒否して状態を変えず、古い起動完了には当該世代だけを止めるreapを補償として返す。(2) 停止・削除は起動に優先する（stopping・deleting中のstartは拒否し、待たせない。provisioning中のstop・deleteは起動を上書きする）。backoff中のstopもterminateを出す。(3) 起動失敗は指数バックオフ（初期値1秒・上限30秒・5回）で再試行し、上限でerrorにする。(4) idempotencyは(owner, operation, key)を範囲とし、同じrequest hashは保存済みの応答を返し、異なるhashは409相当とする（期限の初期値24時間、成功した応答だけを記録）。(5) 状態と冪等性レコードは1回のcommitで楽観的排他により保存し、その後にeffectを実行する（分散トランザクションは置かない）。leaseとfencing token（設計書§29.14、E04-02のDO）は、利用者1人・Studioのプロセス1つのローカル版では置かず、世代照合とcommitの楽観的排他で代える。Issueのlocal_adaptationの「世代管理は不要」は、ホスト版のDOによる世代・leaseの管理を指すと解し、遅れた完了通知の拒否には世代を使う（devサーバの再起動で旧プロセスの終了・起動完了通知が遅れて届くため）。理由: E04-01の実装とプロパティテスト（2つのworkspace、各40操作の1,000系列。完了順の入替え、失敗、重複・偽の通知、クラッシュ、投入の拒否、タイマー）で、世代が減らない・存在しない世代のプロセスが生きない・deletedが最終・収束後に生存プロセスが高々1つで状態と一致する、が成立した。テスト用runtimeは独自のfencing（古い世代の起動完了の拒否）を持たず、不変条件はドメインの拒否・補償とPort契約（launchは同じworkspaceの旧プロセスを先に止める）の組合せで成立する。Port契約を外す（テスト用runtimeのlaunch時の旧プロセス停止を削る）と同じテストが失敗する（停止失敗後のstartはterminateを出さずlaunchだけを出すため、生存プロセスが2つになる）ため、SandboxRuntimeの実装（E06-02）はこの契約を守る必要がある。補償を外すと同じテストが失敗した（生存プロセス2つ等）。また、backoff中のstopで外部操作を出さない当初の設計は、停止失敗で残ったプロセスを止めないことをプロパティテストが見つけたため改めた。A（Sandbox SDK 1.x）・B・CはADR-001を改めて決定してホスト提供を再開する場合に再検討する（その場合も本ドメインとPortは流用でき、SandboxRuntimeの実装を差し替える）",
   "decision_issue": "E02-05",
-  "deferred_reason": "決定を担当するIssueが全て対象外（ローカル実行を本線とする決定、ADR-050）",
   "referenced_by_issues": [
    "E02-05",
    "E04-01",
@@ -188,7 +190,7 @@
  {
   "id": "ADR-005",
   "title": "VideoQ抽出範囲とD1経路",
-  "status": "proposed",
+  "status": "accepted",
   "context": "VideoQは既にD1実装（SQLite用schema、D1 Repository）を持つ。設計書の「D1は別途移植」は古い。",
   "options": [
    "A: D1経路のみを抽出",
@@ -219,8 +221,13 @@
   ],
   "human_approval": "",
   "research_findings": [
-   "videoq@65e242ef。D1 adapterにsqlタグ1,243箇所"
+   "videoq@65e242ef。D1 adapterにsqlタグ1,243箇所",
+   "E09-03実測（spikes/e09-03/tools/sql_inventory.py、入れ子とsql.*を含む数え方）: apps/api/src 2,058件／149ファイル、persistence/d1 1,255件／59ファイル、persistence/postgres 499件。persistence/d1 に .transaction( は0件、runD1Batch(／.batch( は75件",
+   "E09-03実測: 抽出対象のD1 Repositoryと補助12ファイルのsqlタグ90件を全件読んで分類した: 置換可能24（eq・and・or・not・isNull・gte・inArray・$countで表せる）、式として必要51（strftime・julianday・COALESCE・CAST・CASE・json_extract・instr・INSERT…SELECTの定数。うち'now'の時刻式14）、置換困難14（json_each表関数とその列、json_group_array・json_setによるJSON再構成、changes()=1、MATERIALIZED CTE）、PostgreSQL専用1",
+   "E09-03実測（workerd 1.20261123.1、Worker内のD1 binding）: db.transaction() は begin で D1_ERROR。db.batch はUNIQUE・FK違反と実行時エラー（malformed JSON）のいずれでも先行の書込を含め全体が無効。batchなしで順にawaitすると先行の書込が残る。mutation_receiptsで条件付けたbatchは前提成立で[1,1,1]、不成立でエラーなく[0,0,0]。NOT NULL列へ前提不成立時にNULLを入れるguardで全体をロールバックできた。条件付きUPDATEを2並行で実行すると1件だけ成功",
+   "E09-03実測: better-auth 1.7.28＋@better-auth/drizzle-adapter 1.7.28（provider sqlite、transaction:false）＋drizzle-orm 1.0.0-rc.6 がworkerd上のローカルD1で sign-up・sign-in・session解決・退会（FK CASCADEで account・session も削除）まで動いた。telemetry: {enabled:false} で外向き通信0件。adapterのpeer（@better-auth/core ^1.7.28）で core が2版入り型エラーになったため overrides で固定した"
   ],
+  "decision": "2026-12-10、Aを採用する（D1経路のみを抽出し、PostgreSQL経路は抽出しない）。理由: E09-03の実測（docs/spikes/E09-03.md）で、D1経路の1コンテキスト（利用者の秘密値: schema・D1 Repository・use-case・tRPC router）を、作者のみのファイル（無変更13・分割9）と新規12ファイルで、VideoQ本体なしに clean install・typecheck・test（29件）まで成立させた。Drizzle 1.0.0-rc.6（ADR-016）へは query-builders.ts の型・API名の変更（SQLiteSyncDialect→SQLiteDialect、T[\"$inferInsert\"]→InferInsertModel<T>）とdrizzle-kit設定の strict 削除、fixtureのmigration読込の変更で移れた。D1経路は db.transaction() を使わず db.batch と冪等性レコード（mutation_receipts）で原子性を得ており、その形はworkerd上のローカルD1でそのまま動いた。PostgreSQL経路は sql タグ499件と transaction 前提の原子性を持ち、D1へは作り直しになる。条件: (1) 複製は E09-01 inventory の core／optional で、作者以外のcommit・残存行が無く、AIツールのCo-authored-byも無いファイルに限り、パス・commit・sha256・除いた部分を記録する（spikes/e09-03/tools/provenance.py の条件。Co-authored-byの扱いは所有者の判断待ちのため安全側）。(2) 作者以外の行を持つcoreファイル（packages/trpc の router.ts・index.ts、apps/api の types/bindings.ts・trpc/context.ts・app.ts、lib/secret-encryption.ts）と、除外対象へ連鎖する lib/auth.ts・users 表（modern.ts）・packages/trpc/src/contracts.ts・outputs.ts は新規に書く。(3) E09-02で inventory を直す（core の context.ts・handlers/shared.ts が依存する packages/trpc/src/contracts.ts は excluded になっている。core の db/errors.ts は PostgreSQL のエラーコードしか見ず利用箇所もPostgreSQL経路だけ）。(4) sql タグは ADR-019（E29-07）の決定に従い書き直す。(5) D1で db.transaction() は使わない。前提付きの複数文更新は receipt で条件付けた db.batch とし、前提不成立は変更0件で返るので changes を見て再試行する（エラーにしたい場合はNOT NULL guard）。委任に基づく決定（docs/planning/delegation.md）",
   "decision_issue": "E09-03",
   "referenced_by_issues": [
    "E09-03",
@@ -565,9 +572,10 @@
   "related_adrs": [],
   "human_approval": "",
   "research_findings": [
-   "E13-01（2026-12-10、packages/graph-contract、zod 4.6.7）: 契約を実装し、golden fixture 4件（0件のenvelopeを含む）が正規形のバイト列で往復し、seed固定の乱数グラフ200件で入力順を入れ替えても直列化が一致した。ID衝突・dangling edge・範囲外行・絶対パス・パストラバーサル・HTMLを含むattributes・未知のkind・レイアウト座標を含む負例40件が、それぞれ理由コードつきで拒否された。レビュー指摘を受けて、同名のvalue＋type（`const Todo`＋`type Todo`）・class＋interface・function＋namespace・enum＋namespaceと、大文字小文字だけが異なるsymbol（`User`・`user`）が検証を通り、同じ空間の同名（variable＋function、interface＋type-alias）が `id-collision` になることを test/declaration-spaces.test.ts で確認した（修正前は前者が `id-collision`、後者の大文字小文字違いが `id-case-collision` で拒否されていた）"
+   "E13-01（2026-12-10、packages/graph-contract、zod 4.6.7）: 契約を実装し、golden fixture 4件（0件のenvelopeを含む）が正規形のバイト列で往復し、seed固定の乱数グラフ200件で入力順を入れ替えても直列化が一致した。ID衝突・dangling edge・範囲外行・絶対パス・パストラバーサル・HTMLを含むattributes・未知のkind・レイアウト座標を含む負例40件が、それぞれ理由コードつきで拒否された。レビュー指摘を受けて、同名のvalue＋type（`const Todo`＋`type Todo`）・class＋interface・function＋namespace・enum＋namespaceと、大文字小文字だけが異なるsymbol（`User`・`user`）が検証を通り、同じ空間の同名（variable＋function、interface＋type-alias）が `id-collision` になることを test/declaration-spaces.test.ts で確認した（修正前は前者が `id-collision`、後者の大文字小文字違いが `id-case-collision` で拒否されていた）",
+   "E13-02（2026-12-10、packages/analyzer-core、Node 26・macOS arm64で実行。CIでubuntu-24.04・macos-15の2 OSで同じ試験を実行）: 同じファイル集合を20通りの順序・逆順で与えたrevisionと、FSの列挙順を10通り（sorted・reverse・seed固定のshuffle）に変えた列挙のrevisionが一致し、別のディレクトリに置いた同じ内容のプロジェクトも同じrevisionになった（AT01）。1ファイルの1バイトの変更でrevisionが変わり、元に戻すと元の値に戻った。CRLFとLFは別のrevisionになった（AT02）。goldenと異なる出力は `GoldenMismatchError` で失敗し、unified diff（`-    \"b -> c\"`／`+    \"b -> d\"`）と更新手順を表示した（AT03）。§10.4の13件のfixture（tests/fixtures/analyzer/）が10通りの訪問順で同じ列挙・revisionになり、tests/fixtures/analyzer/revisions.golden.json と一致した。NFDの名前はNFCのパスで同じrevisionになり、symlink（ファイル・ディレクトリ・プロジェクト外・リンク切れ）はskippedでリンク先の内容（canary）が結果に出ず、リンク先を変えてもrevisionが変わらなかった。12ファイルを上限5で列挙すると6通りの順序で同じ5ファイルの部分結果になった。大文字小文字だけが異なる名前の試験は大文字小文字を区別しないmacOSの既定FSでは実行できず、Linuxでだけ実行する。レビュー指摘を受けて再測定: 修正前の `revisionOfFiles(root, ['src/ext/secret.ts'])`（`src/ext` はプロジェクト外へのsymlink）はリンク先のファイルを `text` としてhashし skipped が空だった（再現試験が修正前のコードで失敗）。修正後はファイルが列挙されず `src/ext` がskipped（reason `symlink`、`computeRevision` と同じエントリ）になり、canaryが結果に出ず、リンク先を変えてもrevisionが変わらない。symlinkのルートは実ルートと同じrevisionになる。残る制約: 確認と読み込みの間に親ディレクトリをsymlinkへ差し替える競合はNodeの同期APIでは閉じられない（ファイル自体はO_NOFOLLOWと開いた後のfstatのino比較で検出。WindowsにはO_NOFOLLOWが無い）"
   ],
-  "decision": "2026-12-10、E13-01の実装に基づく決定: Aを採用する。revisionは解析したファイル集合（作業ツリー、未コミット変更を含む）の内容hashを `sha256:<64桁の小文字16進>` で表し、envelopeの全node・edge・evidenceはその1つのrevisionに属する（evidenceごとにrevisionを持たせない）。ノードIDは `file:<path>`、`external:<ecosystem>/<package>`、symbolは `symbol:<path>#<qualifiedName>#<space>`（spaceはTypeScriptの宣言空間 value・type・namespaceで、symbolKindから決める）、その他は `<kind>:<path>#<qualifiedName>`、edgeのIDは `<kind>|<from>|<to>`（resolved以外は `<kind>|<from>|?<status>:<specifier>#<symbol>`）とし、`%`・`#`・`|`・空白・制御文字をパーセントエンコードする。行番号・解析順・レイアウトはIDに入れない。パスはプロジェクト相対のPOSIX形式・NFCに限り、大文字小文字だけが異なるパス（files・nodeのpath部分・外部パッケージ名）は拒否する。qualifiedNameは大文字小文字を区別する。レイアウト座標は契約に含めない（strictで余分なフィールドを拒否）。schemaVersionは整数で、受け入れる形かID規則を変えたら必ず増やす（互換の小改訂は設けない）。analyzerVersionは `<パッケージ名>@<semver>`。結果はschemaVersionとrevisionが同じで、同じAnalyzer名が1つの版でだけ現れる場合に限り一緒に表示・統合し、Studio・kata CLI・Verificationで版が異なる結果は別revisionの結果として扱う（`checkCombinable`）。配列は正規順序（UTF-16コード単位の文字列順）でなければ拒否し、同じグラフを同じバイト列で出す。理由: Bは未コミットの編集中の状態を表せない。IDを位置でなく宣言の識別子から作ると、無関係な行の追加でIDが変わらない。パスの区切り文字のエンコードで、空白・`#` を含むファイル名でもIDが一意に戻せる（property testで往復を確認）。大文字小文字の拒否は、E13-03でTS7のNodeHandle.pathが大文字小文字を区別しないFSで小文字化された事実への備え。symbolのIDに宣言空間を入れるのは、TypeScriptが同じスコープで同名を宣言空間ごとに宣言できる（Zodの `export const Todo = z.object(...)` と `export type Todo = z.infer<typeof Todo>`、class＋interface、function＋namespace）ため、qualifiedNameだけでは2つのnodeが同じIDになり、symbolKindは1つしか持てないので1つのnodeにも併合できないから。symbolKindでなく空間を使うのは、`function f` → `const f = () => ...` の書き換えでIDを変えないため。TypeScriptが1つの空間で併合する宣言（overload・interface同士・namespace同士・enum同士）は1つのnodeにする。大文字小文字の比較をパスに限るのは、TypeScript・Pythonの識別子は大文字小文字を区別し、`User` と `user` が同じファイルにあるのは正しいコードだから。ファイル集合のhashの計算手順と決定性の検査はE13-02で行う。委任に基づく決定（docs/planning/delegation.md）",
+  "decision": "2026-12-10、E13-01の実装に基づく決定: Aを採用する。revisionは解析したファイル集合（作業ツリー、未コミット変更を含む）の内容hashを `sha256:<64桁の小文字16進>` で表し、envelopeの全node・edge・evidenceはその1つのrevisionに属する（evidenceごとにrevisionを持たせない）。ノードIDは `file:<path>`、`external:<ecosystem>/<package>`、symbolは `symbol:<path>#<qualifiedName>#<space>`（spaceはTypeScriptの宣言空間 value・type・namespaceで、symbolKindから決める）、その他は `<kind>:<path>#<qualifiedName>`、edgeのIDは `<kind>|<from>|<to>`（resolved以外は `<kind>|<from>|?<status>:<specifier>#<symbol>`）とし、`%`・`#`・`|`・空白・制御文字をパーセントエンコードする。行番号・解析順・レイアウトはIDに入れない。パスはプロジェクト相対のPOSIX形式・NFCに限り、大文字小文字だけが異なるパス（files・nodeのpath部分・外部パッケージ名）は拒否する。qualifiedNameは大文字小文字を区別する。レイアウト座標は契約に含めない（strictで余分なフィールドを拒否）。schemaVersionは整数で、受け入れる形かID規則を変えたら必ず増やす（互換の小改訂は設けない）。analyzerVersionは `<パッケージ名>@<semver>`。結果はschemaVersionとrevisionが同じで、同じAnalyzer名が1つの版でだけ現れる場合に限り一緒に表示・統合し、Studio・kata CLI・Verificationで版が異なる結果は別revisionの結果として扱う（`checkCombinable`）。配列は正規順序（UTF-16コード単位の文字列順）でなければ拒否し、同じグラフを同じバイト列で出す。理由: Bは未コミットの編集中の状態を表せない。IDを位置でなく宣言の識別子から作ると、無関係な行の追加でIDが変わらない。パスの区切り文字のエンコードで、空白・`#` を含むファイル名でもIDが一意に戻せる（property testで往復を確認）。大文字小文字の拒否は、E13-03でTS7のNodeHandle.pathが大文字小文字を区別しないFSで小文字化された事実への備え。symbolのIDに宣言空間を入れるのは、TypeScriptが同じスコープで同名を宣言空間ごとに宣言できる（Zodの `export const Todo = z.object(...)` と `export type Todo = z.infer<typeof Todo>`、class＋interface、function＋namespace）ため、qualifiedNameだけでは2つのnodeが同じIDになり、symbolKindは1つしか持てないので1つのnodeにも併合できないから。symbolKindでなく空間を使うのは、`function f` → `const f = () => ...` の書き換えでIDを変えないため。TypeScriptが1つの空間で併合する宣言（overload・interface同士・namespace同士・enum同士）は1つのnodeにする。大文字小文字の比較をパスに限るのは、TypeScript・Pythonの識別子は大文字小文字を区別し、`User` と `user` が同じファイルにあるのは正しいコードだから。2026-12-10、E13-02の実装に基づき計算手順を決定する: revisionは `katastudio-revision-v1` の見出し行に続けて、ファイルごとに `f <内容のsha256> <path>`、辿らなかったエントリごとに `s <reason> <path>`、問題ごとに `p <code> <path>`、ファイル数の上限で打ち切った場合だけ `limit <maxFiles>` を、pathのUTF-16コード単位順に1行ずつ並べたUTF-8のsha256とする（packages/analyzer-core/src/revision.ts）。内容は生のバイト列（改行コードを正規化しない）、パスは相対POSIX・NFC。絶対パス・列挙順・mtimeは入れない。列挙はsymlinkを辿らず（skipped。`revisionOfFiles` に渡したパスも、ルートからファイルまでの各ディレクトリをlstatで確かめ、symlinkのディレクトリを経由するパスは読まずにそのリンクをskippedとし、ファイルはO_NOFOLLOWで開く。ルート自体のsymlinkは利用者が選んだディレクトリとして1度だけ実パスに解決する）、同じディレクトリで大文字小文字だけが異なる名前は全てskipped、契約のパスにできない名前は推測で別名にせず問題として記録し、`.git`・`node_modules`・ビルド出力・OSのメタデータ（`.DS_Store`・AppleDoubleの `._*`）・ローカルの秘密ファイル（`.env*`・`.dev.vars*`）は列挙もhashもしない。バイナリと巨大ファイルはhashしたうえで印を付け、Analyzerが解析を省く。ファイル数・深さの上限を超えたら正規の走査順で打ち切り部分結果とする。`.gitignore` は読まず、TypeScriptのAnalyzerはtsconfigのProgramのファイル集合を `revisionOfFiles` に渡す。理由: 同じrevisionならAnalyzerへの入力が同じになり（skippedと問題もhashに入れるため）、チェックアウト先・FSの列挙順・NFD／NFCに依らない。改行を正規化しないのは、1バイトの変更を必ず検出するため（fixtureは `.gitattributes` の `-text` で変換を止める）。symlinkを辿らないのは、プロジェクト外のファイルを解析に取り込まないため。秘密ファイルを除くのは、短い秘密が内容hashから総当たりで戻せるため。`.gitignore` を独自に解釈しないのは、E13-03で独自の走査が `._*.ts` を拾いLinuxでだけ出力が変わった実例があり、TypeScriptの解析対象はProgramが正本であるため。上限の既定値（20000ファイル・深さ64・1MiB）は暫定で、E17-01の実測で決める。ファイル集合のhashの計算手順と決定性の検査はE13-02で行う。委任に基づく決定（docs/planning/delegation.md）",
   "decision_issue": "E13-01",
   "referenced_by_issues": [
    "E36-02",

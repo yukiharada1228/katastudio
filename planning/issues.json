@@ -4988,7 +4988,9 @@
    "ST-02-AT"
   ],
   "local_adaptation": "対象外にしたE05-S01が担っていた確認のうち、生成アプリのauthモジュール（E33-01）に必要な範囲（Better AuthがWorkers・D1・Drizzleで動くこと、session）を含める",
-  "status": "planned",
+  "status": "done",
+  "outcome_final": "conditional",
+  "delivered_by": "#308",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -5011,7 +5013,7 @@
    "結果により影響を受ける後続IssueとADRを更新した（不成立の場合は代替案ADRを起票し、該当する後続Issueをblockedのままにする）",
    "検証用に作成した課金リソースを停止・削除し、発生費用の概算を記録した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:spike",
@@ -5019,8 +5021,8 @@
    "area:database",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
-   "plan:managed"
+   "plan:managed",
+   "outcome:conditional"
   ]
  },
  {
@@ -5150,7 +5152,9 @@
   "design_refs": [
    "§5, §6, §26.5"
   ],
-  "research_notes": [],
+  "research_notes": [
+   "2026-12-10（E09-03、docs/spikes/E09-03.md 第5・6・9節）: 複製は spikes/e09-03/tools/provenance.py の条件で行う（inventoryで core／optional、作者以外のcommit・残存行なし、AIツールのCo-authored-byもなし＝所有者判断待ちのため安全側。パス・commit・sha256・除いた部分を記録）。作者以外の行や除外対象への連鎖のため複製できず新規に書くもの: packages/trpc の router.ts・index.ts・contracts.ts・outputs.ts、apps/api の types/bindings.ts・trpc/context.ts・app.ts、lib/secret-encryption.ts、lib/auth.ts、users 表（schema/sqlite/modern.ts）、shared/errors.ts（Co-authored-by: Cursor）。inventory を直す: packages/trpc/src/contracts.ts を core／split（core の context.ts・handlers/shared.ts が依存）、apps/api/src/db/errors.ts を excluded（PostgreSQLのエラーコード専用で利用はPostgreSQL経路のみ）。Drizzle 1.0.0-rc.6 へは query-builders.ts の SQLiteSyncDialect→SQLiteDialect、T[\"$inferInsert\"]→InferInsertModel<T>、drizzle-kit 設定の strict 削除、fixture の migration 読込（<ts>_<name>/migration.sql）の変更で移れた"
+  ],
   "title": "VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root）",
   "summary": "E09-01のinventoryとADR-041の構成に従い、VideoQの汎用API基盤（Hono／tRPC／Zod／Drizzle D1経路、エラー処理、composition root）を動画・RAG固有コードなしで抽出し、型付きCRUDのfixtureが独立リポジトリとして型検査・テストを通過する状態にする。",
   "adr_related": [],
@@ -5481,7 +5485,8 @@
   ],
   "research_notes": [
    "VideoQの実構造は設計書§5案とも§29.9案とも一致しない（調査 docs/planning/research/01-videoq.md、08-architecture-analysis.md）。比較は2案でなく3案とする",
-   "E13-03の結果（ADR-052）: 解析エンジンの前提はTypeScript 6のclassic Compiler API。レイヤー判定に型の情報（tRPCのprocedure、Port／Adapterのimplements）を使ってよい"
+   "E13-03の結果（ADR-052）: 解析エンジンの前提はTypeScript 6のclassic Compiler API。レイヤー判定に型の情報（tRPCのprocedure、Port／Adapterのimplements）を使ってよい",
+   "2026-12-10（E09-03、docs/spikes/E09-03.md 第9節）: 案(c)の観察。(1) `sql` は永続化層に閉じ、use-case（features/*/service.ts）は Port（persistence/contracts/*）に依存しD1を知らない。(2) tRPCは routers（Zod入出力、契約パッケージ）→ ctx.call（use-case bus）→ handlers（API側）の3段。(3) composition（integrations/*）が Port と adapter を結ぶ。(4) 1コンテキストを切り出すと、契約パッケージの集約（inputs/index.ts・outputs.ts・contracts.ts）が全業務手続きを列挙しているため、ここが抽出の結合点になる。1コンテキストの抽出は verbatim 13・split 9・新規12ファイル"
   ],
   "title": "レイヤー単位・モジュール単位・VideoQ実形の構成比較ADR（ADR-041）",
   "summary": "生成アプリの構成を、(a) レイヤー単位、(b) packages/modules/<domain>/{domain,application,adapters}、(c) VideoQの実形（レイヤー先行＋内部コンテキスト分割）の3案について、予約＋決済fixtureで比較し、採択する構成と公開境界の規則を決定する。",
@@ -5526,7 +5531,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -5535,7 +5540,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -10372,7 +10377,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -10380,7 +10385,7 @@
    "area:backend",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -11826,7 +11831,8 @@
    "§9.1.1"
   ],
   "research_notes": [
-   "調査: `eslint-plugin-drizzle` のルールはdelete／updateのwhere強制の2つのみでDB-09には使えない。型情報つきカスタムルールの自作が必要。`sql` タグは `set` やdefaultの式で正規に必要な場面がある"
+   "調査: `eslint-plugin-drizzle` のルールはdelete／updateのwhere強制の2つのみでDB-09には使えない。型情報つきカスタムルールの自作が必要。`sql` タグは `set` やdefaultの式で正規に必要な場面がある",
+   "2026-12-10（E09-03、docs/spikes/E09-03.md 第7節・第4節、spikes/e09-03/results/sql-classification.json）: 抽出対象のD1 Repository等12ファイルの `sql` 90件を手で分類し、置換可能24・式として必要51（うち `'now'` の時刻式14はアプリ側で時刻をbindすれば置換可能）・置換困難14・PostgreSQL専用1。「式として必要」の型（関数式、INSERT…SELECTの定数、`'now'`）と「置換困難」の型（json_each、JSON再構成、changes()、MATERIALIZED CTE）を許容範囲の候補とする。`persistence/postgres` は499件で抽出しない（ADR-005）。`db.transaction()` はローカルD1（workerd）で必ず失敗したので禁止APIに入れる。前提付きの複数文更新は receipt で条件付けた db.batch とし、前提不成立は changes=0 で返る"
   ],
   "title": "Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019）",
   "summary": "DB-08〜13の検査対象を確定するため、Drizzleの `sql` タグのうち式として正当に必要な用途（`set` や default の式等）の扱い、禁止するAPIの一覧、例外の管理方法、静的検査で検出できない範囲を決定する。",
@@ -11870,7 +11876,7 @@
    "planning/adr-index.json のstatusを更新した",
    "Issueを閉じる際に結論ラベル（outcome:go／outcome:conditional／outcome:no-go）を付けた"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:adr",
@@ -11879,7 +11885,7 @@
    "execution:parallelizable",
    "execution:human-required",
    "risk:high",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -15046,7 +15052,8 @@
    "§22.5"
   ],
   "research_notes": [
-   "Better Authの schema生成CLIは `npx auth@latest generate`（旧 `@better-auth/cli` は更新停止）。CLIは設定を実行して読むため、生成はモジュール作成時に行い生成済みschemaをテンプレートに含める"
+   "Better Authの schema生成CLIは `npx auth@latest generate`（旧 `@better-auth/cli` は更新停止）。CLIは設定を実行して読むため、生成はモジュール作成時に行い生成済みschemaをテンプレートに含める",
+   "2026-12-10（E09-03、docs/spikes/E09-03.md 第6.3節・第8節）: better-auth・@better-auth/drizzle-adapter・@better-auth/core を同じ版に固定する（adapter の peer `^1.7.28` で core 1.7.30 が別に入り BetterAuthOptions 型が二重になって型エラーになった。spikeは overrides で解消）。ローカルD1では drizzleAdapter の `transaction: false` と `telemetry: { enabled: false }` を使う。`nodejs_compat` は外しても通ったが、版による変化に備えて付けたままにする。`transaction: false` では sign-up 等が複数の文を別々に書くため、途中失敗（例: account 作成の失敗）で user 行だけが残るかを故障注入で確認し、残るなら補償を設計する（E09-03では未検証）"
   ],
   "title": "公式authモジュール（Better Auth・Drizzle schema・adapter・middleware・UI）",
   "summary": "生成アプリ用の認証モジュール（Better Auth、Drizzle schema、認証adapter、middleware、ログインUI）を公式モジュールとして作成し、外部サービス未設定でも基本アプリとテストが起動する状態で導入できるようにする。",
@@ -20032,7 +20039,8 @@
    "OPS-01-AT"
   ],
   "local_adaptation": "workspace（Sandbox）ではなく、ローカルのプロジェクトと開発プロセス（devサーバ・解析・端末）の起動・停止・再開の状態機械とする。Durable Object・世代管理は不要",
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#307",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -20050,14 +20058,13 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
    "area:backend",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -29343,7 +29350,8 @@
   "requirement_acceptance_refs": [
    "AN-01-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#306",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -29361,7 +29369,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -29369,7 +29377,6 @@
    "area:infrastructure",
    "execution:parallelizable",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -34395,7 +34402,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -34403,7 +34410,7 @@
    "area:frontend",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },

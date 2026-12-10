@@ -102,5 +102,18 @@
  "E13-01": {
   "status": "done",
   "pr": "#303"
+ },
+ "E13-02": {
+  "status": "done",
+  "pr": "#306"
+ },
+ "E04-01": {
+  "status": "done",
+  "pr": "#307"
+ },
+ "E09-03": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#308"
  }
 }
