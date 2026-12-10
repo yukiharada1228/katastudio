@@ -124,7 +124,7 @@
           "target": {
             "type": "string",
             "pattern": "^(?!\\/)[^\\\\:\\u0000-\\u001f\\u007f]{1,1024}$",
-            "description": "project-relative POSIX path (NFC, no traversal); never under .git/.studio/.claude/.vscode/.idea/.github/node_modules, never a .env/.dev.vars file"
+            "description": "project-relative POSIX path (NFC, no traversal); at any depth never inside .git/.studio/.claude/.vscode/.idea/.github/.husky/.lefthook/node_modules, never a .env/.dev.vars file, a package manifest or lockfile, a Git hook manager config, .mcp.json, .npmrc or shell/Git config"
           },
           "sha256": {
             "type": "string",

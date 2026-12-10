@@ -19,22 +19,38 @@ const SECRET_FILE = /^(\.env(\..*)?|\.dev\.vars(\..*)?)$/;
 export const RELATIVE_PATH_PATTERN = /^(?!\/)[^\\:\u0000-\u001f\u007f]{1,1024}$/;
 
 /**
- * Locations a module may never write, compared on the case-folded path. Rationale:
- * - `.git/`, `.studio/`: Git internals and the engine's own state (journal, staging, the module lock is written by
- *   the engine from the plan, never declared as a module file).
- * - `.claude/`, `.mcp.json`: Claude Code configuration and Skills. Module Skills ship in the starter from the
- *   start; `kata add` does not write `.claude/` (a sandboxed Claude Code session cannot write it, E32-12 §8, ADR-040).
- * - `.vscode/`, `.idea/`, shell rc files, `.gitconfig`, `.gitmodules`: protected paths of the Claude Code sandbox
- *   and places that run code on the user's machine.
- * - `.github/`: CI workflows run with repository credentials; a module adding one is a supply-chain decision for
- *   a later ADR, not something `kata add` does.
- * - `node_modules/`: installed by the package manager, not placed.
+ * Directories a module may never write into, at any depth (compared per case-folded segment, so
+ * `apps/web/.claude/settings.json` is refused like `.claude/settings.json`). Rationale:
+ * - `.git`, `.studio`: Git internals (a nested `.git` is a nested repository) and the engine's own state (journal,
+ *   staging; the module lock is written by the engine from the plan, never declared as a module file).
+ * - `.claude`: Claude Code configuration and Skills; Claude Code also discovers nested `.claude/` directories (e.g.
+ *   nested skills). Module Skills ship in the starter from the start; `kata add` does not write `.claude/` anywhere
+ *   (a sandboxed Claude Code session cannot write it, E32-12 §8, ADR-040).
+ * - `.vscode`, `.idea`: editor configuration (tasks, run configurations) that runs code on the user's machine and is
+ *   a protected path of the Claude Code sandbox.
+ * - `.github`: CI workflows run with repository credentials; a module adding one is a supply-chain decision for a
+ *   later ADR, not something `kata add` does.
+ * - `.husky`, `.lefthook`: Git hook managers; P0 accepts no shell hook from a module (§22.3).
+ * - `node_modules`: installed by the package manager, not placed.
  */
-const FORBIDDEN_PREFIXES = ['.git/', '.studio/', '.claude/', '.vscode/', '.idea/', '.github/', 'node_modules/'];
-const FORBIDDEN_FILES = new Set([
+export const FORBIDDEN_DIRECTORIES: ReadonlySet<string> = new Set([
   '.git',
   '.studio',
   '.claude',
+  '.vscode',
+  '.idea',
+  '.github',
+  '.husky',
+  '.lefthook',
+  'node_modules',
+]);
+
+/**
+ * File names a module may never write, at any depth: Claude Code's MCP configuration, Git and shell configuration
+ * that runs code or changes how Git behaves, and package-manager configuration (`.npmrc` can run scripts and
+ * redirect the registry). Compared on the case-folded last segment.
+ */
+export const FORBIDDEN_FILE_NAMES: ReadonlySet<string> = new Set([
   '.mcp.json',
   '.gitconfig',
   '.gitmodules',
@@ -44,7 +60,24 @@ const FORBIDDEN_FILES = new Set([
   '.zprofile',
   '.profile',
   '.npmrc',
+  '.yarnrc',
+  '.yarnrc.yml',
+  '.pnpmfile.cjs',
+  '.pnpmfile.mjs',
 ]);
+
+/**
+ * Package manifests and lockfiles, at any depth. A module's packages are declared in `dependencies` (exact
+ * versions, ADR-031 allowlist) and the engine edits the manifest from that declaration; placing a whole
+ * `package.json` or `pyproject.toml` would bypass the pinned-version contract and could add lifecycle scripts
+ * (§22.3: no arbitrary shell hook). ADR-041's module layout has no per-module package manifest.
+ */
+const PACKAGE_MANIFEST =
+  /^(package\.json|package-lock\.json|npm-shrinkwrap\.json|yarn\.lock|pnpm-lock\.yaml|pnpm-workspace\.yaml|bun\.lockb?|deno\.jsonc?|deno\.lock|pyproject\.toml|uv\.lock|poetry\.lock|pdm\.lock|pipfile(\.lock)?|setup\.py|setup\.cfg|requirements[^/]*\.(txt|in)|constraints[^/]*\.txt)$/;
+
+/** Git hook manager and pre-commit runner configuration, at any depth (§22.3: no shell hook in P0). */
+const HOOK_CONFIG =
+  /^(\.pre-commit-config\.ya?ml|\.pre-commit-hooks\.ya?ml|\.?lefthook(-local)?\.(ya?ml|json|jsonc|toml)|\.?simple-git-hooks(\.c?js|\.mjs|\.json)?|\.lintstagedrc(\.[a-z]+)?|lint-staged\.config\.[a-z]+|\.huskyrc(\.[a-z]+)?)$/;
 
 export type PathProblem =
   | 'empty'
@@ -59,7 +92,9 @@ export type PathProblem =
   | 'reserved-name'
   | 'trailing-dot-or-space'
   | 'secret-file'
-  | 'forbidden-location';
+  | 'forbidden-location'
+  | 'package-manifest'
+  | 'hook-config';
 
 /** Syntactic problems of a relative path, independent of where it is used. */
 export function relativePathProblem(p: string): PathProblem | null {
@@ -87,7 +122,12 @@ export function projectTargetProblem(p: string): PathProblem | null {
   const folded = foldPath(p);
   const segments = folded.split('/');
   if (segments.some((s) => SECRET_FILE.test(s))) return 'secret-file';
-  if (FORBIDDEN_FILES.has(folded) || FORBIDDEN_PREFIXES.some((pre) => folded.startsWith(pre))) return 'forbidden-location';
+  // Every segment, including the last: a file named `.git` is a gitfile that points Git elsewhere.
+  if (segments.some((s) => FORBIDDEN_DIRECTORIES.has(s))) return 'forbidden-location';
+  const name = segments[segments.length - 1]!;
+  if (FORBIDDEN_FILE_NAMES.has(name)) return 'forbidden-location';
+  if (PACKAGE_MANIFEST.test(name)) return 'package-manifest';
+  if (HOOK_CONFIG.test(name)) return 'hook-config';
   return null;
 }
 
@@ -105,7 +145,7 @@ function pathSchema(check: (p: string) => PathProblem | null, description: strin
 /** A project-relative path that a module places or edits. */
 export const ProjectTargetPathSchema = pathSchema(
   projectTargetProblem,
-  'project-relative POSIX path (NFC, no traversal); never under .git/.studio/.claude/.vscode/.idea/.github/node_modules, never a .env/.dev.vars file',
+  'project-relative POSIX path (NFC, no traversal); at any depth never inside .git/.studio/.claude/.vscode/.idea/.github/.husky/.lefthook/node_modules, never a .env/.dev.vars file, a package manifest or lockfile, a Git hook manager config, .mcp.json, .npmrc or shell/Git config',
 );
 
 /** A project-relative path in a diagnostic or lock (any project file, but syntactically safe). */

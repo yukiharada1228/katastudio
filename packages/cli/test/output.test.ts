@@ -19,6 +19,14 @@ describe('golden outputs (AT02)', () => {
   });
 });
 
+describe('output: data', () => {
+  it('accepts a command-specific payload without forbidden keys', () => {
+    const o = clone(fixture<CommandOutput>('golden/add-success.json')) as unknown as Record<string, unknown>;
+    o.data = { modules: [{ name: 'auth', version: '0.1.0', requiredSecrets: ['BETTER_AUTH_SECRET'] }], count: 1 };
+    expect(validate(CommandOutputSchema, o).ok).toBe(true);
+  });
+});
+
 describe('output: negative', () => {
   const success = fixture<CommandOutput>('golden/add-success.json');
   const conflict = fixture<CommandOutput>('golden/add-conflict.json');
@@ -43,6 +51,10 @@ describe('output: negative', () => {
     ['file content in a change', success, (o) => ((o.changes as Record<string, unknown>[])[0]!.content = 'x'), 'changes.0', /Unrecognized key/],
     ['create with a preimage', success, (o) => ((o.changes as Record<string, unknown>[])[0]!.preimageSha256 = 'a'.repeat(64)), 'changes.0', /do not match action create/],
     ['unknown command', success, (o) => (o.command = 'deploy'), 'command', /Invalid option/],
+    ['file content in data', success, (o) => (o.data = { content: 'x' }), 'data.content', /ADR-025/],
+    ['env in data', success, (o) => (o.data = { env: { SECRET: 'x' } }), 'data.env', /ADR-025/],
+    ['nested credential key in data', success, (o) => (o.data = { modules: [{ name: 'auth', apiKey: 'x' }] }), 'data.modules.0.apiKey', /ADR-025/],
+    ['database rows in data', success, (o) => (o.data = { table: { rows: [] } }), 'data.table.rows', /ADR-025/],
   ];
   it.each(cases)('rejects: %s', (_n, base, fn, path, message) => {
     const o = clone(base) as unknown as Record<string, unknown>;

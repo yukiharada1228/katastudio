@@ -7,6 +7,7 @@
 import { z } from 'zod';
 import { GitCommitSchema, MULTI_LINE_PATTERN, Sha256Schema } from './common.ts';
 import { COMMAND_STATUSES, EXIT_CODE_VALUES, STATUS_EXIT_CODE } from './exit-codes.ts';
+import { SECRET_LIKE_KEY } from './lock.ts';
 import { ProjectPathSchema } from './paths.ts';
 
 export const OUTPUT_SCHEMA_VERSION = 1;
@@ -82,6 +83,30 @@ export const RecoveryFileSchema = z.strictObject({
   state: z.enum(['applied', 'not-applied', 'moved-aside', 'foreign']),
 });
 
+/**
+ * Keys `data` may not use at any depth: names that would carry file content, environment variables or database
+ * values, and credential-like names (the lock's {@link SECRET_LIKE_KEY}). This is a guard until each command fixes
+ * its own strict `data` schema (E32-05 and later); it cannot stop a value under an innocent key (ADR-025 RISK).
+ */
+export const FORBIDDEN_DATA_KEY = /^(contents?|body|raw|bytes|base64|env|environment|vars|rows?|records?|values?)$/i;
+/** Keys that list secret *names* (ADR-025: unset secrets are reported by name), exempt from the credential-key guard. */
+const SECRET_NAME_LIST_KEY = /^((required|missing|unset)Secrets|[a-z][A-Za-z0-9]*Names)$/;
+const DATA_MAX_DEPTH = 8;
+
+function dataKeyProblems(value: unknown, path: (string | number)[], report: (path: (string | number)[], message: string) => void): void {
+  if (path.length > DATA_MAX_DEPTH * 2) {
+    report(path, `data nests deeper than ${DATA_MAX_DEPTH} levels`);
+    return;
+  }
+  if (Array.isArray(value)) value.forEach((v, i) => dataKeyProblems(v, [...path, i], report));
+  else if (value !== null && typeof value === 'object')
+    for (const [k, v] of Object.entries(value)) {
+      if (FORBIDDEN_DATA_KEY.test(k) || (SECRET_LIKE_KEY.test(k) && !SECRET_NAME_LIST_KEY.test(k)))
+        report([...path, k], 'data key would carry file content, environment, database values or a credential (ADR-025)');
+      else dataKeyProblems(v, [...path, k], report);
+    }
+}
+
 export const CommandOutputSchema = z
   .strictObject({
     schemaVersion: z.literal(OUTPUT_SCHEMA_VERSION),
@@ -103,8 +128,12 @@ export const CommandOutputSchema = z
     recovery: z.array(RecoveryFileSchema).optional(),
     data: z
       .record(z.string().regex(/^[a-z][A-Za-z0-9]{0,63}$/), z.unknown())
+      .superRefine((d, ctx) => dataKeyProblems(d, [], (path, message) => ctx.addIssue({ code: 'custom', path, message })))
       .optional()
-      .meta({ description: 'command-specific payload; each command fixes its own schema (E32-05 and later)' }),
+      .meta({
+        description:
+          'command-specific payload; each command fixes its own strict schema (E32-05 and later). Until then no key at any depth may name content, env, rows/values or a credential',
+      }),
   })
   .superRefine((o, ctx) => {
     const issue = (path: string[], message: string) => ctx.addIssue({ code: 'custom', path, message });

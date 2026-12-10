@@ -8,10 +8,10 @@
 
 | スキーマ | 対象 | 要点 |
 |---|---|---|
-| `ModuleManifestSchema` | 公式モジュールの `manifest.json` | name、version（semver、build metadata不可）、coreCompatibility（`A`・`>=A`・`>=A <B` のみ）、requires／provides／conflicts、dependencies（npm・PyPIとも完全固定版）、files（source・target・sha256・module×layer）、integrationPoints（固定の統合点ID。対象ファイルはcoreが決める）、migration、skills、requiredSecrets（名前・用途・必須のみ）、externalCapabilities、checks、persistence（§29.5）。全objectがstrict |
+| `ModuleManifestSchema` | 公式モジュールの `manifest.json` | name、version（semver、build metadata不可）、coreCompatibility（`A`・`>=A`・`>=A <B` のみ）、requires／provides／conflicts、dependencies（npm・PyPIとも完全固定版）、files（source・target・sha256・module×layer）、integrationPoints（固定の統合点ID。対象ファイルはcoreが決める）、migration、skills、requiredSecrets（名前・用途・必須のみ）、externalCapabilities、checks、persistence（§29.5）。全objectがstrict。filesの配置先は大文字小文字を畳んでセグメントごとに比べ、どの深さでも `.git`・`.studio`・`.claude`・`.vscode`・`.idea`・`.github`・`.husky`・`.lefthook`・`node_modules` の中、`.env*`・`.dev.vars*`・`.mcp.json`・`.npmrc`・シェル／Gitの設定、パッケージのmanifest・lockfile（`package.json`・`pyproject.toml` 等。依存は `dependencies` で宣言する）、Gitフック管理の設定を拒否する |
 | `ModuleLockSchema` | `.studio/modules.lock.json` | 版、manifest hash、registry（bundled・CLI版・registryCommit）、生成器の版、installSeq、導入revision、dirty導入の印、planDigest、inputs（秘密を除く短い値）、ファイルごとの所有区分と導入時hash、共有ファイルへの構造化した編集、依存、依存解決結果、適用migration。E32-12 §9.3の3-way更新用の項目 |
 | `RegistryIndexSchema` | CLIに同梱するregistryの索引 | manifestのパスは `<name>/<version>/manifest.json` に固定し、sha256を持つ。URLの欄は無い |
-| `CommandOutputSchema` | 全コマンド共通の `--json` 出力 | schemaVersion、command、operationId、status、exitCode、dryRun、revision、planDigest、diagnostics（ruleId・severity・sourcePath・sourceRange・message）、changes／conflicts／recovery（hashだけ）、data |
+| `CommandOutputSchema` | 全コマンド共通の `--json` 出力 | schemaVersion、command、operationId、status、exitCode、dryRun、revision、planDigest、diagnostics（ruleId・severity・sourcePath・sourceRange・message）、changes／conflicts／recovery（hashだけ）、data（コマンド固有。形は各コマンドの実装〔E32-05以降〕で固定する。それまではどの深さでも content・env・rows・values・資格情報らしいキーを拒否するだけで、無害な名前の値は検査できない。ADR-025のRISK） |
 | `EXIT_CODES`・`STATUS_EXIT_CODE`・`hookExitCode()` | 終了コード表とClaude Code Hookへの写像 | 下表 |
 
 用語は `planDigest` に統一する（設計書§22.2・§24.2の `planHash` は同義で、別の欄を作らない）。

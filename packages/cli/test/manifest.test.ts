@@ -30,6 +30,20 @@ describe('manifest: positive', () => {
   });
 });
 
+describe('manifest: ordinary targets stay allowed', () => {
+  it.each([
+    'apps/web/src/auth/package-json-viewer.tsx',
+    'apps/web/src/claude/settings.ts',
+    'docs/modules/auth.md',
+    'apps/web/src/hooks/use-session.ts',
+    'services/python/app/requirements.py',
+  ])('%s', (target) => {
+    const m = clone(auth) as unknown as Mutable;
+    m.files[4]!.target = target;
+    expect(validate(ModuleManifestSchema, m).ok).toBe(true);
+  });
+});
+
 describe('manifest: negative (AT01)', () => {
   const cases: [string, (m: Mutable) => void, string, RegExp][] = [
     ['unknown top-level field', (m) => (m.postInstall = 'curl x | sh'), '', /Unrecognized key/],
@@ -65,6 +79,30 @@ describe('manifest: negative (AT01)', () => {
     ['.studio target', (m) => (m.files[4]!.target = '.studio/modules.lock.json'), 'files.4.target', /forbidden-location/],
     ['.github workflow', (m) => (m.files[4]!.target = '.github/workflows/x.yml'), 'files.4.target', /forbidden-location/],
     ['.mcp.json', (m) => (m.files[4]!.target = '.mcp.json'), 'files.4.target', /forbidden-location/],
+    // Forbidden directories and protected names apply at any depth (review of PR #324).
+    ['nested .claude settings', (m) => (m.files[4]!.target = 'apps/web/.claude/settings.json'), 'files.4.target', /forbidden-location/],
+    ['nested .claude skill', (m) => (m.files[4]!.target = 'apps/web/.claude/skills/x/SKILL.md'), 'files.4.target', /forbidden-location/],
+    ['nested .vscode tasks', (m) => (m.files[4]!.target = 'apps/web/.vscode/tasks.json'), 'files.4.target', /forbidden-location/],
+    ['nested .git config', (m) => (m.files[4]!.target = 'apps/.git/config'), 'files.4.target', /forbidden-location/],
+    ['nested .GitHub (case-folded)', (m) => (m.files[4]!.target = 'apps/web/.GitHub/workflows/x.yml'), 'files.4.target', /forbidden-location/],
+    ['nested node_modules', (m) => (m.files[4]!.target = 'apps/web/node_modules/x/index.js'), 'files.4.target', /forbidden-location/],
+    ['nested .idea', (m) => (m.files[4]!.target = 'services/python/.idea/workspace.xml'), 'files.4.target', /forbidden-location/],
+    ['nested .studio', (m) => (m.files[4]!.target = 'apps/.studio/journal.json'), 'files.4.target', /forbidden-location/],
+    ['gitfile named .git', (m) => (m.files[4]!.target = 'apps/web/.git'), 'files.4.target', /forbidden-location/],
+    ['nested .npmrc', (m) => (m.files[4]!.target = 'apps/api/.npmrc'), 'files.4.target', /forbidden-location/],
+    ['nested .mcp.json', (m) => (m.files[4]!.target = 'apps/web/.mcp.json'), 'files.4.target', /forbidden-location/],
+    // Package manifests, lockfiles and Git hook managers bypass the pinned dependencies and the no-shell-hook rule.
+    ['root package.json', (m) => (m.files[4]!.target = 'package.json'), 'files.4.target', /package-manifest/],
+    ['nested Package.json (case-folded)', (m) => (m.files[4]!.target = 'apps/web/Package.json'), 'files.4.target', /package-manifest/],
+    ['package-lock.json', (m) => (m.files[4]!.target = 'package-lock.json'), 'files.4.target', /package-manifest/],
+    ['pyproject.toml', (m) => (m.files[4]!.target = 'services/python/pyproject.toml'), 'files.4.target', /package-manifest/],
+    ['uv.lock', (m) => (m.files[4]!.target = 'services/python/uv.lock'), 'files.4.target', /package-manifest/],
+    ['requirements file', (m) => (m.files[4]!.target = 'services/python/requirements-dev.txt'), 'files.4.target', /package-manifest/],
+    ['.husky pre-commit', (m) => (m.files[4]!.target = '.husky/pre-commit'), 'files.4.target', /forbidden-location/],
+    ['pre-commit config', (m) => (m.files[4]!.target = '.pre-commit-config.yaml'), 'files.4.target', /hook-config/],
+    ['lefthook config', (m) => (m.files[4]!.target = 'lefthook.yml'), 'files.4.target', /hook-config/],
+    ['simple-git-hooks config', (m) => (m.files[4]!.target = '.simple-git-hooks.json'), 'files.4.target', /hook-config/],
+    ['lint-staged config', (m) => (m.files[4]!.target = 'lint-staged.config.js'), 'files.4.target', /hook-config/],
     ['windows reserved name', (m) => (m.files[4]!.target = 'apps/web/src/con.ts'), 'files.4.target', /reserved-name/],
     ['trailing dot', (m) => (m.files[4]!.target = 'apps/web/src/x.ts.'), 'files.4.target', /trailing-dot/],
     ['not NFC', (m) => (m.files[4]!.target = 'apps/web/src/cafe\u0301.ts'), 'files.4.target', /not-nfc/],

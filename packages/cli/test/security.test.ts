@@ -28,6 +28,8 @@ function attempts(): [string, ReturnType<typeof validate>][] {
   o1.env = { BETTER_AUTH_SECRET: CANARY };
   const o2 = clone(out);
   ((o2.changes as M[])[0]!).content = CANARY;
+  const o3 = clone(out);
+  o3.data = { content: `API_KEY=${CANARY}`, env: { SECRET: CANARY } };
   return [
     ['manifest requiredSecrets.value', validate(ModuleManifestSchema, m1)],
     ['manifest NAME=value', validate(ModuleManifestSchema, m2)],
@@ -36,6 +38,7 @@ function attempts(): [string, ReturnType<typeof validate>][] {
     ['lock multi-line input', validate(ModuleLockSchema, l2)],
     ['output env', validate(CommandOutputSchema, o1)],
     ['output file content', validate(CommandOutputSchema, o2)],
+    ['output data content/env', validate(CommandOutputSchema, o3)],
   ];
 }
 
