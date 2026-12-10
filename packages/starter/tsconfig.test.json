@@ -4,5 +4,7 @@
   "compilerOptions": {
     "types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types"]
   },
-  "include": ["apps/api/src/**/*.ts", "packages/**/*.ts", "test/**/*.ts"]
+  "include": ["apps/api/src/**/*.ts", "packages/**/*.ts", "test/**/*.ts"],
+  // Run by Node (they spawn tsc and ESLint): tsconfig.node.json.
+  "exclude": ["test/boundaries/**"]
 }
