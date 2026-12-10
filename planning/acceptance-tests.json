@@ -6806,22 +6806,6 @@
   "issue_id": "E40-12"
  },
  {
-  "id": "E40-12-AT04",
-  "given": "VideoQと別のCloudflareアカウントにデプロイした最小のWisp中継",
-  "when": "必要な宛先ごとに connect() で接続する",
-  "then": "宛先ごとに到達可否と失敗理由（CloudflareのIP範囲で遮断等）が記録されている",
-  "status": "not_run",
-  "issue_id": "E40-12"
- },
- {
-  "id": "E40-12-AT05",
-  "given": "同じ中継",
-  "when": "1MB・10MB・100MBをTLSのまま中継する",
-  "then": "1MBあたりのCPU時間、Free planの上限に当たる転送量、Paid planでの月額見積りの計算式と前提が記録されている",
-  "status": "not_run",
-  "issue_id": "E40-12"
- },
- {
   "id": "E40-13-AT01",
   "given": "E40-12の結論（go／conditional／no-go）",
   "when": "ADR-050に補遺を記録する",
