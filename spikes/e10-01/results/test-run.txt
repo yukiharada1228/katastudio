@@ -1,0 +1,21 @@
+
+> test
+> node --test test/*.test.ts fixtures/*/test/*.test.ts
+
+✔ layer fixture: create -> confirm -> payment (in-memory adapters through the tRPC router) (2.356583ms)
+✔ module fixture: create -> confirm -> payment (in-memory adapters through the tRPC router) (2.359541ms)
+✔ videoq-shape fixture: create -> confirm -> payment (in-memory adapters through the tRPC router) (2.753833ms)
+✔ the recorded results/measure.json equals a fresh run (deterministic, not hand-edited) (2.046958ms)
+✔ every fixture type-checks and passes its own rule set (0.065084ms)
+✔ negative injections: which rule sets detect which violation (N01-N13) (0.126834ms)
+✔ screen -> procedure -> use-case -> port -> adapter -> table chains (0.070875ms)
+✔ scenarios: every after-state type-checks, passes the rules and keeps the chain extractable (0.119292ms)
+✔ VideoQ extraction (E09-03 files re-placed under each option) (10.92175ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25090.491666

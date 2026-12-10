@@ -1,0 +1,46 @@
+{
+  "option": "a-layer",
+  "elements": [
+    { "type": "shared-kernel", "pattern": "packages/domain/shared/**" },
+    { "type": "domain-public", "pattern": "packages/domain/{context}/index.ts" },
+    { "type": "domain", "pattern": "packages/domain/{context}/**" },
+    { "type": "application-public", "pattern": "packages/application/{context}/index.ts" },
+    { "type": "application", "pattern": "packages/application/{context}/**" },
+    { "type": "adapter", "pattern": "packages/adapters/**" },
+    { "type": "infrastructure", "pattern": "packages/infrastructure/**" },
+    { "type": "contracts", "pattern": "packages/contracts/{context}.ts" },
+    { "type": "composition", "pattern": "apps/api/src/composition.ts" },
+    { "type": "http", "pattern": "apps/api/src/routers/{context}.ts" },
+    { "type": "http", "pattern": "apps/api/src/*.ts" },
+    { "type": "web-page", "pattern": "apps/web/src/pages/**" },
+    { "type": "web", "pattern": "apps/web/src/**" }
+  ],
+  "allow": {
+    "domain": ["shared-kernel", "domain-public"],
+    "domain-public": ["domain", "shared-kernel"],
+    "application": ["domain-public", "application-public", "shared-kernel"],
+    "application-public": ["application", "domain-public", "shared-kernel"],
+    "adapter": ["application-public", "domain-public", "infrastructure", "shared-kernel"],
+    "http": ["application-public", "contracts", "shared-kernel"],
+    "web-page": ["web"]
+  },
+  "allowTypeOnly": { "web": ["http"] },
+  "externals": {
+    "adapter": ["drizzle-orm"],
+    "infrastructure": ["drizzle-orm"],
+    "contracts": ["zod"],
+    "http": ["@trpc/server"],
+    "web": ["@trpc/client"]
+  },
+  "contextPairs": [["payment", "booking"]],
+  "publicTypes": ["domain-public", "application-public", "contracts"],
+  "noSelfPublic": false,
+  "compositionRoots": ["composition"],
+  "roles": {
+    "screen": ["web-page"],
+    "procedure": ["http"],
+    "usecase": ["application"],
+    "adapter": ["adapter"],
+    "schema": ["infrastructure"]
+  }
+}

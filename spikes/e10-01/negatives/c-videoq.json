@@ -1,0 +1,119 @@
+[
+  {
+    "id": "N01",
+    "title": "Domain imports the ORM package",
+    "file": "apps/api/src/domain/booking/booking.ts",
+    "code": "import { eq as _n01 } from 'drizzle-orm';",
+    "expect": [
+      "external"
+    ]
+  },
+  {
+    "id": "N02",
+    "title": "Domain imports a concrete adapter (type-only)",
+    "file": "apps/api/src/domain/booking/booking.ts",
+    "code": "import type { createMemoryBookingsRepository as _N02 } from '../../persistence/memory/bookings.ts';",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N03",
+    "title": "Use-case imports a concrete adapter",
+    "file": "apps/api/src/features/booking/service.ts",
+    "code": "import { createD1BookingsRepository as _n03 } from '../../persistence/d1/bookings.ts';",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N04",
+    "title": "Use-case imports a Drizzle table",
+    "file": "apps/api/src/features/booking/service.ts",
+    "code": "import { bookings as _n04 } from '../../db/schema/sqlite/index.ts';",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N05",
+    "title": "Web imports the server composition at runtime",
+    "file": "apps/web/src/pages/booking-form.ts",
+    "code": "import { composeInMemory as _n05 } from '../../../api/src/composition.ts';",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N06",
+    "title": "Context dependency that is not allowed (booking -> payment)",
+    "file": "apps/api/src/features/booking/service.ts",
+    "code": "import { createPaymentService as _n06 } from '../payment/service.ts';",
+    "expect": [
+      "context"
+    ]
+  },
+  {
+    "id": "N07",
+    "title": "Private import inside an allowed context pair (payment -> booking internal file)",
+    "file": "apps/api/src/features/payment/service.ts",
+    "code": "import type { Booking as _N07 } from '../../domain/booking/booking.ts';",
+    "expect": [
+      "private-import"
+    ]
+  },
+  {
+    "id": "N08",
+    "title": "Runtime import cycle",
+    "file": "apps/api/src/features/booking/service.ts",
+    "code": "import { bookingService as _n08 } from '../../integrations/booking.ts';",
+    "expect": [
+      "cycle"
+    ]
+  },
+  {
+    "id": "N09",
+    "title": "tRPC router imports a persistence adapter directly (bypasses the composition root)",
+    "file": "apps/api/src/trpc/handlers/booking.ts",
+    "code": "import { createMemoryBookingsRepository as _n09 } from '../../persistence/memory/bookings.ts';",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N10",
+    "title": "Domain loads an adapter with a dynamic import",
+    "file": "apps/api/src/domain/booking/booking.ts",
+    "code": "export const _n10 = () => import('../../persistence/memory/bookings.ts');",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N11",
+    "title": "Use-case imports the database type (type-only ORM leak)",
+    "file": "apps/api/src/features/booking/service.ts",
+    "code": "import type { Db as _N11 } from '../../db/d1/connection.ts';",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N12",
+    "title": "Use-case imports the ORM package",
+    "file": "apps/api/src/features/booking/service.ts",
+    "code": "import { eq as _n12 } from 'drizzle-orm';",
+    "expect": [
+      "external"
+    ]
+  },
+  {
+    "id": "N13",
+    "title": "Booking persistence adapter reads the payment context's table",
+    "file": "apps/api/src/persistence/d1/bookings.ts",
+    "code": "import { payments as _n13 } from '../../db/schema/sqlite/index.ts';",
+    "expect": [
+      "context"
+    ]
+  }
+]

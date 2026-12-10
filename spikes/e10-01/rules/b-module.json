@@ -1,0 +1,43 @@
+{
+  "option": "b-module",
+  "elements": [
+    { "type": "shared-kernel", "pattern": "packages/shared/**" },
+    { "type": "platform", "pattern": "packages/platform/**" },
+    { "type": "module-public", "pattern": "packages/modules/{context}/index.ts" },
+    { "type": "contracts", "pattern": "packages/modules/{context}/contracts.ts" },
+    { "type": "domain", "pattern": "packages/modules/{context}/domain/**" },
+    { "type": "application", "pattern": "packages/modules/{context}/application/**" },
+    { "type": "adapter", "pattern": "packages/modules/{context}/adapters/**" },
+    { "type": "composition", "pattern": "apps/api/src/composition.ts" },
+    { "type": "app-api", "pattern": "apps/api/src/*.ts" },
+    { "type": "web-page", "pattern": "apps/web/src/pages/**" },
+    { "type": "web", "pattern": "apps/web/src/**" }
+  ],
+  "allow": {
+    "domain": ["shared-kernel"],
+    "application": ["domain", "shared-kernel"],
+    "adapter": ["application", "domain", "contracts", "platform", "shared-kernel", "module-public"],
+    "module-public": ["domain", "application", "adapter", "contracts"],
+    "platform": ["shared-kernel"],
+    "app-api": ["module-public", "platform"],
+    "web-page": ["web"]
+  },
+  "allowTypeOnly": { "web": ["app-api"] },
+  "externals": {
+    "adapter": ["drizzle-orm"],
+    "contracts": ["zod"],
+    "platform": ["@trpc/server", "drizzle-orm"],
+    "web": ["@trpc/client"]
+  },
+  "contextPairs": [["payment", "booking"]],
+  "publicTypes": ["module-public"],
+  "noSelfPublic": true,
+  "compositionRoots": ["composition"],
+  "roles": {
+    "screen": ["web-page"],
+    "procedure": ["adapter"],
+    "usecase": ["application"],
+    "adapter": ["adapter"],
+    "schema": ["adapter"]
+  }
+}

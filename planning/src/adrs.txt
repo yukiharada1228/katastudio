@@ -602,17 +602,28 @@ REQ CLI-01
 FIND E32-12（2026-12-10）: Claude Codeのサンドボックスの文書（code.claude.com/docs/en/sandboxing、2026-12-10取得）は書込みを作業ディレクトリ・per-user temp directory・追加ディレクトリに限り、作業ディレクトリ内でも `.claude` の設定・`.claude/skills`／agents／commands／hooks・`.mcp.json`・`.vscode`・`.idea`・`.git/hooks`・`.git/config` 等を保護パスとして拒否する。@anthropic-ai/sandbox-runtime 0.0.83のmacOSプロファイルはシグナルを同じサンドボックス内に限る。これをまねた自作Seatbeltプロファイル（Claude Codeのプロファイルではない）で、通常の適用は4方式とも成功、`.claude/skills` への配置は書込み可否の試験で置換前に終了コード4、試験なしでは置換途中のEPERMを戻して4。サンドボックス内からサンドボックス外の生きているプロセスの排他は生死不明（EPERM）となり、120秒前の排他は取り除かれた。実際のClaude Codeでの確認は所有者の手動確認（docs/spikes/E32-12.md §10 M-1）で未実施
 
 # ADR-041 | ドメイン単位構成
+STATUS accepted
+DEC 2026-12-10、E10-01の比較fixtureの実測に基づく決定（docs/spikes/E10-01.md）: Bを修正して採用する。(1) 配置規則（生成アプリ）: `packages/modules/<context>/domain/`（純粋な型・関数・エラー。外部パッケージなし）、`packages/modules/<context>/application/`（use-caseと `ports.ts`。Portは使う側のモジュールが持つ）、`packages/modules/<context>/adapters/`（Portの実装〔Drizzle・インメモリ〕と、そのモジュールの表 `schema.ts`）、`packages/modules/<context>/adapters/router.ts`（tRPC router。永続化Adapterと別の要素種別とし、use-caseを直接呼ぶ）、`packages/modules/<context>/contracts.ts`（Zod入出力）、`packages/modules/<context>/index.ts`（唯一の公開入口）。モジュールの外は `packages/shared/`（純粋な共有型。Result等）、`packages/platform/`（tRPCのinit・Db型等の技術基盤。業務を持たない）、`apps/api/src/router.ts`（各モジュールのrouterの集約とAppRouter型）、`apps/api/src/composition.ts`（composition root。PortとAdapterを結ぶ唯一の場所。D1 bindingからdrizzle()を作るのもここだけ）、`apps/api/src/db-schema.ts`（drizzle-kitが読む全表の列挙）、`apps/web/src/`（画面）。P0ではモジュールはnpm workspaceパッケージにせず、1つのTypeScriptプロジェクト内のディレクトリとし、境界は静的規則で検査する。小規模な機能に不要なファイル・抽象化を強制しない（use-caseは関数1つでよく、Portは外部副作用か差替えが要る所だけに置く）。(2) 公開境界規則: 他モジュールと apps/* はモジュールを `index.ts` からだけimportする。モジュール内から自分の `index.ts` をimportしない。モジュール間の依存は規則に列挙した対（from→to）だけを許し、モジュール単位の循環を禁止する。モジュール間の呼出は、呼ぶ側のapplicationが持つPortをcomposition rootで相手の公開関数に結ぶ（相手のuse-caseを直接importしない）。モジュール間の外部キーは、参照する側のschemaが参照先の `index.ts` から表をimportし、その向きが許可対と一致する場合だけ許す。画面（apps/web）はサーバ側を `import type { AppRouter }` だけで参照する。tRPC procedureはuse-case関数を直接呼び、文字列キーのuse-case bus（VideoQの `ctx.call('<name>')`）を使わない。type-onlyのimportも層の規則の対象とする（ADR-006）。(3) 規則ID体系: 規則セットの版を `architecture-rules@1` とし、template・kata CLI（kata check）・Analyzer・CI・Skillsは同じ版を参照する。規則IDは `arch/<group>/<name>` とし、groupは place（配置: module-layout・composition-root）、dep（層: domain-pure・application-ports・adapter-inward・http-adapter-no-persistence・web-type-only）、ext（外部パッケージの許可）、mod（モジュール間: allowed-pairs）、pub（公開境界: index-only・no-self-index）、cycle（runtime・module）、chain（procedure-direct-call）、unknown（unclassified・unresolved。合格扱いしない）とする。スキーマと検査器はE10-03で実装し、IDと意味はここで固定する。理由: 同じ予約＋決済の業務を3案で実装し（spikes/e10-01、各29〜37ファイル、型検査エラー0、tRPC routerを通したsmoke test成功）、同じ意図の負例13件を注入した結果、全件を静的規則で検出したのはB（routerを独立した要素種別にした規則、b-module-split）だけだった（A 12件、B（分けない場合）12件、C 11件）。Aは表・Adapterのパスにコンテキストが無く、他コンテキストの表の参照を検出できない。Cは公開入口が無く非公開ファイルへのimportを検出できず、表の集約にもコンテキストが無い。画面→procedure→use-case→Port→Adapter→表の関連は、AとBは3件とも型情報だけで辿れたが、Cはprocedure→use-caseが文字列キーのため型では0件で、handler表のキーとの命名規約に頼る必要があった（設計書§29.10はdynamic dispatchをunknownとする）。変更局所性は、予約の取消の追加でA 8ファイル・6領域、B 6ファイル・2領域、C 8ファイル・3領域、新しいコンテキストの追加でA 13・7領域、B 13・3領域、C 18・4領域（Cは集約6ファイルと規則の対応表の変更が要る）で、Bが最も狭い。規則の大きさはA 41、B 36（分けた場合43）、C 52で、Cだけコンテキスト追加時に規則の変更が要る。VideoQからの抽出コストはCが0（移動0）に対しBは移動22・import指定子の書換え25件・verbatimでなくなるファイル4件と最大だが、抽出は一度きりの費用で、構造は以後の全変更と解析に効く。VideoQから引き継ぐ性質（use-caseはPortに依存しD1を知らない、Zod入出力、composition rootだけが結ぶ）はBでも成り立つ。ライセンス（ADR-049）は3案で差が無い。委任に基づく決定（docs/planning/delegation.md）
 CTX 生成アプリの構成。VideoQの実形は設計書のどちらの案とも異なる。
 OPT A: レイヤー単位
 OPT B: modules/<domain>/{domain,application,adapters}
 OPT C: VideoQ実形（レイヤー先行＋内部コンテキスト分割）
 CRIT 変更局所性、可視化の根拠、生成CLIの単純さ、抽出コスト
-REC 比較fixture（E10-01）後に人間が決定。
+CRIT 必須: 依存規則を機械検査できること、画面からデータまでの関連を静的に抽出できること（満たさない案は採択しない）
+REC Bを修正して採用（routerを独立した要素種別にし、procedureからuse-caseを直接呼ぶ）。
 RISK 採択後の変更コストが大きい
-VER E10-01
+RISK 公開入口 `index.ts` がadapterまで再exportすると、モジュール間の1辺がモジュールをまたぐ実行時の循環になる（E10-01の負例N06・N13で5〜6ファイルの循環）。E10-02で再exportの範囲を決める
+RISK VideoQ抽出（E09-02）でファイルの移動とimportの書換えが要り、verbatimの複製4件がsplitになる
+RISK Claude Codeが配置規則に従えるかは未計測（領域数・規則数は代理指標）。fixtureは小規模で、大規模での規則数・解析時間は未計測
+VER E10-01（spikes/e10-01: npm test、npm run measure）、E10-02、E10-03、E36-01
 OWN E10-01
 REQ ARC-05
-HUM 採択構成の承認
+HUM 採択構成の決定: 委任に基づき実装担当が決定（2026-12-10、docs/planning/delegation.md）。所有者へ報告し、所有者はいつでも覆せる
+FIND E10-01（2026-12-10、Node 26.13.1、TypeScript 6.0.3 Compiler API、@trpc/server 11.36.8、drizzle-orm 1.0.0-rc.6、zod 4.6.7）: 3案のfixtureは A 29ファイル・272行、B 29ファイル・288行、C 37ファイル・340行。import辺（内部実行時／型のみ／外部）は A 31／32／8、B 35／30／9、C 39／34／12。パスからコンテキストが決まらないファイルは A 13、B 9、C 19
+FIND E10-01の負例13件（同じ意図を各案のパスで注入）: 検出は A 12（他コンテキストの表の参照を未検出）、B 12（routerからの永続化Adapterの直接importを未検出）、Bでrouterを要素種別に分けた規則 13、C 11（非公開ファイルへのimportと他コンテキストの表の参照を未検出）
+FIND E10-01の関連抽出（画面のtRPC呼出3件）: A・Bは画面→procedure→use-case→Port→Adapter→表を型情報だけで3件とも辿れた。Cはprocedure→use-caseが `ctx.call('<name>')` のため型では0件、handler表のキーとの命名規約で3件
+FIND E10-01の変更シナリオ（ファイル／ディレクトリ／領域）: 予約の取消 A 8／6／6、B 6／5／2、C 8／8／3。人数の追加 A 6／6／6、B 6／6／3、C 7／7／4。新しいコンテキスト A 13／8／7、B 13／6／3、C 18／14／4（Cは規則の対応表の変更も要る）
+FIND E10-01のVideoQ抽出の置き直し（E09-03のVideoQ由来22ファイル）: 移動 A 20、B 22、C 0。import指定子の書換え A 19、B 25、C 0。verbatimでなくなるファイル A 4、B 4、C 0
 
 # ADR-042 | evidence graph
 STATUS accepted

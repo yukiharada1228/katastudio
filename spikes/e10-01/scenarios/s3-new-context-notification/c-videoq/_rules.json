@@ -1,0 +1,194 @@
+{
+  "option": "c-videoq",
+  "elements": [
+    {
+      "type": "shared-kernel",
+      "pattern": "packages/domain/src/**"
+    },
+    {
+      "type": "trpc-router",
+      "pattern": "packages/trpc/src/routers/{context}.ts"
+    },
+    {
+      "type": "trpc-aggregate",
+      "pattern": "packages/trpc/src/inputs/index.ts"
+    },
+    {
+      "type": "trpc-input",
+      "pattern": "packages/trpc/src/inputs/{context}.ts"
+    },
+    {
+      "type": "trpc-aggregate",
+      "pattern": "packages/trpc/src/*.ts"
+    },
+    {
+      "type": "domain",
+      "pattern": "apps/api/src/domain/{context}/**"
+    },
+    {
+      "type": "feature",
+      "pattern": "apps/api/src/features/{context}/**"
+    },
+    {
+      "type": "port",
+      "pattern": "apps/api/src/persistence/contracts/{context}.ts"
+    },
+    {
+      "type": "adapter",
+      "pattern": "apps/api/src/persistence/d1/{context}.ts"
+    },
+    {
+      "type": "adapter",
+      "pattern": "apps/api/src/persistence/memory/{context}.ts"
+    },
+    {
+      "type": "schema-aggregate",
+      "pattern": "apps/api/src/db/schema/sqlite/index.ts"
+    },
+    {
+      "type": "schema",
+      "pattern": "apps/api/src/db/schema/sqlite/{context}.ts"
+    },
+    {
+      "type": "db",
+      "pattern": "apps/api/src/db/d1/**"
+    },
+    {
+      "type": "integration",
+      "pattern": "apps/api/src/integrations/**"
+    },
+    {
+      "type": "handler-shared",
+      "pattern": "apps/api/src/trpc/handlers/shared.ts"
+    },
+    {
+      "type": "handler",
+      "pattern": "apps/api/src/trpc/handlers/{context}.ts"
+    },
+    {
+      "type": "bus",
+      "pattern": "apps/api/src/application/**"
+    },
+    {
+      "type": "composition",
+      "pattern": "apps/api/src/composition.ts"
+    },
+    {
+      "type": "web-page",
+      "pattern": "apps/web/src/pages/**"
+    },
+    {
+      "type": "web",
+      "pattern": "apps/web/src/**"
+    }
+  ],
+  "contextMap": {
+    "bookings": "booking",
+    "payments": "payment",
+    "notices": "notification"
+  },
+  "allow": {
+    "domain": [
+      "shared-kernel"
+    ],
+    "feature": [
+      "domain",
+      "port",
+      "shared-kernel"
+    ],
+    "port": [
+      "domain"
+    ],
+    "adapter": [
+      "port",
+      "domain",
+      "schema-aggregate",
+      "db"
+    ],
+    "schema-aggregate": [
+      "schema"
+    ],
+    "handler": [
+      "feature",
+      "handler-shared"
+    ],
+    "handler-shared": [
+      "shared-kernel",
+      "trpc-aggregate"
+    ],
+    "bus": [
+      "trpc-aggregate"
+    ],
+    "trpc-router": [
+      "trpc-aggregate",
+      "trpc-input"
+    ],
+    "trpc-aggregate": [
+      "trpc-input",
+      "trpc-router"
+    ],
+    "web-page": [
+      "web"
+    ]
+  },
+  "allowTypeOnly": {
+    "web": [
+      "trpc-aggregate"
+    ]
+  },
+  "externals": {
+    "adapter": [
+      "drizzle-orm"
+    ],
+    "schema": [
+      "drizzle-orm"
+    ],
+    "db": [
+      "drizzle-orm"
+    ],
+    "handler-shared": [
+      "@trpc/server"
+    ],
+    "trpc-router": [],
+    "trpc-input": [
+      "zod"
+    ],
+    "trpc-aggregate": [
+      "zod",
+      "@trpc/server"
+    ],
+    "web": [
+      "@trpc/client"
+    ]
+  },
+  "contextPairs": [
+    [
+      "payment",
+      "booking"
+    ]
+  ],
+  "compositionRoots": [
+    "composition",
+    "integration"
+  ],
+  "roles": {
+    "screen": [
+      "web-page"
+    ],
+    "procedure": [
+      "trpc-router"
+    ],
+    "handler": [
+      "handler"
+    ],
+    "usecase": [
+      "feature"
+    ],
+    "adapter": [
+      "adapter"
+    ],
+    "schema": [
+      "schema"
+    ]
+  }
+}

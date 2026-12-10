@@ -1,0 +1,135 @@
+{
+  "description": "Where each VideoQ-derived file of the E09-03 extraction (spikes/e09-03/PROVENANCE.json, modes verbatim and split) would live under each option. c-videoq keeps the VideoQ paths. The assignment for a-layer and b-module is the implementer's (E10-01) reading of each file's role; it is a judgement, not a measurement.",
+  "files": {
+    "apps/api/src/application/errors.ts": {
+      "a-layer": "packages/application/shared/errors.ts",
+      "b-module": "packages/shared/application-errors.ts"
+    },
+    "apps/api/src/application/use-case-bus.ts": {
+      "a-layer": "packages/application/shared/use-case-bus.ts",
+      "b-module": "packages/platform/use-case-bus.ts"
+    },
+    "apps/api/src/db/d1/connection.ts": {
+      "a-layer": "packages/infrastructure/database/d1/connection.ts",
+      "b-module": "packages/platform/db/d1/connection.ts"
+    },
+    "apps/api/src/db/d1/query-builders.ts": {
+      "a-layer": "packages/infrastructure/database/d1/query-builders.ts",
+      "b-module": "packages/platform/db/d1/query-builders.ts"
+    },
+    "apps/api/src/db/materialized-cte.ts": {
+      "a-layer": "packages/infrastructure/database/materialized-cte.ts",
+      "b-module": "packages/platform/db/materialized-cte.ts"
+    },
+    "apps/api/src/db/schema/sqlite/better-auth.ts": {
+      "a-layer": "packages/infrastructure/database/schema/better-auth.ts",
+      "b-module": "packages/modules/auth/adapters/schema.ts"
+    },
+    "apps/api/src/db/schema/sqlite/columns.ts": {
+      "a-layer": "packages/infrastructure/database/schema/columns.ts",
+      "b-module": "packages/platform/db/columns.ts"
+    },
+    "apps/api/src/db/schema/sqlite/index.ts": {
+      "a-layer": "packages/infrastructure/database/schema/index.ts",
+      "b-module": "apps/api/src/db-schema.ts"
+    },
+    "apps/api/src/db/schema/sqlite/mutation-receipts.ts": {
+      "a-layer": "packages/infrastructure/database/schema/mutation-receipts.ts",
+      "b-module": "packages/platform/db/mutation-receipts.ts"
+    },
+    "apps/api/src/features/account/service.ts": {
+      "a-layer": "packages/application/account/service.ts",
+      "b-module": "packages/modules/account/application/service.ts"
+    },
+    "apps/api/src/integrations/account-credentials.ts": {
+      "a-layer": "apps/api/src/composition/account-credentials.ts",
+      "b-module": "apps/api/src/composition/account-credentials.ts"
+    },
+    "apps/api/src/persistence/contracts/user-secrets.ts": {
+      "a-layer": "packages/application/account/ports.ts",
+      "b-module": "packages/modules/account/application/ports.ts"
+    },
+    "apps/api/src/persistence/d1/auth.ts": {
+      "a-layer": "packages/adapters/persistence/d1/auth.ts",
+      "b-module": "packages/modules/auth/adapters/d1-auth.ts"
+    },
+    "apps/api/src/persistence/d1/user-secrets.ts": {
+      "a-layer": "packages/adapters/persistence/d1/user-secrets.ts",
+      "b-module": "packages/modules/account/adapters/d1-user-secrets.ts"
+    },
+    "apps/api/src/trpc/handlers/account.ts": {
+      "a-layer": "apps/api/src/trpc/handlers/account.ts",
+      "b-module": "packages/modules/account/adapters/handlers.ts"
+    },
+    "apps/api/src/trpc/handlers/shared.ts": {
+      "a-layer": "apps/api/src/trpc/handlers/shared.ts",
+      "b-module": "packages/platform/trpc/handlers-shared.ts"
+    },
+    "apps/api/test/persistence/contracts/user-secrets.contract.ts": {
+      "a-layer": "packages/application/account/test/user-secrets.contract.ts",
+      "b-module": "packages/modules/account/test/user-secrets.contract.ts"
+    },
+    "apps/api/test/persistence/d1-fixture.ts": {
+      "a-layer": "packages/adapters/test/d1-fixture.ts",
+      "b-module": "packages/platform/test/d1-fixture.ts"
+    },
+    "packages/trpc/src/context.ts": {
+      "a-layer": "apps/api/src/trpc/context.ts",
+      "b-module": "packages/platform/trpc/context.ts"
+    },
+    "packages/trpc/src/init.ts": {
+      "a-layer": "apps/api/src/trpc/init.ts",
+      "b-module": "packages/platform/trpc/init.ts"
+    },
+    "packages/trpc/src/inputs/account.ts": {
+      "a-layer": "packages/contracts/account.ts",
+      "b-module": "packages/modules/account/contracts.ts"
+    },
+    "packages/trpc/src/routers/account.ts": {
+      "a-layer": "apps/api/src/routers/account.ts",
+      "b-module": "packages/modules/account/adapters/router.ts"
+    }
+  },
+  "newFiles": {
+    "packages/trpc/src/contracts.ts": {
+      "a-layer": "apps/api/src/trpc/contracts.ts",
+      "b-module": "packages/platform/trpc/contracts.ts"
+    },
+    "packages/trpc/src/index.ts": {
+      "a-layer": "apps/api/src/router.ts",
+      "b-module": "apps/api/src/router.ts"
+    },
+    "packages/trpc/src/outputs.ts": {
+      "a-layer": "packages/contracts/outputs.ts",
+      "b-module": "packages/platform/trpc/outputs.ts"
+    },
+    "packages/trpc/src/inputs/index.ts": {
+      "a-layer": "packages/contracts/index.ts",
+      "b-module": "packages/platform/trpc/inputs.ts"
+    },
+    "packages/trpc/src/router.ts": {
+      "a-layer": "apps/api/src/router.ts",
+      "b-module": "apps/api/src/router.ts"
+    },
+    "apps/api/src/types/bindings.ts": {
+      "a-layer": "apps/api/src/types/bindings.ts",
+      "b-module": "apps/api/src/types/bindings.ts"
+    },
+    "apps/api/src/lib/user-secret-crypto.ts": {
+      "a-layer": "packages/adapters/crypto/user-secret-crypto.ts",
+      "b-module": "packages/modules/account/adapters/user-secret-crypto.ts"
+    },
+    "apps/api/src/lib/spike-auth.ts": {
+      "a-layer": "packages/adapters/auth/spike-auth.ts",
+      "b-module": "packages/modules/auth/adapters/spike-auth.ts"
+    },
+    "apps/api/src/shared/errors.ts": {
+      "a-layer": "packages/domain/shared/errors.ts",
+      "b-module": "packages/shared/errors.ts"
+    },
+    "apps/api/src/db/schema/sqlite/users.ts": {
+      "a-layer": "packages/infrastructure/database/schema/users.ts",
+      "b-module": "packages/modules/auth/adapters/users-schema.ts"
+    }
+  }
+}
