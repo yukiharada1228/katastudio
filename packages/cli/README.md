@@ -6,7 +6,7 @@
 
 ## コマンド（E32-05）
 
-binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。導入・呼出しの方式（グローバル導入の可否、`npx --no kata` 等）は ADR-051（提案中）と ADR-053（E32-13）が決めるため、ここでは定めない。`kata --version` も ADR-051 の推奨（KataStudioであることの判別）に関わるため、決定まで置かない。
+binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。配布はADR-053（E32-13）のとおり、`scripts/pack-distribution.mjs` が作るtarballを生成アプリの `vendor/katastudio/` に置き `file:` 依存で入れる（npmへは公開しない。`private: true`）。生成アプリでは `kata` をnpm scripts か `npx --no kata` で呼び、素の `npx kata` やグローバル導入は使わない（ローカルに無いと同名の第三者パッケージを取得し得るため。`docs/operations/distribution.md`）。パッケージ名・bin名の最終決定は ADR-051（提案中）に従う。`kata --version` も ADR-051 の推奨（KataStudioであることの判別）に関わるため、決定まで置かない。
 
 | コマンド | 内容 |
 |---|---|
