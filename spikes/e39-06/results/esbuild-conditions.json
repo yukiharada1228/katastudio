@@ -1,0 +1,19 @@
+{
+ "esbuild": "0.28.2",
+ "default": {
+  "ok": true,
+  "coreDist": 428,
+  "coreSrc": 0,
+  "sampleSrc": []
+ },
+ "source": {
+  "ok": true,
+  "coreDist": 0,
+  "coreSrc": 428,
+  "sampleSrc": [
+   "node_modules/@astryxdesign/core/src/hooks/useCommittedRef.ts",
+   "node_modules/@astryxdesign/core/src/utils/isRenderable.ts",
+   "node_modules/@astryxdesign/core/src/utils/getNodeText.ts"
+  ]
+ }
+}

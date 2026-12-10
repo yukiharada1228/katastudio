@@ -1,0 +1,104 @@
+[
+ {
+  "file": "src/index.css",
+  "optimize": false,
+  "firstLayerStatement": "@layer properties;",
+  "ok": true,
+  "order": [
+   "properties",
+   "reset",
+   "theme",
+   "base",
+   "astryx-base",
+   "astryx-theme",
+   "components",
+   "utilities"
+  ],
+  "conditional": []
+ },
+ {
+  "file": "src/index.css",
+  "optimize": true,
+  "firstLayerStatement": "@layer components;",
+  "ok": true,
+  "order": [
+   "properties",
+   "reset",
+   "theme",
+   "base",
+   "astryx-base",
+   "astryx-theme",
+   "components",
+   "utilities"
+  ],
+  "conditional": []
+ },
+ {
+  "file": "src/index.wrong.css",
+  "optimize": false,
+  "firstLayerStatement": "@layer properties;",
+  "ok": false,
+  "order": [
+   "properties",
+   "theme",
+   "base",
+   "reset",
+   "astryx-base",
+   "astryx-theme",
+   "utilities",
+   "components"
+  ],
+  "conditional": []
+ },
+ {
+  "file": "src/index.wrong.css",
+  "optimize": true,
+  "firstLayerStatement": "@layer components;",
+  "ok": false,
+  "order": [
+   "properties",
+   "theme",
+   "base",
+   "reset",
+   "astryx-base",
+   "astryx-theme",
+   "utilities",
+   "components"
+  ],
+  "conditional": []
+ },
+ {
+  "file": "src/index.bundle.css",
+  "optimize": false,
+  "firstLayerStatement": "@layer properties;",
+  "ok": false,
+  "order": [
+   "properties",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "reset",
+   "astryx-base",
+   "astryx-theme"
+  ],
+  "conditional": []
+ },
+ {
+  "file": "src/index.bundle.css",
+  "optimize": true,
+  "firstLayerStatement": "@layer components;",
+  "ok": false,
+  "order": [
+   "properties",
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "reset",
+   "astryx-base",
+   "astryx-theme"
+  ],
+  "conditional": []
+ }
+]

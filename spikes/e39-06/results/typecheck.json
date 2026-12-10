@@ -1,0 +1,140 @@
+{
+ "cases": [
+  {
+   "name": "all",
+   "config": "tsconfig.json",
+   "extraArgs": [],
+   "compiler": "ts7",
+   "exit": 0,
+   "errors": [],
+   "declarationFiles": 506,
+   "astryxDeclarationFiles": 102,
+   "storybookDeclarationFiles": 40,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "all",
+   "config": "tsconfig.json",
+   "extraArgs": [],
+   "compiler": "ts6",
+   "exit": 0,
+   "errors": [],
+   "declarationFiles": 506,
+   "astryxDeclarationFiles": 102,
+   "storybookDeclarationFiles": 40,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "all-libcheck",
+   "config": "tsconfig.json",
+   "extraArgs": [
+    "--skipLibCheck",
+    "false"
+   ],
+   "compiler": "ts7",
+   "exit": 1,
+   "errors": [
+    "TS2578 node_modules/@storybook/react/dist/chunk-ojHmM-yX.d.ts:1026:86",
+    "TS2344 node_modules/@storybook/react/dist/chunk-ojHmM-yX.d.ts:1026:196",
+    "TS2578 node_modules/@storybook/react/dist/chunk-ojHmM-yX.d.ts:1072:176",
+    "TS2344 node_modules/@storybook/react/dist/chunk-ojHmM-yX.d.ts:1072:221"
+   ],
+   "declarationFiles": 506,
+   "astryxDeclarationFiles": 102,
+   "storybookDeclarationFiles": 40,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "all-libcheck",
+   "config": "tsconfig.json",
+   "extraArgs": [
+    "--skipLibCheck",
+    "false"
+   ],
+   "compiler": "ts6",
+   "exit": 2,
+   "errors": [
+    "TS2578 node_modules/@storybook/react/dist/chunk-ojHmM-yX.d.ts:1026:86",
+    "TS2344 node_modules/@storybook/react/dist/chunk-ojHmM-yX.d.ts:1026:196",
+    "TS2578 node_modules/@storybook/react/dist/chunk-ojHmM-yX.d.ts:1072:176",
+    "TS2344 node_modules/@storybook/react/dist/chunk-ojHmM-yX.d.ts:1072:221"
+   ],
+   "declarationFiles": 506,
+   "astryxDeclarationFiles": 102,
+   "storybookDeclarationFiles": 40,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "app-libcheck",
+   "config": "tsconfig.app.json",
+   "extraArgs": [],
+   "compiler": "ts7",
+   "exit": 0,
+   "errors": [],
+   "declarationFiles": 181,
+   "astryxDeclarationFiles": 102,
+   "storybookDeclarationFiles": 0,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "app-libcheck",
+   "config": "tsconfig.app.json",
+   "extraArgs": [],
+   "compiler": "ts6",
+   "exit": 0,
+   "errors": [],
+   "declarationFiles": 181,
+   "astryxDeclarationFiles": 102,
+   "storybookDeclarationFiles": 0,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "node-libcheck",
+   "config": "tsconfig.node.json",
+   "extraArgs": [],
+   "compiler": "ts7",
+   "exit": 0,
+   "errors": [],
+   "declarationFiles": 236,
+   "astryxDeclarationFiles": 0,
+   "storybookDeclarationFiles": 0,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "node-libcheck",
+   "config": "tsconfig.node.json",
+   "extraArgs": [],
+   "compiler": "ts6",
+   "exit": 0,
+   "errors": [],
+   "declarationFiles": 240,
+   "astryxDeclarationFiles": 0,
+   "storybookDeclarationFiles": 0,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "storybook-skiplib",
+   "config": "tsconfig.storybook.json",
+   "extraArgs": [],
+   "compiler": "ts7",
+   "exit": 0,
+   "errors": [],
+   "declarationFiles": 500,
+   "astryxDeclarationFiles": 102,
+   "storybookDeclarationFiles": 40,
+   "filesOutsideSpike": 0
+  },
+  {
+   "name": "storybook-skiplib",
+   "config": "tsconfig.storybook.json",
+   "extraArgs": [],
+   "compiler": "ts6",
+   "exit": 0,
+   "errors": [],
+   "declarationFiles": 500,
+   "astryxDeclarationFiles": 102,
+   "storybookDeclarationFiles": 40,
+   "filesOutsideSpike": 0
+  }
+ ]
+}

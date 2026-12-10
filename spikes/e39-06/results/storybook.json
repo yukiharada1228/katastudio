@@ -1,0 +1,114 @@
+{
+ "preview-light": {
+  "inspect": {
+   "layerOrderCSSOM": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "4px"
+   },
+   "button": {
+    "borderTopLeftRadius": "0px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(0, 0, 0, 0.06)",
+    "borderTopLeftRadius": "10px",
+    "paddingLeft": "12px",
+    "color": "rgb(0, 0, 0)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(255, 255, 255)",
+    "surfaceToken": "rgb(255, 255, 255)"
+   },
+   "html": {
+    "dataTheme": "light",
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "light"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+  },
+  "verdict": {
+   "utilitiesWin": true,
+   "utilityBeatsAstryxBase": true,
+   "bridgeResolves": true,
+   "astryxButtonStyled": true
+  },
+  "errors": [],
+  "externalRequests": []
+ },
+ "preview-dark": {
+  "inspect": {
+   "layerOrderCSSOM": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ],
+   "utility": {
+    "paddingTop": "24px",
+    "marginTop": "12px",
+    "borderTopWidth": "4px"
+   },
+   "button": {
+    "borderTopLeftRadius": "0px",
+    "hasTestId": true
+   },
+   "primaryButton": {
+    "backgroundColor": "rgba(255, 255, 255, 0.1)",
+    "borderTopLeftRadius": "10px",
+    "paddingLeft": "12px",
+    "color": "rgb(255, 255, 255)"
+   },
+   "bridge": {
+    "backgroundColor": "rgb(38, 38, 38)",
+    "surfaceToken": "rgb(38, 38, 38)"
+   },
+   "html": {
+    "dataTheme": "dark",
+    "dataAstryxTheme": "neutral",
+    "colorScheme": "dark"
+   },
+   "bodyBg": "rgba(0, 0, 0, 0)",
+   "h1Font": "Figtree, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif"
+  },
+  "verdict": {
+   "utilitiesWin": true,
+   "utilityBeatsAstryxBase": true,
+   "bridgeResolves": true,
+   "astryxButtonStyled": true
+  },
+  "errors": [],
+  "externalRequests": []
+ },
+ "managerIframeDialog": {
+  "open": true,
+  "modal": true,
+  "visible": true
+ },
+ "managerIframeMenu": {
+  "found": true,
+  "visible": true,
+  "topmostIsItem": true,
+  "inTopLayer": true,
+  "topLayerKind": "popover",
+  "insideRoot": false,
+  "nearestZIndex": null
+ },
+ "managerErrors": [],
+ "managerExternalRequests": []
+}

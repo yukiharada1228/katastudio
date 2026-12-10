@@ -1,0 +1,627 @@
+{
+ "cliVersion": "0.7.20",
+ "globalInstall": {
+  "exit": 0
+ },
+ "cases": [
+  {
+   "name": "local-ci",
+   "copy": "local",
+   "env": {
+    "CI": "1"
+   },
+   "first": {
+    "exit": 0,
+    "stderrHead": [],
+    "network": [],
+    "homeFiles": [],
+    "state": null,
+    "stateHasAbsolutePath": false
+   },
+   "dayLater": {
+    "exit": 0,
+    "stderrHead": [],
+    "network": [],
+    "homeFiles": [
+     "Library/Application Support/astryx/state.json"
+    ],
+    "state": {
+     "firstRunAt": 1796733840400
+    },
+    "checkStarted": false
+   }
+  },
+  {
+   "name": "local-unset",
+   "copy": "local",
+   "env": {},
+   "first": {
+    "exit": 0,
+    "stderrHead": [
+     "Astryx is not set up in this project yet. Next step: run `npx astryx init` now, before you write Astryx code. It asks no questions, prints the getting-started steps, and saves the Astryx guide to AGENTS.md."
+    ],
+    "network": [],
+    "homeFiles": [
+     "Library/Application Support/astryx/state.json"
+    ],
+    "state": {
+     "notifiedAt": {
+      "setup:<proj>": 1796906647013
+     },
+     "noticeSkips": {
+      "project": {
+       "reason": "no-newer",
+       "at": 1796906647104
+      }
+     }
+    },
+    "stateHasAbsolutePath": true
+   },
+   "dayLater": {
+    "exit": 0,
+    "stderrHead": [],
+    "network": [],
+    "homeFiles": [
+     "Library/Application Support/astryx/state.json"
+    ],
+    "state": {
+     "notifiedAt": {
+      "setup:<proj>": 1796906647013
+     },
+     "noticeSkips": {
+      "project": {
+       "reason": "no-newer",
+       "at": 1796906647104
+      }
+     },
+     "firstRunAt": 1796733853149
+    },
+    "checkStarted": false
+   }
+  },
+  {
+   "name": "local-noUpdateNotifier",
+   "copy": "local",
+   "env": {
+    "NO_UPDATE_NOTIFIER": "1"
+   },
+   "first": {
+    "exit": 0,
+    "stderrHead": [
+     "Astryx is not set up in this project yet. Next step: run `npx astryx init` now, before you write Astryx code. It asks no questions, prints the getting-started steps, and saves the Astryx guide to AGENTS.md."
+    ],
+    "network": [],
+    "homeFiles": [
+     "Library/Application Support/astryx/state.json"
+    ],
+    "state": {
+     "notifiedAt": {
+      "setup:<proj>": 1796906659512
+     }
+    },
+    "stateHasAbsolutePath": true
+   },
+   "dayLater": {
+    "exit": 0,
+    "stderrHead": [],
+    "network": [],
+    "homeFiles": [
+     "Library/Application Support/astryx/state.json"
+    ],
+    "state": {
+     "notifiedAt": {
+      "setup:<proj>": 1796906659512
+     },
+     "firstRunAt": 1796733865705
+    },
+    "checkStarted": false
+   }
+  },
+  {
+   "name": "global-in-project-ci",
+   "copy": "global-in-project",
+   "env": {
+    "CI": "1"
+   },
+   "first": {
+    "exit": 0,
+    "stderrHead": [
+     "astryx: answered by this project's CLI 0.7.20, handed over from CLI 0.7.20"
+    ],
+    "network": [],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json"
+    ],
+    "state": {
+     "agentText": {
+      "writtenBy": "0.7.20"
+     }
+    },
+    "stateHasAbsolutePath": false
+   },
+   "dayLater": {
+    "exit": 0,
+    "stderrHead": [
+     "astryx: answered by this project's CLI 0.7.20, handed over from CLI 0.7.20"
+    ],
+    "network": [],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json"
+    ],
+    "state": {
+     "agentText": {
+      "writtenBy": "0.7.20"
+     },
+     "firstRunAt": 1796733878224
+    },
+    "checkStarted": false
+   }
+  },
+  {
+   "name": "global-in-project-unset",
+   "copy": "global-in-project",
+   "env": {},
+   "first": {
+    "exit": 0,
+    "stderrHead": [
+     "astryx: answered by this project's CLI 0.7.20, handed over from CLI 0.7.20",
+     "Astryx is not set up in this project yet. Next step: run `npx astryx init` now, before you write Astryx code. It asks no questions, prints the getting-started steps, and saves the Astryx guide to AGENTS.md."
+    ],
+    "network": [
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     }
+    ],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_44_50_131Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_44_50_523Z-debug-0.log",
+     ".npm/_update-notifier-last-checked",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.lock-0.7.20/npm.pid",
+     "Library/Caches/astryx/releases/.lock-0.7.20/owner.json",
+     "Library/Caches/astryx/releases/.tmp-0.7.20-6113-4xqpxv/package.json"
+    ],
+    "state": {
+     "firstRunAt": 1796906684700,
+     "agentText": {
+      "writtenBy": "0.7.20"
+     },
+     "notifiedAt": {
+      "setup:<proj>": 1796906686733
+     },
+     "noticeSkips": {
+      "project": {
+       "reason": "no-newer",
+       "at": 1796906688480
+      }
+     }
+    },
+    "stateHasAbsolutePath": true
+   },
+   "dayLater": {
+    "exit": 0,
+    "stderrHead": [
+     "astryx: answered by this project's CLI 0.7.20, handed over from CLI 0.7.20"
+    ],
+    "network": [
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     }
+    ],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_44_50_131Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_44_50_523Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_44_55_092Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_44_55_346Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_44_55_475Z-debug-0.log",
+     ".npm/_update-notifier-last-checked",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "firstRunAt": 1796733894682,
+     "agentText": {
+      "writtenBy": "0.7.20"
+     },
+     "notifiedAt": {
+      "setup:<proj>": 1796906686733
+     },
+     "noticeSkips": {
+      "project": {
+       "reason": "no-newer",
+       "at": 1796906688480
+      }
+     },
+     "checkedAt": 1796906694856,
+     "checkFailed": {
+      "at": 1796906697767,
+      "reason": "npm-failed: FETCH_ERROR"
+     }
+    },
+    "checkStarted": true
+   }
+  },
+  {
+   "name": "global-in-project-noUpdateNotifier",
+   "copy": "global-in-project",
+   "env": {
+    "NO_UPDATE_NOTIFIER": "1"
+   },
+   "first": {
+    "exit": 0,
+    "stderrHead": [
+     "astryx: answered by this project's CLI 0.7.20, handed over from CLI 0.7.20",
+     "Astryx is not set up in this project yet. Next step: run `npx astryx init` now, before you write Astryx code. It asks no questions, prints the getting-started steps, and saves the Astryx guide to AGENTS.md."
+    ],
+    "network": [
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     }
+    ],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_45_02_509Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_02_830Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_07_715Z-debug-0.log",
+     ".npm/_update-notifier-last-checked",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "agentText": {
+      "writtenBy": "0.7.20"
+     },
+     "notifiedAt": {
+      "setup:<proj>": 1796906702177
+     }
+    },
+    "stateHasAbsolutePath": true
+   },
+   "dayLater": {
+    "exit": 0,
+    "stderrHead": [
+     "astryx: answered by this project's CLI 0.7.20, handed over from CLI 0.7.20"
+    ],
+    "network": [],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_45_02_509Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_02_830Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_07_715Z-debug-0.log",
+     ".npm/_update-notifier-last-checked",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "agentText": {
+      "writtenBy": "0.7.20"
+     },
+     "notifiedAt": {
+      "setup:<proj>": 1796906702177
+     },
+     "firstRunAt": 1796733908333
+    },
+    "checkStarted": false
+   }
+  },
+  {
+   "name": "global-outside-ci",
+   "copy": "global-outside",
+   "env": {
+    "CI": "1"
+   },
+   "first": {
+    "exit": 1,
+    "stderrHead": [
+     "astryx: answered by CLI 0.7.20 with Core 0.7.20, outside a project",
+     "astryx: installing CLI release 0.7.20 into the per-user cache (once)..."
+    ],
+    "network": [
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     }
+    ],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_45_15_355Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_15_518Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_20_058Z-debug-0.log",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "agentText": {
+      "writtenBy": "0.7.20"
+     }
+    },
+    "stateHasAbsolutePath": false
+   },
+   "dayLater": {
+    "exit": 1,
+    "stderrHead": [
+     "astryx: answered by CLI 0.7.20 with Core 0.7.20, outside a project",
+     "Error: Core 0.7.20 could not be installed: the package manager could not install it; last tried 1 minute ago, tried again after 2 minutes or at once when npm's registry changes. Outside a project, commands that read Core use the Core of the release that answers; run again when the package registry can be reached."
+    ],
+    "network": [],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_45_15_355Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_15_518Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_20_058Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_26_568Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_26_777Z-debug-0.log",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "agentText": {
+      "writtenBy": "0.7.20"
+     },
+     "firstRunAt": 1796733926155
+    },
+    "checkStarted": false
+   }
+  },
+  {
+   "name": "global-outside-unset",
+   "copy": "global-outside",
+   "env": {},
+   "first": {
+    "exit": 1,
+    "stderrHead": [
+     "astryx: answered by CLI 0.7.20 with Core 0.7.20, outside a project",
+     "astryx: installing CLI release 0.7.20 into the per-user cache (once)..."
+    ],
+    "network": [
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     }
+    ],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_45_33_226Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_33_340Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_37_733Z-debug-0.log",
+     ".npm/_update-notifier-last-checked",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "firstRunAt": 1796906733015,
+     "agentText": {
+      "writtenBy": "0.7.20"
+     }
+    },
+    "stateHasAbsolutePath": false
+   },
+   "dayLater": {
+    "exit": 1,
+    "stderrHead": [
+     "astryx: answered by CLI 0.7.20 with Core 0.7.20, outside a project",
+     "Error: Core 0.7.20 could not be installed: the package manager could not install it; last tried 1 minute ago, tried again after 2 minutes or at once when npm's registry changes. Outside a project, commands that read Core use the Core of the release that answers; run again when the package registry can be reached."
+    ],
+    "network": [
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     }
+    ],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_45_33_226Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_33_340Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_37_733Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_44_059Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_44_204Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_44_292Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_44_448Z-debug-0.log",
+     ".npm/_update-notifier-last-checked",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "firstRunAt": 1796733943785,
+     "agentText": {
+      "writtenBy": "0.7.20"
+     },
+     "checkedAt": 1796906743909,
+     "checkFailed": {
+      "at": 1796906746629,
+      "reason": "npm-failed: FETCH_ERROR"
+     }
+    },
+    "checkStarted": true
+   }
+  },
+  {
+   "name": "global-outside-noUpdateNotifier",
+   "copy": "global-outside",
+   "env": {
+    "NO_UPDATE_NOTIFIER": "1"
+   },
+   "first": {
+    "exit": 1,
+    "stderrHead": [
+     "astryx: answered by CLI 0.7.20 with Core 0.7.20, outside a project",
+     "astryx: installing CLI release 0.7.20 into the per-user cache (once)..."
+    ],
+    "network": [
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     },
+     {
+      "kind": "connect",
+      "target": "registry.npmjs.org:443"
+     }
+    ],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_45_51_162Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_51_369Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_55_951Z-debug-0.log",
+     ".npm/_update-notifier-last-checked",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "agentText": {
+      "writtenBy": "0.7.20"
+     }
+    },
+    "stateHasAbsolutePath": false
+   },
+   "dayLater": {
+    "exit": 1,
+    "stderrHead": [
+     "astryx: answered by CLI 0.7.20 with Core 0.7.20, outside a project",
+     "Error: Core 0.7.20 could not be installed: the package manager could not install it; last tried 1 minute ago, tried again after 2 minutes or at once when npm's registry changes. Outside a project, commands that read Core use the Core of the release that answers; run again when the package registry can be reached."
+    ],
+    "network": [],
+    "homeFiles": [
+     ".agents/skills/astryx/SKILL.md",
+     ".claude/skills/astryx/SKILL.md",
+     ".npm/_logs/2026-12-10T12_45_51_162Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_51_369Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_45_55_951Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_46_02_530Z-debug-0.log",
+     ".npm/_logs/2026-12-10T12_46_02_675Z-debug-0.log",
+     ".npm/_update-notifier-last-checked",
+     "Library/Application Support/astryx/settings.json",
+     "Library/Application Support/astryx/state.json",
+     "Library/Caches/astryx/releases/.failed-0.7.20.json"
+    ],
+    "state": {
+     "agentText": {
+      "writtenBy": "0.7.20"
+     },
+     "firstRunAt": 1796733962110
+    },
+    "checkStarted": false
+   }
+  }
+ ]
+}
