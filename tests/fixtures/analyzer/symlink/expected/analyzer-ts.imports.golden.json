@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:c0c681f7159cd67309691a69e1a4e14bd0d11100fa27ff7471bc7e269851f3bc",
+  "verifiedRevision": null,
+  "status": "partial",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 2,
+    "filesFailed": 0,
+    "filesSkipped": 2,
+    "filesTotal": 4
+  },
+  "files": [
+    {
+      "lineCount": null,
+      "path": "src/link.ts",
+      "status": "skipped"
+    },
+    {
+      "lineCount": null,
+      "path": "src/outside.ts",
+      "status": "skipped"
+    },
+    {
+      "lineCount": 1,
+      "path": "src/real.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/use.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/link.ts",
+      "kind": "file",
+      "label": "src/link.ts",
+      "path": "src/link.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/outside.ts",
+      "kind": "file",
+      "label": "src/outside.ts",
+      "path": "src/outside.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/real.ts",
+      "kind": "file",
+      "label": "src/real.ts",
+      "path": "src/real.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/use.ts",
+      "kind": "file",
+      "label": "src/use.ts",
+      "path": "src/use.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./real.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/use.ts",
+          "range": {
+            "endColumn": 34,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/use.ts",
+      "id": "imports|file:src/use.ts|file:src/real.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/real.ts"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "file-skipped",
+      "evidence": [],
+      "message": "src/link.ts was not analyzed (symlink).",
+      "relatedIds": [
+        "file:src/link.ts"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "file-skipped",
+      "evidence": [],
+      "message": "src/outside.ts was not analyzed (symlink).",
+      "relatedIds": [
+        "file:src/outside.ts"
+      ],
+      "severity": "warning"
+    }
+  ]
+}

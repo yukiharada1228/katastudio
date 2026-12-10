@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:fe0d81e87f8393450eaba0b55036b65e8ca93e7b3d14eafe58655b0de5d518ad",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 8,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 8
+  },
+  "files": [
+    {
+      "lineCount": 3,
+      "path": "src/domain/booking.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/domain/inline.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/domain/room.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/domain/types.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 6,
+      "path": "src/infrastructure/db.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "src/infrastructure/index.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "src/shared/ids.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 2,
+      "path": "src/shared/index.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/domain/booking.ts",
+      "kind": "file",
+      "label": "src/domain/booking.ts",
+      "path": "src/domain/booking.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/domain/inline.ts",
+      "kind": "file",
+      "label": "src/domain/inline.ts",
+      "path": "src/domain/inline.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/domain/room.ts",
+      "kind": "file",
+      "label": "src/domain/room.ts",
+      "path": "src/domain/room.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/domain/types.ts",
+      "kind": "file",
+      "label": "src/domain/types.ts",
+      "path": "src/domain/types.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/infrastructure/db.ts",
+      "kind": "file",
+      "label": "src/infrastructure/db.ts",
+      "path": "src/infrastructure/db.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/infrastructure/index.ts",
+      "kind": "file",
+      "label": "src/infrastructure/index.ts",
+      "path": "src/infrastructure/index.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/shared/ids.ts",
+      "kind": "file",
+      "label": "src/shared/ids.ts",
+      "path": "src/shared/ids.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/shared/index.ts",
+      "kind": "file",
+      "label": "src/shared/index.ts",
+      "path": "src/shared/index.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../shared/index.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/domain/booking.ts",
+          "range": {
+            "endColumn": 44,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/domain/booking.ts",
+      "id": "imports|file:src/domain/booking.ts|file:src/shared/index.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/shared/index.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "@/infrastructure/db.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/domain/inline.ts",
+          "range": {
+            "endColumn": 50,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/domain/inline.ts",
+      "id": "imports|file:src/domain/inline.ts|file:src/infrastructure/db.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/infrastructure/db.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "@/infrastructure/index.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/domain/room.ts",
+          "range": {
+            "endColumn": 48,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/domain/room.ts",
+      "id": "imports|file:src/domain/room.ts|file:src/infrastructure/index.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/infrastructure/index.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../infrastructure/db.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/domain/types.ts",
+          "range": {
+            "endColumn": 51,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/domain/types.ts",
+      "id": "imports|file:src/domain/types.ts|file:src/infrastructure/db.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/infrastructure/db.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "./db.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "src/infrastructure/index.ts",
+          "range": {
+            "endColumn": 30,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/infrastructure/index.ts",
+      "id": "re-exports|file:src/infrastructure/index.ts|file:src/infrastructure/db.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/infrastructure/db.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "../infrastructure/db.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "src/shared/index.ts",
+          "range": {
+            "endColumn": 49,
+            "endLine": 2,
+            "startColumn": 1,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:src/shared/index.ts",
+      "id": "re-exports|file:src/shared/index.ts|file:src/infrastructure/db.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/infrastructure/db.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "./ids.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "src/shared/index.ts",
+          "range": {
+            "endColumn": 34,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/shared/index.ts",
+      "id": "re-exports|file:src/shared/index.ts|file:src/shared/ids.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/shared/ids.ts"
+    }
+  ],
+  "diagnostics": []
+}

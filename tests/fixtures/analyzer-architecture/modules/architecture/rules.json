@@ -1,0 +1,117 @@
+{
+  "version": "architecture-rules@1",
+  "description": "Fixture rules (E16-01): two modules, a public entry and an app",
+  "sources": {
+    "include": [
+      "apps/*/src/**/*.ts",
+      "packages/**/*.ts"
+    ],
+    "exclude": [
+      "packages/modules/{module}/test/**",
+      "**/*.test.ts"
+    ]
+  },
+  "layers": [
+    {
+      "name": "domain",
+      "include": [
+        "packages/modules/{module}/domain/**"
+      ]
+    },
+    {
+      "name": "application",
+      "include": [
+        "packages/modules/{module}/application/**"
+      ]
+    },
+    {
+      "name": "module-public",
+      "include": [
+        "packages/modules/{module}/index.ts"
+      ]
+    },
+    {
+      "name": "app",
+      "include": [
+        "apps/api/src/**"
+      ],
+      "exclude": [
+        "apps/api/src/composition.ts"
+      ]
+    },
+    {
+      "name": "composition",
+      "include": [
+        "apps/api/src/composition.ts"
+      ]
+    }
+  ],
+  "moduleRoots": [
+    "packages/modules/{module}"
+  ],
+  "compositionRoots": [
+    "composition"
+  ],
+  "dependencies": [
+    {
+      "from": "domain",
+      "rule": "arch/dep/domain-pure",
+      "runtime": []
+    },
+    {
+      "from": "application",
+      "rule": "arch/dep/application-ports",
+      "runtime": [
+        "domain",
+        "module-public"
+      ]
+    },
+    {
+      "from": "module-public",
+      "rule": "arch/dep/adapter-inward",
+      "runtime": [
+        "domain",
+        "application"
+      ]
+    },
+    {
+      "from": "app",
+      "rule": "arch/dep/adapter-inward",
+      "runtime": [
+        "module-public"
+      ]
+    }
+  ],
+  "externals": [],
+  "modules": {
+    "allowedPairs": [
+      {
+        "from": "booking",
+        "to": "payment"
+      }
+    ]
+  },
+  "publicEntry": {
+    "layers": [
+      "module-public"
+    ],
+    "noSelfImport": true
+  },
+  "chain": {
+    "procedureLayers": [],
+    "useCaseLayers": [
+      "application"
+    ]
+  },
+  "exceptions": [
+    {
+      "id": "main-direct-use-case",
+      "rule": "arch/pub/index-only",
+      "from": "apps/api/src/main.ts",
+      "to": "packages/modules/booking/application/create-booking.ts",
+      "reason": "fixture: an approved temporary exception",
+      "approvedBy": "fixture-owner",
+      "expires": "2099-12-31"
+    }
+  ]
+}
