@@ -104,6 +104,73 @@ describe("home with a session", () => {
     expect(screen.queryByText(/一時的に応答できません/)).toBeNull();
   });
 
+  it("AT04: the list fails after a create, with the empty list still cached -> an error and retry, never the empty state", async () => {
+    let fail = false;
+    const overrides = [
+      http.get(`${STUDIO}/api/trpc/project.list`, () => {
+        if (!fail) return undefined;
+        return HttpResponse.json(
+          { error: makeApiError("SERVICE_UNAVAILABLE", "unavailable", { requestId: "req_test_000002", path: "project.list", retryAfterMs: 1000 }) },
+          { status: 503 },
+        );
+      }),
+    ];
+    const user = userEvent.setup();
+    const { container } = renderStudio({ scenario: "empty", overrides });
+    await user.click(await screen.findByRole("link", { name: "新しいプロジェクトを作る" }));
+    await user.type(await screen.findByRole("textbox", { name: /名前/ }), "Diary");
+    fail = true;
+    await user.click(screen.getByRole("button", { name: "作成" }));
+    expect(await screen.findByText(/プロジェクトを作成しました/)).toBeTruthy();
+    const alert = await findAlertWith(/一時的に応答できません/);
+    expect(alert.textContent).toContain("プロジェクトの一覧を読み込みできませんでした");
+    expect(screen.getByText("要求ID: req_test_000002")).toBeTruthy();
+    expect(screen.queryByText("まだプロジェクトがありません")).toBeNull();
+    expect(screen.queryByRole("link", { name: "新しいプロジェクトを作る" })).toBeNull();
+    expect(callsOf("project.create")).toHaveLength(1);
+    await expectNoAxeViolations(container);
+
+    fail = false;
+    await user.click(screen.getByRole("button", { name: "再試行" }));
+    const list = await screen.findByRole("list", { name: "プロジェクトの一覧" });
+    expect(within(list).getByRole("heading", { name: "Diary" })).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText(/一時的に応答できません/)).toBeNull());
+  });
+
+  it("AT04: a re-read fails while projects are shown -> the error and retry above the last list read", async () => {
+    let fail = false;
+    const overrides = [
+      http.get(`${STUDIO}/api/trpc/project.list`, () => {
+        if (!fail) return undefined;
+        return HttpResponse.json(
+          { error: makeApiError("SERVICE_UNAVAILABLE", "unavailable", { requestId: "req_test_000003", path: "project.list", retryAfterMs: 1000 }) },
+          { status: 503 },
+        );
+      }),
+    ];
+    const user = userEvent.setup();
+    const { container } = renderStudio({ scenario: "ready", overrides });
+    const list = await screen.findByRole("list", { name: "プロジェクトの一覧" });
+    const row = within(list).getAllByRole("listitem")[0]!;
+    await user.click(within(row).getByRole("button", { name: "名前を変更" }));
+    const input = within(row).getByRole("textbox", { name: "新しい名前" });
+    await user.clear(input);
+    await user.type(input, "Shopping list");
+    fail = true; // the rename succeeds; the re-read of the list that follows it fails
+    await user.click(within(row).getByRole("button", { name: "保存" }));
+    const alert = await findAlertWith(/一時的に応答できません/);
+    expect(alert.textContent).toContain("最新ではない可能性があります");
+    expect(within(alert).getByRole("button", { name: "再試行" })).toBeTruthy();
+    expect(screen.getByRole("list", { name: "プロジェクトの一覧" })).toBeTruthy();
+    expect(screen.queryByText("まだプロジェクトがありません")).toBeNull();
+    await expectNoAxeViolations(container);
+
+    fail = false;
+    await user.click(within(alert).getByRole("button", { name: "再試行" }));
+    expect(await screen.findByRole("heading", { name: "Shopping list" })).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText(/一時的に応答できません/)).toBeNull());
+  });
+
   it("AT04: the mock's unavailable scenario and a non-contract response are errors too, never an empty list", async () => {
     renderStudio({ scenario: "unavailable" });
     await findAlertWith(/一時的に応答できません/);

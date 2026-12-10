@@ -18,10 +18,14 @@ export function HomePage(): ReactNode {
   const location = useLocation();
   const created = (location.state as HomeLocationState | null)?.created === true;
 
+  // A failed refetch keeps the old pages in the cache. It must still be shown as an error with retry (AT04, UX-05):
+  // never as the cached list without a word, and never as the empty state (the user just created a project, or has
+  // projects the failed read could not show). Only a failed "load more" keeps the list and reports under it.
+  const onRetry = (): void => void list.refetch();
   let state: HomeState;
   if (list.isPending) state = { kind: "loading" };
-  else if (list.isError && list.data === undefined)
-    state = { kind: "error", error: list.error, onRetry: () => void list.refetch(), isRetrying: list.isFetching };
+  else if (list.isError && !list.isFetchNextPageError && (list.data?.projects.length ?? 0) === 0)
+    state = { kind: "error", error: list.error, onRetry, isRetrying: list.isFetching };
   else
     state = {
       kind: "ready",
@@ -30,6 +34,9 @@ export function HomePage(): ReactNode {
       onLoadMore: () => void list.fetchNextPage(),
       isLoadingMore: list.isFetchingNextPage,
       loadMoreError: list.isFetchNextPageError ? list.error : null,
+      refreshError: list.isError && !list.isFetchNextPageError ? list.error : null,
+      onRetry,
+      isRetrying: list.isFetching && !list.isFetchingNextPage,
     };
 
   const onRename = async (project: Project, name: string): Promise<void> => {

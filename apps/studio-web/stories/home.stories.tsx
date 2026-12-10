@@ -57,7 +57,7 @@ export const LoadFailed: Story = {
 };
 
 export const Empty: Story = {
-  args: { state: { kind: "ready", projects: [], hasMore: false, onLoadMore: noop, isLoadingMore: false, loadMoreError: null } },
+  args: { state: { kind: "ready", projects: [], hasMore: false, onLoadMore: noop, isLoadingMore: false, loadMoreError: null, refreshError: null, onRetry: noop, isRetrying: false } },
 };
 
 export const List: Story = {
@@ -75,6 +75,26 @@ export const List: Story = {
       onLoadMore: noop,
       isLoadingMore: false,
       loadMoreError: null,
+      refreshError: null,
+      onRetry: noop,
+      isRetrying: false,
+    },
+  },
+};
+
+/** A re-read failed: the last list read stays, with the error and retry above it (AT04 / UX-05). */
+export const RefreshFailed: Story = {
+  args: {
+    state: {
+      kind: "ready",
+      projects: [project(1), project(2)],
+      hasMore: false,
+      onLoadMore: noop,
+      isLoadingMore: false,
+      loadMoreError: null,
+      refreshError: new ApiCallError(makeApiError("SERVICE_UNAVAILABLE", "unavailable", { requestId: "req_story_000002", path: "project.list" })),
+      onRetry: noop,
+      isRetrying: false,
     },
   },
 };

@@ -25,6 +25,10 @@ export type HomeState =
       readonly onLoadMore: () => void;
       readonly isLoadingMore: boolean;
       readonly loadMoreError: unknown;
+      /** The latest re-read of the list failed; `projects` are the last ones read (shown with the error and retry). */
+      readonly refreshError: unknown;
+      readonly onRetry: () => void;
+      readonly isRetrying: boolean;
     };
 
 export interface HomeViewProps {
@@ -64,19 +68,13 @@ function HomeBody({ state, onRename }: Pick<HomeViewProps, "state" | "onRename">
           <span>プロジェクトを読み込んでいます</span>
         </div>
       );
-    case "error": {
-      const t = errorText(state.error, "プロジェクトの一覧を読み込み");
-      return (
-        <div role="alert" className="flex flex-col gap-3">
-          <Banner status="error" title={t.title} description={t.description} />
-          {t.requestId === null ? null : <p className="text-sm opacity-70">要求ID: {t.requestId}</p>}
-          <div>
-            <Button label="再試行" variant="primary" isLoading={state.isRetrying} onClick={state.onRetry} />
-          </div>
-        </div>
-      );
-    }
-    case "ready":
+    case "error":
+      return <LoadError error={state.error} onRetry={state.onRetry} isRetrying={state.isRetrying} />;
+    case "ready": {
+      const failed = state.refreshError !== null && state.refreshError !== undefined;
+      // Never the empty state while the read failed: "no projects" would be a claim the failed read cannot make.
+      if (failed && state.projects.length === 0)
+        return <LoadError error={state.refreshError} onRetry={state.onRetry} isRetrying={state.isRetrying} />;
       if (state.projects.length === 0)
         return (
           <EmptyState
@@ -88,6 +86,14 @@ function HomeBody({ state, onRename }: Pick<HomeViewProps, "state" | "onRename">
         );
       return (
         <div className="flex flex-col gap-4">
+          {failed ? (
+            <LoadError
+              error={state.refreshError}
+              onRetry={state.onRetry}
+              isRetrying={state.isRetrying}
+              note="下の一覧は前回読み込んだときのもので、最新ではない可能性があります。"
+            />
+          ) : null}
           <p className="text-sm opacity-70">このStudioで作成したプロジェクトだけが表示されます。</p>
           <ul aria-label="プロジェクトの一覧" className="flex flex-col divide-y divide-current/10 border-y border-current/10">
             {state.projects.map((p) => (
@@ -106,7 +112,32 @@ function HomeBody({ state, onRename }: Pick<HomeViewProps, "state" | "onRename">
           ) : null}
         </div>
       );
+    }
   }
+}
+
+function LoadError({
+  error,
+  onRetry,
+  isRetrying,
+  note = null,
+}: {
+  error: unknown;
+  onRetry: () => void;
+  isRetrying: boolean;
+  note?: string | null;
+}): ReactNode {
+  const t = errorText(error, "プロジェクトの一覧を読み込み");
+  return (
+    <div role="alert" className="flex flex-col gap-3">
+      <Banner status="error" title={t.title} description={t.description} />
+      {note === null ? null : <p className="text-sm">{note}</p>}
+      {t.requestId === null ? null : <p className="text-sm opacity-70">要求ID: {t.requestId}</p>}
+      <div>
+        <Button label="再試行" variant="primary" isLoading={isRetrying} onClick={onRetry} />
+      </div>
+    </div>
+  );
 }
 
 const dateFormat = new Intl.DateTimeFormat("ja-JP", { dateStyle: "medium", timeStyle: "short" });
