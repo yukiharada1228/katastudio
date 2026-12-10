@@ -12,6 +12,7 @@
 // read (nothing can be planned against it); internal-error (1) when a registry file does not have its manifest's
 // SHA-256. Without --dry-run the command refuses (exit 2): applying a plan is not in this version of kata.
 import {
+  compareStrings,
   parseAddRequest,
   planAdd,
   type AddPlan,
@@ -48,8 +49,11 @@ export const AddDataSchema = z.strictObject({
     }),
   ),
   files: z
-    .array(z.strictObject({ path: ProjectPathSchema, module: ModuleRefSchema, source: ModuleSourcePathSchema('templates') }))
-    .meta({ description: 'which module and template each planned file comes from (hashes are in `changes`)' }),
+    .array(z.strictObject({ path: ProjectPathSchema, module: ModuleRefSchema, source: ModuleSourcePathSchema('templates'), state: z.enum(['create', 'unchanged']) }))
+    .meta({
+      description:
+        'every file the modules place, with its module and template, sorted by path: `create` is written (hashes are in `changes`); `unchanged` already exists with the template content, is not written and is recorded in the module lock as a file of that module (its hash is in `reads`)',
+    }),
   integrationEdits: z
     .array(
       z.strictObject({
@@ -120,7 +124,10 @@ function planData(plan: AddPlan): AddData {
     registryCommit: plan.registryCommit,
     alreadyInstalled: plan.alreadyInstalled,
     modules: plan.modules,
-    files: plan.changes.map((c) => ({ path: c.path, module: c.module, source: c.source })),
+    files: [
+      ...plan.changes.map((c) => ({ path: c.path, module: c.module, source: c.source, state: 'create' as const })),
+      ...plan.unchanged.map((u) => ({ path: u.path, module: u.module, source: u.source, state: 'unchanged' as const })),
+    ].sort((a, b) => compareStrings(a.path, b.path)),
     integrationEdits: plan.integrationEdits.map((e) => ({ ...e, point: e.point as IntegrationPointId })),
     dependencies: plan.dependencies,
     migrations: plan.migrations.map((m) => ({ module: m.module, engine: 'drizzle-kit' as const })),
@@ -210,6 +217,7 @@ export const command = defineCommand<AddData>({
     const lines = [`plan ${result.planDigest ?? ''}`, `core ${d.coreVersion}, registry ${d.registryCommit.slice(0, 12)}`];
     for (const m of d.modules) lines.push(`module ${m.name}@${m.version} (${m.reason}, install #${m.installSeq})`);
     for (const c of result.changes ?? []) lines.push(`  ${c.action} ${c.path}`);
+    for (const f of d.files) if (f.state === 'unchanged') lines.push(`  unchanged ${f.path} (already in place, ${f.module})`);
     for (const c of result.conflicts ?? []) lines.push(`  CONFLICT ${c.path}`);
     for (const e of d.integrationEdits) lines.push(`  edit ${e.path} (${e.point}, ${e.module})`);
     for (const n of d.dependencies.npm) lines.push(`  npm ${n.name}@${n.version}${n.state === 'present' ? ' (already declared)' : ''}`);

@@ -166,6 +166,17 @@ describe('kata add --dry-run --json', () => {
     expect(out.changes?.map((c) => c.path)).not.toContain('packages/modules/auth/index.ts');
   });
 
+  it('a file already in place with the template content is not written but stays attributed to its module (data.files state unchanged)', async () => {
+    const project = addProject('unchanged');
+    writeFile(project, 'packages/modules/auth/domain/user.ts', '// auth templates/domain/user.ts\n');
+    const { code, out } = await addJson(project, ['auth', '--dry-run']);
+    expect(code).toBe(0);
+    expect(out.status).toBe('planned');
+    expect(out.changes?.map((c) => c.path)).not.toContain('packages/modules/auth/domain/user.ts');
+    expect(out.data?.files).toContainEqual({ path: 'packages/modules/auth/domain/user.ts', module: 'auth', source: 'templates/domain/user.ts', state: 'unchanged' });
+    expect(out.data?.reads).toContainEqual({ path: 'packages/modules/auth/domain/user.ts', sha256: sha(Buffer.from('// auth templates/domain/user.ts\n')) });
+  });
+
   it('edge: the installed version again is a no-op plan (already-applied, exit 0)', async () => {
     const project = addProject('noop');
     writeFile(project, 'apps/api/src/db-schema.ts', '// database schema index\n');

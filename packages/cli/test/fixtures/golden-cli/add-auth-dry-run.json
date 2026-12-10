@@ -9,7 +9,7 @@
     "base": null,
     "dirty": null
   },
-  "planDigest": "0bd10cec5af7e2c1cde02eba037bdcc89b7bc769647d55218c24ab2bbb3987b9",
+  "planDigest": "c01a5886d7c4f294286eb55586ec84bcbc14cf1fc5cc05a4a9104f1cbc367d7c",
   "diagnostics": [],
   "changes": [
     {
@@ -75,27 +75,32 @@
       {
         "path": "apps/web/src/auth/sign-in.tsx",
         "module": "auth",
-        "source": "templates/web/sign-in.tsx"
+        "source": "templates/web/sign-in.tsx",
+        "state": "create"
       },
       {
         "path": "packages/modules/auth/adapters/better-auth.ts",
         "module": "auth",
-        "source": "templates/adapters/better-auth.ts"
+        "source": "templates/adapters/better-auth.ts",
+        "state": "create"
       },
       {
         "path": "packages/modules/auth/adapters/schema.ts",
         "module": "auth",
-        "source": "templates/adapters/schema.ts"
+        "source": "templates/adapters/schema.ts",
+        "state": "create"
       },
       {
         "path": "packages/modules/auth/domain/user.ts",
         "module": "auth",
-        "source": "templates/domain/user.ts"
+        "source": "templates/domain/user.ts",
+        "state": "create"
       },
       {
         "path": "packages/modules/auth/index.ts",
         "module": "auth",
-        "source": "templates/index.ts"
+        "source": "templates/index.ts",
+        "state": "create"
       }
     ],
     "integrationEdits": [

@@ -34,6 +34,7 @@
 |---|---|
 | `modules` | 追加するモジュール（導入順、installSeq、理由、各requiresを満たすもの） |
 | `changes` | モジュールが置くファイル（パス順）。`preimageSha256: null`（存在しないこと）と `postimageSha256`（テンプレートのsha256）、どのモジュール・テンプレートか |
+| `unchanged` | モジュールが置くファイルのうち、テンプレートと同じ内容で既にあるもの（パス順）。書かないが、どのモジュール・テンプレートかを持ち、適用時にそのモジュールのファイルとしてlockに記録する。hashは `reads` にもある |
 | `conflicts` | 置くパスに別内容のファイルが既にある（`expectedSha256: null`、`actualSha256`）。競合のある計画は表示するだけで適用しない |
 | `integrationEdits` | 統合点の編集（点・対象・payloadのsha256）。対象ファイルのpreimageは `reads` にある。編集後の内容（アンカーの形）はE32-03で計算する |
 | `dependencies` | npm（package.jsonに無い `add`／同じ版が既にある `present`）とPyPI |
@@ -46,7 +47,7 @@
 | code | 状況 | CLIのstatus |
 |---|---|---|
 | `unsafe-target` | 対象パスがsymlink（どの祖先でも）、通常ファイルでない、祖先がディレクトリでない、ディスク上の名前と大文字小文字・Unicode正規化だけ異なる、構文・禁止場所の規則に反する | incompatible（2） |
-| `target-collision` | 2つのモジュールが同じパス（大文字小文字を畳んで）を置く、導入済みモジュールがlockに記録したパスを置く | incompatible（2） |
+| `target-collision` | 2つのモジュールが同じパス（大文字小文字を畳んで）を置く、導入済みモジュールがlockに記録したパスを置く、置くパスの一方が他方（またはlockが記録したパス。ディスクから消えていても）の祖先になる（ファイルとディレクトリの衝突） | incompatible（2） |
 | `integration-point-missing` | 統合点の対象ファイルが無い | incompatible（2） |
 | `dependency-version-conflict` | 追加するモジュール同士、またはpackage.jsonの宣言と版が異なる（範囲も一致しない扱い。プロジェクト側の版は出力しない） | incompatible（2） |
 | `package-json-unreadable` | npm依存があるのにpackage.jsonが無い・読めない | incompatible（2） |

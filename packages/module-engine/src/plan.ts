@@ -11,10 +11,13 @@
 // edit, the new module lock) are computed by the apply engine (E32-03, which fixes the anchor format, ADR-023 RISK);
 // their preimages are bound here, so the plan cannot be applied to a project that changed after planning.
 //
-// Conflicts (exit 3): a file a module places already exists with other content. The same content is no change (the
-// file is recorded as a read). Refusals (exit 2): unsafe targets (a symlink anywhere on the path, a non-regular
-// file, a name that differs from the one on disk only by case or Unicode normalization), two modules placing the same
-// path, a target recorded by an installed module, a missing integration point file, a dependency version that
+// Conflicts (exit 3): a file a module places already exists with other content. The same content is no change: the
+// file is listed in `unchanged` with its module and template (apply records it in the module lock as a file of that
+// module) and its hash is a read, so it must still be the same at apply. Refusals (exit 2): unsafe targets (a symlink
+// anywhere on the path, a non-regular file, a name that differs from the one on disk only by case or Unicode
+// normalization), two modules placing the same path, one placed path being an ancestor directory of another (a file
+// and a directory cannot share a name; also against the files the module lock records, which may have been deleted
+// from disk), a target recorded by an installed module, a missing integration point file, a dependency version that
 // differs from the project's. A registry file whose bytes do not have its manifest's SHA-256 is a damaged kata
 // installation (exit 1).
 import { canonicalJson, compareStrings, sha256Hex } from './canonical.ts';
@@ -32,6 +35,14 @@ export interface PlannedFile {
   action: 'create';
   preimageSha256: null;
   postimageSha256: string;
+  module: string;
+  source: string;
+}
+
+/** A file a module places that is already in the project with exactly the template's content: no write, but it is the module's. */
+export interface UnchangedFile {
+  path: string;
+  sha256: string;
   module: string;
   source: string;
 }
@@ -63,6 +74,11 @@ export interface AddPlan {
   }[];
   /** Sorted by path. */
   changes: PlannedFile[];
+  /**
+   * Sorted by path. Files of the modules that already exist with the template's content: not written, but recorded in
+   * the module lock as files of `module` at apply. Their hash is also in `reads` (they must not change before apply).
+   */
+  unchanged: UnchangedFile[];
   /** Sorted by path. A plan with conflicts is reported and never applied. */
   conflicts: PlanConflict[];
   /** In install order, then manifest order. The postimage is computed at apply (E32-03). */
@@ -145,13 +161,14 @@ export function buildAddPlan(registry: RegistryView, installed: InstalledState, 
   };
 
   // Paths installed modules recorded in the lock, case-folded: a new module may not take them over.
-  const lockedTargets = new Map<string, string>();
-  for (const m of installed.modules) for (const f of m.files) lockedTargets.set(foldPath(f.path), m.name);
+  const lockedTargets = new Map<string, { module: string; path: string }>();
+  for (const m of installed.modules) for (const f of m.files) lockedTargets.set(foldPath(f.path), { module: m.name, path: f.path });
 
   const changes: PlannedFile[] = [];
+  const unchanged: UnchangedFile[] = [];
   const conflicts: PlanConflict[] = [];
   const integrationEdits: AddPlan['integrationEdits'] = [];
-  const planned = new Map<string, string>(); // folded target -> module
+  const planned = new Map<string, { module: string; path: string }>(); // folded target -> module, spelling
   const npm = new Map<string, { version: string; module: string }>();
   const pypi = new Map<string, { version: string; module: string }>();
   const migrations: AddPlan['migrations'] = [];
@@ -175,19 +192,23 @@ export function buildAddPlan(registry: RegistryView, installed: InstalledState, 
       const folded = foldPath(f.target);
       const other = planned.get(folded);
       if (other !== undefined) {
-        refusals.push({ code: 'target-collision', path: f.target, message: `${spec.name} and ${other} both place ${f.target} (compared case-insensitively)` });
+        refusals.push({ code: 'target-collision', path: f.target, message: `${spec.name} and ${other.module} both place ${f.target} (compared case-insensitively)` });
         continue;
       }
-      planned.set(folded, spec.name);
+      planned.set(folded, { module: spec.name, path: f.target });
       const owner = lockedTargets.get(folded);
       if (owner !== undefined) {
-        refusals.push({ code: 'target-collision', path: f.target, message: `${f.target} is recorded in the module lock as a file of ${owner}` });
+        refusals.push({ code: 'target-collision', path: f.target, message: `${f.target} is recorded in the module lock as a file of ${owner.module}` });
         continue;
       }
       const s = state(f.target);
       if (unsafe(f.target, s)) continue;
       if (s.kind === 'missing') changes.push({ path: f.target, action: 'create', preimageSha256: null, postimageSha256: f.sha256, module: spec.name, source: f.source });
-      else if (s.sha256 === f.sha256) reads.set(f.target, s.sha256); // already in place: no change, but it must stay so
+      else if (s.sha256 === f.sha256) {
+        // Already in place: no write, but it is this module's file (lock) and it must stay so until apply (read).
+        unchanged.push({ path: f.target, sha256: s.sha256, module: spec.name, source: f.source });
+        reads.set(f.target, s.sha256);
+      }
       else conflicts.push({ path: f.target, expectedSha256: null, actualSha256: s.sha256, module: spec.name });
     }
     for (const p of spec.integrationPoints) {
@@ -217,6 +238,31 @@ export function buildAddPlan(registry: RegistryView, installed: InstalledState, 
     for (const s of spec.requiredSecrets) requiredSecrets.push({ module: spec.name, name: s.name, required: s.required });
     for (const c of spec.externalCapabilities) externalCapabilities.push({ module: spec.name, id: c.id, required: c.required });
   }
+
+  // File/directory collisions: a placed path may not be a proper ancestor of another placed path, nor of a path the
+  // module lock records, nor lie under one (compared folded). The snapshot only sees what is on disk now, so a plan
+  // that creates both `lib/x` and `lib/x/y` (or creates `lib/x/y` where the lock records a since-deleted file `lib/x`)
+  // would pass every per-path check and could never be applied.
+  const ancestorsOf = (folded: string): string[] => {
+    const segments = folded.split('/');
+    return segments.slice(1).map((_, i) => segments.slice(0, i + 1).join('/'));
+  };
+  for (const [folded, { module, path }] of planned) {
+    for (const a of ancestorsOf(folded)) {
+      const other = planned.get(a);
+      if (other !== undefined)
+        refusals.push({ code: 'target-collision', path, message: `${other.module} places a file at ${other.path} and ${module} places ${path} under it (a path cannot be both a file and a directory)` });
+      const owner = lockedTargets.get(a);
+      if (owner !== undefined)
+        refusals.push({ code: 'target-collision', path, message: `${module} places ${path} under ${owner.path}, which the module lock records as a file of ${owner.module}` });
+    }
+  }
+  for (const [folded, owner] of lockedTargets)
+    for (const a of ancestorsOf(folded)) {
+      const other = planned.get(a);
+      if (other !== undefined)
+        refusals.push({ code: 'target-collision', path: other.path, message: `${other.module} places a file at ${other.path}, but the module lock records ${owner.path} under it as a file of ${owner.module}` });
+    }
 
   // package.json: the npm dependencies are compared with what the project declares. A version string that differs in
   // any way (a range, another version) is refused rather than interpreted. The project's own version is not echoed.
@@ -256,6 +302,7 @@ export function buildAddPlan(registry: RegistryView, installed: InstalledState, 
       resolvedRequires: m.resolvedRequires,
     })),
     changes: changes.sort(byPath),
+    unchanged: unchanged.sort(byPath),
     conflicts: conflicts.sort(byPath),
     integrationEdits,
     dependencies: { npm: npmRows, pypi: [...pypi].sort(([a], [b]) => compareStrings(a, b)).map(([name, { version, module }]) => ({ name, version, module })) },

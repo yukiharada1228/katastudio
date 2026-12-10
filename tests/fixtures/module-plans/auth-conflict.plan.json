@@ -47,6 +47,14 @@
       "source": "templates/adapters-better-auth.ts"
     }
   ],
+  "unchanged": [
+    {
+      "path": "packages/modules/auth/domain/user.ts",
+      "sha256": "f6003449000e37e9f6ee1ffaa74489e640509dcdc093375ad237bea2ec43ae90",
+      "module": "auth",
+      "source": "templates/domain-user.ts"
+    }
+  ],
   "conflicts": [
     {
       "path": "packages/modules/auth/index.ts",
@@ -137,5 +145,5 @@
       "sha256": "f6003449000e37e9f6ee1ffaa74489e640509dcdc093375ad237bea2ec43ae90"
     }
   ],
-  "planDigest": "1825ae67781c6fcfef452721ad95bdb22d1d9063b689c55bf948759cd26824a1"
+  "planDigest": "48b4ff5cfdb0399929da099c31ca21b778e2ea210dbc73029b1a2af1fe46f1a9"
 }

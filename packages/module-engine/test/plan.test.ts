@@ -144,6 +144,10 @@ describe('conflict detection (preimage hashes)', () => {
     expect(p.conflicts).toEqual([{ path: 'packages/modules/auth/index.ts', expectedSha256: null, actualSha256: sha('// my own file\n'), module: 'auth' }]);
     expect(p.changes.map((c) => c.path)).not.toContain('packages/modules/auth/domain/user.ts');
     expect(p.reads).toContainEqual({ path: 'packages/modules/auth/domain/user.ts', sha256: sha(templateContent('auth', '1.0.0', 'templates/domain-user.ts')) });
+    // The file stays attributed to its module, so apply can record it in the module lock.
+    expect(p.unchanged).toEqual([
+      { path: 'packages/modules/auth/domain/user.ts', sha256: sha(templateContent('auth', '1.0.0', 'templates/domain-user.ts')), module: 'auth', source: 'templates/domain-user.ts' },
+    ]);
     expectGoldenPlan('auth-conflict.plan.json', p);
   });
 
@@ -163,6 +167,10 @@ describe('conflict detection (preimage hashes)', () => {
       }
       const p = ok(plan(env, 'auth'));
       expect(p.conflicts.map((c) => c.path)).toEqual(expected.sort());
+      // Every file of the module is accounted for exactly once: created, unchanged (attributed) or a conflict.
+      expect([...p.changes, ...p.unchanged, ...p.conflicts].map((x) => x.path).sort()).toEqual(auth.files.map((f) => f.target).sort());
+      expect([...p.changes, ...p.unchanged, ...p.conflicts].every((x) => x.module === 'auth')).toBe(true);
+      for (const u of p.unchanged) expect(p.reads).toContainEqual({ path: u.path, sha256: u.sha256 });
       const missing = auth.files.filter((f) => !p.conflicts.some((c) => c.path === f.target) && !p.reads.some((r) => r.path === f.target)).map((f) => f.target);
       expect(p.changes.map((c) => c.path)).toEqual(missing.sort());
       expect(p.changes.every((c) => c.preimageSha256 === null)).toBe(true);
@@ -243,6 +251,51 @@ describe('refusals', () => {
     const env = setup([auth, c]);
     expect(refused(plan(env, 'gamma', installedOf([auth]))).reasons[0]).toMatchObject({ code: 'target-collision', message: 'packages/modules/auth/index.ts is recorded in the module lock as a file of auth' });
   });
+
+  it('a placed path that is an ancestor of another placed path (file vs directory) is refused, in either order and case', () => {
+    const a = spec({ name: 'alpha', provides: ['alpha'], files: ['lib/x'] });
+    const b = spec({ name: 'beta', requires: ['alpha'], files: ['lib/X/y.ts'] });
+    expect(refused(plan(setup([a, b]), 'beta')).reasons).toEqual([
+      { code: 'target-collision', path: 'lib/X/y.ts', message: 'alpha places a file at lib/x and beta places lib/X/y.ts under it (a path cannot be both a file and a directory)' },
+    ]);
+    const c = spec({ name: 'gamma', provides: ['gamma'], files: ['lib/x/y.ts'] });
+    const d = spec({ name: 'delta', requires: ['gamma'], files: ['lib/x'] });
+    expect(refused(plan(setup([c, d]), 'delta')).reasons).toEqual([
+      { code: 'target-collision', path: 'lib/x/y.ts', message: 'delta places a file at lib/x and gamma places lib/x/y.ts under it (a path cannot be both a file and a directory)' },
+    ]);
+    // Within one module as well.
+    const e = spec({ name: 'eps', files: ['a/b', 'a/b/c/d.ts'] });
+    expect(refused(plan(setup([e]), 'eps')).reasons.map((r) => r.code)).toEqual(['target-collision']);
+  });
+
+  it('a placed path under, or above, a file the module lock records is refused even when that file is gone from disk', () => {
+    const owner = spec({ name: 'owner', files: ['lib/x'] });
+    const under = spec({ name: 'under', files: ['lib/x/y.ts'] });
+    const above = spec({ name: 'above', files: ['lib'] });
+    const env = setup([owner, under, above]); // lib/x is not on disk: the lock still records it
+    expect(refused(plan(env, 'under', installedOf([owner]))).reasons).toEqual([
+      { code: 'target-collision', path: 'lib/x/y.ts', message: 'under places lib/x/y.ts under lib/x, which the module lock records as a file of owner' },
+    ]);
+    expect(refused(plan(env, 'above', installedOf([owner]))).reasons).toEqual([
+      { code: 'target-collision', path: 'lib', message: 'above places a file at lib, but the module lock records lib/x under it as a file of owner' },
+    ]);
+  });
+
+  for (let seed = 1; seed <= 50; seed++)
+    it(`property seed ${seed}: a plan never places one path under another placed or locked path`, () => {
+      const random = prng(seed);
+      const segs = ['a', 'b', 'C'];
+      const randomPath = () => Array.from({ length: 1 + Math.floor(random() * 3) }, () => segs[Math.floor(random() * segs.length)]).join('/');
+      const lockedSpec = spec({ name: 'locked', files: [randomPath()] });
+      const mine = spec({ name: 'mine', files: [...new Set(Array.from({ length: 1 + Math.floor(random() * 3) }, randomPath))] });
+      const env = setup([lockedSpec, mine]);
+      const r = plan(env, 'mine', installedOf([lockedSpec]));
+      const fold = (p: string) => p.toLowerCase();
+      const all = [...mine.files.map((f) => fold(f.target)), fold(lockedSpec.files[0]!.target)];
+      const clash = all.some((p, i) => all.some((q, j) => i !== j && (p === q || q.startsWith(`${p}/`))));
+      expect(r.kind === 'rejected').toBe(clash);
+      if (r.kind === 'rejected') expect(r.reasons.every((x) => x.code === 'target-collision')).toBe(true);
+    });
 
   it('a missing integration point file is refused', () => {
     const env = setup();

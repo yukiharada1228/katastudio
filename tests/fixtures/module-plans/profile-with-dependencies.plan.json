@@ -121,6 +121,7 @@
       "source": "templates/application-storage-port.ts"
     }
   ],
+  "unchanged": [],
   "conflicts": [],
   "integrationEdits": [
     {
@@ -230,5 +231,5 @@
       "sha256": "43dcaf4ddc75d61e0b5a0ab0a484f5b8664fdaa4b5026a8ea48028a161f359d7"
     }
   ],
-  "planDigest": "79ec8bee390d445c74864a0ff95a48036960ef6d1aee459b631a27c9634f165f"
+  "planDigest": "c67d6ac1e5ac24978b923be82e00cb046d53c41fd8a70e61ed50483dee0f7535"
 }
