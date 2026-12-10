@@ -29,6 +29,8 @@ npm view @astryxdesign/cli@0.7.20 version license peerDependencies engines bin s
 npm view @stylexjs/stylex@0.19.2 version license dependencies gitHead --json
 npm view @astryxdesign/core time --json            # 公開日の一覧
 npm view astryx@latest name version license --json # 無関係の別パッケージの確認
+npm view @astryxdesign/core@0.7.20 exports --json        # source 条件の範囲（第2.1節）
+npm view @astryxdesign/theme-neutral@0.7.20 exports --json
 npm pack --ignore-scripts @astryxdesign/core@0.7.20 @astryxdesign/theme-neutral@0.7.20 @astryxdesign/cli@0.7.20 @stylexjs/stylex@0.19.2
 python3 -I scripts/framework/check_starter_licenses.py <作業ツリー外の作業dir> <Astryx 4件だけの許可リスト>
 ```
@@ -61,6 +63,8 @@ Studio・starter-ui・生成アプリは、Astryxの**コンパイル済み部�
 許すもの:
 
 - `@astryxdesign/core/<Component>`（例 `@astryxdesign/core/Button`）や `@astryxdesign/core/theme` など、`dist` を指す subpath の import。
+- `@astryxdesign/core`（ルート）の import。既定の条件では `dist/index.js` に解決される。subpath と同じく `source` 条件を持つため、F10 の禁止が前提（第2.1節）。
+- いずれも「既定の解決条件（`import`・`require`・`default`・`types` 等）で `dist` を指す」ことが許可の根拠で、`source` 条件を有効にしない（F10）ことと組で成り立つ。
 - `@astryxdesign/theme-neutral/built`、`@astryxdesign/theme-neutral/theme.css`、`@astryxdesign/theme-neutral/fonts.css`。
 - 部品への `className`・`style`、Tailwindユーティリティ、KataStudioが書いたCSS（第3節の規則の範囲）。
 
@@ -68,15 +72,16 @@ Studio・starter-ui・生成アプリは、Astryxの**コンパイル済み部�
 
 | ID | 内容 | 理由 |
 |---|---|---|
-| F1 | `stylex.create`・`stylex.props`・`stylex.defineVars` 等のStyleX API | アプリ側でStyleXのコンパイルが要り、`@astryxdesign/build`＋`@stylexjs/unplugin`＋`@stylexjs/babel-plugin`＋`@babel/core` の追加ビルドプラグインが必須になる（`astryx@63b4f0f:packages/cli/assets/docs/tree/styling-basics.doc.mjs`） |
-| F2 | `@stylexjs/stylex` の直接 import | F1 の入口。実行時依存としては必要だが、アプリのコードから使う必要は無い |
+| F1 | `stylex.create`・`stylex.props`・`stylex.defineVars` 等のStyleX API（`@stylexjs/stylex@0.19.2` の `lib/stylex.d.ts` が export する17個。`stylex` と `.` の間の改行、`stylex['create']`、`stylex?.create` を含む） | アプリ側でStyleXのコンパイルが要り、`@astryxdesign/build`＋`@stylexjs/unplugin`＋`@stylexjs/babel-plugin`＋`@babel/core` の追加ビルドプラグインが必須になる（`astryx@63b4f0f:packages/cli/assets/docs/tree/styling-basics.doc.mjs`） |
+| F2 | `@stylexjs/stylex`（とその subpath）の直接 import。`from`・副作用 import（`import '@stylexjs/stylex'`）・`require()`・`import()`、テンプレートリテラルの指定子を含む | F1 の入口。実行時依存としては必要だが、アプリのコードから使う必要は無い |
 | F3 | `xstyle` prop（`xstyle=`、`containerXstyle=` 等） | StyleXのスタイルオブジェクトを渡す口で、F1 を前提にする |
 | F4 | `astryx swizzle` の出力（`astryx-swizzle.json` マーカーのあるフォルダ） | 部品のStyleXソースを取り出すもので、`@astryxdesign/build` でのコンパイルが前提（`swizzle.doc.mjs`） |
 | F5 | `stylex.create` を含む公式ページテンプレート（0.7.20では58個中17個。`settings-dialog`、`editor`、`shell-nav`、`shell-top-nav`、`table-filter`、`kanban-board`、`canvas-editor`、dashboard系等） | F1 と同じ |
 | F6 | `@astryxdesign/theme-neutral`（無印）の import | exports の `"."` はStyleXソース（`dist/source.mjs`）で、ソースビルド用 |
-| F7 | `@astryxdesign/core/src/...` の import、`source` 条件での解決 | core の exports `"."` に `source: ./src/index.ts` があり、`src/` の360ファイルが `stylex.create` を含む |
-| F8 | `@astryxdesign/build`、`@stylexjs/unplugin`、`@stylexjs/babel-plugin` の依存 | StyleXソースビルド用（許可リストに無いので未承認依存として拒否される） |
-| F9 | 無スコープの `astryx` パッケージ、`npx astryx` | 無関係の別パッケージ |
+| F7 | `@astryxdesign/core/src/...` の参照（import、alias、`@import` のパス） | `src/` の360ファイルが `stylex.create` を含む StyleXソース |
+| F8 | `@astryxdesign/build` と、`@stylexjs/stylex` 以外のすべての `@stylexjs/*`（`unplugin`、`babel-plugin`、`postcss-plugin`、`rollup-plugin`、`webpack-plugin`、`nextjs-plugin` 等。subpath 付きの `@stylexjs/unplugin/vite` 等を含む） | StyleXソースビルド用（許可リストに無いので未承認依存として拒否される）。cli 0.7.20 の文書は `postcss-plugin`（12箇所）・`rollup-plugin`（15）・`webpack-plugin`（10）・`unplugin`（11）・`babel-plugin`（16）・`nextjs-plugin`（2）に言及する |
+| F9 | 無スコープの `astryx` パッケージ: 依存としての指定（版・範囲・`latest`・`npm:` 等）、`npm:astryx@` の別名、download runner（`npx`・`bunx`・`bun x`・`pnpm dlx`・`yarn dlx`・`npm exec`、間のフラグ・`@版` 付きを含む）、`npm install astryx` 等の追加 | 無関係の別パッケージ。cli 0.7.20 の `foundation/discovery/runner-commands.mjs` 冒頭コメントが、これらの download runner に無スコープ名を渡すと「無関係の同名パッケージを取得する」と明記している。package.json の script 名 `"astryx": "node ..."`（第7節）と `npm run astryx` は対象外 |
+| F10 | `source` 条件を有効にする設定（Vite・esbuild・Rollup 等の `conditions`／`exportConditions`、tsconfig の `customConditions` に `"source"`、Node の `--conditions=source`・`-C source`） | core の exports 185件中179件が `source` 条件（`./src/...`）を持ち、許可した `./Button`・`./theme`・ルート `"."` も含む。有効にすると許可した import がすべて無警告で StyleXソースに解決される（第2.1節） |
 
 理由のまとめ:
 
@@ -88,18 +93,41 @@ Studio・starter-ui・生成アプリは、Astryxの**コンパイル済み部�
 
 ```json astryx-forbidden-patterns
 [
-  { "id": "F1", "pattern": "\\bstylex\\.(create|props|defineVars|createTheme|keyframes|firstThatWorks)\\s*\\(" },
-  { "id": "F2", "pattern": "from\\s+['\"]@stylexjs/stylex['\"]|require\\(\\s*['\"]@stylexjs/stylex['\"]\\s*\\)|import\\(\\s*['\"]@stylexjs/stylex['\"]\\s*\\)" },
+  { "id": "F1", "pattern": "\\bstylex\\s*(?:\\?\\.|\\.|\\[\\s*['\"`])\\s*(?:create|createTheme|defaultMarker|defineConsts|defineMarker|defineVars|env|firstThatWorks|keyframes|legacyMerge|positionTry|types|unstable|viewTransitionClass|when|attrs|props)\\b" },
+  { "id": "F2", "pattern": "(?:\\bfrom|\\bimport|\\brequire)\\s*\\(?\\s*['\"`]@stylexjs/stylex(?:/[^'\"`]*)?['\"`]" },
   { "id": "F3", "pattern": "\\b[a-z]*[xX]style\\s*=" },
   { "id": "F4", "pattern": "astryx-swizzle\\.json" },
-  { "id": "F6", "pattern": "['\"]@astryxdesign/theme-neutral['\"]" },
-  { "id": "F7", "pattern": "['\"]@astryxdesign/core/src/" },
-  { "id": "F8", "pattern": "['\"]@(astryxdesign/build|stylexjs/unplugin|stylexjs/babel-plugin)['\"]" },
-  { "id": "F9", "pattern": "['\"]astryx['\"]\\s*:\\s*['\"][\\^~]?\\d|npx\\s+astryx\\b" }
+  { "id": "F6", "pattern": "['\"`]@astryxdesign/theme-neutral['\"`]" },
+  { "id": "F7", "pattern": "@astryxdesign/core/src/" },
+  { "id": "F8", "pattern": "['\"`]@(?:astryxdesign/build|stylexjs/(?!stylex[/'\"`])[\\w.-]+)(?:/[^'\"`]*)?['\"`]" },
+  { "id": "F9", "pattern": "['\"`]astryx['\"`]\\s*:\\s*['\"`](?:[\\^~>=<\\s]*\\d|\\*|x['\"`]|latest|next|canary|npm:|git|github:|https?:|file:|link:)|npm:astryx@|\\b(?:npx|bunx|bun\\s+x|pnpm\\s+dlx|yarn\\s+dlx|npm\\s+exec)(?:\\s+--?[\\w-]+(?:=\\S+)?)*\\s+astryx(?:@\\S*)?(?=$|[\\s'\"`;&|)])|\\b(?:npm\\s+(?:i|install|add)|pnpm\\s+add|yarn\\s+add|bun\\s+add)(?:\\s+--?[\\w-]+)*\\s+astryx(?:@\\S*)?(?=$|[\\s'\"`;&|)])" },
+  { "id": "F10", "pattern": "\\b\\w*[cC]onditions['\"]?\\s*:\\s*\\[[^\\]]*['\"`]source['\"`]|--conditions(?:=|\\s+)['\"]?source\\b|(?:^|\\s)-C\\s*['\"]?source\\b" }
 ]
 ```
 
 F5 は F1 で検出する（テンプレートの中身が `stylex.create` を含むため）。
+
+パターンは正規表現の行内・ファイル内検査で、F7・F10 の対象は依存先の識別子だけでなく設定ファイル（`vite.config.*`、`tsconfig*.json`、`postcss.config.*`、package.json の script、`.npmrc` の `node-options` 等）も含む。文字列を実行時に組み立てる等の意図的な回避は検出できない（第11節）。
+
+### 2.1 `source` 条件の範囲（F7・F10 の根拠、取得日 2026-12-10）
+
+`npm view @astryxdesign/core@0.7.20 exports --json` の結果:
+
+- exports は185件。うち179件が `source` 条件（`./src/...`）を持つ。持たないのは `./docs.mjs`、`./reset.css`、`./astryx.css`、`./groups.doc.mjs`、`./locales/*.json`、`./tailwind-theme.css` の6件。
+- 許可した import もすべて `source` を持つ。例: `"."` は `{"types":"./dist/index.d.ts","source":"./src/index.ts","default":"./dist/index.js"}`、`./Button` は `{"types":"./dist/Button/index.d.ts","source":"./src/Button/index.ts","default":"./dist/Button/index.js"}`、`./theme` も同じ形。
+- `@astryxdesign/theme-neutral@0.7.20` の exports は `source` 条件を持たない（`"."` が `import`／`require` で `dist/source.*`、`./built`・`./theme.css`・`./fonts.css`）。
+
+したがって「許可した import が dist を指す」のは既定の解決条件の下だけで、`source` 条件を有効にした bundler・実行環境では、許可した import がそのまま `src/` の StyleXソースに解決される。これは ADR-032 の CRIT（追加ビルドプラグインなしでbuild）を破るため F10 で禁止する。
+
+確認（exports をそのまま写したスタブパッケージで解決先だけを見た。Astryx本体はinstallしていない。Node 26.13.1、`@typescript/native` 7.0.2）:
+
+| 解決方法 | `@astryxdesign/core/Button` | `@astryxdesign/core` |
+|---|---|---|
+| `node a.mjs`（`import.meta.resolve`、既定条件） | `dist/Button/index.js` | `dist/index.js` |
+| `node --conditions=source a.mjs` | `src/Button/index.ts` | `src/index.ts` |
+| `tsc`（`moduleResolution: nodenext`、`customConditions: ["source"]`、`traceResolution`） | `dist/Button/index.d.ts` | （未測定） |
+
+tsc は条件を exports のキー順に見るため、先頭の `types` が先に一致し、`customConditions` を足しても型の解決は dist のまま（上の測定）。それでも tsconfig の `customConditions` を F10 に含めるのは、tsconfig の条件を読む他のツールが同じ設定で実行時の解決を変えうるための予防である（推測。個別のツールは確かめていない）。Vite（`resolve.conditions`）・esbuild（`conditions`）での解決は実測していない（E39-06で確かめる）が、いずれも exports の条件一致の規則（Node.js の仕様）に従う前提で、Node の測定と同じ結果になると見込む（推測）。
 
 ## 3. CSSの読込順（Tailwind CSS v4との併用）
 
@@ -173,7 +201,7 @@ package.json の script:
 | コマンド | 扱い |
 |---|---|
 | `component`、`search`、`docs`、`manifest --json`、`doctor` | 使う（読み取り） |
-| `template <id>`（path省略、標準出力） | 使う（書き込まない）。出力にF1〜F9が含まれる場合は採用しない |
+| `template <id>`（path省略、標準出力） | 使う（書き込まない）。出力にF1〜F10が含まれる場合は採用しない |
 | `template <id> <path>` | 生成アプリでの使用はE39-04の検査を通す場合だけ。プロジェクト外は `ERR_PATH_TRAVERSAL`、既存ファイルは `--overwrite` なしで `ERR_FILE_EXISTS`。starter-ui には入れない（第2節） |
 | `swizzle` | 使わない（F4） |
 | `theme add/use/remove/build/eject`、`upgrade --apply` | 更新手順（第9節、E39-08）の中だけで使う |
@@ -217,10 +245,12 @@ package.json の script:
 - 依存するCSS・DOM機能（`light-dark()`、`@property`、`@starting-style`、`:has`、container query、anchor positioning、Popover API、`<dialog>`）について、公式の対応ブラウザ表は確認できていない。
 - Beta（0.x）で、約5.5か月に安定版56回（`docs/planning/research/06-astryx.md` §1.2）。版固定と更新手順（第9節）で扱う。
 - Claude Code が postinstall の案内を見て `astryx init` を実行しうる（第7節、検出はE39-04）。
+- 禁止パターン（第2節）は正規表現で、文字列の実行時組立・別ファイル経由の設定の合成等の意図的な回避は検出できない。`source` 条件を Vite・esbuild で有効にした場合の解決先は実測していない（Node の `--conditions` でのみ測定、第2.1節）。
 
 ## 12. 一次資料
 
 - npm registry（`npm view`、`npm pack --ignore-scripts`、2026-12-10取得）: `@astryxdesign/core`・`@astryxdesign/theme-neutral`・`@astryxdesign/cli` 0.7.20 と 0.7.22（CHANGELOG）、`@astryxdesign/build` 0.7.22、`@stylexjs/stylex` 0.19.2、`astryx` 0.0.0。
+- `@astryxdesign/cli@0.7.20` の tarball（sha256 `bf891d9277450300d6c88e5a651a2215112977395fffa7c3bdeca2c3be8a5efb`、2026-12-10取得）: `foundation/discovery/runner-commands.mjs`（download runner と無スコープ名）、`assets/docs/` の StyleX ビルドプラグインへの言及。`@stylexjs/stylex@0.19.2` の `lib/es/stylex.d.ts`・`lib/cjs/stylex.d.ts`（F1 の API 一覧）。
 - https://github.com/meta/astryx の commit `63b4f0fd359c8f6897a19a6d989a3b2dc4741c8f`（2026-12-09の調査で読んだもの。`docs/planning/research/06-astryx.md`）。
 - https://github.com/facebook/stylex の `LICENSE`（gitHead `d7e6174c5384c64b87bc5fde1f57eedd7c11c5aa`、2026-12-10取得、SHA-256 `da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93`）。
 - https://github.com/videoq-jp/videoq の commit `65e242ef48c6c46226ec3aea920aedfa115fe52d`（読み取りのみ。`docs/framework/videoq-inventory.md`）。

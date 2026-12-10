@@ -115,6 +115,72 @@ describe('Astryx adoption contract (E39-01, ADR-032)', () => {
     for (const [id, src] of bad) expect(violations(src), src).toContain(id);
   });
 
+  it('catches the evasions found in review: side-effect imports, subpaths, other plugins, runners, template literals, newlines', () => {
+    const bad: [string, string][] = [
+      // F1: line breaks, bracket and optional access, other API members
+      ['F1', 'const s = stylex\n  .create({ a: {} });'],
+      ['F1', "const s = stylex['create']({ a: {} });"],
+      ['F1', 'const s = stylex?.props(a);'],
+      ['F1', 'const t = stylex.defineConsts({ a: 1 });'],
+      ['F1', 'const c = stylex.types.color("red");'],
+      // F2: side-effect, export-from, dynamic, template literal, subpath
+      ['F2', "import '@stylexjs/stylex';"],
+      ['F2', 'import "@stylexjs/stylex"'],
+      ['F2', "export * from '@stylexjs/stylex';"],
+      ['F2', 'const s = await import(`@stylexjs/stylex`);'],
+      ['F2', "import { inject } from '@stylexjs/stylex/lib/stylex-inject';"],
+      ['F2', "import type { StyleXStyles } from '@stylexjs/stylex';"],
+      // F6: template literal specifier
+      ['F6', 'const t = await import(`@astryxdesign/theme-neutral`);'],
+      // F7: aliases and CSS paths into src/
+      ['F7', "alias: { '@astryx': 'node_modules/@astryxdesign/core/src/index.ts' }"],
+      ['F7', '@import "@astryxdesign/core/src/reset.css";'],
+      // F8: subpaths and every StyleX build plugin
+      ['F8', "import stylex from '@stylexjs/unplugin/vite';"],
+      ['F8', "import stylexPlugin from '@astryxdesign/build/vite';"],
+      ['F8', "plugins: { '@stylexjs/postcss-plugin': { include: ['src/**/*.tsx'] } }"],
+      ['F8', "import stylex from '@stylexjs/rollup-plugin';"],
+      ['F8', "const StylexPlugin = require('@stylexjs/webpack-plugin');"],
+      ['F8', "const withStylex = require('@stylexjs/nextjs-plugin');"],
+      ['F8', '"@stylexjs/babel-plugin": "^0.19.1"'],
+      ['F8', 'import x from `@stylexjs/unplugin`;'],
+      // F9: every download runner, flags, versions, aliases and installs
+      ['F9', 'bunx astryx init'],
+      ['F9', 'bun x astryx init'],
+      ['F9', 'pnpm dlx astryx init'],
+      ['F9', 'yarn dlx astryx init'],
+      ['F9', 'npm exec astryx -- init'],
+      ['F9', 'npx -y astryx init'],
+      ['F9', 'npx astryx@latest'],
+      ['F9', 'npx astryx'],
+      ['F9', '"astryx": "npm:astryx@0.0.0"'],
+      ['F9', '"astryx-cli": "npm:astryx@0.0.0"'],
+      ['F9', '"astryx": "latest"'],
+      ['F9', '"astryx": "*"'],
+      ['F9', 'npm install astryx'],
+      ['F9', 'pnpm add -D astryx'],
+      // F10: turning on the `source` export condition
+      ['F10', "resolve: { conditions: ['source', 'import', 'module', 'browser', 'default'] }"],
+      ['F10', "resolve: {\n  conditions: [\n    'source',\n  ],\n}"],
+      ['F10', '"compilerOptions": { "customConditions": ["source"] }'],
+      ['F10', "esbuild.build({ conditions: ['source'] })"],
+      ['F10', "nodeResolve({ exportConditions: ['source'] })"],
+      ['F10', 'node --conditions=source server.mjs'],
+      ['F10', 'NODE_OPTIONS="--conditions source" vite build'],
+      ['F10', 'node -C source app.mjs'],
+    ];
+    for (const [id, src] of bad) expect(violations(src), JSON.stringify(src)).toContain(id);
+  });
+
+  it('records that the source condition covers the allowed imports, not only the root export (F7, F10)', () => {
+    expect(contract).toContain('185件中179件');
+    expect(contract).toContain('"source":"./src/Button/index.ts"');
+    expect(contract).toMatch(/許可した import もすべて `source` を持つ/);
+    expect(adr032).toContain('exports 185件中179件');
+    expect(adr032).not.toMatch(/"\." に source 条件（\.\/src\/index\.ts）があり/);
+    expect(adr032).toContain('`source` 条件を有効にする設定');
+  });
+
   it('allows pre-built components, className and the built theme (positive cases)', () => {
     const good = [
       "import { Button } from '@astryxdesign/core/Button';",
@@ -124,6 +190,16 @@ describe('Astryx adoption contract (E39-01, ADR-032)', () => {
       '<Button className="p-8" style={{ marginTop: 4 }}>Save</Button>',
       '"scripts": { "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs" }',
       'npm run astryx -- component --list',
+      "import { Button, Theme } from '@astryxdesign/core';",
+      "import '@astryxdesign/core/astryx.css';",
+      '"@stylexjs/stylex": "0.19.2"',
+      '"@astryxdesign/core": "0.7.20"',
+      'npx @astryxdesign/cli init --to .astryx --once',
+      'pnpm exec astryx docs',
+      "resolve: { conditions: ['import', 'module', 'browser', 'default'] }",
+      '"compilerOptions": { "customConditions": ["development"] }',
+      'const source = getSource();',
+      'const styles = { root: "p-4" }; // stylexjs is not used here',
     ];
     for (const src of good) expect(violations(src), src).toEqual([]);
   });
