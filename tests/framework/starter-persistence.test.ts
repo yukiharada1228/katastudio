@@ -61,13 +61,28 @@ function persistenceViolations(tree: Tree): string[] {
 const isStarterBody = (f: string) => !f.startsWith('test/') && !['package-lock.json', 'dependency-allowlist.json'].includes(f);
 const stripComments = (text: string) => text.replace(/^\s*\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
 
+/** `migrations/<14 digits>_init/migration.sql` with comments only, or its `snapshot.json` with an empty schema. */
+function isEmptyInitialMigration(f: string, text: string): boolean {
+  const m = /^migrations\/\d{14}_init\/(migration\.sql|snapshot\.json)$/.exec(f);
+  if (m === null) return false;
+  if (m[1] === 'migration.sql') return text.split('\n').every((line) => /^\s*(?:--.*)?$/.test(line));
+  try {
+    const snapshot = JSON.parse(text) as { ddl?: unknown };
+    return Array.isArray(snapshot.ddl) && snapshot.ddl.length === 0;
+  } catch {
+    return false;
+  }
+}
+
 function businessTablesAndSeeds(tree: Tree): string[] {
   const found: string[] = [];
   for (const [f, text] of Object.entries(tree)) {
     if (!isStarterBody(f)) continue;
     if (/(^|\/)(seeds?|fixtures?)(\/|\.|$)/i.test(f)) found.push(`${f}: seed or fixture file`);
-    if (/(^|\/)migrations\//.test(f)) found.push(`${f}: migration (the initial migration is E09-04 / E26-02)`);
-    if (f.endsWith('.sql')) found.push(`${f}: SQL file`);
+    // E09-04: the initial migration starts the history without a table or a row (comments only, empty snapshot).
+    const emptyMigration = isEmptyInitialMigration(f, text);
+    if (/(^|\/)migrations\//.test(f) && !emptyMigration) found.push(`${f}: migration with a table or rows (the starter's only migration is the empty initial one)`);
+    if (f.endsWith('.sql') && !emptyMigration) found.push(`${f}: SQL file`);
     if (!/\.(ts|tsx|js|mjs|cjs|json|jsonc|sql)$/.test(f)) continue;
     // Comments may point at the fixture (test/fixtures/booking); the code may not name an example business.
     const code = stripComments(text);
@@ -134,7 +149,11 @@ describe('AT02: persistence sources use the ADR-019 forms only', () => {
 describe('AT03: the starter itself has no example business table or seed data', () => {
   it('finds none outside test/', () => {
     expect(businessTablesAndSeeds(tree)).toEqual([]);
-    expect(files.filter((f) => isStarterBody(f) && /(^|\/)(migrations|seeds?)\//.test(f))).toEqual([]);
+    expect(files.filter((f) => isStarterBody(f) && /(^|\/)seeds?\//.test(f))).toEqual([]);
+    expect(files.filter((f) => isStarterBody(f) && /(^|\/)migrations\//.test(f)).sort()).toEqual([
+      'migrations/20261210171550_init/migration.sql',
+      'migrations/20261210171550_init/snapshot.json',
+    ]);
   });
 
   it('keeps the example CRUD (tables, rows) in the fixture', () => {
@@ -143,7 +162,11 @@ describe('AT03: the starter itself has no example business table or seed data', 
 
   it.each([
     ['packages/modules/shop/adapters/schema.ts', 'export const items = sqliteTable("items", {});', 'table declaration'],
-    ['migrations/0001_init/migration.sql', 'CREATE TABLE t (id text);', 'migration (the initial migration is E09-04 / E26-02)'],
+    ['migrations/0001_init/migration.sql', 'CREATE TABLE t (id text);', "migration with a table or rows (the starter's only migration is the empty initial one)"],
+    ['migrations/20261210171550_init/migration.sql', '-- init\nCREATE TABLE t (id text);', 'SQL file'],
+    ['migrations/20261210171550_init/migration.sql', '-- init\nINSERT INTO t VALUES (1);', 'SQL data or DDL'],
+    ['migrations/20261210171550_init/snapshot.json', '{"ddl":[{"entityType":"tables","name":"t"}]}', "migration with a table or rows (the starter's only migration is the empty initial one)"],
+    ['migrations/20261210171551_seed/migration.sql', '-- nothing', "migration with a table or rows (the starter's only migration is the empty initial one)"],
     ['packages/platform/db/seed.ts', 'export const x = 1;', 'seed or fixture file'],
     ['apps/api/src/init.ts', 'await db.insert(items).values({ id: "1" });', 'insert'],
     ['packages/modules/x/contracts.ts', 'export const bookingInput = 1;', 'example business name'],

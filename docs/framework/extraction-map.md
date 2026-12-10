@@ -432,3 +432,64 @@ E38-03（#328）と E09-05（#329）が先に develop へ入ったため、devel
 【実測、2026-12-10、macOS 26.5 arm64、Node 26.13.1、npm 11.20.0】packages/starter で `npm ci --ignore-scripts`、`npm run typecheck`（8件の tsconfig、0件）、`npm run lint`（0件）、`npm test`（17ファイル・226件 passed）、`npm run build`（`dist/web/assets/index-*.js` 339.55 kB）、`npm run build-storybook`、`npm run test:storybook`（3件 passed）が終了コード0。
 
 残余: generated app のモジュールが Drizzle を使うと、その `AppRouter` を読む web の Program も drizzle-orm の型定義を読み、`tsconfig.web.json`（`skipLibCheck: false`）で失敗する。starter 本体のモジュール（`system`）は永続化を持たないため今は起きない。公開入口と型の経路を分けるか、ADR-032 (14) の範囲を見直すかは、最初の永続化モジュールを持つ Issue（E09-04 以降）と E38-03 の後続で決める。
+
+## 13. E09-04: 最小構成とnpm scripts契約
+
+- Issue: E09-04（GitHub #114）。実施日: 2026-12-10〜11。参照ADR: ADR-021（本Issueで accepted）、ADR-016（初期migration・条件(3)・(6)）、ADR-041（配置）、ADR-050（ローカル実行）、脅威モデル T-28
+- VideoQ から複製したファイルは無い（すべて新規）。`docs/framework/starter-provenance.json` は VideoQ の clone を要するため再生成していない（CIの試験が照合するのは複製ファイルの sha256 だけで、本Issueは複製ファイルを変えていない）
+- 配置: Issue の expected_files（`packages/starter/package.json`・`apps/web/`・`wrangler.jsonc`・`README.md`）は現行の配置と一致する。`wrangler.jsonc` は E09-05 のまま（ローカルD1のみ、ID なし）で変更不要だった。加えたもの: `scripts/`（`dev.ts`・`wrangler.ts`・`not-available.ts`・`lib/`）、`migrations/20261210171550_init/`、`apps/api/src/db-schema.ts`、`test/contract/`
+
+### 13.1 何を作ったか
+
+| 対象 | 内容 |
+|---|---|
+| ウェルカム画面 | `apps/web/src/pages/home.tsx`（`/`）。見出し「ようこそ／Welcome」と1文。APIを呼ばず例示データを出さない |
+| health・最小tRPC | E09-02 の `/health`（`{"data":{"status":"ok"}}`）と `system.echo` をそのまま使う。`npm run dev` では Vite の proxy 経由で同一オリジンから届く |
+| 初期schema・初期migration | `apps/api/src/db-schema.ts` は `export {};`（表なし）。`migrations/20261210171550_init/migration.sql` はコメントだけ、`snapshot.json` は drizzle-kit 1.0.0-rc.6 の空のSQLite schema（`ddl: []`、`prevIds` は全0）。例示CRUDは `test/fixtures/booking/` のまま |
+| scripts契約 | README「Scripts contract」。`dev`・`build`・`typecheck`・`lint`・`test`・`db:status`・`db:migrate:local` は動く。`db:generate`・`db:check`（E26-02）と `architecture:check` は予約名で、何もせず stderr に理由を出して終了コード2。終了コードは 0 成功／1 失敗／2 拒否・未提供 |
+| Wrangler の起動 | `scripts/wrangler.ts` だけを通す。`dev`・`deploy --dry-run`・`d1 migrations list|apply --local` 以外（`--remote`、実デプロイ、login、`d1 execute`）は起動前に終了コード2で拒否。`WRANGLER_SEND_METRICS=false`・`WRANGLER_HIDE_BANNER=true`・`CLOUDFLARE_CF_FETCH_ENABLED=false` を必ず付ける（ADR-016 条件(6)）。`build` もこれを通すようにした（E09-02 第9節の「完全にオフラインにする設定は E09-04」への対応。バナー以外の更新確認は ADR-016 のとおり止められない） |
+| `npm run dev` | `scripts/dev.ts`: Node.js の版（`engines.node`）・ポートの形式・使用中のポート（127.0.0.1 と ::1）を起動前に検査して、だめなら変える環境変数を示して終了コード1。`wrangler dev --ip 127.0.0.1 --port $KATA_API_PORT`（既定8787）と Vite（`127.0.0.1:$KATA_WEB_PORT`、既定5173、`strictPort`）を起動し、`[::1]:$KATA_WEB_PORT` を 127.0.0.1 へ TCP 転送する（E40-03 PT-08）。Vite は `/api`・`/health` を API へ proxy し、Host は localhost・`*.localhost`・IP だけ（`allowedHosts: []`）、CORS は loopback のオリジンだけ。API の `/health` が proxy 経由で応答したら `Ready: http://localhost:<port>/` を出す。SIGINT・SIGTERM で両方を止める |
+| 型検査 | `scripts/` と `test/contract/` は `tsconfig.node.json`（`allowImportingTsExtensions`・`erasableSyntaxOnly` を追加。Node 26 が型を除去して直接実行する）。`typecheck` は従来どおり TS7 をパスで実行（`scripts/ci/toolchain.ts` の規則）し、試験が `tsconfig.architecture.json` 以外の全 tsconfig を含むことを検査する |
+
+### 13.2 初期migrationの作り方【実測、2026-12-11】
+
+作業ツリーの外の一時ディレクトリで `npm install --ignore-scripts drizzle-kit@1.0.0-rc.6 drizzle-orm@1.0.0-rc.6`（2 packages）、`schema.ts` を `export {};`、`drizzle.config.ts` を `{ dialect: "sqlite", schema, out }` として:
+
+```
+node node_modules/drizzle-kit/bin.js generate --custom --name init
+→ [✓] Your SQL migration ➜ proj/migrations/20261210171550_init/migration.sql
+```
+
+生成された `migration.sql`（`-- Custom SQL migration file, put your code below! --`）を説明のコメント2行に書き換え、`snapshot.json`（sha256 `864a20d0…62fef2e5`）は無変更で `packages/starter/migrations/` に置いた。starter の依存に drizzle-kit は足していない（`db:generate` は E26-02）。同じ一時ディレクトリで:
+
+- `drizzle-kit check` → `Everything's fine`、`drizzle-kit generate --output json` → `{"status":"no_changes","dialect":"sqlite"}`（コメントを書き換えた後も空schemaと一致）
+- 表を1つ足して `generate --output json --name probe` → `{"status":"ok",…}`、新しい `snapshot.json` の `prevIds` が初期migrationの `id` を指した（後続の生成が鎖をつなぐ。probe は削除）
+- `wrangler d1 migrations list DB --local --persist-to <tmp>`（wrangler 4.167.0）→ `Migrations to be applied: 20261210171550_init/migration.sql`、`apply` → `1 command executed successfully`・✅、再 `list` → `No migrations to apply!`。`d1_migrations` に1行、`sqlite_schema` は `d1_migrations`・その autoindex・`sqlite_sequence` だけ（コメントだけのmigrationを Wrangler は空の本文と履歴の INSERT として適用する）
+
+### 13.3 受入試験と試験計画の結果
+
+環境: macOS 26.5（arm64）、Node.js v26.13.1、npm 11.20.0、wrangler 4.167.0、vite 8.3.8、vitest 5.0.5。
+
+| ID | 実行した内容 | 結果 |
+|---|---|---|
+| AT01 | starter を `node_modules`・`.wrangler`・`dist` なしで作業ツリー外の空ディレクトリへ `rsync` し、`npm ci`（`.npmrc` で install script なし）→ `npm run dev`。curl で `/`、`/health`（`localhost`・`127.0.0.1`・`[::1]`）、`/api/trpc/system.echo`、Host `attacker.example` を確認し、タスク停止で終了 | 【実測】`npm ci` 0 vulnerabilities。`Ready: http://localhost:5173/`。`GET /` 200（`<div id="root"></div>` を含む）、`/health` は3つのアドレスとも 200 `{"data":{"status":"ok"}}`、echo 200、外部Host 403。停止後 5173・8787 とも接続不可。同じ確認を `test/contract/dev.test.ts` がその場で（コピーせず）行い CI でも実行する。ウェルカム画面の描画は jsdom の `test/web/starter-app.test.tsx`（見出し「Welcome」と本文、表・一覧なし）。実ブラウザでの描画は未確認 |
+| AT02 | starter 本体（`test/` の外）で表・行・seed・例示業務名と migration の中身を検索 | 【実測】0件。ルートの `tests/framework/starter-persistence.test.ts` は migration を「`migrations/<14桁>_init/` のコメントだけの `migration.sql` と `ddl: []` の `snapshot.json`」だけ許すように改め、負例（CREATE TABLE・INSERT を含む init、表のある snapshot、init 以外の migration）が報告されることを確認。`test/contract/db.test.ts` も migration が1件・コメントだけ・`db-schema.ts` が表を export しないことを検査 |
+| AT03 | starter 全体で Studio 管理API・`studio-ui`・Studio session の参照を検索 | 【実測】0件（`tests/framework/starter-extraction.test.ts` の既存の検査。依存に `@katastudio/*` なし） |
+
+| 分類 | 内容 | 結果 |
+|---|---|---|
+| Normal | scripts契約の全コマンドが終了コード0 | 【実測】`typecheck`（0件）・`lint`（0件）・`test`（20ファイル・259件 passed）・`build`・`db:status`・`db:migrate:local`・`dev`（Ready まで）が0。予約名3件は契約どおり2（`test/contract/scripts.test.ts`）。`build-storybook`・`test:storybook` は本Issueで変えておらず CI の starter job で実行 |
+| Edge | Node版不一致・ポート使用中 | 【実測】使用中の `KATA_WEB_PORT`・`KATA_API_PORT`、形式違いのポートで、何も起動せず終了コード1と変える変数を示す文言（`dev.test.ts`）。Node版の判定は `nodeVersionProblem` の単体試験（24.11.0・27.0.0・下限未満で文言を確認）。別の版の Node で `npm run dev` を実際に動かしてはいない |
+| Failure | ローカルD1未初期化で `db:status` が未適用を報告 | 【実測】新しい `--persist-to` で `db:status` が `20261210171550_init/migration.sql` を未適用として表示、`db:migrate:local` 後は `No migrations to apply`、再適用も変化なし（`db.test.ts`） |
+| Security | 秘密・個人情報が成果物に無い | 【実測】`starter-extraction.test.ts`（canary・メール・UUID・資格情報・非loopback URL）が通る。UUID の検査は drizzle-kit の `snapshot.json` の `id`・`prevIds` だけを除外し、URL は loopback（ポートの埋め込み可）と RFC 2606 の `.example` だけ許す。dev の loopback 限定・外部Host拒否・外部オリジンへの CORS 不許可は `dev.test.ts`。負例: Vite を `host: "0.0.0.0"`・`allowedHosts: true` にすると「loopback only」と「foreign Host」の2件が失敗した（戻した） |
+| Regression | 既存CIが成功、golden不変 | ルートの `npm run check` を PR 作成前に実行（結果はPR）。golden は変更していない |
+
+### 13.4 残余リスク・後続
+
+- 【実測】`wrangler dev` の API ポート（127.0.0.1:8787）は、アプリの経路（`/health`・`/api/trpc`）では Host を検査しない（Host `attacker.example` で `/health` 200）。Wrangler の Local Explorer API（`/cdn-cgi/local/explorer/api/*`、D1 を含む）は外部 Host を 403 で拒否した。DNS rebinding で別ドメインのページが 127.0.0.1:8787 のアプリ API を呼べる余地が残る。Vite と同じ Host 許可を API 側（開発時だけ）に入れるか、`wrangler dev` を Vite の背後に隠す方法は T-28 の後続で決める
+- `wrangler dev` は AI エージェント下と判定すると Local Explorer API の案内を出す【実測】。出力が長いだけで外部送信ではない
+- バナー以外の Wrangler の更新確認は止められない（ADR-016 条件(6)、E19-01）。`npm run build` の出力から `update available` は消えた【実測】が、外部接続ゼロは本Issueでは計測していない
+- `db:status` は Wrangler の表をそのまま出す。JSON 出力・宣言と実DBの差分・`db:check` は E26-02、危険判定・状態機械は E27
+- `architecture:check` は予約名。生成アプリでの規則解析器（E16-01 の analyzer、PolyForm）の呼び方は kata CLI 側で決める
+- Fast Refresh（`@vitejs/plugin-react-swc` を dev に入れるか）は未対応。変更時はページの再読込で反映される
+- 実ブラウザ（Chromium・WebKit・Firefox）での `localhost` 解決と描画は未確認（curl と jsdom のみ）

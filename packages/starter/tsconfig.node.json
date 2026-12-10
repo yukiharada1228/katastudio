@@ -10,7 +10,10 @@
     "allowJs": true,
     "checkJs": true,
     "skipLibCheck": true,
-    "noEmit": true
+    "noEmit": true,
+    // The scripts run as TypeScript in Node 26 (type stripping) and import each other with the .ts extension.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
   },
-  "include": ["vitest.config.ts", "eslint.config.js", "postcss.config.mjs", "apps/web/vite.config.ts", "test/boundaries/**/*.ts", "test/quality/**/*.ts"]
+  "include": ["vitest.config.ts", "eslint.config.js", "postcss.config.mjs", "apps/web/vite.config.ts", "test/boundaries/**/*.ts", "test/quality/**/*.ts", "test/contract/**/*.ts", "scripts/**/*.ts"]
 }

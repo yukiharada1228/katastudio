@@ -1,0 +1,2 @@
+-- Initial migration of the starter: it creates no table and inserts no row (E09-04, ADR-016).
+-- It starts the migration history; modules add their tables with migrations generated after it.
