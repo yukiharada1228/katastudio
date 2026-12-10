@@ -130,7 +130,8 @@ jobs:
       # by a note before that upload (the scan's own log names files and rules, never the matched text).
       - name: E2E log withheld (the scan did not pass)
         if: always() && steps.e2e-scan.outcome != 'success'
-        run: echo "Withheld: test/e2e/scan-artifacts.ts did not pass on this log (see 10-scan-e2e.log)." > logs/09-test-e2e.log
+        run: |
+          echo "Withheld: test/e2e/scan-artifacts.ts did not pass on this log (see 10-scan-e2e.log)." > logs/09-test-e2e.log
       - name: E2E traces (a trace per test)
         if: always()
         run: set -o pipefail && node test/e2e/scan-artifacts.ts --require-trace test-results 2>&1 | tee logs/11-traces-e2e.log
