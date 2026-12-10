@@ -109,3 +109,23 @@ label・attributes・evidenceの `symbol` は1行で、`<`・`>`・制御文字�
 - `test/declaration-spaces.test.ts`: 同名のvalue・type（`const Todo`＋`type Todo`）、class＋interface、function＋namespace、大文字小文字だけが異なるsymbol（`User`・`user`）を受け入れ、同じ空間の同名を `id-collision` で拒否する
 - `test/property.test.ts`: 乱数（seed固定）で作った200個のグラフ（同名で空間の異なるsymbolと大文字小文字だけが異なるsymbolを含む）で、検証の合格、入力順に依らない直列化、8種の破損の拒否、IDの往復を確かめる
 - 上限（ファイル数・ノード数等の `LIMITS`）は契約上の最大値で、解析の時間・メモリの上限はE17-01で決める
+
+## architecture/rules.json の規則スキーマ（`architecture-rules@1`）
+
+`src/rules-schema.ts`。Issue E10-03、ADR-006・ADR-041。生成アプリの依存規則（module×layerの2軸の分類、許可表、型のみの区別、外部パッケージ、モジュール間の対、公開入口、例外）を表すファイルのZodスキーマと検証器。規約の説明は `docs/framework/conventions.md`、starterの規則は `packages/starter/architecture/rules.json`。
+
+```ts
+import { validateRules, classifyFile } from '@katastudio/graph-contract';
+
+const r = validateRules(JSON.parse(text), { today: '2026-12-10' });
+if (!r.ok) for (const i of r.issues) console.error(i.code, i.path.join('.'), i.message);
+else classifyFile(r.rules, 'packages/modules/booking/domain/booking.ts'); // { status: 'classified', layer: 'domain', module: 'booking' }
+```
+
+- 版が `architecture-rules@1` でなければ、他の検査より先に `unsupported-rules-version` で拒否する
+- 規則IDは `arch/<group>/<name>`（`RULE_CATALOG`、16件）。groupは place・dep・ext・mod・pub・cycle・chain・unknown
+- 分類は並び順に依存しない。2つのレイヤーに一致するファイルは `ambiguous`（不合格）
+- unknown（未分類・曖昧・未解決）は不合格で、例外にできない。例外は期限（`expires`）必須、期限切れは不合格
+- 辺の意味（`DEPENDENCY_EDGE_KINDS`・`isTypeOnlyEdge`）は解析器（E16-01）が実装する仕様。宣言全体の `import type` だけが型のみで、`import { type X }` は実行時依存
+- `effectivePolicy(fixed, project, approvals)`: Studioの「検証済み」に使う規則。プロジェクト側は厳格化だけが有効
+- 試験: `test/rules-schema.test.ts`（AT01・AT02・負例・分類・固定policy）、`test/conventions.test.ts`（AT03: 規約文書・starterの規則・starterの配置済みソースの照合）
