@@ -2,7 +2,7 @@
  "mode": "verify",
  "repository": "yukiharada1228/katastudio",
  "url": "https://github.com/yukiharada1228/katastudio",
- "at": "2026-12-10T19:51:40Z",
+ "at": "2026-12-10T21:17:12Z",
  "planned": {
   "labels": 47,
   "milestones": 6,
@@ -37,9 +37,19 @@
   "native_sub_issue_links": 229,
   "native_dependency_links": 468,
   "duplicate_markers": [],
-  "managed_closed": [],
+  "managed_closed": [
+   "E26-02",
+   "E38-06"
+  ],
   "unmanaged_issues": []
  },
- "status": "MATCH",
- "problems": []
+ "status": "MISMATCH",
+ "problems": [
+  {
+   "open_closed_state_mismatch": [
+    "E26-02",
+    "E38-06"
+   ]
+  }
+ ]
 }
