@@ -1,0 +1,15 @@
+{
+  "id": "import-cycle",
+  "designItem": "循環",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectedOutputOwners": [
+    "E16-01"
+  ],
+  "expectations": [
+    "a.ts ↔ b.ts の循環を検出し、c.ts → a.ts は循環に含めない。循環があっても出力は訪問順に依存しない"
+  ]
+}

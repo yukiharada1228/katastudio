@@ -1,0 +1,16 @@
+{
+  "id": "db-drift",
+  "designItem": "宣言と実DBの差分",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-db"
+  ],
+  "expectedOutputOwners": [
+    "E14-02"
+  ],
+  "expectations": [
+    "宣言（src/db/schema.ts）にあり実DB（actual-db.sql）に無い列 `todos.due_at` と、実DBにだけある列 `todos.legacy_flag` を差分として報告する",
+    "実DBの状態を宣言の事実として描画しない（§9 Dataタブ）"
+  ]
+}

@@ -54,3 +54,26 @@ jobs:
         run: python3 planning/validate-plan.py
       - name: plan tool tests (validator negative fixtures, status sync)
         run: python3 -m unittest discover -s planning/tests
+
+  # Analyzer determinism on two OSes (E13-02, design §10.4): the same fixtures must enumerate and hash to the
+  # committed golden (tests/fixtures/analyzer/revisions.golden.json) on Linux and macOS.
+  determinism:
+    name: determinism (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: install (lockfile only, no install scripts)
+        run: npm ci --ignore-scripts
+      - name: determinism tests (revision hash, fixture golden, visit orders)
+        run: npm run test:determinism --workspace packages/analyzer-core

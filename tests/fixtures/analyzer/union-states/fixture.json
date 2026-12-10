@@ -1,0 +1,15 @@
+{
+  "id": "union-states",
+  "designItem": "union状態",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectedOutputOwners": [
+    "E15-01"
+  ],
+  "expectations": [
+    "判別可能union `Order` の3状態と、関数の入出力型から pending → paid、paid → shipped の遷移候補（state-transition）を出す。実行時の到達可能性とは区別する"
+  ]
+}

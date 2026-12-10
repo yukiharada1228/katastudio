@@ -1,0 +1,401 @@
+{
+  "ambiguous-function": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/date.ts",
+        "sha256": "9a34d9926802ef5c8565963e5978ed580d354a7d49fc6c3b62ca7946f2892b2d",
+        "size": 78
+      },
+      {
+        "kind": "text",
+        "path": "src/index.ts",
+        "sha256": "b31775621de9c05060fa2848d600e09222dd2dbc5a1c2dca248a0e502b77724e",
+        "size": 55
+      },
+      {
+        "kind": "text",
+        "path": "src/money.ts",
+        "sha256": "acae349aef927d87e7f2c5dd6f5fbc3fadf908a9b16aa41cf197d91bc0eeb77b",
+        "size": 77
+      },
+      {
+        "kind": "text",
+        "path": "src/use.ts",
+        "sha256": "4ccb62c5f8afb4f54d365508c2cf25330af18745ab00f8b3b882df41871d713c",
+        "size": 171
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:653fdad87ecc3841720931a878444ac3ef89d04af91c867b667795a59e3c92ee",
+    "skipped": [],
+    "stable": true
+  },
+  "composite-fk": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/db/schema.ts",
+        "sha256": "ca20b11652cfc46b77b72cdd90a358a50ffd005077b68b16a61f2b50ba1aca42",
+        "size": 713
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:223e7bbd6ee465939c35d32c47cde08471f81b1151f5cbbb5f6bb53f94c84adf",
+    "skipped": [],
+    "stable": true
+  },
+  "db-drift": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "actual-db.sql",
+        "sha256": "1659f026bb21a91ad78c7b421cea970477dc4263968e9285baba2c629b4ae78a",
+        "size": 155
+      },
+      {
+        "kind": "text",
+        "path": "src/db/schema.ts",
+        "sha256": "1651110b4c561a935fb4aede32409a0828191674f69c574677c2c84243ae6a5c",
+        "size": 215
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:9394700dd17044d30f6923be8b11a5a632f06d4ce86d36573af79f38c184d667",
+    "skipped": [],
+    "stable": true
+  },
+  "dynamic-import": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/lazy.ts",
+        "sha256": "ce4e2554b745e764e9c8d1da7a586eddc05a9c4a96d10135d5bfb1229d0ad36b",
+        "size": 28
+      },
+      {
+        "kind": "text",
+        "path": "src/locale/ja.ts",
+        "sha256": "446c53f247d3a7a4fc29b077586427ad5e7da6a48a191159feba64972c5d29e6",
+        "size": 35
+      },
+      {
+        "kind": "text",
+        "path": "src/main.ts",
+        "sha256": "a42217a0bf3a365beae2e094bae505f132da57c1ef27cf8873cc8354bc3826a8",
+        "size": 280
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:03a53c31e5d9940db67017fcd7709cd3010ec1663552e27196b02085362e52ce",
+    "skipped": [],
+    "stable": true
+  },
+  "forbidden-import": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/domain/room.ts",
+        "sha256": "a8b266521bbf1711c7b72ce9e50e685a28300ec34c934abe9d70d72ba8ce3bbf",
+        "size": 134
+      },
+      {
+        "kind": "text",
+        "path": "src/infrastructure/db.ts",
+        "sha256": "90d65f647f84c42aaf2661d52da2d5f3eebe7922b7489b599c975ce7756afd27",
+        "size": 63
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:639413bb47c7a8a2d506cc5bde5e8d9419cc4257a8fa1b6fe435e22156889049",
+    "skipped": [],
+    "stable": true
+  },
+  "huge-file": {
+    "files": [
+      {
+        "kind": "huge",
+        "path": "src/generated/table.ts",
+        "sha256": "0bff499046e9af99706d8a970873b777c1e2d67a1102aa00e835dceaaee7cd71",
+        "size": 6297
+      },
+      {
+        "kind": "text",
+        "path": "src/use-table.ts",
+        "sha256": "8389a4d6401613970c2b32cdfb3445b2fe0ff92c1a269e6ca5c8603d83748403",
+        "size": 81
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:77fcb3682b6ad4370500c643128a10c406dafa57646b4742bff3994273b9eb38",
+    "skipped": [],
+    "stable": true
+  },
+  "import-cycle": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/a.ts",
+        "sha256": "866f106656e424911235b310316ae31adbfb9aed5212b60f53da872131842102",
+        "size": 76
+      },
+      {
+        "kind": "text",
+        "path": "src/b.ts",
+        "sha256": "34b8aa126fe90b06536ca145bbf80089a87cbf1cfeadf6227b3ee469b2dd863f",
+        "size": 91
+      },
+      {
+        "kind": "text",
+        "path": "src/c.ts",
+        "sha256": "1b4664d95858c80822a519a94ab3fb6ba6fe8abdaeab423bdc75de946a9e0238",
+        "size": 51
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:9dbd6b2b7266f03b1c86bcf877b386ff6d35652d6d5abe38d263309cce1489bb",
+    "skipped": [],
+    "stable": true
+  },
+  "path-alias": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/app.ts",
+        "sha256": "a62f225564a3d801a7b68cdd3caeaa8db4276d7b16cf041f0cfadcd44e102a29",
+        "size": 84
+      },
+      {
+        "kind": "text",
+        "path": "src/lib/format.ts",
+        "sha256": "d9553e4c72aa341190cb894e90e084e8c127b99bc90d1b1240ed246efeead0d5",
+        "size": 78
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "0cd073311226c3bab7c6586b120a5c9cc1c9b2804fcdb5d986d33f7959ffbfca",
+        "size": 297
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:01caee87b9d8cb672ce9a1de5fd9bf0fe88b0d01cd0ab88b1d9508946605d4bd",
+    "skipped": [],
+    "stable": true
+  },
+  "reservation-domain": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/application/make-reservation.ts",
+        "sha256": "ebc91f2be33e4c73bacece1b317899414a5bd6a29cb56dac0d053a5e8c1f4045",
+        "size": 327
+      },
+      {
+        "kind": "text",
+        "path": "src/domain/reservation/reservation-id.ts",
+        "sha256": "ef7c38c7c6960eecc9b9ac41fbd6ffbccce580bf865307d20f8c251645846d14",
+        "size": 172
+      },
+      {
+        "kind": "text",
+        "path": "src/domain/reservation/reservation.ts",
+        "sha256": "a0326a73eae3ff7538015ae821209ff1289952f241d50831e85a4902aa65d2c4",
+        "size": 416
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:19a47d69cf75d498bff660b8bd531db7e3fc4450bb13d36b83d91a4249a7422d",
+    "skipped": [],
+    "stable": true
+  },
+  "symlink": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/real.ts",
+        "sha256": "468560dd708f88371ed062ce84ee21055fcc2197f2d78facc76d184cb28cb314",
+        "size": 28
+      },
+      {
+        "kind": "text",
+        "path": "src/use.ts",
+        "sha256": "7aa7d484a749dc8d1fc8c3fb4549030938c634aa165508990ab794fc8db869ab",
+        "size": 61
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:c0c681f7159cd67309691a69e1a4e14bd0d11100fa27ff7471bc7e269851f3bc",
+    "skipped": [
+      {
+        "path": "src/link.ts",
+        "reason": "symlink",
+        "type": "symlink"
+      },
+      {
+        "path": "src/outside.ts",
+        "reason": "symlink",
+        "type": "symlink"
+      }
+    ],
+    "stable": true
+  },
+  "syntax-error": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/broken.ts",
+        "sha256": "0e1c2ecc1b77505714d56d549d7413c983d95951b86a2c82dcade6a750a3b050",
+        "size": 69
+      },
+      {
+        "kind": "text",
+        "path": "src/ok.ts",
+        "sha256": "c5b78f96b3037efcfd213087473e28b7ecb1a99fe4d3fc91684f9e8dc30271cd",
+        "size": 68
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:bfbc7c8980690e49a31154a6af9d79bbfebe4166969f9622e1b29fc7eef7ebc0",
+    "skipped": [],
+    "stable": true
+  },
+  "type-only-import": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/inline-only.ts",
+        "sha256": "19a74a75da5a0c1941398cdc3af1e31f5fdaf2c5f75a17601a4da825a9d3021c",
+        "size": 66
+      },
+      {
+        "kind": "text",
+        "path": "src/mixed.ts",
+        "sha256": "cf66de1527744fb99d645739df5764b45ccbc65de0083a29d527672442cde691",
+        "size": 96
+      },
+      {
+        "kind": "text",
+        "path": "src/reexport.ts",
+        "sha256": "0cb5b075cc925e19a736b29fc419463180d68e11d231dc0a3a5a3a3b8f04b6c5",
+        "size": 39
+      },
+      {
+        "kind": "text",
+        "path": "src/types-only.ts",
+        "sha256": "c9e2208a938f457263c27ff3018b5a091d030875f757726445166d4fa20bccf2",
+        "size": 77
+      },
+      {
+        "kind": "text",
+        "path": "src/user.ts",
+        "sha256": "5bafb2270410c950170f0073c150355fba7d9633223d1d68e72ef35adf903232",
+        "size": 120
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:09fb3dbc6d9e93bc9e2fbab8dfed4f055bbc62091dbe48db6617790429415d1c",
+    "skipped": [],
+    "stable": true
+  },
+  "union-states": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "src/domain/order.ts",
+        "sha256": "51a706ecd03aafea7f7917bb30b872c87ea615fae407b477bb92dacba88718d0",
+        "size": 609
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "f88f3b27d8ec319910d5e6a9f709015f77f4cdd33c9cac6c594e09e728681540",
+        "size": 234
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:927259ad8c3766261d14f4ab610f52387c31a5ea1205868dd1e30bb54b804b38",
+    "skipped": [],
+    "stable": true
+  }
+}

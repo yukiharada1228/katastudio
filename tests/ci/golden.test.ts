@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { plan } from '../../scripts/ci/run-workspaces.ts';
+import { inDependencyOrder, plan } from '../../scripts/ci/run-workspaces.ts';
 import { listWorkspaces } from '../../scripts/ci/workspaces.ts';
 import { matchGolden } from '../helpers/golden.ts';
 import { tmpRepo } from '../helpers/tmp-repo.ts';
@@ -33,6 +33,22 @@ describe('workspaces', () => {
 });
 
 describe('run-workspaces', () => {
+  it('runs a workspace after the workspaces it depends on and rejects cycles', () => {
+    const root = tmpRepo({
+      'package.json': { workspaces: ['packages/*'] },
+      'packages/a-core/package.json': { name: '@k/a-core', dependencies: { '@k/z-contract': '0.0.0', zod: '4.6.7' } },
+      'packages/b/package.json': { name: '@k/b', devDependencies: { '@k/a-core': '0.0.0' } },
+      'packages/z-contract/package.json': { name: '@k/z-contract' },
+    });
+    expect(inDependencyOrder(listWorkspaces(root)).map((w) => w.dir)).toEqual(['packages/z-contract', 'packages/a-core', 'packages/b']);
+    const cyclic = tmpRepo({
+      'package.json': { workspaces: ['packages/*'] },
+      'packages/a/package.json': { name: 'a', dependencies: { b: '0.0.0' } },
+      'packages/b/package.json': { name: 'b', dependencies: { a: '0.0.0' } },
+    });
+    expect(() => inDependencyOrder(listWorkspaces(cyclic))).toThrow(/cycle: packages\/a -> packages\/b -> packages\/a/);
+  });
+
   it('fails for a package without a standard script unless it opts out with a reason', () => {
     const root = tmpRepo({
       'package.json': { workspaces: ['packages/*'] },
