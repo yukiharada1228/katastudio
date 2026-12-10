@@ -13,8 +13,8 @@
 | [ADR-005](ADR-005.md) | VideoQ抽出範囲とD1経路 | accepted | E09-03, E09-01 | ST-01, ST-02 |
 | [ADR-006](ADR-006.md) | レイヤー分類・type-only依存ルール | accepted | E10-03 | ST-03, ARC-02 |
 | [ADR-007](ADR-007.md) | Domain解析規約とKoyuki採否 | accepted | E10-04 | AN-04, ARC-03 |
-| [ADR-008](ADR-008.md) | Drizzle解析対象範囲 | proposed | E14-01 | AN-02 |
-| [ADR-009](ADR-009.md) | Python計算専用サービス契約・DB非所有 | proposed | E11-01 | ST-04, DB-12 |
+| [ADR-008](ADR-008.md) | Drizzle解析対象範囲 | accepted | E14-01 | AN-02 |
+| [ADR-009](ADR-009.md) | Python計算専用サービス契約・DB非所有 | accepted | E11-01 | ST-04, DB-12 |
 | [ADR-010](ADR-010.md) | 費用とquota | deferred | E02-05, E22-01, E22-04 | OPS-01, OPS-03 |
 | [ADR-011](ADR-011.md) | code-server配布・拡張機能の条件 | deferred | E02-05, E02-02, E06-01 | ED-01 |
 | [ADR-012](ADR-012.md) | 未成年者とイベント試用 | deferred | E01-09, E24-01, E01-06 | LEG-01 |
@@ -32,7 +32,7 @@
 | [ADR-024](ADR-024.md) | 追加の排他・journal・復旧とDBの整合 | accepted | E32-12, E32-03 | MOD-03 |
 | [ADR-025](ADR-025.md) | CLI独立実行と外部権限・秘密境界 | accepted | E32-01, E32-04 | MOD-01, MOD-05 |
 | [ADR-026](ADR-026.md) | モジュール更新・削除・第三者registryの信頼モデル | proposed | E34-04, E34-05 | MOD-08, MOD-10 |
-| [ADR-027](ADR-027.md) | 機能生成CLI・構造契約・粒度 | proposed | E35-01 | ARC-01 |
+| [ADR-027](ADR-027.md) | 機能生成CLI・構造契約・粒度 | accepted | E35-01 | ARC-01 |
 | [ADR-028](ADR-028.md) | Claude Code Hooksの対応版・診断返却・停止条件 | proposed | E37-01 | AG-06 |
 | [ADR-029](ADR-029.md) | 独立した品質ゲートと信頼境界 | proposed | E36-03 | AG-07 |
 | [ADR-030](ADR-030.md) | AI自律操作の受入評価・非決定性 | proposed | E37-06, E37-04 | AG-05, AG-08 |

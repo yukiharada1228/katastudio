@@ -112,7 +112,7 @@
 | E09-01 (#66) | R0 | P0 | documentation | high | para | done | VideoQ固定commitの抽出inventory（core／optional／excluded分類） | E01-02, E03-02 |
 | E09-03 (#77) | R0 | P0 | spike | high | para | done | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
 | E09-02 (#95) | R1 | P0 | refactor | high | excl | done | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
-| E09-04 (#114) | R1 | P0 | feature | medium | para | blocked | 生成アプリstarterの最小構成とnpm scripts契約 | E09-05, E10-02, E38-02 |
+| E09-04 (#114) | R1 | P0 | feature | medium | para | ready | 生成アプリstarterの最小構成とnpm scripts契約 | E09-05, E10-02, E38-02 |
 | E09-05 (#102) | R1 | P0 | refactor | high | para | done | VideoQ D1永続化基盤の抽出とCRUD fixture（schema・Repository） | E09-02 |
 
 ## E10 (#10) アーキテクチャ構成・依存規則・Domain規約
@@ -132,7 +132,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E11-01 (#111) | R1 | P0 | feature | medium | para | ready | Python計算サービステンプレート（uv・FastAPI・Pydantic・OpenAPI出力） | E10-02 |
+| E11-01 (#111) | R1 | P0 | feature | medium | para | done | Python計算サービステンプレート（uv・FastAPI・Pydantic・OpenAPI出力） | E10-02 |
 | E11-02 (#126) | R1 | P0 | feature | medium | para | blocked | TS側Inference Port・HTTP Adapter・生成クライアントと計算結果のDrizzle保存E2E | E11-01, E29-01 |
 | E11-03 (#138) | R1 | P0 | feature | medium | para | blocked | Python計算の同期上限・取消・非同期job契約fixture | E11-02 |
 
@@ -164,7 +164,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E14-01 (#109) | R2 | P0 | feature | medium | para | ready | Drizzle schemaの静的解析（table・column・PK・FK・unique・not-null・型） | E13-02, E09-05 |
+| E14-01 (#109) | R2 | P0 | feature | medium | para | done | Drizzle schemaの静的解析（table・column・PK・FK・unique・not-null・型） | E13-02, E09-05 |
 | E14-02 (#149) | R2 | P0 | feature | medium | para | blocked | 開発DBのintrospectionと宣言との差分（schema drift） | E14-01, E29-04 |
 
 ## E15 (#15) Domain analyzer
@@ -173,7 +173,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E15-01 (#112) | R2 | P0 | feature | medium | para | ready | Domain解析（entity・value object・operation・error・状態契約の明示宣言抽出） | E13-02, E10-02 |
+| E15-01 (#112) | R2 | P0 | feature | medium | para | done | Domain解析（entity・value object・operation・error・状態契約の明示宣言抽出） | E13-02, E10-02 |
 
 ## E16 (#16) Architecture analyzer・関連抽出
 
@@ -183,7 +183,7 @@
 |---|---|---|---|---|---|---|---|---|
 | E16-01 (#100) | R1 | P0 | feature | high | para | done | import辺の抽出・module×layer分類・依存規則違反の検出 | E13-02, E10-03 |
 | E16-03 (#206) | R2 | P0 | feature | high | para | blocked | 関連抽出器（route→tRPC呼出→procedure→use-case→Port→Adapter→schema） | E16-01, E38-02, E14-01, E35-06 |
-| E16-02 (#124) | R5 | P1 | feature | medium | para | blocked | Python AST／OpenAPIによる跨言語構造解析 | E16-01, E11-01 |
+| E16-02 (#124) | R5 | P1 | feature | medium | para | ready | Python AST／OpenAPIによる跨言語構造解析 | E16-01, E11-01 |
 
 ## E17 (#17) Analyzer orchestrationと配信
 
@@ -327,7 +327,7 @@
 | E29-07 (#88) | R0 | P0 | adr | high | para+human | done | Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019） | E26-03, E09-03 |
 | E29-01 (#113) | R1 | P0 | feature | medium | para | ready | Drizzle標準Repositoryと永続化境界 | E09-05, E10-02 |
 | E29-02 (#127) | R1 | P0 | feature | high | para | blocked | 禁止SQL・直接driver・ORM境界違反の静的検査器 | E16-01, E29-01 |
-| E29-03 (#125) | R1 | P0 | feature | medium | para | blocked | PythonのDB非依存検査（禁止import・接続情報・binding） | E11-01 |
+| E29-03 (#125) | R1 | P0 | feature | medium | para | ready | PythonのDB非依存検査（禁止import・接続情報・binding） | E11-01 |
 | E29-04 (#139) | R1 | P0 | feature | medium | para | blocked | SQL例外の明示管理とmigration境界 | E26-06, E29-02 |
 | E29-05 (#150) | R1 | P0 | feature | medium | para | blocked | db:policy統一コマンドと生成プロジェクト・export先CIへの組込み | E29-03, E29-04 |
 | E29-08 (#200) | R2 | P0 | feature | low | para | blocked | 品質パネルへのDB規約診断の表示 | E29-05, E21-01 |
@@ -366,17 +366,17 @@
 |---|---|---|---|---|---|---|---|---|
 | E32-12 (#61) | R1 | P0 | spike | high | para | done | module engine方式Spike（仮想Tree・staging・journal・IDE同時保存との競合） | E03-01 |
 | E32-01 (#101) | R1 | P0 | adr | medium | para+human | done | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
-| E32-05 (#107) | R1 | P0 | feature | medium | excl | ready | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
+| E32-05 (#107) | R1 | P0 | feature | medium | excl | done | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
 | E32-06 (#129) | R1 | P0 | feature | medium | para | blocked | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
 | E32-07 (#123) | R1 | P0 | feature | low | para | blocked | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
-| E32-02 (#118) | R1 | P0 | feature | medium | para | blocked | 依存resolver・決定的な追加計画・dry-run・競合検出 | E32-05 |
+| E32-02 (#118) | R1 | P0 | feature | medium | para | ready | 依存resolver・決定的な追加計画・dry-run・競合検出 | E32-05 |
 | E32-10 (#134) | R1 | P0 | feature | medium | para | blocked | integration point機構（CLI所有の生成登録ファイル） | E32-02 |
 | E32-03 (#147) | R1 | P0 | feature | high | para | blocked | kata add の staged apply・協調排他・journal・復元 | E32-10 |
 | E32-08 (#137) | R1 | P0 | feature | medium | para | blocked | kata inspect --json（read-onlyのプロジェクト状態） | E32-05, E26-06 |
 | E32-09 (#169) | R1 | P0 | test | high | para | blocked | kata add の障害注入・クラッシュ復旧・並行編集試験 | E32-14 |
 | E32-11 (#158) | R1 | P0 | feature | medium | para | blocked | kata check --json 統一入口（型・Lint・テスト・build・db:policy・依存検査の集約） | E32-05, E38-04, E29-05 |
 | E32-04 (#181) | R1 | P0 | test | medium | para | blocked | standalone CLI試験と外部権限・秘密の制限検証 | E32-13, E32-07, E32-06, E32-08, E32-11, E32-09 |
-| E32-13 (#119) | R1 | P0 | feature | high | para+human | blocked | kata CLI・検査プラグイン・Analyzerの配布方式（ADR-053）とモノレポ外install検証 | E32-05 |
+| E32-13 (#119) | R1 | P0 | feature | high | para+human | ready | kata CLI・検査プラグイン・Analyzerの配布方式（ADR-053）とモノレポ外install検証 | E32-05 |
 | E32-14 (#157) | R1 | P0 | feature | high | para | blocked | kata add のmigration連携（schema変更を伴うモジュールの適用と復元点） | E32-03, E27-03 |
 
 ## E33 (#33) 公式モジュール
@@ -412,7 +412,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E35-01 (#108) | R1 | P0 | adr | medium | para+human | ready | kata generate の生成規約・テンプレート契約（ADR-027） | E10-04, E32-01 |
+| E35-01 (#108) | R1 | P0 | adr | medium | para+human | done | kata generate の生成規約・テンプレート契約（ADR-027） | E10-04, E32-01 |
 | E35-02 (#156) | R1 | P0 | feature | medium | para | blocked | kata generate domain | E35-01, E32-03 |
 | E35-05 (#168) | R1 | P0 | feature | medium | para | blocked | kata generate use-case | E35-02 |
 | E35-03 (#180) | R1 | P0 | feature | medium | para | blocked | kata generate repository | E29-01, E35-05 |
@@ -437,7 +437,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E37-01 (#56) | R0 | P0 | spike | high | para+human | needs-decision | Claude Code Hooks固定版Spike（イベント・診断返却・停止条件・ADR-028） | E01-01 |
-| E37-06 (#120) | R1 | P0 | feature | low | para | blocked | kata 操作ログ（operationId・コマンド・結果の秘密除去ローカル記録） | E32-05 |
+| E37-06 (#120) | R1 | P0 | feature | low | para | ready | kata 操作ログ（operationId・コマンド・結果の秘密除去ローカル記録） | E32-05 |
 | E37-02 (#221) | R2 | P0 | feature | medium | para | blocked | CLAUDE.md自律CLI規則とCLI利用Skill（module選択・導入・生成・検証ループ） | E37-06, E36-02, E34-00 |
 | E37-03 (#237) | R2 | P0 | feature | high | para | blocked | Hookによる検査フィードバックと有限修正ループ | E37-02, E36-03 |
 | E37-04 (#243) | R2 | P0 | test | high | para+human | blocked | 実Claude Codeによる自然言語タスク受入（ADR-030） | E22-04, E28-02, E36-04, E07-03, E39-05, E19-00, E37-03 |
@@ -450,10 +450,10 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E38-01 (#78) | R0 | P0 | adr | medium | para+human | done | VideoQ由来依存のinventory・固定版契約（ADR-031） | E09-01 |
-| E38-02 (#104) | R1 | P0 | refactor | medium | excl | ready | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
+| E38-02 (#104) | R1 | P0 | refactor | medium | excl | done | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
 | E38-03 (#105) | R1 | P0 | refactor | medium | excl | done | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
 | E38-06 (#116) | R1 | P0 | feature | medium | para | ready | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
-| E38-04 (#115) | R1 | P0 | feature | low | para | blocked | 未承認依存の検出CI（依存許可リストと例外管理） | E38-02 |
+| E38-04 (#115) | R1 | P0 | feature | low | para | ready | 未承認依存の検出CI（依存許可リストと例外管理） | E38-02 |
 | E38-07 (#131) | R3 | P0 | documentation | medium | para | blocked | 固定依存の更新・脆弱性対応手順と互換fixture | E03-04, E38-04 |
 | E38-05 (#234) | R2 | P0 | test | medium | para | blocked | フロントエンド独立再現試験（新規プロジェクトとexport先） | E38-06, E39-05 |
 
