@@ -1,6 +1,6 @@
 # @katastudio/cli
 
-`kata` CLI。MIT（`LICENSING.md`。生成アプリが依存するもの）。契約（`src/contracts/`、E32-01）と、コマンドの共通枠・`kata list`・`kata search`（E32-05）と `kata add --dry-run`（E32-02）、`kata init`（E32-06）を持つ。addの適用と他のコマンド（doctor・check・graph・generate・inspect）は後続のIssue。ADR-023・ADR-025、設計書§22.2・§22.3・§29.5・§29.8。
+`kata` CLI。MIT（`LICENSING.md`。生成アプリが依存するもの）。契約（`src/contracts/`、E32-01）と、コマンドの共通枠・`kata list`・`kata search`（E32-05）と `kata add --dry-run`（E32-02）、`kata init`（E32-06）、`kata doctor`（E32-07）を持つ。addの適用と他のコマンド（check・graph・generate・inspect）は後続のIssue。ADR-023・ADR-025、設計書§22.2・§22.3・§29.5・§29.8。
 
 依存は `zod@4.6.7` と `@katastudio/module-engine`（同じリポジトリのMITパッケージ。addの解決と計画）だけ。契約はデータの形だけを定め、I/Oをしない。エンジンはCLIに依存せず、CLIが検証済みの契約からエンジンの入力を作る（workspaceの循環を避けるため）。typecheck・vitestはエンジンのソースを参照し（`tsconfig.json` の paths、`vitest.config.ts` の alias）、buildはエンジンのdistを使う。`src/bin.ts` をソースのまま動かすときは `node --conditions=source src/bin.ts`（エンジンの `exports` の `source` 条件でTypeScriptのソースを読む）。
 
@@ -14,10 +14,11 @@ binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。配�
 | `kata add <module>[@<version>] --dry-run` | 同梱registryとmodule lockからモジュールと依存を解決し、追加計画（導入順、置くファイルごとのpreimage／postimage hash、統合点、依存、migration、秘密の名前、前提にするファイルのhash）とplanDigestを出す。同じプロジェクト状態なら同じ計画・planDigest。循環・coreCompatibility不一致・未知のモジュール・capabilityの競合・危険な対象（symlink等）は理由つきで2、置くファイルが別内容で既にあれば競合3、同じ版の導入済みはno-op（already-applied、0）、lockが読めなければ5（recovery-pending）。何も書き込まない。`--dry-run` なしは `kata/apply-not-available`（2。適用はE32-03）。エンジンの規則は `packages/module-engine/README.md` |
 | `kata init [directory] [--name <name>] [--no-git] [--dry-run]` | CLIに同梱し固定したcoreテンプレート（`packages/starter` の写し）を、空または未作成のディレクトリへ置く。テンプレート版とhashを `.studio/core.json`、coreVersionを `.studio/modules.lock.json` に記録し、Gitリポジトリを作る（既にGit管理下か `--no-git` なら作らない。コミットはしない）。何かあるディレクトリは競合3で何も変えない。`..`・symlink・既存kataプロジェクトの中・親が無い場合は2。ネットワーク・依存のinstallをしない（次に利用者が `npm ci`）。詳細は下の「`kata init`」 |
 | `kata list` | `.studio/modules.lock.json` の導入履歴・版と、導入時hashと実ファイルの比較（drift）。lockが無ければcoreだけ。何も書き込まない |
+| `kata doctor` | runtime（Node.jsとengines.node、TypeScript 7・Wranglerの導入版と固定版、Python）・設定（package.json・wrangler.jsonc・drizzle.config.ts）・lock（modules.lock・core.json・package-lock）・ローカルDB（適用済み・未適用migration。読めなければunknown）・秘密（名前とset／unsetだけ）の読み取り診断。errorがあれば2、無ければ0。詳細は下の「`kata doctor`」 |
 
 - **共通枠**（`src/main.ts`）: 引数解析 → 同梱registryの自己検証 → コマンド → 結果の正規化 → JSON／人間向け表示 → 終了コード。各コマンドは `src/commands/<name>.ts` の1ファイルで `command`（`defineCommand`、`src/cli/command.ts`）をexportし、共通枠が自動で登録する。コマンドの追加で `main.ts` を編集しない。ファイル名は契約の `COMMANDS` の名前に限る。
-- **`--json`**: stdoutに `CommandOutputSchema` と各コマンドの厳格な `data` スキーマ（`SearchDataSchema`・`ListDataSchema`）の両方に合格したJSONを1つだけ出す。自分の出力が契約に合わなければ、dataを外した internal-error に置き換える。stderrにはJSONモードでは何も出さない（人間向けモードでは診断を出す）。値・ファイル内容・絶対パス（利用者名を含みうる）を出さない。誤ったオプションの値（`--token=...`）や不正なqueryも出力に繰り返さない。
-- **契約に無い名前**（`kata frob`）はJSONで表せないため、stdoutを空にし、stderrに案内を出して終了コード2。契約にあるがこの版に無いコマンド（`kata doctor` 等）は `kata/command-not-available` の invalid-input（2）をJSONで返す。
+- **`--json`**: stdoutに `CommandOutputSchema` と各コマンドの厳格な `data` スキーマ（`SearchDataSchema`・`ListDataSchema`・`DoctorDataSchema` 等）の両方に合格したJSONを1つだけ出す。自分の出力が契約に合わなければ、dataを外した internal-error に置き換える。stderrにはJSONモードでは何も出さない（人間向けモードでは診断を出す）。値・ファイル内容・絶対パス（利用者名を含みうる）を出さない。誤ったオプションの値（`--token=...`）や不正なqueryも出力に繰り返さない。
+- **契約に無い名前**（`kata frob`）はJSONで表せないため、stdoutを空にし、stderrに案内を出して終了コード2。契約にあるがこの版に無いコマンド（`kata check` 等）は `kata/command-not-available` の invalid-input（2）をJSONで返す。
 - **プロジェクトの判定**: 作業ディレクトリから上へ、`.studio/modules.lock.json`（種類を問わない。壊れたlockを見逃さないため）か、`@katastudio/cli` を dependencies／devDependencies に持つ `package.json` があるディレクトリ。`.git` のあるディレクトリで探索を止める。見つからなければ `kata/not-a-project`（2）。
 - **revision**: プロジェクトでGitを読む（HEADと未コミット変更の有無）。プロジェクトの `.git/config` が名前を挙げるプログラムを動かさないため、`--no-optional-locks`（indexを書き換えずフックも動かない）・`core.fsmonitor=false`・全てのcontent filter（`git config --get-regexp '^filter\.'` で見つけた名前）の clean／smudge／process を空にし required=false（`GIT_CONFIG_COUNT` で渡す。Git 2.31未満では `dirty` をnull）・`--ignore-submodules=all`（submoduleの設定を読まない。submodule内の変更は数えない）・`GIT_NO_LAZY_FETCH=1` で実行する。filterを外すため、filterが正規化するファイルは変更ありと出ることがある。Git外・コミット前・Gitが無ければnull。
 - **ネットワーク・Studio API・Claude Codeを使わない**（§22.2、ADR-050）。
@@ -51,6 +52,26 @@ registryを変更したら `npm run pin:registry -w @katastudio/cli` で固定�
 | lockが読めない（JSONでない、UTF-8でない、スキーマ不合格、通常ファイルでない、8MiB超） | recovery-required＋`lock/*`。`recovery` に lock を `foreign` として載せる。値もlock中のキーも出さない: パスは配列の添字とスキーマの欄名だけ（それ以外のキーは `<key>`）、未知のキー・不正なキーは固定の文言 | 5 |
 
 共有ファイル（ownership shared）は、そのパスを最後に記録したモジュール（installSeqが最大）のhashと比べる。統合点の編集（integrationEdits）はアンカーの形がエンジン（E32-03・E32-10）で決まるため比べず、`integrationEdits: "not-checked"` とする。
+
+### `kata doctor`（E32-07、ADR-023 追補(9)）
+
+固定順の12項目を ok・warning・error・unknown・not-applicable で返す（`data.checks`、`data.summary`）。errorの項目ごとに `doctor/<id>` の error、warning・unknownごとに warning の診断を出す。errorが1つでもあれば incompatible（2）、それ以外は ok（0）。
+
+| 項目 | 内容 |
+|---|---|
+| runtime-node | この Node.js の版を `package.json` の `engines.node` と比べる。比較演算子（`>=`・`>`・`<=`・`<`・`=`、部分版は0で補う）だけを評価し、`^`・`~`・`x`・`\|\|` は unknown |
+| runtime-typescript | scripts が呼ぶ `node_modules/@typescript/native/bin/tsc` と導入版を devDependencies の固定版（`npm:typescript@7.x.y`）と比べる。7系でなければ・版違いは error、未導入は warning（`npm ci` 前） |
+| runtime-wrangler | 導入版と固定版。版違いは error、未導入は warning |
+| runtime-python | `pyproject.toml` が無ければ not-applicable、あれば unknown（プログラムを起動しないため） |
+| config-* | `package.json`・`wrangler.jsonc`（JSONC。binding DB の d1_databases と starter の migrations 設定）・`drizzle.config.ts`（defineConfig と dialect sqlite）。無い・構文エラー・形が違えば error。構文エラーの文言にファイルの中身を含めない |
+| lock-modules・lock-core | module lock（読めなければ error と `lock/*` の診断）と同梱registryの照合、`.studio/core.json` のテンプレート版と lock の coreVersion の一致 |
+| lock-package | `package-lock.json` のルート項目の依存が `package.json` と一致し、lockのモジュールのnpm依存が `package.json` に完全固定版で入っていること |
+| database-local | starter の `db:status`（E26-02）と同じ意味: wrangler.jsonc から Miniflare のファイル名を求め、`d1_migrations` と `migrations/` を比べる。未作成は uninitialized（warning）、読めない・位置が決まらない・別のWranglerのDBがあれば unknown（pending は null。「適用するものは無い」としない）。WALのDBの元ファイルに触れないよう、主ファイルと `-wal` をOSの一時ディレクトリへ写して読む。宣言スキーマとの差分・未生成の変更は `npm run db:status` が見る |
+| secrets | lockのモジュールの manifest の requiredSecrets を、Wrangler が読むローカルの秘密ファイル（`.dev.vars` があればそれだけ、無ければ `.env`・`.env.local`）の名前と照合する。出すのは名前・必須か・set／unset だけで、値は保持も出力もしない。未設定の名前は `requiredSecrets`（人間向けモードでは `not set:` の行）に出し、文言には件数だけを書く。必須の未設定は error、ファイルが symlink 等で読めなければ unknown |
+
+プロジェクトから読んだ値（engines.node の範囲、版、秘密の名前）は data の欄にだけ入れ、`message` には繰り返さない。どの項目の文言も `SingleLineTextSchema`（1行・200文字以内）に収まり、範囲の区切りは空白だけ（タブ・改行を含む engines.node は使えない範囲として warning）、65文字以上の版は読めないものとして扱う。
+
+doctor 自身はプロジェクト・DBへ書かず、プログラム（npm・Wrangler・drizzle-kit・Python）を起動せず、ネットワークを使わない。書込みは共通枠が全コマンドで追記する操作ログの1行だけ（ADR-030）。
 
 ### 操作ログ（E37-06、ADR-030）
 

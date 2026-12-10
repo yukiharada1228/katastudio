@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "command": "doctor",
+  "operationId": "golden-operation-0001",
+  "status": "incompatible",
+  "exitCode": 2,
+  "dryRun": false,
+  "revision": {
+    "base": null,
+    "dirty": null
+  },
+  "planDigest": null,
+  "diagnostics": [
+    {
+      "ruleId": "doctor/runtime-node",
+      "severity": "error",
+      "message": "Node.js <node-version> does not satisfy package.json engines.node; install a Node.js that does"
+    }
+  ],
+  "data": {
+    "summary": {
+      "ok": 10,
+      "warning": 0,
+      "error": 1,
+      "unknown": 0,
+      "notApplicable": 1
+    },
+    "checks": [
+      {
+        "id": "runtime-node",
+        "status": "error",
+        "message": "Node.js <node-version> does not satisfy package.json engines.node; install a Node.js that does",
+        "required": ">=99.0.0 <100",
+        "actual": "<node-version>"
+      },
+      {
+        "id": "runtime-typescript",
+        "status": "ok",
+        "message": "TypeScript 7.0.2",
+        "path": "node_modules/@typescript/native/bin/tsc",
+        "required": "7.0.2",
+        "installed": "7.0.2"
+      },
+      {
+        "id": "runtime-wrangler",
+        "status": "ok",
+        "message": "Wrangler 4.167.0",
+        "required": "4.167.0",
+        "installed": "4.167.0"
+      },
+      {
+        "id": "runtime-python",
+        "status": "not-applicable",
+        "message": "no pyproject.toml: the project has no Python part",
+        "pyproject": false
+      },
+      {
+        "id": "config-package-json",
+        "status": "ok",
+        "message": "package.json is valid JSON",
+        "state": "valid"
+      },
+      {
+        "id": "config-wrangler",
+        "status": "ok",
+        "message": "wrangler.jsonc is valid and has the local D1 binding DB",
+        "state": "valid"
+      },
+      {
+        "id": "config-drizzle",
+        "status": "ok",
+        "message": "drizzle.config.ts is present (defineConfig, dialect sqlite)",
+        "state": "valid"
+      },
+      {
+        "id": "lock-modules",
+        "status": "ok",
+        "message": ".studio/modules.lock.json: core 0.1.0 and 0 module(s), all in the bundled registry",
+        "state": "present",
+        "moduleCount": 0,
+        "unrecognizedModuleNames": []
+      },
+      {
+        "id": "lock-core",
+        "status": "ok",
+        "message": "core template 0.1.0, the same as the lock's coreVersion",
+        "state": "present",
+        "templateVersion": "0.1.0",
+        "lockCoreVersion": "0.1.0"
+      },
+      {
+        "id": "lock-package",
+        "status": "ok",
+        "message": "package-lock.json is in step with package.json and the locked modules",
+        "state": "valid",
+        "mismatchedDependencyNames": [],
+        "mismatchedCount": 0
+      },
+      {
+        "id": "database-local",
+        "status": "ok",
+        "message": "local D1 database: all 1 migration(s) applied",
+        "database": "initialized",
+        "migrationsTotal": 1,
+        "applied": 1,
+        "pending": [],
+        "appliedButMissing": 0
+      },
+      {
+        "id": "secrets",
+        "status": "ok",
+        "message": "no installed module declares a secret",
+        "source": "none",
+        "requiredSecrets": []
+      }
+    ]
+  }
+}
