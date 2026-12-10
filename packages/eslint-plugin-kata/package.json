@@ -1,0 +1,46 @@
+{
+  "name": "@katastudio/eslint-plugin-kata",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ESLint rules of KataStudio: the type-aware db policy of ADR-019 (forbidden D1/Drizzle APIs, allowed sql tag forms, direct driver use, unresolved cases, exception registry v1) and the ORM layer boundary over the E16-01 rule evaluation",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./orm-boundary": {
+      "types": "./dist/orm-boundary.d.ts",
+      "default": "./dist/orm-boundary.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@katastudio/analyzer-ts": "0.0.0",
+    "@katastudio/graph-contract": "0.0.0"
+  },
+  "peerDependencies": {
+    "eslint": ">=10.0.0 <11",
+    "typescript": ">=6.0.0 <7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261129.1",
+    "drizzle-orm": "1.0.0-rc.6",
+    "eslint": "10.16.0",
+    "typescript-eslint": "8.75.0"
+  }
+}
