@@ -1,0 +1,53 @@
+{
+  "negative/bindings": [
+    "wrangler.jsonc:3: database binding r2_buckets",
+    "wrangler.jsonc:4: database binding durable_objects",
+    "wrangler.jsonc:5: database binding vectorize",
+    "wrangler.toml:4: database binding d1_databases",
+    "wrangler.toml:9: database binding hyperdrive",
+    "wrangler.toml:13: database binding kv_namespaces"
+  ],
+  "negative/connection-info": [
+    ".env.example:2: connection string",
+    ".env.example:2: database-like environment variable DATABASE_URL",
+    "Dockerfile:2: database-like environment variable DB_HOST",
+    "Dockerfile:3: database-like environment variable POSTGRES_USER",
+    "app/settings.py:3: database-like environment variable DATABASE_URL",
+    "app/settings.py:4: database-like environment variable REDIS_URL",
+    "app/settings.py:5: connection string",
+    "compose.yaml:5: connection string",
+    "compose.yaml:5: database-like environment variable REDIS_URL",
+    "compose.yaml:7: database image postgres",
+    "compose.yaml:9: database image redis",
+    "config/appsettings.json:2: connection string",
+    "config/settings.yaml:2: connection string",
+    "config/settings.yaml:3: connection string",
+    "deploy/production.env:1: database-like environment variable PGHOST"
+  ],
+  "negative/dependencies": [
+    "pyproject.toml:5: forbidden dependency sqlalchemy",
+    "pyproject.toml:8: forbidden dependency asyncpg",
+    "pyproject.toml:11: forbidden dependency alembic",
+    "requirements.txt:3: forbidden dependency aiosqlite",
+    "uv.lock:11: forbidden package psycopg2-binary",
+    "uv.lock:16: forbidden package sqlalchemy"
+  ],
+  "negative/dynamic-import": [
+    "app/plugins.py:5: unresolved dynamic import (module name is not a constant string)",
+    "app/plugins.py:9: unresolved dynamic import (module name is not a constant string)",
+    "app/plugins.py:12: unresolved dynamic import (import function used as a value)",
+    "app/plugins.py:13: unresolved dynamic import (import function reached through getattr)"
+  ],
+  "negative/forbidden-imports": [
+    "app/aliased.py:4: forbidden import asyncpg",
+    "app/local_store.py:3: forbidden import sqlite3",
+    "app/orm.py:1: forbidden import sqlalchemy.orm",
+    "app/pg.py:2: forbidden import psycopg",
+    "app/stdlib_db.py:1: forbidden import shelve",
+    "app/stdlib_db.py:2: forbidden import dbm.gnu"
+  ],
+  "negative/syntax-error": [
+    "app/broken.py:2: not parsed (syntax error); the file is not verified"
+  ],
+  "positive/compute-service": []
+}

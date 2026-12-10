@@ -1,0 +1,8 @@
+services:
+  compute:
+    build: .
+    image: kata-compute:local
+    environment:
+      KATA_COMPUTE_PORT: "8001"
+    ports:
+      - "127.0.0.1:8001:8001"

@@ -1,7 +1,7 @@
 """Settings of the compute service, read from the environment once at startup.
 
 The service is compute only (ADR-009, DB-12): it has no database, so there is deliberately no setting for a
-database URL, DSN, driver, host or credential. `tests/test_no_db.py` fails if one is added.
+database URL, DSN, driver, host or credential. `tests/test_db_free.py` fails if one is added.
 """
 
 from __future__ import annotations
