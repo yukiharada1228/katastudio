@@ -73,22 +73,30 @@ def test_no_env_file_is_shipped() -> None:
         "import _dbm\n",
         "import _gdbm\n",
         "from _sqlite3 import connect\n",
-        # aliases and keyword arguments of the import functions
-        "from importlib import import_module as im\nim('sqlite3')\n",
+        # module aliases and keyword arguments of the import functions
         "import importlib\nimportlib.import_module(name='sqlite3')\n",
         "import importlib as il\nil.import_module('dbm.gnu')\n",
-        "import importlib\nload = importlib.import_module\nload('sqlite3')\n",
-        "from importlib import import_module as im\nload = im\nload(name='psycopg')\n",
-        "from builtins import __import__ as imp\nimp('sqlite3')\n",
         "import builtins\nbuiltins.__import__(name='shelve')\n",
         "import importlib\nimportlib.__import__('sqlite3')\n",
+        "from importlib import *\nimport_module('sqlite3')\n",
+        # relative names resolved against a constant package
+        "import importlib\nimportlib.import_module('.dbapi2', 'sqlite3')\n",
+        "from importlib import import_module\nimport_module('.connect', package='psycopg')\n",
+        "import importlib.util\nimportlib.util.find_spec('.gnu', 'dbm')\n",
+        # other standard-library loaders that take a module name
+        "import runpy\nrunpy.run_module('sqlite3')\n",
+        "import runpy\nrunpy.run_module(mod_name='shelve')\n",
+        "import pkgutil\npkgutil.resolve_name('sqlite3:connect')\n",
+        "import pkgutil\npkgutil.get_loader('psycopg')\n",
+        "import importlib.util\nimportlib.util.find_spec('sqlite3')\n",
         # constant names that are not a single literal
         "import importlib\nimportlib.import_module('sql' + 'ite3')\n",
         "__import__(f'sqlite3')\n",
     ],
 )
 def test_forbidden_imports_are_detected(source: str) -> None:
-    assert forbidden_imports(source) != []
+    findings = forbidden_imports(source)
+    assert findings and all("forbidden import" in f for f in findings), findings
 
 
 @pytest.mark.parametrize(
@@ -100,7 +108,10 @@ def test_forbidden_imports_are_detected(source: str) -> None:
         "from . import sqlite3\n",
         "x = 'import sqlite3'\n",
         "import importlib\nimportlib.import_module('json')\n",
-        "from importlib import import_module as im\nim(name='statistics')\n",
+        "from importlib import import_module\nimport_module(name='statistics')\n",
+        "import importlib\nimportlib.import_module('.compute', 'app')\n",
+        "__import__('json', globals(), None, [], 0)\n",
+        "import runpy\nrunpy.run_module('app.compute')\n",
         "def f(sqlite3):\n    return sqlite3('x')\n",
     ],
 )
@@ -164,7 +175,7 @@ def test_checker_fails_on_a_template_with_a_db_dependency(tmp_path: Path) -> Non
     [
         ("worker.py", "import sqlite3\n"),
         ("lib/db.py", "import sqlite3\n"),
-        ("jobs/nightly/run.py", "from importlib import import_module as im\nim('sqlite3')\n"),
+        ("jobs/nightly/run.py", "from importlib import import_module\nimport_module('sqlite3')\n"),
         ("docs/example.py", "import importlib\nimportlib.import_module(name='_gdbm')\n"),
     ],
 )
@@ -248,11 +259,42 @@ def test_at03_the_template_has_no_error() -> None:
         "import importlib\nmods = map(importlib.import_module, names)\n",
         "from importlib import import_module\nhandlers = {'load': import_module}\n",
         "import importlib\nf = getattr(importlib, 'import_module')\n",
+        # any rebinding of an import function: it could be called under that name in another file
+        "import importlib\nload = importlib.import_module\n",
+        "import importlib\nclass Loader:\n    imp = importlib.import_module\n",
+        "from importlib import import_module as im\nim('json')\n",
+        "from builtins import __import__ as imp\n",
+        "from app.loaders import import_module as load\n",
+        "import importlib\ndef f(load=importlib.import_module):\n    return load\n",
+        # bare name after a star import
+        "from importlib import *\nimport_module(n)\n",
+        # relative names whose package is not a constant, and relative __import__ with caller-chosen globals
+        "import importlib\nimportlib.import_module('.dbapi2', package=pkg)\n",
+        "import importlib\nimportlib.import_module('.dbapi2')\n",
+        "__import__('dbapi2', {'__package__': 'sqlite3'}, None, [], 1)\n",
+        "__import__('dbapi2', level=lvl)\n",
+        "import importlib\nimportlib.import_module(*args)\n",
+        # loaders that take a spec, a loader or a path, and other routes to an import function
+        "import importlib.util as u\nm = u.module_from_spec(spec)\n",
+        "spec.loader.exec_module(m)\n",
+        "import importlib.util\nimportlib.util.spec_from_file_location('m', path)\n",
+        "import runpy\nrunpy.run_path(path)\n",
+        "import runpy\nrunpy.run_module(name)\n",
+        "import pkgutil\npkgutil.resolve_name(target)\n",
+        "import builtins\nbuiltins.__dict__['__import__']('json')\n",
     ],
 )
 def test_unresolved_imports_are_reported(source: str) -> None:
     findings = forbidden_imports(source)
     assert findings and all("unresolved dynamic import" in f for f in findings), findings
+
+
+def test_an_import_function_aliased_in_another_file_fails_the_project(tmp_path: Path) -> None:
+    """A rebinding in one file is reported even when the call is in another file."""
+    copy = _copy_template(tmp_path)
+    (copy / "app" / "loaders.py").write_text("import importlib\nload = importlib.import_module\n", encoding="utf-8")
+    (copy / "app" / "plugin.py").write_text("from app.loaders import load\nload('sqlite3')\n", encoding="utf-8")
+    assert check(copy) == ["app/loaders.py:2: unresolved dynamic import (import function used as a value)"]
 
 
 def test_syntax_error_is_reported_as_not_parsed() -> None:

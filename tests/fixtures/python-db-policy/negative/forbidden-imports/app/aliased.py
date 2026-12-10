@@ -1,4 +1,9 @@
-def load():
-    from importlib import import_module as im
+import importlib as il
 
-    return im("asyncpg")
+
+def load():
+    return il.import_module("asyncpg")
+
+
+def load_relative():
+    return il.import_module(".dbapi2", package="sqlite3")

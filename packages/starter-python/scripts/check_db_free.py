@@ -5,13 +5,19 @@ Looks at the project root (this template by default) and every file under it exc
   1. dependencies: `uv.lock` (required), `pyproject.toml` (required; `[project]` dependencies and optional
      dependencies, `[dependency-groups]`, `[tool.uv] dev-dependencies`, `[build-system] requires`) and any
      `requirements*.txt` / `requirements*.in`: no database driver, ORM, migration tool, DB client or LLM SDK;
-  2. every `*.py`: no `import` / `from ... import` of such a module and no call of `importlib.import_module`,
-     `importlib.__import__` or `__import__` (also through an alias such as `from importlib import import_module as
-     im`, `import importlib as il` or `f = importlib.import_module`) whose module name, positional or `name=`, is a
-     constant string naming such a module (literals joined with `+` and f-strings without placeholders count as
-     constants). A call whose module name is not a constant, and any other use of an import function (passing it
-     as a value, `getattr(importlib, ...)`), is reported as unresolved: it fails the check, because the module
-     cannot be known statically. A file that does not parse is reported as not parsed and also fails;
+  2. every `*.py`: no `import` / `from ... import` of such a module and no call of a function that imports a
+     module by name (`import_module`, `__import__`, `importlib.util.find_spec`, `find_loader`, `pkgutil.get_loader`,
+     `pkgutil.resolve_name`, `runpy.run_module`), reached through any module or object (`importlib.`, `il.`,
+     `builtins.`, a bare name after `from importlib import *`), whose module name is a constant string naming such a
+     module (literals joined with `+` and f-strings without placeholders count as constants; a relative name such
+     as `.dbapi2` is resolved against a constant `package`). Import functions are followed by their own name only,
+     so anything else is reported as unresolved and fails the check, because the module cannot be known
+     statically: a non-constant module name or package, a relative `__import__` (level > 0), unpacked arguments,
+     an import function bound to another name (`f = importlib.import_module`, a class attribute, a default
+     argument, `from importlib import import_module as im`, which another file could import and call), passed as
+     a value, or reached through `getattr` or a subscript, and any use of a loader that takes a spec, loader or
+     path (`module_from_spec`, `exec_module`, `spec_from_file_location`, `runpy.run_path`, ...). A file that does
+     not parse is reported as not parsed and also fails;
   3. connection information: in `*.py`, string constants that are database URLs / DSNs and `os.environ` /
      `os.getenv` reads of database-like names; in env files (`.env*`, `*.env`), container definitions
      (`Dockerfile*`, `Containerfile*`, compose files) and config files (`*.toml`, `*.json`, `*.jsonc`, `*.yaml`,
@@ -23,7 +29,8 @@ Looks at the project root (this template by default) and every file under it exc
 
 Findings never print the matched value (a URL may carry a credential), only the file, the line and the kind.
 This is a static check, not run-time isolation: code that builds a module name or a DSN at run time, or reaches
-an import function through `exec`/`eval` or a computed attribute, is not resolved (see the README).
+an import function through `exec`/`eval`, a computed attribute, `sys.modules`, `ctypes` or a C extension, is not
+resolved (see the README).
 
     uv run python scripts/check_db_free.py          # check this template; exit 1 and list the findings if any
     uv run python scripts/check_db_free.py DIR      # check another service directory (step 5 is skipped)
@@ -175,7 +182,24 @@ def _forbidden_module(name: str) -> bool:
     return name.split(".")[0] in FORBIDDEN_MODULES or any(name == d or name.startswith(d + ".") for d in FORBIDDEN_DOTTED)
 
 
-_IMPORT_FUNCTIONS = frozenset({"import_module", "__import__"})
+# Functions that import (or locate) a module by name; the module name is the first argument or one of
+# `_NAME_KEYWORDS`. `importlib.import_module`, `importlib.util.find_spec` and `importlib.util.resolve_name` take a
+# `package` (second argument) that a relative name (`.dbapi2`) is resolved against.
+_IMPORT_FUNCTIONS = frozenset(
+    {"import_module", "__import__", "find_spec", "find_loader", "get_loader", "run_module", "resolve_name"}
+)
+_PACKAGE_FUNCTIONS = frozenset({"import_module", "find_spec", "resolve_name"})
+_NAME_KEYWORDS = ("name", "fullname", "mod_name", "module_or_name")
+# Loaders that take a spec, a loader or a path instead of a module name (`importlib.util.module_from_spec`,
+# `loader.exec_module`, `spec_from_file_location`, `runpy.run_path`, ...): the module cannot be known statically,
+# so any use is unresolved.
+_LOADER_FUNCTIONS = frozenset(
+    {
+        "module_from_spec", "exec_module", "load_module", "spec_from_file_location", "spec_from_loader",
+        "run_path", "load_source", "load_dynamic", "load_package", "find_module",
+    }
+)
+_DYNAMIC_FUNCTIONS = _IMPORT_FUNCTIONS | _LOADER_FUNCTIONS
 
 
 def _constant_string(node: ast.expr | None) -> str | None:
@@ -191,42 +215,57 @@ def _constant_string(node: ast.expr | None) -> str | None:
     return None
 
 
-def _import_function_names(tree: ast.AST) -> set[str]:
-    """Bare names bound to an import function: `__import__`, `from importlib import import_module [as x]`,
-    `from builtins import __import__ [as x]`, and plain assignments such as `f = importlib.import_module`."""
-    names = {"__import__"}
-    for node in ast.walk(tree):
-        if isinstance(node, ast.ImportFrom) and node.module in ("importlib", "builtins"):
-            names |= {a.asname or a.name for a in node.names if a.name in _IMPORT_FUNCTIONS}
-    changed = True
-    while changed:
-        changed = False
-        for node in ast.walk(tree):
-            targets, value = _assignment(node)
-            bound = {t.id for t in targets if isinstance(t, ast.Name)}
-            if value is not None and bound and not bound <= names and _is_import_function(value, names):
-                names |= bound
-                changed = True
-    return names
-
-
-def _assignment(node: ast.AST) -> tuple[list[ast.expr], ast.expr | None]:
-    if isinstance(node, ast.Assign):
-        return list(node.targets), node.value
-    if isinstance(node, (ast.AnnAssign, ast.NamedExpr)) and node.value is not None:
-        return [node.target], node.value
-    return [], None
-
-
-def _is_import_function(func: ast.expr, names: set[str]) -> bool:
+def _function_name(func: ast.expr) -> str | None:
+    """`f` for `f(...)` and `x.y.f(...)`. Import functions are recognized by their own name only, whatever module
+    or object they are reached through (`importlib.import_module`, `il.import_module`, `self.import_module`, a bare
+    `import_module` after `from importlib import *` or after a re-export from another project file)."""
     if isinstance(func, ast.Name):
-        return func.id in names
-    # `importlib.import_module`, `il.import_module` (any module alias), `builtins.__import__`, ...
-    return isinstance(func, ast.Attribute) and func.attr in _IMPORT_FUNCTIONS
+        return func.id
+    if isinstance(func, ast.Attribute):
+        return func.attr
+    return None
 
 
-def _import_call_argument(node: ast.Call) -> ast.expr | None:
-    return node.args[0] if node.args else next((k.value for k in node.keywords if k.arg == "name"), None)
+def _argument(node: ast.Call, index: int, keywords: Iterable[str]) -> tuple[bool, ast.expr | None]:
+    """(present, value) of a positional-or-keyword argument."""
+    if len(node.args) > index:
+        return True, node.args[index]
+    for k in node.keywords:
+        if k.arg in keywords:
+            return True, k.value
+    return False, None
+
+
+def _imported_module_name(node: ast.Call, function: str) -> tuple[str | None, str]:
+    """The absolute module name a call of an import function loads, or (None, reason) when it is not constant."""
+    if any(isinstance(a, ast.Starred) for a in node.args) or any(k.arg is None for k in node.keywords):
+        return None, "arguments are unpacked"
+    _, name_node = _argument(node, 0, _NAME_KEYWORDS)
+    name = _constant_string(name_node)
+    if name is None:
+        return None, "module name is not a constant string"
+    if function == "__import__":
+        # `__import__(name, globals, locals, fromlist, level)`: a level > 0 resolves `name` against the package in
+        # the `globals` argument, which the caller can set to anything (`{"__package__": "sqlite3"}`).
+        present, level = _argument(node, 4, ("level",))
+        if present and not (isinstance(level, ast.Constant) and level.value == 0):
+            return None, "relative __import__: level is not 0"
+    if function == "resolve_name":
+        name = name.split(":", 1)[0]  # pkgutil.resolve_name("pkg.mod:attr")
+    if name.startswith("."):
+        if function not in _PACKAGE_FUNCTIONS:
+            return None, "relative module name"
+        _, package_node = _argument(node, 1, ("package",))
+        package = _constant_string(package_node)
+        if not package:
+            return None, "relative module name without a constant package"
+        dots = len(name) - len(name.lstrip("."))
+        base = package.rsplit(".", dots - 1)
+        if len(base) < dots:
+            return None, "relative module name beyond the top-level package"
+        rest = name[dots:]
+        name = f"{base[0]}.{rest}" if rest else base[0]
+    return name, ""
 
 
 def _is_environ(node: ast.expr) -> bool:
@@ -259,43 +298,47 @@ def python_findings(source: str, filename: str = "<source>") -> list[str]:
     except ValueError:  # e.g. a null byte
         return [f"{filename}:1: not parsed (invalid source); the file is not verified"]
     found: list[str] = []
-    functions = _import_function_names(tree)
-    # Nodes where an import function is used in a way that is resolved: called, or bound to an alias.
-    resolved_uses: set[int] = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call):
-            resolved_uses.add(id(node.func))
-        targets, value = _assignment(node)
-        if value is not None and all(isinstance(t, ast.Name) for t in targets):
-            resolved_uses.add(id(value))
+    # Function nodes that are called directly (`f(...)`): the only resolved use of an import function.
+    called = {id(node.func) for node in ast.walk(tree) if isinstance(node, ast.Call)}
     for node in ast.walk(tree):
         line = getattr(node, "lineno", 1)
         names: list[str] = []
         if isinstance(node, ast.Import):
             names = [a.name for a in node.names]
-        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
-            names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
-        elif isinstance(node, ast.Call) and _is_import_function(node.func, functions):
-            name = _constant_string(_import_call_argument(node))
+            # `import importlib.util as u` is fine; an import function cannot be bound by `import`.
+        elif isinstance(node, ast.ImportFrom):
+            if node.level == 0 and node.module:
+                names = [node.module] + [f"{node.module}.{a.name}" for a in node.names]
+            if any(a.name in _DYNAMIC_FUNCTIONS and a.asname not in (None, a.name) for a in node.names):
+                # A renamed import function (`as im`) could be re-exported and called under a name this check
+                # does not know in another file; only the function's own name is followed.
+                found.append(f"{filename}:{line}: unresolved dynamic import (import function imported under another name)")
+        elif isinstance(node, ast.Call) and _function_name(node.func) in _LOADER_FUNCTIONS:
+            found.append(f"{filename}:{line}: unresolved dynamic import (loader called with a spec, loader or path)")
+        elif isinstance(node, ast.Call) and (function := _function_name(node.func)) in _IMPORT_FUNCTIONS:
+            name, reason = _imported_module_name(node, function)
             if name is None:
-                found.append(f"{filename}:{line}: unresolved dynamic import (module name is not a constant string)")
+                found.append(f"{filename}:{line}: unresolved dynamic import ({reason})")
             else:
                 names = [name]
         elif (
             isinstance(node, (ast.Name, ast.Attribute))
             and isinstance(node.ctx, ast.Load)
-            and _is_import_function(node, functions)
-            and id(node) not in resolved_uses
+            and _function_name(node) in _DYNAMIC_FUNCTIONS
+            and id(node) not in called
         ):
+            # Assigned to a name or attribute, stored in a container, passed as an argument, returned, ...
             found.append(f"{filename}:{line}: unresolved dynamic import (import function used as a value)")
         elif (
             isinstance(node, ast.Call)
             and isinstance(node.func, ast.Name)
             and node.func.id == "getattr"
             and len(node.args) >= 2
-            and _constant_string(node.args[1]) in _IMPORT_FUNCTIONS
+            and _constant_string(node.args[1]) in _DYNAMIC_FUNCTIONS
         ):
             found.append(f"{filename}:{line}: unresolved dynamic import (import function reached through getattr)")
+        elif isinstance(node, ast.Subscript) and _constant_string(node.slice) in _DYNAMIC_FUNCTIONS:
+            found.append(f"{filename}:{line}: unresolved dynamic import (import function reached through a subscript)")
         for name in names:
             if _forbidden_module(name):
                 found.append(f"{filename}:{line}: forbidden import {name}")

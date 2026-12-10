@@ -33,13 +33,21 @@
     "uv.lock:16: forbidden package sqlalchemy"
   ],
   "negative/dynamic-import": [
+    "app/loaders.py:6: unresolved dynamic import (import function used as a value)",
+    "app/loaders.py:10: unresolved dynamic import (import function used as a value)",
+    "app/loaders.py:14: unresolved dynamic import (loader called with a spec, loader or path)",
+    "app/loaders.py:15: unresolved dynamic import (loader called with a spec, loader or path)",
+    "app/loaders.py:16: unresolved dynamic import (loader called with a spec, loader or path)",
+    "app/loaders.py:21: unresolved dynamic import (module name is not a constant string)",
     "app/plugins.py:5: unresolved dynamic import (module name is not a constant string)",
     "app/plugins.py:9: unresolved dynamic import (module name is not a constant string)",
     "app/plugins.py:12: unresolved dynamic import (import function used as a value)",
-    "app/plugins.py:13: unresolved dynamic import (import function reached through getattr)"
+    "app/plugins.py:13: unresolved dynamic import (import function reached through getattr)",
+    "app/uses_alias.py:11: unresolved dynamic import (module name is not a constant string)"
   ],
   "negative/forbidden-imports": [
-    "app/aliased.py:4: forbidden import asyncpg",
+    "app/aliased.py:5: forbidden import asyncpg",
+    "app/aliased.py:9: forbidden import sqlite3.dbapi2",
     "app/local_store.py:3: forbidden import sqlite3",
     "app/orm.py:1: forbidden import sqlalchemy.orm",
     "app/pg.py:2: forbidden import psycopg",
