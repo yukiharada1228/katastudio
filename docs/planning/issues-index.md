@@ -113,7 +113,7 @@
 | E09-03 (#77) | R0 | P0 | spike | high | para | done | D1経路の最小抽出Spike（依存切り出し・Repository書換えコスト・Better Auth×D1） | E01-03, E09-01 |
 | E09-02 (#95) | R1 | P0 | refactor | high | excl | done | VideoQ汎用API基盤の抽出（Hono／tRPC・エラー契約・composition root） | E10-01, E29-07 |
 | E09-04 (#114) | R1 | P0 | feature | medium | para | blocked | 生成アプリstarterの最小構成とnpm scripts契約 | E09-05, E10-02, E38-02 |
-| E09-05 (#102) | R1 | P0 | refactor | high | para | ready | VideoQ D1永続化基盤の抽出とCRUD fixture（schema・Repository） | E09-02 |
+| E09-05 (#102) | R1 | P0 | refactor | high | para | done | VideoQ D1永続化基盤の抽出とCRUD fixture（schema・Repository） | E09-02 |
 
 ## E10 (#10) アーキテクチャ構成・依存規則・Domain規約
 
@@ -164,7 +164,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E14-01 (#109) | R2 | P0 | feature | medium | para | blocked | Drizzle schemaの静的解析（table・column・PK・FK・unique・not-null・型） | E13-02, E09-05 |
+| E14-01 (#109) | R2 | P0 | feature | medium | para | ready | Drizzle schemaの静的解析（table・column・PK・FK・unique・not-null・型） | E13-02, E09-05 |
 | E14-02 (#149) | R2 | P0 | feature | medium | para | blocked | 開発DBのintrospectionと宣言との差分（schema drift） | E14-01, E29-04 |
 
 ## E15 (#15) Domain analyzer
@@ -294,7 +294,7 @@
 | E26-04 (#80) | R0 | P0 | spike | critical | para+human | done | D1テーブル再構築時のFK・CASCADEデータ保持 Spike | E26-03 |
 | E26-05 (#81) | R0 | P0 | spike | high | para | done | ローカルD1の整合backup／restore方式 Spike（ADR-017） | E26-03 |
 | E26-01 (#98) | R1 | P0 | feature | medium | para | done | Studio管理DB（ローカルSQLite）のDrizzle schemaとバージョン付きmigration | E26-04, E04-01 |
-| E26-02 (#110) | R1 | P0 | feature | medium | para | blocked | 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local） | E09-05 |
+| E26-02 (#110) | R1 | P0 | feature | medium | para | ready | 生成アプリのmigrationコマンド（db:generate／db:check／db:status／db:migrate:local） | E09-05 |
 | E26-06 (#121) | R1 | P0 | feature | medium | para | blocked | migration manifest（ID・順序・SQL hash・ツール版）と適用済み改変の検出 | E26-02 |
 | E26-07 (#135) | R1 | P0 | feature | medium | para | blocked | db:verify（空DB再構築・旧版upgrade・データ保持）と db:seed | E26-04, E26-06 |
 | E26-08 (#133) | R3 | P0 | feature | high | para+human | deferred | Studio管理DB（リモートD1）のmigration保護手順と適用検証 | E26-01, E03-03 |
@@ -325,7 +325,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E29-07 (#88) | R0 | P0 | adr | high | para+human | done | Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019） | E26-03, E09-03 |
-| E29-01 (#113) | R1 | P0 | feature | medium | para | blocked | Drizzle標準Repositoryと永続化境界 | E09-05, E10-02 |
+| E29-01 (#113) | R1 | P0 | feature | medium | para | ready | Drizzle標準Repositoryと永続化境界 | E09-05, E10-02 |
 | E29-02 (#127) | R1 | P0 | feature | high | para | blocked | 禁止SQL・直接driver・ORM境界違反の静的検査器 | E16-01, E29-01 |
 | E29-03 (#125) | R1 | P0 | feature | medium | para | blocked | PythonのDB非依存検査（禁止import・接続情報・binding） | E11-01 |
 | E29-04 (#139) | R1 | P0 | feature | medium | para | blocked | SQL例外の明示管理とmigration境界 | E26-06, E29-02 |
@@ -451,8 +451,8 @@
 |---|---|---|---|---|---|---|---|---|
 | E38-01 (#78) | R0 | P0 | adr | medium | para+human | done | VideoQ由来依存のinventory・固定版契約（ADR-031） | E09-01 |
 | E38-02 (#104) | R1 | P0 | refactor | medium | excl | ready | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
-| E38-03 (#105) | R1 | P0 | refactor | medium | excl | ready | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
-| E38-06 (#116) | R1 | P0 | feature | medium | para | blocked | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
+| E38-03 (#105) | R1 | P0 | refactor | medium | excl | done | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
+| E38-06 (#116) | R1 | P0 | feature | medium | para | ready | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
 | E38-04 (#115) | R1 | P0 | feature | low | para | blocked | 未承認依存の検出CI（依存許可リストと例外管理） | E38-02 |
 | E38-07 (#131) | R3 | P0 | documentation | medium | para | blocked | 固定依存の更新・脆弱性対応手順と互換fixture | E03-04, E38-04 |
 | E38-05 (#234) | R2 | P0 | test | medium | para | blocked | フロントエンド独立再現試験（新規プロジェクトとexport先） | E38-06, E39-05 |
