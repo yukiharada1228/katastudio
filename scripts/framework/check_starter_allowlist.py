@@ -5,7 +5,8 @@ usage: check_starter_allowlist.py [--facts OUT.json] <videoq export or clone> [a
 The VideoQ tree is read only (e.g. https://codeload.github.com/videoq-jp/videoq/tar.gz/<commit>, extracted outside
 this repository). Nothing is written to it. CI has no VideoQ tree, so this is run by hand and its output recorded
 in the ADR-031 block of planning/src/adrs.txt; tests/framework/starter-dependency-allowlist.test.ts checks the JSON
-on its own.
+on its own. The starter itself is checked against the allowlist by packages/starter/scripts/check-dependencies.mjs
+(npm run deps:check, E38-04, in CI); this script checks the allowlist against VideoQ and is not replaced by it.
 
 Facts recomputed from the tree (and compared with the allowlist):
  (1) the sha256 of package-lock.json and the root "overrides"

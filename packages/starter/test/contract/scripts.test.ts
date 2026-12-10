@@ -25,6 +25,7 @@ const CONTRACT = {
   "db:generate": "reserved",
   "db:check": "reserved",
   "architecture:check": "reserved",
+  "deps:check": "runs",
   storybook: "runs",
   "build-storybook": "runs",
   "test:storybook": "runs",

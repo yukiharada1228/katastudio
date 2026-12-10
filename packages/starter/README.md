@@ -125,6 +125,7 @@ and sets `WRANGLER_SEND_METRICS=false`, `WRANGLER_HIDE_BANNER=true` and `CLOUDFL
 | `db:migrate:local` | `wrangler d1 migrations apply DB --local` | Wrangler's table of applied migrations |
 | `db:generate`, `db:check` | Reserved (E26-02: drizzle-kit generation, history checks, JSON status) | exit 2 |
 | `architecture:check` | Reserved (the dependency-rule analyzer); `typecheck` and `lint` check the layer boundaries meanwhile | exit 2 |
+| `deps:check` | `node scripts/check-dependencies.mjs`: `package.json` and `package-lock.json` against `dependency-allowlist.json` (exact versions, sections, overrides, peer ranges, forbidden packages, dated exceptions; see "Dependency allowlist"). Offline, needs no `npm ci` | one line per unapproved dependency, exit 1; exit 2 when the allowlist or a manifest cannot be read |
 | `storybook`, `build-storybook`, `test:storybook` | Storybook dev server on 127.0.0.1:6006, static build, stories as browser tests | see "Quality setup" |
 
 Extra arguments go after `--`, e.g. `npm run db:status -- --persist-to /tmp/state` (the tests use their own state
@@ -138,6 +139,30 @@ npm run dev               # open http://localhost:5173/
 npm run db:migrate:local  # apply the migrations to the local D1 database (.wrangler/state)
 npx playwright install chromium   # once, for the story tests
 ```
+
+## Dependency allowlist (E38-04, ADR-031)
+
+`npm run deps:check` rejects a direct dependency that `dependency-allowlist.json` does not list in `packages`, one
+it lists as `excluded`, one in `forbidden` (another router such as TanStack Router, another state library such as
+Zustand, the old UI: shadcn/ui, the Digital Agency design system), a version other than the exact pinned one (an
+npm alias must be `npm:<alias_of>@<version>`), a section other than its `dependency_type`, an `overrides` entry the
+allowlist does not inherit or add, a lockfile that is out of date or installs another version, and a
+`peer_constraints` pair whose installed peer is outside the range in the lockfile. A package of the project itself
+(`file:`, `workspace:`, a workspace name) is not checked. Direct dependencies include `peerDependencies`: npm 7 and
+later installs a project's own peers, so a declared peer gets the same checks and, as no allowlisted package has
+`dependency_type` `peerDependencies`, fails unless an exception names it. CI runs it before `npm ci`.
+
+To add a dependency, follow ADR-031 (reason, compatibility, license, tests) and change the allowlist, `package.json`
+and the lockfile in one pull request. A temporary exception goes in `exceptions`:
+
+```json
+{ "name": "some-package", "version": "1.2.3", "dependency_type": "dependencies",
+  "reason": "why, and the issue that removes or approves it", "approver": "role or account name", "expires": "2027-01-31" }
+```
+
+It allows that one declaration through the `expires` day (UTC); after it the check fails until the dependency is
+removed or the exception is renewed. A `forbidden` package cannot be excepted. This is a quality rule of the
+template, not a security boundary (design §26.6).
 
 ## Quality setup (E38-03)
 

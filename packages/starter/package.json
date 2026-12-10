@@ -19,6 +19,7 @@
     "db:status": "node scripts/wrangler.ts d1 migrations list DB --local",
     "db:migrate:local": "node scripts/wrangler.ts d1 migrations apply DB --local",
     "architecture:check": "node scripts/not-available.ts architecture:check Meanwhile npm run typecheck and npm run lint check the layer boundaries.",
+    "deps:check": "node scripts/check-dependencies.mjs",
     "test:storybook": "vitest run --config vitest.storybook.config.ts",
     "build-storybook": "storybook build --output-dir storybook-static --quiet",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1 --no-open --no-version-updates"
