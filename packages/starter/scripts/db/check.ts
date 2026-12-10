@@ -17,7 +17,7 @@ if (typeof parsed === "string") {
 const root = process.cwd();
 
 interface Finding {
-  readonly check: "history" | "drizzle-kit" | "schema" | "policy";
+  readonly check: "history" | "drizzle-kit-check" | "schema" | "policy";
   readonly rule: string;
   readonly where: string;
   readonly message: string;
@@ -32,13 +32,13 @@ for (const p of history) findings.push({ check: "history", ...p });
 if (history.length === 0) {
   const kit = runDrizzleKit(root, "check", []);
   if (kit.status !== 0 || kit.json?.status !== "ok") {
-    findings.push({ check: "drizzle-kit", rule: "check", where: "migrations", message: `drizzle-kit check failed (exit ${String(kit.status)}): ${(kit.stdout + kit.stderr).trim().split("\n").slice(-5).join(" ")}` });
+    findings.push({ check: "drizzle-kit-check", rule: "check", where: "migrations", message: `drizzle-kit check failed (exit ${String(kit.status)}): ${(kit.stdout + kit.stderr).trim().split("\n").slice(-5).join(" ")}` });
   }
   const explain = runDrizzleKit(root, "generate", ["--explain"]);
   const statements = explain.json?.statements;
   const none = explain.status === 0 && (explain.json?.status === "no_changes" || (Array.isArray(statements) && statements.length === 0));
   if (!none) {
-    const detail = explain.json?.status === "missing_hints" ? `drizzle-kit needs hints: ${JSON.stringify(explain.json.unresolved)}` : Array.isArray(statements) ? `${statements.length} statement(s)` : (explain.stderr.trim() || explain.stdout.trim()).split("\n").slice(-3).join(" ");
+    const detail = explain.json?.status === "missing_hints" ? `hints needed: ${JSON.stringify(explain.json.unresolved)}` : Array.isArray(statements) ? `${statements.length} statement(s)` : (explain.stderr.trim() || explain.stdout.trim()).split("\n").slice(-3).join(" ");
     findings.push({ check: "schema", rule: "not-generated", where: "apps/api/src/db-schema.ts", message: `The schema has changes that no migration holds (${detail}). Run npm run db:generate.` });
   }
 }

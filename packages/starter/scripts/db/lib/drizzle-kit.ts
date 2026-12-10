@@ -7,7 +7,8 @@ import { join } from "node:path";
 export const DRIZZLE_KIT_ENTRY = join("node_modules", "drizzle-kit", "bin.js");
 export const DRIZZLE_CONFIG = "drizzle.config.ts";
 
-export type KitCommand = "generate" | "check";
+export const KIT_COMMANDS = ["generate", "check"] as const;
+export type KitCommand = (typeof KIT_COMMANDS)[number];
 
 export interface KitResult {
   /** drizzle-kit's exit code, or null when it did not start or was killed. */
@@ -20,6 +21,8 @@ export interface KitResult {
 
 /** Runs `drizzle-kit <command> --config drizzle.config.ts --output json <args>` in `root`. */
 export function runDrizzleKit(root: string, command: KitCommand, args: readonly string[]): KitResult {
+  // Checked at run time too: a caller that is not type-checked (or casts) still cannot start another command.
+  if (!(KIT_COMMANDS as readonly string[]).includes(command)) throw new Error(`drizzle-kit ${String(command)} is not run here (ADR-016): only ${KIT_COMMANDS.join(" and ")}.`);
   const r = spawnSync(process.execPath, [DRIZZLE_KIT_ENTRY, command, "--config", DRIZZLE_CONFIG, "--output", "json", ...args], {
     cwd: root,
     encoding: "utf8",

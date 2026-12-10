@@ -185,13 +185,73 @@ describe("no drizzle-kit push, no Drizzle migrator, no DDL at startup (design §
     expect(report.status).toBe("failed");
     expect(report.findings.filter((f) => f.check === "policy").map((f) => [f.rule, f.where])).toEqual([
       ["drizzle-kit-push", "package.json#scripts.db:push"],
-      ["drizzle-kit-push", "scripts/reset.ts:2"],
       ["drizzle-migrator", "packages/platform/db/boot.ts:1"],
       ["startup-ddl", "packages/platform/db/boot.ts:2"],
+      ["drizzle-kit-push", "scripts/reset.ts:2"],
     ]);
     const text = await npm(dir, "db:check");
     expect(text.status).toBe(1);
     expect(text.stderr).toContain("package.json#scripts.db:push: drizzle-kit push changes the database without a migration.");
+  });
+
+  // Review of PR #351: spellings a line-by-line text check missed. Each is a separate fixture app (no drizzle-kit run).
+  const fixture = (files: Record<string, string>, scripts: Record<string, string> = {}) => {
+    const dir = mkdtempSync(join(tmpdir(), "kata-starter-policy-"));
+    temps.push(dir);
+    writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "fixture", private: true, type: "module", scripts }));
+    for (const [rel, text] of Object.entries(files)) {
+      mkdirSync(join(dir, rel, ".."), { recursive: true });
+      writeFileSync(join(dir, rel), text);
+    }
+    return policyFindings(dir).map((f) => [f.rule, f.where]);
+  };
+  const spawnKit = (cmd: string) => `import { spawnSync } from "node:child_process";\nspawnSync(process.execPath, ["node_modules/drizzle-kit/bin.js", "${cmd}"]);\n`;
+
+  it("checks every file under scripts/db/ except the runner and the checker", () => {
+    expect(fixture({ "scripts/db/reset.ts": spawnKit("push") }, { "db:reset": "node scripts/db/reset.ts" })).toEqual([["drizzle-kit-push", "scripts/db/reset.ts:2"]]);
+    expect(fixture({ "scripts/db/studio.ts": spawnKit("studio") })).toEqual([["drizzle-kit-command", "scripts/db/studio.ts:2"]]);
+    // The bin path itself, whatever the command: drizzle-kit is started only by scripts/db/lib/drizzle-kit.ts.
+    expect(fixture({ "scripts/db/x.ts": 'const bin = "node_modules/drizzle-kit/bin.js";\nexport { bin };\n' })).toEqual([["drizzle-kit-command", "scripts/db/x.ts:1"]]);
+    expect(fixture({ "scripts/db/lib/drizzle-kit.ts": spawnKit("generate") })).toEqual([]);
+  });
+
+  it("finds drizzle-kit's programmatic API (drizzle-kit/api-*, cli, payload) but allows the config helper", () => {
+    expect(fixture({
+      "scripts/seed.ts": 'import { pushSQLiteSchema } from "drizzle-kit/api-sqlite";\nexport { pushSQLiteSchema };\n',
+      "apps/api/src/boot.ts": 'export const load = () => import("drizzle-kit/cli");\n',
+      "drizzle.config.ts": 'import { defineConfig } from "drizzle-kit";\nexport default defineConfig({ dialect: "sqlite" });\n',
+    })).toEqual([["drizzle-kit-api", "apps/api/src/boot.ts:1"], ["drizzle-kit-api", "scripts/seed.ts:1"]]);
+  });
+
+  it("reads code after an inline comment and ignores real comments", () => {
+    expect(fixture({
+      "scripts/a.ts": '/**/ spawnSync("npx", ["drizzle-kit", "push"]);\n// spawnSync("npx", ["drizzle-kit", "push"]);\n/* drizzle-kit push\n CREATE TABLE x */\n',
+    })).toEqual([["drizzle-kit-push", "scripts/a.ts:1"]]);
+  });
+
+  it("reads commands and DDL spread over several lines, array elements, + and template literals", () => {
+    expect(fixture({
+      "scripts/a.ts": 'spawnSync("npx", [\n  "drizzle-kit",\n  "push",\n]);\nexecFileSync("drizzle-kit",\n ["migrate"]);\n',
+      "packages/platform/db/boot.ts": 'export const a = (db: D1Database) => db.exec(`CREATE\n  TABLE notes (id integer)`);\nexport const b = "ALTER " + "TABLE notes ADD c";\nexport const c = sql`DROP ${"TABLE"} x`;\n',
+    })).toEqual([
+      ["startup-ddl", "packages/platform/db/boot.ts:1"],
+      ["startup-ddl", "packages/platform/db/boot.ts:3"],
+      ["startup-ddl", "packages/platform/db/boot.ts:4"],
+      ["drizzle-kit-push", "scripts/a.ts:1"],
+      ["drizzle-kit-command", "scripts/a.ts:5"],
+    ]);
+  });
+
+  it("reads shell files and the files package.json scripts name, whatever their type", () => {
+    expect(fixture(
+      { "tools/push.sh": "#!/bin/sh\nnpx drizzle-kit \\\n  push --force\n", "tools/run.txt": "drizzle-kit studio\n", "Makefile": "db:\n\tnpx drizzle-kit pull\n" },
+      { "db:push": "sh tools/push.sh", "db:other": "node tools/run.txt", "db:pull": "make db" },
+    )).toEqual([["drizzle-kit-command", "Makefile:2"], ["drizzle-kit-push", "tools/push.sh:2"], ["drizzle-kit-command", "tools/run.txt:1"]]);
+  });
+
+  it("the runner starts generate and check only, also at run time", async () => {
+    const { runDrizzleKit } = await import("../../scripts/db/lib/drizzle-kit.ts");
+    expect(() => runDrizzleKit(STARTER, "push" as "check", [])).toThrow(/only generate and check/);
   });
 });
 
