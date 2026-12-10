@@ -1,5 +1,6 @@
 // E10-02-AT03: an import of drizzle-orm or hono (or another outer dependency) from the domain or application fails
 // the type check (tsconfig.inner.json) and the ESLint import restriction (the interim check until E16-01).
+// ESLint is the check that covers every case; tsc misses relative paths into node_modules and triple-slash references.
 // Each case is written into a copy of the template, which is then checked with the template's own tsc and ESLint.
 import { spawnSync } from "node:child_process";
 import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
@@ -14,10 +15,13 @@ interface Case {
   readonly name: string;
   readonly file: string;
   readonly source: string;
-  /** Expected to fail tsc -p tsconfig.inner.json. */
+  /**
+   * Expected to fail tsc -p tsconfig.inner.json. false marks a measured gap of the type check that only ESLint
+   * closes (relative path into node_modules, triple-slash references); the test pins that tsc indeed passes there.
+   */
   readonly tsc: boolean;
   /** Expected ESLint rule of the violation, or null when ESLint has nothing to say. */
-  readonly eslint: "no-restricted-imports" | "no-restricted-syntax" | null;
+  readonly eslint: "no-restricted-imports" | "no-restricted-syntax" | "@typescript-eslint/triple-slash-reference" | null;
 }
 
 const DOMAIN = "packages/modules/system/domain";
@@ -58,6 +62,48 @@ const cases: Case[] = [
     source: `export type Incoming = Request;\n`,
     tsc: true,
     eslint: null,
+  },
+  {
+    name: "domain imports drizzle-orm through a relative path into node_modules",
+    file: `${DOMAIN}/relative-node-modules.ts`,
+    source: `import { eq } from "../../../../node_modules/drizzle-orm";\nexport const same = eq;\n`,
+    tsc: false,
+    eslint: "no-restricted-imports",
+  },
+  {
+    name: "domain re-exports drizzle-orm through a relative path into node_modules",
+    file: `${DOMAIN}/reexport-node-modules.ts`,
+    source: `export { eq } from "../../../../node_modules/drizzle-orm/index.js";\n`,
+    tsc: false,
+    eslint: "no-restricted-imports",
+  },
+  {
+    name: "domain imports a package through an absolute path",
+    file: `${DOMAIN}/absolute.ts`,
+    source: `import "/drizzle-orm";\nexport const x = 1;\n`,
+    tsc: true,
+    eslint: "no-restricted-imports",
+  },
+  {
+    name: "domain pulls in Workers types with /// <reference types>",
+    file: `${DOMAIN}/reference-types.ts`,
+    source: `/// <reference types="@cloudflare/workers-types" />\nexport type Db = D1Database;\nexport type Incoming = Request;\n`,
+    tsc: false,
+    eslint: "@typescript-eslint/triple-slash-reference",
+  },
+  {
+    name: "domain pulls in DOM types with /// <reference lib>",
+    file: `${DOMAIN}/reference-lib.ts`,
+    source: `/// <reference lib="dom" />\nexport type Incoming = Request;\n`,
+    tsc: false,
+    eslint: "@typescript-eslint/triple-slash-reference",
+  },
+  {
+    name: "application pulls in an outer file with /// <reference path>",
+    file: `${APPLICATION}/reference-path.ts`,
+    source: `/// <reference path="../adapters/router.ts" />\nexport const x = 1;\n`,
+    tsc: true,
+    eslint: "@typescript-eslint/triple-slash-reference",
   },
   {
     name: "application imports hono",
@@ -114,10 +160,16 @@ afterAll(() => {
 });
 
 describe("inner layers: tsc -p tsconfig.inner.json", () => {
-  it.each(cases)("$name: fails", (c) => {
+  it.each(cases.filter((c) => c.tsc))("$name: fails", (c) => {
     const r = tscInner(c);
     expect(r.status, r.output).not.toBe(0);
     expect(r.output).toMatch(/error TS\d+/);
+  });
+
+  // Known gaps of the type check, closed by ESLint below. Pinned so that the docs stay true if tsc changes.
+  it.each(cases.filter((c) => !c.tsc))("$name: passes tsc (gap closed by ESLint only)", (c) => {
+    const r = tscInner(c);
+    expect(r.status, r.output).toBe(0);
   });
 
   it("the control passes", () => {

@@ -30,7 +30,8 @@ composition root. The web app, persistence, authentication and the quality setup
   deps types for the composition root, tables), not its domain operations or use-cases, and never `export *`.
 - Checked by `npm run typecheck` (`tsconfig.inner.json`: shared, domain and application without Workers types and
   without packages), `npm run lint` (import restrictions of the inner layers, interim until the rule analyzer) and
-  `test/boundaries/` (both fail on an injected drizzle-orm / hono import). See `test/fixtures/booking/README.md`.
+  `test/boundaries/` (both fail on an injected drizzle-orm / hono import; a relative path into `node_modules` and
+  triple-slash references are caught by ESLint only). See `test/fixtures/booking/README.md`.
 
 ## Error contract
 

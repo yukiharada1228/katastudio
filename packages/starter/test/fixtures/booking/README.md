@@ -38,7 +38,12 @@ exported here.
 
 - `npm run typecheck` includes `tsconfig.inner.json`: shared, domain and application compile without Workers types
   and with every package import resolving to `architecture/no-external-packages.ts` (an error).
-- `npm run lint`: `no-restricted-imports` / `no-restricted-syntax` for the inner layers (interim, until the rule
-  analyzer of E16-01).
-- `test/boundaries/inner-layers.test.ts` injects drizzle-orm, hono, `Request` and an adapter import into a copy of
-  the template and expects both checks to fail.
+  The type check does not see a relative path into `node_modules` (`../../../../node_modules/drizzle-orm`) or a
+  `/// <reference types|lib>` directive (which brings in Workers or DOM types despite `types: []`).
+- `npm run lint`: `no-restricted-imports` (packages, absolute paths, any path through `node_modules`, outer layers),
+  `no-restricted-syntax` and `@typescript-eslint/triple-slash-reference` (no `types`, `lib` or `path` reference) for
+  the inner layers (interim, until the rule analyzer of E16-01). ESLint is the check that covers every case.
+- `test/boundaries/inner-layers.test.ts` injects 13 violations (drizzle-orm, hono, `Request`, an adapter import,
+  relative paths into `node_modules`, an absolute path, triple-slash references) into a copy of the template. ESLint
+  fails for all but the bare `Request` global (which tsc catches); tsc fails for 9 and is pinned to pass for the 4
+  cases it cannot see.
