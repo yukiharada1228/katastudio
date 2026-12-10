@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { trackedFiles } from './tracked-files.ts';
 
 export const CANARY_PREFIX = 'KATA_CANARY_';
-const RULES: { name: string; re: RegExp }[] = [
+/** Also used by scripts/pack-distribution.mjs on the files of a distribution tarball. */
+export const SECRET_RULES: { name: string; re: RegExp }[] = [
   { name: 'private key', re: /-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----/ },
   { name: 'AWS access key id', re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/ },
   { name: 'GitHub token', re: /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,})\b/ },
@@ -35,7 +36,7 @@ export function findSecrets(root: string, files: string[]): SecretFinding[] {
     const buf = readFileSync(path);
     if (buf.includes(0)) { skippedFiles.push(`${file} (binary)`); continue; }
     buf.toString('utf8').split('\n').forEach((line, i) => {
-      for (const r of RULES) if (r.re.test(line)) out.push({ file, line: i + 1, rule: r.name });
+      for (const r of SECRET_RULES) if (r.re.test(line)) out.push({ file, line: i + 1, rule: r.name });
     });
   }
   return out;

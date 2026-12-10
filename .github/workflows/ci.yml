@@ -116,6 +116,47 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+  # Distribution files of the packages generated apps depend on (E32-13, ADR-053): pack the kata CLI, the module
+  # engine, graph-contract and the analyzers into tarballs (the analyzers bundle their TypeScript 6 engine), check
+  # sha256, the MIT License text and the absence of PolyForm / Astryx / secret content, then install them outside the
+  # monorepo: an app naming TypeScript 7 `typescript` (3 clean npm ci, AT04, plus offline / missing / changed tarball)
+  # and a copy of the starter (npm ci, typecheck, `kata list --json` with a recording registry and a decoy on PATH,
+  # AT01 / AT02). Nothing is published; only the JSON reports, the manifest and SHA256SUMS are kept.
+  distribution:
+    name: distribution (outside-monorepo install)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: install (lockfile only, no install scripts)
+        run: npm ci --ignore-scripts
+      - name: build
+        run: npm run build
+      - name: pack (staged outside the monorepo, bundled ts6 checked against package-lock.json)
+        run: node scripts/pack-distribution.mjs pack --out dist-pack
+      - name: check (sha256, MIT License, no PolyForm / Astryx / secret content)
+        run: node scripts/pack-distribution.mjs check dist-pack --report dist-pack/reports/check.json
+      - name: TS7 app, 3 clean npm ci (E32-13-AT04), offline and broken-tarball cases
+        run: node scripts/pack-distribution.mjs verify-app dist-pack --runs 3 --report dist-pack/reports/verify-app.json
+      - name: starter outside the monorepo, kata list --json from the local bin (E32-13-AT01, AT02)
+        run: node scripts/pack-distribution.mjs verify-starter dist-pack --report dist-pack/reports/verify-starter.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: distribution-reports
+          path: |
+            dist-pack/reports/
+            dist-pack/distribution-manifest.json
+            dist-pack/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
+
   # The optional Python compute service template (E11-01, ADR-009) is a uv project, not an npm workspace: install
   # exactly from uv.lock, run the tests, and fail if the committed openapi.json differs from the code (AT02) or if a
   # database / LLM package, import or setting appears (AT03). E29-03 extends it to connection information and bindings
