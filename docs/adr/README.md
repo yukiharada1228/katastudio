@@ -37,7 +37,7 @@
 | [ADR-029](ADR-029.md) | 独立した品質ゲートと信頼境界 | proposed | E36-03 | AG-07 |
 | [ADR-030](ADR-030.md) | AI自律操作の受入評価・非決定性 | proposed | E37-06, E37-04 | AG-05, AG-08 |
 | [ADR-031](ADR-031.md) | VideoQ由来の依存選定・固定commit・追加依存の承認 | accepted | E38-01 | FE-01, FE-04 |
-| [ADR-032](ADR-032.md) | Astryx採用・固定版・テーマとCSS統合・旧UI除外 | proposed | E39-01 | DS-01, DS-02 |
+| [ADR-032](ADR-032.md) | Astryx採用・固定版・テーマとCSS統合・旧UI除外 | accepted | E39-01 | DS-01, DS-02 |
 | [ADR-033](ADR-033.md) | Agent／Execution資格情報境界 | proposed | E40-06, E40-01, E40-09, E40-11 | SEC-01 |
 | [ADR-034](ADR-034.md) | 正規認証とegress | proposed | E40-06, E40-02, E40-10 | SEC-02, AG-02 |
 | [ADR-035](ADR-035.md) | 独立検証証跡 | deferred | E40-05, E40-04 | SEC-03 |
@@ -46,9 +46,9 @@
 | [ADR-038](ADR-038.md) | リリース段階 | proposed | E44-03, E44-02 | REL-01 |
 | [ADR-039](ADR-039.md) | 計画schema | proposed | E44-01 | PLAN-01 |
 | [ADR-040](ADR-040.md) | inspectと競合復旧 | accepted | E32-12, E32-08, E32-09 | CLI-01 |
-| [ADR-041](ADR-041.md) | ドメイン単位構成 | proposed | E10-01 | ARC-05 |
+| [ADR-041](ADR-041.md) | ドメイン単位構成 | accepted | E10-01 | ARC-05 |
 | [ADR-042](ADR-042.md) | evidence graph | accepted | E13-01, E16-03 | AN-08, AN-09 |
-| [ADR-043](ADR-043.md) | UI責務分離 | proposed | E39-01, E39-02 | DS-05 |
+| [ADR-043](ADR-043.md) | UI責務分離 | accepted | E39-01, E39-02 | DS-05 |
 | [ADR-044](ADR-044.md) | onboarding／承認 | proposed | E42-03, E42-02, E28-02 | UX-06, DB-14 |
 | [ADR-045](ADR-045.md) | 期限付き共有 | deferred | E43-01 | SHARE-01 |
 | [ADR-046](ADR-046.md) | quota／retention | deferred | E01-09, E41-04 | OPS-03, OPS-04 |
