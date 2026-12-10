@@ -2,7 +2,7 @@
   "name": "@katastudio/cli",
   "version": "0.0.0",
   "private": true,
-  "description": "The kata CLI (design §22.2): the command frame (--help, --json, exit codes), kata init, kata list, kata search and kata add --dry-run over the bundled, SHA-256 verified registry, and the contracts (ADR-023, ADR-025) as Zod schemas",
+  "description": "The kata CLI (design §22.2): the command frame (--help, --json, exit codes), kata init, kata list, kata search, kata doctor and kata add --dry-run over the bundled, SHA-256 verified registry, and the contracts (ADR-023, ADR-025) as Zod schemas",
   "license": "MIT",
   "type": "module",
   "engines": {

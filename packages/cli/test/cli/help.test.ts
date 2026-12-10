@@ -10,7 +10,7 @@ const cwd = tempDir('help');
 describe('command discovery', () => {
   it('registers one command per file in src/commands/, each a contract command', async () => {
     const commands = await loadCommands();
-    expect(commands.map((c) => c.name)).toEqual(['add', 'init', 'list', 'search']);
+    expect(commands.map((c) => c.name)).toEqual(['add', 'doctor', 'init', 'list', 'search']);
     for (const c of commands) expect(COMMANDS).toContain(c.name);
   });
 });
@@ -24,7 +24,7 @@ describe('--help', () => {
     expect(await kata(['help'], { cwd })).toEqual(r);
   });
 
-  it.each(['add', 'init', 'list', 'search'])('kata %s --help prints the golden help and exits 0 (also with --json, -h, help <cmd>)', async (name) => {
+  it.each(['add', 'doctor', 'init', 'list', 'search'])('kata %s --help prints the golden help and exits 0 (also with --json, -h, help <cmd>)', async (name) => {
     const r = await kata([name, '--help'], { cwd });
     expect(r).toMatchObject({ code: 0, stderr: '' });
     expectGolden(`help-${name}.txt`, r.stdout);
@@ -50,9 +50,9 @@ describe('--help', () => {
   });
 
   it('a contract command this version does not implement: help exits 2, a run reports command-not-available as JSON', async () => {
-    expect((await kata(['doctor', '--help'], { cwd })).code).toBe(2);
-    const r = await kata(['doctor', '--json'], { cwd });
+    expect((await kata(['check', '--help'], { cwd })).code).toBe(2);
+    const r = await kata(['check', '--json'], { cwd });
     expect(r.code).toBe(2);
-    expect(JSON.parse(r.stdout)).toMatchObject({ command: 'doctor', status: 'invalid-input', exitCode: 2, planDigest: null, diagnostics: [{ ruleId: 'kata/command-not-available' }] });
+    expect(JSON.parse(r.stdout)).toMatchObject({ command: 'check', status: 'invalid-input', exitCode: 2, planDigest: null, diagnostics: [{ ruleId: 'kata/command-not-available' }] });
   });
 });

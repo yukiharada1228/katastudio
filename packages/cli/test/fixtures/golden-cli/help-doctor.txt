@@ -1,0 +1,19 @@
+Usage: kata doctor [options]
+
+Checks this Node.js against package.json engines.node, the installed TypeScript 7 compiler and Wrangler against their pins, the configuration files (package.json, wrangler.jsonc, drizzle.config.ts), the module lock and .studio/core.json, package-lock.json, the migrations applied to the local D1 database, and whether the secrets the installed modules need are set (names only; values are never printed).
+
+Read-only: nothing in the project or its database is changed (the only write is the one operation log line every kata command appends), kata doctor starts no program (no npm, Wrangler, drizzle-kit or Python) and nothing is sent over the network. A database that cannot be read is reported as unknown, never as "nothing to apply". Exit 0 when no check fails (warnings included), 2 when a check fails.
+
+Options:
+      --json  print exactly one JSON document (schemaVersion 1) on stdout; logs go to stderr
+  -h, --help  show help
+
+Runs inside a kata project: the nearest directory upward with .studio/modules.lock.json or package.json declaring @katastudio/cli.
+
+Exit codes:
+  0  success (a report with drift or warnings is still a success)
+  1  internal error: a bug, a damaged kata installation (bundled registry self-check failed) or the environment
+  2  invalid input or incompatible request; nothing changed
+  3  conflict; nothing of yours was overwritten
+  4  verification failed; the project is unchanged or rolled back
+  5  recovery required (for example an unreadable module lock)
