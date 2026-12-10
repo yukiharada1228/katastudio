@@ -12,7 +12,9 @@ const PACKAGE = fileURLToPath(new URL('../../', import.meta.url));
 const REPO_NODE_MODULES = fileURLToPath(new URL('../../../../node_modules', import.meta.url));
 
 function spawnKata(bin: string, argv: string[], cwd: string) {
-  const r = spawnSync(process.execPath, [bin, ...argv], { cwd, encoding: 'utf8', timeout: 30_000 });
+  // `--conditions=source` resolves the workspace dependency @katastudio/module-engine to its TypeScript source (its
+  // package.json "exports"), as src/bin.ts itself runs from source; the published package runs dist/ without it.
+  const r = spawnSync(process.execPath, ['--conditions=source', bin, ...argv], { cwd, encoding: 'utf8', timeout: 30_000 });
   return { code: r.status, stdout: r.stdout, stderr: r.stderr };
 }
 

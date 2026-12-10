@@ -4,8 +4,9 @@
 // main.ts discovers the files, so adding a command never edits main.ts.
 import type { z } from 'zod';
 import type { CommandStatus } from '../contracts/exit-codes.ts';
-import type { COMMANDS, Diagnostic, RecoveryFileSchema } from '../contracts/output.ts';
+import type { COMMANDS, ConflictSchema, Diagnostic, PlannedChangeSchema, RecoveryFileSchema } from '../contracts/output.ts';
 import type { VerifiedRegistry } from '../registry/verify.ts';
+import type { Revision } from './project.ts';
 
 export type CommandName = (typeof COMMANDS)[number];
 
@@ -30,6 +31,10 @@ export interface CommandContext {
   projectRoot: string | null;
   /** The bundled registry, already verified (ADR-023). */
   registry: VerifiedRegistry;
+  /** Absolute path of that registry's directory (templates are read from it by the planning commands). */
+  registryRoot: string;
+  /** HEAD and dirtiness of the project when the command started (the same value the output reports). */
+  revision: Revision;
 }
 
 export interface CommandArgs {
@@ -42,6 +47,11 @@ export interface CommandResult<D> {
   diagnostics: Diagnostic[];
   data?: D;
   recovery?: z.infer<typeof RecoveryFileSchema>[];
+  /** Planning commands only (add, generate, update, remove): whether this run was a dry-run, and its plan. */
+  dryRun?: boolean;
+  planDigest?: string | null;
+  changes?: z.infer<typeof PlannedChangeSchema>[];
+  conflicts?: z.infer<typeof ConflictSchema>[];
 }
 
 export interface CommandDefinition<D = unknown> {
