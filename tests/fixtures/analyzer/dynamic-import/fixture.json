@@ -1,0 +1,16 @@
+{
+  "id": "dynamic-import",
+  "designItem": "動的import",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectedOutputOwners": [
+    "E16-01"
+  ],
+  "expectations": [
+    "リテラルの `import('./lazy.ts')` は dynamic: true のresolvedのedge",
+    "テンプレートリテラル・変数による `import()` は推測せず unknown（reason: dynamic-expression、specifierはnull）"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "reservation-domain",
+  "designItem": "正常な予約ドメイン",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectedOutputOwners": [
+    "E15-01",
+    "E16-01"
+  ],
+  "expectations": [
+    "予約（Reservation）のentity・value object・operation・errorを明示宣言どおりに抽出する（E15-01）",
+    "application → domain のimportだけがあり、依存規則違反は0件（E16-01）"
+  ]
+}

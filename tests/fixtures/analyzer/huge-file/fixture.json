@@ -1,0 +1,19 @@
+{
+  "id": "huge-file",
+  "designItem": "巨大ファイル",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectedOutputOwners": [
+    "E17-01"
+  ],
+  "enumerate": {
+    "maxFileBytes": 4096
+  },
+  "expectations": [
+    "上限（このfixtureでは4096バイト。実際の上限はE17-01で決める）を超える src/generated/table.ts は huge として解析せず skipped、status: partial",
+    "revisionには巨大ファイルの内容hashも入る（変更すればrevisionが変わる）"
+  ]
+}

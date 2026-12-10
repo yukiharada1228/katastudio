@@ -1,0 +1,16 @@
+{
+  "id": "type-only-import",
+  "designItem": "type-only",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectedOutputOwners": [
+    "E16-01"
+  ],
+  "expectations": [
+    "`import type` と `export type` のedgeは typeOnly: true",
+    "値と型が混在する `import { type User, makeUser }` は typeOnly: false。inlineの `type` 指定子だけのimportの扱いはE16-01で決める（E13-03 §7）"
+  ]
+}

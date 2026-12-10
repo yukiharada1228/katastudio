@@ -1,0 +1,17 @@
+{
+  "id": "symlink",
+  "designItem": "symlink",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-ts",
+    "analyzer-db"
+  ],
+  "expectedOutputOwners": [
+    "E13-02"
+  ],
+  "expectations": [
+    "symlinkは辿らない: src/link.ts（src/real.ts へのリンク）と src/outside.ts（プロジェクト外の ../../fixture.json へのリンク）は skipped（reason: symlink）、リンク先を読まない",
+    "symlinkを含むディレクトリ src/ の通常ファイルは通常どおり列挙する"
+  ]
+}
