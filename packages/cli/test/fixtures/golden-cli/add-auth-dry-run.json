@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "command": "add",
+  "operationId": "golden-operation-0001",
+  "status": "planned",
+  "exitCode": 0,
+  "dryRun": true,
+  "revision": {
+    "base": null,
+    "dirty": null
+  },
+  "planDigest": "c01a5886d7c4f294286eb55586ec84bcbc14cf1fc5cc05a4a9104f1cbc367d7c",
+  "diagnostics": [],
+  "changes": [
+    {
+      "path": "apps/web/src/auth/sign-in.tsx",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "7d601da7c9d65e36c5b6ee5ae1bd1ad093dd26fc9c3db63f95da50eb7f086b68"
+    },
+    {
+      "path": "packages/modules/auth/adapters/better-auth.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "4105f738a6c0ecd008a14a7c231c2e7de05a71296e1281010f6bf1014c9c6f45"
+    },
+    {
+      "path": "packages/modules/auth/adapters/schema.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "f32aba9fc25ac19946e0c12fae2e9c20f7a62d57a57ff1b0d2ddc43c8f92e702"
+    },
+    {
+      "path": "packages/modules/auth/domain/user.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "6ad062847c56cb69ef1f3bf22c772db77890a6fdf3461d44fb357b76082a3aae"
+    },
+    {
+      "path": "packages/modules/auth/index.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "a850da96cc291a5f108e5b599ad10cdc08a7b316b1a0bddd320c0446e2078086"
+    }
+  ],
+  "data": {
+    "request": {
+      "module": "auth",
+      "version": null
+    },
+    "engine": "@katastudio/module-engine@0.0.0",
+    "coreVersion": "0.1.0",
+    "registryCommit": "0123456789abcdef0123456789abcdef01234567",
+    "alreadyInstalled": false,
+    "modules": [
+      {
+        "name": "auth",
+        "version": "1.0.0",
+        "manifestSha256": "97b01573e22eaa7e9198f7c7b5a92bda07f62b5e06f5bc17c8c4495ad6dfa495",
+        "installSeq": 0,
+        "reason": "requested",
+        "resolvedRequires": [
+          {
+            "capability": "core",
+            "providedBy": "core"
+          },
+          {
+            "capability": "database",
+            "providedBy": "core"
+          }
+        ]
+      }
+    ],
+    "files": [
+      {
+        "path": "apps/web/src/auth/sign-in.tsx",
+        "module": "auth",
+        "source": "templates/web/sign-in.tsx",
+        "state": "create"
+      },
+      {
+        "path": "packages/modules/auth/adapters/better-auth.ts",
+        "module": "auth",
+        "source": "templates/adapters/better-auth.ts",
+        "state": "create"
+      },
+      {
+        "path": "packages/modules/auth/adapters/schema.ts",
+        "module": "auth",
+        "source": "templates/adapters/schema.ts",
+        "state": "create"
+      },
+      {
+        "path": "packages/modules/auth/domain/user.ts",
+        "module": "auth",
+        "source": "templates/domain/user.ts",
+        "state": "create"
+      },
+      {
+        "path": "packages/modules/auth/index.ts",
+        "module": "auth",
+        "source": "templates/index.ts",
+        "state": "create"
+      }
+    ],
+    "integrationEdits": [
+      {
+        "module": "auth",
+        "point": "api-composition-root",
+        "path": "apps/api/src/composition.ts",
+        "op": "insert-before-anchor",
+        "source": "integration/composition.ts.fragment",
+        "payloadSha256": "48f8a3d2a18ffc1e118e19ae205a5d6124400ea05caac041a4c4db77b6c4500c"
+      },
+      {
+        "module": "auth",
+        "point": "database-schema-index",
+        "path": "apps/api/src/db-schema.ts",
+        "op": "insert-before-anchor",
+        "source": "integration/db-schema.ts.fragment",
+        "payloadSha256": "008a600c8bfca9fede116206004b23c9ed26eca3d54a0140830073b797b414f6"
+      }
+    ],
+    "dependencies": {
+      "npm": [
+        {
+          "name": "@better-auth/core",
+          "version": "1.7.29",
+          "module": "auth",
+          "state": "add"
+        },
+        {
+          "name": "better-auth",
+          "version": "1.7.29",
+          "module": "auth",
+          "state": "add"
+        }
+      ],
+      "pypi": []
+    },
+    "migrations": [
+      {
+        "module": "auth",
+        "engine": "drizzle-kit"
+      }
+    ],
+    "requiredSecrets": [
+      {
+        "module": "auth",
+        "name": "BETTER_AUTH_SECRET",
+        "required": true
+      },
+      {
+        "module": "auth",
+        "name": "GOOGLE_CLIENT_SECRET",
+        "required": false
+      }
+    ],
+    "externalCapabilities": [
+      {
+        "module": "auth",
+        "id": "google-oauth-client",
+        "required": false
+      }
+    ],
+    "reads": [
+      {
+        "path": ".studio/modules.lock.json",
+        "sha256": "288b9506d2554a4a6e95d8f726f76cd85f668e40b46ba7d23411c1b01e0c3d02"
+      },
+      {
+        "path": "apps/api/src/composition.ts",
+        "sha256": "3a5519008241a1b3d2089c9e3ae0ba073e3ce10cf57cdf1709c19221ab511fcb"
+      },
+      {
+        "path": "apps/api/src/db-schema.ts",
+        "sha256": "d79852d463f8e159da7c5bfdcc82f8989e73543a3c033b7fc23f2d34819098ff"
+      },
+      {
+        "path": "package.json",
+        "sha256": "9e4a30ddfb3d0fd2b493e8117aeebb6501a71b7a35b3a66156e83aa4a6188576"
+      }
+    ]
+  }
+}

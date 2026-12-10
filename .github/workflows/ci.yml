@@ -94,6 +94,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: packages/starter/package-lock.json
+      # E38-04 (ADR-031): package.json and the lockfile against dependency-allowlist.json, before anything is installed.
+      - name: dependency allowlist (unapproved, forbidden, expired exceptions)
+        run: mkdir -p logs && set -o pipefail && npm run deps:check 2>&1 | tee logs/00-deps-check.log
       - name: install (lockfile only, no install scripts)
         run: mkdir -p logs && npm ci --ignore-scripts 2>&1 | tee logs/01-install.log
       - name: typecheck
@@ -104,6 +107,8 @@ jobs:
         run: set -o pipefail && npm test 2>&1 | tee logs/04-test.log
       - name: build (wrangler --dry-run)
         run: set -o pipefail && npm run build 2>&1 | tee logs/05-build.log
+      - name: migration history and no drizzle-kit push / startup DDL (db:check, E26-02)
+        run: set -o pipefail && npm run db:check 2>&1 | tee logs/05b-db-check.log
       - name: Storybook build
         run: set -o pipefail && npm run build-storybook 2>&1 | tee logs/06-build-storybook.log
       - name: browser for the story tests (Playwright 1.65.1 from the lockfile)

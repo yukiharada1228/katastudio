@@ -9,7 +9,8 @@ import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const STARTER = 'packages/starter';
-const SKIP = new Set(['node_modules', 'dist', '.wrangler']);
+// Installed and generated output the starter's .gitignore lists (the E2E report bundles the trace viewer's own JS).
+const SKIP = new Set(['node_modules', 'dist', '.wrangler', 'storybook-static', 'test-results', 'playwright-report', 'logs']);
 const CODE = /\.(ts|tsx|mts|cts|js|mjs|cjs)$/;
 
 const walk = (dir: string): string[] =>
@@ -111,7 +112,8 @@ describe('AT02: persistence sources use the ADR-019 forms only', () => {
 
   it('uses db.batch for the multi-statement writes of the fixture adapter', () => {
     const adapter = tree['test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts'] ?? '';
-    expect(adapter.match(/\bdb\.batch\(/g)?.length).toBe(2);
+    // reschedule and remove (writes), summarize (the aggregations read in one round trip, E29-01).
+    expect(adapter.match(/\bdb\.batch\(/g)?.length).toBe(3);
   });
 
   it.each([

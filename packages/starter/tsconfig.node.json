@@ -15,7 +15,7 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true
   },
-  "include": ["vitest.config.ts", "eslint.config.js", "postcss.config.mjs", "apps/web/vite.config.ts", "test/boundaries/**/*.ts", "test/quality/**/*.ts", "test/contract/**/*.ts", "scripts/**/*.ts", "playwright.config.ts", "test/e2e/**/*.ts"],
+  "include": ["vitest.config.ts", "eslint.config.js", "drizzle.config.ts", "postcss.config.mjs", "apps/web/vite.config.ts", "test/boundaries/**/*.ts", "test/quality/**/*.ts", "test/contract/**/*.ts", "scripts/**/*.ts", "scripts/**/*.mjs", "playwright.config.ts", "test/e2e/**/*.ts"],
   // The fixture API's Workers entry of the E2E suite runs in workerd: tsconfig.test.json.
   "exclude": ["test/e2e/fixture/worker.ts"]
 }

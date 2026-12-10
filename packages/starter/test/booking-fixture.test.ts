@@ -47,7 +47,7 @@ describe("composition root of the booking fixture", () => {
     // Db does not expose $client (ADR-019 D-2 (b)); the test reads the runtime property to see the binding.
     expect(Reflect.get(platform.db, "$client")).toBe(env.DB);
     const deps = compose(env, { db: platform.db, newId: () => "bk-1" });
-    expect(Object.keys(deps.booking.bookings).sort()).toEqual(["add", "findById", "list", "markCancelled", "remove", "reschedule"]);
+    expect(Object.keys(deps.booking.bookings).sort()).toEqual(["add", "findById", "findHistory", "list", "markCancelled", "remove", "reschedule", "summarize"]);
     expect(deps.booking.newId()).toBe("bk-1");
   });
 

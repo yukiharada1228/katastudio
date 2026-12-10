@@ -18,7 +18,7 @@ import { validate } from './contracts/issues.ts';
 import { EXIT_CODE_TABLE, STATUS_EXIT_CODE } from './contracts/exit-codes.ts';
 import { COMMANDS, CommandOutputSchema, OUTPUT_SCHEMA_VERSION, type CommandOutput, type Diagnostic } from './contracts/output.ts';
 import type { CommandArgs, CommandDefinition, CommandName, CommandResult } from './cli/command.ts';
-import { findProjectRoot, PROJECT_MARKERS, readRevision } from './cli/project.ts';
+import { findProjectRoot, PROJECT_MARKERS, readRevision, type Revision } from './cli/project.ts';
 import { appendOperation, defaultSafeValues, detectInvoker, redactArgs, type ProcessEnv } from './oplog.ts';
 import { BUNDLED_REGISTRY } from './registry/pinned.ts';
 import { verifyBundledRegistry, type BundledRegistryRef } from './registry/verify.ts';
@@ -168,17 +168,22 @@ export async function run(argv: string[], env: RunEnvironment): Promise<number> 
   const now = env.now ?? (() => new Date());
   const startedAt = now();
   const projectRoot = findProjectRoot(env.cwd);
-  const result = await execute(command, name, argv, env, projectRoot);
+  // Read once, before the command runs: the output reports the revision the command started from, and a planning
+  // command binds its plan to the same value.
+  const revision = readRevision(projectRoot);
+  const result = await execute(command, name, argv, env, projectRoot, revision);
   const output: CommandOutput = {
     schemaVersion: OUTPUT_SCHEMA_VERSION,
     command: name,
     operationId: env.operationId ?? randomBytes(12).toString('base64url'),
     status: result.status,
     exitCode: STATUS_EXIT_CODE[result.status],
-    dryRun: false,
-    revision: readRevision(projectRoot),
-    planDigest: null,
+    dryRun: result.dryRun ?? false,
+    revision,
+    planDigest: result.planDigest ?? null,
     diagnostics: result.diagnostics,
+    ...(result.changes ? { changes: result.changes } : {}),
+    ...(result.conflicts ? { conflicts: result.conflicts } : {}),
     ...(result.recovery ? { recovery: result.recovery } : {}),
     ...(result.data !== undefined ? { data: result.data as Record<string, unknown> } : {}),
   };
@@ -231,6 +236,7 @@ async function execute(
   argv: string[],
   env: RunEnvironment,
   projectRoot: string | null,
+  revision: Revision,
 ): Promise<CommandResult<unknown>> {
   // Every command, including one this version does not implement, first checks the bundled registry (ADR-023). A
   // failure is a damaged kata installation, not a judgement about the project, so it is internal-error (exit 1,
@@ -264,7 +270,7 @@ async function execute(
     return invalidInput('kata/not-a-project', `not inside a kata project (looked upward for ${PROJECT_MARKERS.join(' or ')}, stopping at a Git repository root)`);
 
   try {
-    return await command.run({ cwd: env.cwd, projectRoot, registry: verification.registry }, args);
+    return await command.run({ cwd: env.cwd, projectRoot, registry: verification.registry, registryRoot: (env.registry ?? BUNDLED_REGISTRY).root, revision }, args);
   } catch {
     return { status: 'internal-error', diagnostics: [{ ruleId: 'kata/internal-error', severity: 'error', message: `kata ${name} failed with an unexpected internal error` }] };
   }
@@ -290,5 +296,8 @@ function checkOutput(output: CommandOutput, command: CommandDefinition | undefin
   };
   delete fallback.data;
   delete fallback.recovery;
+  delete fallback.changes;
+  delete fallback.conflicts;
+  fallback.planDigest = null;
   return fallback;
 }

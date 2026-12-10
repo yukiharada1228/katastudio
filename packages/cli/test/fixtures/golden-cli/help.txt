@@ -5,6 +5,7 @@ Usage:
   kata <command> --help
 
 Commands:
+  add     Plan adding an official module (--dry-run): resolution, files, conflicts and planDigest
   list    Show the installed modules, their versions and drift from the module lock
   search  List the official modules of the bundled registry and whether each is available
 
