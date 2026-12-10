@@ -14,7 +14,7 @@ const TODAY = "2026-12-10";
 
 type Json = Record<string, unknown>;
 interface Lock { lockfileVersion: number; packages: Record<string, Json & { version?: string; peerDependencies?: Record<string, string> }> }
-interface Manifest { name: string; dependencies: Record<string, string>; devDependencies: Record<string, string>; overrides: Record<string, unknown>; workspaces?: string[] }
+interface Manifest { name: string; dependencies: Record<string, string>; devDependencies: Record<string, string>; peerDependencies?: Record<string, string>; peerDependenciesMeta?: Record<string, { optional?: boolean }>; overrides: Record<string, unknown>; workspaces?: string[] }
 interface Fixture { dir: string; manifest: Manifest; lock: Lock; allowlist: Json & { exceptions: Json[]; packages: Json[] } }
 
 const read = <T>(file: string): T => JSON.parse(readFileSync(join(STARTER, file), "utf8")) as T;
@@ -36,7 +36,7 @@ function fixture(change: (f: Fixture) => void = () => {}): string {
 }
 
 /** Declares a dependency the way `npm install --ignore-scripts` would: package.json, the lockfile root and its entry. */
-function addDependency(f: Fixture, section: "dependencies" | "devDependencies", name: string, version: string) {
+function addDependency(f: Fixture, section: "dependencies" | "devDependencies" | "peerDependencies", name: string, version: string) {
   f.manifest[section] = { ...f.manifest[section], [name]: version };
   const root = f.lock.packages[""] as Record<string, Record<string, string>>;
   root[section] = { ...root[section], [name]: version };
@@ -159,6 +159,55 @@ describe("edge", () => {
     );
     expect(r.status).toBe(1);
     expect(r.out).toContain("[section] vite (package.json dependencies): belongs in devDependencies");
+  });
+
+  // npm 7+ installs the root's peerDependencies (`npm install --package-lock-only` writes node_modules/<peer>), so a
+  // peer is a direct dependency: an unlisted or forbidden one must not slip through that section.
+  it("root peerDependencies are checked: unlisted, forbidden, and an allowlisted package as a peer all fail", () => {
+    const r = run(
+      fixture((f) => {
+        addDependency(f, "peerDependencies", "left-pad", "1.3.0");
+        addDependency(f, "peerDependencies", "zustand", "5.0.8");
+        addDependency(f, "peerDependencies", "@tanstack/react-router", "1.140.0");
+        f.manifest.peerDependencies = { ...f.manifest.peerDependencies, hono: f.manifest.dependencies.hono ?? "" };
+        const root = f.lock.packages[""] as Record<string, Record<string, string>>;
+        root.peerDependencies = { ...root.peerDependencies, hono: f.manifest.dependencies.hono ?? "" };
+      }),
+    );
+    expect(r.status).toBe(1);
+    expect(r.out).toContain("[unlisted] left-pad (package.json peerDependencies)");
+    expect(r.out).toContain("[forbidden] zustand (package.json peerDependencies)");
+    expect(r.out).toContain("[forbidden] @tanstack/react-router (package.json peerDependencies)");
+    expect(r.out).toContain("[section] hono (package.json peerDependencies): belongs in dependencies");
+    expect(r.out).not.toContain("[lockfile]");
+  });
+
+  it("a peerDependency in a workspace package is checked too, and a peer only in the lockfile is drift", () => {
+    const dir = fixture((f) => {
+      f.manifest.workspaces = ["packages/*"];
+      (f.lock.packages[""] as Record<string, Record<string, string>>).peerDependencies = { zustand: "5.0.8" };
+    });
+    mkdirSync(join(dir, "packages/ui"), { recursive: true });
+    writeFileSync(join(dir, "packages/ui/package.json"), JSON.stringify({ name: "@app/ui", peerDependencies: { "left-pad": "1.3.0" } }));
+    const result = checkProject({ dir, today: TODAY });
+    expect(result.findings.map((x) => `${x.kind} ${x.name} ${x.where}`)).toEqual([
+      "unlisted left-pad packages/ui/package.json peerDependencies",
+      "lockfile peerDependencies package-lock.json",
+    ]);
+  });
+
+  it("a peer allowed by an exception for peerDependencies passes; an optional peer need not be installed", () => {
+    const r = run(
+      fixture((f) => {
+        addDependency(f, "peerDependencies", "left-pad", "1.3.0");
+        delete f.lock.packages["node_modules/left-pad"];
+        f.manifest.peerDependenciesMeta = { "left-pad": { optional: true } };
+        f.allowlist.exceptions = [exception({ dependency_type: "peerDependencies" })];
+      }),
+    );
+    expect(r.out).not.toContain("unapproved");
+    expect(r.status).toBe(0);
+    expect(r.out).toContain("exception in use: left-pad@1.3.0 (peerDependencies)");
   });
 
   it("an exception for one section does not allow the package in another", () => {

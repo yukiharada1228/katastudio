@@ -12,7 +12,10 @@
 //   excluded       a direct dependency that the allowlist "excluded" (parts of the source app the template does not take)
 //   version        a declaration other than the exact allowlisted version (no ranges; `npm:<alias_of>@<version>`
 //                  for an npm alias)
-//   section        dependencies / devDependencies / optionalDependencies other than the allowlisted dependency_type
+//   section        dependencies / devDependencies / optionalDependencies / peerDependencies other than the allowlisted
+//                  dependency_type. npm 7+ installs the root's (and each workspace's) peerDependencies like direct
+//                  dependencies, so peers get every check here; no allowlisted package has dependency_type
+//                  peerDependencies, so a declared peer fails ([section], [unlisted] or [forbidden]) unless excepted
 //   override       an "overrides" entry that the allowlist does not inherit or add, or with another value
 //   lockfile       the lockfile is missing, not lockfileVersion 2/3, out of date with package.json, or installs a
 //                  direct dependency at another version (or another package behind an alias)
@@ -50,12 +53,13 @@ import { fileURLToPath } from "node:url";
  * }} Allowlist
  * @typedef {{ name?: string, version?: string, link?: boolean, resolved?: string, peerDependencies?: Record<string, string>, dependencies?: Record<string, string>, devDependencies?: Record<string, string>, optionalDependencies?: Record<string, string>, peerDependenciesMeta?: Record<string, { optional?: boolean }> }} LockEntry
  * @typedef {{ lockfileVersion?: number, packages?: Record<string, LockEntry> }} Lockfile
- * @typedef {{ name?: string, workspaces?: unknown, dependencies?: Record<string, string>, devDependencies?: Record<string, string>, optionalDependencies?: Record<string, string>, peerDependencies?: Record<string, string>, overrides?: Record<string, unknown> }} Manifest
+ * @typedef {{ name?: string, workspaces?: unknown, dependencies?: Record<string, string>, devDependencies?: Record<string, string>, optionalDependencies?: Record<string, string>, peerDependencies?: Record<string, string>, peerDependenciesMeta?: Record<string, { optional?: boolean }>, overrides?: Record<string, unknown> }} Manifest
  * @typedef {{ kind: string, name: string, where: string, message: string }} Finding
  * @typedef {{ findings: Finding[], notices: string[], checked: number }} CheckResult
  */
 
-export const SECTIONS = /** @type {const} */ (["dependencies", "devDependencies", "optionalDependencies"]);
+// peerDependencies count as direct dependencies: npm 7 and later installs the project's own peers.
+export const SECTIONS = /** @type {const} */ (["dependencies", "devDependencies", "optionalDependencies", "peerDependencies"]);
 const EXCEPTION_TYPES = new Set([...SECTIONS, "overrides"]);
 const EXACT = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -449,7 +453,7 @@ export function checkDependencies({ allowlist: al, manifests, lockfile, today })
   else {
     const pk = lockfile.packages;
     const top = pk[""] ?? {};
-    for (const section of [...SECTIONS, "peerDependencies"]) {
+    for (const section of SECTIONS) {
       const a = JSON.stringify(Object.entries(/** @type {Record<string, string>} */ (root[/** @type {keyof Manifest} */ (section)] ?? {})).sort());
       const b = JSON.stringify(Object.entries(/** @type {Record<string, string>} */ (top[/** @type {keyof LockEntry} */ (section)] ?? {})).sort());
       if (a !== b) report("lockfile", section, "package-lock.json", `${section} differ from package.json: the lockfile is out of date (npm install --ignore-scripts)`);
@@ -458,7 +462,12 @@ export function checkDependencies({ allowlist: al, manifests, lockfile, today })
       for (const [name, spec] of Object.entries(root[section] ?? {})) {
         if (typeof spec !== "string" || internalSpec(spec) || internal.has(name) || forbiddenEntry(al, name)) continue;
         const e = pk[`node_modules/${name}`];
-        if (!e) { report("lockfile", name, "package-lock.json", "not installed by the lockfile (npm install --ignore-scripts)"); continue; }
+        if (!e) {
+          // npm does not install an optional peer that nothing else needs
+          if (!(section === "peerDependencies" && root.peerDependenciesMeta?.[name]?.optional))
+            report("lockfile", name, "package-lock.json", "not installed by the lockfile (npm install --ignore-scripts)");
+          continue;
+        }
         if (e.link) continue;
         const alias = parseAlias(spec);
         const realName = e.name ?? name;

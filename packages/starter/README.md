@@ -148,7 +148,9 @@ Zustand, the old UI: shadcn/ui, the Digital Agency design system), a version oth
 npm alias must be `npm:<alias_of>@<version>`), a section other than its `dependency_type`, an `overrides` entry the
 allowlist does not inherit or add, a lockfile that is out of date or installs another version, and a
 `peer_constraints` pair whose installed peer is outside the range in the lockfile. A package of the project itself
-(`file:`, `workspace:`, a workspace name) is not checked. CI runs it before `npm ci`.
+(`file:`, `workspace:`, a workspace name) is not checked. Direct dependencies include `peerDependencies`: npm 7 and
+later installs a project's own peers, so a declared peer gets the same checks and, as no allowlisted package has
+`dependency_type` `peerDependencies`, fails unless an exception names it. CI runs it before `npm ci`.
 
 To add a dependency, follow ADR-031 (reason, compatibility, license, tests) and change the allowlist, `package.json`
 and the lockfile in one pull request. A temporary exception goes in `exceptions`:
