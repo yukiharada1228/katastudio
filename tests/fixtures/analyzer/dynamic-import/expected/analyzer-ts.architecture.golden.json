@@ -1,0 +1,103 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": null,
+      "message": "src/locale/ja.ts matches no layer.",
+      "revision": "sha256:03a53c31e5d9940db67017fcd7709cd3010ec1663552e27196b02085362e52ce",
+      "ruleId": "arch/unknown/unclassified",
+      "severity": "error",
+      "sourcePath": "src/locale/ja.ts",
+      "sourceRange": null,
+      "status": "unknown",
+      "targetPath": null
+    },
+    {
+      "edgeKind": "dynamic",
+      "message": "dynamic (non-literal) in src/main.ts can not be resolved statically (dynamic-expression: the import() argument is not a string literal).",
+      "revision": "sha256:03a53c31e5d9940db67017fcd7709cd3010ec1663552e27196b02085362e52ce",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/main.ts",
+      "sourceRange": {
+        "endColumn": 62,
+        "endLine": 3,
+        "startColumn": 33,
+        "startLine": 3
+      },
+      "status": "unknown",
+      "targetPath": null
+    },
+    {
+      "edgeKind": "dynamic",
+      "message": "dynamic (non-literal) in src/main.ts can not be resolved statically (dynamic-expression: the import() argument is not a string literal).",
+      "revision": "sha256:03a53c31e5d9940db67017fcd7709cd3010ec1663552e27196b02085362e52ce",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/main.ts",
+      "sourceRange": {
+        "endColumn": 44,
+        "endLine": 5,
+        "startColumn": 32,
+        "startLine": 5
+      },
+      "status": "unknown",
+      "targetPath": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/main.ts",
+      "kind": "dynamic",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "./lazy.ts",
+      "to": "src/lazy.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "dynamic",
+      "line": 3,
+      "resolution": "unknown",
+      "specifier": null,
+      "to": null,
+      "typeOnly": false
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "dynamic",
+      "line": 5,
+      "resolution": "unknown",
+      "specifier": null,
+      "to": null,
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "src/lazy.ts",
+            "src/main.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:03a53c31e5d9940db67017fcd7709cd3010ec1663552e27196b02085362e52ce",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 3,
+    "filesInScope": 2,
+    "unknown": 3,
+    "violations": 0,
+    "waived": 0
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "alias-barrel",
+  "title": "forbidden dependencies through a tsconfig alias and through barrels",
+  "issue": "E16-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "src/domain/room.ts line 1: domain -> infrastructure through the alias @/infrastructure/index.ts (a barrel): arch/dep/domain-pure at the import in room.ts",
+    "src/shared/index.ts line 2: the barrel re-exports from infrastructure: arch/dep/domain-pure at the re-export",
+    "src/domain/inline.ts: `import { type Db }` is a runtime import and a violation; src/domain/types.ts: `import type` is type-only and still a violation (layer rules include type-only edges)",
+    "src/domain/booking.ts -> src/shared/index.ts is allowed; nothing is inferred transitively through the barrel"
+  ]
+}

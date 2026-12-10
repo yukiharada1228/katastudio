@@ -1,0 +1,145 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": "import",
+      "message": "import \"@lib/missing.ts\" in src/app.ts does not resolve (module-not-found).",
+      "revision": "sha256:0ad15711fc54db1e90598ec3be19b213ea973bfb0439463bd27e10ddbd4887c9",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/app.ts",
+      "sourceRange": {
+        "endColumn": 43,
+        "endLine": 2,
+        "startColumn": 1,
+        "startLine": 2
+      },
+      "status": "unknown",
+      "targetPath": null
+    },
+    {
+      "edgeKind": "import",
+      "message": "import \"./missing.ts\" in src/app.ts does not resolve (file-not-found).",
+      "revision": "sha256:0ad15711fc54db1e90598ec3be19b213ea973bfb0439463bd27e10ddbd4887c9",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/app.ts",
+      "sourceRange": {
+        "endColumn": 37,
+        "endLine": 3,
+        "startColumn": 1,
+        "startLine": 3
+      },
+      "status": "unknown",
+      "targetPath": null
+    },
+    {
+      "edgeKind": "import",
+      "message": "app may not import the external package kata-fixture-not-installed (import \"kata-fixture-not-installed\" in src/app.ts); allowed: node:fs.",
+      "revision": "sha256:0ad15711fc54db1e90598ec3be19b213ea973bfb0439463bd27e10ddbd4887c9",
+      "ruleId": "arch/ext/allowed-packages",
+      "severity": "error",
+      "sourcePath": "src/app.ts",
+      "sourceRange": {
+        "endColumn": 48,
+        "endLine": 4,
+        "startColumn": 1,
+        "startLine": 4
+      },
+      "status": "violation",
+      "targetPath": "external:kata-fixture-not-installed"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/app.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "@lib/ok.ts",
+      "to": "src/lib/ok.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/app.ts",
+      "kind": "import",
+      "line": 2,
+      "resolution": "unresolved",
+      "specifier": "@lib/missing.ts",
+      "to": null,
+      "typeOnly": false
+    },
+    {
+      "from": "src/app.ts",
+      "kind": "import",
+      "line": 3,
+      "resolution": "unresolved",
+      "specifier": "./missing.ts",
+      "to": null,
+      "typeOnly": false
+    },
+    {
+      "from": "src/app.ts",
+      "kind": "import",
+      "line": 4,
+      "resolution": "resolved",
+      "specifier": "kata-fixture-not-installed",
+      "to": "external:kata-fixture-not-installed",
+      "typeOnly": false
+    },
+    {
+      "from": "src/app.ts",
+      "kind": "import",
+      "line": 5,
+      "resolution": "resolved",
+      "specifier": "node:fs",
+      "to": "external:node:fs",
+      "typeOnly": false
+    },
+    {
+      "from": "src/app.ts",
+      "kind": "import",
+      "line": 6,
+      "resolution": "resolved",
+      "specifier": "./styles.css",
+      "to": "src/styles.css",
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "src/app.ts"
+          ],
+          "module": null
+        }
+      ]
+    },
+    {
+      "layer": "lib",
+      "modules": [
+        {
+          "files": [
+            "src/lib/ok.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:0ad15711fc54db1e90598ec3be19b213ea973bfb0439463bd27e10ddbd4887c9",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 6,
+    "filesInScope": 2,
+    "unknown": 2,
+    "violations": 1,
+    "waived": 0
+  }
+}

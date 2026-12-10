@@ -1,0 +1,114 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": "import",
+      "message": "view may import model only with a clause-level `import type` (import \"./user.ts\" in src/inline-only.ts -> src/user.ts is a runtime import).",
+      "revision": "sha256:09fb3dbc6d9e93bc9e2fbab8dfed4f055bbc62091dbe48db6617790429415d1c",
+      "ruleId": "arch/dep/web-type-only",
+      "severity": "error",
+      "sourcePath": "src/inline-only.ts",
+      "sourceRange": {
+        "endColumn": 39,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "src/user.ts"
+    },
+    {
+      "edgeKind": "import",
+      "message": "view may import model only with a clause-level `import type` (import \"./user.ts\" in src/mixed.ts -> src/user.ts is a runtime import).",
+      "revision": "sha256:09fb3dbc6d9e93bc9e2fbab8dfed4f055bbc62091dbe48db6617790429415d1c",
+      "ruleId": "arch/dep/web-type-only",
+      "severity": "error",
+      "sourcePath": "src/mixed.ts",
+      "sourceRange": {
+        "endColumn": 49,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "src/user.ts"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/inline-only.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./user.ts",
+      "to": "src/user.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/mixed.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./user.ts",
+      "to": "src/user.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/reexport.ts",
+      "kind": "reexport",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./user.ts",
+      "to": "src/user.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/types-only.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./user.ts",
+      "to": "src/user.ts",
+      "typeOnly": true
+    }
+  ],
+  "layers": [
+    {
+      "layer": "model",
+      "modules": [
+        {
+          "files": [
+            "src/user.ts"
+          ],
+          "module": null
+        }
+      ]
+    },
+    {
+      "layer": "view",
+      "modules": [
+        {
+          "files": [
+            "src/inline-only.ts",
+            "src/mixed.ts",
+            "src/reexport.ts",
+            "src/types-only.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:09fb3dbc6d9e93bc9e2fbab8dfed4f055bbc62091dbe48db6617790429415d1c",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 4,
+    "filesInScope": 5,
+    "unknown": 0,
+    "violations": 2,
+    "waived": 0
+  }
+}

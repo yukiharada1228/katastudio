@@ -1,0 +1,111 @@
+# @katastudio/analyzer-ts
+
+TypeScriptのAnalyzer。いまはアーキテクチャ解析（Issue E16-01）だけを持つ: import辺の抽出、module×layerの分類、`architecture/rules.json` に対する依存規則違反の検出。MIT（`LICENSING.md`。生成アプリが依存するもの）。設計書§10.3・§24.5、ADR-006・ADR-041・ADR-052、規約は `docs/framework/conventions.md`。
+
+依存は `@katastudio/graph-contract`（規則スキーマ・分類・辺の意味・グラフ契約）、`@katastudio/analyzer-core`（revision・golden・訪問順の決定性）、`ts6`（`npm:typescript@6.0.3`。ADR-052のとおり `typescript` 以外の別名で完全一致に固定し、利用側の `overrides.typescript` に置き換えられないようにする）。解析対象のTypeScriptは読み込まない。対象コードはテキストとしてparseするだけで、import・実行・evalしない。
+
+## 2段構成
+
+```ts
+import { checkArchitecture, evaluateArchitecture, extractImports, toImportGraph } from '@katastudio/analyzer-ts';
+
+const r = checkArchitecture(projectRoot, { today: '2026-12-10' }); // architecture/rules.json を検証→抽出→評価
+if (!r.ok) r.issues;            // rules.json が不正（版違い・期限切れの例外など）。何も検査しない＝不合格
+else r.report.passed;           // violation と unknown が0件のときだけ true
+
+const extraction = extractImports(projectRoot);               // (1) 規則を使わない辺抽出
+const report = evaluateArchitecture(validRules, extraction);  // (2) 純粋関数（CLI・CI・Verificationで同じ実装）
+const graph = toImportGraph(extraction);                       // graph-contract の GraphEnvelope（schemaVersion 1）
+```
+
+`today` は必須（例外の期限判定。Analyzerは時計を読まない）。
+
+### (1) 辺抽出（`extractImports`）
+
+tsconfigのProgram（ADR-052、TS6 classic API）から、プロジェクト内（`node_modules` 以外）のファイルと依存辺を取る。辺の種類と型のみの判定は `docs/framework/conventions.md` §4 と graph-contract の `DEPENDENCY_EDGE_KINDS`・`isTypeOnlyEdge` のとおり。
+
+| 書き方 | kind | typeOnly |
+|---|---|---|
+| `import … from`、`import '…'` | `import` | 宣言全体の `import type` だけ true。**`import { type X }` は false**（ADR-006 (3)。verbatimModuleSyntaxとNodeのtype strippingで `import {} from` になり実行時に読み込まれる。E13-03 §7が「ここで決める」とした点は、ADR-006の決定に従った） |
+| `export … from` | `reexport` | `export type` だけ true |
+| `import('…')` | `dynamic` | false |
+| `import x = require('…')`、リテラルの `require('…')` 呼出 | `require` | `import type x = require()` だけ true |
+| 型位置の `import('…').T` | `import-type` | true |
+| JSDocの `@import` | `jsdoc-import` | true |
+| `/// <reference path>` | `reference` | true |
+
+解決（`resolution`）:
+
+| 場合 | 結果 |
+|---|---|
+| `node:` で始まる | `external`（`node:fs/promises` のまま） |
+| `ts.resolveModuleName`（Programと同じ設定・解決モード・キャッシュ）で解決し、指定子が裸でnode_modules内（またはルート外）に解決 | `external`。指定子のパッケージ名（`hono/body-limit` → `hono`） |
+| 同上でプロジェクト内に解決（相対、tsconfigの `paths`、ルート内のworkspace package、barrel） | `file`（解決後のファイル。指定子は書かれたまま残す） |
+| 未解決の相対指定子で、そのファイルが存在する（`./a.css`） | `file`（ADR-052: TSが解決しない非TSファイル） |
+| 未解決の相対指定子 | `unresolved`（file-not-found） |
+| 未解決の裸の指定子で、tsconfigの `paths` のキーに一致する | `unresolved`（module-not-found。壊れたalias） |
+| その他の未解決の裸の指定子 | `external`、`installed: false`（node_modules未導入でもパッケージ名は指定子から静的に分かる。結果が導入状態で変わらないようにする） |
+| 引数が文字列リテラルでない `import(x)`・`require(x)` | `unknown`（dynamic-expression。指定子はnull、推測しない） |
+| 構文エラーのファイルへの辺 | `unknown`（parse-error） |
+| ルート外のファイルへ解決した相対指定子 | `unknown`（unsupported-syntax） |
+
+ファイルの状態: 構文エラーは `failed`（そのファイルの辺は出さない）。`maxFileBytes`（既定はanalyzer-coreの1MiB）を超えるファイルはparseせず `skipped`（huge）。symlink（ファイル自体または途中のディレクトリ）はanalyzer-coreの方針で辿らず `skipped`（symlink）、その辺も出さない。Programに無いコードファイル（`.js` 等。analyzer-coreの列挙で見つけたもの）は `otherCodeFiles` に列挙する。
+
+revisionは、Programのファイル・辺の先のファイル・Programに無いコードファイル・tsconfigを `revisionOfFiles` でhashした値（rules.jsonは設定であり入らない）。
+
+### (2) 規則評価（`evaluateArchitecture`）
+
+入力は `validateRules` に合格した規則と抽出結果。入出力以外に何も読まない純粋関数で、同じ入力に同じ出力を返す（辺の順を変えても同じ。試験で確認）。
+
+- 分類: Programのファイルと `otherCodeFiles` を `classifyFile` で分類する。対象内で未分類・曖昧・正規化されていないパスは `arch/place/module-layout` または `arch/unknown/unclassified`
+- 解析できなかった対象内のファイル（構文エラー・huge・symlink・Programに無い）は `arch/unknown/unresolved`（検査していないファイルを合格にしない）
+- 辺ごと（対象内のファイルからの辺だけ）:
+  - 未解決・unknown → `arch/unknown/unresolved`
+  - 外部パッケージ → そのレイヤーの `externals` に無ければ `arch/ext/allowed-packages`（型のみの辺も対象。`node:fs/promises` は `node:fs` の列挙でも可）
+  - プロジェクト内のファイル → `classifyEdgeTarget`。対象外のコードファイル・未分類の先は `arch/unknown/unclassified`。CSS等の非コードファイルは対象外で検査しない
+  - レイヤー: composition root以外は、同じレイヤーか、許可表の `runtime`、型のみの辺なら `typeOnly` 列にあるレイヤーだけ。違反の規則IDは許可表の `rule`
+  - モジュール: 他モジュールの公開入口以外への辺は `arch/pub/index-only`（apps・composition rootも対象）、許可対に無いモジュール間の辺は `arch/mod/allowed-pairs`、自モジュールの公開入口への辺は `arch/pub/no-self-index`（型のみの辺も対象）
+- 循環: 実行時の辺（型のみを除く）のファイル循環を `arch/cycle/runtime`、モジュール間の辺（型のみを含む）の循環を `arch/cycle/module`。強連結成分ごとに1件、成分の最小のパスから最短の循環を示し、その最初の辺の位置で報告する
+- composition rootのレイヤーに一致するファイルが無ければ `arch/place/composition-root`
+- 例外: `rule`・`from`（=sourcePath）・`to`（=targetPath。外部は `external:<package>`、循環はnull）が一致する例外があれば `waived`（severity info）。`arch/unknown/*` は例外にしない
+- barrel・re-export: barrel自身の `export … from` も辺として検査する（違反はbarrelの行で報告）。importから推移的な依存・実行順序・関数呼出は推測しない
+- `arch/chain/procedure-direct-call` は呼出しの解析が要るため評価しない（`notEvaluated` に列挙。E16-03）
+
+### 診断契約
+
+```ts
+interface ArchitectureDiagnostic {
+  ruleId: RuleId;                 // arch/<group>/<name>（graph-contract RULE_CATALOG）
+  severity: 'error' | 'info';     // waived だけ info
+  sourcePath: string | null;      // プロジェクト相対。null はプロジェクト単位（composition rootが無い）
+  sourceRange: SourceRange | null;// 1始まり、endColumnは最後の文字の次。importの宣言・呼出し全体
+  targetPath: string | null;      // ファイル、external:<package>、または null（循環・未解決・ファイル単位）
+  edgeKind: DependencyEdgeKind | null;
+  revision: string;               // 抽出のrevision
+  message: string;                // 平文（HTMLとして描画しない）
+  status: 'violation' | 'unknown' | 'waived';
+  exceptionId?: string;           // waived のとき
+}
+```
+
+並び順は sourcePath・sourceRange・ruleId・targetPath・edgeKind・message（UTF-16コード単位順）。出力にはプロジェクト相対パスだけを入れ、絶対パス・ファイル内容・環境変数を入れない（試験でcanaryとルートの絶対パスが出ないことを確認）。
+
+### グラフ（`toImportGraph`）
+
+抽出結果をgraph-contractのenvelopeにする。`imports`／`re-exports` 辺は (kind, from, to) ごとに1本へまとめ、出現ごとのevidenceを持つ（`typeOnly`・`dynamic` は全出現がそうであるときだけ true）。構文エラーは `parse-error`（error）、huge・symlink等は `file-skipped`（warning）の診断で、そのとき `status: partial`。
+
+契約の不足（隠さず記録する）: schemaVersion 1には `node:` 組込みのnode種別が無く、npmのパッケージ名も `NPM_PACKAGE_NAME` に合う必要があるため、それらへの辺は `unknown`（unsupported-syntax、targetに指定子）にする。規則評価は抽出結果を使うため、名前で検査できる。
+
+## 試験
+
+- `test/golden.test.ts`: 各fixtureのグラフと規則評価の結果が、訪問順（sorted・reverse・shuffle。循環のfixtureは10回）で同一で、goldenと一致する。goldenは `tests/fixtures/analyzer/<case>/expected/analyzer-ts.{imports,architecture}.golden.json`（§10.4のfixture。規則は `<case>/architecture/rules.json`、`project/` の外に置きrevisionのgoldenを変えない）と `tests/fixtures/analyzer-architecture/<case>/`（§10.4に無いcase）
+- `test/architecture.test.ts`: 受入試験 AT01〜AT03 と Test Plan（type-only、3ファイルの循環、pathsの未解決、構文エラー、symlink・huge、Programに無いコードファイル、設定エラー、対象コードを実行しないこと・canaryと絶対パスが出ないこと、評価の純粋性）
+- `test/starter-smoke.test.ts`: `packages/starter` を自身の rules.json で解析し、全ファイルが分類され、未解決が0件で、訪問順に依らないことを確かめる（starterの違反はgoldenにせず、PRに記録する）
+
+更新は `UPDATE_GOLDEN=1 npm test --workspace packages/analyzer-ts`（CIでは拒否）で行い、goldenの差分をレビューしてコミットする。
+
+## 既知の制約
+
+- 解析はtsconfigの1つのProgram。project referencesの先・複数のtsconfigは扱わない（Programに無い対象内のコードファイルは不合格として報告する）
+- `node_modules` が無い環境では、裸の指定子は名前だけの外部パッケージ（`installed: false`）。node_modules経由のworkspace packageは、導入されていなければ外部パッケージとして `externals` で検査される（不合格側に倒れる）
+- 解析の時間・ファイル数・メモリの上限、Programの再利用はE17-01

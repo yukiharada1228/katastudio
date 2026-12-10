@@ -1,0 +1,66 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": null,
+      "message": "src/link.ts was not analyzed (symlink); its imports could not be checked.",
+      "revision": "sha256:c0c681f7159cd67309691a69e1a4e14bd0d11100fa27ff7471bc7e269851f3bc",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/link.ts",
+      "sourceRange": null,
+      "status": "unknown",
+      "targetPath": null
+    },
+    {
+      "edgeKind": null,
+      "message": "src/outside.ts was not analyzed (symlink); its imports could not be checked.",
+      "revision": "sha256:c0c681f7159cd67309691a69e1a4e14bd0d11100fa27ff7471bc7e269851f3bc",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/outside.ts",
+      "sourceRange": null,
+      "status": "unknown",
+      "targetPath": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/use.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./real.ts",
+      "to": "src/real.ts",
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "src/link.ts",
+            "src/outside.ts",
+            "src/real.ts",
+            "src/use.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:c0c681f7159cd67309691a69e1a4e14bd0d11100fa27ff7471bc7e269851f3bc",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 1,
+    "filesInScope": 4,
+    "unknown": 2,
+    "violations": 0,
+    "waived": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "cycle-three",
+  "title": "runtime cycle of three files; a type-only cycle is not a runtime cycle",
+  "issue": "E16-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "a.ts -> b.ts -> c.ts -> a.ts is one arch/cycle/runtime diagnostic, reported at a.ts's import of b.ts",
+    "d.ts -> a.ts is not part of the cycle",
+    "e.ts <-> f.ts only through clause-level `import type` / `export type`: no runtime cycle"
+  ]
+}

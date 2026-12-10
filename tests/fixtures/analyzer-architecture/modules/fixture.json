@@ -1,0 +1,19 @@
+{
+  "id": "modules",
+  "title": "module x layer rules of ADR-041 on a small two-module project",
+  "issue": "E16-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "booking -> payment through payment's index.ts is an allowed pair",
+    "booking/application/cancel.ts -> payment/application/refund.ts: arch/pub/index-only",
+    "booking/application/self.ts -> booking/index.ts: arch/pub/no-self-index",
+    "payment/application/refund.ts -> booking/index.ts (import type): arch/mod/allowed-pairs (type-only counts) and the module cycle booking <-> payment",
+    "payment/helpers.ts is under the module root but matches no layer: arch/place/module-layout",
+    "booking/domain/booking.ts imports the external package kata-fixture-validation: arch/ext/allowed-packages",
+    "apps/api/src/main.ts -> booking/application/create-booking.ts: arch/pub/index-only is waived by its exception; the layer rule (app -> application, arch/dep/adapter-inward) is a separate finding and stays a violation (exceptions name one rule)",
+    "apps/api/src/uses-test.ts -> booking/test/helper.ts (excluded test code): arch/unknown/unclassified",
+    "no file matches the composition layer: arch/place/composition-root"
+  ]
+}

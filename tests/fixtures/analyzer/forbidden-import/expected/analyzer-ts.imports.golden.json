@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:639413bb47c7a8a2d506cc5bde5e8d9419cc4257a8fa1b6fe435e22156889049",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 2,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 2
+  },
+  "files": [
+    {
+      "lineCount": 5,
+      "path": "src/domain/room.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "src/infrastructure/db.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/domain/room.ts",
+      "kind": "file",
+      "label": "src/domain/room.ts",
+      "path": "src/domain/room.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/infrastructure/db.ts",
+      "kind": "file",
+      "label": "src/infrastructure/db.ts",
+      "path": "src/infrastructure/db.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../infrastructure/db.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/domain/room.ts",
+          "range": {
+            "endColumn": 46,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/domain/room.ts",
+      "id": "imports|file:src/domain/room.ts|file:src/infrastructure/db.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/infrastructure/db.ts"
+    }
+  ],
+  "diagnostics": []
+}

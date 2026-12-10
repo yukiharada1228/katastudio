@@ -1,0 +1,186 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": "import",
+      "message": "domain may not import infrastructure (import \"@/infrastructure/db.ts\" in src/domain/inline.ts -> src/infrastructure/db.ts).",
+      "revision": "sha256:fe0d81e87f8393450eaba0b55036b65e8ca93e7b3d14eafe58655b0de5d518ad",
+      "ruleId": "arch/dep/domain-pure",
+      "severity": "error",
+      "sourcePath": "src/domain/inline.ts",
+      "sourceRange": {
+        "endColumn": 50,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "src/infrastructure/db.ts"
+    },
+    {
+      "edgeKind": "import",
+      "message": "domain may not import infrastructure (import \"@/infrastructure/index.ts\" in src/domain/room.ts -> src/infrastructure/index.ts).",
+      "revision": "sha256:fe0d81e87f8393450eaba0b55036b65e8ca93e7b3d14eafe58655b0de5d518ad",
+      "ruleId": "arch/dep/domain-pure",
+      "severity": "error",
+      "sourcePath": "src/domain/room.ts",
+      "sourceRange": {
+        "endColumn": 48,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "src/infrastructure/index.ts"
+    },
+    {
+      "edgeKind": "import",
+      "message": "domain may not import infrastructure (type-only import \"../infrastructure/db.ts\" in src/domain/types.ts -> src/infrastructure/db.ts).",
+      "revision": "sha256:fe0d81e87f8393450eaba0b55036b65e8ca93e7b3d14eafe58655b0de5d518ad",
+      "ruleId": "arch/dep/domain-pure",
+      "severity": "error",
+      "sourcePath": "src/domain/types.ts",
+      "sourceRange": {
+        "endColumn": 51,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "src/infrastructure/db.ts"
+    },
+    {
+      "edgeKind": "reexport",
+      "message": "shared may not import infrastructure (reexport \"../infrastructure/db.ts\" in src/shared/index.ts -> src/infrastructure/db.ts).",
+      "revision": "sha256:fe0d81e87f8393450eaba0b55036b65e8ca93e7b3d14eafe58655b0de5d518ad",
+      "ruleId": "arch/dep/domain-pure",
+      "severity": "error",
+      "sourcePath": "src/shared/index.ts",
+      "sourceRange": {
+        "endColumn": 49,
+        "endLine": 2,
+        "startColumn": 1,
+        "startLine": 2
+      },
+      "status": "violation",
+      "targetPath": "src/infrastructure/db.ts"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/domain/booking.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../shared/index.ts",
+      "to": "src/shared/index.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/domain/inline.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "@/infrastructure/db.ts",
+      "to": "src/infrastructure/db.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/domain/room.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "@/infrastructure/index.ts",
+      "to": "src/infrastructure/index.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/domain/types.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../infrastructure/db.ts",
+      "to": "src/infrastructure/db.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/infrastructure/index.ts",
+      "kind": "reexport",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./db.ts",
+      "to": "src/infrastructure/db.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/shared/index.ts",
+      "kind": "reexport",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./ids.ts",
+      "to": "src/shared/ids.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/shared/index.ts",
+      "kind": "reexport",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "../infrastructure/db.ts",
+      "to": "src/infrastructure/db.ts",
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "domain",
+      "modules": [
+        {
+          "files": [
+            "src/domain/booking.ts",
+            "src/domain/inline.ts",
+            "src/domain/room.ts",
+            "src/domain/types.ts"
+          ],
+          "module": null
+        }
+      ]
+    },
+    {
+      "layer": "infrastructure",
+      "modules": [
+        {
+          "files": [
+            "src/infrastructure/db.ts",
+            "src/infrastructure/index.ts"
+          ],
+          "module": null
+        }
+      ]
+    },
+    {
+      "layer": "shared",
+      "modules": [
+        {
+          "files": [
+            "src/shared/ids.ts",
+            "src/shared/index.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:fe0d81e87f8393450eaba0b55036b65e8ca93e7b3d14eafe58655b0de5d518ad",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 7,
+    "filesInScope": 8,
+    "unknown": 0,
+    "violations": 4,
+    "waived": 0
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": "import",
+      "message": "runtime import cycle: src/a.ts -> src/b.ts -> src/c.ts -> src/a.ts.",
+      "revision": "sha256:c65646e85d650f633442a774287751ade366781b22f8f01f93c5f8fb7ef621e9",
+      "ruleId": "arch/cycle/runtime",
+      "severity": "error",
+      "sourcePath": "src/a.ts",
+      "sourceRange": {
+        "endColumn": 28,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/a.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./b.ts",
+      "to": "src/b.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/b.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./c.ts",
+      "to": "src/c.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/c.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./a.ts",
+      "to": "src/a.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/d.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./a.ts",
+      "to": "src/a.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/e.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./f.ts",
+      "to": "src/f.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/f.ts",
+      "kind": "reexport",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./e.ts",
+      "to": "src/e.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/f.ts",
+      "kind": "import",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "./e.ts",
+      "to": "src/e.ts",
+      "typeOnly": true
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "src/a.ts",
+            "src/b.ts",
+            "src/c.ts",
+            "src/d.ts",
+            "src/e.ts",
+            "src/f.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:c65646e85d650f633442a774287751ade366781b22f8f01f93c5f8fb7ef621e9",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 7,
+    "filesInScope": 6,
+    "unknown": 0,
+    "violations": 1,
+    "waived": 0
+  }
+}

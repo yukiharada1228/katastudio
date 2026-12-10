@@ -1,0 +1,14 @@
+{
+  "id": "unresolved",
+  "title": "unresolved alias and file, externals, builtins and assets",
+  "issue": "E16-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "'@lib/missing.ts' matches the paths key @lib/* but no file: unresolved (module-not-found), arch/unknown/unresolved",
+    "'./missing.ts' is unresolved (file-not-found), arch/unknown/unresolved",
+    "'kata-fixture-not-installed' is not installed: still the external package of that name (graph: unresolved, package-not-installed); not listed for app: arch/ext/allowed-packages",
+    "'node:fs' is listed for app; './styles.css' is an existing asset outside sources (no finding)"
+  ]
+}
