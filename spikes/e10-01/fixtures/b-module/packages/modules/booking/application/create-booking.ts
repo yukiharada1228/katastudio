@@ -1,0 +1,17 @@
+import { newBooking, type Booking, type BookingError } from '../domain/booking.ts';
+import type { Result } from '../../../shared/result.ts';
+import type { BookingRepository } from './ports.ts';
+
+export interface CreateBookingDeps {
+  readonly bookings: BookingRepository;
+  readonly newId: () => string;
+}
+
+export async function createBooking(
+  deps: CreateBookingDeps,
+  input: { slot: string; customer: string; amount: number },
+): Promise<Result<Booking, BookingError>> {
+  const created = newBooking(deps.newId(), input.slot, input.customer, input.amount);
+  if (created.ok) await deps.bookings.save(created.value);
+  return created;
+}

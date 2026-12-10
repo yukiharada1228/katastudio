@@ -1,0 +1,373 @@
+{
+  "source": "spikes/e09-03/app (videoq@65e242ef, E09-03)",
+  "mapping": "spikes/e10-01/mapping/e09-03-paths.json",
+  "a-layer": {
+    "derivedFiles": 22,
+    "moved": 20,
+    "filesWithRewrittenImports": 8,
+    "rewrittenSpecifiers": 19,
+    "verbatimKept": 9,
+    "verbatimLost": 4,
+    "verbatimLostFiles": [
+      "apps/api/src/features/account/service.ts",
+      "apps/api/src/persistence/d1/user-secrets.ts",
+      "apps/api/src/trpc/handlers/shared.ts",
+      "apps/api/test/persistence/contracts/user-secrets.contract.ts"
+    ],
+    "perFile": {
+      "apps/api/src/application/errors.ts": {
+        "to": "packages/application/shared/errors.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/application/use-case-bus.ts": {
+        "to": "packages/application/shared/use-case-bus.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/d1/connection.ts": {
+        "to": "packages/infrastructure/database/d1/connection.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/d1/query-builders.ts": {
+        "to": "packages/infrastructure/database/d1/query-builders.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/materialized-cte.ts": {
+        "to": "packages/infrastructure/database/materialized-cte.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/better-auth.ts": {
+        "to": "packages/infrastructure/database/schema/better-auth.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/columns.ts": {
+        "to": "packages/infrastructure/database/schema/columns.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/index.ts": {
+        "to": "packages/infrastructure/database/schema/index.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/mutation-receipts.ts": {
+        "to": "packages/infrastructure/database/schema/mutation-receipts.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/features/account/service.ts": {
+        "to": "packages/application/account/service.ts",
+        "rewrittenSpecifiers": [
+          "../../persistence/contracts/user-secrets -> ./ports"
+        ]
+      },
+      "apps/api/src/integrations/account-credentials.ts": {
+        "to": "apps/api/src/composition/account-credentials.ts",
+        "rewrittenSpecifiers": [
+          "../features/account/service -> ../../../../packages/application/account/service",
+          "../lib/user-secret-crypto -> ../../../../packages/adapters/crypto/user-secret-crypto",
+          "../persistence/d1/user-secrets -> ../../../../packages/adapters/persistence/d1/user-secrets"
+        ]
+      },
+      "apps/api/src/persistence/contracts/user-secrets.ts": {
+        "to": "packages/application/account/ports.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/persistence/d1/auth.ts": {
+        "to": "packages/adapters/persistence/d1/auth.ts",
+        "rewrittenSpecifiers": [
+          "../../db/d1/connection -> ../../../infrastructure/database/d1/connection",
+          "../../db/schema/sqlite -> ../../../infrastructure/database/schema",
+          "../../lib/spike-auth -> ../../auth/spike-auth",
+          "../../types/bindings -> ../../../../apps/api/src/types/bindings"
+        ]
+      },
+      "apps/api/src/persistence/d1/user-secrets.ts": {
+        "to": "packages/adapters/persistence/d1/user-secrets.ts",
+        "rewrittenSpecifiers": [
+          "../../db/d1/connection -> ../../../infrastructure/database/d1/connection",
+          "../../db/schema/sqlite -> ../../../infrastructure/database/schema",
+          "../contracts/user-secrets -> ../../../application/account/ports"
+        ]
+      },
+      "apps/api/src/trpc/handlers/account.ts": {
+        "to": "apps/api/src/trpc/handlers/account.ts",
+        "rewrittenSpecifiers": [
+          "../../integrations/account-credentials -> ../../composition/account-credentials"
+        ]
+      },
+      "apps/api/src/trpc/handlers/shared.ts": {
+        "to": "apps/api/src/trpc/handlers/shared.ts",
+        "rewrittenSpecifiers": [
+          "../../application/use-case-bus -> ../../../../../packages/application/shared/use-case-bus",
+          "@videoq/trpc -> (apps/api/src/router.ts)",
+          "../../shared/errors -> ../../../../../packages/domain/shared/errors"
+        ]
+      },
+      "apps/api/test/persistence/contracts/user-secrets.contract.ts": {
+        "to": "packages/application/account/test/user-secrets.contract.ts",
+        "rewrittenSpecifiers": [
+          "../../../src/persistence/contracts/user-secrets -> ../ports"
+        ]
+      },
+      "apps/api/test/persistence/d1-fixture.ts": {
+        "to": "packages/adapters/test/d1-fixture.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/context.ts": {
+        "to": "apps/api/src/trpc/context.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/init.ts": {
+        "to": "apps/api/src/trpc/init.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/inputs/account.ts": {
+        "to": "packages/contracts/account.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/routers/account.ts": {
+        "to": "apps/api/src/routers/account.ts",
+        "rewrittenSpecifiers": [
+          "../init -> ../trpc/init",
+          "../inputs/account -> ../../../../packages/contracts/account",
+          "../outputs -> ../../../../packages/contracts/outputs"
+        ]
+      }
+    }
+  },
+  "b-module": {
+    "derivedFiles": 22,
+    "moved": 22,
+    "filesWithRewrittenImports": 10,
+    "rewrittenSpecifiers": 25,
+    "verbatimKept": 9,
+    "verbatimLost": 4,
+    "verbatimLostFiles": [
+      "apps/api/src/features/account/service.ts",
+      "apps/api/src/persistence/d1/user-secrets.ts",
+      "apps/api/src/trpc/handlers/shared.ts",
+      "apps/api/test/persistence/contracts/user-secrets.contract.ts"
+    ],
+    "perFile": {
+      "apps/api/src/application/errors.ts": {
+        "to": "packages/shared/application-errors.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/application/use-case-bus.ts": {
+        "to": "packages/platform/use-case-bus.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/d1/connection.ts": {
+        "to": "packages/platform/db/d1/connection.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/d1/query-builders.ts": {
+        "to": "packages/platform/db/d1/query-builders.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/materialized-cte.ts": {
+        "to": "packages/platform/db/materialized-cte.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/better-auth.ts": {
+        "to": "packages/modules/auth/adapters/schema.ts",
+        "rewrittenSpecifiers": [
+          "./columns -> ../../../platform/db/columns",
+          "./users -> ./users-schema"
+        ]
+      },
+      "apps/api/src/db/schema/sqlite/columns.ts": {
+        "to": "packages/platform/db/columns.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/index.ts": {
+        "to": "apps/api/src/db-schema.ts",
+        "rewrittenSpecifiers": [
+          "./users -> ../../../packages/modules/auth/adapters/users-schema",
+          "./better-auth -> ../../../packages/modules/auth/adapters/schema",
+          "./mutation-receipts -> ../../../packages/platform/db/mutation-receipts"
+        ]
+      },
+      "apps/api/src/db/schema/sqlite/mutation-receipts.ts": {
+        "to": "packages/platform/db/mutation-receipts.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/features/account/service.ts": {
+        "to": "packages/modules/account/application/service.ts",
+        "rewrittenSpecifiers": [
+          "../../persistence/contracts/user-secrets -> ./ports"
+        ]
+      },
+      "apps/api/src/integrations/account-credentials.ts": {
+        "to": "apps/api/src/composition/account-credentials.ts",
+        "rewrittenSpecifiers": [
+          "../features/account/service -> ../../../../packages/modules/account/application/service",
+          "../lib/user-secret-crypto -> ../../../../packages/modules/account/adapters/user-secret-crypto",
+          "../persistence/d1/user-secrets -> ../../../../packages/modules/account/adapters/d1-user-secrets"
+        ]
+      },
+      "apps/api/src/persistence/contracts/user-secrets.ts": {
+        "to": "packages/modules/account/application/ports.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/persistence/d1/auth.ts": {
+        "to": "packages/modules/auth/adapters/d1-auth.ts",
+        "rewrittenSpecifiers": [
+          "../../db/d1/connection -> ../../../platform/db/d1/connection",
+          "../../db/schema/sqlite -> ../../../../apps/api/src/db-schema",
+          "../../lib/spike-auth -> ./spike-auth",
+          "../../types/bindings -> ../../../../apps/api/src/types/bindings"
+        ]
+      },
+      "apps/api/src/persistence/d1/user-secrets.ts": {
+        "to": "packages/modules/account/adapters/d1-user-secrets.ts",
+        "rewrittenSpecifiers": [
+          "../../db/d1/connection -> ../../../platform/db/d1/connection",
+          "../../db/schema/sqlite -> ../../../../apps/api/src/db-schema",
+          "../contracts/user-secrets -> ../application/ports"
+        ]
+      },
+      "apps/api/src/trpc/handlers/account.ts": {
+        "to": "packages/modules/account/adapters/handlers.ts",
+        "rewrittenSpecifiers": [
+          "../../integrations/account-credentials -> ../../../../apps/api/src/composition/account-credentials",
+          "../../types/bindings -> ../../../../apps/api/src/types/bindings",
+          "./shared -> ../../../platform/trpc/handlers-shared"
+        ]
+      },
+      "apps/api/src/trpc/handlers/shared.ts": {
+        "to": "packages/platform/trpc/handlers-shared.ts",
+        "rewrittenSpecifiers": [
+          "../../application/use-case-bus -> ../use-case-bus",
+          "@videoq/trpc -> (apps/api/src/router.ts)"
+        ]
+      },
+      "apps/api/test/persistence/contracts/user-secrets.contract.ts": {
+        "to": "packages/modules/account/test/user-secrets.contract.ts",
+        "rewrittenSpecifiers": [
+          "../../../src/persistence/contracts/user-secrets -> ../application/ports"
+        ]
+      },
+      "apps/api/test/persistence/d1-fixture.ts": {
+        "to": "packages/platform/test/d1-fixture.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/context.ts": {
+        "to": "packages/platform/trpc/context.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/init.ts": {
+        "to": "packages/platform/trpc/init.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/inputs/account.ts": {
+        "to": "packages/modules/account/contracts.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/routers/account.ts": {
+        "to": "packages/modules/account/adapters/router.ts",
+        "rewrittenSpecifiers": [
+          "../init -> ../../../platform/trpc/init",
+          "../inputs/account -> ../contracts",
+          "../outputs -> ../../../platform/trpc/outputs"
+        ]
+      }
+    }
+  },
+  "c-videoq": {
+    "derivedFiles": 22,
+    "moved": 0,
+    "filesWithRewrittenImports": 0,
+    "rewrittenSpecifiers": 0,
+    "verbatimKept": 13,
+    "verbatimLost": 0,
+    "verbatimLostFiles": [],
+    "perFile": {
+      "apps/api/src/application/errors.ts": {
+        "to": "apps/api/src/application/errors.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/application/use-case-bus.ts": {
+        "to": "apps/api/src/application/use-case-bus.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/d1/connection.ts": {
+        "to": "apps/api/src/db/d1/connection.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/d1/query-builders.ts": {
+        "to": "apps/api/src/db/d1/query-builders.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/materialized-cte.ts": {
+        "to": "apps/api/src/db/materialized-cte.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/better-auth.ts": {
+        "to": "apps/api/src/db/schema/sqlite/better-auth.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/columns.ts": {
+        "to": "apps/api/src/db/schema/sqlite/columns.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/index.ts": {
+        "to": "apps/api/src/db/schema/sqlite/index.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/db/schema/sqlite/mutation-receipts.ts": {
+        "to": "apps/api/src/db/schema/sqlite/mutation-receipts.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/features/account/service.ts": {
+        "to": "apps/api/src/features/account/service.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/integrations/account-credentials.ts": {
+        "to": "apps/api/src/integrations/account-credentials.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/persistence/contracts/user-secrets.ts": {
+        "to": "apps/api/src/persistence/contracts/user-secrets.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/persistence/d1/auth.ts": {
+        "to": "apps/api/src/persistence/d1/auth.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/persistence/d1/user-secrets.ts": {
+        "to": "apps/api/src/persistence/d1/user-secrets.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/trpc/handlers/account.ts": {
+        "to": "apps/api/src/trpc/handlers/account.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/src/trpc/handlers/shared.ts": {
+        "to": "apps/api/src/trpc/handlers/shared.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/test/persistence/contracts/user-secrets.contract.ts": {
+        "to": "apps/api/test/persistence/contracts/user-secrets.contract.ts",
+        "rewrittenSpecifiers": []
+      },
+      "apps/api/test/persistence/d1-fixture.ts": {
+        "to": "apps/api/test/persistence/d1-fixture.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/context.ts": {
+        "to": "packages/trpc/src/context.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/init.ts": {
+        "to": "packages/trpc/src/init.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/inputs/account.ts": {
+        "to": "packages/trpc/src/inputs/account.ts",
+        "rewrittenSpecifiers": []
+      },
+      "packages/trpc/src/routers/account.ts": {
+        "to": "packages/trpc/src/routers/account.ts",
+        "rewrittenSpecifiers": []
+      }
+    }
+  }
+}

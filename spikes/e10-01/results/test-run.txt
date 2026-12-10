@@ -1,0 +1,27 @@
+
+> test
+> node --test test/*.test.ts fixtures/*/test/*.test.ts
+
+✔ layer fixture, schema per context: create -> confirm -> payment (in-memory adapters through the tRPC router) (4.721833ms)
+✔ layer fixture: create -> confirm -> payment (in-memory adapters through the tRPC router) (16.135459ms)
+✔ module fixture: create -> confirm -> payment (in-memory adapters through the tRPC router) (8.776833ms)
+✔ videoq-shape fixture: create -> confirm -> payment (in-memory adapters through the tRPC router) (12.944584ms)
+✔ the recorded results/measure.json equals a fresh run (deterministic, not hand-edited) (2.153792ms)
+✔ every fixture type-checks and passes its own rule set (0.068ms)
+✔ negative injections: which rule sets detect which violation (N01-N15) (0.134459ms)
+✔ screen -> procedure -> use-case -> port -> adapter -> table chains (0.080291ms)
+✔ scenarios: every after-state type-checks, passes the rules and keeps the chain extractable (0.176375ms)
+✔ VideoQ extraction (E09-03 files re-placed under each option) (9.578125ms)
+(node:44248) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ every module reference is an edge; only erased forms are type-only (867.332667ms)
+✔ Node type stripping keeps inline-type-only imports as runtime imports (why they are not type-only) (0.365417ms)
+✔ `import x = require()` and `/// <reference path>` are edges too (599.880834ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55596.379209
