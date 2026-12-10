@@ -1,0 +1,7 @@
+/* E39-06 negative control: the one-line `@import "tailwindcss"` form (contract rule 2 forbids it). */
+@import "@astryxdesign/theme-neutral/fonts.css";
+@import "tailwindcss";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";

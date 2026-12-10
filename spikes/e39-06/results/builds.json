@@ -1,0 +1,261 @@
+[
+ {
+  "name": "contract-postcss",
+  "env": {
+   "CSS_VARIANT": "contract"
+  },
+  "exit": 0,
+  "ms": 688,
+  "log": [
+   "✓ 2566 modules transformed.",
+   "✓ built in 386ms",
+   "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+  ],
+  "css": {
+   "files": 1,
+   "bytes": 410226,
+   "layerOrder": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ],
+   "staticCheck": true,
+   "has": {
+    ".p-6{": true,
+    ".border-4{": true,
+    ".bg-surface{": true,
+    ".rounded-none{": true
+   },
+   "layerStatementKept": false
+  },
+  "fonts": 8,
+  "astryxCoreModules": {
+   "total": 428,
+   "dist": 428,
+   "src": 0,
+   "sampleSrc": []
+  }
+ },
+ {
+  "name": "wrong-postcss",
+  "env": {
+   "CSS_VARIANT": "wrong"
+  },
+  "exit": 0,
+  "ms": 642,
+  "log": [
+   "✓ 2566 modules transformed.",
+   "✓ built in 352ms",
+   "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+  ],
+  "css": {
+   "files": 1,
+   "bytes": 410226,
+   "layerOrder": [
+    "properties",
+    "reset",
+    "astryx-base",
+    "astryx-theme",
+    "theme",
+    "base",
+    "components",
+    "utilities"
+   ],
+   "staticCheck": false,
+   "has": {
+    ".p-6{": true,
+    ".border-4{": true,
+    ".bg-surface{": true,
+    ".rounded-none{": true
+   },
+   "layerStatementKept": false
+  },
+  "fonts": 8,
+  "astryxCoreModules": {
+   "total": 428,
+   "dist": 428,
+   "src": 0,
+   "sampleSrc": []
+  }
+ },
+ {
+  "name": "bundle-postcss",
+  "env": {
+   "CSS_VARIANT": "bundle"
+  },
+  "exit": 0,
+  "ms": 657,
+  "log": [
+   "✓ 2566 modules transformed.",
+   "✓ built in 379ms",
+   "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+  ],
+  "css": {
+   "files": 1,
+   "bytes": 410226,
+   "layerOrder": [
+    "properties",
+    "theme",
+    "base",
+    "components",
+    "utilities",
+    "reset",
+    "astryx-base",
+    "astryx-theme"
+   ],
+   "staticCheck": false,
+   "has": {
+    ".p-6{": true,
+    ".border-4{": true,
+    ".bg-surface{": true,
+    ".rounded-none{": true
+   },
+   "layerStatementKept": false
+  },
+  "fonts": 8,
+  "astryxCoreModules": {
+   "total": 428,
+   "dist": 428,
+   "src": 0,
+   "sampleSrc": []
+  }
+ },
+ {
+  "name": "contract-twvite",
+  "env": {
+   "CSS_VARIANT": "contract",
+   "TW": "vite"
+  },
+  "exit": 0,
+  "ms": 632,
+  "log": [
+   "✓ 2566 modules transformed.",
+   "✓ built in 306ms",
+   "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+  ],
+  "css": {
+   "files": 1,
+   "bytes": 410226,
+   "layerOrder": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ],
+   "staticCheck": true,
+   "has": {
+    ".p-6{": true,
+    ".border-4{": true,
+    ".bg-surface{": true,
+    ".rounded-none{": true
+   },
+   "layerStatementKept": false
+  },
+  "fonts": 8,
+  "astryxCoreModules": {
+   "total": 428,
+   "dist": 428,
+   "src": 0,
+   "sampleSrc": []
+  }
+ },
+ {
+  "name": "wrong-twvite",
+  "env": {
+   "CSS_VARIANT": "wrong",
+   "TW": "vite"
+  },
+  "exit": 0,
+  "ms": 632,
+  "log": [
+   "✓ 2566 modules transformed.",
+   "✓ built in 315ms",
+   "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+  ],
+  "css": {
+   "files": 1,
+   "bytes": 410226,
+   "layerOrder": [
+    "properties",
+    "theme",
+    "base",
+    "reset",
+    "astryx-base",
+    "astryx-theme",
+    "utilities",
+    "components"
+   ],
+   "staticCheck": false,
+   "has": {
+    ".p-6{": true,
+    ".border-4{": true,
+    ".bg-surface{": true,
+    ".rounded-none{": true
+   },
+   "layerStatementKept": false
+  },
+  "fonts": 8,
+  "astryxCoreModules": {
+   "total": 428,
+   "dist": 428,
+   "src": 0,
+   "sampleSrc": []
+  }
+ },
+ {
+  "name": "source-condition",
+  "env": {
+   "CSS_VARIANT": "contract",
+   "SOURCE_CONDITION": "1"
+  },
+  "exit": 0,
+  "ms": 714,
+  "log": [
+   "✓ 2566 modules transformed.",
+   "✓ built in 435ms",
+   "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+  ],
+  "css": {
+   "files": 1,
+   "bytes": 410226,
+   "layerOrder": [
+    "properties",
+    "reset",
+    "theme",
+    "base",
+    "astryx-base",
+    "astryx-theme",
+    "components",
+    "utilities"
+   ],
+   "staticCheck": true,
+   "has": {
+    ".p-6{": true,
+    ".border-4{": true,
+    ".bg-surface{": true,
+    ".rounded-none{": true
+   },
+   "layerStatementKept": false
+  },
+  "fonts": 8,
+  "astryxCoreModules": {
+   "total": 428,
+   "dist": 0,
+   "src": 428,
+   "sampleSrc": [
+    "src/BottomSheet/BottomSheet.tsx",
+    "src/BottomSheet/BottomSheetEdgeTint.tsx",
+    "src/BottomSheet/BottomSheetHostContext.ts"
+   ]
+  }
+ }
+]

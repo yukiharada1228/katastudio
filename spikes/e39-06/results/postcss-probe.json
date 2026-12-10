@@ -1,0 +1,92 @@
+[
+ {
+  "file": "src/index.css",
+  "optimize": false,
+  "firstLayerStatement": "@layer properties;",
+  "ok": true,
+  "order": [
+   "reset",
+   "theme",
+   "base",
+   "astryx-base",
+   "astryx-theme",
+   "components",
+   "utilities"
+  ]
+ },
+ {
+  "file": "src/index.css",
+  "optimize": true,
+  "firstLayerStatement": "@layer components;",
+  "ok": true,
+  "order": [
+   "reset",
+   "theme",
+   "base",
+   "astryx-base",
+   "astryx-theme",
+   "components",
+   "utilities"
+  ]
+ },
+ {
+  "file": "src/index.wrong.css",
+  "optimize": false,
+  "firstLayerStatement": "@layer properties;",
+  "ok": false,
+  "order": [
+   "theme",
+   "base",
+   "reset",
+   "astryx-base",
+   "astryx-theme",
+   "utilities",
+   "components"
+  ]
+ },
+ {
+  "file": "src/index.wrong.css",
+  "optimize": true,
+  "firstLayerStatement": "@layer components;",
+  "ok": false,
+  "order": [
+   "theme",
+   "base",
+   "reset",
+   "astryx-base",
+   "astryx-theme",
+   "utilities",
+   "components"
+  ]
+ },
+ {
+  "file": "src/index.bundle.css",
+  "optimize": false,
+  "firstLayerStatement": "@layer properties;",
+  "ok": false,
+  "order": [
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "reset",
+   "astryx-base",
+   "astryx-theme"
+  ]
+ },
+ {
+  "file": "src/index.bundle.css",
+  "optimize": true,
+  "firstLayerStatement": "@layer components;",
+  "ok": false,
+  "order": [
+   "theme",
+   "base",
+   "components",
+   "utilities",
+   "reset",
+   "astryx-base",
+   "astryx-theme"
+  ]
+ }
+]
