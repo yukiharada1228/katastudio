@@ -133,8 +133,8 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E11-01 (#111) | R1 | P0 | feature | medium | para | done | Python計算サービステンプレート（uv・FastAPI・Pydantic・OpenAPI出力） | E10-02 |
-| E11-02 (#126) | R1 | P0 | feature | medium | para | ready | TS側Inference Port・HTTP Adapter・生成クライアントと計算結果のDrizzle保存E2E | E11-01, E29-01 |
-| E11-03 (#138) | R1 | P0 | feature | medium | para | blocked | Python計算の同期上限・取消・非同期job契約fixture | E11-02 |
+| E11-02 (#126) | R1 | P0 | feature | medium | para | done | TS側Inference Port・HTTP Adapter・生成クライアントと計算結果のDrizzle保存E2E | E11-01, E29-01 |
+| E11-03 (#138) | R1 | P0 | feature | medium | para | ready | Python計算の同期上限・取消・非同期job契約fixture | E11-02 |
 
 ## E12 (#12) Agent Skills（上流全件・Studio固有・CLAUDE.md）
 
@@ -200,8 +200,8 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E18-01 (#141) | R2 | P0 | feature | medium | excl | ready | Studio SPAシェル・ルーティング・ホーム（ローカルのプロジェクト一覧・空状態・新規作成） | E04-04, E39-02 |
-| E18-02 (#151) | R2 | P0 | feature | medium | para | blocked | 開発画面のsplitレイアウト（左：端末枠／右：ワークスペース、リサイズ・全画面・狭幅切替） | E18-01 |
+| E18-01 (#141) | R2 | P0 | feature | medium | excl | done | Studio SPAシェル・ルーティング・ホーム（ローカルのプロジェクト一覧・空状態・新規作成） | E04-04, E39-02 |
+| E18-02 (#151) | R2 | P0 | feature | medium | para | ready | 開発画面のsplitレイアウト（左：端末枠／右：ワークスペース、リサイズ・全画面・狭幅切替） | E18-01 |
 | E18-03 (#160) | R2 | P0 | feature | medium | para | blocked | 右ワークスペースの5タブ（アプリ・データ・ビジネス・設計・コード）と状態保持 | E18-02 |
 | E18-04 (#172) | R2 | P0 | feature | medium | para | blocked | 状態表示（起動待ち・停止中・障害・空・未解析）と下部パネル枠 | E18-03 |
 | E18-05 (#182) | R2 | P0 | feature | medium | para | blocked | エラーカタログ（上限・quota・非対応ブラウザ等の固定文言と復旧操作） | E42-03, E18-04 |
@@ -225,7 +225,7 @@
 
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
-| E20-01 (#142) | R2 | P0 | feature | medium | para | ready | graph-ui基盤（React Flow・dagreレイアウト・決定的配置・キーボード操作） | E39-02 |
+| E20-01 (#142) | R2 | P0 | feature | medium | para | done | graph-ui基盤（React Flow・dagreレイアウト・決定的配置・キーボード操作） | E39-02 |
 | E20-02 (#183) | R2 | P0 | feature | medium | para | blocked | データタブ（ER図・列詳細・開発DBレコード閲覧） | E20-01, E18-04 |
 | E20-03 (#184) | R2 | P0 | feature | medium | para | blocked | ビジネスタブ（業務型・操作・エラー・状態契約） | E20-01, E18-04 |
 | E20-04 (#185) | R2 | P0 | feature | medium | para | blocked | 設計タブ（レイヤー別全体図・モジュールグラフ・ファイルグラフ） | E20-01, E18-04 |
@@ -368,7 +368,7 @@
 | E32-01 (#101) | R1 | P0 | adr | medium | para+human | done | module manifest／lock／CLI JSON出力契約の確定（ADR-023） | E32-12, E10-03 |
 | E32-05 (#107) | R1 | P0 | feature | medium | excl | done | kata CLI骨格（bin・--help・--json・終了コード）と kata list／kata search | E01-05, E32-01 |
 | E32-06 (#129) | R1 | P0 | feature | medium | para | done | kata init（空ディレクトリへの固定版core配置） | E32-05, E09-04 |
-| E32-07 (#123) | R1 | P0 | feature | low | para | ready | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
+| E32-07 (#123) | R1 | P0 | feature | low | para | done | kata doctor --json（runtime・lock・設定・DB状態の読み取り診断） | E32-05, E26-02 |
 | E32-02 (#118) | R1 | P0 | feature | medium | para | done | 依存resolver・決定的な追加計画・dry-run・競合検出 | E32-05 |
 | E32-10 (#134) | R1 | P0 | feature | medium | para | ready | integration point機構（CLI所有の生成登録ファイル） | E32-02 |
 | E32-03 (#147) | R1 | P0 | feature | high | para | blocked | kata add の staged apply・協調排他・journal・復元 | E32-10 |
