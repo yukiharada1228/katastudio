@@ -26,7 +26,7 @@
 | [ADR-018](ADR-018.md) | 全Skill同期・ライセンス・発見制限と更新方式 | proposed | E01-08, E12-02, E12-01 | AG-03, AG-04, INIT-03 |
 | [ADR-019](ADR-019.md) | Drizzle必須・生SQL例外・永続化依存境界・静的検査の限界 | accepted | E29-07 | DB-08, DB-09, DB-10, DB-13 |
 | [ADR-020](ADR-020.md) | Better Auth Google OAuth・session・三認証境界 | deferred | E05-S01 | AUTH-01, AUTH-04 |
-| [ADR-021](ADR-021.md) | 初期テンプレート版・初期化冪等性・readiness | proposed | E09-04, E30-01, E30-02 | INIT-01, INIT-02, INIT-04 |
+| [ADR-021](ADR-021.md) | 初期テンプレート版・初期化冪等性・readiness | accepted | E09-04, E30-01, E30-02 | INIT-01, INIT-02, INIT-04 |
 | [ADR-022](ADR-022.md) | owner／project隔離・user／global quota・別端末復元 | proposed | E04-03, E22-01 | AUTH-02, AUTH-03, TENANT-01 |
 | [ADR-023](ADR-023.md) | 公式モジュール配布・manifest／lock・ソース配置 | accepted | E32-01 | MOD-01, MOD-02 |
 | [ADR-024](ADR-024.md) | 追加の排他・journal・復旧とDBの整合 | accepted | E32-12, E32-03 | MOD-03 |
@@ -35,7 +35,7 @@
 | [ADR-027](ADR-027.md) | 機能生成CLI・構造契約・粒度 | accepted | E35-01 | ARC-01 |
 | [ADR-028](ADR-028.md) | Claude Code Hooksの対応版・診断返却・停止条件 | proposed | E37-01 | AG-06 |
 | [ADR-029](ADR-029.md) | 独立した品質ゲートと信頼境界 | proposed | E36-03 | AG-07 |
-| [ADR-030](ADR-030.md) | AI自律操作の受入評価・非決定性 | proposed | E37-06, E37-04 | AG-05, AG-08 |
+| [ADR-030](ADR-030.md) | AI自律操作の受入評価・非決定性 | accepted | E37-06, E37-04 | AG-05, AG-08 |
 | [ADR-031](ADR-031.md) | VideoQ由来の依存選定・固定commit・追加依存の承認 | accepted | E38-01 | FE-01, FE-04 |
 | [ADR-032](ADR-032.md) | Astryx採用・固定版・テーマとCSS統合・旧UI除外 | accepted | E39-01 | DS-01, DS-02 |
 | [ADR-033](ADR-033.md) | Agent／Execution資格情報境界 | proposed | E40-06, E40-01, E40-09, E40-11 | SEC-01 |
