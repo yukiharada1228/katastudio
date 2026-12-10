@@ -2,7 +2,7 @@
  "mode": "apply",
  "repository": "yukiharada1228/katastudio",
  "url": "https://github.com/yukiharada1228/katastudio",
- "at": "2026-12-10T21:14:07Z",
+ "at": "2026-12-10T22:52:30Z",
  "planned": {
   "labels": 47,
   "milestones": 6,
@@ -18,15 +18,15 @@
   "milestones_update": 0,
   "epics_create": 0,
   "issues_create": 0,
-  "issues_update": 7,
+  "issues_update": 3,
   "sub_issue_links_add": 0,
   "dependency_links_add": 0,
   "dependency_links_remove": 0,
   "unmanaged_issues_untouched": 0
  },
  "stats": {
-  "api_calls": 283,
-  "mutations": 7,
+  "api_calls": 279,
+  "mutations": 3,
   "rate_limit_waits": 0
  },
  "actions": {
@@ -38,53 +38,24 @@
   "issues_create": [],
   "issues_update": [
    {
-    "id": "E32-13",
-    "number": 119,
+    "id": "E26-02",
+    "number": 110,
     "fields": [
      "body",
      "labels"
     ]
    },
    {
-    "id": "E26-06",
-    "number": 121,
-    "fields": [
-     "labels"
-    ]
-   },
-   {
-    "id": "E27-01",
-    "number": 122,
-    "fields": [
-     "labels"
-    ]
-   },
-   {
-    "id": "E32-07",
-    "number": 123,
-    "fields": [
-     "labels"
-    ]
-   },
-   {
-    "id": "E29-02",
-    "number": 127,
+    "id": "E38-06",
+    "number": 116,
     "fields": [
      "body",
      "labels"
     ]
    },
    {
-    "id": "E32-06",
-    "number": 129,
-    "fields": [
-     "body",
-     "labels"
-    ]
-   },
-   {
-    "id": "E38-07",
-    "number": 131,
+    "id": "E39-02",
+    "number": 130,
     "fields": [
      "body",
      "labels"
