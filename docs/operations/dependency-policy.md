@@ -32,8 +32,8 @@
 - ルートの `.npmrc` に `ignore-scripts=true` を置き、依存の `preinstall`・`install`・`postinstall` を既定で実行しない（`npm ci` も `npm install` も同じ）。CIは念のため `npm ci --ignore-scripts` と明示する。
   - npmは `.npmrc` の同じキーを後の行で上書きする（npm 11.20.0で、`ignore-scripts=true` の後に `ignore-scripts=false` を置くと `npm config get ignore-scripts` は false。2026-12-10に実測）。このため検査は、セクション外の `ignore-scripts` の行が1つ以上あり、その全てが厳密に `true` であることを求める（`false`・`"false"`・`0`・値なし等が1行でもあれば失敗）。検査が通る `.npmrc` で npm自身が true と解釈することを `tests/ci/check-install-scripts.test.ts` が `npm config get` で確かめる。
   - `npm run <script>`・`npm test` のように明示したスクリプトは実行される。`pre<name>`／`post<name>` は実行されないため、ルートとワークスペースの `package.json` には pre／post スクリプトとinstall系のlifecycle（`preinstall`・`install`・`postinstall`・`prepare` 等）を置かない（`npm run check:install-scripts` が検出して失敗する）。
-- ルートの `package-lock.json` で `hasInstallScript` を持つパッケージは、`scripts/ci/dependency-policy.json` の `installScripts` に理由付きで載っていなければ失敗する。どのパッケージにも当たらない古い項目も失敗にする。
-  - `run: false`: スクリプトを確認し、実行しなくても動くと判断したもの。現在は `fsevents`（vite経由。gypfileから `node-gyp rebuild` が推定されるが、ビルド済みの `fsevents.node` を同梱している）。
+- ルートの `package-lock.json` と、ルートの workspaces から否定パターンで外した独立プロジェクト（`!packages/starter`。自前の `package.json`・`package-lock.json`・`.npmrc` を持つ）の `package-lock.json` で `hasInstallScript` を持つパッケージは、`scripts/ci/dependency-policy.json` の `installScripts` に理由付きで載っていなければ失敗する。どのlockfileのパッケージにも当たらない古い項目も失敗にする。独立プロジェクトにも `ignore-scripts=true` の `.npmrc` を求める（npmは実行したプロジェクトの `.npmrc` を読む）。
+  - `run: false`: スクリプトを確認し、実行しなくても動くと判断したもの。現在は `fsevents`（vite経由。gypfileから `node-gyp rebuild` が推定されるが、ビルド済みの `fsevents.node` を同梱している）、`esbuild`・`workerd`（`packages/starter`。プラットフォーム別パッケージを確認し、無ければlockfile外で取得する `install.js`。実行時は同じパッケージを解決し、starterの試験とbuildはスクリプトなしで通る）。
   - `run: true`: 実行が必要なもの。`node scripts/ci/check-install-scripts.ts --run-allowed` が、そのパッケージだけを `npm rebuild <name> --ignore-scripts=false` で実行する（CIの `supply-chain` ジョブで実行。開発者のPCでも同じコマンドを使う）。現在は該当なし。
 - `spikes/*` はワークスペースではなく、CIでインストールしない。Spikeで依存を入れる場合も `npm ci --ignore-scripts` を使い、必要なスクリプトは報告書に書いて明示的に実行する。
 
@@ -47,27 +47,27 @@
 
 ## 4. 脆弱性スキャン
 
-- `npm audit --json` をルートで実行し、`scripts/ci/dependency-policy.json` の `audit` を適用する。開発依存も対象にする（開発者のPCとCIで実行されるため）。
+- `npm audit --json` をルートと `packages/starter`（`--prefix`）で実行し、`scripts/ci/dependency-policy.json` の `audit` を適用する。開発依存も対象にする（開発者のPCとCIで実行されるため）。
   - Critical／High: 失敗（exit 1）。マージしない。リリースの仕組み（E32-13・E44-02）は、このジョブが成功していることを新規配布の条件にする（Critical／Highがある間は新しい版を配布しない）。
   - Moderate: 警告として表示し、失敗にしない。修正版があれば通常の依存更新（E38-07）で取り込む。
   - Low／Info: 件数のみ。
 - 例外: 到達しない経路である等の理由で一時的に受け入れる場合は、`audit.exceptions` に `{ "id": "GHSA-xxxx-xxxx-xxxx", "reason": "...", "expires": "YYYY-MM-DD" }` を登録する。期限を過ぎた例外は無効になり、再び失敗する。期限は最長90日を目安にする。
 - 脆弱性DB（registryのbulk advisory API）に到達できない、エラーを返した、監査報告の形をしていない場合は、**成功にしない**。「NOT VERIFIED」と表示してexit 2で失敗する。到達できるようになってから再実行する。
 - CIの負例対照: `supply-chain` ジョブは、Critical（GHSA-xvch-5gv4-984h）を持つ `minimist@1.2.5` に固定したlockfileを一時ディレクトリに作り（インストールはしない）、スキャンがexit 1で失敗することを毎回確かめる。リポジトリに脆弱な版のlockfileを置かないのは、GitHubの依存グラフが警告を出すため。
-- `npm audit signatures` で、インストールした全パッケージのregistry署名（と、あればattestation）を検証する。
+- `npm audit signatures` で、インストールした全パッケージのregistry署名（と、あればattestation）を検証する。ルートだけが対象: `packages/starter` では registry が `wrangler@4.167.0` のattestationに `OK`（JSONでない本文）を返し npm が `FETCH_ERROR` で止まるため（2026-12-10に実測）、対応するまで starter の署名検証は行っていない。
 - スケジュール実行（毎週）で、マージ後に公開された勧告を検出する。
 
 ## 5. SBOM
 
-- CycloneDX 1.5（JSON）を、ルートの `package-lock.json` から `scripts/ci/sbom.ts` で生成する。新しい依存は追加しない。
+- CycloneDX 1.5（JSON）を、ルートの `package-lock.json` と `packages/starter/package-lock.json` から（lockfileごとに1つ）`scripts/ci/sbom.ts` で生成する。新しい依存は追加しない。
 - `npm sbom` を使わない理由: npm 11.20.0 は、このリポジトリの依存木に対して `ESBOMPROBLEMS`（typescript-eslintの任意peer `@typescript/native` が7.1の開発版を求め、リポジトリが意図して7.0.2に固定しているため invalid と判定）と `EINVALIDPURLTYPE`（非公開のルート `package.json` に version が無い）で停止する（2026-12-10に実測）。生成器は npm の `lib/utils/sbom-cyclonedx.js` と同じ規則（bom-ref `<name>@<version>`、purl、lockfileのintegrity由来のSHA-512、scope、`cdx:npm:package:development` 等）に従い、`tests/ci/sbom.test.ts` が npm の受け付ける依存木で `npm sbom` の出力（components・purl・hash・scope・依存グラフ）と一致することを確かめる。
-- CIの `supply-chain` ジョブが `sbom.cdx.json` を成果物 `sbom-cyclonedx` として保存する（90日）。配布物への添付はE32-13で扱う。
+- CIの `supply-chain` ジョブが `sbom.cdx.json` と `sbom-starter.cdx.json` を成果物 `sbom-cyclonedx` として保存する（90日）。配布物への添付はE32-13で扱う。
 
 ## 6. 禁止依存
 
 KataStudioは独自のエージェント・独自のOAuth・認証の仲介を作らない（ADR-050。利用者が自分で導入した未改変のClaude Codeを使う）。これを機械的に確かめるため、次を禁止する。
 
-- 対象: ルートと全ワークスペースの `package.json`（dependencies・devDependencies・peerDependencies・optionalDependencies。`npm:` 別名を含む）、ルートの `package-lock.json`（推移的な依存を含む）、`apps/` と `packages/` の下の追跡ファイル。`packages/skills/upstream/` は無改変で同梱する第三者の文書のため走査しない。
+- 対象: ルート・全ワークスペース・独立プロジェクト（`packages/starter`）の `package.json`（dependencies・devDependencies・peerDependencies・optionalDependencies。`npm:` 別名を含む）、ルートと独立プロジェクトの `package-lock.json`（推移的な依存を含む）、`apps/` と `packages/` の下の追跡ファイル。`packages/skills/upstream/` は無改変で同梱する第三者の文書のため走査しない。
 - 禁止パッケージ: `@anthropic-ai/*`（Anthropic SDK、Claude Agent SDK、Claude Code本体を含む。StudioはClaude Codeを同梱しない）、`anthropic`、`claude-code`、`openai`、`@openai/*`、`@google/generative-ai`、`@google/genai`、`@google-cloud/vertexai`、`@aws-sdk/client-bedrock-runtime`、`@aws-sdk/client-bedrock-agent-runtime`、`@mistralai/*`、`cohere-ai`、`groq-sdk`、`ollama`、`replicate`、`together-ai`、`@huggingface/inference`、`ai`、`@ai-sdk/*`、`langchain`、`@langchain/*`、`llamaindex`。一覧は `scripts/ci/check-forbidden-deps.ts` の `FORBIDDEN_PACKAGES`。
 - 禁止するコード上の参照: Anthropic API（`api.anthropic.com`）、claude.ai／claude.com／anthropic.com の OAuth のURL、他社LLMのAPIエンドポイント、Claudeの資格情報（`.claude/.credentials.json`、`ANTHROPIC_API_KEY`、`ANTHROPIC_AUTH_TOKEN`、`CLAUDE_CODE_OAUTH_TOKEN`）、上記SDKのimport（JS/TS・Python）。
 - 例外: 生成アプリの公式aiモジュール（P1）等は、別の承認（ADR）を得てから、`forbiddenPackageExceptions`（`package`・対象の `paths`・`approval`・`reason`）と `forbiddenSourceExceptions`（`file`・`rule`・`approval`・`reason`）に登録する。承認のない登録は、レビューで差し戻す。

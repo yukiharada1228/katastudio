@@ -138,5 +138,15 @@
  "E26-01": {
   "status": "done",
   "pr": "#312"
+ },
+ "E10-01": {
+  "status": "done",
+  "outcome": "go",
+  "pr": "#317"
+ },
+ "E39-01": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#316"
  }
 }

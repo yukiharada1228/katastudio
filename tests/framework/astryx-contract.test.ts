@@ -232,11 +232,42 @@ describe('Astryx adoption contract (E39-01, ADR-032)', () => {
     }
   });
 
-  it('handles astryx init and Japanese fonts, and leaves naming and redistribution to the owner', () => {
+  it('handles astryx init and Japanese fonts', () => {
     expect(contract).toContain('Studioもstarterも実行しない');
     expect(contract).toContain('日本語フォントは同梱しない');
-    expect(adr032).toMatch(/^HUM 所有者確認待ち.*「Astryx」「Meta」/m);
-    expect(contract).toMatch(/## 10\. 所有者確認待ち/);
+  });
+
+  it('decides naming, notices and redistribution under the owner delegation of 2026-12-10 (E39-01 follow-up)', () => {
+    // the three questions once left to the owner are resolved by a delegated decision, and ADR-032 stays accepted
+    expect(adr032).toMatch(/^STATUS accepted$/m);
+    expect(adr032).not.toMatch(/^HUM 所有者確認待ち/m);
+    expect(adr032).toMatch(/^HUM 名称・ライセンス表示・同梱.*2026-12-10、所有者が個別に委任し.*解決済み/m);
+    for (const n of ['(9) 名称', '(10) 表示', '(11) 同梱・再配布']) expect(adr032, n).toContain(n);
+    expect(adr032).toContain('委任に基づく決定（docs/planning/delegation.md）');
+    expect(adr032).toMatch(/^FIND E39-01-legal（2026-12-10取得）: Meta Open Source Trademark Policy/m);
+    expect(contract).toMatch(/## 10\. 名称・ライセンス表示・同梱（委任に基づく決定）/);
+    expect(contract).not.toMatch(/所有者確認待ち（決めていない）/);
+    expect(contract).toContain('**この節は法的助言ではない。**');
+    // (1) naming: nominative use only, no Meta/Astryx in names, no endorsement; the Studio Skill is not named after Astryx
+    expect(contract).toContain('https://opensource.fb.com/legal/trademark/');
+    expect(contract).toContain('提携しておらず、推奨・後援も受けていない');
+    expect(contract).not.toContain('`astryx-ui` Skill');
+    expect(adr032).not.toContain('astryx-ui');
+    // (2) notices: the file name, its source text and who writes it
+    expect(contract).toContain('**`THIRD_PARTY_NOTICES.md`**');
+    expect(contract).toContain('Copyright (c) 2026 Meta Platforms, Inc.');
+    expect(contract).toContain('node_modules/@astryxdesign/cli/LICENSE');
+    expect(contract).toContain('`npm run notices`');
+    // (3) no bundling; a new ADR is needed to bundle
+    expect(contract).toContain('**同梱・再配布しない。**');
+    expect(contract).toContain('**新しいADR**');
+    // every primary source of section 10.4 carries the retrieval date
+    expect(contract).toMatch(/### 10\.4 一次資料（取得日 2026-12-10）/);
+    // the follow-up issues carry the decision
+    const issues = ['b', 'd', 'g'].map((x) => readFileSync(`planning/src/issues-${x}.txt`, 'utf8')).join('\n');
+    expect(issues.match(/^NOTE 2026-12-10（E39-01追補、ADR-032 DEC\(9\)〜\(11\)/gm)?.length).toBe(7);
+    expect(readFileSync('docs/legal/third-party-licenses.md', 'utf8')).toContain('### 2.5 Astryx・StyleX・Figtree（名称・表示・同梱）');
+    expect(readFileSync('docs/planning/delegation.md', 'utf8')).toContain('E39-01（ADR-032）');
   });
 
   it('accepts the three-package UI split of ADR-043 with the dependency direction enforced by the license check', () => {

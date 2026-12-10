@@ -1,4 +1,5 @@
-// SBOM (CycloneDX 1.5 JSON) from the root package-lock.json (ADR-048, docs/operations/dependency-policy.md).
+// SBOM (CycloneDX 1.5 JSON) from a package-lock.json (ADR-048, docs/operations/dependency-policy.md): the root one,
+// or that of a project excluded from the root workspaces (`!packages/starter`, own lockfile), one SBOM per lockfile.
 //
 // Why not `npm sbom`: npm 11.20.0 refuses this repository's tree. It stops with ESBOMPROBLEMS on the invalid
 // optional peer `@typescript/native` (typescript-eslint asks for TypeScript 7.1 dev builds; the repository pins
@@ -7,13 +8,14 @@
 // `<name>@<version>`, purl, SHA-512 from the lockfile integrity, scope, cdx:npm properties) and needs no new
 // dependency; tests/ci/sbom.test.ts checks it against `npm sbom` on a tree npm accepts. Offline.
 //
-//   node scripts/ci/sbom.ts --check           validate that an SBOM can be generated (npm run check)
-//   node scripts/ci/sbom.ts --out <file>      write it (CI uploads it as an artifact)
+//   node scripts/ci/sbom.ts --check                          validate an SBOM for every lockfile project (npm run check)
+//   node scripts/ci/sbom.ts [--project <dir>] --out <file>   write the SBOM of the root or of <dir> (CI uploads it)
 import { execFileSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { packageName, readLockfile, resolveDependency, type LockEntry, type Lockfile } from './lockfile.ts';
+import { listLockfileProjects } from './workspaces.ts';
 
 const ALGORITHMS: Record<string, string> = { sha1: 'SHA-1', sha256: 'SHA-256', sha384: 'SHA-384', sha512: 'SHA-512' };
 
@@ -140,17 +142,29 @@ export function validateSbom(bom: CdxBom, lock: Lockfile): string[] {
 
 if (import.meta.main) {
   const root = process.cwd();
-  const lock = readLockfile(join(root, 'package-lock.json'));
-  const npmVersion = execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim();
-  const bom = generateSbom(lock, { npmVersion });
-  const errors = validateSbom(bom, lock);
-  if (errors.length) {
-    console.error(`SBOM check failed (${errors.length}):`);
-    for (const e of errors) console.error(`  - ${e}`);
+  const arg = (flag: string) => { const i = process.argv.indexOf(flag); return i >= 0 ? process.argv[i + 1] : undefined; };
+  const out = arg('--out');
+  const project = arg('--project');
+  const all = listLockfileProjects(root);
+  const projects = out || project ? all.filter((p) => p.dir === (project ?? '.')) : all;
+  if (projects.length === 0) {
+    console.error(`SBOM: no lockfile project ${project ?? '.'} (known: ${all.map((p) => p.dir).join(', ')})`);
     process.exit(1);
   }
-  const outIndex = process.argv.indexOf('--out');
-  const out = outIndex >= 0 ? process.argv[outIndex + 1] : undefined;
-  if (out) writeFileSync(out, `${JSON.stringify(bom, null, 2)}\n`);
-  console.log(`SBOM (CycloneDX 1.5): ${bom.components.length} components${out ? ` written to ${out}` : ' (validated, not written)'}`);
+  const npmVersion = execFileSync('npm', ['--version'], { encoding: 'utf8' }).trim();
+  let failed = false;
+  for (const p of projects) {
+    const lock = readLockfile(join(root, p.lockfile));
+    const bom = generateSbom(lock, { npmVersion });
+    const errors = validateSbom(bom, lock);
+    if (errors.length) {
+      failed = true;
+      console.error(`SBOM check failed for ${p.lockfile} (${errors.length}):`);
+      for (const e of errors) console.error(`  - ${e}`);
+      continue;
+    }
+    if (out) writeFileSync(out, `${JSON.stringify(bom, null, 2)}\n`);
+    console.log(`SBOM (CycloneDX 1.5) ${p.lockfile}: ${bom.components.length} components${out ? ` written to ${out}` : ' (validated, not written)'}`);
+  }
+  if (failed) process.exit(1);
 }

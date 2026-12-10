@@ -339,7 +339,7 @@
    "classification": "excluded",
    "extraction": "none",
    "reason": "tRPC契約パッケージのうちVideoQ業務の手続き・schema",
-   "covered_files": 29
+   "covered_files": 28
   },
   {
    "path": "packages/trpc/package.json",
@@ -387,6 +387,14 @@
    "classification": "core",
    "extraction": "split",
    "reason": "TrpcContext型とctx.call注入の形。VideoQの手続き名の型は除く",
+   "covered_files": 1
+  },
+  {
+   "path": "packages/trpc/src/contracts.ts",
+   "kind": "file",
+   "classification": "core",
+   "extraction": "split",
+   "reason": "ctx.call注入の型（RpcCaller・ProcedureHandlers・RpcInputMap・RpcOutputMap）。coreの context.ts・trpc/handlers/shared.ts が依存する（E09-03で判明、E09-02で修正）。手続き名の写像（excludedの outputs.ts・未確定の inputs/index.ts）は除く",
    "covered_files": 1
   },
   {
@@ -1360,9 +1368,9 @@
   {
    "path": "apps/api/src/db/errors.ts",
    "kind": "file",
-   "classification": "core",
-   "extraction": "whole",
-   "reason": "DB制約違反の判定補助（Drizzleのみに依存）",
+   "classification": "excluded",
+   "extraction": "none",
+   "reason": "PostgreSQLのエラーコード（23505）だけを見るUNIQUE違反判定。利用箇所は persistence/postgres/ だけで、D1のUNIQUE違反は判定できない（E09-03で判明、E09-02で修正。ADR-005）",
    "covered_files": 1
   },
   {
@@ -7230,7 +7238,7 @@
   "blame": {
    "command": "git blame -M -C --line-porcelain <commit> -- <file>（author行の名前のみ集計）",
    "files_examined": 235,
-   "total_lines": 15511,
+   "total_lines": 15530,
    "lines_in_commits_with_coauthor_trailers": 2768,
    "files_with_coauthor_trailer_lines": 79,
    "files_with_non_author_lines": [

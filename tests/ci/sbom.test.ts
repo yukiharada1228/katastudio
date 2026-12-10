@@ -74,4 +74,13 @@ describe('SBOM (CycloneDX 1.5)', () => {
     // the npm alias `@typescript/native` -> typescript@7 appears under its real name
     expect(bom.components.some((c) => c['bom-ref'].startsWith('typescript@7.'))).toBe(true);
   });
+
+  // E09-02 review: packages/starter has its own lockfile, outside the root one; it gets its own SBOM.
+  it('is generated and valid for the packages/starter lockfile', () => {
+    const starterLock = readLockfile(join(process.cwd(), 'packages/starter/package-lock.json'));
+    const bom = generateSbom(starterLock, fixed);
+    expect(validateSbom(bom, starterLock)).toEqual([]);
+    expect(bom.metadata.component.name).toBe('kata-starter');
+    expect(bom.components.find((c) => c.name === 'hono')?.purl).toMatch(/^pkg:npm\/hono@/);
+  });
 });

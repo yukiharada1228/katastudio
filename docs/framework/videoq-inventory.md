@@ -26,8 +26,8 @@
 
 ## 1. 結果の要約
 
-- パス行 332（core 125、optional 94、excluded 98、未確定 15）。固定commitの追跡ファイル 4,670件すべてがいずれかの行に該当し、**未分類のファイルは0件**（第2節のスクリプトで確認）。ファイル数では core 128、optional 107、excluded 4,353、未確定 82。
-- 「分割して抽出」の行は129、「全体」は90。「全体」の行に該当するソースファイル79件は、相対・`@/`・`@videoq/*` のimportとvi.mockの対象がすべてcore・optionalのファイルに解決する（import閉包。第2.1節）。
+- パス行 333（core 125、optional 94、excluded 99、未確定 15）。固定commitの追跡ファイル 4,670件すべてがいずれかの行に該当し、**未分類のファイルは0件**（第2節のスクリプトで確認）。ファイル数では core 128、optional 107、excluded 4,353、未確定 82。
+- 「分割して抽出」の行は130、「全体」は89。「全体」の行に該当するソースファイル78件は、相対・`@/`・`@videoq/*` のimportとvi.mockの対象がすべてcore・optionalのファイルに解決する（import閉包。第2.1節）。
 - トップレベルパッケージ 18（npm workspace 7、workspace外のnpm・Python manifest 10、git submodule 1）。すべてに分類と理由がある（第3節）。
 - npmの直接依存 133（workspace 7個のmanifestの dependencies・devDependencies・optionalDependencies。peerDependenciesは無い）: core 55、optional 34、excluded 44、**未分類・未確定 0**（第6節）。
 - 設計書§26.2/26.4/26.5の宣言版とmanifestの宣言は全件一致。lockfileの解決版が宣言の下限と異なるものは設計書記載分で10件、設計書外を含む全直接依存で15件（第7節）。
@@ -103,6 +103,14 @@ OK
 
 作者以外の寄与（第8節）への影響: 抽出対象から外れたのはoauth-grantの4ファイルだけで、どれも作者以外のcommit・残存行の一覧（第8.2節）に含まれていなかった。core・optionalのファイル数は239→235、総行数は15,788→15,511（4ファイルの行数 5＋61＋99＋112＝277を引いた。`--tree` の行数検査で一致を確認）。4ファイルのblame（GitHub GraphQL APIの `blame`、`gh api graphql`、2026-12-10）はすべて作者のcommitで、Co-authored-byを持つcommitの行は0だったため、Co-authored-byの行数（2,768行・79ファイル）は変えていない。ただしGitHubのblameは `-M -C` のコピー検出をしないため、この0件はgit blame -M -Cでの再計算ではない（第11節）。
 
+E09-02での修正（2026-12-10、ADR-005 条件(3)、`docs/spikes/E09-03.md` 第5節）: `packages/trpc/src/contracts.ts` を excluded（`packages/trpc/` の行）から core・分割の自身の行へ、`apps/api/src/db/errors.ts` を core・全体から excluded へ変えた。core・optionalのファイル数は235のまま（1件入れ替え）、総行数は15,511→15,530（`contracts.ts` 26行を足し `db/errors.ts` 7行を引いた）。どちらも作者以外のcommit・残存行・Co-authored-byは無い。固定commitのclone（履歴あり）で全項目（5.のgit log・blameを含む）を照合した:
+
+```text
+$ python3 -I scripts/framework/check_videoq_inventory.py <videoqのclone>
+commit 65e242ef48c6c46226ec3aea920aedfa115fe52d: 4670 tracked files, 333 inventory paths, 133 direct npm dependencies, 235 core/optional files, 78 whole-extracted source files import-checked, non-author authors ['Codex', 'dependabot[bot]', 'videoq-dependency-bot[bot]'], surviving non-author lines in 25 files
+OK
+```
+
 CIにはVideoQのcloneが無いため、CIで走るのは `tests/framework/videoq-inventory.test.ts`（JSONの形、全行の分類と理由、除外依存がcoreに無いこと、版の差分の整合、未確定行が抽出対象に入らないこと、本書との対応、メールアドレス・UUID・canaryが無いこと）である。固定commitとの照合は上記スクリプトを手で実行し、結果を本節に記録する。
 
 テストの負例（2026-12-09に一時的にJSONを書き換えて実行し、元に戻した）: `pg` をcoreに、未確定の `apps/api/src/domain/operations/` の抽出を「全体」に、`apps/api/src/app.ts` の理由を空に、第三者表示の検出を1件に変えると、AT01・AT02・未確定・AT04の4テストが失敗した。
@@ -140,7 +148,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 |---|---|---|
 | Drizzle schema | `apps/api/src/db/schema/sqlite/columns.ts`（core）、`better-auth.ts`（core・分割）、`index.ts`（core・分割）、`mutation-receipts.ts`（optional）。他の業務テーブルはexcluded | `apps/api/src/db/schema/*.ts`（pgTable） |
 | migration | `apps/api/drizzle.d1.config.ts`（core）。`apps/api/drizzle-d1/`（26 migration）は業務schemaのためexcludedとし、抽出後のschemaから作り直す | `apps/api/drizzle.config.ts`、`apps/api/drizzle/`（72 SQL） |
-| 接続・query補助 | `apps/api/src/db/d1/`（core）、`db/errors.ts`・`db/materialized-cte.ts`（core） | `apps/api/src/db/pool.ts`、`db/postgres/` |
+| 接続・query補助 | `apps/api/src/db/d1/`（core）、`db/materialized-cte.ts`（core） | `apps/api/src/db/pool.ts`、`db/postgres/`、`db/errors.ts`（PostgreSQLのエラーコード専用。E09-02でexcludedへ修正） |
 | Repository | `persistence/d1/auth.ts`・`user-repository.ts`（core・分割）、auth・billing・admin・冪等性の一部（optional）。業務Repositoryはexcluded | `apps/api/src/persistence/postgres/`、`*-policy-sql.ts`（billing・adminを除く） |
 | composition | `persistence/backend.ts`・`factory.ts`・`auth.ts`（core・分割。PostgreSQL・onprem分岐を除く） | 同ファイルのPostgreSQL分岐 |
 | 契約テスト | `apps/api/vitest.workers.config.ts`（core・分割、workerd/Miniflare上でD1 migrationを適用）、`test/persistence/d1-fixture.ts`（core・分割）、`test/workers/` の基盤（core） | `*.postgres.integration.test.ts`、`test/persistence/isolated-postgres.ts` 等（excluded） |
@@ -219,11 +227,12 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 
 | パス | 分類 | 抽出 | ファイル数 | 理由 |
 |---|---|---|---:|---|
-| `packages/trpc/` | excluded | — | 29 | tRPC契約パッケージのうちVideoQ業務の手続き・schema |
+| `packages/trpc/` | excluded | — | 28 | tRPC契約パッケージのうちVideoQ業務の手続き・schema |
 | `packages/trpc/eslint.config.mjs` | core | 全体 | 1 | 契約パッケージのESLint設定 |
 | `packages/trpc/package.json` | core | 分割して抽出 | 1 | 契約パッケージのmanifestの形（runtime依存は@trpc/server・zod・共有カーネルのみ）。名前@videoq/trpcは改名する |
 | `packages/trpc/src/admin-user-limits.ts` | optional | 分割して抽出 | 1 | 管理者ユーザー一覧の上限定数（admin module） |
 | `packages/trpc/src/context.ts` | core | 分割して抽出 | 1 | TrpcContext型とctx.call注入の形。VideoQの手続き名の型は除く |
+| `packages/trpc/src/contracts.ts` | core | 分割して抽出 | 1 | ctx.call注入の型（RpcCaller・ProcedureHandlers・RpcInputMap・RpcOutputMap）。coreの context.ts・trpc/handlers/shared.ts が依存する（E09-03で判明、E09-02で修正）。手続き名の写像（excludedの outputs.ts・未確定の inputs/index.ts）は除く |
 | `packages/trpc/src/index.ts` | core | 分割して抽出 | 1 | 公開exportの形。業務schemaのexportは除く |
 | `packages/trpc/src/init.ts` | core | 全体 | 1 | initTRPCとerrorFormatter（ApplicationErrorをapplicationCodeへ写す） |
 | `packages/trpc/src/inputs/account.ts` | optional | 分割して抽出 | 1 | アカウント手続きの入力schema（auth module） |
@@ -303,7 +312,7 @@ VideoQはD1とPostgreSQLの二重バックエンドで、本番設定は `PERSIS
 | `apps/api/src/application/use-case-bus.ts` | core | 全体 | 1 | 型付きuse case registryによるdispatch（業務依存なし） |
 | `apps/api/src/application/user-id.ts` | optional | 全体 | 1 | ユーザーIDの正規化（auth module） |
 | `apps/api/src/db/d1/` | core | 全体 | 2 | D1経路の接続（drizzle(database)）とbatch等のquery builder補助 |
-| `apps/api/src/db/errors.ts` | core | 全体 | 1 | DB制約違反の判定補助（Drizzleのみに依存） |
+| `apps/api/src/db/errors.ts` | excluded | — | 1 | PostgreSQLのエラーコード（23505）だけを見るUNIQUE違反判定。利用箇所は persistence/postgres/ だけで、D1のUNIQUE違反は判定できない（E09-03で判明、E09-02で修正。ADR-005） |
 | `apps/api/src/db/materialized-cte.ts` | core | 全体 | 1 | db/d1/query-builders.tsが参照するCTE補助（Drizzleのみに依存） |
 | `apps/api/src/db/schema/` | excluded | — | 6 | PostgreSQL経路のDrizzle schema（pgTable） |
 | `apps/api/src/db/schema/sqlite/` | excluded | — | 10 | D1経路のVideoQ業務テーブル（動画・RAG・LMS・scene index等） |
@@ -824,7 +833,7 @@ root `overrides`（固定commitの `package.json`）: `vitest`・`@vitest/browse
 - **作者以外の人（人間）のアカウントによる寄与: 0件**。リポジトリ全体には `tktkymym`（GitHub User）による1 commit（`a2dbc77760ed`、動画の文字起こし編集）と、GitHubアカウントに紐付かない名前 `原田優輝` による1 commit（`9b4e39081ffd`、Python依存管理）があるが、どちらもcore・optionalのファイルに触れていない（(a)(b)とも0）。`原田優輝` が作者本人かは確認していない（名前からの推測にとどまる）。
 - **AIエージェント用とみられるアカウント `Codex`**（GitHub上は `codex`、type User。AIエージェント用という判断はアカウント名からの推測）: 21 commitがcore・optionalの21ファイルに触れ、固定commit時点で18ファイルに行が残る（下表）。
 - **bot**: `dependabot[bot]`（78 commit）と `videoq-dependency-bot[bot]`（6 commit）。残存行は9ファイル（`package.json` 3個、`ci.yml`、`.node-version`、`.nvmrc`、`apps/web/vite.config.ts`、`apps/web/.storybook/vite.config.ts`）。大半は依存の版番号・Node.jsの版・GitHub ActionsのSHA固定の更新だが、**版の更新以外の行もある**: `ci.yml` の frontend-coverage job（`b3e940fe9`「chore(ci): upgrade actions and fix Dependabot checks (#940)」、squash mergeでauthorが `dependabot[bot]` になっている）、`apps/web/vite.config.ts` と `.storybook/vite.config.ts` の型キャスト各3行（`2a75f3a9ee93`「fix: compatibility after dependency update (#1220)」、author `videoq-dependency-bot[bot]`）。作者の修正がsquash mergeや自動化の名義でbotに帰属した可能性がある（推測。リポジトリに `.github/workflows/claude-dependency-worker.yml` がある）。`coderabbitai[bot]`（5 commit）と `yuki-dependency-patches-20261022[bot]`（3 commit）はcore・optionalのファイルに行を残していない。
-- **Co-authored-by**: 作者がauthorのcommitのうち、AIツール（Claude各版、Cursor、Codex）を共著者に記すものがある。core・optionalの235ファイル・15,511行のうち、これらのcommitに帰属する行は2,768行（79ファイル）。`yukiharada1228 (Hermes)` は作者のアカウント名を含む共著表記（作者本人の別ツールと推測）。
+- **Co-authored-by**: 作者がauthorのcommitのうち、AIツール（Claude各版、Cursor、Codex）を共著者に記すものがある。core・optionalの235ファイル・15,530行（E09-02の修正後。修正前は15,511行）のうち、これらのcommitに帰属する行は2,768行（79ファイル。入れ替えた2ファイルはどちらも0行）。`yukiharada1228 (Hermes)` は作者のアカウント名を含む共著表記（作者本人の別ツールと推測）。
 - 作者以外の行が残っていないファイル: 210／235。
 
 | ファイル | 総行数 | 作者以外の行（名前: 行数、commit） |

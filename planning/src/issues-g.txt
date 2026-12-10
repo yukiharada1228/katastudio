@@ -212,6 +212,7 @@ TE オフライン環境での `npm ci`（tarball同梱方式の場合）
 TF 配布物が欠落している場合にinstallが明示的に失敗する
 A 配布物 | ライセンス表示を検査する | 各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない
 NOTE 2026-12-09（脅威モデル T-18）: KataStudio本体（Studio）のパッケージの配布方式（npmのprovenance、署名、公開アカウントの2要素認証）も、このIssueで合わせて決める
+NOTE 2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 配布物（Studio、kata CLI、検査プラグイン、starter・starter-ui）に `@astryxdesign/*`・`@stylexjs/stylex` のファイル、Figtreeのフォント、それらを取り込んだビルド済みバンドル（Studio UIのVite出力を含む）を入れない。Studio UIをビルド済みで配布する必要が出た場合は、Astryx・StyleXのコードとFigtreeが配布物に入るため、新しいADRで決め、Astryx・StyleXのMIT全文、coreのsyntaxテーマの第三者表示、FigtreeのOFL-1.1全文を `THIRD_PARTY_NOTICES` に含める。配布物の検査に、これらのファイル・表示行が含まれないことを加える。パッケージ名・npm scopeに「meta」「astryx」を含めない
 
 ## E32-14 | R1 | P0 | feature | cli,registry,database | high | par
 T kata add のmigration連携（schema変更を伴うモジュールの適用と復元点）

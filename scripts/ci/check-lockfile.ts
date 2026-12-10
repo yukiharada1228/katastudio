@@ -18,6 +18,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { OFFICIAL_REGISTRY, readLockfile, type Lockfile } from './lockfile.ts';
 import { trackedFiles } from './tracked-files.ts';
+import { parseWorkspacePatterns } from './workspaces.ts';
 
 export interface LockfileFinding { file: string; package: string; problem: string }
 
@@ -84,8 +85,8 @@ export function dependencyFieldsChanged(before: string | undefined, after: strin
 
 /**
  * The manifests whose dependencies a lockfile records: the package.json next to it and, when that manifest
- * declares workspaces (`<dir>/*` only, as in scripts/ci/workspaces.ts), `<dir>/<name>/package.json` of each
- * workspace. A package.json anywhere else (spikes/*, tests/fixtures/**, nested non-workspace projects) is not
+ * declares workspaces (`<dir>/*` and `!<dir>/<name>`, as in scripts/ci/workspaces.ts), `<dir>/<name>/package.json`
+ * of each workspace (not of a negated directory). A package.json anywhere else (spikes/*, tests/fixtures/**, nested non-workspace projects) is not
  * one of them, so touching it does not excuse a change to this lockfile.
  */
 export function ownedManifest(lockfile: string, manifest: string, workspacePatterns: string[]): boolean {
@@ -93,12 +94,15 @@ export function ownedManifest(lockfile: string, manifest: string, workspacePatte
   const rel = dir === '.' ? manifest : manifest.startsWith(`${dir}/`) ? manifest.slice(dir.length + 1) : undefined;
   if (rel === undefined) return false;
   if (rel === 'package.json') return true;
-  return workspacePatterns.some((pattern) => {
-    const m = /^([A-Za-z0-9_.-]+)\/\*$/.exec(pattern);
-    if (!m?.[1]) throw new Error(`unsupported workspace pattern in ${dir}/package.json: ${pattern}`);
-    const parts = rel.split('/');
-    return parts.length === 3 && parts[0] === m[1] && parts[2] === 'package.json';
-  });
+  let parsed: ReturnType<typeof parseWorkspacePatterns>;
+  try {
+    parsed = parseWorkspacePatterns(workspacePatterns);
+  } catch (e) {
+    throw new Error(`${(e as Error).message} (in ${dir}/package.json)`, { cause: e });
+  }
+  const [base = '', name = '', file] = rel.split('/');
+  // a negated directory (e.g. !packages/starter) has its own lockfile and is not a workspace of this one
+  return rel.split('/').length === 3 && file === 'package.json' && parsed.bases.includes(base) && !parsed.excluded.has(`${base}/${name}`);
 }
 
 export interface LockfileOnlyOptions {

@@ -1,0 +1,111 @@
+# E09-02 AT01: clean copy of packages/starter (no node_modules, no VideoQ, empty npm cache) outside the repository, 2026-12-10, macOS 26.5 arm64
+# paths: <scratch> = a session scratch directory outside the repository
+$ node -v && npm -v
+v26.13.1
+11.20.0
+$ npm ci --ignore-scripts --cache <scratch>/npm-cache
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+added 220 packages, and audited 221 packages in 6s
+
+57 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+exit=0
+$ npm run typecheck
+
+> kata-starter@0.0.0 typecheck
+> tsc -p tsconfig.json && tsc -p tsconfig.test.json && tsc -p tsconfig.node.json
+
+exit=0
+$ npm run lint
+
+> kata-starter@0.0.0 lint
+> eslint . --max-warnings 0
+
+exit=0
+$ npm test
+
+> kata-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.5 <scratch>/at01/starter
+
+
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+   Start at  20:10:42
+   Duration  3.47s (transform 54%, tests 33%, import 11%, worker 1%)
+
+exit=0
+$ npm run build
+
+> kata-starter@0.0.0 build
+> wrangler deploy --dry-run --outdir dist
+
+
+ ⛅️ wrangler 4.167.0 (update available 4.172.1)
+───────────────────────────────────────────────
+Total Upload: 1186.26 KiB / gzip: 208.46 KiB
+Your Worker has access to the following bindings:
+Binding                          Resource         
+env.DB (kata-starter-local)      D1 Database      
+
+--dry-run: exiting now.
+exit=0
+
+$ npx vitest run --reporter=verbose
+
+ RUN  v5.0.5 <scratch>/at01/starter
+
+ ✓ test/api.test.ts > runs inside workerd (not Node) 1ms
+ ✓ test/api.test.ts > health > answers GET and HEAD with 200 1073ms
+ ✓ test/composition.test.ts > composition root > creates the Drizzle database from the D1 binding of the environment 1ms
+ ✓ test/composition.test.ts > composition root > injects the platform clock into the use-case 2ms
+ ✓ test/composition.test.ts > composition root > runs no database call while composing and serving a request 3ms
+ ✓ test/composition.test.ts > composition root > composes a fresh router per environment (bindings are not captured at import time) 1ms
+stderr | test/error-contract.test.ts > application failures through tRPC > treats unavailable as an internal failure: 500 with a fixed message and only the application code
+{"level":"error","path":"/api/trpc/fail","procedure":"fail","type":"query","code":"INTERNAL_SERVER_ERROR","errorName":"Error"}
+
+ ✓ test/error-contract.test.ts > application failures through tRPC > maps validation to HTTP 400 (BAD_REQUEST) and keeps the application code 11ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > maps unauthorized to HTTP 401 (UNAUTHORIZED) and keeps the application code 1ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > maps forbidden to HTTP 403 (FORBIDDEN) and keeps the application code 1ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > maps not_found to HTTP 404 (NOT_FOUND) and keeps the application code 0ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > maps conflict to HTTP 409 (CONFLICT) and keeps the application code 0ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > maps too_large to HTTP 413 (PAYLOAD_TOO_LARGE) and keeps the application code 1ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > treats unavailable as an internal failure: 500 with a fixed message and only the application code 1ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > replaces the message and drops the details of a failure that is not exposed 0ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > passes the details of an exposed failure 1ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > requires a user for protected procedures (401 without a session) 0ms
+ ✓ test/error-contract.test.ts > application failures through tRPC > never runs a mutation over GET (405) 1ms
+ ✓ test/error-contract.test.ts > internal exceptions > turns crash into a fixed 500 without message, stack or cause, and logs no secret 1ms
+ ✓ test/error-contract.test.ts > internal exceptions > turns badOutput into a fixed 500 without message, stack or cause, and logs no secret 0ms
+ ✓ test/error-contract.test.ts > raw Hono routes > turns an exception into the 500 envelope without its message 1ms
+ ✓ test/error-contract.test.ts > raw Hono routes > maps an application failure to its status and code 0ms
+ ✓ test/error-contract.test.ts > raw Hono routes > hides the message of an unexposed or server-side failure 0ms
+ ✓ test/error-contract.test.ts > mapping tables > gives every failure kind an HTTP status and a tRPC code 0ms
+ ✓ test/error-contract.test.ts > mapping tables > leaves errors that are not application failures unchanged 0ms
+ ✓ test/error-contract.test.ts > mapping tables > handleError never echoes an unknown error 0ms
+ ✓ test/api.test.ts > system.echo (typed procedure) > returns the validated output 6ms
+ ✓ test/api.test.ts > system.echo (typed procedure) > rejects invalid input (empty text) with 400 VALIDATION_ERROR 11ms
+ ✓ test/api.test.ts > system.echo (typed procedure) > rejects invalid input (too long text) with 400 VALIDATION_ERROR 6ms
+ ✓ test/api.test.ts > system.echo (typed procedure) > rejects invalid input (NUL character) with 400 VALIDATION_ERROR 5ms
+ ✓ test/api.test.ts > system.echo (typed procedure) > rejects invalid input (wrong type) with 400 VALIDATION_ERROR 3ms
+ ✓ test/api.test.ts > system.echo (typed procedure) > rejects invalid input (missing field) with 400 VALIDATION_ERROR 3ms
+ ✓ test/api.test.ts > system.echo (typed procedure) > rejects a missing input with 400 3ms
+ ✓ test/api.test.ts > system.echo (typed procedure) > maps an application failure of the use-case to 400 with its code 2ms
+ ✓ test/api.test.ts > edges of the tRPC endpoint > answers an undefined procedure (system.nope) with 404 NOT_FOUND 2ms
+ ✓ test/api.test.ts > edges of the tRPC endpoint > answers an undefined procedure (nope.echo) with 404 NOT_FOUND 2ms
+ ✓ test/api.test.ts > edges of the tRPC endpoint > answers an undefined procedure (system) with 404 NOT_FOUND 1ms
+ ✓ test/api.test.ts > edges of the tRPC endpoint > refuses to run a query as a POST (405) 1ms
+ ✓ test/api.test.ts > edges of the tRPC endpoint > refuses a body over 4 MiB with 413 before tRPC parses it 4ms
+ ✓ test/api.test.ts > edges of the tRPC endpoint > caps the batch size 3ms
+ ✓ test/api.test.ts > edges of the tRPC endpoint > answers an unknown route with the JSON error envelope 1ms
+
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+   Start at  20:10:51
+   Duration  1.48s (transform 55%, tests 34%, import 10%, worker 1%)
+

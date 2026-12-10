@@ -2,9 +2,10 @@ import { spawnSync } from 'node:child_process';
 import { copyFileSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { checkInstallScripts, npmrcIgnoresScripts, skippedOwnScripts } from '../../scripts/ci/check-install-scripts.ts';
+import { checkInstallScripts, checkInstallScriptsAcross, npmrcIgnoresScripts, skippedOwnScripts } from '../../scripts/ci/check-install-scripts.ts';
 import { checkLockfile } from '../../scripts/ci/check-lockfile.ts';
 import { loadPolicy, readLockfile, type Lockfile } from '../../scripts/ci/lockfile.ts';
+import { listLockfileProjects } from '../../scripts/ci/workspaces.ts';
 import { isolatedNpmEnv } from '../helpers/npm-env.ts';
 import { tmpRepo } from '../helpers/tmp-repo.ts';
 
@@ -69,10 +70,28 @@ describe('install-script policy', () => {
     ])).toEqual(['./package.json: "precheck"', './package.json: "prepare"', './package.json: "postinstall"', 'packages/a/package.json: "posttest"']);
   });
 
-  it('the repository lockfile matches the allowlist exactly', () => {
-    const report = checkInstallScripts(readLockfile(join(repoRoot, 'package-lock.json')), loadPolicy(repoRoot).installScripts);
+  it('checks the lockfiles of separate projects (packages/starter) with the same allowlist', () => {
+    const rootLock: Lockfile = { lockfileVersion: 3, packages: { '': {}, 'node_modules/fsevents': { version: '2.3.3', hasInstallScript: true } } };
+    const starterLock: Lockfile = { lockfileVersion: 3, packages: { '': {}, 'node_modules/workerd': { version: '1.0.0', hasInstallScript: true }, 'node_modules/x/node_modules/evil': { version: '1.0.0', hasInstallScript: true } } };
+    const report = checkInstallScriptsAcross([{ dir: '.', lock: rootLock }, { dir: 'packages/starter', lock: starterLock }], {
+      fsevents: { run: false, reason: 'prebuilt' },
+      workerd: { run: false, reason: 'platform package' },
+      gone: { run: false, reason: 'removed' },
+    });
+    expect(report.allowed.map((a) => a.path)).toEqual(['node_modules/fsevents', 'packages/starter/node_modules/workerd']);
+    expect(report.notAllowed).toEqual([{ name: 'evil', path: 'packages/starter/node_modules/x/node_modules/evil' }]);
+    // an entry used by only one of the lockfiles is not stale
+    expect(report.unusedAllowlist).toEqual(['gone']);
+  });
+
+  it('the repository lockfiles (root and packages/starter) match the allowlist exactly', () => {
+    const projects = listLockfileProjects(repoRoot);
+    expect(projects.map((p) => p.dir)).toEqual(['.', 'packages/starter']);
+    const report = checkInstallScriptsAcross(projects.map((p) => ({ dir: p.dir, lock: readLockfile(join(repoRoot, p.lockfile)) })), loadPolicy(repoRoot).installScripts);
     expect(report.notAllowed).toEqual([]);
     expect(report.unusedAllowlist).toEqual([]);
+    // every project with its own lockfile has its own .npmrc with ignore-scripts=true (npm reads the project's one)
+    for (const p of projects) expect(npmrcIgnoresScripts(readFileSync(join(repoRoot, p.dir, '.npmrc'), 'utf8')), p.dir).toBe(true);
   });
 
   // E03-04-AT02: a package with a postinstall that is not allowlisted is added; `npm ci` does not run the

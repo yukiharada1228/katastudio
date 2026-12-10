@@ -1,0 +1,68 @@
+{
+  "version": "1.1.0",
+  "license": "MIT",
+  "dependencies": {
+    "@standard-schema/spec": "1.1.0",
+    "effect": "4.1.7",
+    "react-reconciler": "0.34.0"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0"
+  },
+  "engines": null,
+  "exports": [
+    ".",
+    "./core",
+    "./react-server",
+    "./testing"
+  ],
+  "readmeNodeRequirement": true,
+  "readmeTypeScript": "7.0.2",
+  "readmeStableClaim": "1.0.0",
+  "runtimeImports": {
+    "koyuki/core": {
+      "files": 8,
+      "external": [
+        "effect/Cause",
+        "effect/Effect",
+        "effect/Exit"
+      ]
+    },
+    "koyuki": {
+      "files": 25,
+      "external": [
+        "effect/Cause",
+        "effect/Effect",
+        "effect/Exit"
+      ]
+    },
+    "koyuki/react-server": {
+      "files": 2,
+      "external": [
+        "react",
+        "react-reconciler",
+        "react-reconciler/constants.js"
+      ]
+    }
+  },
+  "stepNameType": "string (not a literal type parameter)",
+  "describeFlowIsRuntime": true,
+  "describeFlowDoc": true,
+  "starterAllowlist": {
+    "koyuki": false,
+    "effect": false,
+    "react-reconciler": false,
+    "@standard-schema/spec": false
+  },
+  "coexistence": {
+    "node_modules/@standard-schema/spec": "1.1.0",
+    "node_modules/effect": "4.2.1",
+    "node_modules/koyuki": "1.1.0",
+    "node_modules/koyuki/node_modules/effect": "4.1.7",
+    "node_modules/react": "19.3.1",
+    "node_modules/react-dom": "19.3.1",
+    "node_modules/react-reconciler": "0.34.0",
+    "node_modules/scheduler": "0.28.0"
+  },
+  "coexistLockSha256": "d257ad23f22ccfedaabf1d6e6d266e0c8c1e7ce6d1d31410ff87202e1ba6f6dc"
+}
