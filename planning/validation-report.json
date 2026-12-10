@@ -6,7 +6,7 @@
   "epics": 44,
   "issues": 227,
   "edges": 466,
-  "acceptance_tests": 796,
+  "acceptance_tests": 797,
   "labels": 47,
   "adrs": 53,
   "risks": 30,
@@ -43,13 +43,13 @@
   "post_gate_p0_issues": [],
   "initial_ready": [
     "E40-01",
-    "E39-06",
-    "E16-01",
-    "E32-01",
     "E09-05",
-    "E10-02",
     "E38-02",
-    "E38-03"
+    "E38-03",
+    "E32-05",
+    "E35-01",
+    "E11-01",
+    "E15-01"
   ],
   "initial_needs_decision": [
     "E12-02",

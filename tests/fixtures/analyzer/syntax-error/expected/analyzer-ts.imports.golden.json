@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:bfbc7c8980690e49a31154a6af9d79bbfebe4166969f9622e1b29fc7eef7ebc0",
+  "verifiedRevision": null,
+  "status": "partial",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 1,
+    "filesSkipped": 0,
+    "filesTotal": 2
+  },
+  "files": [
+    {
+      "lineCount": 2,
+      "path": "src/broken.ts",
+      "status": "failed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/ok.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/broken.ts",
+      "kind": "file",
+      "label": "src/broken.ts",
+      "path": "src/broken.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/ok.ts",
+      "kind": "file",
+      "label": "src/ok.ts",
+      "path": "src/ok.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./broken.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/ok.ts",
+          "range": {
+            "endColumn": 38,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/ok.ts",
+      "id": "imports|file:src/ok.ts|?unknown:./broken.ts#",
+      "kind": "imports",
+      "reason": "parse-error",
+      "resolutionStatus": "unknown",
+      "target": {
+        "specifier": "./broken.ts"
+      },
+      "to": null
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "parse-error",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "src/broken.ts",
+          "range": {
+            "endColumn": 25,
+            "endLine": 1,
+            "startColumn": 24,
+            "startLine": 1
+          }
+        }
+      ],
+      "message": "src/broken.ts: TS1138: Parameter declaration expected.",
+      "relatedIds": [
+        "file:src/broken.ts"
+      ],
+      "severity": "error"
+    }
+  ]
+}

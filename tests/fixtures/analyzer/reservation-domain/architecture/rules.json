@@ -1,0 +1,67 @@
+{
+  "version": "architecture-rules@1",
+  "description": "Fixture rules (E16-01)",
+  "sources": {
+    "include": [
+      "src/**/*.ts"
+    ],
+    "exclude": []
+  },
+  "layers": [
+    {
+      "name": "domain",
+      "include": [
+        "src/domain/**"
+      ]
+    },
+    {
+      "name": "application",
+      "include": [
+        "src/application/**"
+      ]
+    },
+    {
+      "name": "module-public",
+      "description": "Placeholder public entry (this fixture has no modules)",
+      "include": [
+        "src/modules/{module}/index.ts"
+      ]
+    }
+  ],
+  "moduleRoots": [],
+  "compositionRoots": [],
+  "dependencies": [
+    {
+      "from": "domain",
+      "rule": "arch/dep/domain-pure",
+      "runtime": []
+    },
+    {
+      "from": "application",
+      "rule": "arch/dep/application-ports",
+      "runtime": [
+        "domain"
+      ]
+    },
+    {
+      "from": "module-public",
+      "rule": "arch/dep/adapter-inward",
+      "runtime": []
+    }
+  ],
+  "externals": [],
+  "modules": {
+    "allowedPairs": []
+  },
+  "publicEntry": {
+    "layers": [
+      "module-public"
+    ],
+    "noSelfImport": true
+  },
+  "chain": {
+    "procedureLayers": [],
+    "useCaseLayers": []
+  },
+  "exceptions": []
+}

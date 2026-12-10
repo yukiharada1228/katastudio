@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:03a53c31e5d9940db67017fcd7709cd3010ec1663552e27196b02085362e52ce",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 3,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 3
+  },
+  "files": [
+    {
+      "lineCount": 1,
+      "path": "src/lazy.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "src/locale/ja.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 7,
+      "path": "src/main.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/lazy.ts",
+      "kind": "file",
+      "label": "src/lazy.ts",
+      "path": "src/lazy.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/locale/ja.ts",
+      "kind": "file",
+      "label": "src/locale/ja.ts",
+      "path": "src/locale/ja.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/main.ts",
+      "kind": "file",
+      "label": "src/main.ts",
+      "path": "src/main.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": true,
+        "specifier": null,
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "dynamic-import",
+          "path": "src/main.ts",
+          "range": {
+            "endColumn": 62,
+            "endLine": 3,
+            "startColumn": 33,
+            "startLine": 3
+          }
+        },
+        {
+          "kind": "dynamic-import",
+          "path": "src/main.ts",
+          "range": {
+            "endColumn": 44,
+            "endLine": 5,
+            "startColumn": 32,
+            "startLine": 5
+          }
+        }
+      ],
+      "from": "file:src/main.ts",
+      "id": "imports|file:src/main.ts|?unknown:#import()",
+      "kind": "imports",
+      "reason": "dynamic-expression",
+      "resolutionStatus": "unknown",
+      "target": {
+        "symbol": "import()"
+      },
+      "to": null
+    },
+    {
+      "attributes": {
+        "dynamic": true,
+        "specifier": "./lazy.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "dynamic-import",
+          "path": "src/main.ts",
+          "range": {
+            "endColumn": 41,
+            "endLine": 2,
+            "startColumn": 22,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:src/main.ts",
+      "id": "imports|file:src/main.ts|file:src/lazy.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/lazy.ts"
+    }
+  ],
+  "diagnostics": []
+}

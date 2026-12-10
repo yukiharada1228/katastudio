@@ -6402,6 +6402,14 @@
   "issue_id": "E32-13"
  },
  {
+  "id": "E32-13-AT04",
+  "given": "TS7を `typescript` の名前で持ち（`typescript@7.0.2` と `overrides.typescript`）、Analyzerを配布物から入れたモノレポ外のアプリ",
+  "when": "クリーンな `npm ci` を3回行い、scriptから素の `tsc` を実行する",
+  "then": "3回とも `node_modules/.bin/tsc` がTS7（7.0.2）を指し、Analyzerのエンジンは `typescript@6.0.3` のまま",
+  "status": "not_run",
+  "issue_id": "E32-13"
+ },
+ {
   "id": "E32-14-AT01",
   "given": "schemaを追加するfixtureモジュールと既存レコードを持つ開発DB",
   "when": "`kata add` を実行する",

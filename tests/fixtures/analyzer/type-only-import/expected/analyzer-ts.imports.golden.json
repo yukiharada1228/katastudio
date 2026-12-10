@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:09fb3dbc6d9e93bc9e2fbab8dfed4f055bbc62091dbe48db6617790429415d1c",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 5,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 5
+  },
+  "files": [
+    {
+      "lineCount": 3,
+      "path": "src/inline-only.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/mixed.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "src/reexport.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/types-only.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 7,
+      "path": "src/user.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/inline-only.ts",
+      "kind": "file",
+      "label": "src/inline-only.ts",
+      "path": "src/inline-only.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/mixed.ts",
+      "kind": "file",
+      "label": "src/mixed.ts",
+      "path": "src/mixed.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/reexport.ts",
+      "kind": "file",
+      "label": "src/reexport.ts",
+      "path": "src/reexport.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/types-only.ts",
+      "kind": "file",
+      "label": "src/types-only.ts",
+      "path": "src/types-only.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/user.ts",
+      "kind": "file",
+      "label": "src/user.ts",
+      "path": "src/user.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./user.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/inline-only.ts",
+          "range": {
+            "endColumn": 39,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/inline-only.ts",
+      "id": "imports|file:src/inline-only.ts|file:src/user.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/user.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./user.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/mixed.ts",
+          "range": {
+            "endColumn": 49,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/mixed.ts",
+      "id": "imports|file:src/mixed.ts|file:src/user.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/user.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./user.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/types-only.ts",
+          "range": {
+            "endColumn": 39,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/types-only.ts",
+      "id": "imports|file:src/types-only.ts|file:src/user.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/user.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "./user.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "src/reexport.ts",
+          "range": {
+            "endColumn": 39,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/reexport.ts",
+      "id": "re-exports|file:src/reexport.ts|file:src/user.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/user.ts"
+    }
+  ],
+  "diagnostics": []
+}

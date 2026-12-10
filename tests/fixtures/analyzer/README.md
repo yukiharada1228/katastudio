@@ -31,6 +31,8 @@ revisions.golden.json   # 全caseのファイル列挙とrevision（packages/ana
 
 `status: skeleton` は、入力だけがあり、グラフのgolden（`<case>/expected/<analyzer>.golden.json`）が未作成であることを示す。各Analyzerの実装Issueが、`@katastudio/analyzer-core` の `formatEnvelopeGolden` と `checkGolden` でgoldenを追加し、statusを更新する。
 
+E16-01（`packages/analyzer-ts` のアーキテクチャ解析）は、`reservation-domain`・`forbidden-import`・`path-alias`・`type-only-import`・`import-cycle`・`dynamic-import`・`syntax-error`・`symlink`・`huge-file` に、規則 `<case>/architecture/rules.json`（`project/` の外。revisionのgoldenを変えない）と、golden `<case>/expected/analyzer-ts.imports.golden.json`（抽出結果のグラフ）・`<case>/expected/analyzer-ts.architecture.golden.json`（規則評価の結果）を追加した。statusは他のAnalyzer（E15-01等）のgoldenが揃うまで `skeleton` のままとする。§10.4に無いcase（alias・barrel経由の違反、3ファイルの循環など）は `tests/fixtures/analyzer-architecture/`。
+
 ## 規則
 
 - `project/` の中身はバイト単位でhashされる。改行コードの変換を止めるため、ルートの `.gitattributes` で `-text` を指定している。

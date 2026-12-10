@@ -1,0 +1,68 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": "import",
+      "message": "domain may not import infrastructure (import \"../infrastructure/db.ts\" in src/domain/room.ts -> src/infrastructure/db.ts).",
+      "revision": "sha256:639413bb47c7a8a2d506cc5bde5e8d9419cc4257a8fa1b6fe435e22156889049",
+      "ruleId": "arch/dep/domain-pure",
+      "severity": "error",
+      "sourcePath": "src/domain/room.ts",
+      "sourceRange": {
+        "endColumn": 46,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "violation",
+      "targetPath": "src/infrastructure/db.ts"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/domain/room.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../infrastructure/db.ts",
+      "to": "src/infrastructure/db.ts",
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "domain",
+      "modules": [
+        {
+          "files": [
+            "src/domain/room.ts"
+          ],
+          "module": null
+        }
+      ]
+    },
+    {
+      "layer": "infrastructure",
+      "modules": [
+        {
+          "files": [
+            "src/infrastructure/db.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:639413bb47c7a8a2d506cc5bde5e8d9419cc4257a8fa1b6fe435e22156889049",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 1,
+    "filesInScope": 2,
+    "unknown": 0,
+    "violations": 1,
+    "waived": 0
+  }
+}

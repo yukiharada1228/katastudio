@@ -1,0 +1,74 @@
+{
+  "diagnostics": [
+    {
+      "edgeKind": null,
+      "message": "src/broken.ts has syntax errors (TS1138: Parameter declaration expected.); its imports could not be checked.",
+      "revision": "sha256:bfbc7c8980690e49a31154a6af9d79bbfebe4166969f9622e1b29fc7eef7ebc0",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/broken.ts",
+      "sourceRange": {
+        "endColumn": 25,
+        "endLine": 1,
+        "startColumn": 24,
+        "startLine": 1
+      },
+      "status": "unknown",
+      "targetPath": null
+    },
+    {
+      "edgeKind": "import",
+      "message": "import \"./broken.ts\" in src/ok.ts can not be resolved statically (parse-error: src/broken.ts has syntax errors; its exports are not known).",
+      "revision": "sha256:bfbc7c8980690e49a31154a6af9d79bbfebe4166969f9622e1b29fc7eef7ebc0",
+      "ruleId": "arch/unknown/unresolved",
+      "severity": "error",
+      "sourcePath": "src/ok.ts",
+      "sourceRange": {
+        "endColumn": 38,
+        "endLine": 1,
+        "startColumn": 1,
+        "startLine": 1
+      },
+      "status": "unknown",
+      "targetPath": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/ok.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "unknown",
+      "specifier": "./broken.ts",
+      "to": null,
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "src/broken.ts",
+            "src/ok.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": false,
+  "revision": "sha256:bfbc7c8980690e49a31154a6af9d79bbfebe4166969f9622e1b29fc7eef7ebc0",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 1,
+    "filesInScope": 2,
+    "unknown": 2,
+    "violations": 0,
+    "waived": 0
+  }
+}

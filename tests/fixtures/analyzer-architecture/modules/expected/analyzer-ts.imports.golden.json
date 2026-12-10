@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:495aeebd1e663356698e36f0cb84dfbebffb6119eb434050a34c7fe1d7503405",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 12,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 12
+  },
+  "files": [
+    {
+      "lineCount": 3,
+      "path": "apps/api/src/main.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "apps/api/src/uses-test.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "packages/modules/booking/application/cancel.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 7,
+      "path": "packages/modules/booking/application/create-booking.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "packages/modules/booking/application/self.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 7,
+      "path": "packages/modules/booking/domain/booking.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 2,
+      "path": "packages/modules/booking/index.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "packages/modules/booking/test/helper.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "packages/modules/payment/application/charge.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "packages/modules/payment/application/refund.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "packages/modules/payment/helpers.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 2,
+      "path": "packages/modules/payment/index.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/api/src/main.ts",
+      "kind": "file",
+      "label": "apps/api/src/main.ts",
+      "path": "apps/api/src/main.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:apps/api/src/uses-test.ts",
+      "kind": "file",
+      "label": "apps/api/src/uses-test.ts",
+      "path": "apps/api/src/uses-test.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/booking/application/cancel.ts",
+      "kind": "file",
+      "label": "packages/modules/booking/application/cancel.ts",
+      "path": "packages/modules/booking/application/cancel.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/booking/application/create-booking.ts",
+      "kind": "file",
+      "label": "packages/modules/booking/application/create-booking.ts",
+      "path": "packages/modules/booking/application/create-booking.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/booking/application/self.ts",
+      "kind": "file",
+      "label": "packages/modules/booking/application/self.ts",
+      "path": "packages/modules/booking/application/self.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/booking/domain/booking.ts",
+      "kind": "file",
+      "label": "packages/modules/booking/domain/booking.ts",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/booking/index.ts",
+      "kind": "file",
+      "label": "packages/modules/booking/index.ts",
+      "path": "packages/modules/booking/index.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/booking/test/helper.ts",
+      "kind": "file",
+      "label": "packages/modules/booking/test/helper.ts",
+      "path": "packages/modules/booking/test/helper.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/payment/application/charge.ts",
+      "kind": "file",
+      "label": "packages/modules/payment/application/charge.ts",
+      "path": "packages/modules/payment/application/charge.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/payment/application/refund.ts",
+      "kind": "file",
+      "label": "packages/modules/payment/application/refund.ts",
+      "path": "packages/modules/payment/application/refund.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/payment/helpers.ts",
+      "kind": "file",
+      "label": "packages/modules/payment/helpers.ts",
+      "path": "packages/modules/payment/helpers.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/modules/payment/index.ts",
+      "kind": "file",
+      "label": "packages/modules/payment/index.ts",
+      "path": "packages/modules/payment/index.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../../../packages/modules/booking/application/create-booking.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/api/src/main.ts",
+          "range": {
+            "endColumn": 97,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:apps/api/src/main.ts",
+      "id": "imports|file:apps/api/src/main.ts|file:packages/modules/booking/application/create-booking.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/booking/application/create-booking.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../../../packages/modules/booking/test/helper.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/api/src/uses-test.ts",
+          "range": {
+            "endColumn": 78,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:apps/api/src/uses-test.ts",
+      "id": "imports|file:apps/api/src/uses-test.ts|file:packages/modules/booking/test/helper.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/booking/test/helper.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../../payment/application/refund.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "packages/modules/booking/application/cancel.ts",
+          "range": {
+            "endColumn": 62,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:packages/modules/booking/application/cancel.ts",
+      "id": "imports|file:packages/modules/booking/application/cancel.ts|file:packages/modules/payment/application/refund.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/payment/application/refund.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../domain/booking.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "packages/modules/booking/application/create-booking.ts",
+          "range": {
+            "endColumn": 53,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:packages/modules/booking/application/create-booking.ts",
+      "id": "imports|file:packages/modules/booking/application/create-booking.ts|file:packages/modules/booking/domain/booking.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/booking/domain/booking.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../../payment/index.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "packages/modules/booking/application/create-booking.ts",
+          "range": {
+            "endColumn": 49,
+            "endLine": 2,
+            "startColumn": 1,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:packages/modules/booking/application/create-booking.ts",
+      "id": "imports|file:packages/modules/booking/application/create-booking.ts|file:packages/modules/payment/index.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/payment/index.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../index.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "packages/modules/booking/application/self.ts",
+          "range": {
+            "endColumn": 45,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:packages/modules/booking/application/self.ts",
+      "id": "imports|file:packages/modules/booking/application/self.ts|file:packages/modules/booking/index.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/booking/index.ts"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "kata-fixture-validation",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "packages/modules/booking/domain/booking.ts",
+          "range": {
+            "endColumn": 45,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:packages/modules/booking/domain/booking.ts",
+      "id": "imports|file:packages/modules/booking/domain/booking.ts|?unresolved:kata-fixture-validation#",
+      "kind": "imports",
+      "reason": "package-not-installed",
+      "resolutionStatus": "unresolved",
+      "target": {
+        "specifier": "kata-fixture-validation"
+      },
+      "to": null
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "../../booking/index.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "packages/modules/payment/application/refund.ts",
+          "range": {
+            "endColumn": 55,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:packages/modules/payment/application/refund.ts",
+      "id": "imports|file:packages/modules/payment/application/refund.ts|file:packages/modules/booking/index.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/booking/index.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "./application/create-booking.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "packages/modules/booking/index.ts",
+          "range": {
+            "endColumn": 65,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:packages/modules/booking/index.ts",
+      "id": "re-exports|file:packages/modules/booking/index.ts|file:packages/modules/booking/application/create-booking.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/booking/application/create-booking.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "./domain/booking.ts",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "packages/modules/booking/index.ts",
+          "range": {
+            "endColumn": 52,
+            "endLine": 2,
+            "startColumn": 1,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:packages/modules/booking/index.ts",
+      "id": "re-exports|file:packages/modules/booking/index.ts|file:packages/modules/booking/domain/booking.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/booking/domain/booking.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "./application/charge.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "packages/modules/payment/index.ts",
+          "range": {
+            "endColumn": 50,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:packages/modules/payment/index.ts",
+      "id": "re-exports|file:packages/modules/payment/index.ts|file:packages/modules/payment/application/charge.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/payment/application/charge.ts"
+    },
+    {
+      "attributes": {
+        "specifier": "./application/refund.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "export-declaration",
+          "path": "packages/modules/payment/index.ts",
+          "range": {
+            "endColumn": 50,
+            "endLine": 2,
+            "startColumn": 1,
+            "startLine": 2
+          }
+        }
+      ],
+      "from": "file:packages/modules/payment/index.ts",
+      "id": "re-exports|file:packages/modules/payment/index.ts|file:packages/modules/payment/application/refund.ts",
+      "kind": "re-exports",
+      "resolutionStatus": "resolved",
+      "to": "file:packages/modules/payment/application/refund.ts"
+    }
+  ],
+  "diagnostics": []
+}

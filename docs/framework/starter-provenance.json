@@ -36,7 +36,7 @@
   },
   {
    "path": "README.md",
-   "local_sha256": "35b7606184fdc4034704de4ddb7a6567b3d032c763357879dd2e6c5fc9d5ea04",
+   "local_sha256": "3259a7eda602d75933ea48fc60516a8a3345f112fc8062f4e83720ad6900a509",
    "mode": "new",
    "lines_also_in_videoq": []
   },
@@ -143,7 +143,7 @@
   },
   {
    "path": "package.json",
-   "local_sha256": "274fa16e45ea46aad6e7a4453d9829cee8dc0d517557450933726d013ca995ca",
+   "local_sha256": "30a15ba79ec9587f8f414c44f4974feb7ea437c1124762ad3fa47a580a5fdbd9",
    "mode": "new",
    "lines_also_in_videoq": [
     {

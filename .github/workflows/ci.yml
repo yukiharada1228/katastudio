@@ -87,7 +87,8 @@ jobs:
         run: npm run build
 
   # Analyzer determinism on two OSes (E13-02, design §10.4): the same fixtures must enumerate and hash to the
-  # committed golden (tests/fixtures/analyzer/revisions.golden.json) on Linux and macOS.
+  # committed golden (tests/fixtures/analyzer/revisions.golden.json) on Linux and macOS, and the TypeScript
+  # analyzer's architecture goldens (E16-01) must hold on both.
   determinism:
     name: determinism (${{ matrix.os }})
     strategy:
@@ -108,3 +109,5 @@ jobs:
         run: npm ci --ignore-scripts
       - name: determinism tests (revision hash, fixture golden, visit orders)
         run: npm run test:determinism --workspace packages/analyzer-core
+      - name: architecture goldens (import edges and rule evaluation, visit orders; E16-01)
+        run: npm run test:determinism --workspace packages/analyzer-ts

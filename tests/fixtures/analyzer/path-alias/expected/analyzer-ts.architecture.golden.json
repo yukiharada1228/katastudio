@@ -1,0 +1,51 @@
+{
+  "diagnostics": [],
+  "edges": [
+    {
+      "from": "src/app.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "@/lib/format.ts",
+      "to": "src/lib/format.ts",
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "src/app.ts"
+          ],
+          "module": null
+        }
+      ]
+    },
+    {
+      "layer": "lib",
+      "modules": [
+        {
+          "files": [
+            "src/lib/format.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": true,
+  "revision": "sha256:01caee87b9d8cb672ce9a1de5fd9bf0fe88b0d01cd0ab88b1d9508946605d4bd",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 1,
+    "filesInScope": 2,
+    "unknown": 0,
+    "violations": 0,
+    "waived": 0
+  }
+}
