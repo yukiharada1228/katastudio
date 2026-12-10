@@ -15,7 +15,7 @@ export class ApiResponseError extends ApiError {
 }
 
 function isJson(response: Response): boolean {
-  const mediaType = response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  const mediaType = response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase();
   return mediaType === 'application/json' || Boolean(mediaType?.endsWith('+json'));
 }
 

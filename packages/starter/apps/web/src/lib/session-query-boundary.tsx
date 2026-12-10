@@ -28,6 +28,9 @@ export function SessionQueryBoundary({ userId, children, initialQueryClient = ap
     // Emptying the old client is not enough on its own: a request of the previous user that is still running
     // settles into the client it started with. That client is therefore retired, and the new user gets a new one.
     active.client.clear();
+    // The new client replaces the module-wide one (an external store), so it is created here, after the commit,
+    // not during render; the boundary renders nothing in between (react-hooks/set-state-in-effect, E38-03).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setActive({ owner: userId, client: replaceAppQueryClient() });
   }, [ownerChanged, active.client, userId]);
 

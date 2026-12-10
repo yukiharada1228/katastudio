@@ -5,6 +5,7 @@
     "types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types"]
   },
   "include": ["apps/api/src/**/*.ts", "packages/**/*.ts", "test/**/*.ts"],
-  // Run by Node (they spawn tsc and ESLint): tsconfig.node.json. Web tests (jsdom, DOM types): tsconfig.web.json.
-  "exclude": ["test/boundaries/**", "test/web/**", "test/fixtures/*/apps/web/**"]
+  // Run by Node (they spawn tsc and ESLint): tsconfig.node.json. Web tests (jsdom): tsconfig.web-test.json. Web
+  // screens of the fixtures (DOM types): tsconfig.web.json.
+  "exclude": ["test/boundaries/**", "test/quality/**", "test/web/**", "test/fixtures/*/apps/web/**"]
 }

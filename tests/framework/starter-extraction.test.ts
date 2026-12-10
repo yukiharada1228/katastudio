@@ -3,12 +3,16 @@
 // excluded dependencies and design-system paths (AT02), secrets / environment values (security), the dependency
 // allowlist and the license boundary. The starter's own typecheck / lint / test / build run in its own CI job.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const STARTER = 'packages/starter';
 const SKIP = new Set(['node_modules', 'dist', '.wrangler']);
+// Output of the starter's own tools, ignored only at the starter root (`/storybook-static/` etc. in its .gitignore).
+// Skipping these names at every depth would hide a source directory such as `apps/api/src/logs/` from the scans.
+const SKIP_AT_ROOT = new Set(['storybook-static', 'logs', 'debug-storybook.log']);
 
 type Mode = 'verbatim' | 'split' | 'new' | 'not-source';
 interface Entry {
@@ -57,11 +61,11 @@ const manifest = JSON.parse(readFileSync(`${STARTER}/package.json`, 'utf8')) as 
 const lock = JSON.parse(readFileSync(`${STARTER}/package-lock.json`, 'utf8')) as { packages: Record<string, { version?: string; name?: string }> };
 
 const sha = (p: string) => createHash('sha256').update(readFileSync(p)).digest('hex');
-const walk = (dir: string): string[] =>
+const walk = (dir: string, root = STARTER): string[] =>
   readdirSync(dir).flatMap((n) => {
-    if (SKIP.has(n)) return [];
+    if (SKIP.has(n) || (dir === root && SKIP_AT_ROOT.has(n))) return [];
     const p = join(dir, n);
-    return statSync(p).isDirectory() ? walk(p) : [relative(STARTER, p).split(sep).join('/')];
+    return statSync(p).isDirectory() ? walk(p, root) : [relative(root, p).split(sep).join('/')];
   });
 const files = walk(STARTER).sort();
 const owner = (file: string): PathRow | undefined => {
@@ -76,6 +80,21 @@ const copied = prov.files.filter((e) => e.mode === 'verbatim' || e.mode === 'spl
 // text files written or copied by the extraction (the allowlist names excluded packages on purpose; the lockfile is checked by name)
 const textFiles = files.filter((f) => !['dependency-allowlist.json', 'package-lock.json', 'LICENSE'].includes(f));
 const text = (f: string) => readFileSync(join(STARTER, f), 'utf8');
+
+describe('the file walk behind the scans', () => {
+  it('skips tool output only at the starter root, so a nested source directory with the same name is scanned', () => {
+    const root = mkdtempSync(join(tmpdir(), 'starter-walk-'));
+    try {
+      for (const f of ['logs/a.log', 'storybook-static/index.html', 'debug-storybook.log', 'apps/api/src/logs/x.ts', 'apps/web/storybook-static/y.ts', 'node_modules/z/index.js', 'apps/web/node_modules/z/index.js']) {
+        mkdirSync(join(root, f, '..'), { recursive: true });
+        writeFileSync(join(root, f), '');
+      }
+      expect(walk(root, root).sort()).toEqual(['apps/api/src/logs/x.ts', 'apps/web/storybook-static/y.ts']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+});
 
 describe('provenance of the extraction (AT04, ADR-005 condition (1))', () => {
   it('records the fixed VideoQ commit of the inventory and every file it lists exists', () => {

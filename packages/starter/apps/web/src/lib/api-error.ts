@@ -4,7 +4,7 @@ import type { AppRouter } from '../../../api/src/router';
 /** Application-level error for raw HTTP and local validation. */
 export class ApiError extends Error {
   code: string;
-  params?: Record<string, unknown>;
+  params?: Record<string, unknown> | undefined;
   details?: unknown;
 
   constructor(message: string, code: string, params?: Record<string, unknown>, details?: unknown) {

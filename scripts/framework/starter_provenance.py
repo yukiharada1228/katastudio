@@ -34,9 +34,13 @@ NOT_SOURCE = {
 
 # local path (under packages/starter) -> (VideoQ path, change or None for a verbatim copy)
 COPIED = {
-    'packages/shared/application-errors.ts': ('apps/api/src/application/errors.ts', None),
+    'packages/shared/application-errors.ts': (
+        'apps/api/src/application/errors.ts',
+        'E38-02 x E38-03 integration: the constructor parameter properties (kind, code, details, expose) became '
+        'field declarations assigned in the constructor (same parameters, order, defaults and fields), because the '
+        'web code reaches this file through `import type { AppRouter }` and tsconfig.web.json sets '
+        'erasableSyntaxOnly; the failure kinds and the helper functions are unchanged'),
     'packages/shared/text-value.ts': ('packages/domain/src/text-value.ts', None),
-    'packages/platform/db/d1-connection.ts': ('apps/api/src/db/d1/connection.ts', None),
     'packages/platform/trpc/transport-limits.ts': ('packages/trpc/src/transport-limits.ts', None),
     'packages/platform/trpc/init.ts': (
         'packages/trpc/src/init.ts',
@@ -57,6 +61,13 @@ COPIED = {
         'added toTrpcFailure, which applies normalizeError to the cause of a failed procedure; normalizeError '
         'passes details only for an exposed failure (VideoQ passed them always; E09-02 review: the HTTP handler '
         'already dropped them)'),
+    'packages/platform/db/mutation-receipts.ts': (
+        'apps/api/src/db/schema/sqlite/mutation-receipts.ts',
+        'E09-05: the `mutationReceipts` table became the column factory `mutationReceiptColumns()` (no '
+        'sqliteTable import): ADR-041 lists every table from a module public entry in apps/api/src/db-schema.ts, so '
+        'each module declares its own guard table (`sqliteTable("<module>_mutation_receipts", mutationReceiptColumns())`) '
+        'and the starter itself has no table; `resource_id` is text instead of integer (generated apps use text ids); '
+        'the doc comment and the other columns are unchanged'),
     'packages/platform/validation/text-value.ts': (
         'packages/trpc/src/text-value.ts',
         "import renamed from the VideoQ workspace package '@videoq/domain/text-value' to the relative "
@@ -67,11 +78,13 @@ COPIED = {
     'apps/web/src/lib/api-error.ts': (
         'apps/web/src/lib/api-error.ts',
         "import of the AppRouter type changed from the VideoQ workspace package '@videoq/trpc' to the app's own "
-        "'../../../api/src/router' (type-only, ADR-041 arch/dep/web-type-only)"),
+        "'../../../api/src/router' (type-only, ADR-041 arch/dep/web-type-only); `params` is typed "
+        "`Record<string, unknown> | undefined` (exactOptionalPropertyTypes in tsconfig.web.json, E38-03)"),
     'apps/web/src/lib/json-fetch.ts': (
         'apps/web/src/lib/jsonFetch.ts',
         "import of the i18n instance changed from the path alias '@/i18n/config' to the relative '../i18n/config' "
-        "(the starter defines no path alias)"),
+        "(the starter defines no path alias); the first part of the content-type is read with `?.` "
+        "(noUncheckedIndexedAccess in tsconfig.web.json, E38-03)"),
     'apps/web/src/lib/trpc-client.ts': (
         'apps/web/src/lib/trpc.ts',
         'kept createUnauthorizedHandler, the fetch wrapper around fetchJsonResponse (401 notification, a proxy 401 '
@@ -84,7 +97,9 @@ COPIED = {
         "API_URL from apiConfig.ts (VITE_API_URL or a localhost default) became the same-origin '/api'; "
         "credentials 'include' became 'same-origin'; TRPC_MAX_BATCH_SIZE became a local constant pinned to the "
         "server's value by a test (the web layer imports no server code at runtime); the fetch default reads the "
-        'global fetch at call time; @/ imports became relative'),
+        'global fetch at call time; @/ imports became relative; the request init passed to fetchJsonResponse is '
+        'asserted as RequestInit (tRPC types its signal as AbortSignal | undefined, which exactOptionalPropertyTypes '
+        'in tsconfig.web.json rejects, E38-03)'),
     'apps/web/src/lib/cache.ts': (
         'apps/web/src/lib/cacheInvalidation.ts',
         'kept refreshQuery only; removed the VideoQ-specific invalidation helpers (usage, chat, courses, videos, '
@@ -196,6 +211,7 @@ def build(videoq):
         entries.append(e)
     return {
         'issue': 'E09-02',
+        'updated_by': ['E09-05'],
         'source': {'repository': 'https://github.com/videoq-jp/videoq', 'commit': commit},
         'rules': 'ADR-005 condition (1); scripts/framework/starter_provenance.py (same conditions as spikes/e09-03/tools/provenance.py)',
         'license_note': 'Copied parts are the author\'s own VideoQ code, which the author permitted to be provided under MIT (LICENSING.md, ADR-049). Files with non-author commits or lines, or with AI-tool Co-authored-by trailers, were not copied.',

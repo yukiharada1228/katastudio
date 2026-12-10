@@ -11,6 +11,7 @@ import i18n from "../../apps/web/src/i18n/config";
 import * as queryClientModule from "../../apps/web/src/lib/query-client";
 import { BookingApp } from "../fixtures/booking/apps/web/src/app";
 import { trpc } from "../fixtures/booking/apps/web/src/lib/trpc";
+import { MAX_LIST_LIMIT } from "../fixtures/booking/packages/modules/booking/application/list-bookings";
 import type { ActiveBooking } from "../fixtures/booking/packages/modules/booking/domain/booking";
 import { deferred, serveFixtureApi, trpcErrorResponse } from "./fixture-api";
 
@@ -62,7 +63,7 @@ describe("query and mutation through the typed tRPC client", () => {
       { id: "bk-1", slot: "2026-12-24T19:00", partySize: 4, status: "active" },
     ]);
     // The cache agrees with the server.
-    expect(await api.repository().list()).toEqual([{ id: "bk-1", slot: "2026-12-24T19:00", partySize: 4, status: "active" }]);
+    expect(await api.repository().list(MAX_LIST_LIMIT)).toEqual([{ id: "bk-1", slot: "2026-12-24T19:00", partySize: 4, status: "active" }]);
   });
 
   it("a cancellation updates its row in place, without fetching the list again", async () => {
@@ -86,7 +87,7 @@ describe("query and mutation through the typed tRPC client", () => {
     await book("2026-12-25T12:30", 9);
     expect((await screen.findByRole("alert")).textContent).toBe("Party size must be between 1 and 8.");
     expect(screen.getAllByRole("listitem")).toHaveLength(1);
-    expect(await api.repository().list()).toHaveLength(1);
+    expect(await api.repository().list(MAX_LIST_LIMIT)).toHaveLength(1);
   });
 });
 
@@ -127,7 +128,7 @@ describe("loading, errors and the network", () => {
     const api = serveFixtureApi();
     const list = api.repository().list.bind(api.repository());
     let failing = true;
-    api.repository().list = () => (failing ? Promise.reject(new Error("db down: canary-91c2")) : list());
+    api.repository().list = (limit) => (failing ? Promise.reject(new Error("db down: canary-91c2")) : list(limit));
     renderApp("/bookings");
     expect(screen.getByRole("status").textContent).toBe("Loading…");
     const alert = await screen.findByRole("alert");

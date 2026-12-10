@@ -50,6 +50,8 @@ describe("booking use-cases with the in-memory port", () => {
       list: () => Promise.reject(new Error("must not be called")),
       add: () => Promise.reject(new Error("must not be called")),
       markCancelled: () => Promise.reject(new Error("must not be called")),
+      reschedule: () => Promise.reject(new Error("must not be called")),
+      remove: () => Promise.reject(new Error("must not be called")),
     };
     const d = deps(untouched);
     expect(await getBooking(d, "nope")).toEqual({ ok: false, error: { kind: "not-found" } });
@@ -89,6 +91,7 @@ describe("ports and use-cases carry domain types only (no ORM or HTTP type)", ()
   it("BookingRepository speaks in domain values", () => {
     expectTypeOf<BookingRepository["findById"]>().parameters.toEqualTypeOf<[BookingId]>();
     expectTypeOf<BookingRepository["findById"]>().returns.toEqualTypeOf<Promise<Booking | null>>();
+    expectTypeOf<BookingRepository["list"]>().parameters.toEqualTypeOf<[number]>();
     expectTypeOf<BookingRepository["list"]>().returns.toEqualTypeOf<Promise<readonly Booking[]>>();
     expectTypeOf<BookingRepository["add"]>().parameters.toEqualTypeOf<[ActiveBooking]>();
     expectTypeOf<BookingRepository["markCancelled"]>().parameters.toEqualTypeOf<[CancelledBooking]>();

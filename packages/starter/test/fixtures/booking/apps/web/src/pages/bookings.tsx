@@ -5,7 +5,8 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { upsertListItem } from "../lib/cache";
-import { errorMessage, QueryStatus } from "../lib/query-status";
+import { errorMessage } from "../lib/error-message";
+import { QueryStatus } from "../lib/query-status";
 import { trpc } from "../lib/trpc";
 
 export function BookingsPage(): ReactNode {

@@ -1,4 +1,5 @@
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
+import react from "@vitejs/plugin-react-swc";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -19,9 +20,11 @@ export default defineConfig({
         test: {
           name: "workers",
           include: ["test/**/*.test.ts"],
-          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "**/node_modules/**"],
+          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "test/quality/**", "**/node_modules/**"],
           // The tests run inside workerd, which has no access to a module cache on the host disk.
           fsModuleCache: false,
+          // The first request in a fresh workerd isolate compiles the whole app; on a busy machine that alone can take over 5s.
+          testTimeout: 30_000,
         },
       },
       {
@@ -34,21 +37,34 @@ export default defineConfig({
         },
       },
       {
-        // Web base and the booking fixture's screens (E38-02): jsdom, Testing Library, the fixture API in-process.
-        test: {
-          name: "web",
-          environment: "jsdom",
-          include: ["test/web/**/*.test.ts", "test/web/**/*.test.tsx"],
-          setupFiles: ["test/web/setup.ts"],
-        },
-      },
-      {
         // Boundary checks: run tsc and ESLint on a copy of the template with a forbidden import added.
         test: {
           name: "boundaries",
           environment: "node",
           include: ["test/boundaries/**/*.test.ts"],
           testTimeout: 180_000,
+        },
+      },
+      {
+        // Quality setup (E38-03): pinned toolchain versions, and tsc / ESLint failing on injected errors.
+        test: {
+          name: "quality",
+          environment: "node",
+          include: ["test/quality/**/*.test.ts"],
+          testTimeout: 180_000,
+        },
+      },
+      {
+        // Web components (E38-03), the web base and the booking fixture's screens (E38-02, the fixture API served
+        // in-process): React in jsdom with Testing Library. Stories run in a real browser through
+        // vitest.storybook.config.ts (`npm run test:storybook`).
+        plugins: [react({ disableOxcRecommendation: true })],
+        test: {
+          name: "web",
+          environment: "jsdom",
+          include: ["apps/web/src/**/*.test.{ts,tsx}", "test/web/**/*.test.{ts,tsx}"],
+          setupFiles: ["test/web/setup.ts"],
+          css: true,
         },
       },
     ],

@@ -28,9 +28,9 @@
 | [ADR-020](ADR-020.md) | Better Auth Google OAuth・session・三認証境界 | deferred | E05-S01 | AUTH-01, AUTH-04 |
 | [ADR-021](ADR-021.md) | 初期テンプレート版・初期化冪等性・readiness | proposed | E09-04, E30-01, E30-02 | INIT-01, INIT-02, INIT-04 |
 | [ADR-022](ADR-022.md) | owner／project隔離・user／global quota・別端末復元 | proposed | E04-03, E22-01 | AUTH-02, AUTH-03, TENANT-01 |
-| [ADR-023](ADR-023.md) | 公式モジュール配布・manifest／lock・ソース配置 | proposed | E32-01 | MOD-01, MOD-02 |
+| [ADR-023](ADR-023.md) | 公式モジュール配布・manifest／lock・ソース配置 | accepted | E32-01 | MOD-01, MOD-02 |
 | [ADR-024](ADR-024.md) | 追加の排他・journal・復旧とDBの整合 | accepted | E32-12, E32-03 | MOD-03 |
-| [ADR-025](ADR-025.md) | CLI独立実行と外部権限・秘密境界 | proposed | E32-01, E32-04 | MOD-01, MOD-05 |
+| [ADR-025](ADR-025.md) | CLI独立実行と外部権限・秘密境界 | accepted | E32-01, E32-04 | MOD-01, MOD-05 |
 | [ADR-026](ADR-026.md) | モジュール更新・削除・第三者registryの信頼モデル | proposed | E34-04, E34-05 | MOD-08, MOD-10 |
 | [ADR-027](ADR-027.md) | 機能生成CLI・構造契約・粒度 | proposed | E35-01 | ARC-01 |
 | [ADR-028](ADR-028.md) | Claude Code Hooksの対応版・診断返却・停止条件 | proposed | E37-01 | AG-06 |

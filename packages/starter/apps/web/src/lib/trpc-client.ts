@@ -66,7 +66,8 @@ export function createAppTrpcClient<TRouter extends AnyRouter>(settings: AppTrpc
     async fetch(url, requestInit) {
       let response: Response
       try {
-        response = await fetchJsonResponse(url, { ...requestInit, credentials: 'same-origin' }, fetchFn)
+        // tRPC types `signal` as `AbortSignal | undefined`; RequestInit (exactOptionalPropertyTypes) wants `AbortSignal | null`.
+        response = await fetchJsonResponse(url, { ...requestInit, credentials: 'same-origin' } as RequestInit, fetchFn)
       } catch (error) {
         if (error instanceof ApiResponseError && error.status === 401) await notifyUnauthorized(undefined)
         throw error

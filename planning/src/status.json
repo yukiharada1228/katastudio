@@ -161,5 +161,23 @@
  "E10-03": {
   "status": "done",
   "pr": "#320"
+ },
+ "E32-01": {
+  "status": "done",
+  "outcome": "go",
+  "pr": "#324"
+ },
+ "E16-01": {
+  "status": "done",
+  "pr": "#326"
+ },
+ "E39-06": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#327"
+ },
+ "E10-02": {
+  "status": "done",
+  "pr": "#325"
  }
 }

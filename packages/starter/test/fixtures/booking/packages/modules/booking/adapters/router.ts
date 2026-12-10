@@ -11,12 +11,22 @@ import type { Result } from "../../../shared/result";
 import { publicProcedure, t } from "../../../platform/trpc/init";
 import { cancelBooking } from "../application/cancel-booking";
 import { createBooking } from "../application/create-booking";
+import { deleteBooking } from "../application/delete-booking";
 import type { BookingFailure } from "../application/failures";
 import { getBooking } from "../application/get-booking";
-import type { BookingDeps } from "../application/ports";
-import type { Booking } from "../domain/booking";
 import { listBookings } from "../application/list-bookings";
-import { bookingIdInput, bookingListOutput, bookingOutput, createBookingInput } from "../contracts";
+import type { BookingDeps } from "../application/ports";
+import { updateBooking } from "../application/update-booking";
+import type { Booking } from "../domain/booking";
+import {
+  bookingIdInput,
+  bookingListOutput,
+  bookingOutput,
+  createBookingInput,
+  deletedBookingOutput,
+  listBookingsInput,
+  updateBookingInput,
+} from "../contracts";
 
 interface BookingView {
   readonly id: string;
@@ -35,6 +45,8 @@ function toApplicationError(failure: BookingFailure): ApplicationError {
       return validationFailure(`Party size must be between 1 and ${failure.max}.`, "INVALID_PARTY_SIZE");
     case "already-cancelled":
       return conflict("The booking is already cancelled.", "ALREADY_CANCELLED");
+    case "invalid-limit":
+      return validationFailure(`Limit must be between 1 and ${failure.max}.`, "INVALID_LIMIT");
     case "not-found":
       return notFound("Booking not found.", "BOOKING_NOT_FOUND");
     case "storage-unavailable":
@@ -42,18 +54,17 @@ function toApplicationError(failure: BookingFailure): ApplicationError {
   }
 }
 
+function unwrap<T>(result: Result<T, BookingFailure>): T {
+  if (!result.ok) throw toApplicationError(result.error);
+  return result.value;
+}
+
 function toView({ id, slot, partySize, status }: Booking): BookingView {
   return { id, slot, partySize, status };
 }
 
 function view(result: Result<Booking, BookingFailure>): BookingView {
-  if (!result.ok) throw toApplicationError(result.error);
-  return toView(result.value);
-}
-
-function listView(result: Result<readonly Booking[], BookingFailure>): BookingView[] {
-  if (!result.ok) throw toApplicationError(result.error);
-  return result.value.map(toView);
+  return toView(unwrap(result));
 }
 
 export function bookingRouter(deps: BookingDeps) {
@@ -66,12 +77,23 @@ export function bookingRouter(deps: BookingDeps) {
       .input(bookingIdInput)
       .output(bookingOutput)
       .mutation(async ({ input }): Promise<BookingView> => view(await cancelBooking(deps, input.id))),
-    list: publicProcedure
-      .output(bookingListOutput)
-      .query(async (): Promise<BookingView[]> => listView(await listBookings(deps))),
     get: publicProcedure
       .input(bookingIdInput)
       .output(bookingOutput)
       .query(async ({ input }): Promise<BookingView> => view(await getBooking(deps, input.id))),
+    list: publicProcedure
+      .input(listBookingsInput)
+      .output(bookingListOutput)
+      .query(async ({ input }): Promise<BookingView[]> => unwrap(await listBookings(deps, input?.limit)).map(toView)),
+    update: publicProcedure
+      .input(updateBookingInput)
+      .output(bookingOutput)
+      .mutation(async ({ input }): Promise<BookingView> =>
+        view(await updateBooking(deps, input.id, { slot: input.slot, partySize: input.partySize })),
+      ),
+    delete: publicProcedure
+      .input(bookingIdInput)
+      .output(deletedBookingOutput)
+      .mutation(async ({ input }): Promise<{ id: string }> => unwrap(await deleteBooking(deps, input.id))),
   });
 }

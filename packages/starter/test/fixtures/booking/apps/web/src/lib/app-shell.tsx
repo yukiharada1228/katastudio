@@ -1,2 +1,2 @@
 // Shim: the starter's own file of the same path (see the fixture README).
-export * from "../../../../../../../apps/web/src/lib/app-shell";
+export { AppShell, type AppShellProps } from "../../../../../../../apps/web/src/lib/app-shell";

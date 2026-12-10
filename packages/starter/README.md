@@ -1,9 +1,10 @@
 # kata-starter
 
 The template of a KataStudio generated app. This version holds the API base (a Hono app on Cloudflare Workers,
-run locally with workerd, tRPC procedures with Zod input/output, the error contract and the composition root) and
-the web base (React Router in declarative mode, TanStack Query, the tRPC client, i18next), without UI components.
-Persistence, authentication, the welcome screen, the design system and the quality setup are added by later steps.
+run locally with workerd, tRPC procedures with Zod input/output, the error contract and the composition root), the
+persistence base (Drizzle on a local D1 database) and the web base (React Router in declarative mode, TanStack
+Query, the tRPC client, i18next), without UI components. The quality setup is in place. The initial migration,
+authentication, the welcome screen and the design system are added by later steps.
 
 ## Layout (ADR-041)
 
@@ -20,9 +21,9 @@ Persistence, authentication, the welcome screen, the design system and the quali
 | `apps/web/src/lib/` | `trpc-client.ts` (transport, 401 notification), `query-client.ts`, `session-query-boundary.tsx` (one cache per user), `cache.ts` (writes after a mutation), `query-status.tsx` (loading / offline / error), `use-unauthorized-navigation.ts`, `app-shell.tsx` |
 | `apps/web/src/i18n/` | i18next setup and messages (ja, en) |
 | `packages/modules/<context>/` | A module: `domain/`, `application/`, `adapters/` (incl. `router.ts`), `contracts.ts`, `index.ts` |
-| `packages/platform/` | Technical base: tRPC init and error mapping, HTTP error contract, D1 connection, input parts |
+| `packages/platform/` | Technical base: tRPC init and error mapping, HTTP error contract, D1 connection (`db/`), input parts |
 | `packages/shared/` | Pure shared types: `result.ts` (`Result`), `domain-kit.ts` (type-only markers of domain elements, ADR-007), application errors, text values |
-| `test/fixtures/booking/` | Example module with a port (domain, use-cases, Drizzle and in-memory adapters, composition) and its screens (`apps/web`: list, create, cancel, detail). A fixture, not shipped |
+| `test/fixtures/booking/` | Example module with a port and full CRUD (domain, use-cases, Drizzle and in-memory adapters, composition) and its screens (`apps/web`: list, create, cancel, detail). A fixture, not shipped |
 
 ## Boundaries (E10-02)
 
@@ -38,6 +39,35 @@ Persistence, authentication, the welcome screen, the design system and the quali
   without packages), `npm run lint` (import restrictions of the inner layers, interim until the rule analyzer) and
   `test/boundaries/` (both fail on an injected drizzle-orm / hono import; a relative path into `node_modules` and
   triple-slash references are caught by ESLint only). See `test/fixtures/booking/README.md`.
+
+## Persistence (E09-05)
+
+Drizzle ORM (`drizzle-orm` 1.0.0-rc.6, ADR-016) on the D1 binding `DB`, local only (ADR-050).
+
+| Path | Role |
+|---|---|
+| `packages/platform/db/db.ts` | The `Db` type that persistence adapters receive. Only the composition root (`apps/api/src/composition.ts`) creates the database, with `drizzle(env.DB)`; it is the only file that imports `drizzle-orm/d1` or passes the binding (ADR-019 D-2 (a)/(e)), so there is no connection helper to call |
+| `packages/platform/db/d1-binding.ts` | `MissingD1BindingError`: the composition root throws it when `DB` is not bound, so the API fails by name (logged as `"errorName":"MissingD1BindingError"`, answered with the fixed 500) instead of at the first query |
+| `packages/platform/db/mutation-receipts.ts` | Columns of a guard table for receipt-gated batches. A module that needs one declares `sqliteTable("<module>_mutation_receipts", mutationReceiptColumns())` in its `adapters/schema.ts` |
+| `packages/modules/<context>/adapters/schema.ts` | The module's tables; `apps/api/src/db-schema.ts` re-exports them from each module's `index.ts` |
+
+The starter itself has no table and no data: the example CRUD lives in `test/fixtures/booking/`.
+
+Rules (ADR-019, ADR-005 condition (5)):
+
+- Queries use the Drizzle builders (`select`, `insert`, `update`, `delete`, `$count`, `batch`). No `db.transaction`
+  (it always fails on D1), no `db.run/all/get/values`, no `$client`, no `sql.raw` / `sql.identifier` / `sql.join`,
+  and no call on the D1 binding. Only the composition root passes the binding, to `drizzle()`.
+- A `sql` fragment is allowed only in a persistence adapter or a schema file, and only in the forms of ADR-019 D-3
+  (an expression of allowed functions and operators, or a single constant / primitive interpolation).
+- Several statements that must succeed or fail together go in one `db.batch([...])` (one implicit transaction in
+  D1). When the later statements depend on a precondition, the first statement inserts a guard row only if the
+  precondition holds (`INSERT … SELECT … WHERE`), the later statements only touch the rows the guard names, and the
+  last one deletes the guard with `returning`: one row back means the batch applied, none means the precondition did
+  not hold and nothing changed. See `reschedule` in
+  `test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts`.
+- Tables come from migrations generated by drizzle-kit and applied by wrangler (ADR-016; `db:generate` is E26-02,
+  the initial migration E09-04). Nothing creates tables at startup.
 
 ## Web base (E38-02)
 
@@ -67,13 +97,48 @@ Persistence, authentication, the welcome screen, the design system and the quali
 
 ```sh
 npm ci            # .npmrc keeps dependency install scripts off
-npm run typecheck
+npm run typecheck # native TypeScript 7 (`tsc`) on every tsconfig, see "Quality setup"
 npm run lint
 npm test          # API and adapters inside workerd with a local D1 database; domain and use-cases in Node
                   # without I/O (*.unit.test.ts); boundary checks on a copy of the template (test/boundaries);
-                  # web base and the fixture's screens in jsdom against the fixture API in-process (test/web)
+                  # web base, web components and the fixture's screens in jsdom with Testing Library against the
+                  # fixture API in-process (test/web); quality checks (test/quality)
 npm run build     # wrangler deploy --dry-run --outdir dist (bundles locally, uploads nothing), then the web
                   # bundle with Vite into dist/web
+npm run build-storybook   # static Storybook in storybook-static/ (telemetry off)
+npx playwright install chromium   # once, for the story tests
+npm run test:storybook    # every story as a browser test in headless Chromium: play functions and accessibility
+npm run storybook         # Storybook dev server on 127.0.0.1:6006 (update check off: --no-version-updates)
 ```
+
+## Quality setup (E38-03)
+
+All versions are fixed by `dependency-allowlist.json` (ADR-031).
+
+- TypeScript: `tsc` is the native TypeScript 7 (`@typescript/native`); ESLint (typescript-eslint) uses the
+  TypeScript 6 API (`typescript`, an alias of `@typescript/typescript6`, which every `typescript` peer resolves to
+  through `overrides`).
+- tsconfig files: `tsconfig.json` (Workers code), `tsconfig.inner.json` (inner layers), `tsconfig.test.json`
+  (workerd tests), `tsconfig.node.json` (tool configs and Node tests), `tsconfig.web.json` (web app code, DOM,
+  `skipLibCheck: false`), `tsconfig.web-test.json` (web tests), `tsconfig.storybook.json` (`.storybook` and stories,
+  `skipLibCheck: true`, because Storybook's own type definitions fail to check), `tsconfig.web-fixture.json` (the
+  booking fixture's screens and the web tests that serve its API, `skipLibCheck: true`: their `AppRouter` reaches
+  the fixture's Drizzle adapter, and the drizzle-orm 1.0.0-rc.6 type definitions fail to check on their own).
+- Server files that the web code reaches through `import type { AppRouter }` are part of the web Program, so they
+  must also pass its options (e.g. no constructor parameter properties under `erasableSyntaxOnly`).
+- ESLint: type-aware typescript-eslint everywhere, plus React hooks, fast-refresh and browser globals for
+  `apps/web`, the fixtures' `apps/web`, `test/web` and `.storybook`.
+- Vitest projects (`vitest.config.ts`): `workers`, `unit`, `boundaries`, `quality`, `web` (jsdom,
+  `test/web/setup.ts` registers the jest-dom matchers and gives each test a fresh query cache, English messages
+  and an online browser). Stories run through `vitest.storybook.config.ts`
+  (`@storybook/addon-vitest`, `@vitest/browser-playwright`).
+- Storybook 10 (`.storybook/`): React + Vite with the docs, a11y (`test: "error"`) and vitest addons. Stories are
+  read from `apps/web/src` and `test/web`.
+- CSS: Tailwind CSS v4 through PostCSS (`postcss.config.mjs`). The app's CSS entry comes with the design system.
+- `storybook dev` checks storybook.js.org for a new version once a day unless `--no-version-updates` is given
+  (telemetry settings do not stop it). The `storybook` script passes it; keep it when you change the script.
+- Use only `storybook dev` and `storybook build` (the npm scripts). Other Storybook subcommands (`--version`, `add`,
+  `upgrade`, `init`, …) download `@storybook/cli` or `create-storybook` through npx, outside the lockfile.
+- `test/web/probe/` is a small component with a test and stories that exercise all of the above. It is not app code.
 
 Everything runs locally. No Cloudflare account, login or remote resource is used.

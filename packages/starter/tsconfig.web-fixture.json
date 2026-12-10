@@ -1,0 +1,21 @@
+{
+  // The booking fixture's screens (test/fixtures/*/apps/web) and the web tests that serve the fixture API
+  // in-process (test/web/fixture-*). Same rules as tsconfig.web-test.json except skipLibCheck: the fixture's
+  // `import type { AppRouter }` reaches the booking module's public entry, which exports its Drizzle adapter and
+  // tables, so this Program loads drizzle-orm 1.0.0-rc.6. Its type definitions fail to check on their own
+  // (mysql-core/db.d.ts and sqlite-core/db.d.ts name types that are not declared; d1/*.d.ts need the Workers
+  // globals), as they would in tsconfig.json, which skips them too. The starter's own web code and tests do not load
+  // drizzle-orm and stay under skipLibCheck false (tsconfig.web.json, tsconfig.web-test.json; ADR-032 (14)).
+  "extends": "./tsconfig.web-test.json",
+  "compilerOptions": {
+    "skipLibCheck": true
+  },
+  "include": [
+    "test/fixtures/*/apps/web/src/**/*.ts",
+    "test/fixtures/*/apps/web/src/**/*.tsx",
+    "test/web/fixture-*.ts",
+    "test/web/fixture-*.tsx",
+    "test/web/jest-dom.d.ts"
+  ],
+  "exclude": []
+}

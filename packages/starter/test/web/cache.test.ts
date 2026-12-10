@@ -7,7 +7,7 @@ import i18n from "../../apps/web/src/i18n/config";
 import { refreshQuery, upsertListItem } from "../../apps/web/src/lib/cache";
 import { ApiResponseError } from "../../apps/web/src/lib/json-fetch";
 import { createAppQueryClient } from "../../apps/web/src/lib/query-client";
-import { errorMessage } from "../../apps/web/src/lib/query-status";
+import { errorMessage } from "../../apps/web/src/lib/error-message";
 
 const key = ["booking", "list"] as const;
 const item = (id: string, label: string) => ({ id, label });

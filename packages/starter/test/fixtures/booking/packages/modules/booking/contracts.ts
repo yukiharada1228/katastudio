@@ -12,6 +12,12 @@ export const bookingIdInput = z.object({
   id: textValueSchema.min(1, "Id is required.").max(64, "Id must be at most 64 characters."),
 });
 
+export const updateBookingInput = bookingIdInput.extend(createBookingInput.shape);
+
+export const listBookingsInput = z
+  .object({ limit: z.number().int().min(1, "Limit must be at least 1.").max(100, "Limit must be at most 100.").optional() })
+  .optional();
+
 export const bookingOutput = z.object({
   id: z.string(),
   slot: z.string(),
@@ -20,3 +26,5 @@ export const bookingOutput = z.object({
 });
 
 export const bookingListOutput = z.array(bookingOutput);
+
+export const deletedBookingOutput = z.object({ id: z.string() });
