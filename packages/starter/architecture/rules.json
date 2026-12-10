@@ -2,8 +2,32 @@
   "version": "architecture-rules@1",
   "description": "Generated app layout of ADR-041 (modules by context). kata check reads this file; the Studio verified result uses the policy fixed in the kata package (docs/framework/conventions.md).",
   "sources": {
-    "include": ["apps/*/src/**/*.ts", "apps/*/src/**/*.tsx", "packages/**/*.ts", "packages/**/*.tsx"],
-    "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/test/**", "**/node_modules/**"]
+    "include": [
+      "apps/*/src/**/*.ts",
+      "apps/*/src/**/*.tsx",
+      "apps/*/src/**/*.mts",
+      "apps/*/src/**/*.cts",
+      "apps/*/src/**/*.js",
+      "apps/*/src/**/*.jsx",
+      "apps/*/src/**/*.mjs",
+      "apps/*/src/**/*.cjs",
+      "packages/**/*.ts",
+      "packages/**/*.tsx",
+      "packages/**/*.mts",
+      "packages/**/*.cts",
+      "packages/**/*.js",
+      "packages/**/*.jsx",
+      "packages/**/*.mjs",
+      "packages/**/*.cjs"
+    ],
+    "exclude": [
+      "packages/shared/test/**",
+      "packages/platform/test/**",
+      "packages/modules/{module}/test/**",
+      "**/*.test.ts",
+      "**/*.test.tsx",
+      "**/node_modules/**"
+    ]
   },
   "layers": [
     { "name": "shared", "description": "Pure shared types and functions (Result etc.)", "include": ["packages/shared/**"] },

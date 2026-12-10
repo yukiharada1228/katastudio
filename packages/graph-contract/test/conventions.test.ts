@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { RULE_IDS, classifyFile, validateRules, type ArchitectureRules } from '../src/index.ts';
+import { RULE_IDS, classifyFile, isCodeFile, validateRules, type ArchitectureRules } from '../src/index.ts';
 
 const REPO = join(import.meta.dirname, '../../..');
 const STARTER = join(REPO, 'packages/starter');
@@ -77,7 +77,7 @@ function starterSources(): { root: string; files: string[] }[] {
         .filter((d) => existsSync(join(dir, d)))
         .flatMap((d) => walk(join(dir, d)))
         .map((f) => relative(dir, f).split(sep).join('/'))
-        .filter((f) => /\.tsx?$/.test(f));
+        .filter(isCodeFile);
       out.push({ root: relative(REPO, dir).split(sep).join('/') || '.', files });
       return;
     }
@@ -93,7 +93,7 @@ describe('E10-03-AT03: the starter implementation follows the layout', () => {
     for (const { root, files } of starterSources())
       for (const f of files) {
         const c = classifyFile(rules, f);
-        if (c.status === 'unclassified' || c.status === 'ambiguous') bad.push(`${root}/${f}: ${c.status}`);
+        if (c.status !== 'classified' && c.status !== 'out-of-scope') bad.push(`${root}/${f}: ${c.status}`);
       }
     expect(bad).toEqual([]);
   });

@@ -51,7 +51,8 @@ export const RULE_CATALOG = {
   'arch/cycle/module': 'No cycle among module dependencies (type-only included).',
   'arch/chain/procedure-direct-call':
     'A tRPC procedure calls a use-case function directly; a string-keyed dispatch (`ctx.call("<name>")`) can not be followed statically and is reported.',
-  'arch/unknown/unclassified': 'A file in scope that no layer matches, or that two layers match (ambiguous), is a failure.',
+  'arch/unknown/unclassified':
+    'A file in scope that no layer matches or that two layers match (ambiguous), a path that is not a normalized project-relative path, or an import from a file in scope to a project code file outside sources, is a failure.',
   'arch/unknown/unresolved': 'An import that can not be resolved statically (non-literal dynamic import, unresolved alias, missing file) is a failure.',
 } as const satisfies Record<string, string>;
 
@@ -430,7 +431,18 @@ export type Classification =
   /** no layer matches; `rule` is module-layout under a module root, unknown/unclassified elsewhere */
   | { status: 'unclassified'; rule: 'arch/place/module-layout' | 'arch/unknown/unclassified' }
   /** two or more layers match: refused, never resolved by order (`arch/unknown/unclassified`) */
-  | { status: 'ambiguous'; rule: 'arch/unknown/unclassified'; candidates: LayerMatch[] };
+  | { status: 'ambiguous'; rule: 'arch/unknown/unclassified'; candidates: LayerMatch[] }
+  /** not a normalized project-relative POSIX path (`..`, `./`, absolute, `\\`): refused, never classified */
+  | { status: 'invalid-path'; rule: 'arch/unknown/unclassified'; message: string }
+  /** (edge targets only, `classifyEdgeTarget`) a project code file outside sources reached from a file in scope */
+  | { status: 'outside-sources'; rule: 'arch/unknown/unclassified' };
+
+/**
+ * Extensions of files that can hold code (and so further imports). A code file under a module root is always in
+ * scope unless excluded, and an import into a code file outside sources is a failure (`classifyEdgeTarget`).
+ */
+export const CODE_FILE_EXTENSIONS = ['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs'] as const;
+export const isCodeFile = (path: string): boolean => CODE_FILE_EXTENSIONS.some((e) => path.endsWith(e));
 
 const matchAny = (patterns: readonly string[], path: string): RegExpExecArray | null => {
   for (const p of patterns) {
@@ -440,12 +452,23 @@ const matchAny = (patterns: readonly string[], path: string): RegExpExecArray | 
   return null;
 };
 
+const underModuleRoot = (rules: ArchitectureRules, path: string) => matchAny(rules.moduleRoots.map((r) => `${r}/**`), path) !== null;
+
 /**
  * Classifies a project-relative path. Classification does not depend on the order of `layers`: a path that two
  * layers match is ambiguous and fails, so a new pattern can never silently take files from another layer.
+ * The path must already be normalized (see `toContractPath`); anything `pathProblem` flags is refused, because the
+ * glob `**` would otherwise match `..` segments and classify a file by a directory it is not in.
  */
 export function classifyFile(rules: ArchitectureRules, path: string): Classification {
-  if (!matchAny(rules.sources.include, path) || matchAny(rules.sources.exclude, path)) return { status: 'out-of-scope' };
+  const problem = pathProblem(path);
+  if (problem) return { status: 'invalid-path', rule: 'arch/unknown/unclassified', message: problem.message };
+  if (matchAny(rules.sources.exclude, path)) return { status: 'out-of-scope' };
+  if (!matchAny(rules.sources.include, path)) {
+    // a code file under a module root can not leave the rules by its extension or by a narrow include
+    if (isCodeFile(path) && underModuleRoot(rules, path)) return { status: 'unclassified', rule: 'arch/place/module-layout' };
+    return { status: 'out-of-scope' };
+  }
   const hits: LayerMatch[] = [];
   for (const l of rules.layers) {
     const m = matchAny(l.include, path);
@@ -454,7 +477,20 @@ export function classifyFile(rules: ArchitectureRules, path: string): Classifica
   const [only] = hits;
   if (only && hits.length === 1) return { status: 'classified', layer: only.layer, module: only.module };
   if (hits.length > 1) return { status: 'ambiguous', rule: 'arch/unknown/unclassified', candidates: hits };
-  return { status: 'unclassified', rule: matchAny(rules.moduleRoots.map((r) => `${r}/**`), path) ? 'arch/place/module-layout' : 'arch/unknown/unclassified' };
+  return { status: 'unclassified', rule: underModuleRoot(rules, path) ? 'arch/place/module-layout' : 'arch/unknown/unclassified' };
+}
+
+/**
+ * Classifies the resolved target of an import from a file in scope. Only for targets that resolve to a project file
+ * (relative specifiers, aliases); a bare package specifier is an external and is checked against `externals`.
+ * An excluded or unincluded code file (a test, a `.js` helper, a file under node_modules reached by a relative
+ * path) is `outside-sources` and fails, so a file in scope can not route a forbidden dependency through a file the
+ * rules do not check. Non-code assets (`.css`, `.json`, …) hold no imports and stay `out-of-scope`.
+ */
+export function classifyEdgeTarget(rules: ArchitectureRules, path: string): Classification {
+  const c = classifyFile(rules, path);
+  if (c.status === 'out-of-scope' && isCodeFile(path)) return { status: 'outside-sources', rule: 'arch/unknown/unclassified' };
+  return c;
 }
 
 /**
@@ -463,6 +499,7 @@ export function classifyFile(rules: ArchitectureRules, path: string): Classifica
  */
 export function checkDeclaredLayer(rules: ArchitectureRules, path: string, declaredLayer: string): string | null {
   const c = classifyFile(rules, path);
+  if (c.status === 'invalid-path') return `${JSON.stringify(path)} is not a normalized project-relative path: ${c.message}`;
   if (c.status === 'classified') return c.layer === declaredLayer ? null : `${path} is declared as ${declaredLayer} but rules.json classifies it as ${c.layer}`;
   if (c.status === 'ambiguous') return `${path} matches several layers (${c.candidates.map((h) => h.layer).join(', ')})`;
   if (c.status === 'out-of-scope') return `${path} is outside sources, so it can not be declared as ${declaredLayer}`;

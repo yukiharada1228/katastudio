@@ -10,7 +10,9 @@ import {
   RULE_IDS,
   RULE_ID_FORMAT,
   RULES_VERSION,
+  CODE_FILE_EXTENSIONS,
   checkDeclaredLayer,
+  classifyEdgeTarget,
   classifyFile,
   compilePattern,
   effectivePolicy,
@@ -311,6 +313,45 @@ describe('classification of the starter layout (ADR-041 (1))', () => {
     expect(checkDeclaredLayer(r, 'packages/modules/booking/adapters/schema.ts', 'domain')).toMatch(/classifies it as adapter/);
     expect(checkDeclaredLayer(r, 'packages/modules/booking/x.ts', 'domain')).toMatch(/arch\/place\/module-layout/);
     expect(checkDeclaredLayer(r, 'README.md', 'domain')).toMatch(/outside sources/);
+  });
+  it('security: paths that are not normalized are refused, never classified (".." can not borrow a layer)', () => {
+    for (const p of [
+      'packages/shared/../modules/m/adapters/db.ts',
+      'apps/web/src/../../api/src/composition.ts',
+      './packages/shared/result.ts',
+      '/packages/shared/result.ts',
+      'packages\\shared\\result.ts',
+      'packages//shared/result.ts',
+      'C:/packages/shared/result.ts',
+    ]) {
+      expect(classifyFile(r, p), p).toMatchObject({ status: 'invalid-path', rule: 'arch/unknown/unclassified' });
+      expect(classifyEdgeTarget(r, p).status, p).toBe('invalid-path');
+      expect(checkDeclaredLayer(r, p, 'shared'), p).toMatch(/not a normalized project-relative path/);
+    }
+  });
+  it('code files of every JS/TS extension are in scope; tests are excluded only at fixed places', () => {
+    for (const ext of CODE_FILE_EXTENSIONS)
+      expect(classifyFile(r, `packages/modules/m/domain/helper${ext}`), ext).toEqual({ status: 'classified', layer: 'domain', module: 'm' });
+    // a directory named test inside a layer is not a test root: it is classified with its layer
+    expect(classifyFile(r, 'packages/modules/m/domain/test/leak.ts')).toEqual({ status: 'classified', layer: 'domain', module: 'm' });
+    for (const p of ['packages/modules/m/test/booking.ts', 'packages/shared/test/a.ts', 'packages/platform/test/a.ts', 'packages/modules/m/domain/x.test.ts'])
+      expect(classifyFile(r, p), p).toEqual({ status: 'out-of-scope' });
+  });
+  it('a code file under a module root can not leave the rules through a narrow include', () => {
+    const narrow = { ...r, sources: { ...r.sources, include: ['packages/**/*.ts'] } };
+    expect(classifyFile(narrow, 'packages/modules/m/domain/helper.mjs')).toEqual({ status: 'unclassified', rule: 'arch/place/module-layout' });
+    expect(classifyFile(narrow, 'packages/modules/m/domain/notes.md')).toEqual({ status: 'out-of-scope' });
+  });
+  it('an import from a file in scope into a code file outside sources fails (no silent pass through excluded files)', () => {
+    for (const p of [
+      'packages/modules/m/domain/x.test.ts',
+      'packages/modules/m/test/fixture.ts',
+      'packages/modules/m/node_modules/drizzle-orm/index.js',
+      'tools/leak.mjs',
+    ])
+      expect(classifyEdgeTarget(r, p), p).toEqual({ status: 'outside-sources', rule: 'arch/unknown/unclassified' });
+    expect(classifyEdgeTarget(r, 'apps/web/src/styles.css')).toEqual({ status: 'out-of-scope' });
+    expect(classifyEdgeTarget(r, 'packages/shared/result.ts')).toEqual({ status: 'classified', layer: 'shared', module: null });
   });
 });
 

@@ -14,7 +14,10 @@
 
 - 分類はレイヤーの並び順に依存しない。2つのレイヤーに一致するファイルは曖昧として不合格（`arch/unknown/unclassified`）。先に書いたパターンが勝つ方式は、パターンの追加が黙って他のレイヤーのファイルを奪うため採らない
 - `sources` に含まれ、どのレイヤーにも一致しないファイルは不合格。モジュールの中なら `arch/place/module-layout`、外なら `arch/unknown/unclassified`
-- テスト（`**/*.test.ts`・`**/*.test.tsx`・`**/test/**`）は `sources` から外す（規則の対象外。§6の残余リスク）
+- `sources` はJS/TSのコードファイルすべて（`.ts`・`.tsx`・`.mts`・`.cts`・`.js`・`.jsx`・`.mjs`・`.cjs`）を含む。拡張子を変えて規則の外に出ることはできない。モジュールの中のコードファイルは、`sources.include` に一致しなくても（除外されない限り）`arch/place/module-layout` で不合格
+- テストとして `sources` から外すのは、固定した場所のテストディレクトリ（`packages/shared/test/**`・`packages/platform/test/**`・`packages/modules/<module>/test/**`）と `*.test.ts`・`*.test.tsx` だけ。レイヤーの中にある `test/` ディレクトリ（`domain/test/x.ts`）は除外せず、そのレイヤーとして検査する
+- 対象内のファイルから、`sources` の外にあるプロジェクト内のコードファイル（除外したテスト、`sources` に一致しないファイル、相対パスで指した `node_modules` の中）へのimportは `arch/unknown/unclassified`（不合格。`classifyEdgeTarget`）。除外したファイルを経由して禁止された依存を持ち込めない。`.css`・`.json` 等のコードでないファイルはimportを持たないため対象外
+- パスはプロジェクトルートからの正規化したPOSIX相対パスで渡す。`..`・`./`・空のセグメント・絶対パス・`\` を含むパスは分類せず不合格（`invalid-path`、`arch/unknown/unclassified`）。`**` が `..` に一致して別ディレクトリのレイヤーを借りることを防ぐ
 - モジュール名はkebab-case（`booking`、`online-payment`）
 
 ## 2. 配置
@@ -80,6 +83,7 @@ E10-01で修正した抽出器（`spikes/e10-01/src/project.ts`）の意味を�
 
 - 型のみの辺も、層・モジュール・公開入口・モジュール循環の規則の対象とする。型のみを区別するのは、実行時の循環（`arch/cycle/runtime`）と、許可表の「型のみ」列だけ
 - 指定子が文字列リテラルでない `import(x)`、解決できないalias・ファイルは `arch/unknown/unresolved`（不合格。推測で補わない）
+- 相対指定子・aliasで解決した辺の先は `classifyEdgeTarget` で分類する。`sources` の外のコードファイルへの辺は `arch/unknown/unclassified`（§1）。裸のパッケージ指定子（`drizzle-orm`、`node:fs`）は外部パッケージとして `externals` で検査する
 - importだけから実行順序や関数呼出を推測しない
 
 ## 5. 静的に抽出できるための規約
@@ -153,7 +157,7 @@ export する use-case・Domainの操作・Adapterのfactory・procedureが呼�
 | `arch/cycle/runtime` | 実行時importの循環を禁止する |
 | `arch/cycle/module` | モジュール間の循環を禁止する（型のみを含む） |
 | `arch/chain/procedure-direct-call` | procedureはuse-case関数を直接呼ぶ |
-| `arch/unknown/unclassified` | 未分類・曖昧な分類（合格扱いしない） |
+| `arch/unknown/unclassified` | 未分類・曖昧な分類・正規化していないパス・`sources` の外のコードファイルへのimport（合格扱いしない） |
 | `arch/unknown/unresolved` | 解決できないimport（合格扱いしない） |
 
 規則IDは安定とし、意味を変える・名前を変える場合は版（`architecture-rules@2`）を上げる。Analyzerは対応する版以外のrules.jsonを `unsupported-rules-version` で拒否する。
@@ -177,11 +181,11 @@ export する use-case・Domainの操作・Adapterのfactory・procedureが呼�
 
 ## 9. モジュールが配置するファイルの分類
 
-公式モジュールのmanifestは、配置する各ファイルのレイヤーを宣言する。`checkDeclaredLayer(rules, path, layer)` が、宣言と rules.json による分類の一致を確かめる（不一致・曖昧・未分類・対象外は理由つきで拒否）。
+公式モジュールのmanifestは、配置する各ファイルのレイヤーを宣言する。`checkDeclaredLayer(rules, path, layer)` が、宣言と rules.json による分類の一致を確かめる（不一致・曖昧・未分類・対象外・正規化していないパスは理由つきで拒否）。
 
 ## 10. 残余リスク・未決事項
 
 - `index.ts` がAdapterまで再exportすると、モジュール間の1辺がモジュールをまたぐ実行時の循環になる（ADR-041のRISK）。再exportの範囲はE10-02で決める
-- テストファイルは規則の対象外。テストから禁止された依存を持っても検出しない
+- テストファイル（固定した場所のテストディレクトリと `*.test.ts(x)`）は規則の対象外。テストから禁止された依存を持っても検出しない。本番コードからテストへのimportは §1 の規則で不合格になる
 - C1〜C6のうち、rules.jsonで表すのは配置・依存・`arch/chain/procedure-direct-call` まで。C1・C3・C4・C5の書き方はAnalyzer（E16-01）と生成CLI（E32）のテストで検査する
 - 外部パッケージの許可（`externals`）はstarterの依存許可リスト（`packages/starter/dependency-allowlist.json`）の一部で、starterのコード（E09-02）が揃った時点で過不足を見直す
