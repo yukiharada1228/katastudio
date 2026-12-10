@@ -6,8 +6,9 @@
 // LLM frameworks) and must not call Claude's OAuth/API endpoints or read Claude credentials.
 //
 // Checked offline (in `npm run check`):
-//   1. dependencies of the root and every workspace package.json (all dependency kinds);
-//   2. every package in the root package-lock.json (transitive dependencies and npm aliases included);
+//   1. dependencies of the root, every workspace and every separate project package.json (all dependency kinds);
+//   2. every package in the root package-lock.json and in the lockfile of every project excluded from the root
+//      workspaces (`!packages/starter`, own lockfile), transitive dependencies and npm aliases included;
 //   3. tracked files under apps/ and packages/ for imports of those SDKs, the endpoints, and credential names.
 // packages/skills/upstream/ is skipped: it is third-party documentation shipped unmodified (LICENSING.md), not
 // code that runs. A reviewed exception (e.g. the generated app's official ai module, P1, approved separately)
@@ -16,7 +17,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { entryNames, loadPolicy, readLockfile, type DependencyPolicy, type Lockfile } from './lockfile.ts';
 import { trackedFiles } from './tracked-files.ts';
-import { listWorkspaces, readManifest, type PackageManifest } from './workspaces.ts';
+import { listLockfileProjects, listSeparateProjects, listWorkspaces, readManifest, type PackageManifest } from './workspaces.ts';
 
 /** Exact names, or `@scope/*` for a whole scope. */
 export const FORBIDDEN_PACKAGES: { pattern: string; reason: string }[] = [
@@ -91,13 +92,13 @@ export function checkManifests(manifests: { dir: string; manifest: PackageManife
   return out;
 }
 
-export function checkLockfilePackages(lock: Lockfile, policy: DependencyPolicy): ForbiddenFinding[] {
+export function checkLockfilePackages(lock: Lockfile, policy: DependencyPolicy, file = 'package-lock.json'): ForbiddenFinding[] {
   const out: ForbiddenFinding[] = [];
   for (const [path, entry] of Object.entries(lock.packages)) {
     if (path === '') continue;
     for (const name of entryNames(path, entry)) {
       const hit = isForbiddenPackage(name);
-      if (hit && !excepted(policy, name, undefined)) out.push({ where: `package-lock.json ${path}`, what: name, reason: hit.reason });
+      if (hit && !excepted(policy, name, undefined)) out.push({ where: `${file} ${path}`, what: name, reason: hit.reason });
     }
   }
   return out;
@@ -124,11 +125,10 @@ export function checkSources(root: string, files: string[], policy: DependencyPo
 }
 
 export function checkRepository(root: string, files: string[], policy: DependencyPolicy): ForbiddenFinding[] {
-  const manifests = [{ dir: '.', manifest: readManifest(join(root, 'package.json')) }, ...listWorkspaces(root)];
-  const lockPath = join(root, 'package-lock.json');
+  const manifests = [{ dir: '.', manifest: readManifest(join(root, 'package.json')) }, ...listWorkspaces(root), ...listSeparateProjects(root)];
   return [
     ...checkManifests(manifests, policy),
-    ...(existsSync(lockPath) ? checkLockfilePackages(readLockfile(lockPath), policy) : []),
+    ...listLockfileProjects(root).flatMap((p) => checkLockfilePackages(readLockfile(join(root, p.lockfile)), policy, p.lockfile)),
     ...checkSources(root, files, policy),
   ];
 }

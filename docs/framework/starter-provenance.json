@@ -243,7 +243,7 @@
   },
   {
    "path": "packages/platform/trpc/error-mapping.ts",
-   "local_sha256": "3deee879ba281cb49800b85ffea7d8fe3f41ed6a23a99d88501ac6ce80f0defa",
+   "local_sha256": "ac88324bc7a6084dd0cd2cda07e9438744da02e1046b11846371a31eba51add5",
    "mode": "split",
    "source": {
     "repository": "videoq-jp/videoq",
@@ -258,7 +258,7 @@
    },
    "non_author_check": "clean",
    "coauthored_by_trailers": [],
-   "changes": "kept rpcError, apiStatusToTrpcCode, normalizeError and requireUserId; removed HandlersFor and createRpcCaller (use-case bus, ADR-041) and the better-auth isAPIError branch (auth module, E33-01); asApiError(error) became toHttpError(error) from the new ../http/errors (VideoQ shared/errors.ts was not copied: Co-authored-by trailer); added toTrpcFailure, which applies normalizeError to the cause of a failed procedure"
+   "changes": "kept rpcError, apiStatusToTrpcCode, normalizeError and requireUserId; removed HandlersFor and createRpcCaller (use-case bus, ADR-041) and the better-auth isAPIError branch (auth module, E33-01); asApiError(error) became toHttpError(error) from the new ../http/errors (VideoQ shared/errors.ts was not copied: Co-authored-by trailer); added toTrpcFailure, which applies normalizeError to the cause of a failed procedure; normalizeError passes details only for an exposed failure (VideoQ passed them always; E09-02 review: the HTTP handler already dropped them)"
   },
   {
    "path": "packages/platform/trpc/init.ts",
@@ -438,7 +438,7 @@
   },
   {
    "path": "test/error-contract.test.ts",
-   "local_sha256": "e73acb206e740fd47b17474020e6fb61c8d474ca363b57e34c9b26863fc889bc",
+   "local_sha256": "8a45c4fbf9df643f752a81a5c7c10980729a62f3319ec432b8bb907aee724df2",
    "mode": "new",
    "lines_also_in_videoq": [
     {
@@ -458,31 +458,31 @@
      "videoq_file": "apps/api/src/lib/sqs.ts"
     },
     {
-     "line": 113,
+     "line": 115,
      "videoq_file": "apps/api/test/billing-routes.test.ts"
     },
     {
-     "line": 128,
+     "line": 130,
      "videoq_file": "apps/api/test/chat-send.test.ts"
     },
     {
-     "line": 129,
+     "line": 131,
      "videoq_file": "apps/api/src/lib/sqs.ts"
     },
     {
-     "line": 138,
+     "line": 140,
      "videoq_file": "apps/api/test/external-tasks.test.ts"
     },
     {
-     "line": 147,
+     "line": 149,
      "videoq_file": "apps/api/test/chat-send.test.ts"
     },
     {
-     "line": 159,
+     "line": 161,
      "videoq_file": "apps/api/test/trpc.test.ts"
     },
     {
-     "line": 188,
+     "line": 190,
      "videoq_file": "apps/api/test/trpc.test.ts"
     }
    ]

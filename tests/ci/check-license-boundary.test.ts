@@ -73,6 +73,24 @@ describe('license boundary', () => {
     }
   });
 
+  // E09-02 review: packages/starter is negated out of the root workspaces but stays MIT (LICENSING.md).
+  it('checks a project excluded from the root workspaces like a workspace', () => {
+    const files = {
+      ...base,
+      'LICENSING.md': LICENSING.replace('`packages/starter-ui`', '`packages/starter`、`packages/starter-ui`'),
+      'package.json': { private: true, workspaces: ['apps/*', 'packages/*', '!packages/starter'] },
+      'apps/studio-web/package.json': pkg('@katastudio/studio-web', 'PolyForm-Noncommercial-1.0.0'), 'apps/studio-web/LICENSE': 'POLYFORM',
+      'packages/starter/LICENSE': 'MIT',
+    };
+    expect(checkLicenseBoundary(tmpRepo({ ...files, 'packages/starter/package.json': pkg('kata-starter', 'MIT') }))).toEqual([]);
+    expect(checkLicenseBoundary(tmpRepo({ ...files, 'packages/starter/package.json': pkg('kata-starter', 'PolyForm-Noncommercial-1.0.0') }))).toEqual([
+      'packages/starter: package.json "license" is "PolyForm-Noncommercial-1.0.0", expected "MIT"',
+    ]);
+    expect(checkLicenseBoundary(tmpRepo({ ...files, 'packages/starter/package.json': pkg('kata-starter', 'MIT', { '@katastudio/studio-web': '0.0.0' }) }))).toEqual([
+      'packages/starter: MIT package depends on PolyForm Noncommercial package @katastudio/studio-web via dependencies (@katastudio/studio-web: 0.0.0)',
+    ]);
+  });
+
   it('fails closed when the table cannot be parsed', () => {
     expect(() => parseBoundary('# no table')).toThrow(/not found/);
     expect(() => parseBoundary('## パス別の区分\n\n| 区分 | ライセンス | パス |\n|---|---|---|\n| x | GPL | `packages/a` |\n')).toThrow(/unknown license class/);

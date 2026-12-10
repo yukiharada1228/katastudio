@@ -31,7 +31,7 @@ const testRouter = t.router({
     throw make();
   }),
   hidden: publicProcedure.query(() => {
-    throw new ApplicationError("conflict", "HIDDEN", `internal detail ${SECRET}`, { field: "x" }, false);
+    throw new ApplicationError("conflict", "HIDDEN", `internal detail ${SECRET}`, { secretField: SECRET }, false);
   }),
   withDetails: publicProcedure.query(() => {
     throw new ApplicationError("validation", "FIELD_ERRORS", "Check the fields.", { name: ["Too short."] });
@@ -101,6 +101,8 @@ describe("application failures through tRPC", () => {
     const body = JSON.parse(text) as TrpcErrorBody;
     expect(body.error.message).toBe("Request failed");
     expect(body.error.data.applicationCode).toBe("HIDDEN");
+    expect(body.error.data.details).toBeUndefined();
+    expect(Object.keys(body.error.data)).not.toContain("details");
   });
 
   it("passes the details of an exposed failure", async () => {

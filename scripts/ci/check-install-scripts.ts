@@ -2,18 +2,20 @@
 //
 // The repository .npmrc sets ignore-scripts=true, so `npm ci` / `npm install` never run preinstall/install/
 // postinstall scripts of dependencies. This check (offline, in `npm run check` and after `npm ci` in CI)
-// lists every package in the root package-lock.json that has an install script and fails for any package
-// that is not in the allowlist (scripts/ci/dependency-policy.json "installScripts").
+// lists every package that has an install script in the root package-lock.json and in the lockfile of every
+// project excluded from the root workspaces (`!packages/starter`, own lockfile and own .npmrc), and fails for any
+// package that is not in the allowlist (scripts/ci/dependency-policy.json "installScripts", shared by all of them).
 //
 // An allowlist entry says whether the skipped script is needed:
 //   run: false  the package works without it (the script was reviewed and is not needed);
 //   run: true   the script must run; `node scripts/ci/check-install-scripts.ts --run-allowed` runs exactly
-//               those packages' scripts with `npm rebuild <name> --ignore-scripts=false`.
+//               those packages' scripts with `npm rebuild <name> --ignore-scripts=false` (in each project whose
+//               node_modules is installed).
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { entryNames, loadPolicy, POLICY_FILE, readLockfile, type InstallScriptRule, type Lockfile } from './lockfile.ts';
-import { listWorkspaces, readManifest, type PackageManifest } from './workspaces.ts';
+import { listLockfileProjects, listSeparateProjects, listWorkspaces, readManifest, type PackageManifest } from './workspaces.ts';
 
 export interface InstallScriptReport {
   allowed: { name: string; path: string; rule: InstallScriptRule }[];
@@ -37,6 +39,24 @@ export function checkInstallScripts(lock: Lockfile, allowlist: Record<string, In
   }
   report.unusedAllowlist = Object.keys(allowlist).filter((n) => !used.has(n));
   return report;
+}
+
+/**
+ * The same check over several lockfiles (the root and the separate projects) with one allowlist: paths are
+ * prefixed with the project directory, and an allowlist entry is stale only when no lockfile uses it.
+ */
+export function checkInstallScriptsAcross(projects: { dir: string; lock: Lockfile }[], allowlist: Record<string, InstallScriptRule>): InstallScriptReport & { allowedIn: { dir: string; name: string; rule: InstallScriptRule }[] } {
+  const out = { allowed: [] as InstallScriptReport['allowed'], notAllowed: [] as InstallScriptReport['notAllowed'], unusedAllowlist: [] as string[], allowedIn: [] as { dir: string; name: string; rule: InstallScriptRule }[] };
+  const prefix = (dir: string, path: string) => (dir === '.' ? path : `${dir}/${path}`);
+  const unused = projects.map(({ dir, lock }) => {
+    const r = checkInstallScripts(lock, allowlist);
+    out.allowed.push(...r.allowed.map((a) => ({ ...a, path: prefix(dir, a.path) })));
+    out.allowedIn.push(...r.allowed.map((a) => ({ dir, name: a.name, rule: a.rule })));
+    out.notAllowed.push(...r.notAllowed.map((n) => ({ ...n, path: prefix(dir, n.path) })));
+    return new Set(r.unusedAllowlist);
+  });
+  out.unusedAllowlist = Object.keys(allowlist).filter((n) => unused.every((u) => u.has(n)));
+  return out;
 }
 
 const LIFECYCLE = new Set(['preinstall', 'install', 'postinstall', 'prepare', 'preprepare', 'postprepare', 'prepublish']);
@@ -81,13 +101,18 @@ export function npmrcIgnoresScripts(text: string): boolean {
 if (import.meta.main) {
   const root = process.cwd();
   const policy = loadPolicy(root);
-  const report = checkInstallScripts(readLockfile(join(root, 'package-lock.json')), policy.installScripts);
+  const projects = listLockfileProjects(root);
+  const report = checkInstallScriptsAcross(projects.map((p) => ({ dir: p.dir, lock: readLockfile(join(root, p.lockfile)) })), policy.installScripts);
   let failed = false;
-  if (!npmrcIgnoresScripts(readFileSync(join(root, '.npmrc'), 'utf8'))) {
-    failed = true;
-    console.error('install-script check: .npmrc must contain ignore-scripts=true');
+  // npm reads the .npmrc of the project it runs in, so every project with its own lockfile needs its own.
+  for (const { dir } of projects) {
+    const npmrc = join(root, dir, '.npmrc');
+    if (!existsSync(npmrc) || !npmrcIgnoresScripts(readFileSync(npmrc, 'utf8'))) {
+      failed = true;
+      console.error(`install-script check: ${dir === '.' ? '' : `${dir}/`}.npmrc must contain ignore-scripts=true`);
+    }
   }
-  for (const s of skippedOwnScripts([{ dir: '.', manifest: readManifest(join(root, 'package.json')) }, ...listWorkspaces(root)])) {
+  for (const s of skippedOwnScripts([{ dir: '.', manifest: readManifest(join(root, 'package.json')) }, ...listWorkspaces(root), ...listSeparateProjects(root)])) {
     failed = true;
     console.error(`install-script check: ${s} would be skipped under ignore-scripts=true; make it an explicit script instead`);
   }
@@ -103,13 +128,22 @@ if (import.meta.main) {
   }
   if (failed) process.exit(1);
   if (process.argv.includes('--run-allowed')) {
-    const toRun = [...new Set(report.allowed.filter((a) => a.rule.run).map((a) => a.name))];
-    if (toRun.length === 0) console.log('install-script check: no allowlisted script needs to run');
-    else {
-      console.log(`install-script check: running allowlisted install scripts: ${toRun.join(', ')}`);
-      const r = spawnSync('npm', ['rebuild', ...toRun, '--ignore-scripts=false'], { cwd: root, stdio: 'inherit' });
+    for (const { dir } of projects) {
+      const toRun = [...new Set(report.allowedIn.filter((a) => a.dir === dir && a.rule.run).map((a) => a.name))];
+      if (toRun.length === 0) {
+        console.log(`install-script check: ${dir}: no allowlisted script needs to run`);
+        continue;
+      }
+      if (!existsSync(join(root, dir, 'node_modules'))) {
+        failed = true;
+        console.error(`install-script check: ${dir}: ${toRun.join(', ')} must run but ${dir}/node_modules is not installed (run npm ci --ignore-scripts there first)`);
+        continue;
+      }
+      console.log(`install-script check: ${dir}: running allowlisted install scripts: ${toRun.join(', ')}`);
+      const r = spawnSync('npm', ['rebuild', ...toRun, '--ignore-scripts=false'], { cwd: join(root, dir), stdio: 'inherit' });
       if (r.status !== 0) process.exit(r.status ?? 1);
     }
+    if (failed) process.exit(1);
   }
   console.log('install-script check passed');
 }

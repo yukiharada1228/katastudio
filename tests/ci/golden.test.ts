@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { inDependencyOrder, plan } from '../../scripts/ci/run-workspaces.ts';
-import { listWorkspaces } from '../../scripts/ci/workspaces.ts';
+import { listLockfileProjects, listSeparateProjects, listWorkspaces } from '../../scripts/ci/workspaces.ts';
 import { matchGolden } from '../helpers/golden.ts';
 import { tmpRepo } from '../helpers/tmp-repo.ts';
 
@@ -38,6 +38,16 @@ describe('workspaces', () => {
     // npm applies a negation only to what an earlier pattern matched; other forms stay unsupported
     for (const workspaces of [['!packages/starter', 'packages/*'], ['packages/*', '!packages/*'], ['packages/*', '!apps/x'], ['packages/*', '!packages/a/b']])
       expect(() => listWorkspaces(tmpRepo({ 'package.json': { workspaces }, ...files })), workspaces.join(' ')).toThrow(/unsupported workspace pattern/);
+  });
+
+  it('lists a negated directory as a separate project with its own lockfile, for the supply-chain and license checks', () => {
+    const files = { 'package-lock.json': '{}', 'packages/a/package.json': { name: 'a' }, 'packages/starter/package.json': { name: 'kata-starter' }, 'packages/starter/package-lock.json': '{}' };
+    const root = tmpRepo({ 'package.json': { workspaces: ['packages/*', '!packages/starter'] }, ...files });
+    expect(listSeparateProjects(root).map((p) => `${p.dir} ${p.lockfile ?? '-'}`)).toEqual(['packages/starter packages/starter/package-lock.json']);
+    expect(listLockfileProjects(root)).toEqual([{ dir: '.', lockfile: 'package-lock.json' }, { dir: 'packages/starter', lockfile: 'packages/starter/package-lock.json' }]);
+    // its own workspaces would not be covered by any check
+    const nested = tmpRepo({ 'package.json': { workspaces: ['packages/*', '!packages/starter'] }, 'packages/starter/package.json': { name: 'kata-starter', workspaces: ['x/*'] } });
+    expect(() => listSeparateProjects(nested)).toThrow(/must not declare workspaces/);
   });
 
   it('matches what npm itself treats as workspaces in this repository', () => {

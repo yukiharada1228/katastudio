@@ -38,7 +38,20 @@
 | `.github/workflows/ci.yml` | job `starter` を追加: `packages/starter` で `npm ci --ignore-scripts` → `typecheck` → `lint` → `test`（workerd）→ `build`（`wrangler deploy --dry-run`）。Action は既存と同じSHA固定 |
 | `tests/framework/starter-extraction.test.ts` | ルートの `npm test` で、starter の依存なしに検査できること（由来、除外依存、秘密、許可リスト、ライセンス）を検査する（第7節） |
 
-ルートの `npm run check:license`（`check-license-boundary.ts`）は workspace だけを見るため、starter の MIT 表示（`package.json` の `license`、`LICENSE` が `LICENSE-MIT` と同一）は `starter-extraction.test.ts` が検査する。install script の許可リスト（ルート lockfile 対象）・SBOM は starter の lockfile を見ない。starter の lockfile で install script を持つのは `esbuild`・`fsevents`・`workerd`（2版）で、`.npmrc` の `ignore-scripts=true` で実行せずに typecheck・test・build が通った【実測】。
+workspace から外すと、workspace を列挙する検査（`listWorkspaces()`）とルートの lockfile だけを読む検査から starter が抜ける。レビューで、starter の `package.json` に `@anthropic-ai/sdk`・`ai` を入れ、`license` を PolyForm にし、lockfile に禁止依存と `hasInstallScript` を足しても `check:forbidden-deps`・`check:license`・`check:install-scripts` が通ることが指摘された（ADR-031 規則(3) は推移的依存を ADR-048 の検査に任せ、ADR-050 はテンプレートに LLM SDK を入れない）。このため、ルートの workspaces で否定したディレクトリを「別プロジェクト」として列挙する `listSeparateProjects()`・`listLockfileProjects()`（`scripts/ci/workspaces.ts`）を足し、ADR-048 の検査を次のように starter にも広げた。
+
+| 検査 | starter に対して見るもの |
+|---|---|
+| `check:forbidden-deps` | starter の `package.json`（全依存種別、`npm:` 別名）と `packages/starter/package-lock.json`（推移的依存）。ソースの走査は従来から `packages/` 全体 |
+| `check:license` | starter を workspace と同じく表の区分（MIT）、`license`、`LICENSE` と、MIT から PolyForm への依存で検査する |
+| `check:install-scripts` | starter の lockfile の `hasInstallScript` を共通の許可リストで照合し、`packages/starter/.npmrc` の `ignore-scripts=true` と starter の `package.json` の lifecycle／pre・post も検査する。許可リストに `esbuild`・`workerd` を `run: false` で追加した（理由は `scripts/ci/dependency-policy.json`） |
+| `check:sbom` | starter の lockfile からも SBOM を生成・検証する。CI は `sbom-starter.cdx.json` を `sbom.cdx.json` と同じ成果物に保存する |
+| `audit-deps`（CI の `supply-chain`） | `node scripts/ci/audit-deps.ts --prefix packages/starter` を追加（`npm audit` は lockfile だけで動き、インストール不要） |
+| `check:lockfile` | 従来どおり（追跡中の全 lockfile が対象） |
+
+【実測、2026-12-10】レビューと同じ改変（starter の `package.json` に `@anthropic-ai/sdk`・`ai`、`license` を PolyForm、lockfile に `hasInstallScript` 付きの `@anthropic-ai/sdk` の推移的依存）を作業ツリーで一時的に加えると、`check-forbidden-deps.ts`（3件）・`check-license-boundary.ts`（1件）・`check-install-scripts.ts`（1件）が exit 1 で失敗した（改変は元に戻した）。同じ形を一時ディレクトリの試験として `tests/ci/*.test.ts` に固定した。現状の starter では4検査とも通る。`npm audit`（starter）は critical 0・high 0・moderate 0・low 0・info 0。starter の lockfile で install script を持つのは `esbuild` 0.28.2・`fsevents` 2.3.3・`workerd`（1.20261119.1 と 1.20261123.1）で、`esbuild`・`workerd` の `install.js` は、lockfile の任意依存として入るプラットフォーム別パッケージ（`@esbuild/<platform>`、`@cloudflare/workerd-<platform>`）の確認・欠けていれば lockfile 外での registry からの取得・JS shim のバイナリ置換を行う。`.npmrc` の `ignore-scripts=true` で実行せずに typecheck・test（workerd）・build が通った【実測】。
+
+残る差: `npm audit signatures` は starter に広げていない。starter で実行すると `https://registry.npmjs.org/-/npm/v1/attestations/wrangler@4.167.0` が HTTP 200・`text/plain`・本文 `OK` を返し、npm が `FETCH_ERROR`（invalid json）で止まる【実測、2026-12-10、npm 11.20.0】。registry 側の応答が直るまで、starter の registry 署名は CI で検証していない（取得元と integrity は `check:lockfile` が見る）。
 
 ## 3. 対応表（複製したファイル）
 
@@ -61,7 +74,7 @@ ADR-005 条件(1)（`spikes/e09-03/tools/provenance.py` と同じ条件）: inve
 |---|---|---|
 | `platform/trpc/init.ts` | `adminProcedure`（admin module、optional。`ctx.assertAdmin` は starter の context に無い） | `publicProcedure`（と、その上の `protectedProcedure`）に application error を写す middleware を付けた（VideoQ は use-case bus の中で写していた）。`errorFormatter` は無変更 |
 | `platform/trpc/context.ts` | `call: RpcCaller`（use-case bus。ADR-041）、`assertAdmin`（admin module）と `./contracts` の import | なし（`userId` だけが残る） |
-| `platform/trpc/error-mapping.ts` | `HandlersFor`・`createRpcCaller`（use-case bus）、better-auth の `isAPIError` 分岐（auth module、E33-01） | `asApiError` を新規の `../http/errors` の `toHttpError` に置換（VideoQ の `shared/errors.ts` は複製不可のため）。`toTrpcFailure`（失敗した procedure の cause に `normalizeError` を適用）を追加 |
+| `platform/trpc/error-mapping.ts` | `HandlersFor`・`createRpcCaller`（use-case bus）、better-auth の `isAPIError` 分岐（auth module、E33-01） | `asApiError` を新規の `../http/errors` の `toHttpError` に置換（VideoQ の `shared/errors.ts` は複製不可のため）。`toTrpcFailure`（失敗した procedure の cause に `normalizeError` を適用）を追加。`normalizeError` は `expose: false` の `details` を渡さない（VideoQ は常に渡していた。HTTP 側の `error-handler.ts` と揃えた、レビュー指摘） |
 | `platform/validation/text-value.ts` | なし | import を `@videoq/domain/text-value` から相対パス `../../shared/text-value` へ（scope の「`@videoq/*` の改名」。starter はモノレポ内パッケージを持たないため、名前ではなく相対パスにした） |
 
 Drizzle 1.0.0-rc.6（ADR-016）との差: 本Issueで使う `drizzle-orm/d1` の `drizzle(database)` は無変更でtypecheck・testが通った【実測】。E09-03 で記録した `query-builders.ts` の変更（`SQLiteSyncDialect`→`SQLiteDialect`、`T["$inferInsert"]`→`InferInsertModel<T>`）・drizzle-kit 設定の `strict` 削除・migration 読込の変更は、それらのファイルを持ち込む E09-05 で適用する（本Issueでは該当ファイルを抽出していない）。
@@ -125,7 +138,7 @@ Drizzle 1.0.0-rc.6（ADR-016）との差: 本Issueで使う `drizzle-orm/d1` の
 |---|---|---|
 | Normal | API基盤の統合試験が workerd 上で成功する | 【実測】`test/api.test.ts`（実際の Worker entry を `cloudflare:workers` の `exports.default.fetch` で呼ぶ）・`test/composition.test.ts`・`test/error-contract.test.ts`、計40件成功 |
 | Edge | 未定義の procedure | 【実測】`system.nope`・`nope.echo`・`system` は HTTP 404（`NOT_FOUND`、stack なし）。未定義の HTTP パスは 404 の JSON 封筒。query への POST は 405、mutation への GET は 405（副作用を GET で実行しない）。4 MiB 超の body は 413、batch 11件は 400 |
-| Failure | 内部例外が定義済みのエラー契約へ変換される | 【実測】接続文字列と秘密を含む `Error`、出力検証の失敗は HTTP 500・`"An internal server error occurred."`・stack／details／applicationCode なしで、応答とログ（`console.error`）に秘密が出ない。application error は種類ごとに 400／401／403／404／409／413（unavailable は 500 と `applicationCode: SERVICE_UNAVAILABLE`）、`expose: false` は文言を置換。Hono の route の例外も同じ封筒。負例: application error の middleware を無効にすると10件が失敗した |
+| Failure | 内部例外が定義済みのエラー契約へ変換される | 【実測】接続文字列と秘密を含む `Error`、出力検証の失敗は HTTP 500・`"An internal server error occurred."`・stack／details／applicationCode なしで、応答とログ（`console.error`）に秘密が出ない。application error は種類ごとに 400／401／403／404／409／413（unavailable は 500 と `applicationCode: SERVICE_UNAVAILABLE`）、`expose: false` は文言を置換し `details` を返さない（秘密を入れた `details` が応答に出ないことを workerd で確認。修正前のコードではこの試験が失敗した）。Hono の route の例外も同じ封筒。負例: application error の middleware を無効にすると10件が失敗した |
 | Security | VideoQ の秘密・環境固有値・本番URLが無い | 【実測】`starter-extraction.test.ts`: `videoq` の文字列、メールアドレス、UUID、canary、Anthropic・Claude の資格情報の参照、`workers.dev`・`account_id`・`database_id`・`routes`、localhost 以外のURLが0件。`wrangler.jsonc` はローカル D1 だけで ID を持たない |
 | Regression | 既存 CI の全ジョブが成功し、golden が変わらない | 【実測】ルートの `npm run check` が成功（PR 作成前）。golden（`tests/fixtures/golden/`）は変更していない |
 
@@ -136,7 +149,7 @@ composition root: `createPlatform(env).db.$client === env.DB`（D1 binding か�
 | 経路 | 応答 |
 |---|---|
 | tRPC、入力検証の失敗 | 400、`error.message` は最初の issue、`error.data.applicationCode = "VALIDATION_ERROR"`、`error.data.details = { <項目>: [message…] }` |
-| tRPC、application error（`packages/shared/application-errors.ts`） | validation 400、unauthorized 401、forbidden 403、not_found 404、conflict 409、too_large 413、unavailable 500（VideoQ と同じく 503 は tRPC の `INTERNAL_SERVER_ERROR` に写す）。`applicationCode` に error の code、`expose: false` なら文言は `"Request failed"` |
+| tRPC、application error（`packages/shared/application-errors.ts`） | validation 400、unauthorized 401、forbidden 403、not_found 404、conflict 409、too_large 413、unavailable 500（VideoQ と同じく 503 は tRPC の `INTERNAL_SERVER_ERROR` に写す）。`applicationCode` に error の code、`expose: false` なら文言は `"Request failed"` で `details` は返さない |
 | tRPC、その他の例外・出力検証の失敗 | 500、`"An internal server error occurred."`、`applicationCode`・`details`・`stack` なし。ログは procedure 名・code・例外の名前だけ |
 | tRPC、未定義の procedure／メソッド違い | 404 `NOT_FOUND`／405 |
 | Hono の route | `{ "error": { "code", "message", "details"? } }`。application error は上と同じ status（unavailable は 503）、5xx と `expose: false` は固定文言。未定義のパスは 404 `NOT_FOUND` |

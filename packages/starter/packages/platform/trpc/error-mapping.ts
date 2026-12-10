@@ -43,7 +43,8 @@ function normalizeError(error: unknown): never {
     throw new TRPCError({
       code: apiStatusToTrpcCode(failure.status),
       message: failure.expose ? failure.message : "Request failed",
-      cause: { appCode: failure.code, details: failure.details, cause: error },
+      // Like the HTTP handler (../http/error-handler.ts): a failure that is not exposed keeps its details server-side.
+      cause: { appCode: failure.code, details: failure.expose ? failure.details : undefined, cause: error },
     });
   }
   throw error;

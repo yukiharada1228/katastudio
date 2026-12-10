@@ -54,7 +54,9 @@ COPIED = {
         'createRpcCaller (use-case bus, ADR-041) and the better-auth isAPIError branch (auth module, E33-01); '
         'asApiError(error) became toHttpError(error) from the new ../http/errors (VideoQ shared/errors.ts was not '
         'copied: Co-authored-by trailer); '
-        'added toTrpcFailure, which applies normalizeError to the cause of a failed procedure'),
+        'added toTrpcFailure, which applies normalizeError to the cause of a failed procedure; normalizeError '
+        'passes details only for an exposed failure (VideoQ passed them always; E09-02 review: the HTTP handler '
+        'already dropped them)'),
     'packages/platform/validation/text-value.ts': (
         'packages/trpc/src/text-value.ts',
         "import renamed from the VideoQ workspace package '@videoq/domain/text-value' to the relative "

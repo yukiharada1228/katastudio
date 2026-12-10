@@ -64,6 +64,10 @@ jobs:
         run: npm audit signatures
       - name: vulnerability scan (fails on critical/high; an unreachable advisory DB fails as NOT VERIFIED)
         run: node scripts/ci/audit-deps.ts
+      # packages/starter is not a root workspace (own lockfile); npm audit reads that lockfile, no install needed.
+      # The checks above (install scripts, lockfile sources, forbidden deps) already read its lockfile.
+      - name: vulnerability scan (packages/starter, the generated-app template)
+        run: node scripts/ci/audit-deps.ts --prefix packages/starter
       - name: negative control (a pinned critical advisory must fail the scan)
         run: |
           dir="$RUNNER_TEMP/vulnerable-fixture"
@@ -81,10 +85,14 @@ jobs:
           fi
           echo "negative control: scanner failed as expected"
       - name: SBOM (CycloneDX 1.5)
-        run: node scripts/ci/sbom.ts --out sbom.cdx.json
+        run: |
+          node scripts/ci/sbom.ts --out sbom.cdx.json
+          node scripts/ci/sbom.ts --project packages/starter --out sbom-starter.cdx.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom-cyclonedx
-          path: sbom.cdx.json
+          path: |
+            sbom.cdx.json
+            sbom-starter.cdx.json
           if-no-files-found: error
           retention-days: 90

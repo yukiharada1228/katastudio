@@ -64,3 +64,36 @@ export function listWorkspaces(root: string): Workspace[] {
   }
   return out.sort((a, b) => a.dir.localeCompare(b.dir));
 }
+
+export interface SeparateProject extends Workspace {
+  /** Repository-relative path of the project's own package-lock.json, if it has one. */
+  lockfile?: string;
+}
+
+/**
+ * Directories negated out of the root workspaces (`!packages/starter`) that are npm projects of their own (own
+ * package.json, own lockfile). The root does not build them, but the supply-chain and license checks (ADR-048,
+ * LICENSING.md) must still cover their manifest and lockfile, so those checks list them here.
+ * A separate project that declares workspaces of its own is rejected: its members would go unchecked.
+ */
+export function listSeparateProjects(root: string): SeparateProject[] {
+  const { excluded } = parseWorkspacePatterns(readManifest(join(root, 'package.json')).workspaces ?? []);
+  const out: SeparateProject[] = [];
+  for (const dir of [...excluded].sort()) {
+    const manifestPath = join(root, dir, 'package.json');
+    if (!existsSync(manifestPath)) continue;
+    const manifest = readManifest(manifestPath);
+    if (manifest.workspaces?.length)
+      throw new Error(`${dir}/package.json: a project excluded from the root workspaces must not declare workspaces of its own`);
+    const lockfile = `${dir}/package-lock.json`;
+    out.push({ dir, manifest, ...(existsSync(join(root, lockfile)) ? { lockfile } : {}) });
+  }
+  return out;
+}
+
+/** The root project and every separate project that has a lockfile (paths repository-relative). */
+export function listLockfileProjects(root: string): { dir: string; lockfile: string }[] {
+  const out = existsSync(join(root, 'package-lock.json')) ? [{ dir: '.', lockfile: 'package-lock.json' }] : [];
+  for (const p of listSeparateProjects(root)) if (p.lockfile) out.push({ dir: p.dir, lockfile: p.lockfile });
+  return out;
+}
