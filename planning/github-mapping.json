@@ -4466,10 +4466,10 @@
    "E44-03"
   ]
  ],
- "updated_at": "2026-12-10T15:45:17Z",
+ "updated_at": "2026-12-10T16:02:14Z",
  "verification": {
-  "at": "2026-12-10T15:45:17Z",
-  "status": "MATCH",
+  "at": "2026-12-10T16:02:14Z",
+  "status": "MISMATCH",
   "labels_present": 47,
   "milestones_present": 6,
   "epics_registered": 44,
@@ -4477,7 +4477,9 @@
   "native_sub_issue_links": 229,
   "native_dependency_links": 468,
   "duplicate_markers": [],
-  "managed_closed": [],
+  "managed_closed": [
+   "E38-02"
+  ],
   "unmanaged_issues": []
  }
 }
