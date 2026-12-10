@@ -1,0 +1,499 @@
+{
+  "contracts": [],
+  "diagnostics": [],
+  "files": [
+    {
+      "lineCount": 1,
+      "path": "dup.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "nsonly/mod.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 5,
+      "path": "pyproject.toml",
+      "reason": null,
+      "role": "python-project",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "src/dup.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 0,
+      "path": "svc/__init__.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 31,
+      "path": "svc/loader.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 0,
+      "path": "svc/plugins/__init__.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "svc/plugins/csv_plugin.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 8,
+      "path": "svc/shapes.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 23,
+      "path": "uv.lock",
+      "reason": null,
+      "role": "python-project",
+      "status": "analyzed"
+    }
+  ],
+  "imports": [
+    {
+      "callee": null,
+      "form": "from",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 22,
+          "endLine": 8,
+          "startColumn": 1,
+          "startLine": 8
+        }
+      },
+      "specifier": ".",
+      "target": {
+        "kind": "file",
+        "path": "svc/__init__.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "submodule",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 22,
+          "endLine": 8,
+          "startColumn": 1,
+          "startLine": 8
+        }
+      },
+      "specifier": ".plugins",
+      "target": {
+        "kind": "file",
+        "path": "svc/plugins/__init__.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 32,
+          "endLine": 9,
+          "startColumn": 1,
+          "startLine": 9
+        }
+      },
+      "specifier": ".plugins",
+      "target": {
+        "kind": "file",
+        "path": "svc/plugins/__init__.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "submodule",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 32,
+          "endLine": 9,
+          "startColumn": 1,
+          "startLine": 9
+        }
+      },
+      "specifier": ".plugins.csv_plugin",
+      "target": {
+        "kind": "file",
+        "path": "svc/plugins/csv_plugin.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "submodule",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 32,
+          "endLine": 10,
+          "startColumn": 1,
+          "startLine": 10
+        }
+      },
+      "specifier": "..outside_the_root",
+      "target": {
+        "reason": "module-not-found",
+        "status": "unresolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 27,
+          "endLine": 11,
+          "startColumn": 1,
+          "startLine": 11
+        }
+      },
+      "specifier": ".missing",
+      "target": {
+        "reason": "module-not-found",
+        "status": "unresolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": "importlib.import_module",
+      "form": "dynamic",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 58,
+          "endLine": 15,
+          "startColumn": 12,
+          "startLine": 15
+        }
+      },
+      "specifier": null,
+      "target": {
+        "reason": "dynamic-expression",
+        "status": "unknown"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": "importlib.import_module",
+      "form": "dynamic",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 54,
+          "endLine": 19,
+          "startColumn": 12,
+          "startLine": 19
+        }
+      },
+      "specifier": "svc.plugins.csv_plugin",
+      "target": {
+        "reason": "dynamic-expression",
+        "status": "unknown"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": "__import__",
+      "form": "dynamic",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 28,
+          "endLine": 23,
+          "startColumn": 12,
+          "startLine": 23
+        }
+      },
+      "specifier": null,
+      "target": {
+        "reason": "dynamic-expression",
+        "status": "unknown"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": "importlib.import_module",
+      "form": "dynamic",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 42,
+          "endLine": 27,
+          "startColumn": 12,
+          "startLine": 27
+        }
+      },
+      "specifier": "svc.plugins.csv_plugin",
+      "target": {
+        "reason": "dynamic-expression",
+        "status": "unknown"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": "runpy.run_module",
+      "form": "dynamic",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 54,
+          "endLine": 31,
+          "startColumn": 12,
+          "startLine": 31
+        }
+      },
+      "specifier": "svc.plugins.csv_plugin",
+      "target": {
+        "reason": "dynamic-expression",
+        "status": "unknown"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "import",
+      "path": "svc/shapes.py",
+      "source": {
+        "path": "svc/shapes.py",
+        "range": {
+          "endColumn": 14,
+          "endLine": 3,
+          "startColumn": 1,
+          "startLine": 3
+        }
+      },
+      "specifier": "nsonly",
+      "target": {
+        "reason": "unsupported-syntax",
+        "status": "unknown"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "import",
+      "path": "svc/shapes.py",
+      "source": {
+        "path": "svc/shapes.py",
+        "range": {
+          "endColumn": 16,
+          "endLine": 4,
+          "startColumn": 1,
+          "startLine": 4
+        }
+      },
+      "specifier": "requests",
+      "target": {
+        "reason": "package-not-installed",
+        "status": "unresolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "import",
+      "path": "svc/shapes.py",
+      "source": {
+        "path": "svc/shapes.py",
+        "range": {
+          "endColumn": 24,
+          "endLine": 5,
+          "startColumn": 1,
+          "startLine": 5
+        }
+      },
+      "specifier": "svc.nothing_here",
+      "target": {
+        "reason": "module-not-found",
+        "status": "unresolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "svc/shapes.py",
+      "source": {
+        "path": "svc/shapes.py",
+        "range": {
+          "endColumn": 23,
+          "endLine": 6,
+          "startColumn": 1,
+          "startLine": 6
+        }
+      },
+      "specifier": "nsonly",
+      "target": {
+        "reason": "unsupported-syntax",
+        "status": "unknown"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "submodule",
+      "path": "svc/shapes.py",
+      "source": {
+        "path": "svc/shapes.py",
+        "range": {
+          "endColumn": 23,
+          "endLine": 6,
+          "startColumn": 1,
+          "startLine": 6
+        }
+      },
+      "specifier": "nsonly.mod",
+      "target": {
+        "kind": "file",
+        "path": "nsonly/mod.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "svc/shapes.py",
+      "source": {
+        "path": "svc/shapes.py",
+        "range": {
+          "endColumn": 22,
+          "endLine": 7,
+          "startColumn": 1,
+          "startLine": 7
+        }
+      },
+      "specifier": "dup",
+      "target": {
+        "candidates": [
+          "dup.py",
+          "src/dup.py"
+        ],
+        "status": "ambiguous"
+      },
+      "typeOnly": false
+    }
+  ],
+  "parser": "3.14",
+  "pythonRoots": [
+    ""
+  ],
+  "revision": "sha256:68766668efe138bd67cfa49ce2933a6c817ebcb5c022d896591d7151ab578e53",
+  "revisionPartial": false,
+  "stdlibImports": [
+    {
+      "module": "importlib",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 17,
+          "endLine": 3,
+          "startColumn": 1,
+          "startLine": 3
+        }
+      }
+    },
+    {
+      "module": "importlib",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 23,
+          "endLine": 4,
+          "startColumn": 1,
+          "startLine": 4
+        }
+      }
+    },
+    {
+      "module": "runpy",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 13,
+          "endLine": 5,
+          "startColumn": 1,
+          "startLine": 5
+        }
+      }
+    },
+    {
+      "module": "importlib",
+      "path": "svc/loader.py",
+      "source": {
+        "path": "svc/loader.py",
+        "range": {
+          "endColumn": 44,
+          "endLine": 6,
+          "startColumn": 1,
+          "startLine": 6
+        }
+      }
+    },
+    {
+      "module": "json",
+      "path": "svc/shapes.py",
+      "source": {
+        "path": "svc/shapes.py",
+        "range": {
+          "endColumn": 12,
+          "endLine": 8,
+          "startColumn": 1,
+          "startLine": 8
+        }
+      }
+    }
+  ]
+}

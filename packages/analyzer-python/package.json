@@ -1,0 +1,35 @@
+{
+  "name": "@katastudio/analyzer-python",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Python and OpenAPI structure analyzer: Python import edges read with CPython's ast (pinned interpreter, never importing the code) and the correspondence and mismatches between a committed openapi.json and its generated TypeScript client",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "python/extract_imports.py",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:determinism": "vitest run test/golden.test.ts",
+    "build": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@katastudio/analyzer-core": "0.0.0",
+    "@katastudio/graph-contract": "0.0.0",
+    "ts6": "npm:typescript@6.0.3"
+  }
+}

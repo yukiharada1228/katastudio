@@ -55,6 +55,94 @@
     "skipped": [],
     "stable": true
   },
+  "cross-language-contract-mismatch": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "apps/python/.python-version",
+        "sha256": "a876e0b10411037a012498b9fe18d9bc1df32ed8b722a13564dc944ddcfd9135",
+        "size": 5
+      },
+      {
+        "kind": "text",
+        "path": "apps/python/app/__init__.py",
+        "sha256": "126c8e71687b6b52ff2ac64599bbc3b22379538b604dd9d47e04a6dcadb85588",
+        "size": 41
+      },
+      {
+        "kind": "text",
+        "path": "apps/python/app/compute.py",
+        "sha256": "216b3075929a1ac9ae6afc9aa66c6121817392405492f9ab83daefab6b3af0bf",
+        "size": 427
+      },
+      {
+        "kind": "text",
+        "path": "apps/python/app/main.py",
+        "sha256": "6ab629b6fe921364a8dc38b607b41a6df739859979142360a660637c940efd29",
+        "size": 825
+      },
+      {
+        "kind": "text",
+        "path": "apps/python/app/models.py",
+        "sha256": "eeb08b1425917a79017438d0b2c087c2adf158993967631c053552b8c1445e3d",
+        "size": 387
+      },
+      {
+        "kind": "text",
+        "path": "apps/python/app/settings.py",
+        "sha256": "8d93a12c69c9e575b5632dee6b52e51bd9a8d543bafa307a3a4ff3c055d6ec96",
+        "size": 72
+      },
+      {
+        "kind": "text",
+        "path": "apps/python/openapi.json",
+        "sha256": "67409c5b703a840a5e8a786b785e212caed23241ea504dcea18a56041a1d90b5",
+        "size": 2815
+      },
+      {
+        "kind": "text",
+        "path": "apps/python/pyproject.toml",
+        "sha256": "52cfa1f719b03fd7cc5594eecf96cca81970362d7e55a53dc9dbb4dcef5e459b",
+        "size": 133
+      },
+      {
+        "kind": "text",
+        "path": "apps/python/uv.lock",
+        "sha256": "ea8e735560ea315ba833de00be2842bb0dbb5e66368326dca260f4857cbc2fa1",
+        "size": 437
+      },
+      {
+        "kind": "text",
+        "path": "package.json",
+        "sha256": "5ea7cd5636e09f7b9e84aaf70024b1d82bb0459000553666d1ccbf04f2c4b30b",
+        "size": 67
+      },
+      {
+        "kind": "text",
+        "path": "packages/adapters/inference-http/adapter.ts",
+        "sha256": "7b38a18a60f3075a70848b0ee9830dda8a61b27f7a5b28eeaa533a8c251e89a1",
+        "size": 577
+      },
+      {
+        "kind": "text",
+        "path": "packages/adapters/inference-http/schema.d.ts",
+        "sha256": "f99f7dcbe3d5d9fe7c2d3d709d9d2613491310070d339077ab82f3047cf213be",
+        "size": 1555
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "e03d4811ec9cca057938815226b5e375243930575bc2314f1035db81eec7bba5",
+        "size": 153
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:45176dd541709de51926d3523531716be411097d5025aa593fe1d0410e90bb04",
+    "skipped": [],
+    "stable": true
+  },
   "db-drift": {
     "files": [
       {
@@ -226,6 +314,34 @@
     "partial": false,
     "problems": [],
     "revision": "sha256:01caee87b9d8cb672ce9a1de5fd9bf0fe88b0d01cd0ab88b1d9508946605d4bd",
+    "skipped": [],
+    "stable": true
+  },
+  "python-optional": {
+    "files": [
+      {
+        "kind": "text",
+        "path": "package.json",
+        "sha256": "5ea7cd5636e09f7b9e84aaf70024b1d82bb0459000553666d1ccbf04f2c4b30b",
+        "size": 67
+      },
+      {
+        "kind": "text",
+        "path": "src/main.ts",
+        "sha256": "06fcba6cce10eba7eb63a4b4adde3cab8784414ebd66cef10ef176c4557b7f40",
+        "size": 105
+      },
+      {
+        "kind": "text",
+        "path": "tsconfig.json",
+        "sha256": "e03d4811ec9cca057938815226b5e375243930575bc2314f1035db81eec7bba5",
+        "size": 153
+      }
+    ],
+    "limitExceeded": false,
+    "partial": false,
+    "problems": [],
+    "revision": "sha256:c4b99a65b3809d30b195f11a24cddf828687f3e55413cb360584c554304ee9ad",
     "skipped": [],
     "stable": true
   },

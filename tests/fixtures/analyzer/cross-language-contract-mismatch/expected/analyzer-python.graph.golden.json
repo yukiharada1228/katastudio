@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-python@0.0.0",
+  "revision": "sha256:8e52021ac8806fdc5df5a2d217aeb9b0e14502abb5f775963e3c3a2dfd03009a",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 10,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 10
+  },
+  "files": [
+    {
+      "lineCount": 1,
+      "path": "apps/python/.python-version",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "apps/python/app/__init__.py",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 15,
+      "path": "apps/python/app/compute.py",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 31,
+      "path": "apps/python/app/main.py",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 16,
+      "path": "apps/python/app/models.py",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "apps/python/app/settings.py",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 128,
+      "path": "apps/python/openapi.json",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 5,
+      "path": "apps/python/pyproject.toml",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 23,
+      "path": "apps/python/uv.lock",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 83,
+      "path": "packages/adapters/inference-http/schema.d.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "ecosystem": "pypi",
+        "packageName": "fastapi"
+      },
+      "id": "external:pypi/fastapi",
+      "kind": "external",
+      "label": "fastapi",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "ecosystem": "pypi",
+        "packageName": "pydantic"
+      },
+      "id": "external:pypi/pydantic",
+      "kind": "external",
+      "label": "pydantic",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "ecosystem": "pypi",
+        "packageName": "pydantic-core"
+      },
+      "id": "external:pypi/pydantic-core",
+      "kind": "external",
+      "label": "pydantic-core",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:apps/python/app/__init__.py",
+      "kind": "file",
+      "label": "apps/python/app/__init__.py",
+      "path": "apps/python/app/__init__.py",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:apps/python/app/compute.py",
+      "kind": "file",
+      "label": "apps/python/app/compute.py",
+      "path": "apps/python/app/compute.py",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:apps/python/app/main.py",
+      "kind": "file",
+      "label": "apps/python/app/main.py",
+      "path": "apps/python/app/main.py",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:apps/python/app/models.py",
+      "kind": "file",
+      "label": "apps/python/app/models.py",
+      "path": "apps/python/app/models.py",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "python"
+      },
+      "id": "file:apps/python/app/settings.py",
+      "kind": "file",
+      "label": "apps/python/app/settings.py",
+      "path": "apps/python/app/settings.py",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "json"
+      },
+      "id": "file:apps/python/openapi.json",
+      "kind": "file",
+      "label": "apps/python/openapi.json",
+      "path": "apps/python/openapi.json",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:packages/adapters/inference-http/schema.d.ts",
+      "kind": "file",
+      "label": "packages/adapters/inference-http/schema.d.ts",
+      "path": "packages/adapters/inference-http/schema.d.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "method": "GET",
+        "pattern": "/healthz",
+        "routeKind": "http"
+      },
+      "id": "route:apps/python/openapi.json#GET%20/healthz",
+      "kind": "route",
+      "label": "GET /healthz",
+      "path": "apps/python/openapi.json",
+      "qualifiedName": "GET /healthz",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "apps/python/openapi.json",
+          "range": {
+            "endColumn": 8,
+            "endLine": 97,
+            "startColumn": 7,
+            "startLine": 82
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "method": "POST",
+        "pattern": "/v1/summary",
+        "routeKind": "http"
+      },
+      "id": "route:apps/python/openapi.json#POST%20/v1/summary",
+      "kind": "route",
+      "label": "POST /v1/summary",
+      "path": "apps/python/openapi.json",
+      "qualifiedName": "POST /v1/summary",
+      "sources": [
+        {
+          "kind": "declaration",
+          "path": "apps/python/openapi.json",
+          "range": {
+            "endColumn": 8,
+            "endLine": 125,
+            "startColumn": 7,
+            "startLine": 100
+          }
+        },
+        {
+          "kind": "declaration",
+          "path": "packages/adapters/inference-http/schema.d.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 32,
+            "startColumn": 5,
+            "startLine": 32
+          },
+          "symbol": "POST /v1/summary"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "apps/python/openapi.json",
+          "range": {
+            "endColumn": 8,
+            "endLine": 97,
+            "startColumn": 7,
+            "startLine": 82
+          }
+        }
+      ],
+      "from": "file:apps/python/openapi.json",
+      "id": "contains|file:apps/python/openapi.json|route:apps/python/openapi.json#GET%20/healthz",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "route:apps/python/openapi.json#GET%20/healthz"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "apps/python/openapi.json",
+          "range": {
+            "endColumn": 8,
+            "endLine": 125,
+            "startColumn": 7,
+            "startLine": 100
+          }
+        }
+      ],
+      "from": "file:apps/python/openapi.json",
+      "id": "contains|file:apps/python/openapi.json|route:apps/python/openapi.json#POST%20/v1/summary",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "route:apps/python/openapi.json#POST%20/v1/summary"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "pydantic_core",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/python/app/compute.py",
+          "range": {
+            "endColumn": 46,
+            "endLine": 7,
+            "startColumn": 1,
+            "startLine": 7
+          }
+        }
+      ],
+      "from": "file:apps/python/app/compute.py",
+      "id": "imports|file:apps/python/app/compute.py|external:pypi/pydantic-core",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "external:pypi/pydantic-core"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "app.models",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/python/app/compute.py",
+          "range": {
+            "endColumn": 39,
+            "endLine": 9,
+            "startColumn": 1,
+            "startLine": 9
+          }
+        }
+      ],
+      "from": "file:apps/python/app/compute.py",
+      "id": "imports|file:apps/python/app/compute.py|file:apps/python/app/models.py",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/python/app/models.py"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "fastapi",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/python/app/main.py",
+          "range": {
+            "endColumn": 28,
+            "endLine": 8,
+            "startColumn": 1,
+            "startLine": 8
+          }
+        }
+      ],
+      "from": "file:apps/python/app/main.py",
+      "id": "imports|file:apps/python/app/main.py|external:pypi/fastapi",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "external:pypi/fastapi"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "app",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/python/app/main.py",
+          "range": {
+            "endColumn": 29,
+            "endLine": 16,
+            "startColumn": 5,
+            "startLine": 16
+          }
+        }
+      ],
+      "from": "file:apps/python/app/main.py",
+      "id": "imports|file:apps/python/app/main.py|file:apps/python/app/__init__.py",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/python/app/__init__.py"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "app.compute",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/python/app/main.py",
+          "range": {
+            "endColumn": 34,
+            "endLine": 10,
+            "startColumn": 1,
+            "startLine": 10
+          }
+        }
+      ],
+      "from": "file:apps/python/app/main.py",
+      "id": "imports|file:apps/python/app/main.py|file:apps/python/app/compute.py",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/python/app/compute.py"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": ".models",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/python/app/main.py",
+          "range": {
+            "endColumn": 52,
+            "endLine": 11,
+            "startColumn": 1,
+            "startLine": 11
+          }
+        }
+      ],
+      "from": "file:apps/python/app/main.py",
+      "id": "imports|file:apps/python/app/main.py|file:apps/python/app/models.py",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/python/app/models.py"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "app.settings",
+        "typeOnly": true
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/python/app/main.py",
+          "range": {
+            "endColumn": 29,
+            "endLine": 16,
+            "startColumn": 5,
+            "startLine": 16
+          }
+        }
+      ],
+      "from": "file:apps/python/app/main.py",
+      "id": "imports|file:apps/python/app/main.py|file:apps/python/app/settings.py",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:apps/python/app/settings.py"
+    },
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "pydantic",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "apps/python/app/models.py",
+          "range": {
+            "endColumn": 50,
+            "endLine": 3,
+            "startColumn": 1,
+            "startLine": 3
+          }
+        }
+      ],
+      "from": "file:apps/python/app/models.py",
+      "id": "imports|file:apps/python/app/models.py|external:pypi/pydantic",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "external:pypi/pydantic"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "contract.gap",
+      "evidence": [],
+      "message": "graph schemaVersion 1 has no edge kind from a TypeScript file to a route: the operations that packages/adapters/inference-http/schema.d.ts declare in agreement with apps/python/openapi.json list the client's declaration in the route's sources (the report lists every correspondence)",
+      "relatedIds": [
+        "route:apps/python/openapi.json#POST%20/v1/summary"
+      ],
+      "severity": "info"
+    },
+    {
+      "code": "contract.schema-not-in-client",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "apps/python/openapi.json",
+          "range": {
+            "endColumn": 8,
+            "endLine": 18,
+            "startColumn": 7,
+            "startLine": 4
+          }
+        }
+      ],
+      "message": "apps/python/openapi.json has the schema HealthResponse, which packages/adapters/inference-http/schema.d.ts does not declare; regenerate the client.",
+      "relatedIds": [],
+      "severity": "warning"
+    },
+    {
+      "code": "contract.operation-not-in-client",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "apps/python/openapi.json",
+          "range": {
+            "endColumn": 8,
+            "endLine": 97,
+            "startColumn": 7,
+            "startLine": 82
+          }
+        }
+      ],
+      "message": "apps/python/openapi.json has GET /healthz, which packages/adapters/inference-http/schema.d.ts does not declare: the client is older than the contract; regenerate it.",
+      "relatedIds": [
+        "route:apps/python/openapi.json#GET%20/healthz"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "contract.operation-not-in-openapi",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "packages/adapters/inference-http/schema.d.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 16,
+            "startColumn": 5,
+            "startLine": 16
+          }
+        }
+      ],
+      "message": "packages/adapters/inference-http/schema.d.ts declares POST /v1/median, which apps/python/openapi.json does not have: a call would not match the Python service.",
+      "relatedIds": [],
+      "severity": "error"
+    },
+    {
+      "code": "contract.operation-id-mismatch",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "packages/adapters/inference-http/schema.d.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 32,
+            "startColumn": 5,
+            "startLine": 32
+          }
+        }
+      ],
+      "message": "POST /v1/summary: the client names the operation summary, apps/python/openapi.json names it summarize; regenerate the client.",
+      "relatedIds": [
+        "route:apps/python/openapi.json#POST%20/v1/summary"
+      ],
+      "severity": "error"
+    },
+    {
+      "code": "contract.schema-not-in-openapi",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "packages/adapters/inference-http/schema.d.ts",
+          "range": {
+            "endColumn": 7,
+            "endLine": 45,
+            "startColumn": 5,
+            "startLine": 43
+          }
+        }
+      ],
+      "message": "packages/adapters/inference-http/schema.d.ts declares the schema MedianResponse, which apps/python/openapi.json does not have.",
+      "relatedIds": [],
+      "severity": "error"
+    },
+    {
+      "code": "contract.schema-mismatch",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "packages/adapters/inference-http/schema.d.ts",
+          "range": {
+            "endColumn": 7,
+            "endLine": 53,
+            "startColumn": 5,
+            "startLine": 49
+          }
+        }
+      ],
+      "message": "the schema SummaryResponse differs between apps/python/openapi.json and packages/adapters/inference-http/schema.d.ts: mean is required in the contract but optional in the client; stdev is missing in the client.",
+      "relatedIds": [],
+      "severity": "error"
+    }
+  ]
+}

@@ -1,0 +1,694 @@
+{
+  "contracts": [
+    {
+      "clientOperations": [
+        {
+          "client": "packages/adapters/inference-http/schema.d.ts",
+          "method": "POST",
+          "operationId": "median",
+          "pattern": "/v1/median",
+          "source": {
+            "path": "packages/adapters/inference-http/schema.d.ts",
+            "range": {
+              "endColumn": 32,
+              "endLine": 16,
+              "startColumn": 5,
+              "startLine": 16
+            }
+          }
+        },
+        {
+          "client": "packages/adapters/inference-http/schema.d.ts",
+          "method": "POST",
+          "operationId": "summary",
+          "pattern": "/v1/summary",
+          "source": {
+            "path": "packages/adapters/inference-http/schema.d.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 32,
+              "startColumn": 5,
+              "startLine": 32
+            }
+          }
+        }
+      ],
+      "clientSchemas": [
+        {
+          "client": "packages/adapters/inference-http/schema.d.ts",
+          "name": "MedianResponse",
+          "properties": [
+            {
+              "name": "median",
+              "required": true
+            }
+          ],
+          "source": {
+            "path": "packages/adapters/inference-http/schema.d.ts",
+            "range": {
+              "endColumn": 7,
+              "endLine": 45,
+              "startColumn": 5,
+              "startLine": 43
+            }
+          }
+        },
+        {
+          "client": "packages/adapters/inference-http/schema.d.ts",
+          "name": "SummaryRequest",
+          "properties": [
+            {
+              "name": "values",
+              "required": true
+            }
+          ],
+          "source": {
+            "path": "packages/adapters/inference-http/schema.d.ts",
+            "range": {
+              "endColumn": 7,
+              "endLine": 48,
+              "startColumn": 5,
+              "startLine": 46
+            }
+          }
+        },
+        {
+          "client": "packages/adapters/inference-http/schema.d.ts",
+          "name": "SummaryResponse",
+          "properties": [
+            {
+              "name": "count",
+              "required": true
+            },
+            {
+              "name": "mean",
+              "required": false
+            },
+            {
+              "name": "note",
+              "required": false
+            }
+          ],
+          "source": {
+            "path": "packages/adapters/inference-http/schema.d.ts",
+            "range": {
+              "endColumn": 7,
+              "endLine": 53,
+              "startColumn": 5,
+              "startLine": 49
+            }
+          }
+        }
+      ],
+      "clients": [
+        "packages/adapters/inference-http/schema.d.ts"
+      ],
+      "correspondences": [
+        {
+          "client": "packages/adapters/inference-http/schema.d.ts",
+          "declaration": null,
+          "method": "GET",
+          "openapi": {
+            "path": "apps/python/openapi.json",
+            "range": {
+              "endColumn": 8,
+              "endLine": 97,
+              "startColumn": 7,
+              "startLine": 82
+            }
+          },
+          "pattern": "/healthz",
+          "status": "only-in-openapi"
+        },
+        {
+          "client": "packages/adapters/inference-http/schema.d.ts",
+          "declaration": {
+            "path": "packages/adapters/inference-http/schema.d.ts",
+            "range": {
+              "endColumn": 32,
+              "endLine": 16,
+              "startColumn": 5,
+              "startLine": 16
+            }
+          },
+          "method": "POST",
+          "openapi": null,
+          "pattern": "/v1/median",
+          "status": "only-in-client"
+        },
+        {
+          "client": "packages/adapters/inference-http/schema.d.ts",
+          "declaration": {
+            "path": "packages/adapters/inference-http/schema.d.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 32,
+              "startColumn": 5,
+              "startLine": 32
+            }
+          },
+          "method": "POST",
+          "openapi": {
+            "path": "apps/python/openapi.json",
+            "range": {
+              "endColumn": 8,
+              "endLine": 125,
+              "startColumn": 7,
+              "startLine": 100
+            }
+          },
+          "pattern": "/v1/summary",
+          "status": "matched"
+        }
+      ],
+      "openapi": "apps/python/openapi.json",
+      "operations": [
+        {
+          "method": "GET",
+          "operationId": "health",
+          "pattern": "/healthz",
+          "source": {
+            "path": "apps/python/openapi.json",
+            "range": {
+              "endColumn": 8,
+              "endLine": 97,
+              "startColumn": 7,
+              "startLine": 82
+            }
+          }
+        },
+        {
+          "method": "POST",
+          "operationId": "summarize",
+          "pattern": "/v1/summary",
+          "source": {
+            "path": "apps/python/openapi.json",
+            "range": {
+              "endColumn": 8,
+              "endLine": 125,
+              "startColumn": 7,
+              "startLine": 100
+            }
+          }
+        }
+      ],
+      "readable": true,
+      "schemas": [
+        {
+          "name": "HealthResponse",
+          "properties": [
+            {
+              "name": "status",
+              "required": true
+            }
+          ],
+          "source": {
+            "path": "apps/python/openapi.json",
+            "range": {
+              "endColumn": 8,
+              "endLine": 18,
+              "startColumn": 7,
+              "startLine": 4
+            }
+          }
+        },
+        {
+          "name": "SummaryRequest",
+          "properties": [
+            {
+              "name": "values",
+              "required": true
+            }
+          ],
+          "source": {
+            "path": "apps/python/openapi.json",
+            "range": {
+              "endColumn": 8,
+              "endLine": 37,
+              "startColumn": 7,
+              "startLine": 19
+            }
+          }
+        },
+        {
+          "name": "SummaryResponse",
+          "properties": [
+            {
+              "name": "count",
+              "required": true
+            },
+            {
+              "name": "mean",
+              "required": true
+            },
+            {
+              "name": "note",
+              "required": false
+            },
+            {
+              "name": "stdev",
+              "required": true
+            }
+          ],
+          "source": {
+            "path": "apps/python/openapi.json",
+            "range": {
+              "endColumn": 8,
+              "endLine": 72,
+              "startColumn": 7,
+              "startLine": 38
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "contract.schema-not-in-client",
+      "message": "apps/python/openapi.json has the schema HealthResponse, which packages/adapters/inference-http/schema.d.ts does not declare; regenerate the client.",
+      "operation": null,
+      "severity": "warning",
+      "source": {
+        "path": "apps/python/openapi.json",
+        "range": {
+          "endColumn": 8,
+          "endLine": 18,
+          "startColumn": 7,
+          "startLine": 4
+        }
+      }
+    },
+    {
+      "code": "contract.operation-not-in-client",
+      "message": "apps/python/openapi.json has GET /healthz, which packages/adapters/inference-http/schema.d.ts does not declare: the client is older than the contract; regenerate it.",
+      "operation": {
+        "method": "GET",
+        "openapi": "apps/python/openapi.json",
+        "pattern": "/healthz"
+      },
+      "severity": "warning",
+      "source": {
+        "path": "apps/python/openapi.json",
+        "range": {
+          "endColumn": 8,
+          "endLine": 97,
+          "startColumn": 7,
+          "startLine": 82
+        }
+      }
+    },
+    {
+      "code": "contract.operation-not-in-openapi",
+      "message": "packages/adapters/inference-http/schema.d.ts declares POST /v1/median, which apps/python/openapi.json does not have: a call would not match the Python service.",
+      "operation": null,
+      "severity": "error",
+      "source": {
+        "path": "packages/adapters/inference-http/schema.d.ts",
+        "range": {
+          "endColumn": 32,
+          "endLine": 16,
+          "startColumn": 5,
+          "startLine": 16
+        }
+      }
+    },
+    {
+      "code": "contract.operation-id-mismatch",
+      "message": "POST /v1/summary: the client names the operation summary, apps/python/openapi.json names it summarize; regenerate the client.",
+      "operation": {
+        "method": "POST",
+        "openapi": "apps/python/openapi.json",
+        "pattern": "/v1/summary"
+      },
+      "severity": "error",
+      "source": {
+        "path": "packages/adapters/inference-http/schema.d.ts",
+        "range": {
+          "endColumn": 33,
+          "endLine": 32,
+          "startColumn": 5,
+          "startLine": 32
+        }
+      }
+    },
+    {
+      "code": "contract.schema-not-in-openapi",
+      "message": "packages/adapters/inference-http/schema.d.ts declares the schema MedianResponse, which apps/python/openapi.json does not have.",
+      "operation": null,
+      "severity": "error",
+      "source": {
+        "path": "packages/adapters/inference-http/schema.d.ts",
+        "range": {
+          "endColumn": 7,
+          "endLine": 45,
+          "startColumn": 5,
+          "startLine": 43
+        }
+      }
+    },
+    {
+      "code": "contract.schema-mismatch",
+      "message": "the schema SummaryResponse differs between apps/python/openapi.json and packages/adapters/inference-http/schema.d.ts: mean is required in the contract but optional in the client; stdev is missing in the client.",
+      "operation": null,
+      "severity": "error",
+      "source": {
+        "path": "packages/adapters/inference-http/schema.d.ts",
+        "range": {
+          "endColumn": 7,
+          "endLine": 53,
+          "startColumn": 5,
+          "startLine": 49
+        }
+      }
+    }
+  ],
+  "files": [
+    {
+      "lineCount": 1,
+      "path": "apps/python/.python-version",
+      "reason": null,
+      "role": "python-project",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "apps/python/app/__init__.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 15,
+      "path": "apps/python/app/compute.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 31,
+      "path": "apps/python/app/main.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 16,
+      "path": "apps/python/app/models.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "apps/python/app/settings.py",
+      "reason": null,
+      "role": "python",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 128,
+      "path": "apps/python/openapi.json",
+      "reason": null,
+      "role": "openapi",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 5,
+      "path": "apps/python/pyproject.toml",
+      "reason": null,
+      "role": "python-project",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 23,
+      "path": "apps/python/uv.lock",
+      "reason": null,
+      "role": "python-project",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 83,
+      "path": "packages/adapters/inference-http/schema.d.ts",
+      "reason": null,
+      "role": "client",
+      "status": "analyzed"
+    }
+  ],
+  "imports": [
+    {
+      "callee": null,
+      "form": "from",
+      "path": "apps/python/app/compute.py",
+      "source": {
+        "path": "apps/python/app/compute.py",
+        "range": {
+          "endColumn": 46,
+          "endLine": 7,
+          "startColumn": 1,
+          "startLine": 7
+        }
+      },
+      "specifier": "pydantic_core",
+      "target": {
+        "kind": "external",
+        "packageName": "pydantic-core",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "apps/python/app/compute.py",
+      "source": {
+        "path": "apps/python/app/compute.py",
+        "range": {
+          "endColumn": 39,
+          "endLine": 9,
+          "startColumn": 1,
+          "startLine": 9
+        }
+      },
+      "specifier": "app.models",
+      "target": {
+        "kind": "file",
+        "path": "apps/python/app/models.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 28,
+          "endLine": 8,
+          "startColumn": 1,
+          "startLine": 8
+        }
+      },
+      "specifier": "fastapi",
+      "target": {
+        "kind": "external",
+        "packageName": "fastapi",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 34,
+          "endLine": 10,
+          "startColumn": 1,
+          "startLine": 10
+        }
+      },
+      "specifier": "app.compute",
+      "target": {
+        "kind": "file",
+        "path": "apps/python/app/compute.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 52,
+          "endLine": 11,
+          "startColumn": 1,
+          "startLine": 11
+        }
+      },
+      "specifier": ".models",
+      "target": {
+        "kind": "file",
+        "path": "apps/python/app/models.py",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 29,
+          "endLine": 16,
+          "startColumn": 5,
+          "startLine": 16
+        }
+      },
+      "specifier": "app",
+      "target": {
+        "kind": "file",
+        "path": "apps/python/app/__init__.py",
+        "status": "resolved"
+      },
+      "typeOnly": true
+    },
+    {
+      "callee": null,
+      "form": "submodule",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 29,
+          "endLine": 16,
+          "startColumn": 5,
+          "startLine": 16
+        }
+      },
+      "specifier": "app.settings",
+      "target": {
+        "kind": "file",
+        "path": "apps/python/app/settings.py",
+        "status": "resolved"
+      },
+      "typeOnly": true
+    },
+    {
+      "callee": null,
+      "form": "from",
+      "path": "apps/python/app/models.py",
+      "source": {
+        "path": "apps/python/app/models.py",
+        "range": {
+          "endColumn": 50,
+          "endLine": 3,
+          "startColumn": 1,
+          "startLine": 3
+        }
+      },
+      "specifier": "pydantic",
+      "target": {
+        "kind": "external",
+        "packageName": "pydantic",
+        "status": "resolved"
+      },
+      "typeOnly": false
+    }
+  ],
+  "parser": "3.14",
+  "pythonRoots": [
+    "apps/python"
+  ],
+  "revision": "sha256:8e52021ac8806fdc5df5a2d217aeb9b0e14502abb5f775963e3c3a2dfd03009a",
+  "revisionPartial": false,
+  "stdlibImports": [
+    {
+      "module": "__future__",
+      "path": "apps/python/app/compute.py",
+      "source": {
+        "path": "apps/python/app/compute.py",
+        "range": {
+          "endColumn": 35,
+          "endLine": 3,
+          "startColumn": 1,
+          "startLine": 3
+        }
+      }
+    },
+    {
+      "module": "statistics",
+      "path": "apps/python/app/compute.py",
+      "source": {
+        "path": "apps/python/app/compute.py",
+        "range": {
+          "endColumn": 18,
+          "endLine": 5,
+          "startColumn": 1,
+          "startLine": 5
+        }
+      }
+    },
+    {
+      "module": "__future__",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 35,
+          "endLine": 3,
+          "startColumn": 1,
+          "startLine": 3
+        }
+      }
+    },
+    {
+      "module": "logging",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 15,
+          "endLine": 5,
+          "startColumn": 1,
+          "startLine": 5
+        }
+      }
+    },
+    {
+      "module": "typing",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 33,
+          "endLine": 6,
+          "startColumn": 1,
+          "startLine": 6
+        }
+      }
+    },
+    {
+      "module": "collections.abc",
+      "path": "apps/python/app/main.py",
+      "source": {
+        "path": "apps/python/app/main.py",
+        "range": {
+          "endColumn": 41,
+          "endLine": 14,
+          "startColumn": 5,
+          "startLine": 14
+        }
+      }
+    }
+  ]
+}

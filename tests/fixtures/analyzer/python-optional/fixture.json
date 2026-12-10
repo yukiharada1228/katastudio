@@ -1,0 +1,16 @@
+{
+  "id": "python-optional",
+  "designItem": "Python optional",
+  "designRef": "§10.4",
+  "status": "skeleton",
+  "analyzers": [
+    "analyzer-python"
+  ],
+  "expectedOutputOwners": [
+    "E16-02"
+  ],
+  "expectations": [
+    "Pythonファイルもopenapi.jsonも無い構成（Pythonモジュール未導入）は「対象なし」: node・edge 0件、status: complete、info診断 python.no-target",
+    "解析対象が無いため、Pythonの解釈系を起動しない"
+  ]
+}

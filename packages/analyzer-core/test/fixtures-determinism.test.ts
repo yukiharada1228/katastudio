@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { arrange, checkGolden, checkVisitOrderDeterminism, computeRevision, formatGolden, goldenUpdateRequested } from '../src/index.ts';
 import { FIXTURES_ROOT } from './helpers.ts';
 
-/** design §10.4, in the order of the design document (Python optional and cross-language cases belong to E16-02). */
+/** design §10.4, in the order of the design document (the last two, Python optional and the cross-language contract mismatch, from E16-02). */
 const EXPECTED_FIXTURES = [
   'reservation-domain',
   'forbidden-import',
@@ -23,6 +23,8 @@ const EXPECTED_FIXTURES = [
   'syntax-error',
   'huge-file',
   'symlink',
+  'python-optional',
+  'cross-language-contract-mismatch',
 ];
 
 interface FixtureManifest {
