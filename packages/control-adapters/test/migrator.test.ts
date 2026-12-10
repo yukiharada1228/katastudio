@@ -252,6 +252,12 @@ describe('refusals (nothing is applied)', () => {
     ['DELETE in a CTE', 'WITH x AS (SELECT 1) DELETE FROM audit_events;'],
     ['comment-split keyword', 'DROP/**/TABLE `audit_events`;'],
     ['table rename', 'ALTER TABLE `audit_events` RENAME TO `old_events`;'],
+    ['COMMIT', 'CREATE TABLE `e` (`x` text);\n--> statement-breakpoint\nCOMMIT;\n--> statement-breakpoint\nCREATE TABLE `f` (`y` integer CHECK (`y` > 5));'],
+    ['END', 'CREATE TABLE `e` (`x` text); END TRANSACTION; CREATE TABLE `f` (`y` text);'],
+    ['BEGIN', 'BEGIN; CREATE TABLE `e` (`x` text);'],
+    ['ROLLBACK', 'CREATE TABLE `e` (`x` text); rollback;'],
+    ['SAVEPOINT', 'SAVEPOINT s; CREATE TABLE `e` (`x` text); RELEASE s;'],
+    ['RELEASE after a comment', 'CREATE TABLE `e` (`x` text); /* c */ RELEASE SAVEPOINT s;'],
   ])('a migration with %s (ADR-016 condition 3)', (_label, sql) => {
     const dir = copyMigrations();
     addMigration(dir, '20990101000000_forbidden', sql);
@@ -261,6 +267,13 @@ describe('refusals (nothing is applied)', () => {
     const schema = dumpSchema(c);
     expect(refused(() => applyMigrations(c, { migrationsDir: dir }))).toEqual([expect.stringContaining('never applied automatically')]);
     expect(dumpSchema(c)).toEqual(schema);
+  });
+
+  it('an ON CONFLICT ROLLBACK clause is not a transaction control statement', () => {
+    const dir = copyMigrations();
+    addMigration(dir, '20990101000000_conflict', 'CREATE TABLE `x` (`id` text PRIMARY KEY ON CONFLICT ROLLBACK);');
+    writeManifest(dir);
+    expect(applyMigrations(memoryDb(), { migrationsDir: dir, now }).applied).toContain('20990101000000_conflict');
   });
 
   it('an FK ON DELETE clause alone is not a DELETE statement', () => {

@@ -11,7 +11,10 @@
 //   this version does not know (a newer Studio) is refused, as is a DB whose applied migration was changed.
 // - Each migration runs in its own BEGIN IMMEDIATE transaction together with its history row and a
 //   foreign_key_check: it is applied completely or not at all. Earlier migrations of the same run stay applied;
-//   later ones are not attempted. The error says which is which.
+//   later ones are not attempted. The error says which is which. Transaction control inside a migration
+//   (BEGIN/END/COMMIT/ROLLBACK/SAVEPOINT/RELEASE) would break this, so it is refused by verifyMigrations, denied
+//   by an SQLite authorizer while the migration SQL runs, and the transaction is checked to be still open before
+//   the history row is written.
 // - Re-running is a no-op (no DDL, no history row). A migration found applied inside its transaction (another
 //   process got there first) is skipped.
 // - This runs only when called (the explicit migrate operation); opening the DB never runs DDL (design §9.1.1).
@@ -19,7 +22,7 @@
 // Direct driver calls (design §9.1.1 exception, limited to this module): `exec` of the committed, generated
 // migration SQL and of BEGIN/COMMIT/ROLLBACK, the CREATE TABLE of the history table, and PRAGMA
 // foreign_key_check. No SQL text comes from input. History reads and writes go through Drizzle.
-import type { DatabaseSync } from 'node:sqlite';
+import { constants, type DatabaseSync } from 'node:sqlite';
 import { asc } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-sqlite';
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
@@ -125,6 +128,19 @@ export function migrationStatus(client: DatabaseSync, options: Pick<MigrateOptio
   return { applied: history.map((h) => h.name), pending: p.pending.map((f) => f.name), problems: [...problems, ...p.problems] };
 }
 
+/**
+ * Runs the migration SQL with transaction control denied: such a statement fails at prepare time, before it runs,
+ * so the statements before it are still inside the migrator's transaction and are rolled back.
+ */
+function execMigrationSql(client: DatabaseSync, sqlText: string): void {
+  client.setAuthorizer((action) => (action === constants.SQLITE_TRANSACTION || action === constants.SQLITE_SAVEPOINT ? constants.SQLITE_DENY : constants.SQLITE_OK));
+  try {
+    client.exec(sqlText);
+  } finally {
+    client.setAuthorizer(null);
+  }
+}
+
 function rollback(client: DatabaseSync): void {
   if (client.isTransaction) client.exec('ROLLBACK');
 }
@@ -159,7 +175,8 @@ export function applyMigrations(client: DatabaseSync, options: MigrateOptions = 
         if (done.sha256 !== m.sha256) throw new MigrationRefusedError([`${m.name}: the applied migration differs from the file (sha256 ${done.sha256} in the DB)`]);
         continue;
       }
-      client.exec(m.sql);
+      execMigrationSql(client, m.sql);
+      if (!client.isTransaction) throw new Error('the migration ended the migrator transaction');
       const violations = client.prepare('PRAGMA foreign_key_check').all();
       if (violations.length) throw new Error(`foreign_key_check found ${violations.length} violation(s)`);
       db.insert(migrationHistory).values({ name: m.name, sha256: m.sha256, appliedAt: now() }).run();

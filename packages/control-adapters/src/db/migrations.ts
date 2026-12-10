@@ -89,6 +89,11 @@ export const FORBIDDEN_STATEMENTS: readonly { readonly pattern: RegExp; readonly
   // Any DELETE other than the `ON DELETE <action>` clause of a foreign key definition.
   { pattern: /\bDELETE\b/i, reason: 'DELETE' },
   { pattern: /\bALTER\s+TABLE\b[\s\S]*?\bRENAME\s+TO\b/i, reason: 'table rename' },
+  // A statement that ends or nests the migrator's transaction (BEGIN, END, COMMIT, ROLLBACK, SAVEPOINT, RELEASE)
+  // would commit part of a migration without its history row. Matched at the start of a statement, so the
+  // `RAISE(ROLLBACK, ...)` / `ON CONFLICT ROLLBACK` clauses are not matched; a trigger body's `END` is (no
+  // migration has a trigger). The migrator also denies these statements at run time (./migrator.ts).
+  { pattern: /(?:^|;)\s*(?:BEGIN|END|COMMIT|ROLLBACK|SAVEPOINT|RELEASE)\b/i, reason: 'transaction control statement' },
 ];
 
 /**

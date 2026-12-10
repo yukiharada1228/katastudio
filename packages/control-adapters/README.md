@@ -37,8 +37,8 @@ migrations/
 適用器（`src/db/migrator.ts`）の規則:
 
 - 適用履歴は `__studio_migrations`（name・sha256・applied_at）。Drizzleのmigrator（`__drizzle_migrations`）と `drizzle-kit push` は使わない。
-- 次のときは何も適用せず `MigrationRefusedError`: manifestと違う（改変・削除・順序変更・未登録の追加）、同じ秒の時刻プレフィックスが2件（ADR-016条件(1)）、自動適用しない文を含む（`DROP TABLE`・`__new_` 表・`PRAGMA foreign_keys`・`REPLACE`・FK定義の `ON DELETE` 以外の `DELETE`・表の改名。ADR-016条件(3)）、DBの適用済みmigrationのhashがファイルと違う、DBにこの版の知らないmigrationがある（新しいStudioのDB）。
-- migrationは1件ずつ `BEGIN IMMEDIATE` のtransactionで、本文・`foreign_key_check`・履歴行をまとめて適用する。失敗すると `MigrationFailedError`（`applied`＝この実行で適用済み、`failed`＝全体を取り消した1件、`notAttempted`＝未実行）。
+- 次のときは何も適用せず `MigrationRefusedError`: manifestと違う（改変・削除・順序変更・未登録の追加）、同じ秒の時刻プレフィックスが2件（ADR-016条件(1)）、自動適用しない文を含む（`DROP TABLE`・`__new_` 表・`PRAGMA foreign_keys`・`REPLACE`・FK定義の `ON DELETE` 以外の `DELETE`・表の改名。ADR-016条件(3)）、transaction制御文（文頭の `BEGIN`・`END`・`COMMIT`・`ROLLBACK`・`SAVEPOINT`・`RELEASE`）、DBの適用済みmigrationのhashがファイルと違う、DBにこの版の知らないmigrationがある（新しいStudioのDB）。
+- migrationは1件ずつ `BEGIN IMMEDIATE` のtransactionで、本文・`foreign_key_check`・履歴行をまとめて適用する。失敗すると `MigrationFailedError`（`applied`＝この実行で適用済み、`failed`＝全体を取り消した1件、`notAttempted`＝未実行）。 本文の実行中はSQLiteのauthorizerでtransaction制御文を拒否し、履歴行の前にtransactionが開いたままか確認するので、手書きのmigrationでも一部だけが確定することはない。
 - 再実行は何も変えない（DDL・履歴行を追加しない）。
 
 開発用コマンド（`src/db/cli.ts`）: `npm run db:check`（migrationの検査）、`node src/db/cli.ts status|migrate --data-dir <dir>`。
