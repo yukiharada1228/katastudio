@@ -70,7 +70,7 @@ describe("db:status and db:migrate:local on a local D1 database (test plan failu
     const r = npm("db:status");
     expect(r.status, r.output).toBe(0);
     expect(r.output).toContain("Migrations to be applied");
-    expect(r.output).toContain(`${INIT}/migration.sql`);
+    expect(r.output).toContain(`  ${INIT}\n`);
   });
 
   it("db:migrate:local applies it, and db:status then has nothing to apply", () => {
@@ -85,7 +85,7 @@ describe("db:status and db:migrate:local on a local D1 database (test plan failu
   it("applying again changes nothing", () => {
     const again = npm("db:migrate:local");
     expect(again.status, again.output).toBe(0);
-    expect(again.output).toContain("No migrations to apply");
+    expect(again.output).toContain("No migrations to apply.");
   });
 
   it("nothing in the output points at a remote database or an account", () => {

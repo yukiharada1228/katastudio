@@ -1,6 +1,7 @@
 // E09-04 (ADR-021): the npm scripts contract of the starter. Names, what each command runs, the exit codes of the
 // reserved names, and the guards the scripts share (Node version, ports, local-only Wrangler). The commands that do
-// real work (typecheck, lint, test, build) run as their own CI steps; dev and db:* run in dev.test.ts and db.test.ts.
+// real work (typecheck, lint, test, build) run as their own CI steps; dev and db:* run in dev.test.ts, db.test.ts and
+// db-scripts.test.ts.
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:net";
@@ -22,8 +23,8 @@ const CONTRACT = {
   test: "runs",
   "db:status": "runs",
   "db:migrate:local": "runs",
-  "db:generate": "reserved",
-  "db:check": "reserved",
+  "db:generate": "runs",
+  "db:check": "runs",
   "architecture:check": "reserved",
   "deps:check": "runs",
   storybook: "runs",
@@ -67,8 +68,13 @@ describe("commands", () => {
 
   it("Wrangler runs through scripts/wrangler.ts, locally only", () => {
     expect(scripts.build).toMatch(/^node scripts\/wrangler\.ts deploy --dry-run --outdir dist && vite build --config apps\/web\/vite\.config\.ts$/);
-    expect(scripts["db:status"]).toBe("node scripts/wrangler.ts d1 migrations list DB --local");
-    expect(scripts["db:migrate:local"]).toBe("node scripts/wrangler.ts d1 migrations apply DB --local");
+    // E26-02: the db scripts check before they run Wrangler (db:migrate:local) or read the local database
+    // read-only (db:status); drizzle-kit runs only through scripts/db/ (generate and check).
+    expect(scripts["db:status"]).toBe("node scripts/db/status.ts");
+    expect(scripts["db:migrate:local"]).toBe("node scripts/db/migrate-local.ts");
+    expect(scripts["db:generate"]).toBe("node scripts/db/generate.ts");
+    expect(scripts["db:check"]).toBe("node scripts/db/check.ts");
+    for (const [name, script] of Object.entries(scripts)) expect(script, name).not.toMatch(/drizzle-kit/);
     expect(scripts.dev).toBe("node scripts/dev.ts");
     for (const [name, script] of Object.entries(scripts)) expect(script, name).not.toMatch(/--remote\b/);
   });
