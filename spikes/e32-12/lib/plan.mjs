@@ -13,6 +13,8 @@ export const ENGINE_VERSION = 'e32-12-spike/1';
 // Paths that a sandboxed Claude Code session may not write even inside the working directory
 // (code.claude.com/docs/en/sandboxing "Protected paths", retrieved 2026-12-10). The engine reports
 // them in the plan so the caller knows before applying.
+// All comparisons below run on a case-folded path: the default macOS volume (APFS) and Windows are
+// case-insensitive, so `.CLAUDE/skills` and `.DEV.VARS` name the same files as the lower-case forms.
 const SANDBOX_PROTECTED = [
   /^\.claude\/(settings\.json|settings\.local\.json)$/,
   /^\.claude\/(skills|agents|commands|hooks|workflows)(\/|$)/,
@@ -20,11 +22,13 @@ const SANDBOX_PROTECTED = [
   /^\.mcp\.json$/,
   /^\.(bashrc|bash_profile|zshrc|zprofile|profile|gitconfig|gitmodules|ripgreprc)$/,
   /^\.(vscode|idea)(\/|$)/,
-  /^(HEAD|objects|refs|config|hooks)(\/|$)/,
+  /^(head|objects|refs|config|hooks)(\/|$)/,
 ];
 
 const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\..*)?$/i;
 const SECRET_FILE = /^(\.env(\..*)?|\.dev\.vars(\..*)?)$/;
+/** Case- and Unicode-normalisation-insensitive key for one path or segment. */
+export const foldPath = (s) => s.normalize('NFC').toLowerCase();
 
 /** Validate a project-relative target path syntactically and against the filesystem (symlinks). */
 export function validateTarget(root, rel) {
@@ -43,12 +47,25 @@ export function validateTarget(root, rel) {
     if (WINDOWS_RESERVED.test(s)) bad('reserved-name');
     if (/[. ]$/.test(s)) bad('trailing-dot-or-space');
   }
-  if (segs[0].toLowerCase() === '.git') bad('git-dir');
-  if (segs[0] === '.studio' && segs[1] !== 'modules.lock.json') bad('engine-state-dir');
-  if (SECRET_FILE.test(segs[segs.length - 1])) bad('secret-file');
-  // Every existing ancestor must be a real directory; the target, if it exists, a regular file.
+  const folded = segs.map(foldPath);
+  if (folded[0] === '.git') bad('git-dir');
+  // Only the exact `.studio/modules.lock.json` is a project file; `.STUDIO/txn/x` is the engine's state.
+  if (folded[0] === '.studio' && !(rel === '.studio/modules.lock.json')) bad('engine-state-dir');
+  if (SECRET_FILE.test(folded[folded.length - 1])) bad('secret-file');
+  // Every existing ancestor must be a real directory; the target, if it exists, a regular file. Each
+  // segment must also match the on-disk name exactly: on a case- or normalisation-insensitive volume
+  // `SRC/x.ts` would otherwise resolve to `src/x.ts`, and on a case-sensitive one it would create a
+  // sibling that collides when the project is cloned to macOS or Windows.
   let cur = root;
   for (let i = 0; i < segs.length; i++) {
+    let names;
+    try {
+      names = fs.readdirSync(cur);
+    } catch (e) {
+      if (e.code === 'ENOENT') break;
+      throw e;
+    }
+    if (!names.includes(segs[i]) && names.some((n) => foldPath(n) === folded[i])) bad('case-collision-on-disk');
     cur = path.join(cur, segs[i]);
     let st;
     try {
@@ -63,7 +80,7 @@ export function validateTarget(root, rel) {
   }
 }
 
-export const isSandboxProtected = (rel) => SANDBOX_PROTECTED.some((re) => re.test(rel));
+export const isSandboxProtected = (rel) => SANDBOX_PROTECTED.some((re) => re.test(foldPath(rel)));
 
 /** Virtual tree over a project root. Records reads (with hashes) and writes; never writes to disk. */
 export class VirtualTree {
@@ -143,7 +160,7 @@ export function createPlan(root, module, inputs, generator) {
     const pre = tree.reads.get(rel) ?? null;
     const post = content === null ? null : sha256(content);
     if (pre === post) continue; // no-op write
-    const key = rel.toLowerCase();
+    const key = foldPath(rel);
     if (lower.has(key)) {
       throw new EngineError('invalid-path', EXIT.input, 'case-insensitive path collision', { path: rel, other: lower.get(key) });
     }

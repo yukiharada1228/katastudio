@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// E32-12 measurements. `node phases.mjs <a|b|c|d|e|f|g|h|i|s|all>`; results go to results/<phase>.json
+// E32-12 measurements. `node phases.mjs <a|b|c|d|e|f|g|h|i|m|r|s|x|all>`; results go to results/<phase>.json
 // (local paths redacted). See README.md and docs/spikes/E32-12.md.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -651,8 +651,77 @@ function phaseS() {
   return { canaryPrefix: 'E3212_CANARY_', scannedOutputs: outputs.length, scannedEngineFiles: engineFiles.length, canaryHits: hits, secretTargetRejected: secretTarget, resultFilesScanned: resultFiles.length, resultFilesWithCanaryOrEmail: resultHits };
 }
 
-const PHASES = { a: phaseA, b: phaseB, c: phaseC, d: phaseD, e: phaseE, f: phaseF, g: phaseG, h: phaseH, x: phaseX, m: phaseM, i: phaseI, s: phaseS };
-const NAMES = { a: 'a-dry-run-no-change', b: 'b-preimage-conflict', c: 'c-ide-save-race', d: 'd-concurrent-apply', e: 'e-kill-recover', f: 'f-stage-failure', g: 'g-sandbox', h: 'h-staging-strategies', x: 'x-cross-volume', m: 'm-missing-window', i: 'i-lock-3way', s: 's-secrets' };
+// ------------------------------------------------------------------ r: race between a rollback and an IDE save
+// (review finding) A conflict on the last file (composition.ts, written in-process just before its
+// commit) makes apply roll back the four files it already replaced. The separate writer process saves
+// to one of those four files, fired when rollback has classified the files (+0..maxUs). Compares the
+// original check-then-write restore (`rename`) with the move-aside + verify + no-clobber restore (`aside`).
+async function phaseR() {
+  const trials = Number(process.env.R_TRIALS || 160);
+  const maxUs = Number(process.env.R_MAX_US || 1500);
+  const tpl = template('r');
+  const writer = new Writer();
+  await writer.next();
+  const plan0 = planFor(tpl);
+  const last = plan0.changes.findIndex((c) => c.path === COMPOSITION);
+  const others = plan0.changes.map((c, i) => i).filter((i) => i !== last);
+  const out = [];
+  for (const restore of ['rename', 'aside']) {
+    for (const mode of ['inplace', 'atomic']) {
+      const outcomes = [];
+      const perFile = {};
+      const exits = [];
+      const rbUs = [];
+      for (let t = 0; t < trials; t++) {
+        const root = copyOf(tpl, 'r');
+        const plan = planFor(root);
+        const idx = others[t % others.length];
+        const rel = plan.changes[idx].path;
+        const signal = path.join(path.dirname(root), 'go');
+        const W = `// user save ${t} ${mode}\n`;
+        writer.send({ path: path.join(root, rel), content: W, mode, delayUs: Math.random() * maxUs, signal });
+        await writer.next(); // armed
+        let tRb = 0;
+        const r = apply(root, plan, {
+          restore,
+          onEvent: (l) => {
+            if (l === `before-commit-${last}`) fs.writeFileSync(path.join(root, COMPOSITION), `// user edit ${t}\n`);
+            if (l === 'rollback-classified') {
+              fs.writeFileSync(signal, '');
+              tRb = performance.now();
+            }
+          },
+        });
+        if (tRb) rbUs.push((performance.now() - tRb) * 1000);
+        if (!fs.existsSync(signal)) fs.writeFileSync(signal, '');
+        const w = await writer.next();
+        exits.push(r.exitCode);
+        const final = hashFileOrNull(path.join(root, rel)) === sha256(W);
+        const txn = path.join(root, '.studio/txn');
+        const inTxn = fs.existsSync(txn) && fs.readdirSync(txn, { recursive: true }).some((f) => {
+          const p = path.join(txn, String(f));
+          return fs.statSync(p).isFile() && fs.readFileSync(p, 'utf8') === W;
+        });
+        let k;
+        if (w.error) k = `writer-error:${w.error}`;
+        else if (final) k = r.exitCode === 5 ? 'recovery-required-user-kept' : 'user-kept';
+        else if (inTxn) k = 'recovery-required-user-kept-in-txn';
+        else k = `LOST-USER-SAVE:exit${r.exitCode}`;
+        outcomes.push(k);
+        const pf = (perFile[rel] = perFile[rel] || {});
+        pf[k] = (pf[k] || 0) + 1;
+        fs.rmSync(path.dirname(root), { recursive: true, force: true });
+      }
+      out.push({ restore, mode, trials, outcomes: tally(outcomes), exits: tally(exits.map(String)), perFile, classifiedToReturnUs: { p50: pct(rbUs, 50), p95: pct(rbUs, 95) } });
+      process.stderr.write(`r ${restore} ${mode} ${JSON.stringify(tally(outcomes))}\n`);
+    }
+  }
+  writer.close();
+  return { trials, maxUs, conflictOn: COMPOSITION, racedFiles: others.map((i) => plan0.changes[i].path), cells: out };
+}
+
+const PHASES = { a: phaseA, b: phaseB, c: phaseC, d: phaseD, e: phaseE, f: phaseF, g: phaseG, h: phaseH, x: phaseX, m: phaseM, i: phaseI, s: phaseS, r: phaseR };
+const NAMES = { a: 'a-dry-run-no-change', b: 'b-preimage-conflict', c: 'c-ide-save-race', d: 'd-concurrent-apply', e: 'e-kill-recover', f: 'f-stage-failure', g: 'g-sandbox', h: 'h-staging-strategies', x: 'x-cross-volume', m: 'm-missing-window', i: 'i-lock-3way', s: 's-secrets', r: 'r-rollback-race' };
 const which = process.argv[2] === 'all' ? Object.keys(PHASES) : process.argv.slice(2);
 for (const k of which) {
   const t0 = Date.now();

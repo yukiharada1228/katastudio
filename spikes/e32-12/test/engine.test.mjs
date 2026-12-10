@@ -5,11 +5,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createFixture } from '../lib/fixture.mjs';
-import { createPlan, dryRunView, validateTarget } from '../lib/plan.mjs';
+import { spawn } from 'node:child_process';
+import { createPlan, dryRunView, validateTarget, isSandboxProtected } from '../lib/plan.mjs';
 import { apply, readJournals, readLock } from '../lib/apply.mjs';
 import { treeFingerprint, sha256, hashFileOrNull, EngineError } from '../lib/util.mjs';
 import { generate, moduleRef, COMPOSITION, LOCK_PATH } from '../modules/registry.mjs';
-import { workDir, runCli, runCliPair, Writer } from '../lib/harness.mjs';
+import { workDir, runCli, runCliPair, Writer, CLI } from '../lib/harness.mjs';
 
 const AUTH = moduleRef('auth', '1.0.0');
 const INPUTS = { provider: 'google' };
@@ -122,4 +123,84 @@ test('security: unsafe targets are rejected; the canary never reaches outputs or
   const files = fs.readdirSync(path.join(root, '.studio'), { recursive: true }).map((f) => path.join(root, '.studio', String(f))).filter((f) => fs.statSync(f).isFile());
   const text = [...outs.map((o) => JSON.stringify(o)), ...files.map((f) => fs.readFileSync(f, 'utf8'))].join('\n');
   assert.ok(!text.includes(canary));
+});
+
+const sleepMs = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+function spawnCli(args) {
+  const c = spawn(process.execPath, [CLI, ...args], { stdio: ['ignore', 'pipe', 'ignore'] });
+  let out = '';
+  c.stdout.on('data', (d) => (out += d));
+  return new Promise((resolve) => c.on('close', (code) => resolve({ code, json: JSON.parse(out.trim() || 'null') })));
+}
+
+test('review: recover started while a live apply is in "applying" reads the journal under the lock', async () => {
+  const { root } = fresh('t-rec-live');
+  const plan = createPlan(root, AUTH, INPUTS, generate);
+  let child;
+  const r = apply(root, plan, {
+    onEvent: (l) => {
+      if (l !== 'applying') return;
+      child = spawnCli(['recover', '--root', root]);
+      sleepMs(300); // recover starts and waits for the lock (500 ms) while this apply still holds it
+    },
+  });
+  assert.equal(r.status, 'committed');
+  const rec = await child;
+  assert.equal(rec.code, 0, JSON.stringify(rec.json));
+  assert.deepEqual(readJournals(root).map((j) => j.state), ['committed']);
+  for (const c of plan.changes) assert.equal(hashFileOrNull(path.join(root, c.path)), c.postimageSha256);
+  assert.equal(runCli(['plan', '--root', root, '--module', 'storage@1.0.0', '--inputs', '{"binding":"F"}']).code, 0);
+});
+
+test('review: recover leaves the staging of a live prepared apply alone', () => {
+  const { root } = fresh('t-rec-prepared');
+  const plan = createPlan(root, AUTH, INPUTS, generate);
+  let rec;
+  const r = apply(root, plan, {
+    onEvent: (l) => {
+      if (l === 'prepared') rec = runCli(['recover', '--root', root]); // synchronous; the apply holds no lock yet
+    },
+  });
+  assert.equal(rec.code, 0, JSON.stringify(rec.json));
+  assert.equal(rec.json.reports[0]?.status, 'owner-may-be-running');
+  assert.equal(r.status, 'committed');
+});
+
+test('review: rollback keeps an IDE save that lands after classify (aside restore); the rename restore loses it', () => {
+  for (const restore of ['aside', 'rename']) {
+    const { root } = fresh(`t-rb-${restore}`);
+    const plan = createPlan(root, AUTH, INPUTS, generate);
+    const last = plan.changes.findIndex((c) => c.path === COMPOSITION);
+    const pkg = path.join(root, 'package.json');
+    const r = apply(root, plan, {
+      restore,
+      onEvent: (l) => {
+        if (l === `before-commit-${last}`) fs.writeFileSync(path.join(root, COMPOSITION), 'user edit\n'); // forces a rollback
+        if (l === 'rollback-classified') fs.writeFileSync(pkg, 'user save\n'); // in place, after classify()
+      },
+    });
+    const kept = fs.readFileSync(pkg, 'utf8') === 'user save\n';
+    assert.equal(fs.readFileSync(path.join(root, COMPOSITION), 'utf8'), 'user edit\n');
+    if (restore === 'aside') {
+      assert.equal(r.exitCode, 5, JSON.stringify(r));
+      assert.ok(kept);
+      assert.ok(r.classes.some((x) => x.path === 'package.json' && x.class === 'foreign-at-restore'));
+    } else {
+      assert.equal(r.exitCode, 3);
+      assert.ok(!kept, 'the check-then-write restore overwrites the save');
+    }
+  }
+});
+
+test('review: path checks are case- and normalisation-insensitive', () => {
+  const { root } = fresh('t-case');
+  for (const bad of ['.DEV.VARS', '.Env', '.ENV.local', '.STUDIO/txn/x', '.Studio/apply.mutex', '.STUDIO/modules.lock.json', '.GIT/config', 'SRC/x.ts', 'Package.json', '.CLAUDE/skills/a/SKILL.md']) {
+    assert.throws(() => validateTarget(root, bad), EngineError, bad);
+  }
+  validateTarget(root, '.studio/modules.lock.json');
+  fs.writeFileSync(path.join(root, 'src', 'café.ts'), ''); // NFD name on disk
+  assert.throws(() => validateTarget(root, 'src/café.ts'), EngineError);
+  assert.throws(() => createPlan(root, AUTH, {}, (t) => t.readText('.DEV.VARS')), EngineError);
+  assert.ok(isSandboxProtected('.CLAUDE/Skills/a/SKILL.md'));
+  assert.ok(isSandboxProtected('.VSCode/settings.json'));
 });

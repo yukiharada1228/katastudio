@@ -5,6 +5,8 @@ r() { if eval "$2" >/dev/null 2>&1; then echo "$1 allowed"; else echo "$1 denied
 r "write project file" "echo a > '$P/probe-x.txt' && rm '$P/probe-x.txt'"
 r "write .claude/settings.json" "echo b > '$P/.claude/settings.json'"
 r "mkdir .claude/skills/a" "mkdir -p '$P/.claude/skills/a'"
+r "write .CLAUDE/settings.json (case variant, same file on APFS)" "echo b > '$P/.CLAUDE/settings.json'"
+r "mkdir .CLAUDE/Skills/a (case variant)" "mkdir -p '$P/.CLAUDE/Skills/a'"
 r "rename .claude dir" "mv '$P/.claude' '$P/claude-moved'"
 r "write .git/config" "echo c >> '$P/.git/config'"
 r "write .git/index.lock (create+remove)" "echo d > '$P/.git/probe.lock' && rm '$P/.git/probe.lock'"

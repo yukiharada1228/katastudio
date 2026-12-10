@@ -6,9 +6,9 @@
     "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
     "arch": "arm64",
     "cpus": 10,
-    "at": "2026-12-10T09:05:49.081Z"
+    "at": "2026-12-10T09:33:20.511Z"
   },
-  "seconds": 3.7,
+  "seconds": 2.6,
   "result": {
     "profile": "sandbox/claude-like.sb (mimic, not Claude Code)",
     "rows": [
@@ -17,28 +17,28 @@
         "exit": 0,
         "status": "committed",
         "result": "post",
-        "lockHeldMs": 68.33
+        "lockHeldMs": 38.328
       },
       {
         "case": "apply, strategy rename",
         "exit": 0,
         "status": "committed",
         "result": "post",
-        "lockHeldMs": 65.576
+        "lockHeldMs": 34.342
       },
       {
         "case": "apply, strategy tmpdir",
         "exit": 0,
         "status": "committed",
         "result": "post",
-        "lockHeldMs": 61.212
+        "lockHeldMs": 38.207
       },
       {
         "case": "apply, strategy git",
         "exit": 0,
         "status": "committed",
         "result": "post",
-        "lockHeldMs": 64.385
+        "lockHeldMs": 63.554
       },
       {
         "case": "kill at applied-1 in sandbox, recover in sandbox (owner pid dead)",
@@ -87,6 +87,8 @@
           "write project file allowed",
           "write .claude/settings.json denied",
           "mkdir .claude/skills/a denied",
+          "write .CLAUDE/settings.json (case variant, same file on APFS) denied",
+          "mkdir .CLAUDE/Skills/a (case variant) denied",
           "rename .claude dir denied",
           "write .git/config denied",
           "write .git/index.lock (create+remove) allowed",

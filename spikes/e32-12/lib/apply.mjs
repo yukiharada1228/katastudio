@@ -316,19 +316,79 @@ function classify(root, j, c, i) {
   return 'foreign';
 }
 
-function restoreOne(root, j, c, i, cls) {
-  const target = path.join(root, c.path);
-  const backup = path.join(txnPaths(root, j.opId).backup, String(i));
-  if (cls === 'applied') {
-    if (c.pre !== null) {
-      if (c.post === null) fs.linkSync(backup, target);
-      else fs.renameSync(backup, target);
-      fs.rmSync(backup, { force: true });
-    } else fs.rmSync(target);
-  } else if (cls === 'moved-aside') {
-    fs.linkSync(backup, target);
-    fs.rmSync(backup);
+/** Put a moved-aside file back with no clobber. Returns false (and keeps it where it is) if the target was recreated. */
+function putBack(aside, target) {
+  try {
+    fs.linkSync(aside, target);
+  } catch (e) {
+    if (e.code === 'EEXIST') return false;
+    throw e;
   }
+  fs.rmSync(aside);
+  return true;
+}
+
+/** Remove a moved-aside postimage, unless something wrote into it after we checked it. */
+function dropOurs(aside, post) {
+  if (hashFileOrNull(aside) === post) {
+    fs.rmSync(aside);
+    return true;
+  }
+  return false; // kept in the txn directory for the user
+}
+
+/**
+ * Undo one change. `restore: 'aside'` (default) uses the same move-aside + verify + no-clobber link as
+ * the commit, so a save that lands between classify() and here is kept: the target is moved aside, the
+ * moved file must still be our postimage, and the preimage is linked back with no clobber.
+ * `restore: 'rename'` is the original check-then-write rollback (rename the backup over the target /
+ * unlink the target), kept only to measure it (phase r).
+ * Returns the outcome: 'restored' | 'unchanged' | 'foreign-at-restore'.
+ */
+function restoreOne(root, j, c, i, cls, mode = 'aside', point = () => {}) {
+  const target = path.join(root, c.path);
+  const tp = txnPaths(root, j.opId);
+  const backup = path.join(tp.backup, String(i));
+  point(`restore-${i}`);
+  if (mode === 'rename') {
+    if (cls === 'applied') {
+      if (c.pre !== null) {
+        if (c.post === null) fs.linkSync(backup, target);
+        else fs.renameSync(backup, target);
+        fs.rmSync(backup, { force: true });
+      } else fs.rmSync(target);
+      return 'restored';
+    }
+    if (cls === 'moved-aside') {
+      fs.linkSync(backup, target);
+      fs.rmSync(backup);
+      return 'restored';
+    }
+    return 'unchanged';
+  }
+  if (cls === 'moved-aside') return putBack(backup, target) ? 'restored' : 'foreign-at-restore';
+  if (cls !== 'applied') return 'unchanged';
+  let aside = null;
+  if (c.post !== null) {
+    aside = path.join(tp.dir, `rb-${i}`);
+    try {
+      fs.renameSync(target, aside);
+    } catch (e) {
+      if (e.code === 'ENOENT') return 'foreign-at-restore'; // deleted by someone since classify()
+      throw e;
+    }
+    point(`restore-aside-${i}`);
+    if (hashFileOrNull(aside) !== c.post) {
+      putBack(aside, target); // a save landed after classify(): give it back (or keep it aside if recreated)
+      return 'foreign-at-restore';
+    }
+  }
+  if (c.pre !== null && !putBack(backup, target)) {
+    if (aside) dropOurs(aside, c.post);
+    return 'foreign-at-restore'; // target recreated by someone while it was aside; keep theirs and our backup
+  }
+  if (aside && !dropOurs(aside, c.post)) return 'foreign-at-restore';
+  return 'restored';
 }
 
 function removeCreatedDirs(root, j) {
@@ -341,16 +401,27 @@ function removeCreatedDirs(root, j) {
   }
 }
 
-/** Roll back every change of a journal if, and only if, no foreign edit is present. */
-function rollback(root, j, { skip = -1 } = {}) {
+/**
+ * Roll back every change of a journal. If classify() finds a foreign edit, nothing is touched. Otherwise
+ * each change is undone with restoreOne(); a save that lands during the restore is kept and turns the
+ * result into ok: false (the other changes are still undone, so only that file differs from the preimage).
+ */
+function rollback(root, j, { skip = -1, restore = 'aside', point = () => {} } = {}) {
   const classes = j.changes.map((c, i) => ({ path: c.path, class: i === skip ? 'conflict-left-to-user' : classify(root, j, c, i) }));
   const foreign = classes.filter((x) => x.class.startsWith('foreign'));
   if (foreign.length) return { ok: false, classes };
+  point('rollback-classified');
+  let ok = true;
   j.changes.forEach((c, i) => {
-    if (i !== skip) restoreOne(root, j, c, i, classes[i].class);
+    if (i === skip) return;
+    const outcome = restoreOne(root, j, c, i, classes[i].class, restore, point);
+    if (outcome === 'foreign-at-restore') {
+      classes[i].class = outcome;
+      ok = false;
+    }
   });
   removeCreatedDirs(root, j);
-  return { ok: true, classes };
+  return { ok, classes };
 }
 
 function cleanup(root, j) {
@@ -367,7 +438,7 @@ function cleanup(root, j) {
  *          onTiming(name, ms)
  */
 export function apply(root, plan, options = {}) {
-  const { expectedDigest, strategy = 'aside', lockWaitMs = 2000, staleMs = 60_000, validate, onEvent } = options;
+  const { expectedDigest, strategy = 'aside', lockWaitMs = 2000, staleMs = 60_000, validate, onEvent, restore = 'aside' } = options;
   const point = (label) => {
     killPoint(label);
     onEvent?.(label);
@@ -468,7 +539,7 @@ export function apply(root, plan, options = {}) {
     } catch (e) {
       if (!(e instanceof CommitConflict)) {
         // I/O failure while replacing (e.g. EPERM from a sandbox): roll back what we did, if safe.
-        const rb = rollback(root, j);
+        const rb = rollback(root, j, { restore, point });
         const error = { code: e.code, syscall: e.syscall };
         if (!rb.ok) {
           writeJournal(root, j, 'recovery-required', { reason: 'commit-error', error, classes: rb.classes });
@@ -479,7 +550,7 @@ export function apply(root, plan, options = {}) {
       // The conflicting file itself was not replaced (rename/git: checked before writing; aside: the
       // moved-aside user file was linked back). If it could not be put back, keep everything.
       const skip = e.detail.restored === false ? -1 : e.detail.index;
-      const rb = rollback(root, j, { skip });
+      const rb = rollback(root, j, { skip, restore, point });
       if (!rb.ok) {
         writeJournal(root, j, 'recovery-required', { reason: 'conflict-during-commit', conflict: e.detail, classes: rb.classes });
         return result('recovery-required', EXIT.recovery, { conflict: e.detail, classes: rb.classes });
@@ -513,13 +584,19 @@ export function apply(root, plan, options = {}) {
 
 // ---------------------------------------------------------------- recovery
 
-/** Recover every unfinished journal. Never touches a file whose content is neither ours nor the preimage. */
+const journalAgeMs = (j) => Date.now() - Date.parse(j.history?.at(-1)?.at ?? 0);
+
+/**
+ * Recover every unfinished journal. Never touches a file whose content is neither ours nor the preimage.
+ * The lock is taken first and the journals are read only while holding it: a journal read before the
+ * lock can be stale (an apply that was in "applying" may have committed and cleaned up meanwhile).
+ * A journal whose owner may still be running is left alone: planned/prepared ones belong to an apply
+ * that has not taken the lock yet, and applying/verifying ones (seen under our lock) to an apply whose
+ * lock was taken as stale. "May still be running" = the pid is alive or cannot be checked (EPERM from a
+ * sandbox), and the journal was written within staleMs.
+ */
 export function recover(root, { staleMs = 60_000 } = {}) {
   const reports = [];
-  // planned/prepared journals of a live process are in progress (no lock, worktree untouched): skip them.
-  const open = readJournals(root).filter(
-    (j) => !['committed', 'aborted'].includes(j.state) && !(['planned', 'prepared'].includes(j.state) && j.pid !== process.pid && pidState(j.pid) === 'alive'),
-  );
   const opId = `recover-${randomBytes(4).toString('hex')}`;
   let lockInfo;
   try {
@@ -528,13 +605,24 @@ export function recover(root, { staleMs = 60_000 } = {}) {
     if (e instanceof EngineError) return { status: 'busy', exitCode: EXIT.conflict, owner: e.details.owner };
     throw e;
   }
-  if (!open.length) {
-    for (const j of readJournals(root)) cleanup(root, j); // leftovers after a kill at "committed"
-    releaseLock(root, opId);
-    return { status: 'clean', exitCode: EXIT.ok, lock: lockInfo, reports };
-  }
   let exitCode = EXIT.ok;
   try {
+    const all = readJournals(root); // under the lock
+    const open = [];
+    for (const j of all) {
+      if (['committed', 'aborted'].includes(j.state)) continue;
+      if (['planned', 'prepared', 'applying', 'verifying'].includes(j.state) && j.pid !== process.pid) {
+        const owner = pidState(j.pid);
+        if (owner !== 'dead' && journalAgeMs(j) <= staleMs) {
+          reports.push({ opId: j.opId, was: j.state, action: 'none', status: 'owner-may-be-running', owner });
+          if (!['planned', 'prepared'].includes(j.state)) exitCode = EXIT.conflict;
+          continue;
+        }
+      }
+      open.push(j);
+    }
+    // leftovers after a kill at "committed" (only finished journals: a live planned/prepared one owns its staging)
+    for (const j of all) if (['committed', 'aborted'].includes(j.state)) cleanup(root, j);
     for (const j of open) {
       const was = j.state;
       if (j.state === 'unreadable') {
@@ -572,5 +660,6 @@ export function recover(root, { staleMs = 60_000 } = {}) {
   } finally {
     releaseLock(root, opId);
   }
-  return { status: exitCode === EXIT.ok ? 'recovered' : 'recovery-required', exitCode, lock: lockInfo, reports };
+  const status = exitCode === EXIT.recovery ? 'recovery-required' : exitCode === EXIT.conflict ? 'busy' : reports.some((r) => r.action !== 'none') ? 'recovered' : 'clean';
+  return { status, exitCode, lock: lockInfo, reports };
 }

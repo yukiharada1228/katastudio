@@ -6,18 +6,18 @@
     "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
     "arch": "arm64",
     "cpus": 10,
-    "at": "2026-12-10T09:04:18.804Z"
+    "at": "2026-12-10T09:31:47.829Z"
   },
   "seconds": 0.5,
   "result": {
     "before": {
-      "tree": "f8e4735e702c33c554c79ee025c47056aa3498d801e36150d9d65f10ccdced99",
-      "gitIndex": "dc8249805a0c271e229adfee55f9d85c0826f7480605d88199b2568b5b5178f1",
+      "tree": "a68c8ec0d116b934a0b77535f5bbd40433d2e0d817f6f26312c6203a1dadc9c8",
+      "gitIndex": "4afad97f3f508f718d4d10da68b2572cb4736588f99a209c98f7a53d01950f5a",
       "db": "ddb15a1751c16d8acdc9ab24ac25f6bd4095c3320f5893705e2f072cfd045162"
     },
     "after": {
-      "tree": "f8e4735e702c33c554c79ee025c47056aa3498d801e36150d9d65f10ccdced99",
-      "gitIndex": "dc8249805a0c271e229adfee55f9d85c0826f7480605d88199b2568b5b5178f1",
+      "tree": "a68c8ec0d116b934a0b77535f5bbd40433d2e0d817f6f26312c6203a1dadc9c8",
+      "gitIndex": "4afad97f3f508f718d4d10da68b2572cb4736588f99a209c98f7a53d01950f5a",
       "db": "ddb15a1751c16d8acdc9ab24ac25f6bd4095c3320f5893705e2f072cfd045162"
     },
     "unchanged": true,
@@ -25,28 +25,28 @@
       {
         "name": "plain",
         "exit": 0,
-        "planDigest": "40322759b66155e9b50e0cac1e589d87e7c171111d64a5d4297843be47396a41",
+        "planDigest": "bac33ef839fab14e75a4f32c50e663f8c168e9caf60c228da16de38a83fcd36f",
         "changes": 5,
         "diagnostics": []
       },
       {
         "name": "with --out outside the project",
         "exit": 0,
-        "planDigest": "40322759b66155e9b50e0cac1e589d87e7c171111d64a5d4297843be47396a41",
+        "planDigest": "bac33ef839fab14e75a4f32c50e663f8c168e9caf60c228da16de38a83fcd36f",
         "changes": 5,
         "diagnostics": []
       },
       {
         "name": "under readonly-project.sb",
         "exit": 0,
-        "planDigest": "40322759b66155e9b50e0cac1e589d87e7c171111d64a5d4297843be47396a41",
+        "planDigest": "bac33ef839fab14e75a4f32c50e663f8c168e9caf60c228da16de38a83fcd36f",
         "changes": 5,
         "diagnostics": []
       },
       {
         "name": "under claude-like.sb, withSkill",
         "exit": 0,
-        "planDigest": "15bc37d721536b46ee8ae6cbb3c069271a4a0c50734403e50c0dd31c4294d8f3",
+        "planDigest": "58e2452024d430b1e6238b451e958c0c005db7b1223c16c70b3918ef5a8ffbe5",
         "changes": 6,
         "diagnostics": [
           {

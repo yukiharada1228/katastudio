@@ -6,9 +6,9 @@
     "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
     "arch": "arm64",
     "cpus": 10,
-    "at": "2026-12-10T09:05:44.608Z"
+    "at": "2026-12-10T09:32:57.225Z"
   },
-  "seconds": 46.4,
+  "seconds": 38.8,
   "result": {
     "changes": [
       "create .studio/modules.lock.json",

@@ -146,7 +146,7 @@ TE 既に導入済みの同一版はno-opの計画になる
 TF manifestのファイルhashが一致しない場合に拒否する
 TS 対象パスにsymlinkを仕込んだ負例を拒否する
 > resolverは純粋関数 `(registry, lock, projectSnapshot, request) -> Plan | Rejection`。Planはキー順を固定したJSONへ正規化し、そのSHA-256をplanDigestとする。projectSnapshotには対象ファイルのpreimage hashとbaseRevisionを含める
-NOTE 2026-12-10（E32-12、ADR-024）: 計画には対象のpreimage hashに加え、生成器が読んだ（書かない）入力のhashも入れる。planDigestはキー順を固定したJSONのSHA-256（spikes/e32-12/lib/plan.mjs）。dry-runは計画オブジェクトの表示とし、適用は同じオブジェクトを消費して生成器を再実行しない。対象パスの検査（traversal・絶対・.git・秘密ファイル・予約名・symlinkの祖先・大文字小文字の衝突）とClaude Codeのサンドボックスの保護パスへの警告は同Spikeの実装を参照
+NOTE 2026-12-10（E32-12、ADR-024）: 計画には対象のpreimage hashに加え、生成器が読んだ（書かない）入力のhashも入れる。planDigestはキー順を固定したJSONのSHA-256（spikes/e32-12/lib/plan.mjs）。dry-runは計画オブジェクトの表示とし、適用は同じオブジェクトを消費して生成器を再実行しない。対象パスの検査（traversal・絶対・.git・秘密ファイル・予約名・symlinkの祖先・大文字小文字の衝突）とClaude Codeのサンドボックスの保護パスへの警告は同Spikeの実装を参照。これらの比較は大文字小文字とUnicode正規化を畳んだ形で行い、各セグメントがディスク上の名前と完全に一致することも求める（macOSのAPFSは大文字小文字を区別しない。区別して比較した最初の版では `.DEV.VARS` の読込み・`.STUDIO/txn` への書込みが通り、`.CLAUDE/skills` に警告が付かなかった。レビュー指摘、docs/spikes/E32-12.md 第3.1節）。NTFS・大文字小文字を区別するボリュームでは未確認
 
 ## E32-10 | R1 | P0 | feature | cli,registry | medium | par
 FROM E32-02
@@ -195,7 +195,7 @@ TE 2プロセス同時の `kata add` が排他され1つだけ成功する
 TF 復元に失敗した場合に recovery-required で停止し正常表示しない
 TS manifest外のパスへの書込、外部リソース作成、秘密のlock記録が行われないことを確認する
 > 適用は「計画の再計算とplanDigest照合→一時ディレクトリへの全ファイル生成→検証→短時間の排他取得→preimage再照合→原子的renameで配置→lock更新→journal committed」の順。排他はプロジェクト内のロックファイルで行い、期限つきとする
-NOTE 2026-12-10（E32-12、docs/spikes/E32-12.md 第9節、ADR-024・ADR-040）: 置換は「対象を退避先へrename → 退避した実体のhashをpreimageと照合 → stagingからno-clobberのlink」とする（照合してからrenameする方式とgit checkout-indexはIDE保存を上書きした）。stagingはプロジェクト内 `.studio/txn/<opId>/`（一時ディレクトリは別ボリュームでEXDEV）。排他 `.studio/apply.mutex` はstaging・検証の後に取り、その内側でpreimage再照合と書込み可否の試験を行う。journalに終端 `aborted` を加える。applying以降の未完了journalがあればplan・applyを終了コード5で止める。全対象が既にpostimageなら already-applied（0）。未決: Skillを `.claude/skills` に置くモジュールはClaude Codeのサンドボックス内のBashから追加できない（保護パス）ので、配置の扱いを決める。サンドボックス内からは排他の所有者の生死が分からない（EPERM）ため、heartbeatまたはOSのadvisory lockを検討する。2つのkata addはmodule lockで必ず競合するので、再計画の案内を出す。`.studio/` を監視対象から外し、`.studio/txn/` と排他ファイルを `.gitignore` に入れる。recovery-required の解き方（差分の提示）を用意する
+NOTE 2026-12-10（E32-12、docs/spikes/E32-12.md 第9節、ADR-024・ADR-040）: 置換は「対象を退避先へrename → 退避した実体のhashをpreimageと照合 → stagingからno-clobberのlink」とする（照合してからrenameする方式とgit checkout-indexはIDE保存を上書きした）。stagingはプロジェクト内 `.studio/txn/<opId>/`（一時ディレクトリは別ボリュームでEXDEV）。排他 `.studio/apply.mutex` はstaging・検証の後に取り、その内側でpreimage再照合と書込み可否の試験を行う。journalに終端 `aborted` を加える。applying以降の未完了journalがあればplan・applyを終了コード5で止める。全対象が既にpostimageなら already-applied（0）。未決: Skillを `.claude/skills` に置くモジュールはClaude Codeのサンドボックス内のBashから追加できない（保護パス）ので、配置の扱いを決める。サンドボックス内からは排他の所有者の生死が分からない（EPERM）ため、heartbeatまたはOSのadvisory lockを検討する。2つのkata addはmodule lockで必ず競合するので、再計画の案内を出す。`.studio/` を監視対象から外し、`.studio/txn/` と排他ファイルを `.gitignore` に入れる。recovery-required の解き方（差分の提示）を用意する。追記（レビュー指摘、docs/spikes/E32-12.md 第3.3・5.3節）: ロールバックもコミットと同じ退避方式で行う（照合後に上書き・削除する復元は、復元中のIDE保存を31/320件消した）。recoverは排他を取ってからjournalを読み、所有者が動いているかもしれないjournal（pidが生きているかEPERM、かつstale期限以内）には触れず、後片付けは committed／aborted のjournalだけにする（排他の前に読んだ写しで動くと、成功した適用を recovery-required にして以後の操作を止め、prepared の適用の staging を消した）。所有者の識別（pidの再利用、長く止まったプロセス）は開始時刻やOSのadvisory lockで補う案を検討する
 
 ## E32-08 | R1 | P0 | feature | cli | medium | par
 FROM E32-03
@@ -238,7 +238,7 @@ A migration失敗を注入する | 適用する | 既存DBレコードが保持�
 TN 障害なしの適用が成功する
 TE 復旧処理中の再kill
 TF 復元自体が失敗した場合に recovery-required となる
-NOTE 2026-12-10（E32-12、docs/spikes/E32-12.md 第5・6節）: spikes/e32-12 の注入点（KILL_AT: planned、staged、prepared、locked、applying、ファイルごとの before-commit／aside／applied、verifying、committed）と、別プロセスのIDE保存（上書き保存・一時＋rename保存、置換直前に0〜400 µsの遅延）の手順を流用できる。未検証で本Issueに残すもの: recover中の再kill、電源断（macOSのfsyncはF_FULLFSYNCではない）、Linux・WSL2、依存install・migration失敗の注入
+NOTE 2026-12-10（E32-12、docs/spikes/E32-12.md 第5・6節）: spikes/e32-12 の注入点（KILL_AT: planned、staged、prepared、locked、applying、ファイルごとの before-commit／aside／applied、verifying、committed）と、別プロセスのIDE保存（上書き保存・一時＋rename保存、置換直前に0〜400 µsの遅延）の手順を流用できる。ロールバック中のIDE保存は `phases.mjs r`（置換済みファイルへの保存、0〜1500 µs）を流用できる。未検証で本Issueに残すもの: 生きている適用（planned／prepared／applying）と同時に走る recover の反復試験（Spikeは各1通りだけ。recoverが排他の前に読んだjournalで動く欠陥はレビューで見つかった）、recover中の再kill、電源断（macOSのfsyncはF_FULLFSYNCではない）、Linux・WSL2、依存install・migration失敗の注入
 
 ## E32-11 | R1 | P0 | feature | cli,infrastructure | medium | par
 D E32-05, E29-05, E38-04, E16-01

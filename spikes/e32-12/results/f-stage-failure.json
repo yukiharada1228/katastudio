@@ -6,9 +6,9 @@
     "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
     "arch": "arm64",
     "cpus": 10,
-    "at": "2026-12-10T09:05:45.346Z"
+    "at": "2026-12-10T09:32:58.129Z"
   },
-  "seconds": 0.7,
+  "seconds": 0.9,
   "result": {
     "cases": [
       {
