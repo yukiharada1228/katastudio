@@ -1,0 +1,77 @@
+{
+  "version": "architecture-rules@1",
+  "description": "Generated app layout of ADR-041 (modules by context). kata check reads this file; the Studio verified result uses the policy fixed in the kata package (docs/framework/conventions.md).",
+  "sources": {
+    "include": ["apps/*/src/**/*.ts", "apps/*/src/**/*.tsx", "packages/**/*.ts", "packages/**/*.tsx"],
+    "exclude": ["**/*.test.ts", "**/*.test.tsx", "**/test/**", "**/node_modules/**"]
+  },
+  "layers": [
+    { "name": "shared", "description": "Pure shared types and functions (Result etc.)", "include": ["packages/shared/**"] },
+    { "name": "platform", "description": "Technical base without business logic (tRPC init, Db type)", "include": ["packages/platform/**"] },
+    { "name": "domain", "description": "Pure types, functions and errors of one module", "include": ["packages/modules/{module}/domain/**"] },
+    { "name": "application", "description": "Use-cases and the Ports they declare (ports.ts)", "include": ["packages/modules/{module}/application/**"] },
+    { "name": "contracts", "description": "Zod input and output of the module", "include": ["packages/modules/{module}/contracts.ts"] },
+    { "name": "http-adapter", "description": "tRPC router of the module; calls use-cases directly", "include": ["packages/modules/{module}/adapters/router.ts"] },
+    {
+      "name": "adapter",
+      "description": "Port implementations (Drizzle, in-memory) and the module tables (schema.ts)",
+      "include": ["packages/modules/{module}/adapters/**"],
+      "exclude": ["packages/modules/{module}/adapters/router.ts"]
+    },
+    { "name": "module-public", "description": "The only public entry of a module", "include": ["packages/modules/{module}/index.ts"] },
+    { "name": "api-router", "description": "Aggregation of the module routers and the AppRouter type", "include": ["apps/api/src/router.ts"] },
+    { "name": "composition", "description": "Composition root: the only place that wires Ports to Adapters", "include": ["apps/api/src/composition.ts"] },
+    { "name": "db-schema", "description": "List of all tables read by drizzle-kit", "include": ["apps/api/src/db-schema.ts"] },
+    {
+      "name": "app-api",
+      "description": "API entry (Hono and the tRPC handler)",
+      "include": ["apps/api/src/**"],
+      "exclude": ["apps/api/src/router.ts", "apps/api/src/composition.ts", "apps/api/src/db-schema.ts"]
+    },
+    { "name": "web", "description": "Screens", "include": ["apps/web/src/**"] }
+  ],
+  "moduleRoots": ["packages/modules/{module}"],
+  "compositionRoots": ["composition"],
+  "dependencies": [
+    { "from": "shared", "rule": "arch/dep/domain-pure", "runtime": [] },
+    { "from": "domain", "rule": "arch/dep/domain-pure", "runtime": ["shared"] },
+    { "from": "application", "rule": "arch/dep/application-ports", "runtime": ["domain", "shared"] },
+    { "from": "contracts", "rule": "arch/dep/adapter-inward", "runtime": ["shared"] },
+    { "from": "platform", "rule": "arch/dep/adapter-inward", "runtime": ["shared"] },
+    {
+      "from": "http-adapter",
+      "rule": "arch/dep/http-adapter-no-persistence",
+      "runtime": ["application", "domain", "contracts", "platform", "shared"]
+    },
+    {
+      "from": "adapter",
+      "rule": "arch/dep/adapter-inward",
+      "runtime": ["application", "domain", "contracts", "platform", "shared", "module-public"]
+    },
+    {
+      "from": "module-public",
+      "rule": "arch/dep/adapter-inward",
+      "runtime": ["domain", "application", "adapter", "contracts", "http-adapter", "shared"]
+    },
+    { "from": "api-router", "rule": "arch/dep/adapter-inward", "runtime": ["module-public", "platform"] },
+    { "from": "db-schema", "rule": "arch/dep/adapter-inward", "runtime": ["module-public"] },
+    { "from": "app-api", "rule": "arch/dep/adapter-inward", "runtime": ["composition", "api-router", "platform", "shared"] },
+    { "from": "web", "rule": "arch/dep/web-type-only", "runtime": [], "typeOnly": ["api-router"] }
+  ],
+  "externals": [
+    { "from": "platform", "packages": ["@trpc/server", "drizzle-orm"] },
+    { "from": "contracts", "packages": ["zod"] },
+    { "from": "http-adapter", "packages": ["@trpc/server"] },
+    { "from": "adapter", "packages": ["drizzle-orm"] },
+    { "from": "composition", "packages": ["drizzle-orm"] },
+    { "from": "app-api", "packages": ["hono", "@hono/trpc-server", "@trpc/server"] },
+    {
+      "from": "web",
+      "packages": ["react", "react-dom", "react-router", "@tanstack/react-query", "@trpc/client", "@trpc/tanstack-react-query"]
+    }
+  ],
+  "modules": { "allowedPairs": [] },
+  "publicEntry": { "layers": ["module-public"], "noSelfImport": true },
+  "chain": { "procedureLayers": ["http-adapter"], "useCaseLayers": ["application"] },
+  "exceptions": []
+}
