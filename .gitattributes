@@ -1,6 +1,7 @@
 # Analyzer fixtures are hashed byte for byte (packages/analyzer-core, revision hash): never convert line endings on
 # checkout, so every OS sees the same bytes and tests/fixtures/analyzer/revisions.golden.json holds everywhere.
 tests/fixtures/analyzer/** -text
+tests/fixtures/analyzer-architecture/** -text
 
 # Management DB migrations are hashed byte for byte (packages/control-adapters/migrations/manifest.json).
 packages/control-adapters/migrations/** -text

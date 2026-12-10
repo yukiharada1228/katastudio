@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:01caee87b9d8cb672ce9a1de5fd9bf0fe88b0d01cd0ab88b1d9508946605d4bd",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 2,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 2
+  },
+  "files": [
+    {
+      "lineCount": 3,
+      "path": "src/app.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/lib/format.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/app.ts",
+      "kind": "file",
+      "label": "src/app.ts",
+      "path": "src/app.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/lib/format.ts",
+      "kind": "file",
+      "label": "src/lib/format.ts",
+      "path": "src/lib/format.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "@/lib/format.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/app.ts",
+          "range": {
+            "endColumn": 45,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/app.ts",
+      "id": "imports|file:src/app.ts|file:src/lib/format.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/lib/format.ts"
+    }
+  ],
+  "diagnostics": []
+}

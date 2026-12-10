@@ -13,7 +13,7 @@
     "!packages/starter"
   ],
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json && node scripts/ci/run-workspaces.ts typecheck",
+    "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json && node scripts/ci/run-workspaces.ts typecheck",
     "lint": "eslint . --max-warnings 0 && node scripts/ci/run-workspaces.ts lint",
     "test": "vitest run && node scripts/ci/run-workspaces.ts test",
     "build": "node scripts/ci/run-workspaces.ts build",

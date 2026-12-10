@@ -1,0 +1,55 @@
+{
+  "version": "architecture-rules@1",
+  "description": "src/locale/ is deliberately left without a layer (AT03: unclassified files fail)",
+  "sources": {
+    "include": [
+      "src/**/*.ts"
+    ],
+    "exclude": []
+  },
+  "layers": [
+    {
+      "name": "app",
+      "include": [
+        "src/main.ts",
+        "src/lazy.ts"
+      ]
+    },
+    {
+      "name": "module-public",
+      "description": "Placeholder public entry (this fixture has no modules)",
+      "include": [
+        "src/modules/{module}/index.ts"
+      ]
+    }
+  ],
+  "moduleRoots": [],
+  "compositionRoots": [],
+  "dependencies": [
+    {
+      "from": "app",
+      "rule": "arch/dep/adapter-inward",
+      "runtime": []
+    },
+    {
+      "from": "module-public",
+      "rule": "arch/dep/adapter-inward",
+      "runtime": []
+    }
+  ],
+  "externals": [],
+  "modules": {
+    "allowedPairs": []
+  },
+  "publicEntry": {
+    "layers": [
+      "module-public"
+    ],
+    "noSelfImport": true
+  },
+  "chain": {
+    "procedureLayers": [],
+    "useCaseLayers": []
+  },
+  "exceptions": []
+}

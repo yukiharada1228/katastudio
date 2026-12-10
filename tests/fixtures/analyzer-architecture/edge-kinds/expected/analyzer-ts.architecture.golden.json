@@ -1,0 +1,135 @@
+{
+  "diagnostics": [],
+  "edges": [
+    {
+      "from": "src/legacy.cts",
+      "kind": "require",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./values.ts",
+      "to": "src/values.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/legacy.cts",
+      "kind": "require",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "./types.ts",
+      "to": "src/types.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "reference",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./globals.d.ts",
+      "to": "src/globals.d.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "import",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "./side.ts",
+      "to": "src/side.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "import",
+      "line": 3,
+      "resolution": "resolved",
+      "specifier": "./types.ts",
+      "to": "src/types.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "import",
+      "line": 4,
+      "resolution": "resolved",
+      "specifier": "./types.ts",
+      "to": "src/types.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "reexport",
+      "line": 5,
+      "resolution": "resolved",
+      "specifier": "./values.ts",
+      "to": "src/values.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "reexport",
+      "line": 6,
+      "resolution": "resolved",
+      "specifier": "./types.ts",
+      "to": "src/types.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "jsdoc-import",
+      "line": 8,
+      "resolution": "resolved",
+      "specifier": "./types.ts",
+      "to": "src/types.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "import-type",
+      "line": 10,
+      "resolution": "resolved",
+      "specifier": "./types.ts",
+      "to": "src/types.ts",
+      "typeOnly": true
+    },
+    {
+      "from": "src/main.ts",
+      "kind": "dynamic",
+      "line": 11,
+      "resolution": "resolved",
+      "specifier": "./values.ts",
+      "to": "src/values.ts",
+      "typeOnly": false
+    }
+  ],
+  "layers": [
+    {
+      "layer": "app",
+      "modules": [
+        {
+          "files": [
+            "src/globals.d.ts",
+            "src/legacy.cts",
+            "src/main.ts",
+            "src/side.ts",
+            "src/types.ts",
+            "src/values.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": true,
+  "revision": "sha256:921b329c2e8145a07ada2636be76489ae33e13d889793a8147308908aa8daab0",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 11,
+    "filesInScope": 6,
+    "unknown": 0,
+    "violations": 0,
+    "waived": 0
+  }
+}

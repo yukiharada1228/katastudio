@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-ts@0.0.0",
+  "revision": "sha256:77fcb3682b6ad4370500c643128a10c406dafa57646b4742bff3994273b9eb38",
+  "verifiedRevision": null,
+  "status": "partial",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 0,
+    "filesSkipped": 1,
+    "filesTotal": 2
+  },
+  "files": [
+    {
+      "lineCount": null,
+      "path": "src/generated/table.ts",
+      "status": "skipped"
+    },
+    {
+      "lineCount": 3,
+      "path": "src/use-table.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/generated/table.ts",
+      "kind": "file",
+      "label": "src/generated/table.ts",
+      "path": "src/generated/table.ts",
+      "sources": []
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/use-table.ts",
+      "kind": "file",
+      "label": "src/use-table.ts",
+      "path": "src/use-table.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {
+        "dynamic": false,
+        "specifier": "./generated/table.ts",
+        "typeOnly": false
+      },
+      "evidence": [
+        {
+          "kind": "import-declaration",
+          "path": "src/use-table.ts",
+          "range": {
+            "endColumn": 46,
+            "endLine": 1,
+            "startColumn": 1,
+            "startLine": 1
+          }
+        }
+      ],
+      "from": "file:src/use-table.ts",
+      "id": "imports|file:src/use-table.ts|file:src/generated/table.ts",
+      "kind": "imports",
+      "resolutionStatus": "resolved",
+      "to": "file:src/generated/table.ts"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "file-skipped",
+      "evidence": [],
+      "message": "src/generated/table.ts was not analyzed (huge).",
+      "relatedIds": [
+        "file:src/generated/table.ts"
+      ],
+      "severity": "warning"
+    }
+  ]
+}

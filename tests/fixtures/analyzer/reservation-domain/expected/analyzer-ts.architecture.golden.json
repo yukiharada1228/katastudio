@@ -1,0 +1,70 @@
+{
+  "diagnostics": [],
+  "edges": [
+    {
+      "from": "src/application/make-reservation.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "../domain/reservation/reservation-id.ts",
+      "to": "src/domain/reservation/reservation-id.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/application/make-reservation.ts",
+      "kind": "import",
+      "line": 2,
+      "resolution": "resolved",
+      "specifier": "../domain/reservation/reservation.ts",
+      "to": "src/domain/reservation/reservation.ts",
+      "typeOnly": false
+    },
+    {
+      "from": "src/domain/reservation/reservation.ts",
+      "kind": "import",
+      "line": 1,
+      "resolution": "resolved",
+      "specifier": "./reservation-id.ts",
+      "to": "src/domain/reservation/reservation-id.ts",
+      "typeOnly": true
+    }
+  ],
+  "layers": [
+    {
+      "layer": "application",
+      "modules": [
+        {
+          "files": [
+            "src/application/make-reservation.ts"
+          ],
+          "module": null
+        }
+      ]
+    },
+    {
+      "layer": "domain",
+      "modules": [
+        {
+          "files": [
+            "src/domain/reservation/reservation-id.ts",
+            "src/domain/reservation/reservation.ts"
+          ],
+          "module": null
+        }
+      ]
+    }
+  ],
+  "notEvaluated": [
+    "arch/chain/procedure-direct-call"
+  ],
+  "passed": true,
+  "revision": "sha256:19a47d69cf75d498bff660b8bd531db7e3fc4450bb13d36b83d91a4249a7422d",
+  "rulesVersion": "architecture-rules@1",
+  "summary": {
+    "edges": 3,
+    "filesInScope": 3,
+    "unknown": 0,
+    "violations": 0,
+    "waived": 0
+  }
+}
