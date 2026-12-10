@@ -148,5 +148,18 @@
   "status": "done",
   "outcome": "conditional",
   "pr": "#316"
+ },
+ "E10-04": {
+  "status": "done",
+  "outcome": "go",
+  "pr": "#321"
+ },
+ "E09-02": {
+  "status": "done",
+  "pr": "#322"
+ },
+ "E10-03": {
+  "status": "done",
+  "pr": "#320"
  }
 }
