@@ -2,7 +2,7 @@
  "mode": "apply",
  "repository": "yukiharada1228/katastudio",
  "url": "https://github.com/yukiharada1228/katastudio",
- "at": "2026-12-10T08:32:47Z",
+ "at": "2026-12-10T10:08:15Z",
  "planned": {
   "labels": 47,
   "milestones": 6,
@@ -18,15 +18,15 @@
   "milestones_update": 0,
   "epics_create": 0,
   "issues_create": 0,
-  "issues_update": 8,
+  "issues_update": 11,
   "sub_issue_links_add": 0,
   "dependency_links_add": 0,
   "dependency_links_remove": 0,
   "unmanaged_issues_untouched": 0
  },
  "stats": {
-  "api_calls": 282,
-  "mutations": 8,
+  "api_calls": 285,
+  "mutations": 11,
   "rate_limit_waits": 0
  },
  "actions": {
@@ -38,60 +38,83 @@
   "issues_create": [],
   "issues_update": [
    {
-    "id": "E13",
-    "number": 13,
-    "fields": [
-     "state"
-    ]
-   },
-   {
-    "id": "E09-03",
-    "number": 77,
+    "id": "E32-12",
+    "number": 61,
     "fields": [
      "body",
      "labels"
     ]
    },
    {
-    "id": "E10-01",
-    "number": 87,
+    "id": "E38-01",
+    "number": 78,
     "fields": [
-     "body"
+     "body",
+     "labels"
     ]
    },
    {
     "id": "E29-07",
     "number": 88,
     "fields": [
-     "body"
+     "body",
+     "labels"
     ]
    },
    {
-    "id": "E13-02",
-    "number": 90,
+    "id": "E04-04",
+    "number": 97,
     "fields": [
      "body",
      "labels"
     ]
    },
    {
-    "id": "E04-01",
-    "number": 91,
+    "id": "E26-01",
+    "number": 98,
     "fields": [
      "body",
      "labels"
     ]
    },
    {
-    "id": "E09-02",
-    "number": 95,
+    "id": "E32-02",
+    "number": 118,
     "fields": [
      "body"
     ]
    },
    {
-    "id": "E33-01",
-    "number": 170,
+    "id": "E32-08",
+    "number": 137,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E32-03",
+    "number": 147,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E06-03",
+    "number": 154,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E32-09",
+    "number": 169,
+    "fields": [
+     "body"
+    ]
+   },
+   {
+    "id": "E34-04",
+    "number": 208,
     "fields": [
      "body"
     ]
