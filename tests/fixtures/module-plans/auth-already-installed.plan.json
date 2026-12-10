@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "kind": "kata.add-plan",
+  "engine": "@katastudio/module-engine@0.0.0",
+  "request": {
+    "module": "auth",
+    "version": "1.0.0"
+  },
+  "coreVersion": "0.1.0",
+  "registryCommit": "0123456789abcdef0123456789abcdef01234567",
+  "baseRevision": "1e87270000000000000000000000000000000001",
+  "alreadyInstalled": true,
+  "modules": [],
+  "changes": [],
+  "unchanged": [],
+  "conflicts": [],
+  "integrationEdits": [],
+  "dependencies": {
+    "npm": [],
+    "pypi": []
+  },
+  "migrations": [],
+  "requiredSecrets": [],
+  "externalCapabilities": [],
+  "reads": [
+    {
+      "path": ".studio/modules.lock.json",
+      "sha256": "415713d3144b5ebd8096e51e8a1a973aaab5dbb74b146e668b3b113327b06d68"
+    },
+    {
+      "path": "package.json",
+      "sha256": "43dcaf4ddc75d61e0b5a0ab0a484f5b8664fdaa4b5026a8ea48028a161f359d7"
+    }
+  ],
+  "planDigest": "7da4dff91d86a258fa5519a4262888a6911690375044ba4204df543f2a8a10e3"
+}

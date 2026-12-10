@@ -1,8 +1,8 @@
 # @katastudio/cli
 
-`kata` CLI。MIT（`LICENSING.md`。生成アプリが依存するもの）。契約（`src/contracts/`、E32-01）と、コマンドの共通枠・`kata list`・`kata search`（E32-05）を持つ。他のコマンド（init・add・doctor・check・graph・generate・inspect）は後続のIssue。ADR-023・ADR-025、設計書§22.2・§22.3・§29.5・§29.8。
+`kata` CLI。MIT（`LICENSING.md`。生成アプリが依存するもの）。契約（`src/contracts/`、E32-01）と、コマンドの共通枠・`kata list`・`kata search`（E32-05）と `kata add --dry-run`（E32-02）を持つ。addの適用と他のコマンド（init・doctor・check・graph・generate・inspect）は後続のIssue。ADR-023・ADR-025、設計書§22.2・§22.3・§29.5・§29.8。
 
-依存は `zod@4.6.7` だけ。契約はデータの形だけを定め、I/Oをしない。
+依存は `zod@4.6.7` と `@katastudio/module-engine`（同じリポジトリのMITパッケージ。addの解決と計画）だけ。契約はデータの形だけを定め、I/Oをしない。エンジンはCLIに依存せず、CLIが検証済みの契約からエンジンの入力を作る（workspaceの循環を避けるため）。typecheck・vitestはエンジンのソースを参照し（`tsconfig.json` の paths、`vitest.config.ts` の alias）、buildはエンジンのdistを使う。`src/bin.ts` をソースのまま動かすときは `node --conditions=source src/bin.ts`（エンジンの `exports` の `source` 条件でTypeScriptのソースを読む）。
 
 ## コマンド（E32-05）
 
@@ -11,11 +11,12 @@ binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。導�
 | コマンド | 内容 |
 |---|---|
 | `kata search [query]` | 同梱registryの公式モジュール。registryが同梱するものだけを利用可能とし、設計書§22.5が計画するがまだ同梱しないもの（P1の ai・billing・queue、未同梱のP0）は `available: false`・`unavailableReason: "not-in-bundled-registry"` で明示する。queryは英数字・空白・`-`・`_` の64文字まで。プロジェクト外でも動く |
+| `kata add <module>[@<version>] --dry-run` | 同梱registryとmodule lockからモジュールと依存を解決し、追加計画（導入順、置くファイルごとのpreimage／postimage hash、統合点、依存、migration、秘密の名前、前提にするファイルのhash）とplanDigestを出す。同じプロジェクト状態なら同じ計画・planDigest。循環・coreCompatibility不一致・未知のモジュール・capabilityの競合・危険な対象（symlink等）は理由つきで2、置くファイルが別内容で既にあれば競合3、同じ版の導入済みはno-op（already-applied、0）、lockが読めなければ5（recovery-pending）。何も書き込まない。`--dry-run` なしは `kata/apply-not-available`（2。適用はE32-03）。エンジンの規則は `packages/module-engine/README.md` |
 | `kata list` | `.studio/modules.lock.json` の導入履歴・版と、導入時hashと実ファイルの比較（drift）。lockが無ければcoreだけ。何も書き込まない |
 
 - **共通枠**（`src/main.ts`）: 引数解析 → 同梱registryの自己検証 → コマンド → 結果の正規化 → JSON／人間向け表示 → 終了コード。各コマンドは `src/commands/<name>.ts` の1ファイルで `command`（`defineCommand`、`src/cli/command.ts`）をexportし、共通枠が自動で登録する。コマンドの追加で `main.ts` を編集しない。ファイル名は契約の `COMMANDS` の名前に限る。
 - **`--json`**: stdoutに `CommandOutputSchema` と各コマンドの厳格な `data` スキーマ（`SearchDataSchema`・`ListDataSchema`）の両方に合格したJSONを1つだけ出す。自分の出力が契約に合わなければ、dataを外した internal-error に置き換える。stderrにはJSONモードでは何も出さない（人間向けモードでは診断を出す）。値・ファイル内容・絶対パス（利用者名を含みうる）を出さない。誤ったオプションの値（`--token=...`）や不正なqueryも出力に繰り返さない。
-- **契約に無い名前**（`kata frob`）はJSONで表せないため、stdoutを空にし、stderrに案内を出して終了コード2。契約にあるがこの版に無いコマンド（`kata add` 等）は `kata/command-not-available` の invalid-input（2）をJSONで返す。
+- **契約に無い名前**（`kata frob`）はJSONで表せないため、stdoutを空にし、stderrに案内を出して終了コード2。契約にあるがこの版に無いコマンド（`kata doctor` 等）は `kata/command-not-available` の invalid-input（2）をJSONで返す。
 - **プロジェクトの判定**: 作業ディレクトリから上へ、`.studio/modules.lock.json`（種類を問わない。壊れたlockを見逃さないため）か、`@katastudio/cli` を dependencies／devDependencies に持つ `package.json` があるディレクトリ。`.git` のあるディレクトリで探索を止める。見つからなければ `kata/not-a-project`（2）。
 - **revision**: プロジェクトでGitを読む（HEADと未コミット変更の有無）。プロジェクトの `.git/config` が名前を挙げるプログラムを動かさないため、`--no-optional-locks`（indexを書き換えずフックも動かない）・`core.fsmonitor=false`・全てのcontent filter（`git config --get-regexp '^filter\.'` で見つけた名前）の clean／smudge／process を空にし required=false（`GIT_CONFIG_COUNT` で渡す。Git 2.31未満では `dirty` をnull）・`--ignore-submodules=all`（submoduleの設定を読まない。submodule内の変更は数えない）・`GIT_NO_LAZY_FETCH=1` で実行する。filterを外すため、filterが正規化するファイルは変更ありと出ることがある。Git外・コミット前・Gitが無ければnull。
 - **ネットワーク・Studio API・Claude Codeを使わない**（§22.2、ADR-050）。

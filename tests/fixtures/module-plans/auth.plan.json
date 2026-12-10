@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "kind": "kata.add-plan",
+  "engine": "@katastudio/module-engine@0.0.0",
+  "request": {
+    "module": "auth",
+    "version": null
+  },
+  "coreVersion": "0.1.0",
+  "registryCommit": "0123456789abcdef0123456789abcdef01234567",
+  "baseRevision": "1e87270000000000000000000000000000000001",
+  "alreadyInstalled": false,
+  "modules": [
+    {
+      "name": "auth",
+      "version": "1.0.0",
+      "manifestSha256": "e4cc1f180dda64c3f7d05a290e5a09bc1fd1cfe3ec02fde5cbca15ba71e5158b",
+      "installSeq": 0,
+      "reason": "requested",
+      "resolvedRequires": [
+        {
+          "capability": "core",
+          "providedBy": "core"
+        },
+        {
+          "capability": "database",
+          "providedBy": "core"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "path": "apps/web/src/auth/sign-in.tsx",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "67c91307ad36f2cf5d9d347e2cc901271c0d194dd95c5ccb6fca70fbb74c4af4",
+      "module": "auth",
+      "source": "templates/auth-sign-in.tsx"
+    },
+    {
+      "path": "packages/modules/auth/adapters/better-auth.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "f191dd8ef47b01001a330547493ed9acebd29ac64b8c91d5ebefbdee146dc5f2",
+      "module": "auth",
+      "source": "templates/adapters-better-auth.ts"
+    },
+    {
+      "path": "packages/modules/auth/domain/user.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "f6003449000e37e9f6ee1ffaa74489e640509dcdc093375ad237bea2ec43ae90",
+      "module": "auth",
+      "source": "templates/domain-user.ts"
+    },
+    {
+      "path": "packages/modules/auth/index.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "5f7cfd1589f8130ac58e4f86a3048b48cf16875dfa92823369773af922741333",
+      "module": "auth",
+      "source": "templates/auth-index.ts"
+    }
+  ],
+  "unchanged": [],
+  "conflicts": [],
+  "integrationEdits": [
+    {
+      "module": "auth",
+      "point": "api-composition-root",
+      "path": "apps/api/src/composition.ts",
+      "op": "insert-before-anchor",
+      "source": "integration/api-composition-root.fragment",
+      "payloadSha256": "822772e9b703122594269e7bd7471028adb791d2e4acf64e5589d6e9e496539d"
+    },
+    {
+      "module": "auth",
+      "point": "database-schema-index",
+      "path": "apps/api/src/db-schema.ts",
+      "op": "insert-before-anchor",
+      "source": "integration/database-schema-index.fragment",
+      "payloadSha256": "16364dc4aaf14cbf033536135c0f249f91dfa49ac6e046127908fc2ebbf08a38"
+    }
+  ],
+  "dependencies": {
+    "npm": [
+      {
+        "name": "@better-auth/core",
+        "version": "1.7.29",
+        "module": "auth",
+        "state": "add"
+      },
+      {
+        "name": "better-auth",
+        "version": "1.7.29",
+        "module": "auth",
+        "state": "add"
+      }
+    ],
+    "pypi": []
+  },
+  "migrations": [
+    {
+      "module": "auth",
+      "engine": "drizzle-kit"
+    }
+  ],
+  "requiredSecrets": [
+    {
+      "module": "auth",
+      "name": "BETTER_AUTH_SECRET",
+      "required": true
+    },
+    {
+      "module": "auth",
+      "name": "GOOGLE_CLIENT_SECRET",
+      "required": false
+    }
+  ],
+  "externalCapabilities": [
+    {
+      "module": "auth",
+      "id": "google-oauth-client",
+      "required": false
+    }
+  ],
+  "reads": [
+    {
+      "path": ".studio/modules.lock.json",
+      "sha256": "415713d3144b5ebd8096e51e8a1a973aaab5dbb74b146e668b3b113327b06d68"
+    },
+    {
+      "path": "apps/api/src/composition.ts",
+      "sha256": "68ec2b45b45caaac53b0ddd6781bf6a9f4cfa30a4c190da2576d3c55e032d4bc"
+    },
+    {
+      "path": "apps/api/src/db-schema.ts",
+      "sha256": "50ea5642d25a4f651bca1ade9e6d71ad6faeac234667df886a954ec90afbaf36"
+    },
+    {
+      "path": "package.json",
+      "sha256": "43dcaf4ddc75d61e0b5a0ab0a484f5b8664fdaa4b5026a8ea48028a161f359d7"
+    }
+  ],
+  "planDigest": "75c5f37fe4a99ce8e6658416c90689cff92f3968b342304e8ffd7d7e468aad62"
+}

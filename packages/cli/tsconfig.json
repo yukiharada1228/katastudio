@@ -3,7 +3,10 @@
   "compilerOptions": {
     "noEmit": true,
     "types": ["node"],
-    "exactOptionalPropertyTypes": true
+    "exactOptionalPropertyTypes": true,
+    // Type-check against the engine's source so that `typecheck` does not need its dist. The build
+    // (tsconfig.build.json) resolves the built package; scripts/ci/run-workspaces.ts builds the engine first.
+    "paths": { "@katastudio/module-engine": ["../module-engine/src/index.ts"] }
   },
   "include": ["src/**/*.ts", "test/**/*.ts", "scripts/**/*.ts", "vitest.config.ts"]
 }
