@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "name": "python",
+  "version": "1.0.0-rc.1",
+  "license": "MIT",
+  "summary": "FastAPI service run with uv, OpenAPI types and a TypeScript client port",
+  "coreCompatibility": "0.1.0",
+  "requires": ["core"],
+  "provides": ["python-compute"],
+  "conflicts": [],
+  "dependencies": {
+    "npm": {},
+    "pypi": { "fastapi": "0.118.0", "pydantic": "2.12.0", "uvicorn": "0.37.0" }
+  },
+  "files": [
+    {
+      "source": "templates/service/main.py",
+      "target": "services/python/app/main.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "module": null,
+      "layer": "python"
+    },
+    {
+      "source": "templates/application/ports.ts",
+      "target": "packages/modules/compute/application/ports.ts",
+      "sha256": "d14a028c2a3a2bc9476102bb288234c415a2b01f828ea62ac5b3e42f0b1e8cba",
+      "module": "compute",
+      "layer": "application"
+    }
+  ],
+  "integrationPoints": [],
+  "migration": { "required": false },
+  "skills": [],
+  "requiredSecrets": [],
+  "externalCapabilities": [],
+  "checks": ["typecheck", "test"],
+  "persistence": [{ "kind": "artifact", "summary": "explicitly listed small model files; never caches or virtual environments" }]
+}

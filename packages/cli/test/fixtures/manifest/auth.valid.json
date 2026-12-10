@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "name": "auth",
+  "version": "1.0.0",
+  "license": "MIT",
+  "summary": "Better Auth sessions, Drizzle tables, auth adapter and middleware",
+  "coreCompatibility": ">=0.1.0 <0.2.0",
+  "requires": ["core", "database"],
+  "provides": ["authentication", "session"],
+  "conflicts": [],
+  "dependencies": {
+    "npm": { "better-auth": "1.7.29", "@better-auth/core": "1.7.29" },
+    "pypi": {}
+  },
+  "files": [
+    {
+      "source": "templates/domain/user.ts",
+      "target": "packages/modules/auth/domain/user.ts",
+      "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+      "module": "auth",
+      "layer": "domain"
+    },
+    {
+      "source": "templates/adapters/better-auth.ts",
+      "target": "packages/modules/auth/adapters/better-auth.ts",
+      "sha256": "fcde2b2edba56bf408601fb721fe9b5c338d10ee429ea04fae5511b68fbf8fb9",
+      "module": "auth",
+      "layer": "adapter"
+    },
+    {
+      "source": "templates/adapters/schema.ts",
+      "target": "packages/modules/auth/adapters/schema.ts",
+      "sha256": "baa5a0964d3320fbc0c6a922140453c8513ea24ab8fd0577034804a967248096",
+      "module": "auth",
+      "layer": "adapter"
+    },
+    {
+      "source": "templates/index.ts",
+      "target": "packages/modules/auth/index.ts",
+      "sha256": "1b4f0e9851971998e732078544c96b36c3d01cedf7caa332359d6f1d83567014",
+      "module": "auth",
+      "layer": "public-index"
+    },
+    {
+      "source": "templates/web/sign-in.tsx",
+      "target": "apps/web/src/auth/sign-in.tsx",
+      "sha256": "60303ae22b998861bce3b28f33eec1be758a213c86c93c076dbe9f558c11c752",
+      "module": null,
+      "layer": "web"
+    }
+  ],
+  "integrationPoints": [
+    {
+      "point": "api-composition-root",
+      "source": "integration/composition.ts.fragment",
+      "sha256": "fd61a03af4f77d870fc21e05e7e80678095c92d808cfb3b5c279ee04c74aca13"
+    },
+    {
+      "point": "database-schema-index",
+      "source": "integration/db-schema.ts.fragment",
+      "sha256": "a4e624d686e03ed2767c0abd85c14426b0b1157d2ce81d27bb4fe4f6f01d688a"
+    }
+  ],
+  "migration": { "required": true, "engine": "drizzle-kit" },
+  "skills": ["studio-auth"],
+  "requiredSecrets": [
+    { "name": "BETTER_AUTH_SECRET", "purpose": "signs session cookies of the generated app", "required": true },
+    { "name": "GOOGLE_CLIENT_SECRET", "purpose": "the user's own Google OAuth client, only if Google sign-in is enabled", "required": false }
+  ],
+  "externalCapabilities": [
+    { "id": "google-oauth-client", "summary": "a Google OAuth client the user registers for their own app", "required": false }
+  ],
+  "checks": ["typecheck", "test", "db:verify", "architecture:check"],
+  "persistence": [
+    { "kind": "source", "summary": "placed adapter, schema and UI code" },
+    { "kind": "local-d1", "summary": "test users and sessions of the development database, never credentials" }
+  ]
+}

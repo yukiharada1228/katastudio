@@ -364,16 +364,32 @@ OWN E04-03, E22-01
 REQ AUTH-02, AUTH-03, TENANT-01
 
 # ADR-023 | 公式モジュール配布・manifest／lock・ソース配置
+STATUS accepted
+DEC 2026-12-10、委任に基づく決定（docs/planning/delegation.md）: Aを採用し、契約を packages/cli/src/contracts/（Zod。正本）と packages/module-registry/schema/manifest.schema.json（Zodから生成し、一致をテストで検査）に固定する。所有者はいつでも覆せる。(1) 配布: P0の公式registryはkata CLIのパッケージに同梱し、索引（schemaVersion、registryCommit、modules[name・version・manifestPath・manifestSha256]）のmanifestPathは `<name>/<version>/manifest.json` に固定する。CLIはmanifestと各ファイル（files・integrationPointsのsha256）を照合してから計画する。索引・manifest・lockにURL・リモートmanifest・shell hook・任意コマンドの欄を置かず、全objectをstrictにして未知の欄を拒否する（任意URL・外部manifest・任意shell hookをP0で受け付けない）。(2) manifest（schemaVersion 1）: name（kebab-case、予約名 core・database・kata・studio等を除く）、version（semver。build metadataは同じ優先順位で版を識別できないため不可）、license（MIT固定）、summary、coreCompatibility（`A`・`>=A`・`>=A <B` だけ。^・~・x・||を許すと解釈が道具ごとに割れ、範囲が黙って広がるため）、requires／provides／conflicts（capability ID。core・databaseはcoreが提供し、モジュールは提供できない）、dependencies（npmとPyPIを分け、どちらも完全固定版。ADR-031の版の契約と、P0のpythonモジュールのため）、files（source は templates/ 配下、target、sha256、module×layer。packages/modules/<context>/ 配下は module=<context> と層 domain・application・adapter・router・contracts・public-index・test、それ以外は module=null と web・python・config・docs・test。ADR-041の配置規則と同じ区分で、Analyzerが名前から推測しなくてよい）、integrationPoints（固定の統合点ID api-composition-root・api-router・api-bindings・database-schema-index・wrangler-config。対象ファイルはcoreが決め、manifestは対象パスを書けない。filesで統合点のファイルを置き換えることも拒否する）、migration（required=false か required=true＋engine=drizzle-kit。database-schema-indexを使うモジュールはmigration必須、migrationがあればchecksにdb:verify必須）、skills（名前だけ。モジュール用Skillは初期starterに全件同梱し、kata add は `.claude/` 配下へ書かない。Claude Codeのサンドボックスは `.claude/skills` 等への書込みを拒否するため。E32-12 §8、ADR-040）、requiredSecrets（name・purpose・requiredだけ。値の欄は無い）、externalCapabilities（id・summary・required。利用者が自分で設定し、kataは作成・接続・課金しない）、checks（固定の列挙 typecheck・lint・test・build・db:verify・architecture:check。任意コマンドは書けない）、persistence（§29.5の保存対象の宣言。source・local-d1・local-r2・artifact・dev-jobs。資格情報・IDE設定・会話履歴は種別に無い）。パスは project-relative・NFC・POSIXで、`..`・空／`.`セグメント・バックスラッシュ・`:`・制御文字・Windows予約名・末尾のドットと空白を拒否し、大文字小文字を畳んだうえでセグメントごとに比べ、どの深さでも（ルート直下に限らず、例: `apps/web/.claude/settings.json`・`apps/.git/config`）ディレクトリ `.git`・`.studio`・`.claude`・`.vscode`・`.idea`・`.github`・`.husky`・`.lefthook`・`node_modules` の中と、ファイル名 `.mcp.json`・`.gitconfig`・`.gitmodules`・シェルのrc・`.npmrc`・`.yarnrc*`・`.pnpmfile.*`・`.env*`・`.dev.vars*` を拒否する（Claude Codeは入れ子の `.claude/` も読むため、ルートだけの比較では不足する）。さらに、パッケージのmanifestとlockfile（`package.json`・`package-lock.json`・`yarn.lock`・`pnpm-lock.yaml`・`pnpm-workspace.yaml`・`bun.lock*`・`deno.json*`・`pyproject.toml`・`uv.lock`・`poetry.lock`・`Pipfile*`・`setup.py`・`setup.cfg`・`requirements*.txt` 等）と、Gitフック管理・pre-commit実行の設定（`.pre-commit-config.yaml`・`lefthook.*`・`simple-git-hooks`・`lint-staged`・`.huskyrc`）を files の配置先として拒否する。これらを置き換えられると、完全固定版の dependencies（ADR-031）を迂回して範囲指定やライフサイクルscriptを足せ、P0で任意shell hookを受け付けない（§22.3、(1)）規則も破れる。依存はdependenciesの宣言からエンジンがmanifestを編集する。ADR-041の配置規則にモジュール単位のpackage.jsonは無い（E32-12 §2の validateTarget と同じ規則。symlink・ディスク上の大文字小文字の衝突はディスクを見る必要があり、エンジン〔E32-03〕が検査する）。(3) lock（`.studio/modules.lock.json`、schemaVersion 1）: coreVersion と、モジュールごとに name・version・manifestSha256・registry（kind=bundled・cliVersion・registryCommit）・generator.engine・installSeq・installedAt・installRevision（Git外はnull）・installedOnDirtyTree・planDigest・inputs（利用者の選択。英数字キーと短い単一行の値だけで、秘密らしいキー〔secret・token・password・apiKey等〕を拒否）・files（path・ownership module／shared・導入時のpostimage hash）・integrationEdits（point・path・op=insert-before-anchor・anchor・payloadSha256・seq）・dependencies・resolvedRequires（capability→core またはlock内の先に導入したモジュール）・migrations（engine・tag・適用したSQLのsha256）を持つ。これはE32-12 §9.3で3-way更新のbase再生成に必要と実測した項目（inputsが無いと再生成したbaseが一致しない、共有ファイルは編集単位で記録する必要がある）を全部含む。ファイル内容・秘密・DBの値は欄が無い。base本体をcontent-addressedに保存するかはE34-04（ADR-026）で決める。(4) JSON出力（全コマンド共通、schemaVersion 1）: schemaVersion、command、operationId、status、exitCode、dryRun、revision（base・dirty）、planDigest、diagnostics[ruleId・severity・sourcePath・sourceRange・message]、changes[path・action・preimage／postimage hash]、conflicts、recovery（ファイルの分類）、data（コマンド固有。各コマンドのIssueで固定する）。ファイル内容は出さずhashだけを出す。statusと終了コードは1対1に対応させ、失敗には必ずerrorの診断を付け、成功にはerrorの診断を付けない。ruleIdは `kata/<name>`、`arch/<group>/<name>`（ADR-041）、検査器ごとの名前空間（tsc/TS2322、eslint/<rule> 等）。用語は planDigest に統一する（設計書§22.2・§24.2の planHash は同義で、別の欄を作らない）。add・generate・update・remove は計画ができた後の結果（ok・planned・already-applied・conflict・verification-failed）で必ずplanDigestを返し、他のコマンドはnull。(5) 終了コード: 0 成功（ok・planned・already-applied）、1 内部エラー（Nodeの未捕捉例外も1で終わるため、プロジェクトについての判定と区別する）、2 入力・非互換（invalid-input・incompatible・plan-mismatch）、3 競合（conflict・busy）、4 検証失敗（verification-failed）、5 復旧必要（recovery-pending・recovery-required）。設計書§22.2の初期案を維持する。Claude CodeのcommandフックはHookの終了コード2だけをblockingとして扱うため、Hookのハンドラはkataの終了コードを素通しせず、0だけを0、それ以外（1〜5、表に無い値、異常終了・timeout）を2に写像し、diagnosticsの要約をstderrに出す（hookExitCode()）。どのHookイベントで使うか・回数上限はADR-028（E37-01）が決める。理由: (a) Aは決定性（同じCLI版なら同じ索引・同じhash）、オフライン動作（ネットワーク不要）、完全性（同梱物をsha256で照合）を満たし、Bは取得時のネットワーク・可用性・取得元の改竄に依存し、署名・来歴の仕組み（P2の第三者registryと同じ信頼モデル）を先に要する。C（モジュールごとのnpmパッケージ）は公開・版管理・取得の経路がBと同じ問題を持ち、所有者の公開作業（npm publish）も要る。shadcnのregistryはversion・hash・lockを持たず（docs/planning/research/09-cli-registry.md、shadcn-ui/ui@c666d3cf934de461faf5ebfb24717cf06ab3bbd5）、そのまま倣うと3-way更新・drift検出ができない。(b) 終了コードの割当を変えて「検証失敗=2」にする案は、E32-12の実測とADR-024・ADR-040（accepted）が依拠する意味（2=入力、3=競合、4=検証失敗、5=復旧必要）を変え、入力エラーと検証失敗の区別もHook側で失われる。写像はHookのハンドラ1か所で済み、未実行・異常終了を合格扱いしない方向（ADR-028の判断基準）にも合う。(c) Zodを正本にしたのは、パス・重複・層とパスの対応・migrationとchecksの関係などJSON Schemaで書けない項目間の規則があるためで、JSON Schemaは編集支援と構造の検査に使う（表せない規則は$commentに列挙）
 CTX モジュールの配布方式とmanifest／lock／CLI JSON契約。
 OPT A: registryをCLIに同梱しsha256で自己検証
 OPT B: リモートregistryから取得
+OPT C: モジュールごとにnpmパッケージとして公開し、依存として取得
 CRIT 決定性、オフライン動作、完全性
+CRIT 秘密の値を格納できない構造であること（manifest・lock・出力）。出力の `data` は各コマンドのスキーマが決まるまで例外（ADR-025のRISK）
+CRIT Claude Code Hookと組み合わせたときに検証失敗が素通りしないこと
 REC A。任意URL・外部manifest・任意shell hookを受け付けない。
 RISK registry更新にCLIのリリースが必要
-VER E32-01、E32-05
+RISK lockのinputsの秘密らしいキーの拒否は作者の誤りへの備えで、秘密の値そのものは検出できない。秘密はrequiredSecretsの名前と保護された設定経路で扱う（ADR-025）
+RISK files の配置先の拒否は名前による。拒否リストに無い、実行時に読まれる設定（例: ビルド・テストツールの設定ファイル、別名のフック管理）は通り、配置されたコードそのものも利用者のPCで実行される。公式registryの審査（P0は同梱モジュールだけ）と、計画の差分を利用者・Claudeが承認する手順（planDigest）で補い、第三者モジュールの受入はADR-026で別に決める
+RISK manifestの項目間の規則はZodにだけあり、JSON Schemaだけで検査する道具はそれを見ない（$commentに列挙）
+RISK 統合点のID・対象ファイルはstarterの現在の構成（apps/api/src/composition.ts 等。db-schema.ts はまだ無い）に依存し、coreの変更で契約の更新が要る。統合点のアンカーの形はE32-03で決める
+RISK P1コマンド（diff・update・remove）の出力の形はP0の契約に含めたが、実装は未着手で、必要なら schemaVersion を上げる
+VER E32-01（packages/cli: npm test。manifestの正例2件・通常の配置先5件・負例79件〔入れ子の禁止ディレクトリ・保護ファイル名、パッケージmanifest・lockfile、フック管理の設定を含む〕、lockの正例と負例、golden出力5件、dataの正例1件と負例23件、終了コード表とHookの写像、JSON Schemaとの一致、canary8通り）、E32-05
 OWN E32-01
 REQ MOD-01, MOD-02
+REL ADR-024, ADR-025, ADR-026, ADR-028, ADR-031, ADR-040, ADR-041
+HUM 委任に基づき実装担当が決定（2026-12-10、docs/planning/delegation.md）。所有者へ報告し、所有者はいつでも覆せる
 FIND shadcnのregistryはversion・hash・lockを持たない
+FIND E32-12（2026-12-10、docs/spikes/E32-12.md §9.3）: lockに registryCommit・version・manifestSha256・generator.engine・inputs・files（ownership・導入時hash）・integrationEdits（op・anchor・payload hash・seq）・installSeq・dependencies が要る。inputsが無いとbaseを再生成できず、dirtyな作業ツリーでは baseRevision からの取得が preimage と一致しない
+FIND Claude Code Hooks（code.claude.com/docs/en/hooks、2026-12-10取得。docs/planning/research/02-claude-code.md F-46・F-47）: commandフックは終了コード2だけがblocking。1を含む他の非0は非blockingで処理が進む
+FIND E32-01（2026-12-10、Node 26.13.1、zod 4.6.7）: z.toJSONSchema（draft 2020-12）は strictObject を additionalProperties:false に、discriminatedUnion を oneOf に出力し、refine・superRefine は出力しない（packages/cli/test/json-schema.test.ts で全objectが閉じていることとトップレベルの欄の一致を検査）。Zodの拒否メッセージは期待する形だけを述べ、拒否した値を含まない（canaryを requiredSecrets.value・NAME=value・lockのinputs・出力の欄・出力のdataに入れた8通りで、拒否理由にcanaryが0件）
+FIND E32-01レビュー（2026-12-10、PR #324）: 初版はパスの禁止場所をパス全体の先頭一致で比べていたため、`apps/web/.claude/settings.json`・`apps/web/.vscode/tasks.json`・`apps/.git/config`・`apps/api/.npmrc` と、`package.json`・`.husky/pre-commit` を配置先とするmanifestが通った。セグメントごとの比較と、パッケージmanifest・lockfile・フック管理設定の拒否に改め、これらを負例に加えた（packages/cli/test/manifest.test.ts）
 
 # ADR-024 | 追加の排他・journal・復旧とDBの整合
 STATUS accepted
@@ -390,15 +406,24 @@ REQ MOD-03
 FIND E32-12（2026-12-10、macOS 26.5・Node 26.13.1、spikes/e32-12）: dry-run 4通り（書込み禁止のSeatbeltプロファイル下を含む）の前後で作業ツリー全体（.git・mtime含む）・Git index・SQLiteファイルのhashが一致。計画後の変更・作成・削除は終了コード3で上書きなし。各段階kill 64地点で混在0件。2プロセス同時は30/30で1つだけ成功、共有ファイルの無い2適用は30/30で両方成功（module lockを全モジュールが更新するため2つのkata addは必ず一方が競合）。1000ファイルの適用は退避方式で約3.9秒（stage約1.0秒）、Git方式で約24.8秒。プロジェクト内stagingは1000件で `.studio/` に約2000件の監視イベントを出し、一時ディレクトリでは約20件。退避からlinkまで対象は存在しない（中央値0.42 ms、最大5.3 ms）。P1の3-way更新には lock に registryCommit・version・manifestSha256・生成器の版・inputs・ファイルごとの所有区分と導入時hash・共有ファイルへの構造化した編集（op・anchor・payload hash・順序）・導入順が要る（inputsが無いとbaseを再生成できず、共有ファイルはファイル単位のbaseを作れない。dirtyな作業ツリーではbaseRevisionからの取得もpreimageと一致しない）。電源断・Linux・WSL2・DB（migration）は未検証。レビュー指摘（同日）への対応: ロールバックを退避方式に変えた後、ロールバック中の保存の消失は0/320（変更前31/320）。recoverを排他の内側でjournalを読む形に変えた後、生きている適用のapplying中・prepared中に起こしたrecoverは何も壊さず終了コード0（変更前はそれぞれ5で以後の操作が停止、4で適用が失敗）。残余リスク: recoverと生きている適用の同時実行は各1通りの試験だけで反復していない。所有者の判定がpidとjournalの年齢だけなので、pidの再利用やstale期限より長く止まった適用は誤判定し得る（E32-03・E32-09）
 
 # ADR-025 | CLI独立実行と外部権限・秘密境界
+STATUS accepted
+DEC 2026-12-10、委任に基づく決定（docs/planning/delegation.md）: Aを採用する。所有者はいつでも覆せる。(1) kataはStudioの管理APIに依存せず、利用者のPC上で単独に動く（§22.2、ADR-050）。`--json` のときstdoutは1つのJSON文書だけ、ログはstderrに秘密を除いて出す。(2) kata add はローカルの構成変更（ファイルの配置、統合点への挿入、package.jsonの依存、開発DBへのmigration）だけを行い、外部アカウントの連携・外部リソースの作成・課金・本番DBの変更を行わない。外部の能力はmanifestの externalCapabilities（id・summary・required）で宣言し、利用者が自分で設定する。(3) 秘密は名前だけを扱う: manifestの requiredSecrets は name（`^[A-Z][A-Z0-9_]{0,63}$`。`=`・小文字・空白を含められない）・purpose・required だけで値・既定値の欄が無い。lockの inputs は秘密らしいキーを拒否し、lock・出力にファイル内容・DBの値の欄を置かない（全objectがstrict）。ただし出力の `data`（コマンド固有の内容）はP0の共通契約では形を固定しておらず、各コマンドの実装（E32-05以降）がstrictなスキーマを決めるまでは、どの深さでもファイル内容・環境変数・DBの値・資格情報を表すキー（content・env・rows・values・secret・token・apiKey等。秘密の名前の一覧 requiredSecrets・missingSecrets・…Names は除く）を拒否するだけである。kataは秘密の値を読まない・書かない（`.env*`・`.dev.vars*` は配置先として拒否し、未設定の秘密は名前だけを診断で知らせる）。(4) Claude Codeの資格情報を読まない・記録しない（ADR-050）。理由: Bは利用者のクラウド・決済等のアカウントへの権限をCLIに渡すことになり、addだけで課金・本番変更が起き得る（MOD-05、§22.6）。値の欄を作らないことで、manifest・lock・Gitへ秘密が入る経路を構造で断ち、canaryを値の欄に入れる8通りの試験で拒否と、拒否理由に値が出ないことを確かめた（E32-01）。出力の `data` は構造で断てていないため、残る危険としてRISKに記録する
 CTX CLIがStudioなしで動作し、外部リソース操作と秘密の扱いを制限する。
 OPT A: ローカル構成変更のみ、秘密は名前だけ扱う
 OPT B: CLIから外部リソースを作成
 CRIT MOD-05
+CRIT 秘密の値がmanifest・lock・出力・Gitに入る経路が構造上無いこと（出力の `data` は各コマンドのスキーマが決まるまで例外。RISK参照）
 REC A。
 RISK 利用者が手動で外部設定を行う負担
-VER E32-04
+RISK 診断のmessageは自由文で、実装が秘密の値を書けば出てしまう。出力前の秘密除去と、実装での試験（E32-05以降、canary）で補う
+RISK inputsの秘密らしいキーの判定は名前による推測で、別名の秘密は通る
+RISK 出力の `data` はP0では z.record(キー, unknown) で、値の形を固定していない。content・env・rows・secret等のキーはどの深さでも拒否するが、無害な名前のキーの下の文字列（例: `summary` に秘密の値）は通る。各コマンドの実装（E32-05以降）で data をコマンドごとのstrictなスキーマに置き換え、canaryの試験を加えるまで残る
+VER E32-01（packages/cli/test/security.test.ts、manifest.test.ts、lock.test.ts）、E32-04
 OWN E32-01, E32-04
 REQ MOD-01, MOD-05
+REL ADR-023, ADR-050
+HUM 委任に基づき実装担当が決定（2026-12-10、docs/planning/delegation.md）。所有者へ報告し、所有者はいつでも覆せる
+FIND E32-01（2026-12-10）: requiredSecretsに value・default を足す、nameを `NAME=value` にする、lockのinputsに秘密らしいキーや改行を含む値を入れる、出力に env やファイル内容を足す、出力の data に content・env を入れる、の8通りはすべて拒否され、拒否理由（パス・コード・メッセージ）にcanaryは含まれなかった
 
 # ADR-026 | モジュール更新・削除・第三者registryの信頼モデル
 CTX P1の3-way更新・削除と、P2の第三者モジュール受入。

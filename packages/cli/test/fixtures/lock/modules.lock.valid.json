@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "coreVersion": "0.1.0",
+  "modules": [
+    {
+      "name": "auth",
+      "version": "1.0.0",
+      "manifestSha256": "5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03",
+      "registry": {
+        "kind": "bundled",
+        "cliVersion": "0.1.0",
+        "registryCommit": "5c7ef6000000000000000000000000000000beef"
+      },
+      "generator": { "engine": "kata-engine@0.1.0" },
+      "installSeq": 0,
+      "installedAt": "2026-12-10T03:04:05.678Z",
+      "installRevision": "1e8727000000000000000000000000000000cafe",
+      "installedOnDirtyTree": false,
+      "planDigest": "b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c",
+      "inputs": { "provider": "google", "withUi": true },
+      "files": [
+        { "path": "packages/modules/auth/domain/user.ts", "ownership": "module", "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae" },
+        { "path": "apps/api/src/composition.ts", "ownership": "shared", "sha256": "7d865e959b2466918c9863afca942d0fb89d7c9ac0c99bafc3749504ded97730" },
+        { "path": "package.json", "ownership": "shared", "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865" }
+      ],
+      "integrationEdits": [
+        {
+          "point": "api-composition-root",
+          "path": "apps/api/src/composition.ts",
+          "op": "insert-before-anchor",
+          "anchor": "kata-adapters",
+          "payloadSha256": "fd61a03af4f77d870fc21e05e7e80678095c92d808cfb3b5c279ee04c74aca13",
+          "seq": 0
+        }
+      ],
+      "dependencies": { "npm": { "better-auth": "1.7.29" }, "pypi": {} },
+      "resolvedRequires": [
+        { "capability": "core", "providedBy": "core" },
+        { "capability": "database", "providedBy": "core" }
+      ],
+      "migrations": [
+        { "engine": "drizzle-kit", "tag": "0001_auth_tables", "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3" }
+      ]
+    },
+    {
+      "name": "storage",
+      "version": "1.0.0",
+      "manifestSha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+      "registry": {
+        "kind": "bundled",
+        "cliVersion": "0.1.0",
+        "registryCommit": "5c7ef6000000000000000000000000000000beef"
+      },
+      "generator": { "engine": "kata-engine@0.1.0" },
+      "installSeq": 1,
+      "installedAt": "2026-12-10T03:10:00.000Z",
+      "installRevision": null,
+      "installedOnDirtyTree": true,
+      "planDigest": "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
+      "inputs": { "binding": "FILES" },
+      "files": [
+        { "path": "packages/modules/storage/adapters/r2.ts", "ownership": "module", "sha256": "f0e4c2f76c58916ec258f246851bea091d14d4247a2fc3e18694461b1816e13b" }
+      ],
+      "integrationEdits": [
+        {
+          "point": "api-composition-root",
+          "path": "apps/api/src/composition.ts",
+          "op": "insert-before-anchor",
+          "anchor": "kata-adapters",
+          "payloadSha256": "f2ca1bb6c7e907d06dafe4687e579fce76b37e4e93b7605022da52e6ccc26fd2",
+          "seq": 1
+        }
+      ],
+      "dependencies": { "npm": {}, "pypi": {} },
+      "resolvedRequires": [
+        { "capability": "core", "providedBy": "core" },
+        { "capability": "session", "providedBy": "auth" }
+      ],
+      "migrations": []
+    }
+  ]
+}

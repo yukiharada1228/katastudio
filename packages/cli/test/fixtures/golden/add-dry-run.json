@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "command": "add",
+  "operationId": "op_01JZ8X6P0Q1R",
+  "status": "planned",
+  "exitCode": 0,
+  "dryRun": true,
+  "revision": { "base": "1e8727000000000000000000000000000000cafe", "dirty": false },
+  "planDigest": "b5bb9d8014a0f9b1d61e21e796d78dccdf1352f23cd32812f4850b878ae4944c",
+  "diagnostics": [],
+  "changes": [
+    {
+      "path": "packages/modules/auth/domain/user.ts",
+      "action": "create",
+      "preimageSha256": null,
+      "postimageSha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+    }
+  ]
+}
