@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "node scripts/dev.ts",
     "build": "node scripts/wrangler.ts deploy --dry-run --outdir dist && vite build --config apps/web/vite.config.ts && node scripts/check-css-layers.ts --entry apps/web/src/ui/app.css && node scripts/check-css-layers.ts dist/web",
-    "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.inner.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.node.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-fixture.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
+    "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.inner.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.node.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.compute.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-test.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.web-fixture.json && node node_modules/@typescript/native/bin/tsc -p tsconfig.storybook.json",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "db:generate": "node scripts/db/generate.ts",

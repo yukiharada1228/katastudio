@@ -3,8 +3,8 @@
 // (ADR-052, `ts6` = typescript@6.0.3): `parseJsonText` keeps the positions of the JSON keys for the evidence, and a
 // single-file parse reads the client's declarations. Nothing is resolved or type-checked and nothing is executed.
 //
-// The client form recognized is the one openapi-typescript emits (the generator is chosen by E11-02; this is the
-// form the analyzer understands until then, see README):
+// The client form recognized is the one openapi-typescript emits; the starter's generator chosen by E11-02
+// (packages/starter/scripts/compute/generate-client.ts) emits the same declarations next to its Zod schemas (README):
 //
 //   export interface paths { "/v1/summary": { parameters: {...}; get?: never; post: operations["summarize"]; ... } }
 //   export interface components { schemas: { SummaryResponse: { count: number; note?: string } } }

@@ -76,7 +76,9 @@ Every error has one shape, `{"error": {"code", "message", "details"}}`:
 | 422 | `computation_error` | valid input whose result cannot be represented (e.g. overflow); the sample scales by a power of two before summing and squaring, so finite input does not overflow |
 | 500 | `internal_error` | an unexpected exception; no stack trace or message is returned |
 
-Timeouts, cancellation and long-running jobs are defined with the TypeScript port and adapter (E11-02, E11-03).
+The TypeScript side (E11-02, `packages/starter/test/fixtures/compute/`) calls it through a client generated from
+`openapi.json`, on loopback only, with a 5 s deadline per request, and checks every response against the contract
+before it stores anything. Cancellation and long-running jobs are E11-03.
 
 ## Dependencies
 

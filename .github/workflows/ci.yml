@@ -99,11 +99,22 @@ jobs:
         run: mkdir -p logs && set -o pipefail && npm run deps:check 2>&1 | tee logs/00-deps-check.log
       - name: install (lockfile only, no install scripts)
         run: mkdir -p logs && npm ci --ignore-scripts 2>&1 | tee logs/01-install.log
+      # E11-02: test/compute/python-compute.test.ts starts the optional Python compute service (packages/starter-python)
+      # with uv on loopback; KATA_REQUIRE_PYTHON_COMPUTE=1 below makes a missing uv or service a failure, not a skip.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.10'
+          enable-cache: false
+      - name: install the compute service (uv.lock only)
+        working-directory: packages/starter-python
+        run: UV_NO_PROGRESS=1 uv sync --frozen 2>&1 | tee ../starter/logs/01b-install-compute.log
       - name: typecheck
         run: set -o pipefail && npm run typecheck 2>&1 | tee logs/02-typecheck.log
       - name: lint
         run: set -o pipefail && npm run lint 2>&1 | tee logs/03-lint.log
-      - name: test (workerd, node, jsdom)
+      - name: test (workerd, node, jsdom; the compute project against the real service)
+        env:
+          KATA_REQUIRE_PYTHON_COMPUTE: '1'
         run: set -o pipefail && npm test 2>&1 | tee logs/04-test.log
       - name: build (wrangler --dry-run)
         run: set -o pipefail && npm run build 2>&1 | tee logs/05-build.log

@@ -50,6 +50,9 @@ The design system and its fonts are not bundled with this template: `npm ci` fet
 | `packages/modules/<context>/` | A module: `domain/`, `application/`, `adapters/` (incl. `router.ts`), `contracts.ts`, `index.ts` |
 | `packages/platform/` | Technical base: tRPC init and error mapping, HTTP error contract, D1 connection (`db/`), input parts |
 | `packages/shared/` | Pure shared types: `result.ts` (`Result`), `domain-kit.ts` (type-only markers of domain elements, ADR-007), application errors, text values |
+| `packages/platform/compute/http-client.ts` | Client of the optional Python compute service (E11-02): loopback-only `COMPUTE_URL`, deadline, size cap, request and response checked with the generated Zod schemas, failures as values. See "Optional Python compute" |
+| `scripts/compute/generate-client.ts` | Generates a module's typed client (Zod schemas, `endpoints`, and the `paths` / `components` declarations the Analyzer reads) from the service's committed `openapi.json`; `--check` fails when it is stale |
+| `test/fixtures/compute/` | Example module calling the compute service: Inference Port, HTTP adapter over the generated client, result checked then stored with Drizzle. A fixture, not shipped |
 | `test/fixtures/booking/` | Example module with a port and full CRUD (domain, use-cases, Drizzle and in-memory adapters, composition) and its screens (`apps/web`: list, create, cancel, detail). A fixture, not shipped |
 
 ## Boundaries (E10-02)
@@ -124,6 +127,17 @@ Rules (ADR-019, ADR-005 condition (5)):
   (`npm run db:migrate:local`, ADR-016). Nothing creates tables at startup, and `drizzle-kit push` and Drizzle's
   migrator are not used (`npm run db:check` fails on the usual spellings of them; it is a static check, see below). A migration must not contain `DROP TABLE`, a rebuilt `__new_` table,
   `PRAGMA foreign_keys`, `REPLACE` or `DELETE` to be applied automatically (ADR-016 condition (3)).
+
+## Optional Python compute (E11-02, ADR-009)
+
+An app may add the compute-only Python service (KataStudio's `packages/starter-python`: FastAPI on `127.0.0.1`, no
+database). The app works without it. To use it, a module declares an Inference Port in `application/ports.ts` and
+implements it in `adapters/compute-http/` with `callCompute` (`packages/platform/compute/http-client.ts`) and a
+client generated from the service's committed `openapi.json` by `scripts/compute/generate-client.ts`; the use-case
+checks the result against the domain and only then stores it through a Drizzle repository. The composition root
+passes `COMPUTE_URL` (a plain variable, `http://` on loopback only) and `fetch`; a missing or non-loopback value
+gives `not-configured` at call time, never a startup failure. The service gets the request body only: no binding,
+database setting or credential (DB-12). `test/fixtures/compute/README.md` is the reference.
 
 ## Web base (E38-02)
 
