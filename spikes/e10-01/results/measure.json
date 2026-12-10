@@ -2,6 +2,7 @@
   "generatedBy": "spikes/e10-01/src/measure.ts",
   "a-layer": {
     "fixture": "a-layer",
+    "revised": false,
     "base": {
       "files": 29,
       "loc": 272,
@@ -311,6 +312,34 @@
         "detected": false,
         "found": [],
         "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N14",
+        "title": "Domain references a concrete adapter through an import type (`import('...').T` in a type position)",
+        "file": "packages/domain/booking/booking.ts",
+        "code": "export type _N14 = import('../../adapters/persistence/drizzle-booking-repository.ts').DrizzleBookingRepository;",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N15",
+        "title": "Web imports the server router with only inline `type` specifiers (`import { type X }` still loads the module at runtime)",
+        "file": "apps/web/src/api-client.ts",
+        "code": "import { type AppRouter as _N15 } from '../../api/src/router.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: web -> http"
+        ],
+        "typecheckDiagnostics": 0
       }
     ],
     "scenarios": {
@@ -352,6 +381,7 @@
           "<none>",
           "booking"
         ],
+        "filesWithoutContextTouched": 2,
         "addedOrChangedLines": 30,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -482,6 +512,7 @@
           "<none>",
           "booking"
         ],
+        "filesWithoutContextTouched": 3,
         "addedOrChangedLines": 12,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -603,6 +634,7 @@
           "<none>",
           "notification"
         ],
+        "filesWithoutContextTouched": 6,
         "addedOrChangedLines": 73,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -702,8 +734,745 @@
       }
     }
   },
+  "a-layer-ctx": {
+    "fixture": "a-layer-ctx",
+    "revised": true,
+    "base": {
+      "files": 30,
+      "loc": 274,
+      "directories": 13,
+      "maxDepth": 5,
+      "importEdges": {
+        "internalRuntime": 32,
+        "internalTypeOnly": 32,
+        "external": 9,
+        "reexports": 13,
+        "crossContext": 1,
+        "crossContextList": [
+          "packages/infrastructure/database/schema/payment.ts -> packages/infrastructure/database/schema/booking.ts"
+        ]
+      },
+      "elementTypes": [
+        "adapter",
+        "application",
+        "application-public",
+        "composition",
+        "contracts",
+        "domain",
+        "domain-public",
+        "http",
+        "infrastructure",
+        "schema",
+        "shared-kernel",
+        "web",
+        "web-page"
+      ],
+      "filesWithoutContext": [
+        "apps/api/src/composition.ts",
+        "apps/api/src/router.ts",
+        "apps/api/src/trpc.ts",
+        "apps/web/src/api-client.ts",
+        "apps/web/src/pages/booking-form.ts",
+        "apps/web/src/pages/payment-status.ts",
+        "packages/domain/shared/result.ts",
+        "packages/infrastructure/database/client.ts"
+      ],
+      "ruleSize": {
+        "elementPatterns": 15,
+        "elementTypes": 13,
+        "allowEntries": 20,
+        "externalEntries": 6,
+        "contextPairs": 1,
+        "contextMapEntries": 0,
+        "publicTypes": 4,
+        "total": 46
+      },
+      "typecheckDiagnostics": [],
+      "violations": [],
+      "fileCycles": [],
+      "contextCycles": []
+    },
+    "chains": [
+      {
+        "screen": "apps/web/src/pages/booking-form.ts:5",
+        "call": "booking.create.mutate",
+        "procedure": "apps/api/src/routers/booking.ts:7#create",
+        "via": "type",
+        "handler": null,
+        "useCases": [
+          "packages/application/booking/create-booking.ts#createBooking"
+        ],
+        "ports": [
+          "packages/application/booking/ports.ts#BookingRepository"
+        ],
+        "adapters": [
+          "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+          "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+        ],
+        "tables": [
+          "bookings"
+        ],
+        "portsWithoutAdapter": [],
+        "hops": 5
+      },
+      {
+        "screen": "apps/web/src/pages/booking-form.ts:6",
+        "call": "booking.confirm.mutate",
+        "procedure": "apps/api/src/routers/booking.ts:8#confirm",
+        "via": "type",
+        "handler": null,
+        "useCases": [
+          "packages/application/booking/confirm-booking.ts#confirmBooking"
+        ],
+        "ports": [
+          "packages/application/booking/ports.ts#BookingRepository",
+          "packages/application/booking/ports.ts#PaymentPort"
+        ],
+        "adapters": [
+          "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+          "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+        ],
+        "tables": [
+          "bookings"
+        ],
+        "portsWithoutAdapter": [
+          "PaymentPort"
+        ],
+        "hops": 5
+      },
+      {
+        "screen": "apps/web/src/pages/payment-status.ts:5",
+        "call": "payment.byBooking.query",
+        "procedure": "apps/api/src/routers/payment.ts:7#byBooking",
+        "via": "type",
+        "handler": null,
+        "useCases": [
+          "packages/application/payment/get-payment.ts#getPaymentByBooking"
+        ],
+        "ports": [
+          "packages/application/payment/ports.ts#PaymentRepository"
+        ],
+        "adapters": [
+          "packages/adapters/persistence/drizzle-payment-repository.ts#DrizzlePaymentRepository",
+          "packages/adapters/persistence/memory-payment-repository.ts#MemoryPaymentRepository"
+        ],
+        "tables": [
+          "payments"
+        ],
+        "portsWithoutAdapter": [],
+        "hops": 5
+      }
+    ],
+    "negatives": [
+      {
+        "id": "N01",
+        "title": "Domain imports the ORM package",
+        "file": "packages/domain/booking/booking.ts",
+        "code": "import { eq as _n01 } from 'drizzle-orm';",
+        "expect": [
+          "external"
+        ],
+        "detected": true,
+        "found": [
+          "external: domain may not import drizzle-orm"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N02",
+        "title": "Domain imports a concrete adapter (type-only)",
+        "file": "packages/domain/booking/booking.ts",
+        "code": "import type { MemoryBookingRepository as _N02 } from '../../adapters/persistence/memory-booking-repository.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N03",
+        "title": "Use-case imports a concrete adapter",
+        "file": "packages/application/booking/create-booking.ts",
+        "code": "import { DrizzleBookingRepository as _N03 } from '../../adapters/persistence/drizzle-booking-repository.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: application -> adapter"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N04",
+        "title": "Use-case imports a Drizzle table",
+        "file": "packages/application/booking/create-booking.ts",
+        "code": "import { bookings as _n04 } from '../../infrastructure/database/schema/booking.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: application -> schema"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N05",
+        "title": "Web imports the server composition at runtime",
+        "file": "apps/web/src/pages/booking-form.ts",
+        "code": "import { composeInMemory as _n05 } from '../../../api/src/composition.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: web-page -> composition"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N06",
+        "title": "Context dependency that is not allowed (booking -> payment)",
+        "file": "packages/application/booking/create-booking.ts",
+        "code": "import { authorizePayment as _n06 } from '../payment/index.ts';",
+        "expect": [
+          "context"
+        ],
+        "detected": true,
+        "found": [
+          "context: context booking -> payment not allowed",
+          "cycle: context cycle: booking , payment"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N07",
+        "title": "Private import inside an allowed context pair (payment -> booking internal file)",
+        "file": "packages/application/payment/get-payment.ts",
+        "code": "import type { Booking as _N07 } from '../../domain/booking/booking.ts';",
+        "expect": [
+          "private-import"
+        ],
+        "detected": true,
+        "found": [
+          "layer: application -> domain (type-only)",
+          "private-import: booking: domain is not a public entry"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N08",
+        "title": "Runtime import cycle",
+        "file": "packages/domain/booking/booking.ts",
+        "code": "import { newBooking as _n08 } from './index.ts';",
+        "expect": [
+          "cycle"
+        ],
+        "detected": true,
+        "found": [
+          "cycle: runtime import cycle: packages/domain/booking/booking.ts , packages/domain/booking/index.ts"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N09",
+        "title": "tRPC router imports a persistence adapter directly (bypasses the composition root)",
+        "file": "apps/api/src/routers/booking.ts",
+        "code": "import { MemoryBookingRepository as _n09 } from '../../../../packages/adapters/persistence/memory-booking-repository.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: http -> adapter"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N10",
+        "title": "Domain loads an adapter with a dynamic import",
+        "file": "packages/domain/booking/booking.ts",
+        "code": "export const _n10 = () => import('../../adapters/persistence/memory-booking-repository.ts');",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N11",
+        "title": "Use-case imports the database type (type-only ORM leak)",
+        "file": "packages/application/booking/create-booking.ts",
+        "code": "import type { Db as _N11 } from '../../infrastructure/database/client.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: application -> infrastructure (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N12",
+        "title": "Use-case imports the ORM package",
+        "file": "packages/application/booking/create-booking.ts",
+        "code": "import { eq as _n12 } from 'drizzle-orm';",
+        "expect": [
+          "external"
+        ],
+        "detected": true,
+        "found": [
+          "external: application may not import drizzle-orm"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N13",
+        "title": "Booking persistence adapter reads the payment context's table",
+        "file": "packages/adapters/persistence/drizzle-booking-repository.ts",
+        "code": "import { payments as _n13 } from '../../infrastructure/database/schema/payment.ts';",
+        "expect": [
+          "context"
+        ],
+        "detected": true,
+        "found": [
+          "context: context booking -> payment not allowed",
+          "cycle: context cycle: booking , payment"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N14",
+        "title": "Domain references a concrete adapter through an import type (`import('...').T` in a type position)",
+        "file": "packages/domain/booking/booking.ts",
+        "code": "export type _N14 = import('../../adapters/persistence/drizzle-booking-repository.ts').DrizzleBookingRepository;",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N15",
+        "title": "Web imports the server router with only inline `type` specifiers (`import { type X }` still loads the module at runtime)",
+        "file": "apps/web/src/api-client.ts",
+        "code": "import { type AppRouter as _N15 } from '../../api/src/router.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: web -> http"
+        ],
+        "typecheckDiagnostics": 0
+      }
+    ],
+    "scenarios": {
+      "s1-cancel-booking": {
+        "modified": [
+          "apps/api/src/routers/booking.ts",
+          "packages/application/booking/index.ts",
+          "packages/contracts/booking.ts",
+          "packages/domain/booking/booking.ts",
+          "packages/domain/booking/index.ts",
+          "packages/infrastructure/database/schema/booking.ts"
+        ],
+        "added": [
+          "apps/web/src/pages/booking-cancel.ts",
+          "packages/application/booking/cancel-booking.ts"
+        ],
+        "unchangedOverlayFiles": 0,
+        "filesTouched": 8,
+        "directoriesTouched": 6,
+        "areasTouched": [
+          "apps/api/src",
+          "apps/web/src",
+          "packages/application",
+          "packages/contracts",
+          "packages/domain",
+          "packages/infrastructure"
+        ],
+        "elementTypesTouched": [
+          "application",
+          "application-public",
+          "contracts",
+          "domain",
+          "domain-public",
+          "http",
+          "schema",
+          "web-page"
+        ],
+        "contextsTouched": [
+          "<none>",
+          "booking"
+        ],
+        "filesWithoutContextTouched": 1,
+        "addedOrChangedLines": 30,
+        "typecheckDiagnostics": [],
+        "violations": [],
+        "chains": [
+          {
+            "screen": "apps/web/src/pages/booking-cancel.ts:5",
+            "call": "booking.cancel.mutate",
+            "procedure": "apps/api/src/routers/booking.ts:9#cancel",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/booking/cancel-booking.ts#cancelBooking"
+            ],
+            "ports": [
+              "packages/application/booking/ports.ts#BookingRepository"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+              "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:5",
+            "call": "booking.create.mutate",
+            "procedure": "apps/api/src/routers/booking.ts:7#create",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/booking/create-booking.ts#createBooking"
+            ],
+            "ports": [
+              "packages/application/booking/ports.ts#BookingRepository"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+              "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:6",
+            "call": "booking.confirm.mutate",
+            "procedure": "apps/api/src/routers/booking.ts:8#confirm",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/booking/confirm-booking.ts#confirmBooking"
+            ],
+            "ports": [
+              "packages/application/booking/ports.ts#BookingRepository",
+              "packages/application/booking/ports.ts#PaymentPort"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+              "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [
+              "PaymentPort"
+            ],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/payment-status.ts:5",
+            "call": "payment.byBooking.query",
+            "procedure": "apps/api/src/routers/payment.ts:7#byBooking",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/payment/get-payment.ts#getPaymentByBooking"
+            ],
+            "ports": [
+              "packages/application/payment/ports.ts#PaymentRepository"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-payment-repository.ts#DrizzlePaymentRepository",
+              "packages/adapters/persistence/memory-payment-repository.ts#MemoryPaymentRepository"
+            ],
+            "tables": [
+              "payments"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          }
+        ]
+      },
+      "s2-add-party-size": {
+        "modified": [
+          "apps/web/src/pages/booking-form.ts",
+          "packages/application/booking/create-booking.ts",
+          "packages/contracts/booking.ts",
+          "packages/domain/booking/booking.ts",
+          "packages/infrastructure/database/schema/booking.ts",
+          "test/smoke.test.ts"
+        ],
+        "added": [],
+        "unchangedOverlayFiles": 0,
+        "filesTouched": 6,
+        "directoriesTouched": 6,
+        "areasTouched": [
+          "apps/web/src",
+          "packages/application",
+          "packages/contracts",
+          "packages/domain",
+          "packages/infrastructure",
+          "test/smoke.test.ts"
+        ],
+        "elementTypesTouched": [
+          "<unclassified>",
+          "application",
+          "contracts",
+          "domain",
+          "schema",
+          "web-page"
+        ],
+        "contextsTouched": [
+          "<none>",
+          "booking"
+        ],
+        "filesWithoutContextTouched": 2,
+        "addedOrChangedLines": 12,
+        "typecheckDiagnostics": [],
+        "violations": [],
+        "chains": [
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:5",
+            "call": "booking.create.mutate",
+            "procedure": "apps/api/src/routers/booking.ts:7#create",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/booking/create-booking.ts#createBooking"
+            ],
+            "ports": [
+              "packages/application/booking/ports.ts#BookingRepository"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+              "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:6",
+            "call": "booking.confirm.mutate",
+            "procedure": "apps/api/src/routers/booking.ts:8#confirm",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/booking/confirm-booking.ts#confirmBooking"
+            ],
+            "ports": [
+              "packages/application/booking/ports.ts#BookingRepository",
+              "packages/application/booking/ports.ts#PaymentPort"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+              "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [
+              "PaymentPort"
+            ],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/payment-status.ts:5",
+            "call": "payment.byBooking.query",
+            "procedure": "apps/api/src/routers/payment.ts:7#byBooking",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/payment/get-payment.ts#getPaymentByBooking"
+            ],
+            "ports": [
+              "packages/application/payment/ports.ts#PaymentRepository"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-payment-repository.ts#DrizzlePaymentRepository",
+              "packages/adapters/persistence/memory-payment-repository.ts#MemoryPaymentRepository"
+            ],
+            "tables": [
+              "payments"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          }
+        ]
+      },
+      "s3-new-context-notification": {
+        "modified": [
+          "apps/api/src/composition.ts",
+          "apps/api/src/router.ts"
+        ],
+        "added": [
+          "apps/api/src/routers/notification.ts",
+          "apps/web/src/pages/notices.ts",
+          "packages/adapters/persistence/drizzle-notification-repository.ts",
+          "packages/adapters/persistence/memory-notification-repository.ts",
+          "packages/application/notification/index.ts",
+          "packages/application/notification/list-notices.ts",
+          "packages/application/notification/ports.ts",
+          "packages/contracts/notification.ts",
+          "packages/domain/notification/index.ts",
+          "packages/domain/notification/notice.ts",
+          "packages/infrastructure/database/schema/notification.ts"
+        ],
+        "unchangedOverlayFiles": 0,
+        "filesTouched": 13,
+        "directoriesTouched": 8,
+        "areasTouched": [
+          "apps/api/src",
+          "apps/web/src",
+          "packages/adapters",
+          "packages/application",
+          "packages/contracts",
+          "packages/domain",
+          "packages/infrastructure"
+        ],
+        "elementTypesTouched": [
+          "adapter",
+          "application",
+          "application-public",
+          "composition",
+          "contracts",
+          "domain",
+          "domain-public",
+          "http",
+          "schema",
+          "web-page"
+        ],
+        "contextsTouched": [
+          "<none>",
+          "notification"
+        ],
+        "filesWithoutContextTouched": 3,
+        "addedOrChangedLines": 76,
+        "typecheckDiagnostics": [],
+        "violations": [],
+        "chains": [
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:5",
+            "call": "booking.create.mutate",
+            "procedure": "apps/api/src/routers/booking.ts:7#create",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/booking/create-booking.ts#createBooking"
+            ],
+            "ports": [
+              "packages/application/booking/ports.ts#BookingRepository"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+              "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:6",
+            "call": "booking.confirm.mutate",
+            "procedure": "apps/api/src/routers/booking.ts:8#confirm",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/booking/confirm-booking.ts#confirmBooking"
+            ],
+            "ports": [
+              "packages/application/booking/ports.ts#BookingRepository",
+              "packages/application/booking/ports.ts#PaymentPort"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-booking-repository.ts#DrizzleBookingRepository",
+              "packages/adapters/persistence/memory-booking-repository.ts#MemoryBookingRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [
+              "PaymentPort"
+            ],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/notices.ts:5",
+            "call": "notification.list.query",
+            "procedure": "apps/api/src/routers/notification.ts:7#list",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/notification/list-notices.ts#listNotices"
+            ],
+            "ports": [
+              "packages/application/notification/ports.ts#NoticeRepository"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-notification-repository.ts#DrizzleNoticeRepository",
+              "packages/adapters/persistence/memory-notification-repository.ts#MemoryNoticeRepository"
+            ],
+            "tables": [
+              "notices"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/payment-status.ts:5",
+            "call": "payment.byBooking.query",
+            "procedure": "apps/api/src/routers/payment.ts:7#byBooking",
+            "via": "type",
+            "handler": null,
+            "useCases": [
+              "packages/application/payment/get-payment.ts#getPaymentByBooking"
+            ],
+            "ports": [
+              "packages/application/payment/ports.ts#PaymentRepository"
+            ],
+            "adapters": [
+              "packages/adapters/persistence/drizzle-payment-repository.ts#DrizzlePaymentRepository",
+              "packages/adapters/persistence/memory-payment-repository.ts#MemoryPaymentRepository"
+            ],
+            "tables": [
+              "payments"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          }
+        ]
+      }
+    }
+  },
   "b-module": {
     "fixture": "b-module",
+    "revised": false,
     "base": {
       "files": 29,
       "loc": 288,
@@ -1016,6 +1785,34 @@
           "cycle: runtime import cycle: packages/modules/booking/adapters/drizzle-booking-repository.ts , packages/modules/booking/index.ts , packages/modules/payment/adapters/drizzle-payment-repository.ts , packages/modules/payment/adapters/schema.ts , packages/modules/payment/index.ts"
         ],
         "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N14",
+        "title": "Domain references a concrete adapter through an import type (`import('...').T` in a type position)",
+        "file": "packages/modules/booking/domain/booking.ts",
+        "code": "export type _N14 = import('../adapters/drizzle-booking-repository.ts').DrizzleBookingRepository;",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N15",
+        "title": "Web imports the server router with only inline `type` specifiers (`import { type X }` still loads the module at runtime)",
+        "file": "apps/web/src/api-client.ts",
+        "code": "import { type AppRouter as _N15 } from '../../api/src/router.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: web -> app-api"
+        ],
+        "typecheckDiagnostics": 0
       }
     ],
     "scenarios": {
@@ -1048,6 +1845,7 @@
           "<none>",
           "booking"
         ],
+        "filesWithoutContextTouched": 1,
         "addedOrChangedLines": 28,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -1175,6 +1973,7 @@
           "<none>",
           "booking"
         ],
+        "filesWithoutContextTouched": 2,
         "addedOrChangedLines": 12,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -1290,6 +2089,7 @@
           "<none>",
           "notification"
         ],
+        "filesWithoutContextTouched": 4,
         "addedOrChangedLines": 78,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -1391,6 +2191,7 @@
   },
   "b-module-split": {
     "fixture": "b-module",
+    "revised": true,
     "base": {
       "files": 29,
       "loc": 288,
@@ -1706,6 +2507,34 @@
           "cycle: runtime import cycle: packages/modules/booking/adapters/drizzle-booking-repository.ts , packages/modules/booking/index.ts , packages/modules/payment/adapters/drizzle-payment-repository.ts , packages/modules/payment/adapters/schema.ts , packages/modules/payment/index.ts"
         ],
         "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N14",
+        "title": "Domain references a concrete adapter through an import type (`import('...').T` in a type position)",
+        "file": "packages/modules/booking/domain/booking.ts",
+        "code": "export type _N14 = import('../adapters/drizzle-booking-repository.ts').DrizzleBookingRepository;",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N15",
+        "title": "Web imports the server router with only inline `type` specifiers (`import { type X }` still loads the module at runtime)",
+        "file": "apps/web/src/api-client.ts",
+        "code": "import { type AppRouter as _N15 } from '../../api/src/router.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: web -> app-api"
+        ],
+        "typecheckDiagnostics": 0
       }
     ],
     "scenarios": {
@@ -1739,6 +2568,7 @@
           "<none>",
           "booking"
         ],
+        "filesWithoutContextTouched": 1,
         "addedOrChangedLines": 28,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -1866,6 +2696,7 @@
           "<none>",
           "booking"
         ],
+        "filesWithoutContextTouched": 2,
         "addedOrChangedLines": 12,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -1982,6 +2813,7 @@
           "<none>",
           "notification"
         ],
+        "filesWithoutContextTouched": 4,
         "addedOrChangedLines": 78,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -2083,6 +2915,7 @@
   },
   "c-videoq": {
     "fixture": "c-videoq",
+    "revised": false,
     "base": {
       "files": 37,
       "loc": 340,
@@ -2405,6 +3238,34 @@
         "detected": false,
         "found": [],
         "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N14",
+        "title": "Domain references a concrete adapter through an import type (`import('...').T` in a type position)",
+        "file": "apps/api/src/domain/booking/booking.ts",
+        "code": "export type _N14 = typeof import('../../persistence/d1/bookings.ts').createD1BookingsRepository;",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N15",
+        "title": "Web imports the server router with only inline `type` specifiers (`import { type X }` still loads the module at runtime)",
+        "file": "apps/web/src/api-client.ts",
+        "code": "import { type AppRouter as _N15 } from '../../../packages/trpc/src/index.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: web -> trpc-aggregate"
+        ],
+        "typecheckDiagnostics": 0
       }
     ],
     "scenarios": {
@@ -2443,6 +3304,7 @@
           "<none>",
           "booking"
         ],
+        "filesWithoutContextTouched": 2,
         "addedOrChangedLines": 24,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -2573,6 +3435,7 @@
           "<none>",
           "booking"
         ],
+        "filesWithoutContextTouched": 3,
         "addedOrChangedLines": 13,
         "typecheckDiagnostics": [],
         "violations": [],
@@ -2700,6 +3563,759 @@
           "<none>",
           "notification"
         ],
+        "filesWithoutContextTouched": 9,
+        "addedOrChangedLines": 96,
+        "typecheckDiagnostics": [],
+        "violations": [],
+        "chains": [
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:5",
+            "call": "booking.create.mutate",
+            "procedure": "packages/trpc/src/routers/booking.ts:6#create",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/booking.ts:6",
+            "useCases": [
+              "apps/api/src/features/booking/service.ts#create"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+              "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:6",
+            "call": "booking.confirm.mutate",
+            "procedure": "packages/trpc/src/routers/booking.ts:10#confirm",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/booking.ts:7",
+            "useCases": [
+              "apps/api/src/features/booking/service.ts#confirm"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository",
+              "apps/api/src/features/booking/service.ts#PaymentPort"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+              "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [
+              "PaymentPort"
+            ],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/notices.ts:5",
+            "call": "notification.list.query",
+            "procedure": "packages/trpc/src/routers/notification.ts:6#list",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/notification.ts:6",
+            "useCases": [
+              "apps/api/src/features/notification/service.ts#list"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/notices.ts#NoticesRepository"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/notices.ts#createD1NoticesRepository",
+              "apps/api/src/persistence/memory/notices.ts#createMemoryNoticesRepository"
+            ],
+            "tables": [
+              "notices"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/payment-status.ts:5",
+            "call": "payment.byBooking.query",
+            "procedure": "packages/trpc/src/routers/payment.ts:6#byBooking",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/payment.ts:6",
+            "useCases": [
+              "apps/api/src/features/payment/service.ts#byBooking"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/payments.ts#PaymentsRepository"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/payments.ts#createD1PaymentsRepository",
+              "apps/api/src/persistence/memory/payments.ts#createMemoryPaymentsRepository"
+            ],
+            "tables": [
+              "payments"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          }
+        ]
+      }
+    }
+  },
+  "c-videoq-pub": {
+    "fixture": "c-videoq",
+    "revised": true,
+    "base": {
+      "files": 37,
+      "loc": 340,
+      "directories": 19,
+      "maxDepth": 7,
+      "importEdges": {
+        "internalRuntime": 39,
+        "internalTypeOnly": 34,
+        "external": 12,
+        "reexports": 7,
+        "crossContext": 1,
+        "crossContextList": [
+          "apps/api/src/db/schema/sqlite/payments.ts -> apps/api/src/db/schema/sqlite/bookings.ts"
+        ]
+      },
+      "elementTypes": [
+        "adapter",
+        "bus",
+        "composition",
+        "db",
+        "domain",
+        "feature",
+        "handler",
+        "handler-shared",
+        "integration",
+        "port",
+        "schema",
+        "schema-aggregate",
+        "shared-kernel",
+        "trpc-aggregate",
+        "trpc-input",
+        "trpc-router",
+        "web",
+        "web-page"
+      ],
+      "filesWithoutContext": [
+        "apps/api/src/application/use-case-bus.ts",
+        "apps/api/src/composition.ts",
+        "apps/api/src/db/d1/connection.ts",
+        "apps/api/src/db/schema/sqlite/index.ts",
+        "apps/api/src/integrations/booking.ts",
+        "apps/api/src/integrations/payment.ts",
+        "apps/api/src/integrations/persistence.ts",
+        "apps/api/src/trpc/handlers/shared.ts",
+        "apps/web/src/api-client.ts",
+        "apps/web/src/pages/booking-form.ts",
+        "apps/web/src/pages/payment-status.ts",
+        "packages/domain/src/result.ts",
+        "packages/trpc/src/context.ts",
+        "packages/trpc/src/contracts.ts",
+        "packages/trpc/src/index.ts",
+        "packages/trpc/src/init.ts",
+        "packages/trpc/src/inputs/index.ts",
+        "packages/trpc/src/outputs.ts",
+        "packages/trpc/src/router.ts"
+      ],
+      "ruleSize": {
+        "elementPatterns": 20,
+        "elementTypes": 18,
+        "allowEntries": 21,
+        "externalEntries": 8,
+        "contextPairs": 1,
+        "contextMapEntries": 2,
+        "publicTypes": 3,
+        "total": 55
+      },
+      "typecheckDiagnostics": [],
+      "violations": [],
+      "fileCycles": [],
+      "contextCycles": []
+    },
+    "chains": [
+      {
+        "screen": "apps/web/src/pages/booking-form.ts:5",
+        "call": "booking.create.mutate",
+        "procedure": "packages/trpc/src/routers/booking.ts:6#create",
+        "via": "registry-convention",
+        "handler": "apps/api/src/trpc/handlers/booking.ts:6",
+        "useCases": [
+          "apps/api/src/features/booking/service.ts#create"
+        ],
+        "ports": [
+          "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository"
+        ],
+        "adapters": [
+          "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+          "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+        ],
+        "tables": [
+          "bookings"
+        ],
+        "portsWithoutAdapter": [],
+        "hops": 5
+      },
+      {
+        "screen": "apps/web/src/pages/booking-form.ts:6",
+        "call": "booking.confirm.mutate",
+        "procedure": "packages/trpc/src/routers/booking.ts:10#confirm",
+        "via": "registry-convention",
+        "handler": "apps/api/src/trpc/handlers/booking.ts:7",
+        "useCases": [
+          "apps/api/src/features/booking/service.ts#confirm"
+        ],
+        "ports": [
+          "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository",
+          "apps/api/src/features/booking/service.ts#PaymentPort"
+        ],
+        "adapters": [
+          "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+          "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+        ],
+        "tables": [
+          "bookings"
+        ],
+        "portsWithoutAdapter": [
+          "PaymentPort"
+        ],
+        "hops": 5
+      },
+      {
+        "screen": "apps/web/src/pages/payment-status.ts:5",
+        "call": "payment.byBooking.query",
+        "procedure": "packages/trpc/src/routers/payment.ts:6#byBooking",
+        "via": "registry-convention",
+        "handler": "apps/api/src/trpc/handlers/payment.ts:6",
+        "useCases": [
+          "apps/api/src/features/payment/service.ts#byBooking"
+        ],
+        "ports": [
+          "apps/api/src/persistence/contracts/payments.ts#PaymentsRepository"
+        ],
+        "adapters": [
+          "apps/api/src/persistence/d1/payments.ts#createD1PaymentsRepository",
+          "apps/api/src/persistence/memory/payments.ts#createMemoryPaymentsRepository"
+        ],
+        "tables": [
+          "payments"
+        ],
+        "portsWithoutAdapter": [],
+        "hops": 5
+      }
+    ],
+    "negatives": [
+      {
+        "id": "N01",
+        "title": "Domain imports the ORM package",
+        "file": "apps/api/src/domain/booking/booking.ts",
+        "code": "import { eq as _n01 } from 'drizzle-orm';",
+        "expect": [
+          "external"
+        ],
+        "detected": true,
+        "found": [
+          "external: domain may not import drizzle-orm"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N02",
+        "title": "Domain imports a concrete adapter (type-only)",
+        "file": "apps/api/src/domain/booking/booking.ts",
+        "code": "import type { createMemoryBookingsRepository as _N02 } from '../../persistence/memory/bookings.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N03",
+        "title": "Use-case imports a concrete adapter",
+        "file": "apps/api/src/features/booking/service.ts",
+        "code": "import { createD1BookingsRepository as _n03 } from '../../persistence/d1/bookings.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: feature -> adapter"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N04",
+        "title": "Use-case imports a Drizzle table",
+        "file": "apps/api/src/features/booking/service.ts",
+        "code": "import { bookings as _n04 } from '../../db/schema/sqlite/index.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: feature -> schema-aggregate"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N05",
+        "title": "Web imports the server composition at runtime",
+        "file": "apps/web/src/pages/booking-form.ts",
+        "code": "import { composeInMemory as _n05 } from '../../../api/src/composition.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: web-page -> composition"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N06",
+        "title": "Context dependency that is not allowed (booking -> payment)",
+        "file": "apps/api/src/features/booking/service.ts",
+        "code": "import { createPaymentService as _n06 } from '../payment/service.ts';",
+        "expect": [
+          "context"
+        ],
+        "detected": true,
+        "found": [
+          "context: context booking -> payment not allowed",
+          "cycle: context cycle: booking , payment"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N07",
+        "title": "Private import inside an allowed context pair (payment -> booking internal file)",
+        "file": "apps/api/src/features/payment/service.ts",
+        "code": "import type { Booking as _N07 } from '../../domain/booking/booking.ts';",
+        "expect": [
+          "private-import"
+        ],
+        "detected": true,
+        "found": [
+          "private-import: booking: domain is not a public entry"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N08",
+        "title": "Runtime import cycle",
+        "file": "apps/api/src/features/booking/service.ts",
+        "code": "import { bookingService as _n08 } from '../../integrations/booking.ts';",
+        "expect": [
+          "cycle"
+        ],
+        "detected": true,
+        "found": [
+          "cycle: runtime import cycle: apps/api/src/features/booking/service.ts , apps/api/src/integrations/booking.ts",
+          "layer: feature -> integration"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N09",
+        "title": "tRPC router imports a persistence adapter directly (bypasses the composition root)",
+        "file": "apps/api/src/trpc/handlers/booking.ts",
+        "code": "import { createMemoryBookingsRepository as _n09 } from '../../persistence/memory/bookings.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: handler -> adapter"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N10",
+        "title": "Domain loads an adapter with a dynamic import",
+        "file": "apps/api/src/domain/booking/booking.ts",
+        "code": "export const _n10 = () => import('../../persistence/memory/bookings.ts');",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N11",
+        "title": "Use-case imports the database type (type-only ORM leak)",
+        "file": "apps/api/src/features/booking/service.ts",
+        "code": "import type { Db as _N11 } from '../../db/d1/connection.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: feature -> db (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N12",
+        "title": "Use-case imports the ORM package",
+        "file": "apps/api/src/features/booking/service.ts",
+        "code": "import { eq as _n12 } from 'drizzle-orm';",
+        "expect": [
+          "external"
+        ],
+        "detected": true,
+        "found": [
+          "external: feature may not import drizzle-orm"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N13",
+        "title": "Booking persistence adapter reads the payment context's table",
+        "file": "apps/api/src/persistence/d1/bookings.ts",
+        "code": "import { payments as _n13 } from '../../db/schema/sqlite/index.ts';",
+        "expect": [
+          "context"
+        ],
+        "detected": false,
+        "found": [],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N14",
+        "title": "Domain references a concrete adapter through an import type (`import('...').T` in a type position)",
+        "file": "apps/api/src/domain/booking/booking.ts",
+        "code": "export type _N14 = typeof import('../../persistence/d1/bookings.ts').createD1BookingsRepository;",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: domain -> adapter (type-only)"
+        ],
+        "typecheckDiagnostics": 0
+      },
+      {
+        "id": "N15",
+        "title": "Web imports the server router with only inline `type` specifiers (`import { type X }` still loads the module at runtime)",
+        "file": "apps/web/src/api-client.ts",
+        "code": "import { type AppRouter as _N15 } from '../../../packages/trpc/src/index.ts';",
+        "expect": [
+          "layer"
+        ],
+        "detected": true,
+        "found": [
+          "layer: web -> trpc-aggregate"
+        ],
+        "typecheckDiagnostics": 0
+      }
+    ],
+    "scenarios": {
+      "s1-cancel-booking": {
+        "modified": [
+          "apps/api/src/db/schema/sqlite/bookings.ts",
+          "apps/api/src/domain/booking/booking.ts",
+          "apps/api/src/features/booking/service.ts",
+          "apps/api/src/trpc/handlers/booking.ts",
+          "packages/trpc/src/inputs/booking.ts",
+          "packages/trpc/src/outputs.ts",
+          "packages/trpc/src/routers/booking.ts"
+        ],
+        "added": [
+          "apps/web/src/pages/booking-cancel.ts"
+        ],
+        "unchangedOverlayFiles": 0,
+        "filesTouched": 8,
+        "directoriesTouched": 8,
+        "areasTouched": [
+          "apps/api/src",
+          "apps/web/src",
+          "packages/trpc"
+        ],
+        "elementTypesTouched": [
+          "domain",
+          "feature",
+          "handler",
+          "schema",
+          "trpc-aggregate",
+          "trpc-input",
+          "trpc-router",
+          "web-page"
+        ],
+        "contextsTouched": [
+          "<none>",
+          "booking"
+        ],
+        "filesWithoutContextTouched": 2,
+        "addedOrChangedLines": 24,
+        "typecheckDiagnostics": [],
+        "violations": [],
+        "chains": [
+          {
+            "screen": "apps/web/src/pages/booking-cancel.ts:5",
+            "call": "booking.cancel.mutate",
+            "procedure": "packages/trpc/src/routers/booking.ts:14#cancel",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/booking.ts:8",
+            "useCases": [
+              "apps/api/src/features/booking/service.ts#cancel"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+              "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:5",
+            "call": "booking.create.mutate",
+            "procedure": "packages/trpc/src/routers/booking.ts:6#create",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/booking.ts:6",
+            "useCases": [
+              "apps/api/src/features/booking/service.ts#create"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+              "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:6",
+            "call": "booking.confirm.mutate",
+            "procedure": "packages/trpc/src/routers/booking.ts:10#confirm",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/booking.ts:7",
+            "useCases": [
+              "apps/api/src/features/booking/service.ts#confirm"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository",
+              "apps/api/src/features/booking/service.ts#PaymentPort"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+              "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [
+              "PaymentPort"
+            ],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/payment-status.ts:5",
+            "call": "payment.byBooking.query",
+            "procedure": "packages/trpc/src/routers/payment.ts:6#byBooking",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/payment.ts:6",
+            "useCases": [
+              "apps/api/src/features/payment/service.ts#byBooking"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/payments.ts#PaymentsRepository"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/payments.ts#createD1PaymentsRepository",
+              "apps/api/src/persistence/memory/payments.ts#createMemoryPaymentsRepository"
+            ],
+            "tables": [
+              "payments"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          }
+        ]
+      },
+      "s2-add-party-size": {
+        "modified": [
+          "apps/api/src/db/schema/sqlite/bookings.ts",
+          "apps/api/src/domain/booking/booking.ts",
+          "apps/api/src/features/booking/service.ts",
+          "apps/web/src/pages/booking-form.ts",
+          "packages/trpc/src/inputs/booking.ts",
+          "packages/trpc/src/outputs.ts",
+          "test/smoke.test.ts"
+        ],
+        "added": [],
+        "unchangedOverlayFiles": 0,
+        "filesTouched": 7,
+        "directoriesTouched": 7,
+        "areasTouched": [
+          "apps/api/src",
+          "apps/web/src",
+          "packages/trpc",
+          "test/smoke.test.ts"
+        ],
+        "elementTypesTouched": [
+          "<unclassified>",
+          "domain",
+          "feature",
+          "schema",
+          "trpc-aggregate",
+          "trpc-input",
+          "web-page"
+        ],
+        "contextsTouched": [
+          "<none>",
+          "booking"
+        ],
+        "filesWithoutContextTouched": 3,
+        "addedOrChangedLines": 13,
+        "typecheckDiagnostics": [],
+        "violations": [],
+        "chains": [
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:5",
+            "call": "booking.create.mutate",
+            "procedure": "packages/trpc/src/routers/booking.ts:6#create",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/booking.ts:6",
+            "useCases": [
+              "apps/api/src/features/booking/service.ts#create"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+              "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/booking-form.ts:6",
+            "call": "booking.confirm.mutate",
+            "procedure": "packages/trpc/src/routers/booking.ts:10#confirm",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/booking.ts:7",
+            "useCases": [
+              "apps/api/src/features/booking/service.ts#confirm"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/bookings.ts#BookingsRepository",
+              "apps/api/src/features/booking/service.ts#PaymentPort"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/bookings.ts#createD1BookingsRepository",
+              "apps/api/src/persistence/memory/bookings.ts#createMemoryBookingsRepository"
+            ],
+            "tables": [
+              "bookings"
+            ],
+            "portsWithoutAdapter": [
+              "PaymentPort"
+            ],
+            "hops": 5
+          },
+          {
+            "screen": "apps/web/src/pages/payment-status.ts:5",
+            "call": "payment.byBooking.query",
+            "procedure": "packages/trpc/src/routers/payment.ts:6#byBooking",
+            "via": "registry-convention",
+            "handler": "apps/api/src/trpc/handlers/payment.ts:6",
+            "useCases": [
+              "apps/api/src/features/payment/service.ts#byBooking"
+            ],
+            "ports": [
+              "apps/api/src/persistence/contracts/payments.ts#PaymentsRepository"
+            ],
+            "adapters": [
+              "apps/api/src/persistence/d1/payments.ts#createD1PaymentsRepository",
+              "apps/api/src/persistence/memory/payments.ts#createMemoryPaymentsRepository"
+            ],
+            "tables": [
+              "payments"
+            ],
+            "portsWithoutAdapter": [],
+            "hops": 5
+          }
+        ]
+      },
+      "s3-new-context-notification": {
+        "modified": [
+          "apps/api/src/composition.ts",
+          "apps/api/src/db/schema/sqlite/index.ts",
+          "apps/api/src/integrations/persistence.ts",
+          "packages/trpc/src/inputs/index.ts",
+          "packages/trpc/src/outputs.ts",
+          "packages/trpc/src/router.ts",
+          "rules/c-videoq.json (architecture rules)"
+        ],
+        "added": [
+          "apps/api/src/db/schema/sqlite/notices.ts",
+          "apps/api/src/domain/notification/notice.ts",
+          "apps/api/src/features/notification/service.ts",
+          "apps/api/src/integrations/notification.ts",
+          "apps/api/src/persistence/contracts/notices.ts",
+          "apps/api/src/persistence/d1/notices.ts",
+          "apps/api/src/persistence/memory/notices.ts",
+          "apps/api/src/trpc/handlers/notification.ts",
+          "apps/web/src/pages/notices.ts",
+          "packages/trpc/src/inputs/notification.ts",
+          "packages/trpc/src/routers/notification.ts"
+        ],
+        "unchangedOverlayFiles": 0,
+        "filesTouched": 18,
+        "directoriesTouched": 14,
+        "areasTouched": [
+          "apps/api/src",
+          "apps/web/src",
+          "packages/trpc",
+          "rules/c-videoq.json (architecture rules)"
+        ],
+        "elementTypesTouched": [
+          "<unclassified>",
+          "adapter",
+          "composition",
+          "domain",
+          "feature",
+          "handler",
+          "integration",
+          "port",
+          "schema",
+          "schema-aggregate",
+          "trpc-aggregate",
+          "trpc-input",
+          "trpc-router",
+          "web-page"
+        ],
+        "contextsTouched": [
+          "<none>",
+          "notification"
+        ],
+        "filesWithoutContextTouched": 9,
         "addedOrChangedLines": 96,
         "typecheckDiagnostics": [],
         "violations": [],

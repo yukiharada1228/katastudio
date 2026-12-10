@@ -10,7 +10,19 @@ export interface Edge {
   /** project-relative file, `external:<package>`, or null when unresolved */
   readonly to: string | null;
   readonly specifier: string;
-  readonly kind: 'import' | 'reexport' | 'dynamic';
+  /**
+   * `import`/`reexport`: declarations; `dynamic`: import(); `require`: `import x = require()`;
+   * `import-type`: a type position `import('...').T`; `jsdoc-import`: a JSDoc `@import` tag;
+   * `reference`: a triple-slash `/// <reference path>` directive.
+   */
+  readonly kind: 'import' | 'reexport' | 'dynamic' | 'require' | 'import-type' | 'jsdoc-import' | 'reference';
+  /**
+   * true only when the edge is erased from the emitted JavaScript, i.e. the module is not loaded at runtime:
+   * `import type {…}` / `export type {…}` (type-only on the clause), `import('...')` in a type position,
+   * JSDoc `@import` and `/// <reference path>`. `import { type X }` with only inline `type` modifiers is NOT
+   * type-only: under verbatimModuleSyntax and Node type stripping it becomes `import {} from '...'`, which
+   * still loads (and runs) the module.
+   */
   readonly typeOnly: boolean;
   readonly line: number;
 }
@@ -100,21 +112,29 @@ export function loadProject(rootIn: string, overrides: ReadonlyMap<string, strin
     };
     const visit = (n: ts.Node): void => {
       if (ts.isImportDeclaration(n) && ts.isStringLiteral(n.moduleSpecifier)) {
-        const c = n.importClause;
-        const named = c?.namedBindings && ts.isNamedImports(c.namedBindings) ? c.namedBindings.elements : undefined;
-        const typeOnly = !!c && (c.isTypeOnly || (!c.name && !!named && named.length > 0 && named.every((e) => e.isTypeOnly)));
-        add(n.moduleSpecifier, 'import', typeOnly);
+        // only the clause-level `import type` is erased; `import { type X }` keeps a side-effect import
+        add(n.moduleSpecifier, 'import', !!n.importClause?.isTypeOnly);
       } else if (ts.isExportDeclaration(n) && n.moduleSpecifier && ts.isStringLiteral(n.moduleSpecifier)) {
-        const els = n.exportClause && ts.isNamedExports(n.exportClause) ? n.exportClause.elements : undefined;
-        add(n.moduleSpecifier, 'reexport', n.isTypeOnly || (!!els && els.length > 0 && els.every((e) => e.isTypeOnly)));
+        add(n.moduleSpecifier, 'reexport', n.isTypeOnly);
+      } else if (ts.isImportEqualsDeclaration(n) && ts.isExternalModuleReference(n.moduleReference) && ts.isStringLiteralLike(n.moduleReference.expression)) {
+        add(n.moduleReference.expression, 'require', n.isTypeOnly);
+      } else if (ts.isImportTypeNode(n) && ts.isLiteralTypeNode(n.argument) && ts.isStringLiteralLike(n.argument.literal)) {
+        add(n.argument.literal, 'import-type', true);
       } else if (ts.isCallExpression(n) && n.expression.kind === ts.SyntaxKind.ImportKeyword) {
         const a = n.arguments[0];
         if (a && ts.isStringLiteralLike(a)) add(a, 'dynamic', false);
         else
           edges.push({ from: file, to: null, specifier: '<non-literal>', kind: 'dynamic', typeOnly: false, line: sf.getLineAndCharacterOfPosition(n.getStart(sf)).line + 1 });
       }
+      // JSDoc is not visited by forEachChild; `@import` tags are dependencies too (type-only)
+      for (const doc of (n as { jsDoc?: readonly ts.JSDoc[] }).jsDoc ?? [])
+        for (const tag of doc.tags ?? []) if (ts.isJSDocImportTag(tag) && ts.isStringLiteralLike(tag.moduleSpecifier)) add(tag.moduleSpecifier, 'jsdoc-import', true);
       ts.forEachChild(n, visit);
     };
+    for (const ref of sf.referencedFiles) {
+      const target = resolve(dirname(sf.fileName), ref.fileName);
+      edges.push({ from: file, to: program.getSourceFile(target) ? rel(target) : null, specifier: ref.fileName, kind: 'reference', typeOnly: true, line: sf.getLineAndCharacterOfPosition(ref.pos).line + 1 });
+    }
     visit(sf);
   }
   const diagnostics = ts

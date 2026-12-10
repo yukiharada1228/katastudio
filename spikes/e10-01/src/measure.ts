@@ -8,20 +8,33 @@ import { listFiles, loadProject, type Project } from './project.ts';
 import { check, ruleSize, type RuleSet, type Violation } from './rules.ts';
 
 export const SPIKE = join(dirname(fileURLToPath(import.meta.url)), '..');
-export const OPTIONS = ['a-layer', 'b-module', 'c-videoq'] as const;
+export const OPTIONS = ['a-layer', 'a-layer-ctx', 'b-module', 'c-videoq'] as const;
 export type Option = (typeof OPTIONS)[number];
-/** rule-set variants: each runs on one fixture. `b-module-split` = b-module with the tRPC router as its own element type. */
-export const VARIANTS: readonly { readonly id: string; readonly fixture: Option }[] = [
-  { id: 'a-layer', fixture: 'a-layer' },
-  { id: 'b-module', fixture: 'b-module' },
-  { id: 'b-module-split', fixture: 'b-module' },
-  { id: 'c-videoq', fixture: 'c-videoq' },
+/**
+ * rule-set variants: each runs on one fixture. The first rule set of each option was written before the negatives;
+ * the `revised` ones were added after the negatives had been run, one revision pass per option:
+ * - `b-module-split` = b-module with the tRPC router as its own element type (rules only)
+ * - `a-layer-ctx` = A with one schema file per context and adapters/schema carrying their context (fixture + rules)
+ * - `c-videoq-pub` = C with feature/port/per-table schema as the public entry of a context (rules only)
+ */
+export const VARIANTS: readonly { readonly id: string; readonly fixture: Option; readonly revised: boolean }[] = [
+  { id: 'a-layer', fixture: 'a-layer', revised: false },
+  { id: 'a-layer-ctx', fixture: 'a-layer-ctx', revised: true },
+  { id: 'b-module', fixture: 'b-module', revised: false },
+  { id: 'b-module-split', fixture: 'b-module', revised: true },
+  { id: 'c-videoq', fixture: 'c-videoq', revised: false },
+  { id: 'c-videoq-pub', fixture: 'c-videoq', revised: true },
 ];
 
 export const rulesOf = (id: string): RuleSet => JSON.parse(readFileSync(join(SPIKE, 'rules', `${id}.json`), 'utf8')) as RuleSet;
 const fixture = (o: Option) => join(SPIKE, 'fixtures', o);
 
 const loc = (text: string) => text.split('\n').filter((l) => l.trim() !== '').length;
+/**
+ * "area" = `apps/<x>/src`, `packages/<x>`, `test/...`. Definition-dependent: all of B's `packages/modules` is one
+ * area while each of A's layer packages is its own, so this favours B by construction. Kept for reference only;
+ * the report compares files, directories and contexts touched.
+ */
 const area = (f: string) => f.split('/').slice(0, f.startsWith('apps/') ? 3 : 2).join('/');
 
 function base(rules: RuleSet, p: Project) {
@@ -123,6 +136,8 @@ function scenario(o: Option, baseRules: RuleSet, sid: string, baseFiles: Readonl
     areasTouched: [...new Set(touched.map(area))].sort(),
     elementTypesTouched: [...new Set(touched.map((f) => c.classified[f]?.type ?? '<unclassified>'))].sort(),
     contextsTouched: [...contexts].sort(),
+    /** touched files whose path carries no context (shared wiring: apps, aggregates, unclassified layers) */
+    filesWithoutContextTouched: touched.filter((f) => !c.classified[f]?.context).length,
     addedOrChangedLines: changedLines,
     typecheckDiagnostics: p.diagnostics,
     violations: c.violations,
@@ -155,6 +170,7 @@ export function measure() {
     const files = new Set(p.files);
     out[v.id] = {
       fixture: o,
+      revised: v.revised,
       base: b,
       chains: extractChains(p, rules).map(summarize),
       negatives: negatives(o, rules, b.violations),

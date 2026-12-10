@@ -19,10 +19,10 @@ spike code: the production rule schema is E10-03, the production boundaries are 
 ```sh
 cd spikes/e10-01
 npm ci --ignore-scripts
-npm test                                    # fixture smoke tests (3) + measurement assertions (6)
+npm test                                    # fixture smoke tests (4) + measurement assertions (6) + edge extraction (3)
 npm run measure                             # rewrites results/measure.json (about 25 s)
 node src/videoq-extraction.ts > results/videoq-extraction.json
-node node_modules/typescript/bin/tsc6 -p fixtures/a-layer/tsconfig.json   # same for b-module, c-videoq, and ./tsconfig.json
+node node_modules/typescript/bin/tsc6 -p fixtures/a-layer/tsconfig.json   # same for a-layer-ctx, b-module, c-videoq, and ./tsconfig.json
 ```
 
 ## Layout
@@ -37,11 +37,24 @@ node node_modules/typescript/bin/tsc6 -p fixtures/a-layer/tsconfig.json   # same
     + `index.ts` as the only public entry; `packages/platform/` for tRPC init and the Db type).
   - `c-videoq`: VideoQ's actual shape (videoq@65e242ef, E09-03 §9): `packages/trpc` with routers, aggregated
     inputs/outputs/contracts and `ctx.call('<procedure>')`; `apps/api/src/{domain,features,persistence/{contracts,d1,memory},db/schema,integrations,trpc/handlers,application/use-case-bus}`.
-  - All three use a consumer-owned `PaymentPort` in booking, wired to payment in the composition root.
+  - `a-layer-ctx`: a-layer revised after the negatives had been run (the A counterpart of `b-module-split`): one
+    schema file per context (`packages/infrastructure/database/schema/<context>.ts`); adapter file names spell
+    the context (`*-<context>-repository.ts`).
+  - All of them use a consumer-owned `PaymentPort` in booking, wired to payment in the composition root.
 - `rules/*.json`: one static rule set per option (element patterns with a `{context}` capture, allow table,
-  allowed externals, allowed context pairs, public entry types). `b-module-split` = `b-module` with the tRPC router
-  (`adapters/router.ts`) as its own element type. The format is the spike's own; E10-03 defines the real rules.json.
-- `negatives/*.json`: 13 violations (N01-N13), the same intent in each option, injected one at a time in memory.
+  allowed externals, allowed context pairs, public entry types). The first rule sets (`a-layer`, `b-module`,
+  `c-videoq`) were written before the negatives. After the negatives had been run, each option got one revision
+  pass: `b-module-split` (tRPC router `adapters/router.ts` as its own element type), `a-layer-ctx` (with the
+  `a-layer-ctx` fixture) and `c-videoq-pub` (feature / port / per-table schema as a context's public entry; rules
+  only, VideoQ's shape kept). The format is the spike's own; E10-03 defines the real rules.json.
+- `negatives/*.json`: 15 violations (N01-N15), the same intent in each option, injected one at a time in memory.
+  All were written by the implementer after the B design; N13 and N07 probe A's single schema file and C's missing
+  public entry. N14 (`import('...').T` in a type position) and N15 (`import { type X }`, which still loads the
+  module at runtime) were added in review.
+- Edge semantics (`src/project.ts`): only `import type {…}` / `export type {…}`, `import('...')` type nodes,
+  JSDoc `@import` and `/// <reference path>` are type-only. `import { type X }` with only inline `type` specifiers is
+  a runtime edge (verbatimModuleSyntax and Node type stripping emit `import {} from '...'`). `import x = require()`
+  is an edge too.
 - `scenarios/<id>/<option>/`: the after-state files of three typical changes (S1 add a cancel operation, S2 add a
   field, S3 add a new context). `_rules.json` = the change also had to edit the rule set.
 - `mapping/e09-03-paths.json`: where each VideoQ-derived file of the E09-03 extraction would go under a-layer and

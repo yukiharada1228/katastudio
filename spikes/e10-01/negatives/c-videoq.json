@@ -115,5 +115,23 @@
     "expect": [
       "context"
     ]
+  },
+  {
+    "id": "N14",
+    "title": "Domain references a concrete adapter through an import type (`import('...').T` in a type position)",
+    "file": "apps/api/src/domain/booking/booking.ts",
+    "code": "export type _N14 = typeof import('../../persistence/d1/bookings.ts').createD1BookingsRepository;",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N15",
+    "title": "Web imports the server router with only inline `type` specifiers (`import { type X }` still loads the module at runtime)",
+    "file": "apps/web/src/api-client.ts",
+    "code": "import { type AppRouter as _N15 } from '../../../packages/trpc/src/index.ts';",
+    "expect": [
+      "layer"
+    ]
   }
 ]

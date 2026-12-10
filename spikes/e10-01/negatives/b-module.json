@@ -115,5 +115,23 @@
     "expect": [
       "context"
     ]
+  },
+  {
+    "id": "N14",
+    "title": "Domain references a concrete adapter through an import type (`import('...').T` in a type position)",
+    "file": "packages/modules/booking/domain/booking.ts",
+    "code": "export type _N14 = import('../adapters/drizzle-booking-repository.ts').DrizzleBookingRepository;",
+    "expect": [
+      "layer"
+    ]
+  },
+  {
+    "id": "N15",
+    "title": "Web imports the server router with only inline `type` specifiers (`import { type X }` still loads the module at runtime)",
+    "file": "apps/web/src/api-client.ts",
+    "code": "import { type AppRouter as _N15 } from '../../api/src/router.ts';",
+    "expect": [
+      "layer"
+    ]
   }
 ]
