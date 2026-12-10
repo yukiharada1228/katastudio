@@ -20,6 +20,7 @@
     "db:migrate:local": "node scripts/wrangler.ts d1 migrations apply DB --local",
     "architecture:check": "node scripts/not-available.ts architecture:check Meanwhile npm run typecheck and npm run lint check the layer boundaries.",
     "test:storybook": "vitest run --config vitest.storybook.config.ts",
+    "test:e2e": "playwright test",
     "build-storybook": "storybook build --output-dir storybook-static --quiet",
     "storybook": "storybook dev --port 6006 --host 127.0.0.1 --no-open --no-version-updates"
   },
@@ -62,6 +63,7 @@
     "eslint-plugin-react-refresh": "0.5.8",
     "globals": "17.14.0",
     "jsdom": "31.0.1",
+    "msw": "3.0.8",
     "playwright": "1.65.1",
     "storybook": "10.6.9",
     "tailwindcss": "4.3.5",

@@ -13,6 +13,10 @@ const en = {
     cancelled: "cancelled",
     back: "All bookings",
     detailTitle: "Booking",
+    edit: "Change booking",
+    save: "Save changes",
+    saved: "Saved.",
+    delete: "Delete booking",
   },
   signIn: {
     title: "Sign in",
@@ -31,6 +35,10 @@ const ja: typeof en = {
     cancelled: "取消済み",
     back: "予約一覧",
     detailTitle: "予約",
+    edit: "予約を変更",
+    save: "変更を保存",
+    saved: "保存しました。",
+    delete: "予約を削除",
   },
   signIn: {
     title: "ログイン",

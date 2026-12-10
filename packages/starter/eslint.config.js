@@ -8,7 +8,13 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
-const WEB = ["apps/web/**/*.{ts,tsx}", "test/fixtures/*/apps/web/**/*.{ts,tsx}", "test/web/**/*.{ts,tsx}", ".storybook/**/*.{ts,tsx}"];
+const WEB = [
+  "apps/web/**/*.{ts,tsx}",
+  "test/fixtures/*/apps/web/**/*.{ts,tsx}",
+  "test/web/**/*.{ts,tsx}",
+  "test/e2e/fixture/web/**/*.{ts,tsx}",
+  ".storybook/**/*.{ts,tsx}",
+];
 
 // Interim import restrictions of the inner layers (E10-02, ADR-041). The rule analyzer of architecture/rules.json
 // (E16-01, `kata check`) replaces them; tsconfig.inner.json checks the same boundary at the type level.
@@ -53,7 +59,16 @@ const innerLayer = (pattern, outer) => ({
 
 export default defineConfig(
   {
-    ignores: ["node_modules/**", "dist/**", ".wrangler/**", "storybook-static/**", "coverage/**", "architecture/no-external-packages.ts"],
+    ignores: [
+      "node_modules/**",
+      "dist/**",
+      "**/.wrangler/**",
+      "storybook-static/**",
+      "coverage/**",
+      "test-results/**",
+      "playwright-report/**",
+      "architecture/no-external-packages.ts",
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
