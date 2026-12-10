@@ -1,0 +1,341 @@
+{
+  "diagnostics": [
+    {
+      "code": "db.unresolved-reference",
+      "column": "missingRef",
+      "message": "the foreign key of folders.missingRef refers to a table or column that does not exist",
+      "severity": "warning",
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 81,
+          "endLine": 14,
+          "startColumn": 17,
+          "startLine": 14
+        }
+      },
+      "table": {
+        "path": "src/db/schema.ts",
+        "variable": "folders"
+      }
+    }
+  ],
+  "failed": false,
+  "files": [
+    {
+      "error": null,
+      "lineCount": 17,
+      "path": "src/db/schema.ts",
+      "reason": null,
+      "status": "analyzed"
+    }
+  ],
+  "relations": [],
+  "revision": "sha256:48ba34939afe2e7c5db6796a0487859e98e81e70b5b2bed82883723e272c1778",
+  "revisionPartial": false,
+  "tables": [
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 4,
+              "startColumn": 3,
+              "startLine": 4
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "parent_id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "parentId",
+          "mode": null,
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 108,
+              "endLine": 5,
+              "startColumn": 3,
+              "startLine": 5
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "name",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "name",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 31,
+              "endLine": 6,
+              "startColumn": 3,
+              "startLine": 6
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [
+        {
+          "columns": [
+            "parentId"
+          ],
+          "name": null,
+          "onDelete": "set null",
+          "onUpdate": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 108,
+              "endLine": 5,
+              "startColumn": 13,
+              "startLine": 5
+            }
+          },
+          "target": {
+            "columns": [
+              "id"
+            ],
+            "status": "resolved",
+            "table": {
+              "path": "src/db/schema.ts",
+              "tableName": "categories",
+              "variable": "categories"
+            }
+          }
+        }
+      ],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 4,
+              "startColumn": 7,
+              "startLine": 4
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 3,
+          "endLine": 7,
+          "startColumn": 14,
+          "startLine": 3
+        }
+      },
+      "tableName": "categories",
+      "uniques": [],
+      "variable": "categories"
+    },
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 35,
+              "endLine": 12,
+              "startColumn": 5,
+              "startLine": 12
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "parent_id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "parentId",
+          "mode": null,
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 35,
+              "endLine": 13,
+              "startColumn": 5,
+              "startLine": 13
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "missing_ref",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "missingRef",
+          "mode": null,
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 81,
+              "endLine": 14,
+              "startColumn": 5,
+              "startLine": 14
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [
+        {
+          "columns": [
+            "missingRef"
+          ],
+          "name": null,
+          "onDelete": null,
+          "onUpdate": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 81,
+              "endLine": 14,
+              "startColumn": 17,
+              "startLine": 14
+            }
+          },
+          "target": {
+            "reason": "symbol-not-found",
+            "status": "unresolved",
+            "text": "categories.doesNotExist"
+          }
+        },
+        {
+          "columns": [
+            "parentId"
+          ],
+          "name": "folders_parent_fk",
+          "onDelete": null,
+          "onUpdate": null,
+          "origin": "table",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 99,
+              "endLine": 16,
+              "startColumn": 11,
+              "startLine": 16
+            }
+          },
+          "target": {
+            "columns": [
+              "id"
+            ],
+            "status": "resolved",
+            "table": {
+              "path": "src/db/schema.ts",
+              "tableName": "folders",
+              "variable": "folders"
+            }
+          }
+        }
+      ],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 35,
+              "endLine": 12,
+              "startColumn": 9,
+              "startLine": 12
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 2,
+          "endLine": 17,
+          "startColumn": 14,
+          "startLine": 9
+        }
+      },
+      "tableName": "folders",
+      "uniques": [],
+      "variable": "folders"
+    }
+  ]
+}

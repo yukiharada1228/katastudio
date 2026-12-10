@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:fc73f132874d199e89c4a3cc7105c5103e4911d9e67659e307ff2a6e45bfe687",
+  "verifiedRevision": null,
+  "status": "failed",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 1,
+    "filesSkipped": 0,
+    "filesTotal": 2
+  },
+  "files": [
+    {
+      "lineCount": 3,
+      "path": "src/db/ok.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 5,
+      "path": "src/db/schema.ts",
+      "status": "failed"
+    }
+  ],
+  "nodes": [],
+  "edges": [],
+  "diagnostics": [
+    {
+      "code": "db.schema-failed",
+      "evidence": [],
+      "message": "a file that imports drizzle-orm has syntax errors; the schema is not reported (the last good result is kept, marked stale).",
+      "relatedIds": [],
+      "severity": "error"
+    },
+    {
+      "code": "parse-error",
+      "evidence": [
+        {
+          "kind": "declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 5,
+            "startColumn": 1,
+            "startLine": 5
+          }
+        }
+      ],
+      "message": "src/db/schema.ts: TS1135: Argument expression expected.",
+      "relatedIds": [],
+      "severity": "error"
+    }
+  ]
+}

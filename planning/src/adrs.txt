@@ -132,16 +132,24 @@ FIND koyuki@1.1.0（tarball shasum 89adf821bf3b57778485388370df674b853e8cc7、�
 FIND E10-02（2026-12-10、starter: @typescript/native 7.0.2、typescript-eslint 8.73.0、vitest 5.0.5、drizzle-orm 1.0.0-rc.6、wrangler 4.167.0）: 上記のkitでstarterの例示fixture（packages/starter/test/fixtures/booking）のDomainを書き、型検査エラー0。禁止遷移（cancelled→cancelled）は操作の入力型で除外され（`@ts-expect-error` で固定）、状態が不明な `Booking` を持つuse-caseは `already-cancelled` を型付きの失敗として返す。Domainとuse-caseのテストはNode（DB・Workers runtimeなし、fetch拒否）で22件成功
 
 # ADR-008 | Drizzle解析対象範囲
+STATUS accepted
+DEC 2026-12-10、委任に基づく決定（docs/planning/delegation.md）: Aを採用する。packages/analyzer-db は、ADR-052の型エンジン（`ts6` = typescript@6.0.3 のclassic API）で解析対象をparseし、名前の解決だけに型検査器のsymbol解決（import・re-exportを辿る）を使う。Programは解析対象のtsconfig・lib・`types` を使わず、相対指定子だけをルート内・symlinkでないTypeScriptファイルへ解決し、裸の指定子は解決しない。Drizzleの関数は、それを束縛するimportの指定子の文字列（`drizzle-orm/sqlite-core`、`drizzle-orm`、`drizzle-orm/_relations`）で判定する。対象は drizzle-orm 1.0.0-rc.6（ADR-016）の sqlite-core: const宣言の初期化子としての `sqliteTable(文字列リテラル, columns, extra?)`。columnsはオブジェクトリテラル、builderコールバック、オブジェクトリテラルを持つconst、引数なしで呼ぶ引数0個の関数（本体が1つのreturn）と、それらのspread（starterの mutationReceiptColumns() の形）。列は integer／int／text／real／numeric／blob と notNull・primaryKey・unique・references・default系・$type・$onUpdate系・generatedAlwaysAs、extraは primaryKey・foreignKey（onDelete／onUpdate）・unique().on・index／uniqueIndex（where）・check。論理関係は relations()（drizzle-orm/_relations）と defineRelations()（drizzle-orm 1.0）を読み、物理FK（graphの foreign-key 辺）と別種の relation 辺にする。引数を取る関数・式・computed key・文字列リテラルでない名前・未知のメソッド・table creator（casing・prefix）・他方言は unsupported の診断とし、推測した列・制約を出さない（読めない部分があるtableは columnsComplete／constraintsComplete を false にし、graphで決められない属性はnull）。drizzle-ormをimportするファイルに構文エラーがあれば結果全体を failed とする。理由: (1) Bは対象コードの実行が要り、設計書§10・ADR-050（対象コードをimport・実行しない）に反する。(2) Aでstarter（初期schemaとbooking fixture）の宣言はすべて読めた（Bを要する形が無い）。(3) 対象プロジェクトのtsconfig・node_modulesに依存しないため、同一入力から同一出力になる（訪問順10通りで一致）
 CTX Drizzle schemaを実行せずに解析する範囲と、動的構成の扱い。
 OPT A: 静的宣言のみ対象、動的構成はunsupported
 OPT B: schemaを隔離実行して取得
 CRIT 対象コードを実行しないこと、決定性
 REC A。
 RISK Drizzleの版により宣言形式が変わる
+RISK tsconfigの `paths` によるalias経由で読み込む列helperは解決せず unsupported になる（相対指定子だけを辿る）
+RISK graph契約 schemaVersion 1 に制約のnodeが無く、複合PK・複合uniqueの列順はschema reportにだけある。同じtable対を結ぶ種類・名前の異なる関係は relation 辺1本に縮約される（db.contract-gap の警告を出す）
 VER E14-01のfixture
 OWN E14-01
 REQ AN-02
-REL ADR-016
+REL ADR-016, ADR-052
+FIND E14-01（2026-12-10、Node v26.13.1、macOS arm64、ts6 = typescript@6.0.3）: tests/fixtures/analyzer の composite-fk・db-drift と tests/fixtures/analyzer-db の8件（constraints、dynamic-columns、relations-only、define-relations、self-reference、empty、syntax-error、helper-columns）で、schema reportとgraphのgoldenが訪問順10通り（graphは3通り）で一致した
+FIND E14-01照合: 同じfixture（composite-fk、constraints、self-reference、relations-only、db-drift）を drizzle-orm 1.0.0-rc.6 で評価した getTableConfig と、静的解析の table名・列名・SQL型・notNull・列の主キー・複合主キー（列順）・unique（名前と列）・index（名前・unique・部分）・check名・FK（列の組の順序、onDelete／onUpdate、明示名）が全件一致した。存在しない列への参照（categories.doesNotExist）は drizzle では reference() が TypeError になり、静的解析は unresolved（symbol-not-found）として辺に残した
+FIND E14-01: packages/starter の初期schema（apps・packages。例示tableなし）は table 0件・診断なしの complete。booking fixture は3 table（bookings、booking_changes、booking_mutation_receipts）を読み、booking_mutation_receipts の列は fixture の `export *` を経由して packages/platform/db/mutation-receipts.ts の引数0個のhelperから得た。booking_changes.booking_id → bookings.id のFKを解決した。いずれも starter の node_modules を使わない
+FIND drizzle-orm 1.0.0-rc.6 のソース（sqlite-core/table.js、column-builder.js）: sqliteTable は casing を持たず、名前を省いた列はkeyを名前にする。`.primaryKey()` は notNull も立てるが、table-levelの primaryKey() は列の notNull を変えない。relations は drizzle-orm/_relations からexportされ、ルートは defineRelations をexportする
 
 # ADR-009 | Python計算専用サービス契約・DB非所有
 CTX Pythonを計算専用とし、業務DBをTypeScriptのみが所有する契約。

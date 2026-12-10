@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:5247a74d02149b4a8e76205a18609e9ef87edeba43b89413acf90e445e39ff54",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 1
+  },
+  "files": [
+    {
+      "lineCount": 7,
+      "path": "src/db/schema.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "columnName": "due_at",
+        "dataType": "integer",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#todos.dueAt",
+      "kind": "db-column",
+      "label": "todos.due_at",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "todos.dueAt",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 27,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#todos.id",
+      "kind": "db-column",
+      "label": "todos.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "todos.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 4,
+            "startColumn": 3,
+            "startLine": 4
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "title",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#todos.title",
+      "kind": "db-column",
+      "label": "todos.title",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "todos.title",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 5,
+            "startColumn": 3,
+            "startLine": 5
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "todos"
+      },
+      "id": "db-table:src/db/schema.ts#todos",
+      "kind": "db-table",
+      "label": "todos",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "todos",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 7,
+            "startColumn": 14,
+            "startLine": 3
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/db/schema.ts",
+      "kind": "file",
+      "label": "src/db/schema.ts",
+      "path": "src/db/schema.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 27,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#todos",
+      "id": "contains|db-table:src/db/schema.ts#todos|db-column:src/db/schema.ts#todos.dueAt",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#todos.dueAt"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 4,
+            "startColumn": 3,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#todos",
+      "id": "contains|db-table:src/db/schema.ts#todos|db-column:src/db/schema.ts#todos.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#todos.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 5,
+            "startColumn": 3,
+            "startLine": 5
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#todos",
+      "id": "contains|db-table:src/db/schema.ts#todos|db-column:src/db/schema.ts#todos.title",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#todos.title"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 7,
+            "startColumn": 14,
+            "startLine": 3
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#todos",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#todos"
+    }
+  ],
+  "diagnostics": []
+}

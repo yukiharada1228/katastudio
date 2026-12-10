@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:021954f8b1174917bcd9f73d27cde671412dc942355752d4935b4f27b9b17661",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 3,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 3
+  },
+  "files": [
+    {
+      "lineCount": 12,
+      "path": "src/db/schema.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 1,
+      "path": "src/platform/index.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 18,
+      "path": "src/platform/receipts.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "columnName": "effect_applied",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#orderReceipts.effectApplied",
+      "kind": "db-column",
+      "label": "order_receipts.effect_applied",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orderReceipts.effectApplied",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 89,
+            "endLine": 8,
+            "startColumn": 3,
+            "startLine": 8
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "kind",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#orderReceipts.kind",
+      "kind": "db-column",
+      "label": "order_receipts.kind",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orderReceipts.kind",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 31,
+            "endLine": 7,
+            "startColumn": 3,
+            "startLine": 7
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "token",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#orderReceipts.token",
+      "kind": "db-column",
+      "label": "order_receipts.token",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orderReceipts.token",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 36,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "created_at",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#orders.createdAt",
+      "kind": "db-column",
+      "label": "orders.created_at",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orders.createdAt",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 70,
+            "endLine": 13,
+            "startColumn": 5,
+            "startLine": 13
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#orders.id",
+      "kind": "db-column",
+      "label": "orders.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orders.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 30,
+            "endLine": 7,
+            "startColumn": 3,
+            "startLine": 7
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "receipt_token",
+        "dataType": "text",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#orders.receiptToken",
+      "kind": "db-column",
+      "label": "orders.receipt_token",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orders.receiptToken",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 76,
+            "endLine": 11,
+            "startColumn": 3,
+            "startLine": 11
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "total",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#orders.total",
+      "kind": "db-column",
+      "label": "orders.total",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orders.total",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 36,
+            "endLine": 8,
+            "startColumn": 3,
+            "startLine": 8
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "updated_at",
+        "dataType": "integer",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#orders.updatedAt",
+      "kind": "db-column",
+      "label": "orders.updated_at",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orders.updatedAt",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 73,
+            "endLine": 17,
+            "startColumn": 18,
+            "startLine": 17
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "order_receipts"
+      },
+      "id": "db-table:src/db/schema.ts#orderReceipts",
+      "kind": "db-table",
+      "label": "order_receipts",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orderReceipts",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 77,
+            "endLine": 4,
+            "startColumn": 14,
+            "startLine": 4
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "orders"
+      },
+      "id": "db-table:src/db/schema.ts#orders",
+      "kind": "db-table",
+      "label": "orders",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "orders",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 12,
+            "startColumn": 14,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/db/schema.ts",
+      "kind": "file",
+      "label": "src/db/schema.ts",
+      "path": "src/db/schema.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 89,
+            "endLine": 8,
+            "startColumn": 3,
+            "startLine": 8
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#orderReceipts",
+      "id": "contains|db-table:src/db/schema.ts#orderReceipts|db-column:src/db/schema.ts#orderReceipts.effectApplied",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orderReceipts.effectApplied"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 31,
+            "endLine": 7,
+            "startColumn": 3,
+            "startLine": 7
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#orderReceipts",
+      "id": "contains|db-table:src/db/schema.ts#orderReceipts|db-column:src/db/schema.ts#orderReceipts.kind",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orderReceipts.kind"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 36,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#orderReceipts",
+      "id": "contains|db-table:src/db/schema.ts#orderReceipts|db-column:src/db/schema.ts#orderReceipts.token",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orderReceipts.token"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 70,
+            "endLine": 13,
+            "startColumn": 5,
+            "startLine": 13
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#orders",
+      "id": "contains|db-table:src/db/schema.ts#orders|db-column:src/db/schema.ts#orders.createdAt",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orders.createdAt"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 30,
+            "endLine": 7,
+            "startColumn": 3,
+            "startLine": 7
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#orders",
+      "id": "contains|db-table:src/db/schema.ts#orders|db-column:src/db/schema.ts#orders.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orders.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 76,
+            "endLine": 11,
+            "startColumn": 3,
+            "startLine": 11
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#orders",
+      "id": "contains|db-table:src/db/schema.ts#orders|db-column:src/db/schema.ts#orders.receiptToken",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orders.receiptToken"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 36,
+            "endLine": 8,
+            "startColumn": 3,
+            "startLine": 8
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#orders",
+      "id": "contains|db-table:src/db/schema.ts#orders|db-column:src/db/schema.ts#orders.total",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orders.total"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/platform/receipts.ts",
+          "range": {
+            "endColumn": 73,
+            "endLine": 17,
+            "startColumn": 18,
+            "startLine": 17
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#orders",
+      "id": "contains|db-table:src/db/schema.ts#orders|db-column:src/db/schema.ts#orders.updatedAt",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orders.updatedAt"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 77,
+            "endLine": 4,
+            "startColumn": 14,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#orderReceipts",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#orderReceipts"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 12,
+            "startColumn": 14,
+            "startLine": 6
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#orders",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#orders"
+    },
+    {
+      "attributes": {
+        "constraintName": null,
+        "onDelete": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 76,
+            "endLine": 11,
+            "startColumn": 17,
+            "startLine": 11
+          },
+          "symbol": "orderReceipts.token"
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#orders.receiptToken",
+      "id": "foreign-key|db-column:src/db/schema.ts#orders.receiptToken|db-column:src/db/schema.ts#orderReceipts.token",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#orderReceipts.token"
+    }
+  ],
+  "diagnostics": []
+}

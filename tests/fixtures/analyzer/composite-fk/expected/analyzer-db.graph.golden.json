@@ -1,0 +1,492 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:223e7bbd6ee465939c35d32c47cde08471f81b1151f5cbbb5f6bb53f94c84adf",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 1
+  },
+  "files": [
+    {
+      "lineCount": 24,
+      "path": "src/db/schema.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#projects.id",
+      "kind": "db-column",
+      "label": "projects.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "projects.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 7,
+            "startColumn": 5,
+            "startLine": 7
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "name",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#projects.name",
+      "kind": "db-column",
+      "label": "projects.name",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "projects.name",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 8,
+            "startColumn": 5,
+            "startLine": 8
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "tenant_id",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#projects.tenantId",
+      "kind": "db-column",
+      "label": "projects.tenant_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "projects.tenantId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 42,
+            "endLine": 6,
+            "startColumn": 5,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#tasks.id",
+      "kind": "db-column",
+      "label": "tasks.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "tasks.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 16,
+            "startColumn": 5,
+            "startLine": 16
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "project_id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#tasks.projectId",
+      "kind": "db-column",
+      "label": "tasks.project_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "tasks.projectId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 47,
+            "endLine": 18,
+            "startColumn": 5,
+            "startLine": 18
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "tenant_id",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#tasks.tenantId",
+      "kind": "db-column",
+      "label": "tasks.tenant_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "tasks.tenantId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 42,
+            "endLine": 17,
+            "startColumn": 5,
+            "startLine": 17
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "title",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#tasks.title",
+      "kind": "db-column",
+      "label": "tasks.title",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "tasks.title",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 19,
+            "startColumn": 5,
+            "startLine": 19
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "projects"
+      },
+      "id": "db-table:src/db/schema.ts#projects",
+      "kind": "db-table",
+      "label": "projects",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "projects",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 11,
+            "startColumn": 14,
+            "startLine": 3
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "tasks"
+      },
+      "id": "db-table:src/db/schema.ts#tasks",
+      "kind": "db-table",
+      "label": "tasks",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "tasks",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 24,
+            "startColumn": 14,
+            "startLine": 13
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/db/schema.ts",
+      "kind": "file",
+      "label": "src/db/schema.ts",
+      "path": "src/db/schema.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 7,
+            "startColumn": 5,
+            "startLine": 7
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#projects",
+      "id": "contains|db-table:src/db/schema.ts#projects|db-column:src/db/schema.ts#projects.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#projects.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 8,
+            "startColumn": 5,
+            "startLine": 8
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#projects",
+      "id": "contains|db-table:src/db/schema.ts#projects|db-column:src/db/schema.ts#projects.name",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#projects.name"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 42,
+            "endLine": 6,
+            "startColumn": 5,
+            "startLine": 6
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#projects",
+      "id": "contains|db-table:src/db/schema.ts#projects|db-column:src/db/schema.ts#projects.tenantId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#projects.tenantId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 16,
+            "startColumn": 5,
+            "startLine": 16
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#tasks",
+      "id": "contains|db-table:src/db/schema.ts#tasks|db-column:src/db/schema.ts#tasks.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#tasks.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 47,
+            "endLine": 18,
+            "startColumn": 5,
+            "startLine": 18
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#tasks",
+      "id": "contains|db-table:src/db/schema.ts#tasks|db-column:src/db/schema.ts#tasks.projectId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#tasks.projectId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 42,
+            "endLine": 17,
+            "startColumn": 5,
+            "startLine": 17
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#tasks",
+      "id": "contains|db-table:src/db/schema.ts#tasks|db-column:src/db/schema.ts#tasks.tenantId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#tasks.tenantId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 19,
+            "startColumn": 5,
+            "startLine": 19
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#tasks",
+      "id": "contains|db-table:src/db/schema.ts#tasks|db-column:src/db/schema.ts#tasks.title",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#tasks.title"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 11,
+            "startColumn": 14,
+            "startLine": 3
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#projects",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#projects"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 24,
+            "startColumn": 14,
+            "startLine": 13
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#tasks",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#tasks"
+    },
+    {
+      "attributes": {
+        "constraintName": "tasks_project_fk",
+        "onDelete": "cascade"
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 151,
+            "endLine": 22,
+            "startColumn": 5,
+            "startLine": 22
+          },
+          "symbol": "projects.id"
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#tasks.projectId",
+      "id": "foreign-key|db-column:src/db/schema.ts#tasks.projectId|db-column:src/db/schema.ts#projects.id",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#projects.id"
+    },
+    {
+      "attributes": {
+        "constraintName": "tasks_project_fk",
+        "onDelete": "cascade"
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 151,
+            "endLine": 22,
+            "startColumn": 5,
+            "startLine": 22
+          },
+          "symbol": "projects.tenantId"
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#tasks.tenantId",
+      "id": "foreign-key|db-column:src/db/schema.ts#tasks.tenantId|db-column:src/db/schema.ts#projects.tenantId",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#projects.tenantId"
+    }
+  ],
+  "diagnostics": []
+}

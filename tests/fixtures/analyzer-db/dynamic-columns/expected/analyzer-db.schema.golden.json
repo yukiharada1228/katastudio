@@ -1,0 +1,262 @@
+{
+  "diagnostics": [
+    {
+      "code": "db.unsupported-columns",
+      "column": null,
+      "message": "the columns of events are built dynamically (a function called with arguments); only the statically declared columns are reported",
+      "severity": "warning",
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 29,
+          "endLine": 13,
+          "startColumn": 6,
+          "startLine": 13
+        }
+      },
+      "table": {
+        "path": "src/db/schema.ts",
+        "variable": "events"
+      }
+    },
+    {
+      "code": "db.unsupported-columns",
+      "column": null,
+      "message": "the columns of generated are built dynamically (a call); only the statically declared columns are reported",
+      "severity": "warning",
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 101,
+          "endLine": 16,
+          "startColumn": 51,
+          "startLine": 16
+        }
+      },
+      "table": {
+        "path": "src/db/schema.ts",
+        "variable": "generated"
+      }
+    },
+    {
+      "code": "db.unsupported-column",
+      "column": "label",
+      "message": "the name of column label of labels is not a string literal; the column is not reported",
+      "severity": "warning",
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 26,
+          "endLine": 21,
+          "startColumn": 10,
+          "startLine": 21
+        }
+      },
+      "table": {
+        "path": "src/db/schema.ts",
+        "variable": "labels"
+      }
+    },
+    {
+      "code": "db.unsupported-columns",
+      "column": null,
+      "message": "the columns of labels are built dynamically (a computed key); only the statically declared columns are reported",
+      "severity": "warning",
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 38,
+          "endLine": 22,
+          "startColumn": 3,
+          "startLine": 22
+        }
+      },
+      "table": {
+        "path": "src/db/schema.ts",
+        "variable": "labels"
+      }
+    },
+    {
+      "code": "db.unsupported-table",
+      "column": null,
+      "message": "the name of table dynamicName is not a string literal; the table is not reported",
+      "severity": "warning",
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 49,
+          "endLine": 26,
+          "startColumn": 40,
+          "startLine": 26
+        }
+      },
+      "table": null
+    }
+  ],
+  "failed": false,
+  "files": [
+    {
+      "error": null,
+      "lineCount": 26,
+      "path": "src/db/schema.ts",
+      "reason": null,
+      "status": "analyzed"
+    }
+  ],
+  "relations": [],
+  "revision": "sha256:dd8d12aa5dc79a562e07ece79436e9bf57ce2443e517ab57b1dd7a7602599ae3",
+  "revisionPartial": false,
+  "tables": [
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 12,
+              "startColumn": 3,
+              "startLine": 12
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": false,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 12,
+              "startColumn": 7,
+              "startLine": 12
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 3,
+          "endLine": 14,
+          "startColumn": 14,
+          "startLine": 11
+        }
+      },
+      "tableName": "events",
+      "uniques": [],
+      "variable": "events"
+    },
+    {
+      "checks": [],
+      "columns": [],
+      "columnsComplete": false,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [],
+      "indexes": [],
+      "primaryKeys": [],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 102,
+          "endLine": 16,
+          "startColumn": 14,
+          "startLine": 16
+        }
+      },
+      "tableName": "generated",
+      "uniques": [],
+      "variable": "generated"
+    },
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 20,
+              "startColumn": 3,
+              "startLine": 20
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": false,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 20,
+              "startColumn": 7,
+              "startLine": 20
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 3,
+          "endLine": 23,
+          "startColumn": 14,
+          "startLine": 19
+        }
+      },
+      "tableName": "labels",
+      "uniques": [],
+      "variable": "labels"
+    }
+  ]
+}

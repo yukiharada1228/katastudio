@@ -1,0 +1,549 @@
+{
+  "diagnostics": [],
+  "failed": false,
+  "files": [
+    {
+      "error": null,
+      "lineCount": 43,
+      "path": "src/db/schema.ts",
+      "reason": null,
+      "status": "analyzed"
+    }
+  ],
+  "relations": [],
+  "revision": "sha256:d5b2414144a2becd3ae2c5d755bb5a80ec8ce5810c54cc1900e9e306fa65b902",
+  "revisionPartial": false,
+  "tables": [
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": true,
+          "builder": "integer",
+          "columnName": "id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 56,
+              "endLine": 6,
+              "startColumn": 3,
+              "startLine": 6
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "email",
+          "dataType": "text(320)",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "email",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 82,
+              "endLine": 7,
+              "startColumn": 3,
+              "startLine": 7
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "role",
+          "dataType": "text",
+          "enumValues": [
+            "owner",
+            "member"
+          ],
+          "generated": false,
+          "hasDefault": true,
+          "key": "role",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 80,
+              "endLine": 8,
+              "startColumn": 3,
+              "startLine": 8
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "active",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": true,
+          "key": "active",
+          "mode": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 73,
+              "endLine": 9,
+              "startColumn": 3,
+              "startLine": 9
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "nickname",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "nickname",
+          "mode": null,
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 19,
+              "endLine": 10,
+              "startColumn": 3,
+              "startLine": 10
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 56,
+              "endLine": 6,
+              "startColumn": 7,
+              "startLine": 6
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 3,
+          "endLine": 11,
+          "startColumn": 14,
+          "startLine": 5
+        }
+      },
+      "tableName": "accounts",
+      "uniques": [
+        {
+          "columns": [
+            "email"
+          ],
+          "name": "accounts_email_unique",
+          "origin": "column",
+          "partial": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 82,
+              "endLine": 7,
+              "startColumn": 10,
+              "startLine": 7
+            }
+          }
+        }
+      ],
+      "variable": "accounts"
+    },
+    {
+      "checks": [
+        {
+          "name": "memberships_seat_check",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 56,
+              "endLine": 28,
+              "startColumn": 5,
+              "startLine": 28
+            }
+          }
+        }
+      ],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "account_id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "accountId",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 85,
+              "endLine": 18,
+              "startColumn": 5,
+              "startLine": 16
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "org_id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "orgId",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 35,
+              "endLine": 19,
+              "startColumn": 5,
+              "startLine": 19
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "seat",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "seat",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 38,
+              "endLine": 20,
+              "startColumn": 5,
+              "startLine": 20
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "note",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "note",
+          "mode": null,
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 41,
+              "endLine": 21,
+              "startColumn": 5,
+              "startLine": 21
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [
+        {
+          "columns": [
+            "accountId"
+          ],
+          "name": null,
+          "onDelete": "cascade",
+          "onUpdate": "no action",
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 85,
+              "endLine": 18,
+              "startColumn": 16,
+              "startLine": 16
+            }
+          },
+          "target": {
+            "columns": [
+              "id"
+            ],
+            "status": "resolved",
+            "table": {
+              "path": "src/db/schema.ts",
+              "tableName": "accounts",
+              "variable": "accounts"
+            }
+          }
+        }
+      ],
+      "indexes": [
+        {
+          "columns": [
+            "orgId"
+          ],
+          "name": "memberships_org_idx",
+          "partial": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 45,
+              "endLine": 26,
+              "startColumn": 5,
+              "startLine": 26
+            }
+          },
+          "unique": false
+        },
+        {
+          "columns": [
+            "note"
+          ],
+          "name": "memberships_note_idx",
+          "partial": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 80,
+              "endLine": 27,
+              "startColumn": 5,
+              "startLine": 27
+            }
+          },
+          "unique": true
+        }
+      ],
+      "primaryKeys": [
+        {
+          "columns": [
+            "accountId",
+            "orgId"
+          ],
+          "name": "memberships_pk",
+          "origin": "table",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 78,
+              "endLine": 24,
+              "startColumn": 5,
+              "startLine": 24
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 2,
+          "endLine": 30,
+          "startColumn": 14,
+          "startLine": 13
+        }
+      },
+      "tableName": "memberships",
+      "uniques": [
+        {
+          "columns": [
+            "orgId",
+            "seat"
+          ],
+          "name": "memberships_seat_unique",
+          "origin": "table",
+          "partial": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 58,
+              "endLine": 25,
+              "startColumn": 5,
+              "startLine": 25
+            }
+          }
+        },
+        {
+          "columns": [
+            "note"
+          ],
+          "name": "memberships_note_idx",
+          "origin": "unique-index",
+          "partial": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 80,
+              "endLine": 27,
+              "startColumn": 5,
+              "startLine": 27
+            }
+          }
+        }
+      ],
+      "variable": "memberships"
+    },
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "value",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "value",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 35,
+              "endLine": 35,
+              "startColumn": 5,
+              "startLine": 35
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "account_id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "accountId",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 47,
+              "endLine": 36,
+              "startColumn": 5,
+              "startLine": 36
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [],
+      "indexes": [
+        {
+          "columns": [
+            "value"
+          ],
+          "name": "tokens_value_idx",
+          "partial": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 58,
+              "endLine": 39,
+              "startColumn": 15,
+              "startLine": 39
+            }
+          },
+          "unique": true
+        }
+      ],
+      "primaryKeys": [],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 2,
+          "endLine": 41,
+          "startColumn": 7,
+          "startLine": 32
+        }
+      },
+      "tableName": "tokens",
+      "uniques": [
+        {
+          "columns": [
+            "value"
+          ],
+          "name": "tokens_value_idx",
+          "origin": "unique-index",
+          "partial": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 58,
+              "endLine": 39,
+              "startColumn": 15,
+              "startLine": 39
+            }
+          }
+        }
+      ],
+      "variable": "tokens"
+    }
+  ]
+}

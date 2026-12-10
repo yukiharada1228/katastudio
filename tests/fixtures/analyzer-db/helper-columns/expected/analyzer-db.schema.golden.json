@@ -1,0 +1,328 @@
+{
+  "diagnostics": [],
+  "failed": false,
+  "files": [
+    {
+      "error": null,
+      "lineCount": 12,
+      "path": "src/db/schema.ts",
+      "reason": null,
+      "status": "analyzed"
+    },
+    {
+      "error": null,
+      "lineCount": 1,
+      "path": "src/platform/index.ts",
+      "reason": null,
+      "status": "analyzed"
+    },
+    {
+      "error": null,
+      "lineCount": 18,
+      "path": "src/platform/receipts.ts",
+      "reason": null,
+      "status": "analyzed"
+    }
+  ],
+  "relations": [],
+  "revision": "sha256:021954f8b1174917bcd9f73d27cde671412dc942355752d4935b4f27b9b17661",
+  "revisionPartial": false,
+  "tables": [
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "token",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "token",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/platform/receipts.ts",
+            "range": {
+              "endColumn": 36,
+              "endLine": 6,
+              "startColumn": 3,
+              "startLine": 6
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "kind",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "kind",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/platform/receipts.ts",
+            "range": {
+              "endColumn": 31,
+              "endLine": 7,
+              "startColumn": 3,
+              "startLine": 7
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "effect_applied",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": true,
+          "key": "effectApplied",
+          "mode": "boolean",
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/platform/receipts.ts",
+            "range": {
+              "endColumn": 89,
+              "endLine": 8,
+              "startColumn": 3,
+              "startLine": 8
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "token"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/platform/receipts.ts",
+            "range": {
+              "endColumn": 36,
+              "endLine": 6,
+              "startColumn": 10,
+              "startLine": 6
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 77,
+          "endLine": 4,
+          "startColumn": 14,
+          "startLine": 4
+        }
+      },
+      "tableName": "order_receipts",
+      "uniques": [],
+      "variable": "orderReceipts"
+    },
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "id",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 30,
+              "endLine": 7,
+              "startColumn": 3,
+              "startLine": 7
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "total",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "total",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 36,
+              "endLine": 8,
+              "startColumn": 3,
+              "startLine": 8
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "created_at",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "createdAt",
+          "mode": "timestamp",
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/platform/receipts.ts",
+            "range": {
+              "endColumn": 70,
+              "endLine": 13,
+              "startColumn": 5,
+              "startLine": 13
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "updated_at",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "updatedAt",
+          "mode": "timestamp",
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/platform/receipts.ts",
+            "range": {
+              "endColumn": 73,
+              "endLine": 17,
+              "startColumn": 18,
+              "startLine": 17
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "receipt_token",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "receiptToken",
+          "mode": null,
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 76,
+              "endLine": 11,
+              "startColumn": 3,
+              "startLine": 11
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [
+        {
+          "columns": [
+            "receiptToken"
+          ],
+          "name": null,
+          "onDelete": null,
+          "onUpdate": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 76,
+              "endLine": 11,
+              "startColumn": 17,
+              "startLine": 11
+            }
+          },
+          "target": {
+            "columns": [
+              "token"
+            ],
+            "status": "resolved",
+            "table": {
+              "path": "src/db/schema.ts",
+              "tableName": "order_receipts",
+              "variable": "orderReceipts"
+            }
+          }
+        }
+      ],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 30,
+              "endLine": 7,
+              "startColumn": 7,
+              "startLine": 7
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 3,
+          "endLine": 12,
+          "startColumn": 14,
+          "startLine": 6
+        }
+      },
+      "tableName": "orders",
+      "uniques": [],
+      "variable": "orders"
+    }
+  ]
+}

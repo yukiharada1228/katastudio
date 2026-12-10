@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:48ba34939afe2e7c5db6796a0487859e98e81e70b5b2bed82883723e272c1778",
+  "verifiedRevision": null,
+  "status": "partial",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 1
+  },
+  "files": [
+    {
+      "lineCount": 17,
+      "path": "src/db/schema.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#categories.id",
+      "kind": "db-column",
+      "label": "categories.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "categories.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 4,
+            "startColumn": 3,
+            "startLine": 4
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "name",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#categories.name",
+      "kind": "db-column",
+      "label": "categories.name",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "categories.name",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 31,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "parent_id",
+        "dataType": "integer",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#categories.parentId",
+      "kind": "db-column",
+      "label": "categories.parent_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "categories.parentId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 108,
+            "endLine": 5,
+            "startColumn": 3,
+            "startLine": 5
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#folders.id",
+      "kind": "db-column",
+      "label": "folders.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "folders.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 12,
+            "startColumn": 5,
+            "startLine": 12
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "missing_ref",
+        "dataType": "integer",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#folders.missingRef",
+      "kind": "db-column",
+      "label": "folders.missing_ref",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "folders.missingRef",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 81,
+            "endLine": 14,
+            "startColumn": 5,
+            "startLine": 14
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "parent_id",
+        "dataType": "integer",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#folders.parentId",
+      "kind": "db-column",
+      "label": "folders.parent_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "folders.parentId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 13,
+            "startColumn": 5,
+            "startLine": 13
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "categories"
+      },
+      "id": "db-table:src/db/schema.ts#categories",
+      "kind": "db-table",
+      "label": "categories",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "categories",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 7,
+            "startColumn": 14,
+            "startLine": 3
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "folders"
+      },
+      "id": "db-table:src/db/schema.ts#folders",
+      "kind": "db-table",
+      "label": "folders",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "folders",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 17,
+            "startColumn": 14,
+            "startLine": 9
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/db/schema.ts",
+      "kind": "file",
+      "label": "src/db/schema.ts",
+      "path": "src/db/schema.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 4,
+            "startColumn": 3,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#categories",
+      "id": "contains|db-table:src/db/schema.ts#categories|db-column:src/db/schema.ts#categories.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#categories.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 31,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#categories",
+      "id": "contains|db-table:src/db/schema.ts#categories|db-column:src/db/schema.ts#categories.name",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#categories.name"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 108,
+            "endLine": 5,
+            "startColumn": 3,
+            "startLine": 5
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#categories",
+      "id": "contains|db-table:src/db/schema.ts#categories|db-column:src/db/schema.ts#categories.parentId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#categories.parentId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 12,
+            "startColumn": 5,
+            "startLine": 12
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#folders",
+      "id": "contains|db-table:src/db/schema.ts#folders|db-column:src/db/schema.ts#folders.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#folders.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 81,
+            "endLine": 14,
+            "startColumn": 5,
+            "startLine": 14
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#folders",
+      "id": "contains|db-table:src/db/schema.ts#folders|db-column:src/db/schema.ts#folders.missingRef",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#folders.missingRef"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 13,
+            "startColumn": 5,
+            "startLine": 13
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#folders",
+      "id": "contains|db-table:src/db/schema.ts#folders|db-column:src/db/schema.ts#folders.parentId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#folders.parentId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 7,
+            "startColumn": 14,
+            "startLine": 3
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#categories",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#categories"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 17,
+            "startColumn": 14,
+            "startLine": 9
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#folders",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#folders"
+    },
+    {
+      "attributes": {
+        "constraintName": null,
+        "onDelete": "set null"
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 108,
+            "endLine": 5,
+            "startColumn": 13,
+            "startLine": 5
+          },
+          "symbol": "categories.id"
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#categories.parentId",
+      "id": "foreign-key|db-column:src/db/schema.ts#categories.parentId|db-column:src/db/schema.ts#categories.id",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#categories.id"
+    },
+    {
+      "attributes": {
+        "constraintName": null,
+        "onDelete": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 81,
+            "endLine": 14,
+            "startColumn": 17,
+            "startLine": 14
+          }
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#folders.missingRef",
+      "id": "foreign-key|db-column:src/db/schema.ts#folders.missingRef|?unresolved:#categories.doesNotExist",
+      "kind": "foreign-key",
+      "reason": "symbol-not-found",
+      "resolutionStatus": "unresolved",
+      "target": {
+        "symbol": "categories.doesNotExist"
+      },
+      "to": null
+    },
+    {
+      "attributes": {
+        "constraintName": "folders_parent_fk",
+        "onDelete": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 99,
+            "endLine": 16,
+            "startColumn": 11,
+            "startLine": 16
+          },
+          "symbol": "folders.id"
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#folders.parentId",
+      "id": "foreign-key|db-column:src/db/schema.ts#folders.parentId|db-column:src/db/schema.ts#folders.id",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#folders.id"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "db.unresolved-reference",
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 81,
+            "endLine": 14,
+            "startColumn": 17,
+            "startLine": 14
+          }
+        }
+      ],
+      "message": "the foreign key of folders.missingRef refers to a table or column that does not exist",
+      "relatedIds": [
+        "db-column:src/db/schema.ts#folders.missingRef",
+        "db-table:src/db/schema.ts#folders"
+      ],
+      "severity": "warning"
+    }
+  ]
+}

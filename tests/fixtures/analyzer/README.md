@@ -33,6 +33,8 @@ revisions.golden.json   # 全caseのファイル列挙とrevision（packages/ana
 
 E16-01（`packages/analyzer-ts` のアーキテクチャ解析）は、`reservation-domain`・`forbidden-import`・`path-alias`・`type-only-import`・`import-cycle`・`dynamic-import`・`syntax-error`・`symlink`・`huge-file` に、規則 `<case>/architecture/rules.json`（`project/` の外。revisionのgoldenを変えない）と、golden `<case>/expected/analyzer-ts.imports.golden.json`（抽出結果のグラフ）・`<case>/expected/analyzer-ts.architecture.golden.json`（規則評価の結果）を追加した。statusは他のAnalyzer（E15-01等）のgoldenが揃うまで `skeleton` のままとする。§10.4に無いcase（alias・barrel経由の違反、3ファイルの循環など）は `tests/fixtures/analyzer-architecture/`。
 
+E14-01（`packages/analyzer-db` のDrizzle schema解析）は、`composite-fk` と `db-drift` に、golden `<case>/expected/analyzer-db.schema.golden.json`（table・列・制約の抽出結果）と `<case>/expected/analyzer-db.graph.golden.json`（グラフ）を追加した。`db-drift` のgoldenは宣言（`src/db/schema.ts`）の側だけで、実DB（`actual-db.sql`）との差分はE14-02が追加する。statusは `skeleton` のままとする。§10.4に無いcase（動的な列、relations()だけの関係、自己参照FK、table 0件、構文エラー、別ファイルの列helper等）は `tests/fixtures/analyzer-db/`。
+
 ## 規則
 
 - `project/` の中身はバイト単位でhashされる。改行コードの変換を止めるため、ルートの `.gitattributes` で `-text` を指定している。
