@@ -41,7 +41,7 @@ registryを変更したら `npm run pin:registry -w @katastudio/cli` で固定�
 
 ### 操作ログ（E37-06、ADR-030）
 
-プロジェクトの中で `kata <command>` を実行するたびに、`.studio/logs/operations.jsonl`（JSON Lines、0600、Git管理外）へ1行を追記する（`src/oplog.ts`）。項目は operationId・command・秘密除去後の引数・status・exitCode・dryRun・planDigest・時刻・所要時間・呼出元（`KATA_INVOKER=hook` なら hook、`CLAUDECODE=1` なら claude-code、標準入力が端末なら terminal、それ以外は non-interactive）。引数は許可リスト（宣言済みのオプション名、コマンド名、モジュール名、16進digest）だけを残し、他は `[redacted]` にする。環境変数は記録しない。1 MiBで `operations.1.jsonl` へローテーションする。書けないときは結果を変えずstderrに警告を出す。外部へは送らない。
+プロジェクトの中で `kata <command>` を実行するたびに、`.studio/logs/operations.jsonl`（JSON Lines、0600、Git管理外）へ1行を追記する（`src/oplog.ts`）。項目は operationId・command・秘密除去後の引数・status・exitCode・dryRun・planDigest・時刻・所要時間・呼出元（`KATA_INVOKER=hook` なら hook、`CLAUDECODE=1` なら claude-code、標準入力が端末なら terminal、それ以外は non-interactive）。引数は許可リスト（宣言済みのオプション名、コマンド名、モジュール名、`valueKind: 'digest'` と宣言したオプションの値の16進digest）だけを残し、他（位置引数の16進文字列、未知のオプションの次の語を含む）は `[redacted]` にする。環境変数は記録しない。1 MiBで `operations.1.jsonl` へローテーションする。書けないときは結果を変えずstderrに警告を出す。外部へは送らない。
 
 ### テスト
 

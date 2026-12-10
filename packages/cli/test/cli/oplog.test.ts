@@ -149,8 +149,17 @@ describe('AT02 / security: no canary secret or personal detail in the log', () =
       DATABASE_URL: `postgres://admin:${CANARY}@db.invalid/app`,
       KATA_TEST_CANARY: CANARY,
     };
+    // Hex-shaped canaries: classic GitHub tokens, many API keys and HMAC secrets are 40 or 64 hex characters, the
+    // same shape as a Git commit or SHA-256 digest.
+    const hex40 = 'a1b2c3d4e5f60718293a4b5c6d7e8f9012345678';
+    const hex64 = `${'f0e1d2c3b4a59687'.repeat(4)}`;
     const argvs = [
       ['search', CANARY],
+      ['search', hex40],
+      ['search', '--token', hex40],
+      ['list', '--api-key', hex64],
+      ['list', `--api-key=${hex64}`],
+      ['add', '--dry-run', hex64],
       ['search', `${CANARY}-key`],
       ['list', `--token=${CANARY}`],
       ['list', '--token', CANARY],
@@ -172,6 +181,8 @@ describe('AT02 / security: no canary secret or personal detail in the log', () =
     expect(readLog(project)).toHaveLength(argvs.length);
     expect(text).not.toContain(CANARY);
     expect(text).not.toContain(CANARY.replaceAll('-', ''));
+    expect(text).not.toContain(hex40);
+    expect(text).not.toContain(hex64);
     expect(text).not.toContain(project);
     expect(text).not.toContain(homedir());
     // Environment variable names and values are not recorded at all.
@@ -180,10 +191,29 @@ describe('AT02 / security: no canary secret or personal detail in the log', () =
     expect(text).not.toContain('example.invalid');
   });
 
-  it('redactArgs keeps declared option names, command and module names and digests only', () => {
-    const spec = { options: { json: { type: 'boolean' as const }, help: { type: 'boolean' as const, short: 'h' }, 'dry-run': { type: 'boolean' as const }, name: { type: 'string' as const } }, safeValues: defaultSafeValues() };
+  it('redactArgs keeps declared option names, command and module names, and digests only as digest-typed option values', () => {
+    const spec = {
+      options: {
+        json: { type: 'boolean' as const },
+        help: { type: 'boolean' as const, short: 'h' },
+        'dry-run': { type: 'boolean' as const },
+        name: { type: 'string' as const },
+        'plan-digest': { type: 'string' as const, valueKind: 'digest' as const },
+      },
+      safeValues: defaultSafeValues(),
+    };
     const sha = 'b'.repeat(64);
-    expect(redactArgs(['add', 'auth', '--dry-run', '--json', '-h', sha], spec, {})).toEqual(['add', 'auth', '--dry-run', '--json', '-h', sha]);
+    const commit = 'c'.repeat(40);
+    // A hex string is not kept as a positional, after a string option that is not digest-typed, or after an unknown option.
+    expect(redactArgs(['add', 'auth', '--dry-run', '--json', '-h', sha], spec, {})).toEqual(['add', 'auth', '--dry-run', '--json', '-h', REDACTED]);
+    expect(redactArgs(['search', commit], spec, {})).toEqual(['search', REDACTED]);
+    expect(redactArgs(['generate', '--name', sha, `--name=${commit}`], spec, {})).toEqual(['generate', '--name', REDACTED, '--name=[redacted]']);
+    expect(redactArgs(['search', '--token', commit], spec, {})).toEqual(['search', UNKNOWN_OPTION, REDACTED]);
+    expect(redactArgs(['list', '--api-key', sha, '--json'], spec, {})).toEqual(['list', UNKNOWN_OPTION, REDACTED, '--json']);
+    // The token after an unknown option is redacted even when it is otherwise safe; a following option is still parsed.
+    expect(redactArgs(['add', '-x', 'auth', '-y', '--dry-run'], spec, {})).toEqual(['add', UNKNOWN_OPTION, REDACTED, UNKNOWN_OPTION, '--dry-run']);
+    // Only an option declared with valueKind 'digest' keeps a digest, and only a digest.
+    expect(redactArgs(['add', '--plan-digest', sha, `--plan-digest=${commit}`, '--plan-digest', 'not-a-digest'], spec, {})).toEqual(['add', '--plan-digest', sha, `--plan-digest=${commit}`, '--plan-digest', REDACTED]);
     expect(redactArgs(['generate', '--name', 'booking', '--name=auth'], spec, {})).toEqual(['generate', '--name', REDACTED, '--name=auth']);
     expect(redactArgs(['search', 'my query', '-x', '--password=hunter2', '--', '--json'], spec, {})).toEqual(['search', REDACTED, UNKNOWN_OPTION, UNKNOWN_OPTION, REDACTED, '--', REDACTED]);
     expect(redactArgs(Array.from({ length: 100 }, () => 'list'), spec, {})).toHaveLength(65);

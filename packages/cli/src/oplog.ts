@@ -6,8 +6,11 @@
 // Decisions (ADR-030, delegated; docs/planning/delegation.md):
 // - Local only. Nothing is sent anywhere; there is no network code here. Outside a project there is no log.
 // - Arguments are kept by an allowlist, not by guessing what a secret looks like: option names the command declares,
-//   command names, module names of the design's catalog and hex digests (Git commits, SHA-256) are kept verbatim;
-//   every other value (queries, paths, unknown options and their values) becomes `[redacted]`. A last guard
+//   command names and module names of the design's catalog are kept verbatim; a hex digest (Git commit, SHA-256) is
+//   kept only as the value of an option the command declares with `valueKind: 'digest'` (none does yet), because a
+//   40/64-character hex string may equally be a credential (classic GitHub tokens, API keys, HMAC secrets). Every
+//   other value (queries, paths, hex strings elsewhere, unknown options and the value that follows them) becomes
+//   `[redacted]`. A last guard
 //   (scrubSecrets) still removes secret-looking content from what is kept. Environment variables are never recorded;
 //   only the invoker markers below are read by name. Variables whose names start with ANTHROPIC_ or CLAUDE_ are
 //   never read for their value (kata does not read Claude Code's credentials, ADR-050), except the session ID.
@@ -94,7 +97,7 @@ export function detectInvoker(env: ProcessEnv, stdinIsTTY: boolean): Invoker {
 
 export interface ArgSpec {
   /** Options the command accepts (its own and the global ones), by long name. */
-  options: Readonly<Record<string, { type: 'boolean' | 'string'; short?: string }>>;
+  options: Readonly<Record<string, { type: 'boolean' | 'string'; short?: string; valueKind?: 'digest' }>>;
   /** Values that may be recorded verbatim (command names, module names). */
   safeValues: ReadonlySet<string>;
 }
@@ -133,30 +136,39 @@ export function scrubSecrets(text: string, env: ProcessEnv): string {
   return text;
 }
 
-function keepValue(token: string, spec: ArgSpec, env: ProcessEnv): string {
+/** `digestAllowed`: the token is the value of an option declared with `valueKind: 'digest'`. */
+function keepValue(token: string, spec: ArgSpec, env: ProcessEnv, digestAllowed: boolean): string {
   if (token.length > MAX_ARG_LENGTH) return REDACTED;
-  if (!spec.safeValues.has(token) && !DIGEST.test(token)) return REDACTED;
+  if (!spec.safeValues.has(token) && !(digestAllowed && DIGEST.test(token))) return REDACTED;
   return scrubSecrets(token, env);
 }
 
 /**
- * The arguments as they may be recorded. Known option names are kept (never their `=value` part unless the value is
- * safe); unknown options become UNKNOWN_OPTION; every value that is not a command name, a safe value or a hex digest
- * becomes REDACTED. Works on the raw argv, so a command line that failed to parse is recorded the same way.
+ * The arguments as they may be recorded. Known option names are kept (never their value unless the value is safe, or
+ * a hex digest of an option declared with `valueKind: 'digest'`); unknown options become UNKNOWN_OPTION and the next
+ * token, when it does not start with `-`, is taken as their value and always becomes REDACTED (whether the unknown
+ * option takes a value cannot be known); every other value that is not a command name or a safe value becomes
+ * REDACTED. Works on the raw argv, so a command line that failed to parse is recorded the same way.
  */
 export function redactArgs(argv: readonly string[], spec: ArgSpec, env: ProcessEnv): string[] {
   const shorts = new Map(Object.entries(spec.options).flatMap(([name, o]) => (o.short ? [[o.short, name] as const] : [])));
   const out: string[] = [];
-  let valueNext = false;
+  // What the next token is: an option's value (digest allowed or not), the value of an unknown option, or free.
+  let next: 'free' | 'value' | 'digest-value' | 'unknown-value' = 'free';
   let onlyValues = false;
   for (const token of argv) {
     if (out.length >= MAX_ARGS) {
       out.push(`[+${argv.length - MAX_ARGS} more]`);
       break;
     }
-    if (valueNext || onlyValues || token === '-' || !token.startsWith('-')) {
-      valueNext = false;
-      out.push(keepValue(token, spec, env));
+    const expected = next;
+    next = 'free';
+    if (expected === 'unknown-value' && !onlyValues && (token === '-' || !token.startsWith('-'))) {
+      out.push(REDACTED);
+      continue;
+    }
+    if (onlyValues || token === '-' || !token.startsWith('-') || expected === 'value' || expected === 'digest-value') {
+      out.push(keepValue(token, spec, env, expected === 'digest-value'));
       continue;
     }
     if (token === '--') {
@@ -170,14 +182,16 @@ export function redactArgs(argv: readonly string[], spec: ArgSpec, env: ProcessE
     const option = name !== null && Object.hasOwn(spec.options, name) ? spec.options[name] : undefined;
     if (option === undefined) {
       out.push(UNKNOWN_OPTION);
-      // The value of an unknown option, if any, is recorded as a value (and so redacted unless safe).
+      // The value of an unknown option is always redacted: `=value`, or the next token unless it is an option.
       if (eq !== -1) out.push(REDACTED);
+      else next = 'unknown-value';
       continue;
     }
+    const digestAllowed = option.valueKind === 'digest';
     if (eq === -1) {
       out.push(rawName);
-      valueNext = option.type === 'string';
-    } else out.push(`${rawName}=${keepValue(token.slice(eq + 1), spec, env)}`);
+      if (option.type === 'string') next = digestAllowed ? 'digest-value' : 'value';
+    } else out.push(`${rawName}=${keepValue(token.slice(eq + 1), spec, env, digestAllowed)}`);
   }
   return out;
 }
