@@ -211,8 +211,10 @@ TN 配布物のsha256が記録されている
 TE オフライン環境での `npm ci`（tarball同梱方式の場合）
 TF 配布物が欠落している場合にinstallが明示的に失敗する
 A 配布物 | ライセンス表示を検査する | 各配布物にMIT Licenseの全文と著作権表示が含まれ、PolyForm Noncommercial対象のコードが含まれていない
+A TS7を `typescript` の名前で持ち（`typescript@7.0.2` と `overrides.typescript`）、Analyzerを配布物から入れたモノレポ外のアプリ | クリーンな `npm ci` を3回行い、scriptから素の `tsc` を実行する | 3回とも `node_modules/.bin/tsc` がTS7（7.0.2）を指し、Analyzerのエンジンは `typescript@6.0.3` のまま
 NOTE 2026-12-09（脅威モデル T-18）: KataStudio本体（Studio）のパッケージの配布方式（npmのprovenance、署名、公開アカウントの2要素認証）も、このIssueで合わせて決める
 NOTE 2026-12-10（E39-01追補、ADR-032 DEC(9)〜(11)、docs/design-system/astryx-contract.md 第10節。委任に基づく決定、法的助言ではない）: 配布物（Studio、kata CLI、検査プラグイン、starter・starter-ui）に `@astryxdesign/*`・`@stylexjs/stylex` のファイル、Figtreeのフォント、それらを取り込んだビルド済みバンドル（Studio UIのVite出力を含む）を入れない。Studio UIをビルド済みで配布する必要が出た場合は、Astryx・StyleXのコードとFigtreeが配布物に入るため、新しいADRで決め、Astryx・StyleXのMIT全文、coreのsyntaxテーマの第三者表示、FigtreeのOFL-1.1全文を `THIRD_PARTY_NOTICES` に含める。配布物の検査に、これらのファイル・表示行が含まれないことを加える。パッケージ名・npm scopeに「meta」「astryx」を含めない
+NOTE 2026-12-10（E16-01、ADR-052のFIND「binの衝突」）: `ts6`（`npm:typescript@6.0.3`）を通常の依存のまま配布すると、TS7を `typescript` の名前で持つアプリでは `.bin/tsc` が `ts6` の6.0.3になる（実測3回とも）。E16-01はリポジトリとstarterのscriptをTS7のパス指定にして回避しただけで、利用者アプリでは未解決。AnalyzerをTS7のアプリの依存として配布する前に、このIssueで `ts6` を `bundleDependencies` で同梱し、hoistしない作業ディレクトリでinstallしてからpackする手順（`npm pack --workspace` はhoistされた同梱依存を含めない）か、同等の方法を決め、上の受け入れ条件で検証する。詳細は packages/analyzer-ts/README.md
 
 ## E32-14 | R1 | P0 | feature | cli,registry,database | high | par
 T kata add のmigration連携（schema変更を伴うモジュールの適用と復元点）
