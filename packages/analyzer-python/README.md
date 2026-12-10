@@ -50,7 +50,7 @@ Pythonは、TypeScript側で独自に構文解析せず、**CPython 3.14 の `as
 ## OpenAPIと生成クライアント
 
 - `openapi.json`: OpenAPI 3.x。`paths` の各操作（method＋path、`operationId`）と、`components.schemas` のオブジェクトschema（`properties` の名前と `required`。`allOf` 等の合成は比較しない）を読む。不正なJSON・3.xでない文書は `failed`（`contract.openapi-invalid`）、path itemの `$ref`・重複キーは `contract.openapi-unsupported`（warning）。
-- 生成クライアント: openapi-typescript が出力する形（`export interface paths { "/v1/summary": { post: operations["summarize"]; get?: never; … } }` と `export interface components { schemas: { … } }`）。型が `never` のmethodは無いものとする。生成器の選定はE11-02で、それまではこの形だけを認識する（認識できない形は `contract.client-unrecognized`、warning）。
+- 生成クライアント: openapi-typescript が出力する形（`export interface paths { "/v1/summary": { post: operations["summarize"]; get?: never; … } }` と `export interface components { schemas: { … } }`）。型が `never` のmethodは無いものとする。E11-02 は生成器を starter の `scripts/compute/generate-client.ts`（依存なし、Zodのschemaと実行時の操作記述子を出す）とし、その出力はこの形の `paths`・`components`・`operations` 型宣言を併せて出す（`test/starter-compute-client.test.ts` が starter の compute fixture で全件 matched を確かめる）。この形だけを認識する（認識できない形は `contract.client-unrecognized`、warning）。
 - 比較（クライアントごと）: クライアントにだけある操作 `contract.operation-not-in-openapi`（error）、openapi.jsonにだけある操作 `contract.operation-not-in-client`（warning。古いクライアント）、operationIdの違い `contract.operation-id-mismatch`（error）、schemaの有無 `contract.schema-not-in-client`（warning）／`contract.schema-not-in-openapi`（error）、プロパティ名と必須の違い `contract.schema-mismatch`（error）。型そのものは比較しない（残余リスク）。
 
 ## グラフ（`toPythonGraph`）

@@ -125,6 +125,7 @@ describe("TypeScript native for tsc, TypeScript 6 API for ESLint (edge: matches 
       "tsconfig.inner.json",
       "tsconfig.test.json",
       "tsconfig.node.json",
+      "tsconfig.compute.json",
       "tsconfig.web.json",
       "tsconfig.web-test.json",
       "tsconfig.web-fixture.json",

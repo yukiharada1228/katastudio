@@ -1,0 +1,12 @@
+{
+  // The compute tests (vitest project "compute", E11-02): Node (MSW, uv, the db scripts, Wrangler's platform proxy)
+  // driving the compute fixture app, whose code is written for workerd and bundler resolution. Node types instead of
+  // the Workers globals; the fixture names its Workers types by import (@cloudflare/workers-types). skipLibCheck as
+  // in tsconfig.json (drizzle-orm's d1 types need the Workers globals).
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "allowImportingTsExtensions": true
+  },
+  "include": ["test/compute/**/*.ts"]
+}

@@ -165,6 +165,7 @@ export default defineConfig(
           "./tsconfig.json",
           "./tsconfig.test.json",
           "./tsconfig.node.json",
+          "./tsconfig.compute.json",
           "./tsconfig.web.json",
           "./tsconfig.web-test.json",
           "./tsconfig.web-fixture.json",

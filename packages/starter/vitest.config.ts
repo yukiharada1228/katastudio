@@ -20,7 +20,7 @@ export default defineConfig({
         test: {
           name: "workers",
           include: ["test/**/*.test.ts"],
-          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "test/quality/**", "test/contract/**", "**/node_modules/**"],
+          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "test/quality/**", "test/contract/**", "test/compute/**", "**/node_modules/**"],
           // The tests run inside workerd, which has no access to a module cache on the host disk.
           fsModuleCache: false,
           // The first request in a fresh workerd isolate compiles the whole app; on a busy machine that alone can take over 5s.
@@ -61,6 +61,20 @@ export default defineConfig({
           name: "contract",
           environment: "node",
           include: ["test/contract/**/*.test.ts"],
+          fileParallelism: false,
+          testTimeout: 180_000,
+          hookTimeout: 180_000,
+        },
+      },
+      {
+        // The optional Python compute service (E11-02): the platform HTTP client against a mocked service (MSW), the
+        // client generator, the module's migration through the db scripts, and one run against the real service
+        // started with uv (skipped when uv or packages/starter-python is not there, unless
+        // KATA_REQUIRE_PYTHON_COMPUTE=1). Node, because MSW, uv and the db scripts need it.
+        test: {
+          name: "compute",
+          environment: "node",
+          include: ["test/compute/**/*.test.ts"],
           fileParallelism: false,
           testTimeout: 180_000,
           hookTimeout: 180_000,
