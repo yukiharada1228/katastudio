@@ -9,6 +9,8 @@
 // - Commands are discovered from src/commands/ (one file per command exporting `command`), so a new command never
 //   edits this file.
 // - The CLI does not depend on the Studio management API, the network or Claude Code.
+// - Inside a project, every invocation of a contract command appends one redacted record to the local operation log
+//   (src/oplog.ts, E37-06, ADR-030). A failure to write it never changes the result; it is a warning on stderr.
 import { randomBytes } from 'node:crypto';
 import { readdirSync } from 'node:fs';
 import { parseArgs } from 'node:util';
@@ -17,6 +19,7 @@ import { EXIT_CODE_TABLE, STATUS_EXIT_CODE } from './contracts/exit-codes.ts';
 import { COMMANDS, CommandOutputSchema, OUTPUT_SCHEMA_VERSION, type CommandOutput, type Diagnostic } from './contracts/output.ts';
 import type { CommandArgs, CommandDefinition, CommandName, CommandResult } from './cli/command.ts';
 import { findProjectRoot, PROJECT_MARKERS, readRevision } from './cli/project.ts';
+import { appendOperation, defaultSafeValues, detectInvoker, redactArgs, type ProcessEnv } from './oplog.ts';
 import { BUNDLED_REGISTRY } from './registry/pinned.ts';
 import { verifyBundledRegistry, type BundledRegistryRef } from './registry/verify.ts';
 
@@ -28,6 +31,12 @@ export interface RunEnvironment {
   registry?: BundledRegistryRef;
   /** Tests only: a fixed operation ID for golden output. */
   operationId?: string;
+  /** Process environment, read only for the operation log's invoker markers and redaction. Default: process.env. */
+  env?: ProcessEnv;
+  /** Whether stdin is a terminal (operation log). Default: process.stdin.isTTY. */
+  stdinIsTTY?: boolean;
+  /** Clock (operation log). Default: the system clock. */
+  now?: () => Date;
 }
 
 const EXIT_CODE_MEANINGS: Record<number, string> = {
@@ -156,6 +165,8 @@ export async function run(argv: string[], env: RunEnvironment): Promise<number> 
     return STATUS_EXIT_CODE['invalid-input'];
   }
 
+  const now = env.now ?? (() => new Date());
+  const startedAt = now();
   const projectRoot = findProjectRoot(env.cwd);
   const result = await execute(command, name, argv, env, projectRoot);
   const output: CommandOutput = {
@@ -177,7 +188,41 @@ export async function run(argv: string[], env: RunEnvironment): Promise<number> 
     if (command && checked.status === result.status && checked.data !== undefined) for (const line of command.render(result)) env.stdout(`${line}\n`);
     for (const d of checked.diagnostics) env.stderr(renderDiagnostic(d));
   }
+  if (projectRoot !== null) recordOperation(projectRoot, argv, command, checked, startedAt, now(), env);
   return checked.exitCode;
+}
+
+/** Appends the operation to the project's local log (E37-06). Never throws and never changes the result. */
+function recordOperation(
+  projectRoot: string,
+  argv: string[],
+  command: CommandDefinition | undefined,
+  output: CommandOutput,
+  startedAt: Date,
+  endedAt: Date,
+  env: RunEnvironment,
+): void {
+  try {
+    const processEnv = env.env ?? process.env;
+    // A command this version does not implement has no option table yet; the contract's --dry-run is still kept.
+    const options = { ...(command?.options ?? { 'dry-run': { type: 'boolean' as const } }), ...GLOBAL_OPTIONS };
+    const result = appendOperation(projectRoot, {
+      v: 1,
+      ts: startedAt.toISOString(),
+      operationId: output.operationId,
+      command: output.command,
+      args: redactArgs(argv, { options, safeValues: defaultSafeValues() }, processEnv),
+      status: output.status,
+      exitCode: output.exitCode,
+      dryRun: output.dryRun,
+      planDigest: output.planDigest,
+      durationMs: Math.max(0, Math.round(endedAt.getTime() - startedAt.getTime())),
+      invoker: detectInvoker(processEnv, env.stdinIsTTY ?? process.stdin.isTTY === true),
+    });
+    if (!result.ok) env.stderr(`kata: warning: the operation log (.studio/logs) was not written (${result.reason}); the result above is unchanged\n`);
+  } catch {
+    env.stderr('kata: warning: the operation log (.studio/logs) was not written (error); the result above is unchanged\n');
+  }
 }
 
 async function execute(
