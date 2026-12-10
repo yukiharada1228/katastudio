@@ -10,6 +10,6 @@
     "E15-01"
   ],
   "expectations": [
-    "判別可能union `Order` の3状態と、関数の入出力型から pending → paid、paid → shipped の遷移候補（state-transition）を出す。実行時の到達可能性とは区別する"
+    "（E15-01、ADR-007の規約で確定）マーカーの無い判別可能unionと `function` 宣言は、規約外の場所（`src/domain/`。ADR-041の `packages/modules/<context>/domain/` ではない）にあるため業務要素にも遷移候補にもせず、6件のexportを `domain/unclassified/outside-layout` として列挙する。union・命名から状態と遷移を推測しない（E10-04: 判別可能union方式は過検出・種別の誤りがあった）。マーカーで書いた遷移の境界例は `tests/fixtures/analyzer-domain/transitions`"
   ]
 }

@@ -11,7 +11,7 @@
     "E16-01"
   ],
   "expectations": [
-    "予約（Reservation）のentity・value object・operation・errorを明示宣言どおりに抽出する（E15-01）",
+    "（E15-01、ADR-007の規約で確定）このprojectはkitのマーカーもADR-041の配置も持たないため、Domain要素は0件で、`src/domain/` の5件のexportを `domain/unclassified/outside-layout` として列挙する。明示宣言の抽出（entity・value object・operation・error・遷移候補）は `packages/starter/test/fixtures/booking`（`tests/fixtures/analyzer-domain/starter-booking`）と `tests/fixtures/analyzer-domain/markers` のgoldenで確かめる（project/ を変えるとE16-01のgoldenとrevisionが変わるため、ここでは書き換えない）",
     "application → domain のimportだけがあり、依存規則違反は0件（E16-01）"
   ]
 }

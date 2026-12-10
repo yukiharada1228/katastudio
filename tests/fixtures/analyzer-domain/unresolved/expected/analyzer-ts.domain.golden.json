@@ -1,0 +1,194 @@
+{
+  "contexts": [
+    {
+      "files": [
+        "packages/modules/orders/domain/broken.ts",
+        "packages/modules/orders/domain/order.ts"
+      ],
+      "name": "orders"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "domain/file/parse-error",
+      "message": "syntax error, its declarations are not known: TS1109: Expression expected.",
+      "path": "packages/modules/orders/domain/broken.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 6,
+        "startColumn": 24,
+        "startLine": 6
+      },
+      "severity": "warning",
+      "symbol": null
+    },
+    {
+      "code": "domain/unclassified/unresolved-type",
+      "message": "the type Entity<'Order', { readonly id: string }> does not resolve, so whether it is a marker is unknown",
+      "path": "packages/modules/orders/domain/order.ts",
+      "range": {
+        "endColumn": 18,
+        "endLine": 8,
+        "startColumn": 13,
+        "startLine": 8
+      },
+      "severity": "warning",
+      "symbol": "Order"
+    },
+    {
+      "code": "domain/transition/unresolved-input",
+      "message": "input member Missing cannot be resolved to a declared state: no candidate from it",
+      "path": "packages/modules/orders/domain/order.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 14,
+        "startColumn": 14,
+        "startLine": 14
+      },
+      "severity": "warning",
+      "symbol": "closeOrder"
+    },
+    {
+      "code": "domain/transition/unresolved-input",
+      "message": "input member Missing cannot be resolved to a declared state: no candidate from it",
+      "path": "packages/modules/orders/domain/order.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 17,
+        "startColumn": 14,
+        "startLine": 17
+      },
+      "severity": "warning",
+      "symbol": "archiveOrder"
+    }
+  ],
+  "elements": [
+    {
+      "context": "orders",
+      "declaredName": "Order",
+      "id": "packages/modules/orders/domain/order.ts#OpenOrder",
+      "kind": "state",
+      "name": "OpenOrder",
+      "path": "packages/modules/orders/domain/order.ts",
+      "range": {
+        "endColumn": 22,
+        "endLine": 10,
+        "startColumn": 13,
+        "startLine": 10
+      }
+    },
+    {
+      "context": "orders",
+      "declaredName": "Order",
+      "id": "packages/modules/orders/domain/order.ts#ClosedOrder",
+      "kind": "state",
+      "name": "ClosedOrder",
+      "path": "packages/modules/orders/domain/order.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 11,
+        "startColumn": 13,
+        "startLine": 11
+      }
+    },
+    {
+      "context": "orders",
+      "declaredName": null,
+      "id": "packages/modules/orders/domain/order.ts#closeOrder",
+      "kind": "operation",
+      "name": "closeOrder",
+      "path": "packages/modules/orders/domain/order.ts",
+      "range": {
+        "endColumn": 24,
+        "endLine": 14,
+        "startColumn": 14,
+        "startLine": 14
+      }
+    },
+    {
+      "context": "orders",
+      "declaredName": null,
+      "id": "packages/modules/orders/domain/order.ts#archiveOrder",
+      "kind": "operation",
+      "name": "archiveOrder",
+      "path": "packages/modules/orders/domain/order.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 17,
+        "startColumn": 14,
+        "startLine": 17
+      }
+    }
+  ],
+  "kit": {
+    "found": true,
+    "path": "packages/shared/domain-kit.ts"
+  },
+  "notEvaluated": [
+    "guard-conditions",
+    "invariants"
+  ],
+  "operations": [
+    {
+      "element": "packages/modules/orders/domain/order.ts#archiveOrder",
+      "error": [
+        {
+          "element": null,
+          "name": "never"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/orders/domain/order.ts#OpenOrder",
+          "name": "OpenOrder"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/orders/domain/order.ts#ClosedOrder",
+          "name": "ClosedOrder"
+        }
+      ],
+      "signature": {
+        "error": "never",
+        "input": "OpenOrder | Missing",
+        "output": "ClosedOrder"
+      }
+    },
+    {
+      "element": "packages/modules/orders/domain/order.ts#closeOrder",
+      "error": [
+        {
+          "element": null,
+          "name": "never"
+        }
+      ],
+      "input": [],
+      "output": [
+        {
+          "element": "packages/modules/orders/domain/order.ts#ClosedOrder",
+          "name": "ClosedOrder"
+        }
+      ],
+      "signature": {
+        "error": "never",
+        "input": "Missing",
+        "output": "ClosedOrder"
+      }
+    }
+  ],
+  "revision": "sha256:d8eb76e1c6a47db6f760698fb941b9993655f3a67aa734a22f4cdac03087e3e2",
+  "revisionPartial": false,
+  "status": "partial",
+  "transitions": [
+    {
+      "context": "orders",
+      "derivation": "declared-signature",
+      "from": "packages/modules/orders/domain/order.ts#OpenOrder",
+      "kind": "candidate",
+      "operation": "packages/modules/orders/domain/order.ts#archiveOrder",
+      "to": "packages/modules/orders/domain/order.ts#ClosedOrder"
+    }
+  ],
+  "tsconfig": "tsconfig.json"
+}

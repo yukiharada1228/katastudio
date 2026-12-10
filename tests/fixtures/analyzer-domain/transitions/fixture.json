@@ -1,0 +1,15 @@
+{
+  "id": "transitions",
+  "title": "Transition derivation edge cases (E10-04 c-marker-transitions plus E15-01 additions)",
+  "issue": "E15-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "the 9 edges and 5 diagnostics of spikes/e10-04/src/truth.ts TRANSITION_EDGES",
+    "walkIn (interface input without heritage) and restoreBooking (string input): creation ∅->Pending",
+    "rushBooking (interface extending a state), finishBooking (indexed access), splitBooking (array), loopBooking (alias cycle): domain/transition/unresolved-output",
+    "halfBooking (Operation with two type arguments): domain/transition/undeclared-signature",
+    "describeBooking: a state input to a string output is an I/O pair only"
+  ]
+}

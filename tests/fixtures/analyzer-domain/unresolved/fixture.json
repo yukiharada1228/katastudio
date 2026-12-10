@@ -1,0 +1,14 @@
+{
+  "id": "unresolved",
+  "title": "Declarations whose types do not resolve (Test Plan failure)",
+  "issue": "E15-01",
+  "analyzers": [
+    "analyzer-ts"
+  ],
+  "expectations": [
+    "Order (Entity imported from a missing file): domain/unclassified/unresolved-type (warning), not an element",
+    "closeOrder (unresolved input): domain/transition/unresolved-input, no creation edge",
+    "archiveOrder (OpenOrder | Missing): the edge OpenOrder->ClosedOrder and domain/transition/unresolved-input",
+    "broken.ts: domain/file/parse-error, its declarations are not known; the report is partial"
+  ]
+}

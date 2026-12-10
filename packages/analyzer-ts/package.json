@@ -2,7 +2,7 @@
   "name": "@katastudio/analyzer-ts",
   "version": "0.0.0",
   "private": true,
-  "description": "TypeScript analyzer: import edges (runtime / type-only), module x layer classification and dependency-rule diagnostics for architecture/rules.json",
+  "description": "TypeScript analyzer: import edges (runtime / type-only), module x layer classification and dependency-rule diagnostics for architecture/rules.json; explicitly declared domain elements and transition candidates (ADR-007)",
   "license": "MIT",
   "type": "module",
   "engines": {

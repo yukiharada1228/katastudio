@@ -1,0 +1,298 @@
+{
+  "contexts": [
+    {
+      "files": [
+        "packages/modules/booking/domain/booking.ts"
+      ],
+      "name": "booking"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "domain/unclassified/no-marker",
+      "message": "no marker of the domain kit: not shown as a business element",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 32,
+        "endLine": 32,
+        "startColumn": 18,
+        "startLine": 32
+      },
+      "severity": "info",
+      "symbol": "BookingRequest"
+    },
+    {
+      "code": "domain/unclassified/no-marker",
+      "message": "no marker of the domain kit: not shown as a business element",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 35,
+        "endLine": 60,
+        "startColumn": 18,
+        "startLine": 60
+      },
+      "severity": "info",
+      "symbol": "RescheduleRequest"
+    },
+    {
+      "code": "domain/transition/unresolved-input",
+      "message": "input member { readonly booking: ActiveBooking; readonly change: RescheduleRequest } cannot be resolved to a declared state: no candidate from it",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 37,
+        "endLine": 66,
+        "startColumn": 14,
+        "startLine": 66
+      },
+      "severity": "warning",
+      "symbol": "rescheduleActiveBooking"
+    }
+  ],
+  "elements": [
+    {
+      "context": "booking",
+      "declaredName": "BookingId",
+      "id": "packages/modules/booking/domain/booking.ts#BookingId",
+      "kind": "value-object",
+      "name": "BookingId",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 22,
+        "endLine": 8,
+        "startColumn": 13,
+        "startLine": 8
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Slot",
+      "id": "packages/modules/booking/domain/booking.ts#Slot",
+      "kind": "value-object",
+      "name": "Slot",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 17,
+        "endLine": 10,
+        "startColumn": 13,
+        "startLine": 10
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "PartySize",
+      "id": "packages/modules/booking/domain/booking.ts#PartySize",
+      "kind": "value-object",
+      "name": "PartySize",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 22,
+        "endLine": 11,
+        "startColumn": 13,
+        "startLine": 11
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+      "kind": "state",
+      "name": "ActiveBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 19,
+        "startColumn": 13,
+        "startLine": 19
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+      "kind": "state",
+      "name": "CancelledBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 29,
+        "endLine": 20,
+        "startColumn": 13,
+        "startLine": 20
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "Booking",
+      "id": "packages/modules/booking/domain/booking.ts#Booking",
+      "kind": "entity",
+      "name": "Booking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 20,
+        "endLine": 21,
+        "startColumn": 13,
+        "startLine": 21
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": "BookingError",
+      "id": "packages/modules/booking/domain/booking.ts#BookingError",
+      "kind": "error",
+      "name": "BookingError",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 25,
+        "endLine": 23,
+        "startColumn": 13,
+        "startLine": 23
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/booking.ts#placeBooking",
+      "kind": "operation",
+      "name": "placeBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 26,
+        "endLine": 52,
+        "startColumn": 14,
+        "startLine": 52
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/booking.ts#rescheduleActiveBooking",
+      "kind": "operation",
+      "name": "rescheduleActiveBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 37,
+        "endLine": 66,
+        "startColumn": 14,
+        "startLine": 66
+      }
+    },
+    {
+      "context": "booking",
+      "declaredName": null,
+      "id": "packages/modules/booking/domain/booking.ts#cancelActiveBooking",
+      "kind": "operation",
+      "name": "cancelActiveBooking",
+      "path": "packages/modules/booking/domain/booking.ts",
+      "range": {
+        "endColumn": 33,
+        "endLine": 80,
+        "startColumn": 14,
+        "startLine": 80
+      }
+    }
+  ],
+  "kit": {
+    "found": true,
+    "path": "packages/shared/domain-kit.ts"
+  },
+  "notEvaluated": [
+    "guard-conditions",
+    "invariants"
+  ],
+  "operations": [
+    {
+      "element": "packages/modules/booking/domain/booking.ts#cancelActiveBooking",
+      "error": [
+        {
+          "element": null,
+          "name": "never"
+        }
+      ],
+      "input": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+          "name": "ActiveBooking"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#CancelledBooking",
+          "name": "CancelledBooking"
+        }
+      ],
+      "signature": {
+        "error": "never",
+        "input": "ActiveBooking",
+        "output": "CancelledBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/booking.ts#placeBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [
+        {
+          "element": null,
+          "name": "BookingRequest"
+        }
+      ],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+          "name": "ActiveBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "BookingRequest",
+        "output": "ActiveBooking"
+      }
+    },
+    {
+      "element": "packages/modules/booking/domain/booking.ts#rescheduleActiveBooking",
+      "error": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#BookingError",
+          "name": "BookingError"
+        }
+      ],
+      "input": [],
+      "output": [
+        {
+          "element": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+          "name": "ActiveBooking"
+        }
+      ],
+      "signature": {
+        "error": "BookingError",
+        "input": "{ readonly booking: ActiveBooking; readonly change: RescheduleRequest }",
+        "output": "ActiveBooking"
+      }
+    }
+  ],
+  "revision": "<revision of packages/starter/test/fixtures/booking>",
+  "revisionPartial": true,
+  "status": "partial",
+  "transitions": [
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": "packages/modules/booking/domain/booking.ts#ActiveBooking",
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/booking.ts#cancelActiveBooking",
+      "to": "packages/modules/booking/domain/booking.ts#CancelledBooking"
+    },
+    {
+      "context": "booking",
+      "derivation": "declared-signature",
+      "from": null,
+      "kind": "candidate",
+      "operation": "packages/modules/booking/domain/booking.ts#placeBooking",
+      "to": "packages/modules/booking/domain/booking.ts#ActiveBooking"
+    }
+  ],
+  "tsconfig": "../../../tsconfig.inner.json"
+}

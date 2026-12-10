@@ -1,0 +1,19 @@
+{
+  "contexts": [],
+  "diagnostics": [],
+  "elements": [],
+  "kit": {
+    "found": false,
+    "path": "packages/shared/domain-kit.ts"
+  },
+  "notEvaluated": [
+    "guard-conditions",
+    "invariants"
+  ],
+  "operations": [],
+  "revision": "sha256:653fdad87ecc3841720931a878444ac3ef89d04af91c867b667795a59e3c92ee",
+  "revisionPartial": false,
+  "status": "complete",
+  "transitions": [],
+  "tsconfig": "tsconfig.json"
+}
