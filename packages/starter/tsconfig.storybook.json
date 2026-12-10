@@ -1,0 +1,14 @@
+{
+  // Storybook config and stories only. skipLibCheck is true here and nowhere else in the web code: the type
+  // definitions of Storybook 10.6.9 (@storybook/react) fail under TypeScript 6.0.2 and 7.0.2 (ADR-032 (14),
+  // E39-06). Everything a story imports from the app is also checked by tsconfig.web.json with skipLibCheck false.
+  "extends": "./tsconfig.web.json",
+  "compilerOptions": {
+    "types": ["vite/client", "node"],
+    "skipLibCheck": true,
+    // vitest.storybook.config.ts imports .storybook/vite.config.ts with its extension (Vite's native config loader).
+    "allowImportingTsExtensions": true
+  },
+  "include": [".storybook/**/*.ts", ".storybook/**/*.tsx", "**/*.stories.ts", "**/*.stories.tsx", "vitest.storybook.config.ts"],
+  "exclude": ["node_modules", "dist", "storybook-static"]
+}

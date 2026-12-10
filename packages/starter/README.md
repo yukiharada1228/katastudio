@@ -2,8 +2,8 @@
 
 The template of a KataStudio generated app. This version holds the API base only: a Hono app on Cloudflare
 Workers (run locally with workerd), tRPC procedures with Zod input/output, the error contract and the
-composition root, and the persistence base (Drizzle on a local D1 database). The web app, the initial
-migration, authentication and the quality setup are added by later steps.
+composition root, and the persistence base (Drizzle on a local D1 database). The quality setup is in place.
+The web app, the initial migration and authentication are added by later steps.
 
 ## Layout (ADR-041)
 
@@ -76,11 +76,41 @@ Rules (ADR-019, ADR-005 condition (5)):
 
 ```sh
 npm ci            # .npmrc keeps dependency install scripts off
-npm run typecheck
+npm run typecheck # native TypeScript 7 (`tsc`) on every tsconfig, see "Quality setup"
 npm run lint
 npm test          # API and adapters inside workerd with a local D1 database; domain and use-cases in Node
-                  # without I/O (*.unit.test.ts); boundary checks on a copy of the template (test/boundaries)
+                  # without I/O (*.unit.test.ts); boundary checks on a copy of the template (test/boundaries);
+                  # web components in jsdom with Testing Library (*.test.tsx); quality checks (test/quality)
 npm run build     # wrangler deploy --dry-run --outdir dist (bundles locally, uploads nothing)
+npm run build-storybook   # static Storybook in storybook-static/ (telemetry off)
+npx playwright install chromium   # once, for the story tests
+npm run test:storybook    # every story as a browser test in headless Chromium: play functions and accessibility
+npm run storybook         # Storybook dev server on 127.0.0.1:6006 (update check off: --no-version-updates)
 ```
+
+## Quality setup (E38-03)
+
+All versions are fixed by `dependency-allowlist.json` (ADR-031).
+
+- TypeScript: `tsc` is the native TypeScript 7 (`@typescript/native`); ESLint (typescript-eslint) uses the
+  TypeScript 6 API (`typescript`, an alias of `@typescript/typescript6`, which every `typescript` peer resolves to
+  through `overrides`).
+- tsconfig files: `tsconfig.json` (Workers code), `tsconfig.inner.json` (inner layers), `tsconfig.test.json`
+  (workerd tests), `tsconfig.node.json` (tool configs and Node tests), `tsconfig.web.json` (web app code, DOM,
+  `skipLibCheck: false`), `tsconfig.web-test.json` (web tests), `tsconfig.storybook.json` (`.storybook` and stories;
+  the only web config with `skipLibCheck: true`, because Storybook's own type definitions fail to check).
+- ESLint: type-aware typescript-eslint everywhere, plus React hooks, fast-refresh and browser globals for
+  `apps/web`, `test/web` and `.storybook`.
+- Vitest projects (`vitest.config.ts`): `workers`, `unit`, `boundaries`, `quality`, `web` (jsdom,
+  `test/web/setup.ts` registers the jest-dom matchers). Stories run through `vitest.storybook.config.ts`
+  (`@storybook/addon-vitest`, `@vitest/browser-playwright`).
+- Storybook 10 (`.storybook/`): React + Vite with the docs, a11y (`test: "error"`) and vitest addons. Stories are
+  read from `apps/web/src` and `test/web`.
+- CSS: Tailwind CSS v4 through PostCSS (`postcss.config.mjs`). The app's CSS entry comes with the design system.
+- `storybook dev` checks storybook.js.org for a new version once a day unless `--no-version-updates` is given
+  (telemetry settings do not stop it). The `storybook` script passes it; keep it when you change the script.
+- Use only `storybook dev` and `storybook build` (the npm scripts). Other Storybook subcommands (`--version`, `add`,
+  `upgrade`, `init`, …) download `@storybook/cli` or `create-storybook` through npx, outside the lockfile.
+- `test/web/probe/` is a small component with a test and stories that exercise all of the above. It is not app code.
 
 Everything runs locally. No Cloudflare account, login or remote resource is used.

@@ -12,6 +12,10 @@
     "workerd": {
       "run": false,
       "reason": "packages/starter (via wrangler/miniflare and @cloudflare/vitest-plugin). postinstall `node install.js` (1.20261119.1, 1.20261123.1) does the same as esbuild's for @cloudflare/workerd-<platform>: check, download outside the lockfile if missing, optimize. The runtime resolves the platform package without it: the starter tests run inside workerd with ignore-scripts (E09-02)."
+    },
+    "@swc/core": {
+      "run": false,
+      "reason": "packages/starter (via @vitejs/plugin-react-swc, E38-03). postinstall `node postinstall.js` (1.16.30) loads the platform binding @swc/core-<platform> (an optional dependency in the lockfile, installed by npm ci) and only if that fails runs `npm install @swc/wasm` outside the lockfile. The binding loads without it: the starter's jsdom tests, Storybook build and story tests pass with ignore-scripts (E38-03)."
     }
   },
   "audit": {
