@@ -10,9 +10,9 @@
  "rules": "ADR-005 condition (1); scripts/framework/starter_provenance.py (same conditions as spikes/e09-03/tools/provenance.py)",
  "license_note": "Copied parts are the author's own VideoQ code, which the author permitted to be provided under MIT (LICENSING.md, ADR-049). Files with non-author commits or lines, or with AI-tool Co-authored-by trailers, were not copied.",
  "counts": {
-  "verbatim": 4,
+  "verbatim": 3,
   "split": 5,
-  "new": 74,
+  "new": 73,
   "not-source": 2
  },
  "files": [
@@ -80,7 +80,7 @@
   },
   {
    "path": "apps/api/src/composition.ts",
-   "local_sha256": "94d7d9097baba76cb2639a420db5d653b4c24e6248054b5cf3cf9724601d6b0b",
+   "local_sha256": "49790c9229693c28a4786abb99874523d4eeec9f51aceb853f816ee6f783bee1",
    "mode": "new",
    "lines_also_in_videoq": [
     {
@@ -191,26 +191,8 @@
    "lines_also_in_videoq": []
   },
   {
-   "path": "packages/platform/db/d1-connection.ts",
-   "local_sha256": "94ba39cb2703a797d6f39df71cda4397d68e27fc708e5675a73367e6fd13f60e",
-   "mode": "verbatim",
-   "source": {
-    "repository": "videoq-jp/videoq",
-    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
-    "path": "apps/api/src/db/d1/connection.ts",
-    "sha256": "94ba39cb2703a797d6f39df71cda4397d68e27fc708e5675a73367e6fd13f60e"
-   },
-   "inventory": {
-    "row": "apps/api/src/db/d1/",
-    "classification": "core",
-    "extraction": "whole"
-   },
-   "non_author_check": "clean",
-   "coauthored_by_trailers": []
-  },
-  {
    "path": "packages/platform/db/db.ts",
-   "local_sha256": "1bbf55d0d01304d20d4b407bbf764a71b31800b923c93cec9c606d94bc92b8b7",
+   "local_sha256": "12f7fecd452e9fcbcaba3a36b490efc9b6cdc961104d6c8ee1b34af6f5762140",
    "mode": "new",
    "lines_also_in_videoq": []
   },
@@ -462,7 +444,7 @@
   },
   {
    "path": "test/booking-fixture.test.ts",
-   "local_sha256": "613179b5ef6b460d18f3d9b93147659e5eb2e7e1b8b92c093ec9c344b040caf5",
+   "local_sha256": "3755deb8983d32d9d9d478bfcdfea73e6bf4302850065c5c3e414dde77ea1fa1",
    "mode": "new",
    "lines_also_in_videoq": [
     {
@@ -478,31 +460,31 @@
      "videoq_file": "apps/api/test/search-worker-core.test.ts"
     },
     {
-     "line": 57,
+     "line": 58,
      "videoq_file": "apps/api/test/chat-send.test.ts"
-    },
-    {
-     "line": 63,
-     "videoq_file": "apps/api/test/chat-history.test.ts"
     },
     {
      "line": 64,
-     "videoq_file": "apps/api/test/workers-ai-visual.live.test.ts"
-    },
-    {
-     "line": 100,
-     "videoq_file": "apps/api/test/admin.test.ts"
-    },
-    {
-     "line": 106,
      "videoq_file": "apps/api/test/chat-history.test.ts"
     },
     {
-     "line": 127,
-     "videoq_file": "apps/api/test/chat-send.test.ts"
+     "line": 65,
+     "videoq_file": "apps/api/test/workers-ai-visual.live.test.ts"
+    },
+    {
+     "line": 101,
+     "videoq_file": "apps/api/test/admin.test.ts"
+    },
+    {
+     "line": 107,
+     "videoq_file": "apps/api/test/chat-history.test.ts"
     },
     {
      "line": 128,
+     "videoq_file": "apps/api/test/chat-send.test.ts"
+    },
+    {
+     "line": 129,
      "videoq_file": "apps/api/src/lib/sqs.ts"
     }
    ]
@@ -532,7 +514,7 @@
   },
   {
    "path": "test/composition.test.ts",
-   "local_sha256": "aa4c1b09414018354fdc2dfca59ad9175e867b356feabe241bf5323e0b809e6b",
+   "local_sha256": "f5d52e92b2e402ce3ca874326c33215222aaf58e30efc13b34436b98cb7caf20",
    "mode": "new",
    "lines_also_in_videoq": [
     {
@@ -548,11 +530,11 @@
      "videoq_file": "apps/api/test/search-worker-core.test.ts"
     },
     {
-     "line": 44,
+     "line": 45,
      "videoq_file": "apps/api/test/admin.test.ts"
     },
     {
-     "line": 45,
+     "line": 46,
      "videoq_file": "apps/api/test/chat-send.test.ts"
     }
    ]
@@ -804,7 +786,7 @@
   },
   {
    "path": "test/fixtures/booking/packages/modules/booking/test/booking-repository.test.ts",
-   "local_sha256": "58f121882fd26631e072a56be1deb9e730aa7fd0964e5f05d7e34558e8adaec7",
+   "local_sha256": "c20abec2ce66539b670d75484deb2698883e5eac87214a100b75b0db7ca2967f",
    "mode": "new",
    "lines_also_in_videoq": [
     {
@@ -816,7 +798,11 @@
      "videoq_file": "apps/api/src/db/schema/lms.ts"
     },
     {
-     "line": 6,
+     "line": 5,
+     "videoq_file": "apps/api/src/db/d1/connection.ts"
+    },
+    {
+     "line": 7,
      "videoq_file": "apps/api/test/auth-rate-limit.test.ts"
     },
     {
@@ -867,12 +853,6 @@
   {
    "path": "test/fixtures/booking/packages/platform/db/d1-binding.ts",
    "local_sha256": "ac2e91d4375d00a2366b5f66d80df466567cd8d00027a7841182230cc0f5b49f",
-   "mode": "new",
-   "lines_also_in_videoq": []
-  },
-  {
-   "path": "test/fixtures/booking/packages/platform/db/d1-connection.ts",
-   "local_sha256": "daf439afcda3e27be1c7dc74fdacfc050d2c38f22ddbe43826bc989eccc81866",
    "mode": "new",
    "lines_also_in_videoq": []
   },

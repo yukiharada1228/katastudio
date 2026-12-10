@@ -5,8 +5,9 @@
 # usage: sh scripts/framework/starter_db_policy.sh [--negative]
 # needs: (cd packages/starter && npm ci --ignore-scripts) and (cd spikes/e29-07 && npm ci --ignore-scripts)
 # prints the checker's JSON and "exit=<code>" (0: no finding). --negative appends known violations to the copy
-# (db.transaction, db.run + sql.raw, D1 binding prepare/run, db.$client, and E09-02's createD1Connection(env.DB) in
-# the composition root) to show that the run sees the files; it must exit 1 with one finding per violation.
+# (db.transaction, db.run + sql.raw, D1 binding prepare/run, db.$client, a D1 binding passed to a helper outside
+# drizzle() in the composition root, and a drizzle-orm/d1 import outside it) to show that the run sees the files;
+# it must exit 1 with one finding per violation.
 set -eu
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 OUT=$(mktemp -d)
@@ -27,14 +28,13 @@ cat > "$OUT/tsconfig.json" <<'JSON'
   "include": ["apps/api/src/**/*.ts", "packages/**/*.ts", "test/fixtures/booking/**/*.ts"]
 }
 JSON
-# ADR-019 D-3: sql fragments in persistence adapters and schema files only; D-2 (a)/(e): the composition root.
-# packages/platform/db/d1-connection.ts (E09-02, VideoQ connection.ts) imports drizzle-orm/d1, so it is listed
-# with the composition root.
+# ADR-019 D-3: sql fragments in persistence adapters and schema files only; D-2 (a)/(e): the composition root
+# (apps/api/src/composition.ts) is the only file that imports drizzle-orm/d1 and passes the binding.
 cat > "$OUT/db-policy.config.json" <<JSON
 {
   "persistence": ["$F/packages/modules/booking/adapters/drizzle-booking-repository.ts", "$F/packages/modules/booking/adapters/in-memory-booking-repository.ts"],
   "schema": ["packages/platform/db/mutation-receipts.ts", "$F/packages/modules/booking/adapters/schema.ts", "$F/packages/platform/db/mutation-receipts.ts", "$F/apps/api/src/db-schema.ts"],
-  "compositionRoot": ["apps/api/src/composition.ts", "packages/platform/db/d1-connection.ts", "$F/apps/api/src/composition.ts", "$F/packages/platform/db/d1-connection.ts"]
+  "compositionRoot": ["apps/api/src/composition.ts", "$F/apps/api/src/composition.ts"]
 }
 JSON
 if [ "${1:-}" = "--negative" ]; then
@@ -46,6 +46,10 @@ export async function negatives(db: Db, d1: D1Database, input: string) {
   return db.$client;
 }
 TS
+  # E09-02's createD1Connection(database) helper, removed in E09-05: called with the binding from the composition
+  # root (d1-binding-escape) and importing drizzle-orm/d1 from packages/platform (driver-import)
+  printf '%s\n' 'import type { D1Database } from "@cloudflare/workers-types";' 'import { drizzle } from "drizzle-orm/d1";' \
+    'export const createD1Connection = (database: D1Database) => drizzle(database);' > "$OUT/packages/platform/db/d1-connection.ts"
   printf '%s\n' 'import { createD1Connection } from "../../../packages/platform/db/d1-connection";' \
     'export const negative = (env: Bindings) => createD1Connection(env.DB);' >> "$OUT/apps/api/src/composition.ts"
 fi

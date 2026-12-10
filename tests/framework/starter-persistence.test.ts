@@ -28,9 +28,10 @@ const APP_SOURCE = /^(?:test\/fixtures\/[^/]+\/)?(?:apps\/api\/src|packages)\/.+
 const isPersistenceSource = (f: string) => CODE.test(f) && APP_SOURCE.test(f) && !/\/test\//.test(f.replace(/^test\/fixtures\/[^/]+\//, ''));
 /** ADR-019 D-3: sql fragments only in persistence adapters and Drizzle schema files (the modules' adapters). */
 const SQL_ALLOWED = /^(?:test\/fixtures\/[^/]+\/)?packages\/modules\/[^/]+\/adapters\/(?!router\.ts)[^/]+\.ts$/;
-/** Files that may name the D1 binding type: the bindings and the connection factory (drizzle(database)). */
-const D1_TYPE_ALLOWED = /^(?:test\/fixtures\/[^/]+\/)?(?:apps\/api\/src\/bindings\.ts|packages\/platform\/db\/d1-connection\.ts)$/;
-const COMPOSITION_ROOT = /^(?:test\/fixtures\/[^/]+\/)?(?:apps\/api\/src\/composition\.ts|packages\/platform\/db\/d1-connection\.ts)$/;
+/** The only file that may name the D1 binding type: the bindings. */
+const D1_TYPE_ALLOWED = /^(?:test\/fixtures\/[^/]+\/)?apps\/api\/src\/bindings\.ts$/;
+/** ADR-019 D-2 (a)/(e): the composition root, the only file that imports drizzle-orm/d1 and passes the binding. */
+const COMPOSITION_ROOT = /^(?:test\/fixtures\/[^/]+\/)?apps\/api\/src\/composition\.ts$/;
 
 function persistenceViolations(tree: Tree): string[] {
   const found: string[] = [];
@@ -50,7 +51,7 @@ function persistenceViolations(tree: Tree): string[] {
     hit('driver import', /from\s+["'](?:node:sqlite|better-sqlite3|sqlite3|bun:sqlite|@libsql\/client|pg|postgres|mysql2|miniflare|wrangler)["']/);
     if (!SQL_ALLOWED.test(f)) hit('sql tag outside a persistence adapter or schema', /\bsql\s*`/);
     if (!D1_TYPE_ALLOWED.test(f)) hit('D1 binding type', /\bD1(?:Database|DatabaseSession|PreparedStatement)\b/);
-    // ADR-019 D-2 (e): the driver entry only in the composition root (and the platform's connection factory of E09-02).
+    // ADR-019 D-2 (e): the driver entry only in the composition root.
     if (!COMPOSITION_ROOT.test(f)) hit('drizzle-orm/d1 import', /["']drizzle-orm\/d1["']/);
   }
   return found;
@@ -114,6 +115,13 @@ describe('AT02: persistence sources use the ADR-019 forms only', () => {
     ['test/fixtures/booking/packages/modules/booking/adapters/repo.ts', 'import { drizzle } from "drizzle-orm/d1";', 'drizzle-orm/d1 import'],
   ])('negative: %s with `%s` is reported as %s', (file, line, rule) => {
     expect(persistenceViolations({ [file]: line })).toEqual([`${file}: ${rule}`]);
+  });
+
+  it('negative: a D1 connection helper outside the composition root (E09-02 createD1Connection) is reported', () => {
+    const helper = 'import type { D1Database } from "@cloudflare/workers-types";\nimport { drizzle } from "drizzle-orm/d1";\nexport function createD1Connection(database: D1Database) {\n  return drizzle(database);\n}\n';
+    const file = 'packages/platform/db/d1-connection.ts';
+    expect(persistenceViolations({ [file]: helper })).toEqual([`${file}: D1 binding type`, `${file}: drizzle-orm/d1 import`]);
+    expect(files.filter((f) => /(^|\/)d1-connection\.ts$/.test(f))).toEqual([]);
   });
 
   it('negative: test code and comments are not persistence sources', () => {

@@ -32,6 +32,42 @@ $ sh scripts/framework/starter_db_policy.sh --negative
       }
     },
     {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "drizzle-orm/d1",
+      "message": "drizzle-orm/d1 is a driver/internal entry; only the composition root may import drizzle-orm/d1",
+      "sourcePath": "packages/platform/db/d1-connection.ts",
+      "sourceRange": {
+        "start": {
+          "line": 2,
+          "column": 1
+        },
+        "end": {
+          "line": 2,
+          "column": 42
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-escape",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1-argument",
+      "message": "the D1 binding may only be passed to drizzle() in the composition root",
+      "sourcePath": "packages/platform/db/d1-connection.ts",
+      "sourceRange": {
+        "start": {
+          "line": 3,
+          "column": 69
+        },
+        "end": {
+          "line": 3,
+          "column": 77
+        }
+      }
+    },
+    {
       "ruleId": "db-policy/db-forbidden-member",
       "severity": "error",
       "status": "violation",

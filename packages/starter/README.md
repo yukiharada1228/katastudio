@@ -40,7 +40,7 @@ Drizzle ORM (`drizzle-orm` 1.0.0-rc.6, ADR-016) on the D1 binding `DB`, local on
 
 | Path | Role |
 |---|---|
-| `packages/platform/db/d1-connection.ts`, `db.ts` | `drizzle(database)` and the `Db` type that persistence adapters receive |
+| `packages/platform/db/db.ts` | The `Db` type that persistence adapters receive. Only the composition root (`apps/api/src/composition.ts`) creates the database, with `drizzle(env.DB)`; it is the only file that imports `drizzle-orm/d1` or passes the binding (ADR-019 D-2 (a)/(e)), so there is no connection helper to call |
 | `packages/platform/db/d1-binding.ts` | `MissingD1BindingError`: the composition root throws it when `DB` is not bound, so the API fails by name (logged as `"errorName":"MissingD1BindingError"`, answered with the fixed 500) instead of at the first query |
 | `packages/platform/db/mutation-receipts.ts` | Columns of a guard table for receipt-gated batches. A module that needs one declares `sqliteTable("<module>_mutation_receipts", mutationReceiptColumns())` in its `adapters/schema.ts` |
 | `packages/modules/<context>/adapters/schema.ts` | The module's tables; `apps/api/src/db-schema.ts` re-exports them from each module's `index.ts` |

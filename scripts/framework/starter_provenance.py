@@ -36,7 +36,6 @@ NOT_SOURCE = {
 COPIED = {
     'packages/shared/application-errors.ts': ('apps/api/src/application/errors.ts', None),
     'packages/shared/text-value.ts': ('packages/domain/src/text-value.ts', None),
-    'packages/platform/db/d1-connection.ts': ('apps/api/src/db/d1/connection.ts', None),
     'packages/platform/trpc/transport-limits.ts': ('packages/trpc/src/transport-limits.ts', None),
     'packages/platform/trpc/init.ts': (
         'packages/trpc/src/init.ts',

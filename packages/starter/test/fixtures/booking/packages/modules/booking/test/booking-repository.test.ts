@@ -2,6 +2,7 @@
 // gives the same results. E09-05: the CRUD scenario, the receipt-gated batch and the table DDL.
 import { env } from "cloudflare:test";
 import { sql } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/d1";
 import { getTableConfig } from "drizzle-orm/sqlite-core";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createDrizzleBookingRepository } from "../adapters/drizzle-booking-repository";
@@ -9,12 +10,11 @@ import { createInMemoryBookingRepository } from "../adapters/in-memory-booking-r
 import { bookingChanges, bookingReceipts, bookings } from "../adapters/schema";
 import type { BookingRepository } from "../application/ports";
 import type { ActiveBooking, BookingId, CancelledBooking } from "../domain/booking";
-import { createD1Connection } from "../../../platform/db/d1-connection";
 import { resetBookingsTable } from "./d1-table";
 import { expectedTranscript, runBookingScenario } from "./booking-scenario";
 import { expectedCrudTranscript, runCrudScenario } from "./crud-scenario";
 
-const drizzleRepo = () => createDrizzleBookingRepository(createD1Connection(env.DB));
+const drizzleRepo = () => createDrizzleBookingRepository(drizzle(env.DB));
 const adapters: [string, () => BookingRepository][] = [
   ["in-memory", () => createInMemoryBookingRepository()],
   ["drizzle (local D1)", drizzleRepo],
@@ -95,7 +95,7 @@ describe("CRUD scenario (E09-05)", () => {
 
 describe("receipt-gated batch of the Drizzle adapter (ADR-005 condition (5))", () => {
   it("INSERT … SELECT lists only the selected columns (drizzle-orm 1.0.0-rc.6), so the others take their SQL default", () => {
-    const db = createD1Connection(env.DB);
+    const db = drizzle(env.DB);
     const query = db
       .insert(bookingReceipts)
       .select(db.select({ token: sql<string>`${"t"}`.as("token"), kind: sql<string>`${"k"}`.as("kind"), resourceId: bookings.id }).from(bookings))

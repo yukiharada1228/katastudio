@@ -26,7 +26,8 @@ function recordingD1(target: D1Database): { db: D1Database; calls: string[] } {
 describe("composition root", () => {
   it("creates the Drizzle database from the D1 binding of the environment", () => {
     const platform = createPlatform(env);
-    expect(platform.db.$client).toBe(env.DB);
+    // Db does not expose $client (ADR-019 D-2 (b)); the test reads the runtime property to see the binding.
+    expect(Reflect.get(platform.db, "$client")).toBe(env.DB);
   });
 
   it("injects the platform clock into the use-case", async () => {

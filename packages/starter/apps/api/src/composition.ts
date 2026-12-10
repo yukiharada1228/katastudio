@@ -13,7 +13,7 @@ export interface Platform {
 
 export function createPlatform(env: Bindings): Platform {
   // A missing binding fails here, by name, before any procedure runs (E09-05). The binding itself is only ever
-  // passed to drizzle() here (ADR-019 D-2 (a)); packages/platform/db/d1-connection.ts makes the same database.
+  // passed to drizzle() here (ADR-019 D-2 (a)), and only this file imports drizzle-orm/d1 (D-2 (e)).
   if (!env.DB) throw new MissingD1BindingError("DB");
   return { db: drizzle(env.DB), now: () => new Date() };
 }
