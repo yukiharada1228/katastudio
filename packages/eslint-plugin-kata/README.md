@@ -91,6 +91,7 @@ ESLintのエントリ（`.`）はAnalyzerを読み込まない。
 - 計算された global アクセス（`globalThis['ev' + 'al']`）
 - 計算された名前のモジュールローダー（`process['getBuiltin' + 'Module'](…)`）、型の無い値に入ったローダーを別名で呼ぶこと
 - 型検査の対象外のファイル（checkJsなしの .js、生成物）、依存パッケージ内部のSQL、許容形の中身の意味の正しさ、承認者の真正性
+- typescript-eslint の single run（CI・ESLint CLI）で同じファイルが再parseされる（`--fix` の繰り返し）と、parserは module resolution の無い孤立Programを渡す。そのファイルは検査できないため `unresolved`（api `no-type-information`）になる。型解析の例外も `unresolved`（api `analysis-error`）。db-policyの実行は `--fix` を付けない
 - `// eslint-disable` 系の注釈: ESLintの仕組みで、プラグインからは止められない。db-policyの実行は `noInlineConfig` を有効にする（試験で、有効なら注釈が効かず、無効なら所見が隠れることを確認）
 - Domain／Application が import なしで推論された drizzle-orm の行の型を使うこと: import辺が無いため ORM層境界には現れない。starterでは E29-01 の型検査器（`packages/starter/test/boundaries/orm-types.test.ts`）が検出する
 

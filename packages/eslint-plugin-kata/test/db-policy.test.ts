@@ -151,6 +151,24 @@ describe('runs that change the configuration', () => {
     assert.ok(r.messages.every((m) => m.ruleId === 'db-policy/sql-layer'));
   });
 
+  // typescript-eslint, in one single run (CI, the ESLint CLI), re-parses a file it has seen as an isolated program
+  // without module resolution (meant for --fix cycles). The rules must not pass such a file.
+  test('failure: an isolated re-parse in a single run is unresolved, not a pass', async () => {
+    const before = process.env['TSESTREE_SINGLE_RUN'];
+    process.env['TSESTREE_SINGLE_RUN'] = 'true';
+    try {
+      const opts = { patterns: [`${ADAPTERS}/neg-forbidden-api.ts`], parserOptions: { project: './tsconfig.json', tsconfigRootDir: APP } };
+      const first = await lint(opts);
+      assert.ok(first.messages.some((m) => m.ruleId === 'db-policy/db-forbidden-member'), 'first parse uses the project');
+      const second = await lint(opts);
+      assert.deepEqual(second.messages.map(keyOf), [`${ADAPTERS}/neg-forbidden-api.ts:1:db-policy/unresolved`]);
+      assert.match(second.messages[0]?.message ?? '', /isolated TypeScript program/);
+    } finally {
+      if (before === undefined) delete process.env['TSESTREE_SINGLE_RUN'];
+      else process.env['TSESTREE_SINGLE_RUN'] = before;
+    }
+  });
+
   test('determinism: the same input gives the same findings', async () => {
     const again = await lint({ policy: { registry, today: TODAY }, noInlineConfig: true });
     assert.deepEqual(again, run);

@@ -49,7 +49,10 @@ export async function lint(options: LintOptions = {}): Promise<{ messages: Messa
         files: ['**/*.ts'],
         languageOptions: {
           parser: tseslint.parser,
-          parserOptions: options.parserOptions ?? { project: './tsconfig.json', tsconfigRootDir: cwd },
+          // The tests run several ESLint instances in one process, which is not one "single run" of typescript-eslint
+          // (in CI it would infer one and re-parse a file of a second instance as an isolated program; see the
+          // single-run test). Each instance gets the project Program.
+          parserOptions: { disallowAutomaticSingleRunInference: true, ...(options.parserOptions ?? { project: './tsconfig.json', tsconfigRootDir: cwd }) },
         },
         linterOptions: { noInlineConfig: options.noInlineConfig ?? false, reportUnusedDisableDirectives: 'off' },
       },

@@ -10,7 +10,7 @@
 import { relative, sep } from 'node:path';
 import type { Rule } from 'eslint';
 import type ts from 'typescript';
-import { analyzeFile, isOutOfScope, type Layer } from '../policy/analyze.ts';
+import { analyzeFile, isOutOfScope, type Finding, type Layer } from '../policy/analyze.ts';
 import { NAMESPACE, RULE_DOCS, RULE_NAMES, type RuleName } from '../policy/catalog.ts';
 import { findException, validateRegistry, validEntries, type ExceptionEntry } from '../policy/exceptions.ts';
 
@@ -65,14 +65,15 @@ function createRule(name: RuleName): Rule.RuleModule {
           const services = context.sourceCode.parserServices as { program?: ts.Program | null } | undefined;
           const program = services?.program ?? null;
           const sf = program?.getSourceFile(context.filename);
-          if (!program || !sf) {
-            // ADR-019 D-6: a file without type information is not checked, so it is unresolved and never passes
+          // ADR-019 D-6: what cannot be checked is unresolved and never passes. (a) No Program for the file. (b) An
+          // isolated Program without module resolution: typescript-eslint builds one when it parses a file again in a
+          // single run (an ESLint --fix cycle); imports are not resolved there, so the types would be missing.
+          const unchecked = !program || !sf ? 'no type information for this file (it is not in a TypeScript project of the parser)'
+            : program.getCompilerOptions().noResolve === true ? 'the parser gave an isolated TypeScript program without module resolution (a re-parse, e.g. during --fix)'
+              : null;
+          if (unchecked !== null || !program || !sf) {
             if (name === 'unresolved') {
-              context.report({
-                node,
-                messageId: 'noTypes',
-                data: { message: 'no type information for this file (it is not in a TypeScript project of the parser): the db policy cannot be checked [api: no-type-information]' },
-              });
+              context.report({ node, messageId: 'noTypes', data: { message: `${unchecked ?? ''}: the db policy cannot be checked [api: no-type-information]` } });
             }
             return;
           }
@@ -80,7 +81,15 @@ function createRule(name: RuleName): Rule.RuleModule {
           const root = settings.root ?? context.cwd;
           const file = relative(root, context.filename).split(sep).join('/');
           const entries = entriesOf(settings, root);
-          for (const f of analyzeFile(program, sf, layer)) {
+          let findings: Finding[];
+          try {
+            findings = analyzeFile(program, sf, layer);
+          } catch {
+            // a failure inside the TypeScript checker must not pass the file: report it as unresolved, nothing else
+            if (name === 'unresolved') context.report({ node, messageId: 'noTypes', data: { message: 'the type analysis of this file failed: the db policy cannot be checked [api: analysis-error]' } });
+            return;
+          }
+          for (const f of findings) {
             if (f.rule !== name) continue;
             if (findException(entries, file, f.rule, f.api)) continue;
             const s = sf.getLineAndCharacterOfPosition(f.start);
