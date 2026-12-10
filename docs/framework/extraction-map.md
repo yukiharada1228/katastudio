@@ -216,6 +216,7 @@ composition root: `createPlatform(env).db.$client === env.DB`（D1 binding か�
 | React Router は declarative mode | `BrowserRouter`（試験は `MemoryRouter`）の下で `useRoutes(routes)`。route 表は C1 の形（1つの配列リテラル、文字列の path、静的 import の Component）。data router（loader・action）は使わない（サーバ状態は TanStack Query に集約、§26.3） |
 | web 層の外部パッケージ | `architecture/rules.json` の web の `externals` に `i18next`・`react-i18next` を足した（許可リストの core。i18n は Issue の scope）。`@trpc/server` は足していない（型の制約は `@trpc/client` の型から導く） |
 | 型検査 | `tsconfig.web.json`（DOM 型、Workers・Node 型なし）。web から `import type { AppRouter }` で辿るサーバのファイルも DOM 型のもとで通る（Workers 型は各ファイルが `@cloudflare/workers-types` から明示的に import している）。厳しさは VideoQ の `tsconfig.app.json` に合わせた（複製したファイルを無変更で通すため、`exactOptionalPropertyTypes`・`noUncheckedIndexedAccess` は web では付けない） |
+| 規則解析のProgram | 依存規則の解析器（E16-01、`packages/analyzer-ts`）は tsconfig の1つの Program だけを読み、Program に無い対象内のファイルを `arch/unknown/unresolved` にする。web のファイルは `tsconfig.json`（workerd 用）に無いため、develop（#326）との統合後に `packages/analyzer-ts/test/starter-smoke.test.ts` が web の18ファイルで失敗した【実測】。型検査には使わない `tsconfig.architecture.json`（`apps/*/src` と `packages/` の全体、DOM 型、`types: []`、同じ moduleResolution）を足し、smoke test はこれを Program にする。【実測】対象40ファイル・辺96本・unknown 0件、web の18ファイルは web 層に分類され、web の違反は0件（web から API への辺は型のみの `AppRouter` の import だけ）。違反8件は API・platform 側の既存のもの（E16-01 が記録済み）で本Issueの変更ではない |
 | build | `npm run build` は従来の `wrangler deploy --dry-run` の後に `vite build`（`dist/web`）。vite は許可リストの 8.3.8 を直接依存にした（vitest 経由の 8.4.2 は無くなり1版）。TSX は Vite 組込みの変換（`@vitejs/plugin-react-swc` は使っていない。dev の Fast Refresh は E09-04・E38-03） |
 | 401 | HTTP 401、または HTTP 207 の batch で UNAUTHORIZED の手続きがあるとき、`kata:trpc-unauthorized` を1回だけ通知してから呼出し元へ失敗を返す。`AppShell` の `signInPath` があればそこへ移動（starter 本体は auth module が無いため未設定で、何もしない） |
 | セッション切替 | auth module（E33-01）が user id を `AppShell`／`SessionQueryBoundary` に渡す前提。starter の既定は匿名（`null`） |
@@ -248,4 +249,5 @@ composition root: `createPlatform(env).db.$client === env.DB`（D1 binding か�
 - `upsertListItem` は id で1件を置き換える／追加するだけで、並び順（slot 順）は保たない。順序が意味を持つ一覧はサーバの順序で再取得するか、画面側で並べる。
 - Vite 8 の組込み TSX 変換で build した。`@vitejs/plugin-react-swc`（許可リスト）は使っていない。
 - fixture の `list` は全件を返す（ページングなし）。
+- `kata check`（E16-03・E32-13）が既定の `tsconfig.json` を読むと、web のファイルが Program に無く `arch/unknown/unresolved` になる。starter の規則解析は `tsconfig.architecture.json` を指定して行う必要がある（CLI の既定・`architecture/rules.json` で tsconfig を指定する形にするかは E16-03 が決める）。
 - 並行して starter を変える E38-03（tsconfig・ESLint・Vitest の設定）・E09-05 と、`package.json`・`package-lock.json`・`vitest.config.ts`・`tsconfig.test.json`・`eslint.config.js` が衝突しうる。本Issueの変更はそれぞれ数行（web の project・tsconfig の追加と除外）。

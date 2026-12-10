@@ -9,7 +9,7 @@
  "counts": {
   "verbatim": 5,
   "split": 8,
-  "new": 102,
+  "new": 103,
   "not-source": 2
  },
  "files": [
@@ -33,7 +33,7 @@
   },
   {
    "path": "README.md",
-   "local_sha256": "ec251644a88aa442e674f7df3eda57ecdc2e401e5987127abdd1b8877ac26934",
+   "local_sha256": "07281f75500154f71e9b65144859a359d643a319ffb48ff4e809a60a7a647d20",
    "mode": "new",
    "lines_also_in_videoq": []
   },
@@ -1271,6 +1271,21 @@
     {
      "line": 85,
      "videoq_file": "apps/web/src/lib/__tests__/api.test.ts"
+    }
+   ]
+  },
+  {
+   "path": "tsconfig.architecture.json",
+   "local_sha256": "22c6c832daea2c53e613907a18ee5df4ca89056565388b091b710206428724ee",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 9,
+     "videoq_file": "apps/api/test/workers/tsconfig.json"
+    },
+    {
+     "line": 13,
+     "videoq_file": "apps/web/tsconfig.app.json"
     }
    ]
   },

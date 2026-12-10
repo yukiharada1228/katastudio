@@ -41,6 +41,9 @@ Persistence, authentication, the welcome screen, the design system and the quali
 
 ## Web base (E38-02)
 
+- `tsconfig.architecture.json` is the single Program for the dependency-rule analyzer (E16-01): it includes every
+  rules source (`apps/*/src` and `packages/`), web and API alike. It is not a type check; `npm run typecheck` runs
+  `tsconfig.json` (workerd) and `tsconfig.web.json` (browser) separately.
 - The web code knows the server only through `import type { AppRouter } from "../../../api/src/router"`; the
   import is erased at build time (ADR-041 `arch/dep/web-type-only`). It calls `/api/trpc` on the same origin.
 - Server state lives in TanStack Query, read and written through `trpc.<module>.<procedure>.queryOptions()` /
