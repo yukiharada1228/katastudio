@@ -28,13 +28,13 @@
       "ISC",
       "Apache-2.0",
       "MIT OR Apache-2.0",
-      "Apache-2.0 AND MIT",
-      "MPL-2.0"
+      "Apache-2.0 AND MIT"
     ],
-    "license_conditions": {
-      "MPL-2.0": "lightningcss の Linux 用バイナリ（tailwindcss のビルド時のみ）。改変せず npm から取得して使う。生成アプリの配布物（build出力）に含まれない"
-    },
-    "not_a_security_boundary": "任意コードを実行できる環境の境界ではなく品質規約（設計書§26.6）"
+    "not_a_security_boundary": "任意コードを実行できる環境の境界ではなく品質規約（設計書§26.6）",
+    "license_scope": "委任に基づき決めたのは版の契約と、許容的ライセンス（allowed_direct_licenses）の直接依存の許可だけ。LICENSING.md が「未決」とするnpm依存の同梱・再配布と、コピーレフト等のライセンス（licenses_pending_owner と closure の not_permissive）を生成アプリの依存として受け入れるかは、規約・ライセンスの解釈が変わる判断として所有者に残す（docs/planning/delegation.md、ADR-049）",
+    "licenses_pending_owner": {
+      "MPL-2.0": "lightningcss の Linux 用バイナリ4件（tailwindcss のビルドが使う）。版の契約には含めるが、ライセンスの受入は所有者の判断待ち（license_approval: pending-owner）。npmから取得するだけで改変・同梱しない、という前提の事実だけを記録する"
+    }
   },
   "packages": [
     {
@@ -2359,7 +2359,8 @@
           "MPL-2.0"
         ],
         "status": "text_matches"
-      }
+      },
+      "license_approval": "pending-owner"
     },
     {
       "name": "lightningcss-linux-arm64-musl",
@@ -2397,7 +2398,8 @@
           "MPL-2.0"
         ],
         "status": "text_matches"
-      }
+      },
+      "license_approval": "pending-owner"
     },
     {
       "name": "lightningcss-linux-x64-gnu",
@@ -2435,7 +2437,8 @@
           "MPL-2.0"
         ],
         "status": "text_matches"
-      }
+      },
+      "license_approval": "pending-owner"
     },
     {
       "name": "lightningcss-linux-x64-musl",
@@ -2473,7 +2476,8 @@
           "MPL-2.0"
         ],
         "status": "text_matches"
-      }
+      },
+      "license_approval": "pending-owner"
     },
     {
       "name": "lucide-react",
@@ -4451,7 +4455,7 @@
     },
     {
       "name": "tsx",
-      "reason": "apps/apiのTypeScript script（PG migration・移行運用）の実行用",
+      "reason": "TypeScript の実行用（devDependencies）。VideoQ では apps/api の package.json script 23件が tsx で起動し、大半は excluded の scripts/（PG migration・PG→D1移行・運用）だが、optional・分割抽出の2件（dev:prototype → src/runtime/prototype.ts、use-case:run → scripts/run-use-case.mjs。後者は ../src/integrations/generated/registry.ts を直接 import する）も tsx で動く。import されないため実importの走査では0件",
       "videoq": {
         "declared": [
           {
@@ -4470,7 +4474,28 @@
         ],
         "import_files": 0,
         "import_files_extracted": 0
-      }
+      },
+      "non_import_uses": [
+        {
+          "kind": "script",
+          "manifest": "apps/api/package.json",
+          "script": "dev:prototype",
+          "command": "tsx src/runtime/prototype.ts",
+          "files": [
+            "apps/api/src/runtime/prototype.ts"
+          ]
+        },
+        {
+          "kind": "script",
+          "manifest": "apps/api/package.json",
+          "script": "use-case:run",
+          "command": "tsx scripts/run-use-case.mjs",
+          "files": [
+            "apps/api/scripts/run-use-case.mjs"
+          ]
+        }
+      ],
+      "on_extraction": "2件の起動は tsx を持ち込まずに抽出する（E38-02・E09-02）。Node 26 は .ts を型除去で直接実行できるが、相対importに拡張子が必要（Node 26.13.1 で './b' は ERR_MODULE_NOT_FOUND、'./b.ts' は実行できることを確認）。VideoQ の prototype.ts は './prototype-app' のように拡張子なしで import するため、抽出時に拡張子付きへ書き換えて node で起動する。それで足りない場合（型除去できない構文等。未確認）は、tsx を ADR-031 の追加手順（理由・互換性・ライセンス・テストの追記と、本ファイル・lockfileの同時変更）で optional に追加する。inventory（E09-01）の分類 excluded は変えない"
     },
     {
       "name": "undici",
@@ -5029,6 +5054,7 @@
     }
   },
   "closure_license_notes": {
+    "_decision": "以下は事実と前提の記録で、受入の判断ではない。依存閉包のコピーレフト等（LGPL-3.0-or-later、MPL-2.0、CC-BY-4.0）を生成アプリの依存として受け入れるかは所有者の判断（ADR-031 HUM、LICENSING.md）",
     "LGPL-3.0-or-later": "@img/sharp-libvips-*（miniflare → sharp の任意依存のネイティブライブラリ）。ローカルの開発ツール（wrangler・miniflare）が実行時に使い、生成アプリのbuild出力には含まれない",
     "Apache-2.0 AND LGPL-3.0-or-later": "@img/sharp-win32-*（同上）",
     "Apache-2.0 AND LGPL-3.0-or-later AND MIT": "@img/sharp-wasm32（同上）",

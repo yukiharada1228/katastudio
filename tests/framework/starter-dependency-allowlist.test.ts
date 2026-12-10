@@ -22,16 +22,17 @@ interface Pkg {
   alias_of?: string;
   videoq?: VideoqRecord;
   license_text?: { files: string[]; recognised: string[]; status: string };
+  license_approval?: 'pending-owner';
 }
 interface Allowlist {
   schema_version: number;
   issue: string;
   adr: string;
   source: { repository: string; commit: string; lockfile_sha256: string; inventory: string };
-  policy: { pinning: string; unlisted_direct_dependency: string; excluded_direct_dependency: string; version_mismatch: string; allowed_direct_licenses: string[]; license_conditions: Record<string, string> };
+  policy: { pinning: string; unlisted_direct_dependency: string; excluded_direct_dependency: string; version_mismatch: string; allowed_direct_licenses: string[]; licenses_pending_owner: Record<string, string>; license_scope: string };
   packages: Pkg[];
   workspace_packages: { name: string; classification: Cls; videoq: VideoqRecord }[];
-  excluded: { name: string; reason: string; videoq: VideoqRecord }[];
+  excluded: { name: string; reason: string; videoq: VideoqRecord; non_import_uses?: { kind: string; manifest?: string; script?: string; files: string[] }[]; on_extraction?: string }[];
   pending: { name: string; adr: string; reason: string }[];
   overrides: { videoq: { key: string; value: string; in_starter_closure: boolean; decision: string; reason: string }[]; added: { key: string; value: string; reason: string }[] };
   peer_constraints: { package: string; peer: string; videoq_range: string }[];
@@ -120,12 +121,20 @@ describe('starter dependency allowlist (E38-01, ADR-031)', () => {
     }
   });
 
-  it('allows only licenses compatible with an MIT starter, and records the license text check', () => {
+  it('allows only permissive licenses under delegation; anything else waits for the owner (ADR-049, delegation.md)', () => {
+    expect([...al.policy.allowed_direct_licenses].sort()).toEqual(['Apache-2.0', 'Apache-2.0 AND MIT', 'ISC', 'MIT', 'MIT OR Apache-2.0']);
+    expect(al.policy.license_scope).toContain('所有者');
     for (const p of al.packages) {
-      expect(al.policy.allowed_direct_licenses, p.name).toContain(p.license);
-      if (!['MIT', 'ISC', 'Apache-2.0', 'MIT OR Apache-2.0', 'Apache-2.0 AND MIT'].includes(p.license)) expect(al.policy.license_conditions[p.license], p.name).toBeTruthy();
+      if (al.policy.allowed_direct_licenses.includes(p.license)) expect(p.license_approval, p.name).toBeUndefined();
+      else {
+        expect(al.policy.licenses_pending_owner[p.license], p.name).toBeTruthy();
+        expect(p.license_approval, p.name).toBe('pending-owner');
+      }
       expect(['text_matches', 'text_partial', 'no_license_file'], p.name).toContain(p.license_text?.status);
     }
+    // the license acceptance is left to the owner in ADR-031 and LICENSING.md
+    expect(adr031).toMatch(/^HUM .*ライセンス.*所有者/m);
+    expect(readFileSync('LICENSING.md', 'utf8')).toContain('E38-01');
     const closureTotal = Object.values(al.closure.licenses).reduce((a, b) => a + b, 0);
     expect(closureTotal).toBe(al.closure.packages);
     for (const [lic, pkgs] of Object.entries(al.closure.not_permissive)) {
@@ -137,7 +146,12 @@ describe('starter dependency allowlist (E38-01, ADR-031)', () => {
   it('keeps excluded and pending packages out of the allowed set', () => {
     for (const x of [...al.excluded, ...al.pending]) expect(byName.has(x.name), x.name).toBe(false);
     for (const x of al.pending) expect(accepted(x.adr), x.name).toBe(false);
-    for (const x of al.excluded) expect(x.reason.trim().length, x.name).toBeGreaterThan(3);
+    for (const x of al.excluded) {
+      expect(x.reason.trim().length, x.name).toBeGreaterThan(3);
+      // an excluded package run by a core/optional part (bin in a script, tsconfig types, ...) says how extraction drops it
+      if (x.non_import_uses?.length) expect(x.on_extraction?.trim().length, x.name).toBeGreaterThan(3);
+    }
+    expect(al.excluded.find((x) => x.name === 'tsx')?.non_import_uses?.map((u) => u.script).sort()).toEqual(['dev:prototype', 'use-case:run']);
   });
 
   it('keeps exact peers, overrides and multiple versions consistent with the pinned versions', () => {

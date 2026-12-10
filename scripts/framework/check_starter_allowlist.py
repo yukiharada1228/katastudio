@@ -21,6 +21,11 @@ Facts recomputed from the tree (and compared with the allowlist):
  (6) design premises (design §26.2/26.4): no form library in the lockfile, apps/web does not import zod, msw is
      imported only from apps/web/.storybook/ and *.stories.* files, and the core/optional files that import
      "playwright" directly
+ (7) uses that are not imports: a package's bin run in command position from a workspace package.json script
+     (with the files it is given), tsconfig compilerOptions.types, `/// <reference types>` and require.resolve.
+     Every such use of an excluded package from a core/optional manifest or file must be listed in
+     "non_import_uses" of its excluded entry, with "on_extraction" saying how the extraction removes it; a use from
+     a whole-extracted file fails like an import does
 --facts writes the recomputed facts as JSON (used to author the allowlist).
 Exit code 0 = all checks passed, 1 = mismatch (listed), 2 = usage error.
 """
@@ -195,6 +200,77 @@ for n, d in sorted(direct.items()):
 whole_excluded = sorted(f'{n}: {f}' for n in direct if cls.get(n) == 'excluded' for f in importers.get(n, ())
                         if extracted(f) and owner(f)['extraction'] == 'whole')
 
+# (7) uses that are not imports: a bin run from a workspace package.json script, a tsconfig "types" entry,
+# `/// <reference types>` and require.resolve. Recorded for every direct dependency; for the excluded ones every use
+# from a core/optional manifest, tsconfig or file must be listed in "non_import_uses" of its allowlist entry.
+bins = {}  # (workspace, bin name) -> package
+for mf in MANIFESTS:
+    ws = os.path.dirname(mf)
+    for n in direct:
+        k = resolve(ws, n)
+        b = (pk.get(k, {}) if k else {}).get('bin') or {}
+        for bn in (b if isinstance(b, dict) else {n.split('/')[-1]: b}):
+            bins.setdefault((ws, bn), n)
+SKIP_TOKENS = {'npx', 'exec', 'npm', 'cross-env', 'node', '--', 'env'}
+non_import = collections.defaultdict(list)
+for mf in MANIFESTS:
+    ws = os.path.dirname(mf)
+    m = json.load(open(os.path.join(R, mf), encoding='utf8'))
+    for script, cmd in sorted((m.get('scripts') or {}).items()):
+        for seg in re.split(r'&&|\|\||[;|]', cmd):
+            toks = [t.strip('\'"') for t in seg.split()]
+            toks = [t for t in toks if not re.match(r'^[A-Z_][A-Z0-9_]*=', t)]
+            for i, t in enumerate(toks):
+                n = bins.get((ws, t))
+                if n is None or any(x not in SKIP_TOKENS and not x.startswith('-') for x in toks[:i]):
+                    continue  # only a bin in command position (after env assignments, npx, npm exec, node, flags)
+                refs = []
+                for a in toks[i + 1:]:
+                    p = os.path.normpath(os.path.join(ws, a))
+                    if not a.startswith('-') and os.path.isfile(os.path.join(R, p)):
+                        refs.append(p)
+                non_import[n].append({'kind': 'script', 'manifest': mf, 'script': script, 'command': cmd.strip(), 'files': refs})
+TYPES_REF = re.compile(r'^\s*///\s*<reference\s+types=["\']([^"\']+)["\']', re.M)
+RESOLVE = re.compile(r'\brequire\.resolve\s*\(\s*[\'"]([^\'"\n]+)[\'"]')
+for f in files:
+    try:
+        text = open(os.path.join(R, f), encoding='utf8').read()
+    except (UnicodeDecodeError, OSError):
+        continue
+    for kind, rx in (('reference_types', TYPES_REF), ('require_resolve', RESOLVE)):
+        for mm in rx.finditer(text):
+            p = pkg_of(mm.group(1))
+            for n in ({p, f'@types/{p}'} & set(direct)) if p else ():
+                non_import[n].append({'kind': kind, 'files': [f]})
+for d, dirs, fs in os.walk(R):
+    dirs[:] = [x for x in dirs if x not in ('node_modules', '.git')]
+    for fn in fs:
+        if not (fn.startswith('tsconfig') and fn.endswith('.json')):
+            continue
+        f = os.path.relpath(os.path.join(d, fn), R)
+        try:
+            text = re.sub(r'^\s*//.*$', '', open(os.path.join(R, f), encoding='utf8').read(), flags=re.M)
+            types = (json.loads(re.sub(r',(\s*[}\]])', r'\1', text)).get('compilerOptions') or {}).get('types') or []
+        except (ValueError, OSError):
+            continue
+        for t in types:
+            for n in {t, f'@types/{t}'} & set(direct):
+                non_import[n].append({'kind': 'tsconfig_types', 'files': [f]})
+
+
+def use_extracted(u):
+    # a script counts when its manifest is core/optional and it runs a core/optional file (or names no file)
+    if u['kind'] == 'script':
+        return extracted(u['manifest']) and (not u['files'] or any(extracted(x) for x in u['files']))
+    return any(extracted(x) for x in u['files'])
+
+
+excluded_non_import = {n: sorted((u for u in non_import[n] if use_extracted(u)), key=lambda u: json.dumps(u, sort_keys=True))
+                       for n in sorted(non_import) if cls.get(n) == 'excluded'}
+excluded_non_import = {n: v for n, v in excluded_non_import.items() if v}
+whole_excluded += sorted(f'{n}: {x} ({u["kind"]})' for n, us in excluded_non_import.items() for u in us
+                         for x in u['files'] if extracted(x) and owner(x)['extraction'] == 'whole')
+
 # (6) premises
 msw_files = sorted(importers.get('msw', set()))
 facts = {
@@ -215,6 +291,8 @@ facts = {
                 'not_permissive': {k: sorted(v) for k, v in sorted(other_lic.items())}},
     'split_versions': split_versions,
     'excluded_imported_by_whole_files': whole_excluded,
+    'non_import_uses': {n: len(v) for n, v in sorted(non_import.items())},
+    'excluded_non_import_uses_extracted': excluded_non_import,
     'premises': {
         'form_libraries_in_lockfile': sorted({n for n in FORM_LIBS for k in pk if k.endswith('node_modules/' + n)}),
         'web_zod_importers': sorted(f for f in importers.get('zod', ()) if f.startswith('apps/web/')),
@@ -279,6 +357,13 @@ if os.path.exists(AL):
         check(mv.get(n) == v, f'multiple_versions {n}: {v} != {mv.get(n)}')
     check(set(mv) <= set(split_versions), f'multiple_versions not in the lockfile: {sorted(set(mv) - set(split_versions))}')
     check(not whole_excluded, f'excluded packages imported by whole-extracted files: {whole_excluded}')
+    for x in al['excluded']:
+        want = excluded_non_import.get(x['name'], [])
+        got = x.get('non_import_uses', [])
+        key = lambda u: (u['kind'], u.get('manifest', ''), u.get('script', ''), tuple(u['files']))
+        check(sorted(map(key, got)) == sorted(map(key, want)), f"{x['name']}: non_import_uses from core/optional parts {want} != {got}")
+        if want:
+            check(bool(x.get('on_extraction', '').strip()), f"{x['name']}: used by core/optional parts without an imported module; needs on_extraction")
 else:
     errors.append(f'allowlist not found: {AL}')
 
