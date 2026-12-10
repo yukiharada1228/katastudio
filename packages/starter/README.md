@@ -77,6 +77,8 @@ All versions are fixed by `dependency-allowlist.json` (ADR-031).
 - Storybook 10 (`.storybook/`): React + Vite with the docs, a11y (`test: "error"`) and vitest addons. Stories are
   read from `apps/web/src` and `test/web`.
 - CSS: Tailwind CSS v4 through PostCSS (`postcss.config.mjs`). The app's CSS entry comes with the design system.
+- Use only `storybook dev` and `storybook build` (the npm scripts). Other Storybook subcommands (`--version`, `add`,
+  `upgrade`, `init`, …) download `@storybook/cli` or `create-storybook` through npx, outside the lockfile.
 - `test/web/probe/` is a small component with a test and stories that exercise all of the above. It is not app code.
 
 Everything runs locally. No Cloudflare account, login or remote resource is used.

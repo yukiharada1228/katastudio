@@ -85,7 +85,8 @@ describe("fixed versions of the quality setup (ADR-031)", () => {
     expect(bin("typescript/bin/tsc6", ["--version"]).output).toBe("Version 6.0.3");
     expect(bin("eslint/bin/eslint.js", ["--version"]).output).toBe("v10.15.0");
     expect(bin("vitest/vitest.mjs", ["--version"]).output).toMatch(/^vitest\/5\.0\.5 /);
-    expect(bin("storybook/dist/bin/dispatcher.js", ["--version"]).output).toMatch(/(^|\n)10\.6\.9$/);
+    // Not `storybook --version`: every subcommand except dev, build, index, ai, tools and skills runs @storybook/cli
+    // through the package runner (npx), which downloads it outside the lockfile. The installed version is checked above.
     expect(bin("playwright/cli.js", ["--version"]).output).toBe("Version 1.65.1");
     expect(bin("vite/bin/vite.js", ["--version"]).output).toMatch(/^vite\/8\.3\.8 /);
   });

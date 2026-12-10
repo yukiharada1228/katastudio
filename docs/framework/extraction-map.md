@@ -239,6 +239,7 @@ VideoQ のファイルは1つも複製していない。下表の VideoQ のフ�
 - 【未検証】Windows・Linux のローカル環境（CI の ubuntu-24.04 は除く）、Firefox・WebKit での Story 試験。
 - 【実測】`@swc/core` は lockfile で 1.16.30（2026-12-05公開、npm view、2026-12-10取得）に解決した。VideoQ の lockfile は 1.16.13、許可リストの `@swc/core-linux-*`（optional）は 1.16.22 で、starter は linux 用の binary を直接依存にしていない（`@swc/core` の optionalDependencies として lockfile に 1.16.30 が入る）。推移的な依存の版は ADR-031 規則(3) により ADR-048 の検査で扱う。公開から2週間未満。
 - 【実測】TypeScript 6 の alias `@typescript/typescript6` 6.0.2 は `@typescript/old`（`npm:typescript@^6`、lockfile では 6.0.3）を読み込むだけの包みで、ESLint が使う TypeScript API は 6.0.3。VideoQ の lockfile も同じ。
+- 【実測】Storybook 10.6.9 の `storybook` コマンドは、`dev`・`build`・`index`・`ai`・`tools`・`skills` 以外（`--version`、`add`、`upgrade`、`init` 等）を `@storybook/cli`・`create-storybook` のnpxでの取得・実行に回す（`storybook/dist/bin/dispatcher.js`）。CI で `storybook --version` を実行したところ lockfile 外のパッケージを取得した（`npm warn deprecated inflight@1.0.6` 等）。starter の scripts は `dev`・`build` だけを使い、README に記した。
 - 【実測】`storybook build` は Vite の chunk size の警告（500 kB 超）を出す。Storybook 本体の chunk で、アプリの build ではない。
 - `apps/web/src` はまだ無い（E38-02）。Storybook は `apps/web/src/**/*.stories.@(ts|tsx)` に一致が無いと警告する（失敗しない）。E38-02 の部品・Story・試験は、本Issueの tsconfig・ESLint・Vitest の project・Storybook の対象に入る。
 - Storybook の `msw-storybook-addon`・unit の MSW と Playwright E2E は E38-06、`@vitest/coverage-v8` の閾値は未定。
