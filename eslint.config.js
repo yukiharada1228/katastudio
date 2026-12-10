@@ -5,7 +5,7 @@ import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['node_modules/**', '**/dist/**', '**/coverage/**', 'tests/fixtures/**', 'planning/**', 'docs/**', 'spikes/**', '**/*.py',
+  { ignores: ['node_modules/**', '.claude/**', '**/dist/**', '**/coverage/**', 'tests/fixtures/**', 'planning/**', 'docs/**', 'spikes/**', '**/*.py',
     // the generated-app template is its own npm project with its own lint config and dependencies (E09-02)
     'packages/starter/**'] },
   js.configs.recommended,
