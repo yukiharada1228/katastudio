@@ -1,8 +1,47 @@
 # @katastudio/cli
 
-`kata` CLI。MIT（`LICENSING.md`。生成アプリが依存するもの）。現時点では契約（`src/contracts/`）だけを持ち、コマンドの実装は E32-05 以降。Issue E32-01、ADR-023・ADR-025、設計書§22.2・§22.3・§29.5・§29.8。
+`kata` CLI。MIT（`LICENSING.md`。生成アプリが依存するもの）。契約（`src/contracts/`、E32-01）と、コマンドの共通枠・`kata list`・`kata search`（E32-05）を持つ。他のコマンド（init・add・doctor・check・graph・generate・inspect）は後続のIssue。ADR-023・ADR-025、設計書§22.2・§22.3・§29.5・§29.8。
 
 依存は `zod@4.6.7` だけ。契約はデータの形だけを定め、I/Oをしない。
+
+## コマンド（E32-05）
+
+binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。導入・呼出しの方式（グローバル導入の可否、`npx --no kata` 等）は ADR-051（提案中）と ADR-053（E32-13）が決めるため、ここでは定めない。`kata --version` も ADR-051 の推奨（KataStudioであることの判別）に関わるため、決定まで置かない。
+
+| コマンド | 内容 |
+|---|---|
+| `kata search [query]` | 同梱registryの公式モジュール。registryが同梱するものだけを利用可能とし、設計書§22.5が計画するがまだ同梱しないもの（P1の ai・billing・queue、未同梱のP0）は `available: false`・`unavailableReason: "not-in-bundled-registry"` で明示する。queryは英数字・空白・`-`・`_` の64文字まで。プロジェクト外でも動く |
+| `kata list` | `.studio/modules.lock.json` の導入履歴・版と、導入時hashと実ファイルの比較（drift）。lockが無ければcoreだけ。何も書き込まない |
+
+- **共通枠**（`src/main.ts`）: 引数解析 → 同梱registryの自己検証 → コマンド → 結果の正規化 → JSON／人間向け表示 → 終了コード。各コマンドは `src/commands/<name>.ts` の1ファイルで `command`（`defineCommand`、`src/cli/command.ts`）をexportし、共通枠が自動で登録する。コマンドの追加で `main.ts` を編集しない。ファイル名は契約の `COMMANDS` の名前に限る。
+- **`--json`**: stdoutに `CommandOutputSchema` と各コマンドの厳格な `data` スキーマ（`SearchDataSchema`・`ListDataSchema`）の両方に合格したJSONを1つだけ出す。自分の出力が契約に合わなければ、dataを外した internal-error に置き換える。stderrにはJSONモードでは何も出さない（人間向けモードでは診断を出す）。値・ファイル内容・絶対パス（利用者名を含みうる）を出さない。誤ったオプションの値（`--token=...`）や不正なqueryも出力に繰り返さない。
+- **契約に無い名前**（`kata frob`）はJSONで表せないため、stdoutを空にし、stderrに案内を出して終了コード2。契約にあるがこの版に無いコマンド（`kata add` 等）は `kata/command-not-available` の invalid-input（2）をJSONで返す。
+- **プロジェクトの判定**: 作業ディレクトリから上へ、`.studio/modules.lock.json`（種類を問わない。壊れたlockを見逃さないため）か、`@katastudio/cli` を dependencies／devDependencies に持つ `package.json` があるディレクトリ。`.git` のあるディレクトリで探索を止める。見つからなければ `kata/not-a-project`（2）。
+- **revision**: プロジェクトでGitを `--no-optional-locks`・`core.fsmonitor=false` で読む（HEADと未コミット変更の有無）。Git外・コミット前・Gitが無ければnull。
+- **ネットワーク・Studio API・Claude Codeを使わない**（§22.2、ADR-050）。
+
+### 同梱registryの自己検証（ADR-023）
+
+同梱registryは `registry/`（`index.json` と `<name>/<version>/manifest.json`・`templates/`・`integration/`）。全コマンドが最初に検証する: `index.json` のsha256が `src/registry/pinned.ts` に固定した値と一致、各manifestのsha256が索引と一致しスキーマに合格、manifestのname・versionが索引と一致、各テンプレート・統合点payloadのsha256がmanifestと一致、そしてそれ以外の項目（索引に無いモジュール・版・ファイル、symlink）が無いこと。registryを差し替えるオプション・環境変数・URLは無い（テストはプロセス内の注入だけを使う）。
+
+失敗は `kata/registry-integrity` の internal-error（終了コード1）とする。改変されたregistryはkataの導入物の破損で、プロジェクトについての判定ではないため（ADR-023 (5) の「1はプロジェクトについての判定と区別する」）。4（検証失敗）はプロジェクトの検査に残す。CLIの再導入で直る。
+
+registryを変更したら `npm run pin:registry -w @katastudio/cli` で固定値を更新する（`-- --check` で検査だけ）。現在の同梱registryはモジュール0件（公式モジュールはE33-01〜03で追加する）。
+
+### `kata list` の判定
+
+| 状態 | status | 終了コード |
+|---|---|---|
+| lockが無い | ok（coreだけ。coreの版はnull。テンプレート版の記録はE32-06） | 0 |
+| driftあり（変更・削除・通常ファイルでない〔symlinkは辿らない〕） | ok＋`kata/drift` の警告。ファイルは変更しない | 0 |
+| lockにあるモジュールが同梱registryに無い（name・version・manifest sha256） | incompatible＋`kata/unrecognized-module` | 2 |
+| lockが読めない（JSONでない、UTF-8でない、スキーマ不合格、通常ファイルでない、8MiB超） | recovery-required＋`lock/*`。`recovery` に lock を `foreign` として載せる。値は出さずJSONパスだけ | 5 |
+
+共有ファイル（ownership shared）は、そのパスを最後に記録したモジュール（installSeqが最大）のhashと比べる。統合点の編集（integrationEdits）はアンカーの形がエンジン（E32-03・E32-10）で決まるため比べず、`integrationEdits: "not-checked"` とする。
+
+### テスト
+
+`test/cli/`: `--help` のgolden（`test/fixtures/golden-cli/`。意図した変更は `KATA_UPDATE_GOLDEN=1 npx vitest run` で更新してdiffを確認）、`--json` のgolden（search・list core only・list drift）、受入試験AT01〜AT04、プロジェクト外、壊れたlock 6通り、registryの改変13通り、実binの子プロセス実行（パッケージの写しのregistryを改変して終了コード1）、canary・絶対パスが出力に出ないこと。
 
 ## 契約（`@katastudio/cli/contracts`）
 
@@ -21,7 +60,7 @@
 | kata | 意味 | status | Hookが返す値 |
 |---|---|---|---|
 | 0 | 成功 | ok、planned（dry-run）、already-applied | 0 |
-| 1 | 内部エラー（未捕捉の例外を含む） | internal-error | 2 |
+| 1 | 内部エラー（未捕捉の例外、同梱registryの自己検証の失敗〔kataの導入物の破損〕を含む） | internal-error | 2 |
 | 2 | 入力・非互換（何も変えていない） | invalid-input、incompatible、plan-mismatch | 2 |
 | 3 | 競合（利用者のファイルは上書きしていない） | conflict、busy | 2 |
 | 4 | 検証失敗（未変更または戻した） | verification-failed | 2 |
