@@ -1,6 +1,8 @@
-// Rejection reasons in a stable, value-free form. Zod's messages describe the expected shape and never echo the
-// rejected value, and this formatter keeps only path, code and message, so a secret put in a wrong place does not
-// reappear in the CLI's output or logs (ADR-025).
+// Rejection reasons in a stable form. Zod's messages describe the expected shape and never echo a rejected *value*,
+// and this formatter keeps only path, code and message. They do echo rejected *keys*: the path holds record keys
+// (e.g. `inputs.<key>`) and `unrecognized_keys` says `Unrecognized key: "<key>"`. Output that may contain keys from
+// a user's file (the module lock read by `kata list`) must not use these issues as they are; see readLock() in
+// src/cli/project.ts, which keeps schema field names and indexes only (ADR-025, E32-05 review).
 import type { z } from 'zod';
 
 export interface ContractIssue {

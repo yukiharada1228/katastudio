@@ -17,7 +17,7 @@ binは `kata`（`dist/bin.js`。設計書§30の公開コマンド名）。導�
 - **`--json`**: stdoutに `CommandOutputSchema` と各コマンドの厳格な `data` スキーマ（`SearchDataSchema`・`ListDataSchema`）の両方に合格したJSONを1つだけ出す。自分の出力が契約に合わなければ、dataを外した internal-error に置き換える。stderrにはJSONモードでは何も出さない（人間向けモードでは診断を出す）。値・ファイル内容・絶対パス（利用者名を含みうる）を出さない。誤ったオプションの値（`--token=...`）や不正なqueryも出力に繰り返さない。
 - **契約に無い名前**（`kata frob`）はJSONで表せないため、stdoutを空にし、stderrに案内を出して終了コード2。契約にあるがこの版に無いコマンド（`kata add` 等）は `kata/command-not-available` の invalid-input（2）をJSONで返す。
 - **プロジェクトの判定**: 作業ディレクトリから上へ、`.studio/modules.lock.json`（種類を問わない。壊れたlockを見逃さないため）か、`@katastudio/cli` を dependencies／devDependencies に持つ `package.json` があるディレクトリ。`.git` のあるディレクトリで探索を止める。見つからなければ `kata/not-a-project`（2）。
-- **revision**: プロジェクトでGitを `--no-optional-locks`・`core.fsmonitor=false` で読む（HEADと未コミット変更の有無）。Git外・コミット前・Gitが無ければnull。
+- **revision**: プロジェクトでGitを読む（HEADと未コミット変更の有無）。プロジェクトの `.git/config` が名前を挙げるプログラムを動かさないため、`--no-optional-locks`（indexを書き換えずフックも動かない）・`core.fsmonitor=false`・全てのcontent filter（`git config --get-regexp '^filter\.'` で見つけた名前）の clean／smudge／process を空にし required=false（`GIT_CONFIG_COUNT` で渡す。Git 2.31未満では `dirty` をnull）・`--ignore-submodules=all`（submoduleの設定を読まない。submodule内の変更は数えない）・`GIT_NO_LAZY_FETCH=1` で実行する。filterを外すため、filterが正規化するファイルは変更ありと出ることがある。Git外・コミット前・Gitが無ければnull。
 - **ネットワーク・Studio API・Claude Codeを使わない**（§22.2、ADR-050）。
 
 ### 同梱registryの自己検証（ADR-023）
@@ -35,7 +35,7 @@ registryを変更したら `npm run pin:registry -w @katastudio/cli` で固定�
 | lockが無い | ok（coreだけ。coreの版はnull。テンプレート版の記録はE32-06） | 0 |
 | driftあり（変更・削除・通常ファイルでない〔symlinkは辿らない〕） | ok＋`kata/drift` の警告。ファイルは変更しない | 0 |
 | lockにあるモジュールが同梱registryに無い（name・version・manifest sha256） | incompatible＋`kata/unrecognized-module` | 2 |
-| lockが読めない（JSONでない、UTF-8でない、スキーマ不合格、通常ファイルでない、8MiB超） | recovery-required＋`lock/*`。`recovery` に lock を `foreign` として載せる。値は出さずJSONパスだけ | 5 |
+| lockが読めない（JSONでない、UTF-8でない、スキーマ不合格、通常ファイルでない、8MiB超） | recovery-required＋`lock/*`。`recovery` に lock を `foreign` として載せる。値もlock中のキーも出さない: パスは配列の添字とスキーマの欄名だけ（それ以外のキーは `<key>`）、未知のキー・不正なキーは固定の文言 | 5 |
 
 共有ファイル（ownership shared）は、そのパスを最後に記録したモジュール（installSeqが最大）のhashと比べる。統合点の編集（integrationEdits）はアンカーの形がエンジン（E32-03・E32-10）で決まるため比べず、`integrationEdits: "not-checked"` とする。
 
