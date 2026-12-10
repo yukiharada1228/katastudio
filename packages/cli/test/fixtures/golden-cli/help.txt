@@ -1,0 +1,21 @@
+kata: the KataStudio command line (local; no Studio server, network or account needed)
+
+Usage:
+  kata <command> [options]
+  kata <command> --help
+
+Commands:
+  list    Show the installed modules, their versions and drift from the module lock
+  search  List the official modules of the bundled registry and whether each is available
+
+Global options:
+      --json  print exactly one JSON document (schemaVersion 1) on stdout; logs go to stderr
+  -h, --help  show help
+
+Exit codes:
+  0  success (a report with drift or warnings is still a success)
+  1  internal error: a bug, a damaged kata installation (bundled registry self-check failed) or the environment
+  2  invalid input or incompatible request; nothing changed
+  3  conflict; nothing of yours was overwritten
+  4  verification failed; the project is unchanged or rolled back
+  5  recovery required (for example an unreadable module lock)

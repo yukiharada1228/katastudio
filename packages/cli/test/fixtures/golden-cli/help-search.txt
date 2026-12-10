@@ -1,0 +1,20 @@
+Usage: kata search [query] [options]
+
+Lists the official modules of the registry bundled with this kata CLI. The registry is verified by SHA-256 before every command; nothing is downloaded.
+
+A module is available when the bundled registry ships it. Modules the design plans but this version does not ship (for example the P1 modules ai, billing and queue) are shown as unavailable.
+
+Arguments:
+  query  filter by name, summary or provided capability (letters, digits, space, - and _; up to 64 characters; case-insensitive)
+
+Options:
+      --json  print exactly one JSON document (schemaVersion 1) on stdout; logs go to stderr
+  -h, --help  show help
+
+Exit codes:
+  0  success (a report with drift or warnings is still a success)
+  1  internal error: a bug, a damaged kata installation (bundled registry self-check failed) or the environment
+  2  invalid input or incompatible request; nothing changed
+  3  conflict; nothing of yours was overwritten
+  4  verification failed; the project is unchanged or rolled back
+  5  recovery required (for example an unreadable module lock)

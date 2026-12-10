@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "command": "search",
+  "operationId": "golden-operation-0001",
+  "status": "ok",
+  "exitCode": 0,
+  "dryRun": false,
+  "revision": {
+    "base": null,
+    "dirty": null
+  },
+  "planDigest": null,
+  "diagnostics": [],
+  "data": {
+    "registryCommit": "0123456789abcdef0123456789abcdef01234567",
+    "query": null,
+    "modules": [
+      {
+        "name": "auth",
+        "version": "1.0.0",
+        "available": true,
+        "priority": "P0",
+        "summary": "Better Auth sessions, Drizzle tables, auth adapter and middleware",
+        "provides": [
+          "authentication",
+          "session"
+        ],
+        "requires": [
+          "core",
+          "database"
+        ],
+        "conflicts": [],
+        "coreCompatibility": ">=0.1.0 <0.2.0",
+        "unavailableReason": null
+      },
+      {
+        "name": "python",
+        "version": "1.0.0-rc.1",
+        "available": true,
+        "priority": "P0",
+        "summary": "FastAPI service run with uv, OpenAPI types and a TypeScript client port",
+        "provides": [
+          "python-compute"
+        ],
+        "requires": [
+          "core"
+        ],
+        "conflicts": [],
+        "coreCompatibility": "0.1.0",
+        "unavailableReason": null
+      },
+      {
+        "name": "storage",
+        "version": "1.0.0",
+        "available": true,
+        "priority": "P0",
+        "summary": "R2 storage port and adapter, file metadata and upload/download contract",
+        "provides": [
+          "file-storage"
+        ],
+        "requires": [
+          "core",
+          "database"
+        ],
+        "conflicts": [],
+        "coreCompatibility": ">=0.1.0 <0.2.0",
+        "unavailableReason": null
+      },
+      {
+        "name": "ai",
+        "version": null,
+        "available": false,
+        "priority": "P1",
+        "summary": "Inference port, Workers AI or external API adapter, mock, timeout and budget",
+        "provides": [],
+        "requires": [],
+        "conflicts": [],
+        "coreCompatibility": null,
+        "unavailableReason": "not-in-bundled-registry"
+      },
+      {
+        "name": "billing",
+        "version": null,
+        "available": false,
+        "priority": "P1",
+        "summary": "Stripe adapter, checkout and webhook, Drizzle business data",
+        "provides": [],
+        "requires": [],
+        "conflicts": [],
+        "coreCompatibility": null,
+        "unavailableReason": "not-in-bundled-registry"
+      },
+      {
+        "name": "queue",
+        "version": null,
+        "available": false,
+        "priority": "P1",
+        "summary": "Cloudflare Queues adapter, job contract, retry and dead-letter queue",
+        "provides": [],
+        "requires": [],
+        "conflicts": [],
+        "coreCompatibility": null,
+        "unavailableReason": "not-in-bundled-registry"
+      }
+    ]
+  }
+}

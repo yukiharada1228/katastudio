@@ -1,0 +1,8 @@
+Bundled registry 0123456789ab
+NAME     VERSION     STATUS                                         SUMMARY
+auth     1.0.0       available                                      Better Auth sessions, Drizzle tables, auth adapter and middleware
+python   1.0.0-rc.1  available                                      FastAPI service run with uv, OpenAPI types and a TypeScript client port
+storage  1.0.0       available                                      R2 storage port and adapter, file metadata and upload/download contract
+ai       -           unavailable (P1, not in the bundled registry)  Inference port, Workers AI or external API adapter, mock, timeout and budget
+billing  -           unavailable (P1, not in the bundled registry)  Stripe adapter, checkout and webhook, Drizzle business data
+queue    -           unavailable (P1, not in the bundled registry)  Cloudflare Queues adapter, job contract, retry and dead-letter queue

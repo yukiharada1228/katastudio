@@ -93,6 +93,7 @@
 | T-30 | B1 | T | 他のページがStudioをiframeに埋め込む（クリックジャッキング）、window.opener・postMessage・トップレベルの遷移でStudioを操作する | E19-01 | E19-04 | RISK-027 | 設計済み・未実装（CSP frame-ancestors 'none'、Cross-Origin-Opener-Policy、postMessageを受け付けない） |
 | T-31 | B6 | I | 同じPCの別ユーザーが、Studioのデータ（管理DB・ログ・backup）を読む | E26-01, E41-01 | E23-02 | — | 設計済み・未実装（E26-01へ、利用者本人だけが読み書きできる権限を注記した） |
 | T-32 | B3 | D | Studioの終了後もdevサーバ等の子プロセスが残り、ポートを開いたままになる | E06-02 | E06-02 | — | 設計済み・未実装（E06-02へ注記した） |
+| T-33 | B3 | E | kataの読取り専用コマンド（`kata list`・`kata search`）がrevisionを読むために実行するGit（`git status`）が、プロジェクトの `.git/config` にあるclean／smudge／process filter・fsmonitor等のプログラムを動かす。`.git` ごと受け取ったプロジェクト（アーカイブ、共有フォルダ、複製した作業場所）は自分の設定を持ち込み、Studioで作成したプロジェクトだけを開く決定（§5）はStudioを経ないkataの実行には効かない | E32-05 | E32-05 | RISK-029 | 対策済み（E32-05、ADR-023 (11)）: optional locksを取らない、core.fsmonitor=false、全filterの clean・smudge・process を空にし required=false（GIT_CONFIG_COUNT。Git 2.31未満では未コミット変更の有無を読まない）、submoduleに入らない、lazy fetchをしない。試験でfilter・fsmonitor・post-index-changeフックが動かないことを確認した（packages/cli/test/cli/security.test.ts）。残余: `git status` が将来の版で新しく読む、プログラムを動かす設定は防げない（列挙による対策のため）。PATH上の `git` 自体は信頼する。プロジェクトのコードを実行するコマンド（`kata check` 等）はこの対策の範囲外で、T-10の決定に依る |
 
 ## 4. 設計書§8の脅威の分類
 

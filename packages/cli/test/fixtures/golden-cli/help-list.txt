@@ -1,0 +1,19 @@
+Usage: kata list [options]
+
+Reads .studio/modules.lock.json and the files it records, and reports each installed module with its version and whether the files still have the SHA-256 recorded at install (drift). Nothing is written: drift is reported, not repaired.
+
+Without a module lock only core is listed. An unreadable lock exits 5 (recovery required); a module the bundled registry does not know exits 2.
+
+Options:
+      --json  print exactly one JSON document (schemaVersion 1) on stdout; logs go to stderr
+  -h, --help  show help
+
+Runs inside a kata project: the nearest directory upward with .studio/modules.lock.json or package.json declaring @katastudio/cli.
+
+Exit codes:
+  0  success (a report with drift or warnings is still a success)
+  1  internal error: a bug, a damaged kata installation (bundled registry self-check failed) or the environment
+  2  invalid input or incompatible request; nothing changed
+  3  conflict; nothing of yours was overwritten
+  4  verification failed; the project is unchanged or rolled back
+  5  recovery required (for example an unreadable module lock)

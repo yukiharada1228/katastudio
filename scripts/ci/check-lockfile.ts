@@ -11,7 +11,9 @@
 // manifests (the package.json next to it and its declared workspaces' package.json) changed a dependency
 // field (a lockfile-only change is how a dependency can be swapped without anyone noticing). Unrelated
 // package.json files (spikes/*, tests/fixtures/**) and non-dependency edits (scripts, description) do not
-// count. This is a tripwire: the lockfile diff itself is still reviewed (docs/operations/dependency-policy.md). KATA_ALLOW_LOCKFILE_ONLY=1 (set by CI from the `deps:lockfile-only` label)
+// count. A lockfile whose installed entries (every `node_modules/` path, workspace links included) are identical
+// on both sides does not count either: only the workspace/root entries changed, and those mirror manifests that
+// are in the repository and reviewed in the same diff (e.g. a new `bin` of a workspace). This is a tripwire: the lockfile diff itself is still reviewed (docs/operations/dependency-policy.md). KATA_ALLOW_LOCKFILE_ONLY=1 (set by CI from the `deps:lockfile-only` label)
 // turns that one rule into a notice; the registry rules still apply.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -105,11 +107,34 @@ export function ownedManifest(lockfile: string, manifest: string, workspacePatte
   return rel.split('/').length === 3 && file === 'package.json' && parsed.bases.includes(base) && !parsed.excluded.has(`${base}/${name}`);
 }
 
+/**
+ * True when the installed entries (paths containing `node_modules/`, workspace links included) differ between two
+ * lockfile texts. Workspace and root entries are ignored: npm copies them from the manifests (name, version,
+ * license, bin, engines, dependency ranges), which are in the repository. A missing or unparsable side counts as a change.
+ */
+export function installedEntriesChanged(before: string | undefined, after: string | undefined): boolean {
+  if (before === undefined || after === undefined) return true;
+  let a: Record<string, unknown>, b: Record<string, unknown>;
+  try {
+    a = (JSON.parse(before) as { packages?: Record<string, unknown> }).packages ?? {};
+    b = (JSON.parse(after) as { packages?: Record<string, unknown> }).packages ?? {};
+  } catch {
+    return true;
+  }
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return true;
+  const installed = (m: Record<string, unknown>) => Object.keys(m).filter((k) => k.includes('node_modules/')).sort();
+  const ka = installed(a), kb = installed(b);
+  if (ka.length !== kb.length || ka.some((k, i) => k !== kb[i])) return true;
+  return ka.some((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k]));
+}
+
 export interface LockfileOnlyOptions {
   /** Workspace patterns declared by the package.json in a lockfile's directory (default: none). */
   workspaces?: (lockfileDir: string) => string[];
   /** Whether a changed package.json changed a dependency field (default: any change counts). */
   dependencyChanged?: (manifest: string) => boolean;
+  /** Whether a changed lockfile changed an installed entry (default: any change counts). */
+  installedChanged?: (lockfile: string) => boolean;
 }
 
 /**
@@ -120,6 +145,7 @@ export interface LockfileOnlyOptions {
 export function lockfileOnlyChanges(changed: string[], opts: LockfileOnlyOptions = {}): string[] {
   const manifests = changed.filter((f) => posix.basename(f) === 'package.json');
   return changed.filter(isLockfile).filter((lock) => {
+    if (opts.installedChanged?.(lock) === false) return false;
     const patterns = opts.workspaces?.(posix.dirname(lock)) ?? [];
     return !manifests.some((m) => ownedManifest(lock, m, patterns) && (opts.dependencyChanged?.(m) ?? true));
   });
@@ -179,6 +205,7 @@ if (import.meta.main) {
     const only = lockfileOnlyChanges(changedSince(root, base), {
       workspaces: (dir) => workspacesAt(root, dir),
       dependencyChanged: (m) => dependencyFieldsChanged(fileAt(root, mergeBase, m), fileAt(root, 'HEAD', m)),
+      installedChanged: (l) => installedEntriesChanged(fileAt(root, mergeBase, l), fileAt(root, 'HEAD', l)),
     });
     if (only.length && process.env.KATA_ALLOW_LOCKFILE_ONLY === '1') {
       for (const f of only) console.log(`lockfile check: ${f} changed without a dependency change in its own package.json or its workspaces' (allowed by the deps:lockfile-only label)`);
