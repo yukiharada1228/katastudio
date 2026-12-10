@@ -1,0 +1,101 @@
+{
+  "phase": "g-sandbox",
+  "env": {
+    "node": "v26.13.1",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
+    "arch": "arm64",
+    "cpus": 10,
+    "at": "2026-12-10T09:05:49.081Z"
+  },
+  "seconds": 3.7,
+  "result": {
+    "profile": "sandbox/claude-like.sb (mimic, not Claude Code)",
+    "rows": [
+      {
+        "case": "apply, strategy aside",
+        "exit": 0,
+        "status": "committed",
+        "result": "post",
+        "lockHeldMs": 68.33
+      },
+      {
+        "case": "apply, strategy rename",
+        "exit": 0,
+        "status": "committed",
+        "result": "post",
+        "lockHeldMs": 65.576
+      },
+      {
+        "case": "apply, strategy tmpdir",
+        "exit": 0,
+        "status": "committed",
+        "result": "post",
+        "lockHeldMs": 61.212
+      },
+      {
+        "case": "apply, strategy git",
+        "exit": 0,
+        "status": "committed",
+        "result": "post",
+        "lockHeldMs": 64.385
+      },
+      {
+        "case": "kill at applied-1 in sandbox, recover in sandbox (owner pid dead)",
+        "killed": "SIGKILL",
+        "ownerPid": "recorded",
+        "recoverExit": 0,
+        "status": "recovered",
+        "lockStolen": "dead"
+      },
+      {
+        "case": "lock held by a live process outside, apply unsandboxed, lock age 0 s",
+        "exit": 3,
+        "status": "aborted",
+        "reason": "busy",
+        "lockStolen": null
+      },
+      {
+        "case": "lock held by a live process outside, apply unsandboxed, lock age 120 s",
+        "exit": 3,
+        "status": "aborted",
+        "reason": "busy",
+        "lockStolen": null
+      },
+      {
+        "case": "lock held by a live process outside, apply inside claude-like.sb, lock age 0 s",
+        "exit": 3,
+        "status": "aborted",
+        "reason": "busy",
+        "lockStolen": null
+      },
+      {
+        "case": "lock held by a live process outside, apply inside claude-like.sb, lock age 120 s",
+        "exit": 0,
+        "status": "committed",
+        "lockStolen": "unknown:EPERM"
+      },
+      {
+        "case": "lock left by an exited process, apply inside claude-like.sb",
+        "exit": 0,
+        "status": "committed",
+        "lockStolen": "dead"
+      },
+      {
+        "case": "profile self-check (sandbox/probe.sh)",
+        "lines": [
+          "write project file allowed",
+          "write .claude/settings.json denied",
+          "mkdir .claude/skills/a denied",
+          "rename .claude dir denied",
+          "write .git/config denied",
+          "write .git/index.lock (create+remove) allowed",
+          "write TMPDIR allowed",
+          "write outside dir denied",
+          "signal 0 to same-sandbox child allowed",
+          "signal 0 to process outside sandbox denied"
+        ]
+      }
+    ]
+  }
+}

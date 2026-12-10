@@ -1,0 +1,6 @@
+;; E32-12 test profile: the project directory is not writable at all. Used to show that dry-run
+;; performs no write to the project (any write attempt would fail with EPERM).
+;; Parameter: PROJECT (realpath).
+(version 1)
+(allow default)
+(deny file-write* (subpath (param "PROJECT")))

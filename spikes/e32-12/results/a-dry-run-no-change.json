@@ -1,0 +1,67 @@
+{
+  "phase": "a-dry-run-no-change",
+  "env": {
+    "node": "v26.13.1",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
+    "arch": "arm64",
+    "cpus": 10,
+    "at": "2026-12-10T09:04:18.804Z"
+  },
+  "seconds": 0.5,
+  "result": {
+    "before": {
+      "tree": "f8e4735e702c33c554c79ee025c47056aa3498d801e36150d9d65f10ccdced99",
+      "gitIndex": "dc8249805a0c271e229adfee55f9d85c0826f7480605d88199b2568b5b5178f1",
+      "db": "ddb15a1751c16d8acdc9ab24ac25f6bd4095c3320f5893705e2f072cfd045162"
+    },
+    "after": {
+      "tree": "f8e4735e702c33c554c79ee025c47056aa3498d801e36150d9d65f10ccdced99",
+      "gitIndex": "dc8249805a0c271e229adfee55f9d85c0826f7480605d88199b2568b5b5178f1",
+      "db": "ddb15a1751c16d8acdc9ab24ac25f6bd4095c3320f5893705e2f072cfd045162"
+    },
+    "unchanged": true,
+    "runs": [
+      {
+        "name": "plain",
+        "exit": 0,
+        "planDigest": "40322759b66155e9b50e0cac1e589d87e7c171111d64a5d4297843be47396a41",
+        "changes": 5,
+        "diagnostics": []
+      },
+      {
+        "name": "with --out outside the project",
+        "exit": 0,
+        "planDigest": "40322759b66155e9b50e0cac1e589d87e7c171111d64a5d4297843be47396a41",
+        "changes": 5,
+        "diagnostics": []
+      },
+      {
+        "name": "under readonly-project.sb",
+        "exit": 0,
+        "planDigest": "40322759b66155e9b50e0cac1e589d87e7c171111d64a5d4297843be47396a41",
+        "changes": 5,
+        "diagnostics": []
+      },
+      {
+        "name": "under claude-like.sb, withSkill",
+        "exit": 0,
+        "planDigest": "15bc37d721536b46ee8ae6cbb3c069271a4a0c50734403e50c0dd31c4294d8f3",
+        "changes": 6,
+        "diagnostics": [
+          {
+            "code": "sandbox-protected-path",
+            "path": ".claude/skills/studio-auth/SKILL.md",
+            "severity": "warning"
+          }
+        ]
+      }
+    ],
+    "sameDigestAcrossRuns": true,
+    "negativeControl": {
+      "mtimeTouchDetected": true,
+      "applyExit": 0,
+      "applyDetected": true
+    }
+  }
+}

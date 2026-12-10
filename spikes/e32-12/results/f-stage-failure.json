@@ -1,0 +1,119 @@
+{
+  "phase": "f-stage-failure",
+  "env": {
+    "node": "v26.13.1",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
+    "arch": "arm64",
+    "cpus": 10,
+    "at": "2026-12-10T09:05:45.346Z"
+  },
+  "seconds": 0.7,
+  "result": {
+    "cases": [
+      {
+        "name": "validation hook fails at stage (e.g. typecheck)",
+        "exit": 4,
+        "status": "aborted",
+        "reason": "stage-validation-failed",
+        "diagnostics": [
+          {
+            "code": "typecheck-failed"
+          }
+        ],
+        "userFilesUnchanged": true,
+        "journals": [
+          "aborted"
+        ]
+      },
+      {
+        "name": "postimage is invalid JSON",
+        "exit": 4,
+        "status": "aborted",
+        "reason": "stage-validation-failed",
+        "diagnostics": [
+          {
+            "code": "invalid-json",
+            "path": "package.json"
+          }
+        ],
+        "userFilesUnchanged": true,
+        "journals": [
+          "aborted"
+        ]
+      },
+      {
+        "name": "target under .claude/skills, claude-like.sb, with writability probe",
+        "exit": 4,
+        "status": "aborted",
+        "reason": "target-not-writable",
+        "diagnostics": [
+          {
+            "code": "target-not-writable",
+            "path": ".claude/skills/studio-auth/SKILL.md",
+            "errno": "EPERM",
+            "syscall": "mkdir"
+          }
+        ],
+        "userFilesUnchanged": true,
+        "journals": [
+          "aborted"
+        ]
+      },
+      {
+        "name": "same, probe disabled (KATA_NO_PROBE=1): fails during commit, rolled back",
+        "exit": 4,
+        "status": "aborted",
+        "reason": "commit-error",
+        "error": {
+          "code": "EPERM",
+          "syscall": "mkdir"
+        },
+        "userFilesUnchanged": true,
+        "journals": [
+          "aborted"
+        ]
+      },
+      {
+        "name": "plan rejects secret file (.dev.vars)",
+        "exit": 2,
+        "reason": "secret-file"
+      },
+      {
+        "name": "plan rejects traversal (../escape.txt)",
+        "exit": 2,
+        "reason": "traversal-or-empty-segment"
+      },
+      {
+        "name": "plan rejects absolute (/tmp/x)",
+        "exit": 2,
+        "reason": "absolute"
+      },
+      {
+        "name": "plan rejects .git (.git/hooks/post-checkout)",
+        "exit": 2,
+        "reason": "git-dir"
+      },
+      {
+        "name": "plan rejects symlinked dir (src/linked/x.ts)",
+        "exit": 2,
+        "reason": "symlink"
+      },
+      {
+        "name": "plan rejects reserved name (src/con.ts)",
+        "exit": 2,
+        "reason": "reserved-name"
+      },
+      {
+        "name": "plan rejects engine state (.studio/txn/x)",
+        "exit": 2,
+        "reason": "engine-state-dir"
+      },
+      {
+        "name": "plan rejects case-insensitive collision",
+        "exit": 2,
+        "reason": "invalid-path"
+      }
+    ]
+  }
+}

@@ -304,6 +304,7 @@ PRE 完了時に人間がプロジェクト設定（.claude/settings.json）の�
 NOTE 2026-12-09（脅威モデル T-16、T-27）: プロジェクトの .claude/settings.json は、信頼していないプロジェクトでは攻撃者が書き換え得るため、防御の根拠にしない。ネイティブのWindowsではサンドボックスが動かないため、対応OS（macOS・Linux・WSL2）と `sandbox.failIfUnavailable` の扱いを決める
 NOTE 2026-12-09（所有者が判断を委任、脅威モデル§5の決定）: 対応OSはmacOS・Linux・WSL2。推奨設定でサンドボックスを有効にし、`sandbox.failIfUnavailable` を有効にする（サンドボックスが使えない環境では、サンドボックスなしで実行せず止める）
 NOTE 2026-12-10（E40-01、docs/spikes/E40-01.md・docs/security/credential-boundary-evidence.md）: ローカル版の推奨設定は managed settings ではなく生成プロジェクトの `.claude/settings.json`（credential-boundary-evidence.md §3: `sandbox.enabled`・`failIfUnavailable`・`allowUnsandboxedCommands: false`・`credentials` のdeny・`permissions.blockReadsOutsideWorkingDirectories`・`Read` のdeny）。認証方式を制限するキー（`forceLoginMethod`・`forceLoginOrgUUID`・`allowedProviders`・`apiKeyHelper`・`env` での資格情報）を入れないことをCIで検査する（spikes/e40-01/probes/static-scan.mjs の規則を移す案）。`blockReadsOutsideWorkingDirectories` 下では `~/.npmrc` の設定がエラーなしに無視され、`~/.gitconfig` が読めないと git が fatal になる（自作Seatbeltでの機構の実測 N-04・N-06〜N-08。Claude Codeは `~/.gitconfig` を読めるように戻すと文書にある）ため、TN（通常の編集・コマンド実行）の試験に npm の私設registry・認証設定を使う場合と git commit を含める。認証済みセッションでの実測（M-1）は所有者の手動確認
+NOTE 2026-12-10（E32-12、docs/spikes/E32-12.md 第7節）: サンドボックス有効時、Bashから実行した `kata add` は `.claude/skills` 等の保護パスに書けない（文書の保護パス、自作プロファイルで確認）。`excludedCommands` で `kata` を外すと全権限で動くため推奨設定に入れない。Skillを配るモジュールの導入は、利用者のターミナルで実行する案内とする等を E32-03 と合わせて決める
 
 ## E06-04 | R2 | P0 | feature | sandbox,backend | high | par
 FROM E06-01

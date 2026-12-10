@@ -1,0 +1,732 @@
+{
+  "phase": "c-ide-save-race",
+  "env": {
+    "node": "v26.13.1",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
+    "arch": "arm64",
+    "cpus": 10,
+    "at": "2026-12-10T09:01:41.709Z"
+  },
+  "seconds": 380.5,
+  "result": {
+    "focusedTrials": 150,
+    "uniformTrials": 50,
+    "maxUs": 400,
+    "uniformMaxUs": 60000,
+    "targetIndex": 4,
+    "changes": 5,
+    "cells": [
+      {
+        "schedule": "focused",
+        "strategy": "rename",
+        "mode": "inplace",
+        "trials": 150,
+        "outcomes": {
+          "LOST-USER-SAVE": 38,
+          "conflict-user-kept": 15,
+          "recovery-required-user-kept": 28,
+          "recovery-required-USER-MISSING": 69
+        },
+        "samples": {
+          "LOST-USER-SAVE": [
+            {
+              "exit": 0,
+              "final": "module"
+            },
+            {
+              "exit": 0,
+              "final": "module"
+            }
+          ],
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ],
+          "recovery-required-USER-MISSING": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign-backup"
+                }
+              ],
+              "final": "module"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign-backup"
+                }
+              ],
+              "final": "module"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 100.515,
+          "p95": 127.439
+        }
+      },
+      {
+        "schedule": "focused",
+        "strategy": "rename",
+        "mode": "atomic",
+        "trials": 150,
+        "outcomes": {
+          "recovery-required-user-kept": 94,
+          "LOST-USER-SAVE": 56
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ],
+          "LOST-USER-SAVE": [
+            {
+              "exit": 0,
+              "final": "module"
+            },
+            {
+              "exit": 0,
+              "final": "module"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 106.958,
+          "p95": 127.135
+        }
+      },
+      {
+        "schedule": "focused",
+        "strategy": "aside",
+        "mode": "inplace",
+        "trials": 150,
+        "outcomes": {
+          "recovery-required-user-kept": 34,
+          "conflict-user-kept": 116
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 93.862,
+          "p95": 113.06
+        }
+      },
+      {
+        "schedule": "focused",
+        "strategy": "aside",
+        "mode": "atomic",
+        "trials": 150,
+        "outcomes": {
+          "recovery-required-user-kept": 102,
+          "conflict-user-kept": 48
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 97.499,
+          "p95": 115.893
+        }
+      },
+      {
+        "schedule": "focused",
+        "strategy": "tmpdir",
+        "mode": "inplace",
+        "trials": 150,
+        "outcomes": {
+          "conflict-user-kept": 117,
+          "recovery-required-user-kept": 33
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 96.796,
+          "p95": 110.23
+        }
+      },
+      {
+        "schedule": "focused",
+        "strategy": "tmpdir",
+        "mode": "atomic",
+        "trials": 150,
+        "outcomes": {
+          "recovery-required-user-kept": 106,
+          "conflict-user-kept": 44
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 100.805,
+          "p95": 111.22
+        }
+      },
+      {
+        "schedule": "focused",
+        "strategy": "git",
+        "mode": "inplace",
+        "trials": 150,
+        "outcomes": {
+          "conflict-user-kept": 132,
+          "recovery-required-user-kept": 2,
+          "recovery-required-USER-MISSING": 15,
+          "LOST-USER-SAVE": 1
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign-backup"
+                }
+              ],
+              "final": "module"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign-backup"
+                }
+              ],
+              "final": "module"
+            }
+          ],
+          "recovery-required-USER-MISSING": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign-backup"
+                }
+              ],
+              "final": "module"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign-backup"
+                }
+              ],
+              "final": "module"
+            }
+          ],
+          "LOST-USER-SAVE": [
+            {
+              "exit": 0,
+              "final": "module"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 247.929,
+          "p95": 297.501
+        }
+      },
+      {
+        "schedule": "focused",
+        "strategy": "git",
+        "mode": "atomic",
+        "trials": 150,
+        "outcomes": {
+          "conflict-user-kept": 66,
+          "LOST-USER-SAVE": 62,
+          "recovery-required-user-kept": 22
+        },
+        "samples": {
+          "LOST-USER-SAVE": [
+            {
+              "exit": 0,
+              "final": "module"
+            },
+            {
+              "exit": 0,
+              "final": "module"
+            }
+          ],
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign-backup"
+                }
+              ],
+              "final": "module"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign-backup"
+                }
+              ],
+              "final": "module"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 246.937,
+          "p95": 314.146
+        }
+      },
+      {
+        "schedule": "uniform",
+        "strategy": "rename",
+        "mode": "inplace",
+        "trials": 50,
+        "outcomes": {
+          "conflict-user-kept": 43,
+          "recovery-required-user-kept": 4,
+          "ide-saved-after-commit": 3
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ],
+          "ide-saved-after-commit": [
+            {
+              "exit": 0,
+              "final": "user"
+            },
+            {
+              "exit": 0,
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 69.842,
+          "p95": 104.541
+        }
+      },
+      {
+        "schedule": "uniform",
+        "strategy": "rename",
+        "mode": "atomic",
+        "trials": 50,
+        "outcomes": {
+          "conflict-user-kept": 36,
+          "recovery-required-user-kept": 7,
+          "LOST-USER-SAVE": 1,
+          "ide-saved-after-commit": 6
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ],
+          "LOST-USER-SAVE": [
+            {
+              "exit": 0,
+              "final": "module"
+            }
+          ],
+          "ide-saved-after-commit": [
+            {
+              "exit": 0,
+              "final": "user"
+            },
+            {
+              "exit": 0,
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 77.167,
+          "p95": 103.031
+        }
+      },
+      {
+        "schedule": "uniform",
+        "strategy": "aside",
+        "mode": "inplace",
+        "trials": 50,
+        "outcomes": {
+          "conflict-user-kept": 35,
+          "ide-saved-after-commit": 4,
+          "recovery-required-user-kept": 11
+        },
+        "samples": {
+          "ide-saved-after-commit": [
+            {
+              "exit": 0,
+              "final": "user"
+            },
+            {
+              "exit": 0,
+              "final": "user"
+            }
+          ],
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 77.322,
+          "p95": 104.688
+        }
+      },
+      {
+        "schedule": "uniform",
+        "strategy": "aside",
+        "mode": "atomic",
+        "trials": 50,
+        "outcomes": {
+          "conflict-user-kept": 44,
+          "recovery-required-user-kept": 3,
+          "ide-saved-after-commit": 3
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ],
+          "ide-saved-after-commit": [
+            {
+              "exit": 0,
+              "final": "user"
+            },
+            {
+              "exit": 0,
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 87.499,
+          "p95": 107.269
+        }
+      },
+      {
+        "schedule": "uniform",
+        "strategy": "tmpdir",
+        "mode": "inplace",
+        "trials": 50,
+        "outcomes": {
+          "conflict-user-kept": 41,
+          "ide-saved-after-commit": 1,
+          "recovery-required-user-kept": 8
+        },
+        "samples": {
+          "ide-saved-after-commit": [
+            {
+              "exit": 0,
+              "final": "user"
+            }
+          ],
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 77.584,
+          "p95": 100.969
+        }
+      },
+      {
+        "schedule": "uniform",
+        "strategy": "tmpdir",
+        "mode": "atomic",
+        "trials": 50,
+        "outcomes": {
+          "conflict-user-kept": 45,
+          "recovery-required-user-kept": 4,
+          "ide-saved-after-commit": 1
+        },
+        "samples": {
+          "recovery-required-user-kept": [
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            },
+            {
+              "exit": 5,
+              "classes": [
+                {
+                  "path": "src/composition.ts",
+                  "class": "foreign"
+                }
+              ],
+              "final": "user"
+            }
+          ],
+          "ide-saved-after-commit": [
+            {
+              "exit": 0,
+              "final": "user"
+            }
+          ]
+        },
+        "applyMs": {
+          "p50": 83.189,
+          "p95": 106.52
+        }
+      },
+      {
+        "schedule": "uniform",
+        "strategy": "git",
+        "mode": "inplace",
+        "trials": 50,
+        "outcomes": {
+          "conflict-user-kept": 50
+        },
+        "samples": {},
+        "applyMs": {
+          "p50": 179.406,
+          "p95": 196.803
+        }
+      },
+      {
+        "schedule": "uniform",
+        "strategy": "git",
+        "mode": "atomic",
+        "trials": 50,
+        "outcomes": {
+          "conflict-user-kept": 50
+        },
+        "samples": {},
+        "applyMs": {
+          "p50": 168.325,
+          "p95": 187.629
+        }
+      }
+    ]
+  }
+}

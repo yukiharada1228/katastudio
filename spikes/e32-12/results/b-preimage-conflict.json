@@ -1,0 +1,118 @@
+{
+  "phase": "b-preimage-conflict",
+  "env": {
+    "node": "v26.13.1",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
+    "arch": "arm64",
+    "cpus": 10,
+    "at": "2026-12-10T09:04:19.798Z"
+  },
+  "seconds": 1,
+  "result": {
+    "cases": [
+      {
+        "name": "IDE in-place save of an update target (src/composition.ts)",
+        "writer": {
+          "done": true
+        },
+        "exit": 3,
+        "status": "aborted",
+        "reason": "conflict",
+        "conflicts": [
+          {
+            "path": "src/composition.ts",
+            "kind": "preimage-mismatch"
+          }
+        ],
+        "userFilesUnchanged": true,
+        "targetIsUserContent": true,
+        "journal": [
+          "aborted"
+        ],
+        "lockLeft": false
+      },
+      {
+        "name": "IDE atomic save (temp+rename) of package.json",
+        "writer": {
+          "done": true
+        },
+        "exit": 3,
+        "status": "aborted",
+        "reason": "conflict",
+        "conflicts": [
+          {
+            "path": "package.json",
+            "kind": "preimage-mismatch"
+          }
+        ],
+        "userFilesUnchanged": true,
+        "targetIsUserContent": true,
+        "journal": [
+          "aborted"
+        ],
+        "lockLeft": false
+      },
+      {
+        "name": "user creates a file the plan creates (src/adapters/auth/index.ts)",
+        "writer": {
+          "done": true
+        },
+        "exit": 3,
+        "status": "aborted",
+        "reason": "conflict",
+        "conflicts": [
+          {
+            "path": "src/adapters/auth/index.ts",
+            "kind": "preimage-mismatch"
+          }
+        ],
+        "userFilesUnchanged": true,
+        "targetIsUserContent": true,
+        "journal": [
+          "aborted"
+        ],
+        "lockLeft": false
+      },
+      {
+        "name": "user deletes an update target",
+        "writer": "rm",
+        "exit": 3,
+        "status": "aborted",
+        "reason": "conflict",
+        "conflicts": [
+          {
+            "path": "src/composition.ts",
+            "kind": "preimage-mismatch"
+          }
+        ],
+        "userFilesUnchanged": true,
+        "targetStillAbsent": true,
+        "journal": [
+          "aborted"
+        ],
+        "lockLeft": false
+      },
+      {
+        "name": "plan file tampered (content changed, digest kept)",
+        "writer": "tamper",
+        "exit": 2,
+        "status": "error",
+        "reason": "plan-digest-mismatch",
+        "userFilesUnchanged": true,
+        "journal": [],
+        "lockLeft": false
+      },
+      {
+        "name": "wrong --digest (stale plan id)",
+        "writer": "none",
+        "exit": 2,
+        "status": "error",
+        "reason": "plan-digest-mismatch",
+        "userFilesUnchanged": true,
+        "journal": [],
+        "lockLeft": false
+      }
+    ]
+  }
+}
