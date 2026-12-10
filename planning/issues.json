@@ -7789,7 +7789,8 @@
   "requirement_acceptance_refs": [
    "FE-03-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#328",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -7808,7 +7809,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "外部から観測できる挙動が変わらないことを既存テストで示した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:refactor",
@@ -7816,7 +7817,6 @@
    "area:infrastructure",
    "execution:exclusive",
    "risk:medium",
-   "status:ready",
    "plan:managed"
   ]
  },
@@ -7957,7 +7957,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -7965,7 +7965,7 @@
    "area:infrastructure",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -10552,7 +10552,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -10560,7 +10560,7 @@
    "area:framework",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -12053,7 +12053,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -12061,7 +12061,7 @@
    "area:backend",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -29564,7 +29564,7 @@
    "planning/*.json・関連ADR・設計書との差異がある場合は同じPRで更新し、`python3 planning/validate-plan.py` がPASSする",
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）"
   ],
-  "plan_state": "blocked",
+  "plan_state": "ready",
   "labels": [
    "priority:P0",
    "type:feature",
@@ -29572,7 +29572,7 @@
    "area:database",
    "execution:parallelizable",
    "risk:medium",
-   "status:blocked",
+   "status:ready",
    "plan:managed"
   ]
  },
@@ -34279,7 +34279,8 @@
    "ST-01-AT",
    "ST-02-AT"
   ],
-  "status": "planned",
+  "status": "done",
+  "delivered_by": "#329",
   "evidence_required": [
    "commit SHA",
    "固定版・環境",
@@ -34298,7 +34299,7 @@
    "利用者向け文言・CLI・パスに旧仮称（公開コマンドとしての `studio`）が残っていない（設計書§30）",
    "外部から観測できる挙動が変わらないことを既存テストで示した"
   ],
-  "plan_state": "ready",
+  "plan_state": "done",
   "labels": [
    "priority:P0",
    "type:refactor",
@@ -34306,7 +34307,6 @@
    "area:database",
    "execution:parallelizable",
    "risk:high",
-   "status:ready",
    "plan:managed"
   ]
  },
