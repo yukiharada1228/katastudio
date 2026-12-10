@@ -30,8 +30,11 @@ function addProject(prefix: string, deps: Record<string, string> = {}): string {
   return project;
 }
 
+// No automatic maintenance or gc after a commit: Git runs it detached, and its lock files under .git/objects would
+// race with treeDigest's walk of the work tree (ENOENT on a vanished maintenance.lock in CI).
 function git(cwd: string, ...args: string[]): string {
-  const r = spawnSync('git', ['-c', 'user.name=kata-test', '-c', 'user.email=kata-test@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8' });
+  const config = ['user.name=kata-test', 'user.email=kata-test@example.invalid', 'commit.gpgsign=false', 'maintenance.auto=false', 'gc.auto=0'];
+  const r = spawnSync('git', [...config.flatMap((c) => ['-c', c]), ...args], { cwd, encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`git ${args[0]} failed: ${r.stderr}`);
   return r.stdout;
 }
