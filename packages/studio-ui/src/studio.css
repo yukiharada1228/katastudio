@@ -1,0 +1,12 @@
+/* CSS entry of the Studio screens (ADR-032 (3)): the same form as the generated app's (starter-ui src/app.css).
+   The Studio and the generated app are separate documents (ADR-043 (4)): this stylesheet never reaches the preview
+   frame, and the app's never reaches the Studio. Checked by scripts/check-css.ts. */
+@layer reset, theme, base, astryx-base, astryx-theme, components, utilities;
+@import "@astryxdesign/theme-neutral/fonts.css";
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+@import "@astryxdesign/core/tailwind-theme.css";
+@import "tailwindcss/utilities.css" layer(utilities);

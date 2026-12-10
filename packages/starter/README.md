@@ -3,9 +3,30 @@
 The template of a KataStudio generated app. This version holds the welcome screen, the API base (a Hono app on
 Cloudflare Workers, run locally with workerd, tRPC procedures with Zod input/output, the error contract and the
 composition root), the persistence base (Drizzle on a local D1 database, with an initial migration that creates no
-table), the web base (React Router in declarative mode, TanStack Query, the tRPC client, i18next) and the npm
-scripts contract, without UI components. The quality setup is in place. Authentication and the design system are
-added by later steps.
+table), the web base (React Router in declarative mode, TanStack Query, the tRPC client, i18next), the UI base (the
+design system Astryx (MIT) 0.7.20 with its Neutral theme, the app theme, the CSS entry and the welcome panel; see
+"UI base") and the npm scripts contract. The quality setup is in place. Authentication is added by a later step.
+
+## UI base (E39-02, ADR-032, ADR-043)
+
+The screens use the design system's pre-built components (`@astryxdesign/core/<Component>`), `className`, `style`
+and Tailwind utilities only: no StyleX source (`stylex.create`, `@stylexjs/stylex` imports, `xstyle`), no swizzled
+or template source, no `source` export condition (`docs/design-system/astryx-contract.md` section 2 in KataStudio).
+
+| Path | Role |
+|---|---|
+| `apps/web/src/ui/app.css` | The CSS entry: the first stylesheet of the page (imported first by `main.tsx` and by the Storybook preview). Its first line fixes the layer order `reset, theme, base, astryx-base, astryx-theme, components, utilities` before the split Tailwind and design-system imports |
+| `apps/web/src/ui/app-theme.tsx` | `AppTheme`: the root theme provider, one per document, around the app in `main.tsx`. `mode` is `system` (default), `light` or `dark`; it writes `data-theme` on `<html>` |
+| `apps/web/src/ui/theme.ts` | The app theme: the Neutral theme, or Neutral extended with the tokens of `design-tokens.ts` |
+| `apps/web/src/ui/design-tokens.ts` | The app's token overrides (empty: Neutral). Non-secret display values only, under the theme's token names (typed), as one value or `[light, dark]`. No other code reads them |
+| `apps/web/src/ui/welcome-panel.tsx` | The welcome screen's panel |
+| `scripts/check-css-layers.ts` | Checks the CSS entry's form and the built CSS's layer order as the pages load it (in `npm run build`) |
+| `scripts/check-theme-contrast.ts` | Checks the theme's text contrast in light and dark (`node scripts/check-theme-contrast.ts apps/web/src/ui/design-tokens.ts`; also run by `test/quality/theme.test.ts`) |
+
+Change the look through `design-tokens.ts`; do not redefine the design system's tokens (`--color-*`, `--spacing-*`,
+...) or its internal variables (`--_*`) in CSS. The files under `apps/web/src/ui/` and the two scripts are copies of
+KataStudio's `packages/starter-ui` and `packages/design-tokens` (MIT) and are yours to change in a generated app.
+The design system and its fonts are not bundled with this template: `npm ci` fetches the pinned versions.
 
 ## Layout (ADR-041)
 
@@ -140,7 +161,7 @@ and sets `WRANGLER_SEND_METRICS=false`, `WRANGLER_HIDE_BANNER=true` and `CLOUDFL
 | Script | What it does | Output |
 |---|---|---|
 | `dev` | API in `wrangler dev` (workerd, local D1) on `127.0.0.1:$KATA_API_PORT` (8787) and the web app in Vite on `127.0.0.1:$KATA_WEB_PORT` (5173), also forwarded from `[::1]`. Vite proxies `/api` and `/health` to the API, accepts only loopback Host names and loopback CORS origins. The API itself also answers 403 `FORBIDDEN_HOST` to any Host other than `localhost`, `*.localhost` or an IP address (DNS rebinding, `packages/platform/http/loopback-host.ts`). Stops on Ctrl+C / SIGTERM | `Ready: http://localhost:5173/ …` (the web port) once `/health` answers through the proxy. Exit 1 before starting anything on a wrong Node.js version, a malformed port or a port in use (the message names the variable to change) |
-| `build` | `wrangler deploy --dry-run --outdir dist` (bundles locally, uploads nothing), then the web bundle into `dist/web` | `dist/` |
+| `build` | `wrangler deploy --dry-run --outdir dist` (bundles locally, uploads nothing), then the web bundle into `dist/web`, then the CSS layer check of the entry and of `dist/web` (`scripts/check-css-layers.ts`) | `dist/` |
 | `typecheck` | Native TypeScript 7 by its path (`node node_modules/@typescript/native/bin/tsc -p …`) on every tsconfig except `tsconfig.architecture.json` | tsc diagnostics |
 | `lint` | ESLint, no warnings allowed | ESLint report |
 | `test` | All Vitest projects (`workers`, `unit`, `boundaries`, `quality`, `contract`, `web`) | Vitest report |
@@ -210,7 +231,8 @@ All versions are fixed by `dependency-allowlist.json` (ADR-031).
   (`@storybook/addon-vitest`, `@vitest/browser-playwright`).
 - Storybook 10 (`.storybook/`): React + Vite with the docs, a11y (`test: "error"`) and vitest addons. Stories are
   read from `apps/web/src` and `test/web`.
-- CSS: Tailwind CSS v4 through PostCSS (`postcss.config.mjs`). The app's CSS entry comes with the design system.
+- CSS: Tailwind CSS v4 through PostCSS (`postcss.config.mjs`). The Storybook preview loads the app's CSS entry
+  (`apps/web/src/ui/app.css`) first, like the app.
 - `storybook dev` checks storybook.js.org for a new version once a day unless `--no-version-updates` is given
   (telemetry settings do not stop it). The `storybook` script passes it; keep it when you change the script.
 - Use only `storybook dev` and `storybook build` (the npm scripts). Other Storybook subcommands (`--version`, `add`,

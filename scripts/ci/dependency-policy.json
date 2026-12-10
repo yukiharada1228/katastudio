@@ -16,6 +16,10 @@
     "@swc/core": {
       "run": false,
       "reason": "packages/starter (via @vitejs/plugin-react-swc, E38-03). postinstall `node postinstall.js` (1.16.30) loads the platform binding @swc/core-<platform> (an optional dependency in the lockfile, installed by npm ci) and only if that fails runs `npm install @swc/wasm` outside the lockfile. The binding loads without it: the starter's jsdom tests, Storybook build and story tests pass with ignore-scripts (E38-03)."
+    },
+    "@astryxdesign/core": {
+      "run": false,
+      "reason": "The design system (ADR-032): packages/starter and the root UI workspaces packages/starter-ui, packages/studio-ui, packages/design-tokens (E39-02). postinstall `node scripts/postinstall.mjs` (0.7.20) only prints one line suggesting `astryx init`; it writes no file, spawns nothing and makes no request (checked in the 0.7.20 tarball, docs/design-system/astryx-contract.md section 7). The pre-built components and CSS work without it: the UI packages' builds and tests and the starter's build and Storybook tests pass with ignore-scripts (E39-02)."
     }
   },
   "audit": {

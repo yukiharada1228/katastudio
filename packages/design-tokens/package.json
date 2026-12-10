@@ -1,0 +1,38 @@
+{
+  "name": "@katastudio/design-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Non-secret theme token values of the generated app (overrides on the Neutral theme, light and dark) that starter-ui passes to the theme definition. Data only: no UI component and no runtime code",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/tokens.d.ts",
+      "default": "./dist/tokens.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "build": "node ../../node_modules/@typescript/native/bin/tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "@astryxdesign/core": "0.7.20"
+  },
+  "devDependencies": {
+    "@astryxdesign/core": "0.7.20",
+    "@astryxdesign/theme-neutral": "0.7.20",
+    "@stylexjs/stylex": "0.19.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

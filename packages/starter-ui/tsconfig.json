@@ -1,0 +1,31 @@
+{
+  // The sources are copied into the generated app (packages/starter/apps/web/src/ui), so they are checked with the
+  // options of the app's web code (packages/starter/tsconfig.web.json: bundler resolution, React JSX, DOM, no
+  // skipLibCheck). The starter checks its copies again without Node types; here the scripts and tests share the
+  // project and add Node's.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "noUncheckedSideEffectImports": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": false,
+    "noEmit": true,
+    // Type-check against design-tokens' source so that `typecheck` does not need its dist (built first by `build`).
+    "paths": { "@katastudio/design-tokens": ["../design-tokens/src/tokens.ts"] }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts", "test/**/*.ts", "test/**/*.tsx", "demo/**/*.tsx", "vite.config.ts", "vitest.config.ts"]
+}

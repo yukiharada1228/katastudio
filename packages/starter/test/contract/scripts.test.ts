@@ -66,7 +66,10 @@ describe("commands", () => {
   });
 
   it("Wrangler runs through scripts/wrangler.ts, locally only", () => {
-    expect(scripts.build).toMatch(/^node scripts\/wrangler\.ts deploy --dry-run --outdir dist && vite build --config apps\/web\/vite\.config\.ts$/);
+    // build: the API bundle (dry run), the web bundle, then the CSS layer check of the entry and the output (E39-02)
+    expect(scripts.build).toMatch(
+      /^node scripts\/wrangler\.ts deploy --dry-run --outdir dist && vite build --config apps\/web\/vite\.config\.ts && node scripts\/check-css-layers\.ts --entry apps\/web\/src\/ui\/app\.css && node scripts\/check-css-layers\.ts dist\/web$/,
+    );
     expect(scripts["db:status"]).toBe("node scripts/wrangler.ts d1 migrations list DB --local");
     expect(scripts["db:migrate:local"]).toBe("node scripts/wrangler.ts d1 migrations apply DB --local");
     expect(scripts.dev).toBe("node scripts/dev.ts");
