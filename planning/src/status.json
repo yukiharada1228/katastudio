@@ -212,5 +212,22 @@
  "E11-01": {
   "status": "done",
   "pr": "#333"
+ },
+ "E29-03": {
+  "status": "done",
+  "pr": "#342"
+ },
+ "E37-06": {
+  "status": "done",
+  "pr": "#343"
+ },
+ "E09-04": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#344"
+ },
+ "E16-02": {
+  "status": "done",
+  "pr": "#346"
  }
 }
