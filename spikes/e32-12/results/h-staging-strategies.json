@@ -1,0 +1,269 @@
+{
+  "phase": "h-staging-strategies",
+  "env": {
+    "node": "v26.13.1",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
+    "arch": "arm64",
+    "cpus": 10,
+    "at": "2026-12-10T09:04:18.320Z"
+  },
+  "seconds": 147.5,
+  "result": {
+    "reps": 3,
+    "rows": [
+      {
+        "count": 10,
+        "strategy": "aside",
+        "totalMs": {
+          "p50": 121,
+          "max": 122.398
+        },
+        "stageMs": 28.324,
+        "lockHeldMs": {
+          "p50": 66.335,
+          "max": 73.58
+        },
+        "watcherEvents": {
+          "total": 55,
+          "underStudio": 42,
+          "underSrc": 13,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 10,
+        "strategy": "rename",
+        "totalMs": {
+          "p50": 117.902,
+          "max": 146.872
+        },
+        "stageMs": 24.105,
+        "lockHeldMs": {
+          "p50": 74.653,
+          "max": 81.858
+        },
+        "watcherEvents": {
+          "total": 56,
+          "underStudio": 43,
+          "underSrc": 13,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 10,
+        "strategy": "tmpdir",
+        "totalMs": {
+          "p50": 116.629,
+          "max": 125.407
+        },
+        "stageMs": 21.773,
+        "lockHeldMs": {
+          "p50": 59.721,
+          "max": 62.24
+        },
+        "watcherEvents": {
+          "total": 33,
+          "underStudio": 20,
+          "underSrc": 13,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 10,
+        "strategy": "git",
+        "totalMs": {
+          "p50": 342.239,
+          "max": 384.651
+        },
+        "stageMs": 245.252,
+        "lockHeldMs": {
+          "p50": 74.872,
+          "max": 75.247
+        },
+        "watcherEvents": {
+          "total": 113,
+          "underStudio": 69,
+          "underSrc": 13,
+          "underGit": 31
+        },
+        "gitObjectsAdded": 10,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 100,
+        "strategy": "aside",
+        "totalMs": {
+          "p50": 487.929,
+          "max": 589.624
+        },
+        "stageMs": 115.801,
+        "lockHeldMs": {
+          "p50": 352.455,
+          "max": 383.779
+        },
+        "watcherEvents": {
+          "total": 333,
+          "underStudio": 230,
+          "underSrc": 103,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 100,
+        "strategy": "rename",
+        "totalMs": {
+          "p50": 344.031,
+          "max": 350.57
+        },
+        "stageMs": 86.109,
+        "lockHeldMs": {
+          "p50": 230.561,
+          "max": 236.374
+        },
+        "watcherEvents": {
+          "total": 325,
+          "underStudio": 222,
+          "underSrc": 103,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 100,
+        "strategy": "tmpdir",
+        "totalMs": {
+          "p50": 402.874,
+          "max": 597.683
+        },
+        "stageMs": 81.395,
+        "lockHeldMs": {
+          "p50": 281.758,
+          "max": 399.288
+        },
+        "watcherEvents": {
+          "total": 125,
+          "underStudio": 22,
+          "underSrc": 103,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 100,
+        "strategy": "git",
+        "totalMs": {
+          "p50": 2524.792,
+          "max": 2529.768
+        },
+        "stageMs": 2232.692,
+        "lockHeldMs": {
+          "p50": 173.292,
+          "max": 200.622
+        },
+        "watcherEvents": {
+          "total": 881,
+          "underStudio": 465,
+          "underSrc": 105,
+          "underGit": 311
+        },
+        "gitObjectsAdded": 100,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 1000,
+        "strategy": "aside",
+        "totalMs": {
+          "p50": 3861.503,
+          "max": 4024.9
+        },
+        "stageMs": 958.079,
+        "lockHeldMs": {
+          "p50": 2308.315,
+          "max": 2379.446
+        },
+        "watcherEvents": {
+          "total": 3074,
+          "underStudio": 2071,
+          "underSrc": 1003,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 1000,
+        "strategy": "rename",
+        "totalMs": {
+          "p50": 2435.782,
+          "max": 2612.761
+        },
+        "stageMs": 1235.095,
+        "lockHeldMs": {
+          "p50": 1184.329,
+          "max": 1343.44
+        },
+        "watcherEvents": {
+          "total": 3036,
+          "underStudio": 2033,
+          "underSrc": 1003,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 1000,
+        "strategy": "tmpdir",
+        "totalMs": {
+          "p50": 4516.945,
+          "max": 4665.176
+        },
+        "stageMs": 1321.938,
+        "lockHeldMs": {
+          "p50": 2795.339,
+          "max": 2857.442
+        },
+        "watcherEvents": {
+          "total": 1027,
+          "underStudio": 24,
+          "underSrc": 1003,
+          "underGit": 0
+        },
+        "gitObjectsAdded": 0,
+        "gitIndexUnchanged": true
+      },
+      {
+        "count": 1000,
+        "strategy": "git",
+        "totalMs": {
+          "p50": 24833.908,
+          "max": 26289.299
+        },
+        "stageMs": 22870.497,
+        "lockHeldMs": {
+          "p50": 1370.238,
+          "max": 1416.449
+        },
+        "watcherEvents": {
+          "total": 8512,
+          "underStudio": 4463,
+          "underSrc": 1016,
+          "underGit": 3033
+        },
+        "gitObjectsAdded": 1000,
+        "gitIndexUnchanged": true
+      }
+    ]
+  }
+}

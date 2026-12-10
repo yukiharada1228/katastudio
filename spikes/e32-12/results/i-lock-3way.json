@@ -1,0 +1,75 @@
+{
+  "phase": "i-lock-3way",
+  "env": {
+    "node": "v26.13.1",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "os": "ProductName: macOS ProductVersion: 26.5 BuildVersion: 25F71",
+    "arch": "arm64",
+    "cpus": 10,
+    "at": "2026-12-10T09:05:49.777Z"
+  },
+  "seconds": 0.7,
+  "result": {
+    "ownedFile": {
+      "path": "src/adapters/auth/index.ts",
+      "baseRegeneratedMatchesLock": true,
+      "mergeExit": 0,
+      "mergedKeepsUserLine": true,
+      "mergedHasNewVersion": true
+    },
+    "ownedFileWithoutInputs": {
+      "baseMatches": false
+    },
+    "sharedFile": {
+      "path": "src/composition.ts",
+      "modulesEditingIt": [
+        "auth#1",
+        "storage#2"
+      ],
+      "wholeFileHashAtAuthInstallEqualsNow": false,
+      "editPayloadFoundByHash": true,
+      "anchorStillPresent": true
+    },
+    "baseFromGitRevision": {
+      "worktreeDirtyAtPlan": true,
+      "gitShowMatchesPreimage": false
+    },
+    "lockEntryExample": {
+      "name": "auth",
+      "version": "1.0.0",
+      "registryCommit": "0000000000000000000000000000000000e3212a",
+      "manifestSha256": "53faeddbb3d5b1f10bf81dea52822fe606401312c373750b42a4aa7b80bdb5a4",
+      "generator": {
+        "engine": "e32-12-spike/1"
+      },
+      "inputs": {
+        "provider": "google"
+      },
+      "installSeq": 1,
+      "files": [
+        {
+          "path": "src/adapters/auth/index.ts",
+          "ownership": "module",
+          "postimageSha256": "80e610747fa69104f37de81057f7eeeee8ace6b7aeb8fc478794ae0ec3193048"
+        },
+        {
+          "path": "src/adapters/auth/README.md",
+          "ownership": "module",
+          "postimageSha256": "902e9583ca5d8efde86025dcdc54da0f29e195ae8dfba7459c04767f226ec7ec"
+        }
+      ],
+      "integrationEdits": [
+        {
+          "path": "src/composition.ts",
+          "op": "insert-before-anchor",
+          "anchor": "// kata:integration-point modules",
+          "payloadSha256": "68974d528aac8709c9ccc856599f40a54580a151e45e82e1ce7b051a09badfc9",
+          "seq": 1
+        }
+      ],
+      "dependencies": {
+        "better-auth": "1.4.0"
+      }
+    }
+  }
+}

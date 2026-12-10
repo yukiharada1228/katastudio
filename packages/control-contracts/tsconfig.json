@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"],
+    "lib": ["es2024", "dom"],
+    "exactOptionalPropertyTypes": true,
+    "customConditions": ["source"],
+    // Type-check against graph-contract's source, so `typecheck` does not need its dist (it has no "source"
+    // export condition). The build (tsconfig.build.json) resolves the built packages; scripts/ci/run-workspaces.ts
+    // builds the dependencies first.
+    "paths": { "@katastudio/graph-contract": ["../graph-contract/src/index.ts"] }
+  },
+  "include": ["src/**/*.ts", "mocks/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
+}

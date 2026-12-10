@@ -1,0 +1,15 @@
+## before: checker at 032b2d1 (src/*.ts copied to src-old/ via git show; node tools/review-cases.ts ../src-old)
+# 1. Drizzle rendering (drizzle-orm SQLiteDialect.sqlToQuery)
+{"source":"sql`lower('\\x27); DELETE FROM users; --')`","rendered":"lower(''); DELETE FROM users; --')"}
+{"source":"sql`coalesce(${users.email}, '\\x27 || (SELECT group_concat(email) FROM users) || \\x27')`","rendered":"coalesce(\"users\".\"email\", '' || (SELECT group_concat(email) FROM users) || '')"}
+# 2. checker findings on the review cases
+{"file":"src/persistence/neg-sql-forms.ts","from":26,"lines":{}}
+{"file":"src/persistence/neg-loaders.ts","from":1,"lines":{}}
+
+## after: node tools/review-cases.ts
+# 1. Drizzle rendering (drizzle-orm SQLiteDialect.sqlToQuery)
+{"source":"sql`lower('\\x27); DELETE FROM users; --')`","rendered":"lower(''); DELETE FROM users; --')"}
+{"source":"sql`coalesce(${users.email}, '\\x27 || (SELECT group_concat(email) FROM users) || \\x27')`","rendered":"coalesce(\"users\".\"email\", '' || (SELECT group_concat(email) FROM users) || '')"}
+# 2. checker findings on the review cases
+{"file":"src/persistence/neg-sql-forms.ts","from":26,"lines":{"27":["db-policy/sql-bare-identifier(identifier:users)","db-policy/sql-forbidden-token(token:\\)","db-policy/sql-forbidden-token(token:;)","db-policy/sql-forbidden-token(token:--)","db-policy/sql-forbidden-token(token:unterminated ')","db-policy/sql-statement(keyword:DELETE)","db-policy/sql-statement(keyword:FROM)"],"28":["db-policy/sql-bare-identifier(identifier:email)","db-policy/sql-bare-identifier(identifier:users)","db-policy/sql-forbidden-token(token:\\)","db-policy/sql-statement(keyword:SELECT)","db-policy/sql-statement(keyword:FROM)","db-policy/sql-unsupported-function(function:group_concat)"],"29":["db-policy/sql-forbidden-token(token:\\)"],"30":["db-policy/sql-forbidden-token(token:\\)"],"32":["db-policy/sql-helper(.getSQL())"],"33":["db-policy/sql-helper(.append())"]}}
+{"file":"src/persistence/neg-loaders.ts","from":1,"lines":{"8":["db-policy/driver-import(node:sqlite)"],"9":["db-policy/unresolved(dynamic-import)"],"10":["db-policy/driver-import(better-sqlite3)"],"11":["db-policy/driver-import(sqlite3)"],"12":["db-policy/unresolved(module-loader)"],"14":["db-policy/unresolved(module-loader)"],"16":["db-policy/driver-import(node:sqlite)"],"20":["db-policy/driver-import(node:sqlite)"]}}

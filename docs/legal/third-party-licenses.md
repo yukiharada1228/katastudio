@@ -75,7 +75,7 @@
 | VideoQ由来コード | 複製してMIT対象に含める | 作者の許諾がある範囲で可。作者以外の寄与を含む部分は不可（E09-01で確認） |
 | engineering-video-skills | 生成アプリへ同梱（MIT対象のStudio固有Skillとは別に、上流の全件を無改変で同梱） | 上流自体がMITのため、MIT対象と同じ配布物に入れることに矛盾は無い。第三者資料の部分は第4節 |
 | Astryx・StyleX・Figtree | 生成アプリの依存（Figtreeはtheme-neutralに同梱） | Astryx（MIT）とFigtree（OFL-1.1）は原文を確認済みで、生成アプリの商用利用を妨げない。StyleXは保留（E38-01で原文確認後） |
-| Drizzle ORM（Apache-2.0）ほか生成アプリの依存 | 依存（package.jsonで参照） | 保留（E38-01で原文確認後）。npmメタデータ上はコピーレフトのライセンスは見当たらず、一般にMIT対象のコードは自身のライセンスのまま許容的ライセンスのパッケージに依存できる |
+| Drizzle ORM（Apache-2.0）ほか生成アプリの依存 | 依存（package.jsonで参照） | 保留（所有者の判断待ち）。E38-01（2026-12-10）で版を固定し配布物の本文を照合した（`packages/starter/dependency-allowlist.json` の `license_text`、ADR-031）: 直接依存88件は MIT 73・Apache-2.0 4・Apache-2.0 AND MIT 4・MPL-2.0 4（lightningcss-linux-*）・MIT OR Apache-2.0 2・ISC 1。本文の一致66件、Apache-2.0の本文だけ4件（@swc/core-linux-*）、本文が無い18件（drizzle-orm・drizzle-kit 1.0.0-rc.6、wrangler、miniflare、storybook等）。依存閉包1,133件にはコピーレフト等（LGPL-3.0-or-later 14件、MPL-2.0 13件、CC-BY-4.0 1件）がある。許容的ライセンスの直接依存はADR-031で許可したが、MPL-2.0の直接依存と閉包のコピーレフト等の受入、同梱・再配布は第4節8の判断待ち |
 | Claude Code | 生成アプリには含めない（Sandboxイメージ側） | 対象外 |
 | ELK.js（EPL-2.0 OR GPL-3.0-or-later） | 採用しない（dagre（MIT）に変更） | 対象外 |
 
@@ -90,6 +90,7 @@
 5. ~~ELK.js~~ **解決済み**（2026-12-09）: 所有者が選定を委任し、ライセンスの負担が小さいMITの `@dagrejs/dagre` を採用、ELK.jsは採用しない（E20-01）。
 6. **Claude Codeのイメージ同梱**（E01-01、E01-04）: Commercial Termsへの同意主体と条件の確定。
 7. **Open VSXの利用規約**: 拡張機能を後で有効にする場合に確認する（ADR-011）。
+8. **生成アプリのnpm依存のライセンス受入**（E38-01、ADR-031）: MPL-2.0の直接依存（lightningcss-linux-* 4件）と、依存閉包のLGPL-3.0-or-later（@img/sharp-libvips-* 等）・MPL-2.0・CC-BY-4.0を受け入れるか、npm依存を同梱・再配布する場合の扱い、配布物に本文が無い・一部しか無い22件の扱い。規約・ライセンスの解釈が変わる判断のため所有者に残す（docs/planning/delegation.md）。
 
 ## 5. 確認に使った原文とSHA-256（再現手順）
 
