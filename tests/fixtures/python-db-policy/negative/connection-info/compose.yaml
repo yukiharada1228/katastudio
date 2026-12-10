@@ -1,0 +1,9 @@
+services:
+  compute:
+    build: .
+    environment:
+      - REDIS_URL=redis://cache:6379/0
+  db:
+    image: postgres:17
+  cache:
+    image: "docker.io/library/redis:7"

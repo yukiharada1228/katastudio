@@ -1,0 +1,4 @@
+--require-hashes
+# drivers
+aiosqlite==0.21.0
+statistics-helpers==1.0  # fine

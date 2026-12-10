@@ -1,0 +1,3 @@
+service:
+  dsn: "host=db.example.invalid dbname=app user=app"
+  store: "mongodb+srv://cluster.example.invalid/app"
