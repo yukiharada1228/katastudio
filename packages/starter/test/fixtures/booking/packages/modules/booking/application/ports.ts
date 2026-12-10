@@ -4,6 +4,8 @@ import type { ActiveBooking, Booking, BookingId, CancelledBooking } from "../dom
 
 export interface BookingRepository {
   findById(id: BookingId): Promise<Booking | null>;
+  /** Every booking, by slot and then id (E38-02: the list screen of the web fixture). */
+  list(): Promise<readonly Booking[]>;
   /** Stores a new booking. Its id is fresh (`BookingDeps.newId`). */
   add(booking: ActiveBooking): Promise<void>;
   /** Stores the cancellation only if the stored booking is still active; `stale` when it no longer is. */

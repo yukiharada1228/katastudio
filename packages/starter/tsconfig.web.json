@@ -1,0 +1,24 @@
+{
+  // Web app (runs in the browser) and its tests (jsdom): DOM types, no Workers or Node types. The web code reaches
+  // the API only through `import type { AppRouter }`, which the checker follows into apps/api and packages/.
+  // Strictness follows the web app of the extraction source (strict, unused locals/parameters, no unchecked
+  // side-effect imports); E38-03 owns the full quality setup.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": [],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedSideEffectImports": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["apps/web/src/**/*.ts", "apps/web/src/**/*.tsx", "test/web/**/*.ts", "test/web/**/*.tsx", "test/fixtures/*/apps/web/src/**/*.ts", "test/fixtures/*/apps/web/src/**/*.tsx"]
+}

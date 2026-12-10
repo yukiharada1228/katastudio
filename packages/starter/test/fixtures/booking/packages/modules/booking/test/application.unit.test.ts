@@ -6,6 +6,7 @@ import { cancelBooking } from "../application/cancel-booking";
 import { createBooking } from "../application/create-booking";
 import type { BookingFailure } from "../application/failures";
 import { getBooking } from "../application/get-booking";
+import { listBookings } from "../application/list-bookings";
 import type { BookingDeps, BookingRepository } from "../application/ports";
 import type { ActiveBooking, Booking, BookingId, CancelledBooking } from "../domain/booking";
 import type { Result } from "../../../shared/result";
@@ -46,6 +47,7 @@ describe("booking use-cases with the in-memory port", () => {
   it("returns not-found and domain failures without touching the port", async () => {
     const untouched: BookingRepository = {
       findById: () => Promise.resolve(null),
+      list: () => Promise.reject(new Error("must not be called")),
       add: () => Promise.reject(new Error("must not be called")),
       markCancelled: () => Promise.reject(new Error("must not be called")),
     };
@@ -66,12 +68,13 @@ describe("booking use-cases with the in-memory port", () => {
       return { ...inner, [method]: () => Promise.reject(new Error(secret)) };
     };
 
-    it.each(["findById", "add", "markCancelled"] as const)("%s: the use-case returns storage-unavailable", async (method) => {
+    it.each(["findById", "list", "add", "markCancelled"] as const)("%s: the use-case returns storage-unavailable", async (method) => {
       const d = { bookings: throwing(method), newId: () => "bk-2" };
       const results = [
         await createBooking(d, { slot: "2026-12-24T19:00", partySize: 2 }),
         await getBooking(d, "bk-1"),
         await cancelBooking(d, "bk-1"),
+        await listBookings(d),
       ];
       const failed = results.filter((r) => !r.ok);
       expect(failed.length).toBeGreaterThan(0);
@@ -86,6 +89,7 @@ describe("ports and use-cases carry domain types only (no ORM or HTTP type)", ()
   it("BookingRepository speaks in domain values", () => {
     expectTypeOf<BookingRepository["findById"]>().parameters.toEqualTypeOf<[BookingId]>();
     expectTypeOf<BookingRepository["findById"]>().returns.toEqualTypeOf<Promise<Booking | null>>();
+    expectTypeOf<BookingRepository["list"]>().returns.toEqualTypeOf<Promise<readonly Booking[]>>();
     expectTypeOf<BookingRepository["add"]>().parameters.toEqualTypeOf<[ActiveBooking]>();
     expectTypeOf<BookingRepository["markCancelled"]>().parameters.toEqualTypeOf<[CancelledBooking]>();
     expectTypeOf<BookingRepository["markCancelled"]>().returns.toEqualTypeOf<Promise<"updated" | "stale">>();
@@ -95,5 +99,6 @@ describe("ports and use-cases carry domain types only (no ORM or HTTP type)", ()
     expectTypeOf(createBooking).returns.toEqualTypeOf<Promise<Result<ActiveBooking, BookingFailure>>>();
     expectTypeOf(cancelBooking).returns.toEqualTypeOf<Promise<Result<CancelledBooking, BookingFailure>>>();
     expectTypeOf(getBooking).returns.toEqualTypeOf<Promise<Result<Booking, BookingFailure>>>();
+    expectTypeOf(listBookings).returns.toEqualTypeOf<Promise<Result<readonly Booking[], BookingFailure>>>();
   });
 });

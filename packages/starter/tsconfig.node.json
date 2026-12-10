@@ -12,5 +12,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["vitest.config.ts", "eslint.config.js", "test/boundaries/**/*.ts"]
+  "include": ["vitest.config.ts", "eslint.config.js", "apps/web/vite.config.ts", "test/boundaries/**/*.ts"]
 }

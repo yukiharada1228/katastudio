@@ -7,9 +7,9 @@
  "rules": "ADR-005 condition (1); scripts/framework/starter_provenance.py (same conditions as spikes/e09-03/tools/provenance.py)",
  "license_note": "Copied parts are the author's own VideoQ code, which the author permitted to be provided under MIT (LICENSING.md, ADR-049). Files with non-author commits or lines, or with AI-tool Co-authored-by trailers, were not copied.",
  "counts": {
-  "verbatim": 4,
-  "split": 4,
-  "new": 28,
+  "verbatim": 5,
+  "split": 8,
+  "new": 102,
   "not-source": 2
  },
  "files": [
@@ -33,7 +33,7 @@
   },
   {
    "path": "README.md",
-   "local_sha256": "26c81e31237d1cc24c132300600c2f5a6d3a3eefa9702d0ba53c93992ba2e224",
+   "local_sha256": "ec251644a88aa442e674f7df3eda57ecdc2e401e5987127abdd1b8877ac26934",
    "mode": "new",
    "lines_also_in_videoq": []
   },
@@ -99,6 +99,254 @@
    "lines_also_in_videoq": []
   },
   {
+   "path": "apps/web/index.html",
+   "local_sha256": "96bae41cab0e12e2e62bd10707619969500bca6c58fa2e7d1616fe73e970ebef",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "apps/web/src/app.tsx",
+   "local_sha256": "144a237fa20adc7072c56d7c99b555a74b8ab5bc0317d464ce60b04eadb1456e",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "apps/web/src/i18n/config.ts",
+   "local_sha256": "f237efeaeb6dd1167423d16312a91147fcf6d4f40c9aa2ff65335629858c651d",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 31,
+     "videoq_file": "apps/web/src/i18n/config.ts"
+    },
+    {
+     "line": 35,
+     "videoq_file": "apps/web/src/i18n/config.ts"
+    }
+   ]
+  },
+  {
+   "path": "apps/web/src/i18n/locales/en.ts",
+   "local_sha256": "c915af4a428764dbe8cda5e8971e8264bf7f85a6d4f98cd37acdbc520ec88f5b",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "apps/web/src/i18n/locales/ja.ts",
+   "local_sha256": "90fa94ffde0835bcfb950c3ff62c42ed8c9f7dbcc31c42eae8d468e7894ad823",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "apps/web/src/lib/api-error.ts",
+   "local_sha256": "4cb9f447d7c877bf5b229213081f5406aa51683608f5cd8ba011f816424fc7e5",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/web/src/lib/api-error.ts",
+    "sha256": "ca8d0b93490a4d301f631f3a2e98ffbab1e2f7c7b08e60da68649d7aed1be95d"
+   },
+   "inventory": {
+    "row": "apps/web/src/lib/api-error.ts",
+    "classification": "core",
+    "extraction": "whole"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "import of the AppRouter type changed from the VideoQ workspace package '@videoq/trpc' to the app's own '../../../api/src/router' (type-only, ADR-041 arch/dep/web-type-only)"
+  },
+  {
+   "path": "apps/web/src/lib/app-shell.tsx",
+   "local_sha256": "83956dffd61f902ed1f6e427f20f03537f929c0c6d0c76e6b9e1f8b595f70613",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "apps/web/src/lib/cache.ts",
+   "local_sha256": "00f1755379da8cdf92b9e36199ddf52e6a426d8cea61b1cb121964b03fce229c",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/web/src/lib/cacheInvalidation.ts",
+    "sha256": "58766ab460a233ac59ca90d7c7f510903a4e36af96bd469c376901af31f6c6d6"
+   },
+   "inventory": {
+    "row": "apps/web/src/lib/cacheInvalidation.ts",
+    "classification": "core",
+    "extraction": "split"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "kept refreshQuery only; removed the VideoQ-specific invalidation helpers (usage, chat, courses, videos, tags) and their imports; added upsertListItem (write a mutation result into a cached list)"
+  },
+  {
+   "path": "apps/web/src/lib/json-fetch.ts",
+   "local_sha256": "e3db19a78811dc69c0a5562e04f9993dd9a8fdaf24476a66e5e67a3036981f15",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/web/src/lib/jsonFetch.ts",
+    "sha256": "95b67c34c2e9df939831280ea0dae1b6e7de071a191c5ffb75a94e0d8509886a"
+   },
+   "inventory": {
+    "row": "apps/web/src/lib/jsonFetch.ts",
+    "classification": "core",
+    "extraction": "whole"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "import of the i18n instance changed from the path alias '@/i18n/config' to the relative '../i18n/config' (the starter defines no path alias)"
+  },
+  {
+   "path": "apps/web/src/lib/query-client.ts",
+   "local_sha256": "7c202a31b84eb1911952e5e6ea38240730fdab9b23a2edd05818b44522580185",
+   "mode": "verbatim",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/web/src/lib/queryClient.ts",
+    "sha256": "7c202a31b84eb1911952e5e6ea38240730fdab9b23a2edd05818b44522580185"
+   },
+   "inventory": {
+    "row": "apps/web/src/lib/queryClient.ts",
+    "classification": "core",
+    "extraction": "whole"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": []
+  },
+  {
+   "path": "apps/web/src/lib/query-status.tsx",
+   "local_sha256": "3aec6e8c2fab95099ea5a13f9d20e9a84c451257f5b5aeaae8f1d8900f5440ac",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 49,
+     "videoq_file": "apps/web/src/components/auth/ConnectedAppsSection.tsx"
+    }
+   ]
+  },
+  {
+   "path": "apps/web/src/lib/session-query-boundary.tsx",
+   "local_sha256": "90fec8b78f5032848f39d48fbd9afd92ede2231da00324bfa577be8d2faa5206",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "apps/web/src/lib/trpc-client.ts",
+   "local_sha256": "816db4ce2c632a61dcc7fe4a1482f22c4ad274b039db1a5a1f7dac3b44d88d26",
+   "mode": "split",
+   "source": {
+    "repository": "videoq-jp/videoq",
+    "commit": "65e242ef48c6c46226ec3aea920aedfa115fe52d",
+    "path": "apps/web/src/lib/trpc.ts",
+    "sha256": "1963265df5f155d0f9ff2bc5bc75300567d2b4dca76fcdbdbe7a5ee91fbed37f"
+   },
+   "inventory": {
+    "row": "apps/web/src/lib/trpc.ts",
+    "classification": "core",
+    "extraction": "split"
+   },
+   "non_author_check": "clean",
+   "coauthored_by_trailers": [],
+   "changes": "kept createUnauthorizedHandler, the fetch wrapper around fetchJsonResponse (401 notification, a proxy 401 without a tRPC body) and the splitLink on context.independentLoading; createAppTrpcClient is generic over the router (the fixture app has its own AppRouter) and its links are typed for any router; the module singletons appTrpcClient and trpc (createTRPCOptionsProxy) moved to the new per-app lib/trpc.ts; the event name 'videoq:trpc-unauthorized' became 'kata:trpc-unauthorized'; unauthorizedLink (it needs @trpc/server/observable, a server package the web layer does not import) was replaced by a check of the batch body of an HTTP 207 for an UNAUTHORIZED procedure; API_URL from apiConfig.ts (VITE_API_URL or a localhost default) became the same-origin '/api'; credentials 'include' became 'same-origin'; TRPC_MAX_BATCH_SIZE became a local constant pinned to the server's value by a test (the web layer imports no server code at runtime); the fetch default reads the global fetch at call time; @/ imports became relative"
+  },
+  {
+   "path": "apps/web/src/lib/trpc.ts",
+   "local_sha256": "544ac0fb08880520904ea1ab065392bd6a7e3347e321cd9771bcf946a6048e0f",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 12,
+     "videoq_file": "apps/web/src/lib/trpc.ts"
+    },
+    {
+     "line": 15,
+     "videoq_file": "apps/web/src/lib/trpc.ts"
+    }
+   ]
+  },
+  {
+   "path": "apps/web/src/lib/use-unauthorized-navigation.ts",
+   "local_sha256": "48b5140150da7dba56a6dd2ec10f90dc0d2a741cca2307b546302d15636523a4",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 14,
+     "videoq_file": "apps/web/src/lib/i18n.ts"
+    }
+   ]
+  },
+  {
+   "path": "apps/web/src/main.tsx",
+   "local_sha256": "f6bc15970ed6225986fea7a483c384c702b189d798f3322aaccdfa7f82bb1b5b",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 14,
+     "videoq_file": "apps/demo-video/src/real/ProductViewport.tsx"
+    }
+   ]
+  },
+  {
+   "path": "apps/web/src/pages/home.tsx",
+   "local_sha256": "e83701d6762679eda4ea826864b6ecd7d8d9b9da03f5432edc83888cc7f797a8",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 6,
+     "videoq_file": "apps/web/src/components/auth/AccountSettingsSection.tsx"
+    }
+   ]
+  },
+  {
+   "path": "apps/web/src/pages/not-found.tsx",
+   "local_sha256": "beddefec9ce2e497a7278a2bb8e21b0a655a7747122759142b7681b71a907edd",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 7,
+     "videoq_file": "apps/web/src/components/auth/AccountSettingsSection.tsx"
+    }
+   ]
+  },
+  {
+   "path": "apps/web/src/routes.tsx",
+   "local_sha256": "81dac639f4c5178f99bfd34bb7deb7aacd886a1c90c30de42fd681c551d2365c",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "apps/web/vite.config.ts",
+   "local_sha256": "1a693e6a4f9544c6a82a27562201e651b35290dd7e08c711e3fd3350e70ad346",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 3,
+     "videoq_file": "apps/api/scripts/check-migrations.mjs"
+    },
+    {
+     "line": 6,
+     "videoq_file": "apps/api/drizzle.config.ts"
+    }
+   ]
+  },
+  {
+   "path": "architecture/no-external-packages.ts",
+   "local_sha256": "8c7b38de08743bd942a74913156b3c32b1db7c9d7fa01c0b87607407e3505058",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "architecture/rules.json",
+   "local_sha256": "b477e605285d8f551ba5fd5df6abda137c03df94a79cda1223b6ea138dbebb9e",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
    "path": "dependency-allowlist.json",
    "local_sha256": "24c1349826e4d4c7fe64eb67c7794767e3605d467c6ae8795ee8f4b796ac2c18",
    "mode": "not-source",
@@ -106,7 +354,7 @@
   },
   {
    "path": "eslint.config.js",
-   "local_sha256": "7d7fa31809d8bc5d772214541450a6988053481dff31c72bf33d6bcb163da15c",
+   "local_sha256": "55f214272e6d0c68e8b41a0f313d5ae9423e5eac58a0b4dc26cefe0c0ca82837",
    "mode": "new",
    "lines_also_in_videoq": [
     {
@@ -117,25 +365,33 @@
   },
   {
    "path": "package-lock.json",
-   "local_sha256": "2bd72b84a3992733a3174c593053e08b4fa3b5ed2dd14c341a12d6dc77a028f3",
+   "local_sha256": "118fec20fafb1cfb87f5af2c106024fd0f6c314a4bda0f8b26f3a2fcc0ab7ab5",
    "mode": "not-source",
    "note": "generated by npm install --ignore-scripts"
   },
   {
    "path": "package.json",
-   "local_sha256": "30e86226fbcdc3d66c037e81db3a88188e9f193c7bc6e02115953e5e4ad5e74b",
+   "local_sha256": "cadf850018e676177a4fe247bb65ab00923db3ac57def2f7503677c724f7ebee",
    "mode": "new",
    "lines_also_in_videoq": [
     {
-     "line": 19,
+     "line": 20,
      "videoq_file": "package-lock.json"
     },
     {
-     "line": 26,
+     "line": 21,
+     "videoq_file": "package-lock.json"
+    },
+    {
+     "line": 22,
      "videoq_file": "apps/web/package.json"
     },
     {
-     "line": 37,
+     "line": 34,
+     "videoq_file": "apps/web/package.json"
+    },
+    {
+     "line": 50,
      "videoq_file": "package.json"
     }
    ]
@@ -335,6 +591,18 @@
    "coauthored_by_trailers": []
   },
   {
+   "path": "packages/shared/domain-kit.ts",
+   "local_sha256": "62b047b310df3fc81a862bb1693febcf6060ac37dcb37d0510052d32d37b25d0",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "packages/shared/result.ts",
+   "local_sha256": "098cfa8187f0202960010b88115c0155e733142d796ac1cb61d1ea8f68a8cfa0",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
    "path": "packages/shared/text-value.ts",
    "local_sha256": "78a42d240e9e96e12aec83a3b530d3b7937aad651c855adc6778174c6bb3a7bd",
    "mode": "verbatim",
@@ -400,6 +668,76 @@
     {
      "line": 96,
      "videoq_file": "apps/api/test/chat-history.test.ts"
+    }
+   ]
+  },
+  {
+   "path": "test/booking-fixture.test.ts",
+   "local_sha256": "e9f224023aab05123e12087dce0a85e47e86e56f406226fe8fdd8564553ce56f",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 4,
+     "videoq_file": "apps/api/test/workers/chat-execution.test.ts"
+    },
+    {
+     "line": 5,
+     "videoq_file": "apps/api/test/auth-logging.test.ts"
+    },
+    {
+     "line": 23,
+     "videoq_file": "apps/api/test/search-worker-core.test.ts"
+    },
+    {
+     "line": 57,
+     "videoq_file": "apps/api/test/chat-send.test.ts"
+    },
+    {
+     "line": 63,
+     "videoq_file": "apps/api/test/chat-history.test.ts"
+    },
+    {
+     "line": 64,
+     "videoq_file": "apps/api/test/workers-ai-visual.live.test.ts"
+    },
+    {
+     "line": 100,
+     "videoq_file": "apps/api/test/admin.test.ts"
+    },
+    {
+     "line": 106,
+     "videoq_file": "apps/api/test/chat-history.test.ts"
+    },
+    {
+     "line": 127,
+     "videoq_file": "apps/api/test/chat-send.test.ts"
+    },
+    {
+     "line": 128,
+     "videoq_file": "apps/api/src/lib/sqs.ts"
+    }
+   ]
+  },
+  {
+   "path": "test/boundaries/inner-layers.test.ts",
+   "local_sha256": "c8d02e5e8a664bbf34b26c7e7495862d14e060a66b1c69cc488b14be7cc47392",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 5,
+     "videoq_file": "apps/api/test/drizzle-migration-chain.integration.test.ts"
+    },
+    {
+     "line": 7,
+     "videoq_file": "apps/api/scripts/migrate-database.ts"
+    },
+    {
+     "line": 8,
+     "videoq_file": "apps/api/test/better-auth-1-7-migration.integration.test.ts"
+    },
+    {
+     "line": 9,
+     "videoq_file": "apps/api/test/external-task-maintenance.integration.test.ts"
     }
    ]
   },
@@ -488,6 +826,312 @@
    ]
   },
   {
+   "path": "test/fixtures/booking/README.md",
+   "local_sha256": "18f0c54b9869cb7221001f1eda79e81fea7fbe85ef2ff905153bcbebeae15883",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/api/src/bindings.ts",
+   "local_sha256": "aff1a1ee84f38fd241465d4e5e51f024438ee667eb9ad79be3f71d26e5f345a8",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/api/src/composition.ts",
+   "local_sha256": "d821245688c2a31cd3bfb0e3a2ac5be595b33d7e0ed020cdc98ebcb2d72efd17",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/api/src/db-schema.ts",
+   "local_sha256": "36525e9f42dbb047f8c55a8873e09dd3f10280a41be38276128cc33d92bdf151",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/api/src/router.ts",
+   "local_sha256": "d1835c083fc9d3f681794fd574888b792b7d50c8744f243c257b8887c6443dc0",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/app.tsx",
+   "local_sha256": "7ff55628ba60d13a7b9698d6929bb9dcf7f9b39ecb7a8eb4d18d07c3a78ecc7d",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/i18n/config.ts",
+   "local_sha256": "0b399f99bd29b1711e6b5f587fe5b2bb311546c8753fc31d71aeca7039e53713",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/i18n/messages.ts",
+   "local_sha256": "24b315159583125d26cc562207d23cd03523ec7ec1f83c710149ae67ab8e6bee",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/lib/app-shell.tsx",
+   "local_sha256": "2a06bad7e983e0691462fd627596d31428bdc60f538ce6525b39f37f0a941f59",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/lib/cache.ts",
+   "local_sha256": "2bc395a3613d2dd5b42c482025fa8cb8ce6ee00b5f8d0ca15cc07819ded70d49",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/lib/query-client.ts",
+   "local_sha256": "8313f8a59f55c9849a853168bf8b51453ba3fc7a3d432b34c1b295efb5d07a42",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/lib/query-status.tsx",
+   "local_sha256": "a764c9a8d29f45134dcfe91536311c96b4e811a928449afbb86d7b66d345170d",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/lib/trpc-client.ts",
+   "local_sha256": "6a62ff0605be961264ed62e3574f6de1107c5c7d69fbc5227456f1da5f41cd9b",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/lib/trpc.ts",
+   "local_sha256": "6bee28537edbfb6428b515b859eeb1e23f9b7d78069d8eb412bf06fc2aca4f15",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 10,
+     "videoq_file": "apps/web/src/lib/trpc.ts"
+    },
+    {
+     "line": 13,
+     "videoq_file": "apps/web/src/lib/trpc.ts"
+    }
+   ]
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/pages/booking-detail.tsx",
+   "local_sha256": "f5ebee3d655c2d08708954ea9879fae1ea9a36ca2ac7fd96e1b6b2e127e52bd8",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 10,
+     "videoq_file": "apps/web/src/components/auth/AccountSettingsSection.tsx"
+    }
+   ]
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/pages/bookings.tsx",
+   "local_sha256": "87347f128066f728219252f2cc304ae06614f220f713702e69a3809506074e3a",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 12,
+     "videoq_file": "apps/web/src/components/auth/ConnectedAppsSection.tsx"
+    },
+    {
+     "line": 13,
+     "videoq_file": "apps/web/src/components/auth/AccountSettingsSection.tsx"
+    }
+   ]
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/pages/not-found.tsx",
+   "local_sha256": "a02061dbd71f0affb926217abf0a32e1634f1dac92b4a84a4ce00b19d5261a8f",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/pages/sign-in.tsx",
+   "local_sha256": "bf4cb5bd3d60807005ff0fc4c50762d0facb49948df87bb24a1505d4e07a798e",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 7,
+     "videoq_file": "apps/web/src/components/auth/AccountSettingsSection.tsx"
+    }
+   ]
+  },
+  {
+   "path": "test/fixtures/booking/apps/web/src/routes.tsx",
+   "local_sha256": "6860165783766c30613c5ada930bb82143bf038ecf4ab831b82183752409036f",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/adapters/drizzle-booking-repository.ts",
+   "local_sha256": "ea916d8c874ac7375865071aa65c712e399f3e8398083b4752ce832b4f5f0457",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/adapters/in-memory-booking-repository.ts",
+   "local_sha256": "b6f86c3c8e4d6740204165ea30aaf2b220b1bd117577d15cc41dd9ac2c78b7c7",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/adapters/router.ts",
+   "local_sha256": "7886f26d2d8831a0562164ddc323c3f17c9d2532cad183f5e13838758b41e7d0",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/adapters/schema.ts",
+   "local_sha256": "a5ed662145b3db44b1ec3eff075ad2b652b726d7e6ff3821387f365ad3b92648",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 5,
+     "videoq_file": "apps/api/src/db/schema/better-auth.ts"
+    }
+   ]
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/application/cancel-booking.ts",
+   "local_sha256": "6909e927fbcc7f0bf5a10948565d1503cc7eaaf362bcccd19c42b2670787a8a5",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/application/create-booking.ts",
+   "local_sha256": "98dc6d14197642e2bb5a06ad8994959d3bf4f6f70c0459bfc878650f56c97d9c",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/application/failures.ts",
+   "local_sha256": "a46aa69f62cf42aea4c44c5086ed77916fc550e016eaacc07e87254c2a39a2cc",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/application/get-booking.ts",
+   "local_sha256": "c55bf5f55a16be692927df4cb2baaade77627473ac178689803a1379cd00c57b",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/application/list-bookings.ts",
+   "local_sha256": "1fbca69542482522c5459e9c74f49a6314928b20bafb7763928e7626ea787232",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/application/ports.ts",
+   "local_sha256": "5d540a29d3339ddc642172a5f47685837a9c5864efd968711a1ae5e7cd40ec63",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/contracts.ts",
+   "local_sha256": "f0c689700b9405f5383e2d12330b92affb23aa3882fd2bb86e26ea02a526ef8e",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/domain/booking.ts",
+   "local_sha256": "2e29813d31cbcf2ff8a66acba94719799ff2e648e11c975b81f67ea0e2fe7f76",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/index.ts",
+   "local_sha256": "19f38ae5d3cbb1c4f26d72ffa52fde45c8060eadad9aea002130c497f52becbe",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/test/application.unit.test.ts",
+   "local_sha256": "6e23c0f26d67f1f6dcc3ca4ba01d0254c9d4b6169600db4ceff03870d514e899",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/test/booking-repository.test.ts",
+   "local_sha256": "1fa76554871584f7fe0667ec9351eb6627b8b2009263a08e4ff32d531cc00394",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 3,
+     "videoq_file": "apps/api/test/workers/chat-execution.test.ts"
+    },
+    {
+     "line": 4,
+     "videoq_file": "apps/api/test/auth-rate-limit.test.ts"
+    }
+   ]
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/test/booking-scenario.ts",
+   "local_sha256": "ac3dc9be2a90aece4452554e0c3aaccc161e4b0343065d3146e3f981fb26be4f",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/test/d1-table.ts",
+   "local_sha256": "a8438d48d436955930ef09da1f842f992cf1d71c2d6b615d1b476a6f88667341",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/modules/booking/test/domain.unit.test.ts",
+   "local_sha256": "cbada02b1d0bce4610413ca46a76cdd95de1e2a8bcff8cdb6c80fc994062d0e6",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/platform/db/d1-connection.ts",
+   "local_sha256": "daf439afcda3e27be1c7dc74fdacfc050d2c38f22ddbe43826bc989eccc81866",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/platform/db/db.ts",
+   "local_sha256": "59c7ed4b636dc3cdb4d3672d6df25fb5730dd83e0ddc38dc954bf5235cd4dba3",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/platform/trpc/init.ts",
+   "local_sha256": "d4c30afadce5ebaf5756c7e2ebeab1fe1e29dbd1a314b28b8d1ad970a1f53025",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/platform/validation/text-value.ts",
+   "local_sha256": "38d7f1071f4372f853676cb0d1cacd559728476737c3c1dfbf72b35e0557d441",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/shared/application-errors.ts",
+   "local_sha256": "249a55d550ca80f30406fbd51f1e004fbdbdb019e17306f45f95fbf699b120fc",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/shared/domain-kit.ts",
+   "local_sha256": "4c8bc28fb5d156145685a80251926b69517a10557d6c43ccb06c09e16557a3b7",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/fixtures/booking/packages/shared/result.ts",
+   "local_sha256": "0a66c5ae0d536099554fa8b374245290d72a0001d70cee8d0778517c98c691ac",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
    "path": "test/helpers.ts",
    "local_sha256": "e251bdd7c863b80c70f0034a453ccf701bfd1122e4aba9e9fa4f8921ffa2b605",
    "mode": "new",
@@ -503,6 +1147,141 @@
     {
      "line": 30,
      "videoq_file": "apps/api/test/chat-send.test.ts"
+    }
+   ]
+  },
+  {
+   "path": "test/no-io.setup.ts",
+   "local_sha256": "a941c23447e871849976b5d95e046620ad0c2c609694a0151584e88f0c4db262",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 3,
+     "videoq_file": "apps/api/test/setup.ts"
+    }
+   ]
+  },
+  {
+   "path": "test/web/booking-app.test.tsx",
+   "local_sha256": "da7bbc5199340fdb026d9bc21ecbf491a28bee6e09350d350090080e8019a78b",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 9,
+     "videoq_file": "apps/api/test/answer-cost-ledger.test.ts"
+    },
+    {
+     "line": 18,
+     "videoq_file": "apps/web/src/App.tsx"
+    },
+    {
+     "line": 24,
+     "videoq_file": "apps/demo-video/src/real/ProductViewport.tsx"
+    }
+   ]
+  },
+  {
+   "path": "test/web/cache.test.ts",
+   "local_sha256": "6a9e476ad028617505d732276d175e423273837e55447b0548ab6351a9453cbe",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 5,
+     "videoq_file": "apps/api/test/answer-cost-ledger.test.ts"
+    },
+    {
+     "line": 29,
+     "videoq_file": "apps/api/src/features/evidence/video-evidence-service.ts"
+    }
+   ]
+  },
+  {
+   "path": "test/web/fixture-api.ts",
+   "local_sha256": "894ba64be1b7187c5559a1067b6052d52aec4f8d66e1e890c4999a04e606c546",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 33,
+     "videoq_file": "apps/api/test/search-worker-core.test.ts"
+    },
+    {
+     "line": 75,
+     "videoq_file": "apps/api/test/better-auth-1-7-migration.integration.test.ts"
+    },
+    {
+     "line": 81,
+     "videoq_file": "apps/web/src/components/auth/__tests__/ConnectedAppsSection.test.tsx"
+    },
+    {
+     "line": 85,
+     "videoq_file": "apps/web/src/components/auth/__tests__/ConnectedAppsSection.test.tsx"
+    }
+   ]
+  },
+  {
+   "path": "test/web/setup.ts",
+   "local_sha256": "a32037c657ab2f6390a52e45fb2bd928fba7fd067341bcb0025c923ace179778",
+   "mode": "new",
+   "lines_also_in_videoq": []
+  },
+  {
+   "path": "test/web/starter-app.test.tsx",
+   "local_sha256": "41d1be5984eb2edb39408b674d703c606964509c58d5d96afd8df92133080c10",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 6,
+     "videoq_file": "apps/api/test/answer-cost-ledger.test.ts"
+    },
+    {
+     "line": 15,
+     "videoq_file": "apps/demo-video/src/real/ProductViewport.tsx"
+    }
+   ]
+  },
+  {
+   "path": "test/web/trpc-client.test.ts",
+   "local_sha256": "1331fe871aaa33eab3b7fded57e151ad03f75ce7d91ec954866bc7ab160c5b3e",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 3,
+     "videoq_file": "apps/api/test/answer-content-stream.test.ts"
+    },
+    {
+     "line": 43,
+     "videoq_file": "apps/web/src/lib/__tests__/auth-client.test.ts"
+    },
+    {
+     "line": 52,
+     "videoq_file": "apps/web/src/lib/__tests__/jsonFetch.test.ts"
+    },
+    {
+     "line": 67,
+     "videoq_file": "apps/api/test/lms-upload-service.test.ts"
+    },
+    {
+     "line": 74,
+     "videoq_file": "apps/web/src/lib/__tests__/auth-client.test.ts"
+    },
+    {
+     "line": 80,
+     "videoq_file": "apps/web/src/lib/__tests__/api.test.ts"
+    },
+    {
+     "line": 85,
+     "videoq_file": "apps/web/src/lib/__tests__/api.test.ts"
+    }
+   ]
+  },
+  {
+   "path": "tsconfig.inner.json",
+   "local_sha256": "a50aadf746418602558140f801de7973e05e237ffebe76c407314704c6db4ee8",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 8,
+     "videoq_file": "apps/api/tsconfig.acceptance.json"
     }
    ]
   },
@@ -531,13 +1310,13 @@
   },
   {
    "path": "tsconfig.node.json",
-   "local_sha256": "383d37c6a280f0bf1258b6e48e13c75590da080ae5aadab79492b8106c6af4ab",
+   "local_sha256": "43ebb1fc507060aeea085e69499b5e8ff0cb6189391e71caa52c33d45eec54c9",
    "mode": "new",
    "lines_also_in_videoq": []
   },
   {
    "path": "tsconfig.test.json",
-   "local_sha256": "fc581dde60790497a9f99db47f769f6bd375b5cb35f0b67241e00b45df175259",
+   "local_sha256": "9f0ccf9fcbe8629b7f8222127b804170fe5a86fc2079192536f33c95495a298a",
    "mode": "new",
    "lines_also_in_videoq": [
     {
@@ -547,8 +1326,31 @@
    ]
   },
   {
+   "path": "tsconfig.web.json",
+   "local_sha256": "6434d5377ce6b342b72edc3a7e05a03ac7e13dcaea19371737f58cd1e543db74",
+   "mode": "new",
+   "lines_also_in_videoq": [
+    {
+     "line": 9,
+     "videoq_file": "apps/api/test/workers/tsconfig.json"
+    },
+    {
+     "line": 15,
+     "videoq_file": "apps/api/tsconfig.json"
+    },
+    {
+     "line": 16,
+     "videoq_file": "apps/web/tsconfig.app.json"
+    },
+    {
+     "line": 18,
+     "videoq_file": "apps/web/tsconfig.app.json"
+    }
+   ]
+  },
+  {
    "path": "vitest.config.ts",
-   "local_sha256": "73b4910ed0915d5568ff88f3b76fa21cbae26373960c50481ef7fab292063fb6",
+   "local_sha256": "41576d9bcad57fe14afcf8c2a975bdf3e0054f114b0708cc8825a558c514dbdf",
    "mode": "new",
    "lines_also_in_videoq": [
     {
@@ -564,7 +1366,7 @@
      "videoq_file": "apps/api/drizzle.config.ts"
     },
     {
-     "line": 8,
+     "line": 12,
      "videoq_file": "apps/api/vitest.workers.config.ts"
     }
    ]

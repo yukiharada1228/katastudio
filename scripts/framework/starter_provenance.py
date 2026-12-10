@@ -61,6 +61,34 @@ COPIED = {
         'packages/trpc/src/text-value.ts',
         "import renamed from the VideoQ workspace package '@videoq/domain/text-value' to the relative "
         "'../../shared/text-value' (scope: rename of @videoq/*)"),
+    # E38-02: web base (React Router, TanStack Query, tRPC client). The VideoQ web files with Co-authored-by
+    # trailers (main.tsx, AppRoot.tsx, App.tsx, AuthProvider.tsx, i18n/config.ts, ...) were written new instead.
+    'apps/web/src/lib/query-client.ts': ('apps/web/src/lib/queryClient.ts', None),
+    'apps/web/src/lib/api-error.ts': (
+        'apps/web/src/lib/api-error.ts',
+        "import of the AppRouter type changed from the VideoQ workspace package '@videoq/trpc' to the app's own "
+        "'../../../api/src/router' (type-only, ADR-041 arch/dep/web-type-only)"),
+    'apps/web/src/lib/json-fetch.ts': (
+        'apps/web/src/lib/jsonFetch.ts',
+        "import of the i18n instance changed from the path alias '@/i18n/config' to the relative '../i18n/config' "
+        "(the starter defines no path alias)"),
+    'apps/web/src/lib/trpc-client.ts': (
+        'apps/web/src/lib/trpc.ts',
+        'kept createUnauthorizedHandler, the fetch wrapper around fetchJsonResponse (401 notification, a proxy 401 '
+        'without a tRPC body) and the splitLink on context.independentLoading; createAppTrpcClient is generic over '
+        'the router (the fixture app has its own AppRouter) and its links are typed for any router; the module '
+        'singletons appTrpcClient and trpc (createTRPCOptionsProxy) moved to the new per-app lib/trpc.ts; '
+        "the event name 'videoq:trpc-unauthorized' became 'kata:trpc-unauthorized'; "
+        'unauthorizedLink (it needs @trpc/server/observable, a server package the web layer does not import) was '
+        'replaced by a check of the batch body of an HTTP 207 for an UNAUTHORIZED procedure; '
+        "API_URL from apiConfig.ts (VITE_API_URL or a localhost default) became the same-origin '/api'; "
+        "credentials 'include' became 'same-origin'; TRPC_MAX_BATCH_SIZE became a local constant pinned to the "
+        "server's value by a test (the web layer imports no server code at runtime); the fetch default reads the "
+        'global fetch at call time; @/ imports became relative'),
+    'apps/web/src/lib/cache.ts': (
+        'apps/web/src/lib/cacheInvalidation.ts',
+        'kept refreshQuery only; removed the VideoQ-specific invalidation helpers (usage, chat, courses, videos, '
+        'tags) and their imports; added upsertListItem (write a mutation result into a cached list)'),
 }
 MIN_SHARED = 25
 

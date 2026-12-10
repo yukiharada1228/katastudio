@@ -19,7 +19,7 @@ export default defineConfig({
         test: {
           name: "workers",
           include: ["test/**/*.test.ts"],
-          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "**/node_modules/**"],
+          exclude: ["**/*.unit.test.ts", "test/boundaries/**", "test/web/**", "**/node_modules/**"],
           // The tests run inside workerd, which has no access to a module cache on the host disk.
           fsModuleCache: false,
         },
@@ -31,6 +31,15 @@ export default defineConfig({
           environment: "node",
           include: ["test/**/*.unit.test.ts"],
           setupFiles: ["test/no-io.setup.ts"],
+        },
+      },
+      {
+        // Web base and the booking fixture's screens (E38-02): jsdom, Testing Library, the fixture API in-process.
+        test: {
+          name: "web",
+          environment: "jsdom",
+          include: ["test/web/**/*.test.ts", "test/web/**/*.test.tsx"],
+          setupFiles: ["test/web/setup.ts"],
         },
       },
       {

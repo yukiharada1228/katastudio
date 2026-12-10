@@ -15,7 +15,8 @@ import type { BookingFailure } from "../application/failures";
 import { getBooking } from "../application/get-booking";
 import type { BookingDeps } from "../application/ports";
 import type { Booking } from "../domain/booking";
-import { bookingIdInput, bookingOutput, createBookingInput } from "../contracts";
+import { listBookings } from "../application/list-bookings";
+import { bookingIdInput, bookingListOutput, bookingOutput, createBookingInput } from "../contracts";
 
 interface BookingView {
   readonly id: string;
@@ -41,10 +42,18 @@ function toApplicationError(failure: BookingFailure): ApplicationError {
   }
 }
 
+function toView({ id, slot, partySize, status }: Booking): BookingView {
+  return { id, slot, partySize, status };
+}
+
 function view(result: Result<Booking, BookingFailure>): BookingView {
   if (!result.ok) throw toApplicationError(result.error);
-  const { id, slot, partySize, status } = result.value;
-  return { id, slot, partySize, status };
+  return toView(result.value);
+}
+
+function listView(result: Result<readonly Booking[], BookingFailure>): BookingView[] {
+  if (!result.ok) throw toApplicationError(result.error);
+  return result.value.map(toView);
 }
 
 export function bookingRouter(deps: BookingDeps) {
@@ -57,6 +66,9 @@ export function bookingRouter(deps: BookingDeps) {
       .input(bookingIdInput)
       .output(bookingOutput)
       .mutation(async ({ input }): Promise<BookingView> => view(await cancelBooking(deps, input.id))),
+    list: publicProcedure
+      .output(bookingListOutput)
+      .query(async (): Promise<BookingView[]> => listView(await listBookings(deps))),
     get: publicProcedure
       .input(bookingIdInput)
       .output(bookingOutput)

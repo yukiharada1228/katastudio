@@ -1,8 +1,9 @@
 # kata-starter
 
-The template of a KataStudio generated app. This version holds the API base only: a Hono app on Cloudflare
-Workers (run locally with workerd), tRPC procedures with Zod input/output, the error contract and the
-composition root. The web app, persistence, authentication and the quality setup are added by later steps.
+The template of a KataStudio generated app. This version holds the API base (a Hono app on Cloudflare Workers,
+run locally with workerd, tRPC procedures with Zod input/output, the error contract and the composition root) and
+the web base (React Router in declarative mode, TanStack Query, the tRPC client, i18next), without UI components.
+Persistence, authentication, the welcome screen, the design system and the quality setup are added by later steps.
 
 ## Layout (ADR-041)
 
@@ -13,10 +14,15 @@ composition root. The web app, persistence, authentication and the quality setup
 | `apps/api/src/router.ts` | All module routers and the `AppRouter` type |
 | `apps/api/src/composition.ts` | Composition root: bindings to adapters and ports (no queries) |
 | `apps/api/src/bindings.ts` | Workers bindings (`DB`: local D1) |
+| `apps/web/src/main.tsx`, `app.tsx` | Browser entry (i18n, `BrowserRouter`) and the app below the router |
+| `apps/web/src/routes.tsx` | Static route table (`docs/framework/conventions.md` C1) |
+| `apps/web/src/lib/trpc.ts` | The app's tRPC client and TanStack Query options proxy (`import type { AppRouter }` only) |
+| `apps/web/src/lib/` | `trpc-client.ts` (transport, 401 notification), `query-client.ts`, `session-query-boundary.tsx` (one cache per user), `cache.ts` (writes after a mutation), `query-status.tsx` (loading / offline / error), `use-unauthorized-navigation.ts`, `app-shell.tsx` |
+| `apps/web/src/i18n/` | i18next setup and messages (ja, en) |
 | `packages/modules/<context>/` | A module: `domain/`, `application/`, `adapters/` (incl. `router.ts`), `contracts.ts`, `index.ts` |
 | `packages/platform/` | Technical base: tRPC init and error mapping, HTTP error contract, D1 connection, input parts |
 | `packages/shared/` | Pure shared types: `result.ts` (`Result`), `domain-kit.ts` (type-only markers of domain elements, ADR-007), application errors, text values |
-| `test/fixtures/booking/` | Example module with a port (domain, use-cases, Drizzle and in-memory adapters, composition). A fixture, not shipped |
+| `test/fixtures/booking/` | Example module with a port (domain, use-cases, Drizzle and in-memory adapters, composition) and its screens (`apps/web`: list, create, cancel, detail). A fixture, not shipped |
 
 ## Boundaries (E10-02)
 
@@ -32,6 +38,18 @@ composition root. The web app, persistence, authentication and the quality setup
   without packages), `npm run lint` (import restrictions of the inner layers, interim until the rule analyzer) and
   `test/boundaries/` (both fail on an injected drizzle-orm / hono import; a relative path into `node_modules` and
   triple-slash references are caught by ESLint only). See `test/fixtures/booking/README.md`.
+
+## Web base (E38-02)
+
+- The web code knows the server only through `import type { AppRouter } from "../../../api/src/router"`; the
+  import is erased at build time (ADR-041 `arch/dep/web-type-only`). It calls `/api/trpc` on the same origin.
+- Server state lives in TanStack Query, read and written through `trpc.<module>.<procedure>.queryOptions()` /
+  `mutationOptions()` (`@trpc/tanstack-react-query`). A mutation writes its result into the cached list
+  (`upsertListItem`) instead of fetching the list again.
+- `SessionQueryBoundary` gives each signed-in user a new QueryClient: on a change of user id the previous cache is
+  cleared and nothing renders until the new client is in place. The auth module (E33-01) supplies the user id.
+- A 401 from the API dispatches `kata:trpc-unauthorized`; `AppShell` with a `signInPath` moves there, keeping the
+  previous page in the history state (not in the URL). Nothing is stored in browser storage.
 
 ## Error contract
 
@@ -49,8 +67,10 @@ npm ci            # .npmrc keeps dependency install scripts off
 npm run typecheck
 npm run lint
 npm test          # API and adapters inside workerd with a local D1 database; domain and use-cases in Node
-                  # without I/O (*.unit.test.ts); boundary checks on a copy of the template (test/boundaries)
-npm run build     # wrangler deploy --dry-run --outdir dist (bundles locally, uploads nothing)
+                  # without I/O (*.unit.test.ts); boundary checks on a copy of the template (test/boundaries);
+                  # web base and the fixture's screens in jsdom against the fixture API in-process (test/web)
+npm run build     # wrangler deploy --dry-run --outdir dist (bundles locally, uploads nothing), then the web
+                  # bundle with Vite into dist/web
 ```
 
 Everything runs locally. No Cloudflare account, login or remote resource is used.

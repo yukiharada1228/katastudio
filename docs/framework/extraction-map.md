@@ -1,4 +1,4 @@
-# VideoQ → starter 抽出対応表（E09-02: API基盤）
+# VideoQ → starter 抽出対応表（E09-02: API基盤、E38-02: web基盤）
 
 - Issue: E09-02（GitHub #95）
 - 実施日: 2026-12-10
@@ -165,3 +165,87 @@ composition root: `createPlatform(env).db.$client === env.DB`（D1 binding か�
 - Issue の expected_files は旧構成（`packages/starter/packages/{domain,application,adapters,infrastructure}`）を書いているが、ADR-041（accepted）の配置に従った。
 - VideoQ の後続commitは反映しない（固定commit `65e242ef`）。
 - 由来の再生成: `python3 -I scripts/framework/starter_provenance.py <固定commitのclone>`（`--check` で照合のみ）。複製したファイルを変えた場合は `COPIED` の変更内容を直して再生成する（CI の試験が sha256 の食い違いで止まる）。
+
+## 10. E38-02: web基盤（React Router・TanStack Query・tRPC）の抽出
+
+- Issue: E38-02（GitHub #104）。実施日: 2026-12-10。抽出元は第1節と同じ固定commit（`65e242ef48c6c46226ec3aea920aedfa115fe52d`、作業ツリー外の読み取り専用clone）
+- 抽出先: `packages/starter/apps/web/`（MIT、ADR-049）。参照ADR: ADR-031（依存の版）、ADR-041（web層は `import type { AppRouter }` だけでサーバを参照）、ADR-049、ADR-005 条件(1)
+- CRUD fixtureのフロント側: **`packages/starter/test/fixtures/booking/apps/web/`** に置いた（E10-02 の予約fixtureのアプリ配置に揃えた。Issue の expected_files にある `tests/fixtures/crud-booking/web/` は使っていない。理由: fixtureの `AppRouter` 型は starter の中の `test/fixtures/booking/apps/api/src/router.ts` にあり、web から相対パスの `import type` で参照するため、同じアプリ配置の中に置く必要がある）
+
+### 10.1 複製したファイル（ADR-005 条件(1)）
+
+| VideoQのパス | 抽出先（`packages/starter/`） | 区分 | inventory | VideoQ側のsha256 |
+|---|---|---|---|---|
+| `apps/web/src/lib/queryClient.ts` | `apps/web/src/lib/query-client.ts` | 無変更 | core／whole | `7c202a31b84eb1911952e5e6ea38240730fdab9b23a2edd05818b44522580185` |
+| `apps/web/src/lib/api-error.ts` | `apps/web/src/lib/api-error.ts` | 分割 | core／whole | `ca8d0b93490a4d301f631f3a2e98ffbab1e2f7c7b08e60da68649d7aed1be95d` |
+| `apps/web/src/lib/jsonFetch.ts` | `apps/web/src/lib/json-fetch.ts` | 分割 | core／whole | `95b67c34c2e9df939831280ea0dae1b6e7de071a191c5ffb75a94e0d8509886a` |
+| `apps/web/src/lib/trpc.ts` | `apps/web/src/lib/trpc-client.ts` | 分割 | core／split | `1963265df5f155d0f9ff2bc5bc75300567d2b4dca76fcdbdbe7a5ee91fbed37f` |
+| `apps/web/src/lib/cacheInvalidation.ts` | `apps/web/src/lib/cache.ts` | 分割 | core／split | `58766ab460a233ac59ca90d7c7f510903a4e36af96bd469c376901af31f6c6d6` |
+
+5ファイルとも inventory の `contributors` で作者以外の commit・残存行・Co-authored-by が無い【実測: `starter_provenance.py` が固定commitのcloneで検査、`tests/framework/starter-extraction.test.ts` が clone なしで再照合】。変えた部分（`starter-provenance.json` の `changes` と同じ）:
+
+| 抽出先 | 除いた部分 | 変えた・加えた部分 |
+|---|---|---|
+| `lib/api-error.ts` | なし | `AppRouter` 型の import を VideoQ の workspace パッケージからアプリ自身の `../../../api/src/router`（型のみ）へ |
+| `lib/json-fetch.ts` | なし | `@/i18n/config` を相対パス `../i18n/config` へ（starter は path alias を持たない） |
+| `lib/trpc-client.ts` | モジュール単位の `appTrpcClient`・`trpc`（新規の `lib/trpc.ts` へ移した）、`unauthorizedLink`（`@trpc/server/observable` が要る。web層はサーバのパッケージを import しない）、`apiConfig.ts` の `API_URL`（`VITE_API_URL` と localhost の既定値） | `createAppTrpcClient` を router 型で generic にした（fixture は別の `AppRouter` を持つ）。link は任意の router 用に作る。HTTP 207 の batch 本文に UNAUTHORIZED の手続きがあれば通知する（`unauthorizedLink` の代わり）。イベント名を `kata:trpc-unauthorized` に変更。既定の接続先は同一オリジンの `/api`、`credentials: 'include'` → `'same-origin'`。`TRPC_MAX_BATCH_SIZE` はローカル定数にし、サーバの値（`packages/platform/trpc/transport-limits.ts`）と等しいことを試験で固定（web層は実行時にサーバのコードを import しない）。fetch の既定は呼出し時に global fetch を読む |
+| `lib/cache.ts` | VideoQ 固有の無効化（usage、chat、courses、videos、tags）とその import | `refreshQuery` だけを残し、`upsertListItem`（mutation の結果をキャッシュ済みの一覧へ書く。読込中の query を先に cancel し、未取得なら invalidate する）を追加 |
+
+### 10.2 新規に書いたファイル
+
+| 抽出先（`packages/starter/`） | 役割 | VideoQの対応物を複製しなかった理由 |
+|---|---|---|
+| `apps/web/src/main.tsx`、`app.tsx` | ブラウザ entry（`StrictMode`、`I18nextProvider`、`BrowserRouter`）と router 下のアプリ | `main.tsx`・`AppRoot.tsx` は Co-authored-by、`App.tsx` は作者以外の commit（Codex）と Co-authored-by |
+| `apps/web/src/routes.tsx` | 静的な route 表（conventions.md C1。`as const satisfies RouteObject[]`） | VideoQ の `App.tsx` は `<Routes>` の JSX と locale 接頭辞・業務画面（複製不可でもある） |
+| `apps/web/src/lib/trpc.ts` | アプリの tRPC client と `createTRPCOptionsProxy`（`queryClient: () => appQueryClient`） | VideoQ `lib/trpc.ts` の末尾2文に相当。アプリごとの `AppRouter` に結ぶため分けた |
+| `apps/web/src/lib/session-query-boundary.tsx` | ユーザーごとの QueryClient。user id が変わると旧 client を clear し、新しい client ができるまで子を描画しない | 同じ役割の `components/auth/AuthProvider.tsx` は Co-authored-by。認証（Better Auth）・遷移と分け、user id を props で受ける形で新規に書いた |
+| `apps/web/src/lib/use-unauthorized-navigation.ts`、`app-shell.tsx` | 401 で sign-in へ移動（元のページは history state に置き URL に載せない）、cache 境界・route 表の組立 | VideoQ は `AuthProvider.tsx`（Co-authored-by）の中で処理 |
+| `apps/web/src/lib/query-status.tsx` | loading・offline（TanStack Query の paused）・error の表示と、失敗の文言（既知のコードは翻訳、4xx の application error はサーバの文言、それ以外は固定文） | `lib/utils/errorHandling.ts` は `console.error` と message の表示で、5xx の文言を出しうる |
+| `apps/web/src/i18n/config.ts`、`i18n/locales/{en,ja}.ts` | i18next（同梱の resources、同期初期化、ブラウザの言語、保存しない） | `i18n/config.ts` は Co-authored-by。VideoQ の翻訳ファイルは業務文言 |
+| `apps/web/src/pages/{home,not-found}.tsx` | 最小の開始ページ（E09-04 がウェルカム画面に置き換える）と not-found | VideoQ の画面は業務画面と旧UIの部品を使う |
+| `apps/web/index.html`、`apps/web/vite.config.ts`、`tsconfig.web.json` | Vite の build（`dist/web`、.env を読まない）、DOM 型の型検査 | VideoQ の `vite.config.ts`・`tsconfig.app.json` は prerender・CSP・budget 等が主で、必要な設定は数行 |
+| `test/web/*`、`test/fixtures/booking/apps/web/**` | jsdom の試験と fixture の画面 | VideoQ の試験は業務画面とモックした router・i18n に依存 |
+| `test/fixtures/booking/packages/modules/booking/application/list-bookings.ts` ほか | 予約モジュールに `list`（port・両 adapter・router・契約の scenario）を追加 | 一覧画面（AT02）に一覧 query が要る |
+
+【実測】`starter_provenance.py` の一致行検査で、新規の web ファイル（試験を含む40件）のうち一致した行は計35行で、いずれも import 文・ライブラリAPIの定型（`interpolation: { escapeValue: false },`、`const { t, i18n } = useTranslation();`、`queryClient: () => appQueryClient,`、`expect(fetchFn).toHaveBeenCalledTimes(1);` 等）だった。最初の版の `session-query-boundary.tsx` には `AuthProvider.tsx`（複製不可）と同じ行（`useState({ userId, queryClient: initialQueryClient })`）があったため、書き直した。
+
+### 10.3 構成上の判断
+
+| 判断 | 内容・理由 |
+|---|---|
+| React Router は declarative mode | `BrowserRouter`（試験は `MemoryRouter`）の下で `useRoutes(routes)`。route 表は C1 の形（1つの配列リテラル、文字列の path、静的 import の Component）。data router（loader・action）は使わない（サーバ状態は TanStack Query に集約、§26.3） |
+| web 層の外部パッケージ | `architecture/rules.json` の web の `externals` に `i18next`・`react-i18next` を足した（許可リストの core。i18n は Issue の scope）。`@trpc/server` は足していない（型の制約は `@trpc/client` の型から導く） |
+| 型検査 | `tsconfig.web.json`（DOM 型、Workers・Node 型なし）。web から `import type { AppRouter }` で辿るサーバのファイルも DOM 型のもとで通る（Workers 型は各ファイルが `@cloudflare/workers-types` から明示的に import している）。厳しさは VideoQ の `tsconfig.app.json` に合わせた（複製したファイルを無変更で通すため、`exactOptionalPropertyTypes`・`noUncheckedIndexedAccess` は web では付けない） |
+| build | `npm run build` は従来の `wrangler deploy --dry-run` の後に `vite build`（`dist/web`）。vite は許可リストの 8.3.8 を直接依存にした（vitest 経由の 8.4.2 は無くなり1版）。TSX は Vite 組込みの変換（`@vitejs/plugin-react-swc` は使っていない。dev の Fast Refresh は E09-04・E38-03） |
+| 401 | HTTP 401、または HTTP 207 の batch で UNAUTHORIZED の手続きがあるとき、`kata:trpc-unauthorized` を1回だけ通知してから呼出し元へ失敗を返す。`AppShell` の `signInPath` があればそこへ移動（starter 本体は auth module が無いため未設定で、何もしない） |
+| セッション切替 | auth module（E33-01）が user id を `AppShell`／`SessionQueryBoundary` に渡す前提。starter の既定は匿名（`null`） |
+
+### 10.4 受入試験と試験計画の結果
+
+環境: macOS 26.5（arm64）、Node.js v26.13.1、npm 11.20.0。追加した版: react・react-dom 19.3.1、react-router 8.5.3、@tanstack/react-query 5.108.3、@trpc/client・@trpc/tanstack-react-query 11.32.2、i18next 27.2.4、react-i18next 18.0.3、@testing-library/react 16.3.3（@testing-library/dom 10.4.2）、jsdom 31.0.1、@types/react・@types/react-dom 19.3.0、vite 8.3.8。
+
+| ID | 実行した内容 | 結果 |
+|---|---|---|
+| AT01 | starter を node_modules・dist なしで作業ツリーの外（scratch）へ `rsync` し、空の npm cache で `npm ci --ignore-scripts` → `npm run typecheck` → `npm run lint` → `npm test` → `npm run build` | 【実測】全て終了コード0（lockfile 389 packages、Test Files 12・Tests 132 passed、wrangler bundle 1186.40 KiB、`dist/web/assets/index-*.js` 339.55 kB）。CI の job `starter` が同じ手順を Linux で実行する |
+| AT02 | fixture の一覧画面で作成 mutation を実行（`test/web/booking-app.test.tsx`） | 【実測】作成した予約が一覧に表示され、`booking.list` の要求は1回のまま（作成後 50ms 待っても増えない）、`booking.create` は1回、キャッシュの一覧データとサーバの内容が一致。取消も同様に行を書き換え、一覧の再取得なし。負例: `upsertListItem` の `setQueryData` を外す、または invalidate に置き換えると、この2件の試験が失敗した |
+| AT03 | user A で一覧を表示 → user B に切り替える | 【実測】切替後、A の QueryClient の query は0件、`appQueryClient` は別の client、B の応答を保留している間も A の予約は表示されず loading 表示、B の予約だけが表示され一覧の要求は計2回。切替前に開始した A の作成 mutation が切替後に完了しても B の画面・キャッシュに入らない。同じ user での再描画は client を保つ。負例: 切替を無効にすると（常に同じ client）2件が失敗した |
+| AT04 | starter の `apps/web`・fixture の `apps/web`・`test/web` の全コードで、旧UI由来パス（`components/ui`、`lib/digital-agency`、`lib/utils`、`styles`）と `@radix-ui/*`・`radix-ui`・`class-variance-authority`・`tailwind-merge`・`clsx`・`@digital-go-jp/*` の import（静的・動的・re-export）を検索（`tests/framework/starter-web.test.ts`） | 【実測】0件。starter の manifest にも0件。負例: 10種の違反（Radix、cva、tailwind-merge、`components/ui`、`lib/utils` の re-export、動的 import、旧UIのパス、DS名）を検出器に与えると全て検出した |
+
+| 分類 | 内容 | 結果 |
+|---|---|---|
+| Normal | ルート遷移・query・mutation・エラー表示 | 【実測】一覧→詳細→一覧の遷移（URL と表示）、型付き query・mutation、入力エラー（人数9）のサーバ文言表示と一覧の不変、取得失敗の表示と再試行での回復（`test/web/booking-app.test.tsx`、`starter-app.test.tsx`） |
+| Edge | 存在しないルート、オフライン時の再試行 | 【実測】未知のパスは not-found（開始ページへのリンク）、存在しない予約は API の 404 文言。オフライン（`onlineManager.setOnline(false)`）では要求せず offline 表示、復帰で1回取得。ネットワーク失敗（fetch の TypeError）は接続の文言で、再試行で回復。502 の HTML 応答への GET は1回だけ再送（`trpc-client.test.ts`） |
+| Failure | API が 401 を返した場合の遷移 | 【実測】401 で `/sign-in` へ移動し、元のページ（`/bookings?view=all`）は history state にあり URL に無い。207 の batch 内の UNAUTHORIZED も1回通知。通知は失敗より先、通知の例外は元の失敗を置き換えない。403 では移動しない |
+| Security | canary・個人情報・秘密が成果物等に無い | 【実測】`starter-extraction.test.ts` の検査（抽出元の名前、メールアドレス、UUID、canary の接頭辞、localhost 以外の URL）が新規ファイルを含めて通る。web 層は browser storage・cookie・`import.meta.env` を使わない（`starter-web.test.ts`）。アダプタの例外文（canary）と非JSON応答の本文（canary）が画面・エラーに出ない。web の bundle に drizzle・hono・initTRPC・ZodError の文字列が0件（サーバのコードが入らない） |
+| Regression | 既存 CI の全ジョブ、golden | 【実測】starter の既存試験（workerd・unit・boundaries）は `list` 追加後も通過（予約 scenario に list の2段を追加し、両 adapter で同じ結果）。ルートの `npm run check` は PR 作成前に実行。golden（`tests/fixtures/golden/`）は変更していない |
+
+### 10.5 残余リスク・未検証事項・後続
+
+- 【未検証】Storybook・ブラウザ（Playwright）での描画、Fast Refresh、dev server と API の proxy は本Issueの範囲外（E38-03、E09-04）。jsdom の試験は実ブラウザのレイアウト・フォーカスを検証しない。
+- `SessionQueryBoundary` は user id の変化だけを見る。同じ user のまま権限が変わる場合のキャッシュ破棄は auth module（E33-01）が決める。
+- 401 の移動先（`signInPath`）は auth module が決める。starter 本体では未設定で、401 は通知だけになる。
+- `tsconfig.web.json` は VideoQ に合わせて `exactOptionalPropertyTypes`・`noUncheckedIndexedAccess` を付けていない（API 側より緩い）。E38-03 の品質基盤で揃えるかを決める。
+- `upsertListItem` は id で1件を置き換える／追加するだけで、並び順（slot 順）は保たない。順序が意味を持つ一覧はサーバの順序で再取得するか、画面側で並べる。
+- Vite 8 の組込み TSX 変換で build した。`@vitejs/plugin-react-swc`（許可リスト）は使っていない。
+- fixture の `list` は全件を返す（ページングなし）。
+- 並行して starter を変える E38-03（tsconfig・ESLint・Vitest の設定）・E09-05 と、`package.json`・`package-lock.json`・`vitest.config.ts`・`tsconfig.test.json`・`eslint.config.js` が衝突しうる。本Issueの変更はそれぞれ数行（web の project・tsconfig の追加と除外）。

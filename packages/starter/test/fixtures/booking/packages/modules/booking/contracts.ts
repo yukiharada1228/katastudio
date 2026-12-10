@@ -18,3 +18,5 @@ export const bookingOutput = z.object({
   partySize: z.number().int(),
   status: z.enum(["active", "cancelled"]),
 });
+
+export const bookingListOutput = z.array(bookingOutput);

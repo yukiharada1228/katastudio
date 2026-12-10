@@ -1,5 +1,5 @@
 // BookingRepository on Drizzle (D1). Rows become domain values here; no Drizzle type leaves this file.
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import type { Db } from "../../../platform/db/db";
 import type { BookingRepository } from "../application/ports";
 import type { Booking, BookingId, PartySize, Slot } from "../domain/booking";
@@ -19,6 +19,10 @@ export function createDrizzleBookingRepository(db: Db): BookingRepository {
       const rows = await db.select().from(bookings).where(eq(bookings.id, id)).limit(1);
       const row = rows[0];
       return row === undefined ? null : toBooking(row);
+    },
+    async list() {
+      const rows = await db.select().from(bookings).orderBy(asc(bookings.slot), asc(bookings.id));
+      return rows.map(toBooking);
     },
     async add(booking) {
       await db.insert(bookings).values({ id: booking.id, slot: booking.slot, partySize: booking.partySize, status: "active" });
