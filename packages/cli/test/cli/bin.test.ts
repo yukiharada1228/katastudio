@@ -25,6 +25,7 @@ describe('kata executable', () => {
     const pkg = JSON.parse(readFileSync(join(PACKAGE, 'package.json'), 'utf8')) as { bin: Record<string, string>; files: string[] };
     expect(pkg.bin).toEqual({ kata: './dist/bin.js' });
     expect(pkg.files).toContain('registry/');
+    expect(pkg.files).toContain('core/');
     expect(readFileSync(bin, 'utf8').startsWith('#!/usr/bin/env node\n')).toBe(true);
   });
 
@@ -53,6 +54,14 @@ describe('kata executable', () => {
       ['billing', false],
       ['queue', false],
     ]);
+  });
+
+  it('init in an empty directory (E32-06): exit 0, one JSON document, the project is placed', () => {
+    const dir = tempDir('bin-init');
+    const r = spawnKata(bin, ['init', '--json', '--no-git'], dir);
+    expect(r).toMatchObject({ code: 0, stderr: '' });
+    expect(CommandOutputSchema.parse(JSON.parse(r.stdout))).toMatchObject({ command: 'init', status: 'ok' });
+    expect(readFileSync(join(dir, '.studio', 'core.json'), 'utf8')).toContain('"name": "core"');
   });
 
   it('AT04: a copy of the package with a modified registry/index.json exits 1 (internal error) for every command', () => {
