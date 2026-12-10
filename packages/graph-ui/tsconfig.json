@@ -1,0 +1,31 @@
+{
+  // Browser code (React JSX, DOM) with studio-ui's options, except skipLibCheck: true: the type definitions of
+  // @xyflow/react 13.0.3 / @xyflow/system 1.0.1 fail under exactOptionalPropertyTypes (19 x TS2344 in their index.d.ts,
+  // InternalNodeBase vs NodeBase, measured with TypeScript 7.0.2), which this package keeps for its own code. The
+  // graph contract is type-checked from its source through `paths`, so `typecheck` does not need graph-contract's dist.
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "types": ["node", "vite/client"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "erasableSyntaxOnly": true,
+    "noUncheckedSideEffectImports": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": { "@katastudio/graph-contract": ["../graph-contract/src/index.ts"] }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "test/**/*.ts", "test/**/*.tsx", "vitest.config.ts"]
+}

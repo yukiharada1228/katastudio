@@ -1,0 +1,41 @@
+/* Styles of the graph view. React Flow's structural CSS (base.css, no theme) goes into the `components` layer of the
+   Studio's layer order (ADR-032 (3)); the view's own rules use system colours so they follow light and dark. Kinds and
+   states are also told apart by text (kind name on each node, words in the state list), not by colour alone. */
+@import "@xyflow/react/dist/base.css" layer(components);
+
+@layer components {
+  .kgraph { display: flex; flex-direction: column; gap: 0.5rem; color: CanvasText; background: Canvas; }
+  .kgraph-body { display: flex; flex-direction: column; gap: 0.5rem; }
+  .kgraph-main { display: flex; gap: 0.75rem; align-items: stretch; flex-wrap: wrap; }
+  .kgraph-help { font-size: 0.8125rem; margin: 0; }
+  .kgraph-group { flex: 1 1 32rem; min-width: 0; }
+  .kgraph-canvas { height: 32rem; border: 1px solid GrayText; border-radius: 0.375rem; }
+  .kgraph-node {
+    display: flex; flex-direction: column; justify-content: center; gap: 0.125rem; box-sizing: border-box;
+    padding: 0.25rem 0.5rem; text-align: start; font: inherit; color: CanvasText; background: Canvas;
+    border: 1px solid CanvasText; border-radius: 0.375rem; cursor: pointer; position: relative;
+    pointer-events: all; /* React Flow sets pointer-events: none on wrappers of non-selectable, non-draggable nodes */
+  }
+  .kgraph-node[data-selected="true"] { border-width: 3px; }
+  .kgraph-node:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .kgraph-node-kind { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kgraph-node-label { font-size: 0.8125rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .kgraph-node-badge { position: absolute; top: 0.25rem; right: 0.375rem; font-size: 0.75rem; font-weight: 700; }
+  .kgraph-handle { opacity: 0; pointer-events: none; }
+  .kgraph-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* React Flow's attribution link (kept, MIT) is #999 on white in base.css: 2.84:1, below WCAG AA */
+  .kgraph .react-flow__attribution { background: Canvas; }
+  .kgraph .react-flow__attribution a { color: CanvasText; }
+  .kgraph-edge .react-flow__edge-path { stroke: CanvasText; stroke-width: 1.25; }
+  .kgraph-edge-type-only .react-flow__edge-path { stroke-dasharray: 6 4; }
+  .kgraph-detail { flex: 0 1 22rem; border: 1px solid GrayText; border-radius: 0.375rem; padding: 0.75rem; overflow-wrap: anywhere; }
+  .kgraph-detail-header { display: flex; justify-content: space-between; gap: 0.5rem; align-items: start; }
+  .kgraph-facts div { display: grid; grid-template-columns: 8rem 1fr; gap: 0.5rem; }
+  .kgraph-facts dd { margin: 0; }
+  .kgraph-legend ul, .kgraph-marks { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0; margin: 0; list-style: none; font-size: 0.8125rem; }
+  .kgraph-legend-swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border: 1px solid CanvasText; margin-inline-end: 0.25rem; }
+  .kgraph-legend-line { display: inline-block; width: 1.5rem; border-top: 2px solid CanvasText; vertical-align: middle; margin-inline-end: 0.25rem; }
+  .kgraph-legend-line-dashed { border-top-style: dashed; }
+  .kgraph-revision { margin: 0; font-size: 0.8125rem; }
+  .kgraph-marks li { font-weight: 600; }
+}

@@ -1,0 +1,31 @@
+{
+  "positions": [
+    [
+      "file:src/inline-only.ts",
+      756,
+      0
+    ],
+    [
+      "file:src/mixed.ts",
+      504,
+      0
+    ],
+    [
+      "file:src/reexport.ts",
+      0,
+      0
+    ],
+    [
+      "file:src/types-only.ts",
+      252,
+      0
+    ],
+    [
+      "file:src/user.ts",
+      378,
+      128
+    ]
+  ],
+  "width": 976,
+  "height": 184
+}

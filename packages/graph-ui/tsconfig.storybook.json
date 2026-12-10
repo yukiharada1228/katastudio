@@ -1,0 +1,6 @@
+{
+  // The Storybook configuration (.storybook) and the stories (Storybook's types need skipLibCheck: true, ADR-032 (14);
+  // tsconfig.json already sets it for the React Flow types).
+  "extends": "./tsconfig.json",
+  "include": [".storybook/*.ts", "stories/**/*.tsx", "stories/**/*.ts"]
+}
