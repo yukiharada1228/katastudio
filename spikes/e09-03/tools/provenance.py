@@ -8,7 +8,8 @@ Each file under app/ is one of:
   split     copy of the VideoQ file at the same path with parts removed or adapted (`changes` says what)
   new       written for this spike (KataStudio); the first line says so and why VideoQ's file was not copied
 Copied files (verbatim / split) must be core or optional in the E09-01 inventory, and their non-author
-check must be clean (no non-author commit and no surviving non-author line, inventory section 8).
+check must be clean (no non-author commit and no surviving non-author line, inventory section 8), and
+their history must carry no AI-tool Co-authored-by trailer (safe-side rule; inventory section 8.3).
 """
 import hashlib
 import json
@@ -79,6 +80,10 @@ def main():
                     raise SystemExit(f"{rel}: inventory class {row['classification']}")
                 if rel in dirty:
                     raise SystemExit(f"{rel}: non-author check is not clean")
+                if rel in coauth:
+                    # Safe-side rule (inventory section 8.3 is pending the owner's decision): files whose
+                    # history carries an AI-tool Co-authored-by trailer are not copied either.
+                    raise SystemExit(f"{rel}: has Co-authored-by trailer(s) {sorted(set(coauth[rel]))}; write it as new instead")
                 same = sha(src) == e["local_sha256"]
                 if not same and rel not in SPLIT_CHANGES:
                     raise SystemExit(f"{rel}: differs from VideoQ but no split change is recorded")

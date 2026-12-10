@@ -302,6 +302,7 @@ TE BETTER_AUTH_SECRET未設定時に設定待ちとして明示される
 TF 導入途中の失敗で適用前状態に戻る
 TS セッションCookie属性と保護ルートの認可を試験する
 > Better Authの設定とDrizzle adapterの構成はテンプレートとして配置し、認証テーブルのschemaは生成済みのものを含める（導入時に設定を実行するCLIを呼ばない）
+NOTE 2026-12-10（E09-03、docs/spikes/E09-03.md 第6.3節・第8節）: better-auth・@better-auth/drizzle-adapter・@better-auth/core を同じ版に固定する（adapter の peer `^1.7.28` で core 1.7.30 が別に入り BetterAuthOptions 型が二重になって型エラーになった。spikeは overrides で解消）。ローカルD1では drizzleAdapter の `transaction: false` と `telemetry: { enabled: false }` を使う。`nodejs_compat` は外しても通ったが、版による変化に備えて付けたままにする。`transaction: false` では sign-up 等が複数の文を別々に書くため、途中失敗（例: account 作成の失敗）で user 行だけが残るかを故障注入で確認し、残るなら補償を設計する（E09-03では未検証）
 
 ## E33-02 | R1 | P0 | feature | registry,backend | medium | par
 D E32-03, E39-02, E32-14

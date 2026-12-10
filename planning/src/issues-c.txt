@@ -319,6 +319,7 @@ F docs/adr/ADR-019.md
 A E09-03とE26-03の実測結果 | 選択肢を比較する | 禁止API一覧と `sql` タグの扱いの選択肢が、影響（書換え件数、検出可能性）つきで記録されている
 A 比較結果 | 人間が決定する | ADR-019がacceptedとなり、機械的に判定可能な許容形の定義・承認者・承認日が記録されている
 RV 決定がDB-09の受入条件を弱めていないか
+NOTE 2026-12-10（E09-03、docs/spikes/E09-03.md 第7節・第4節、spikes/e09-03/results/sql-classification.json）: 抽出対象のD1 Repository等12ファイルの `sql` 90件を手で分類し、置換可能24・式として必要51（うち `'now'` の時刻式14はアプリ側で時刻をbindすれば置換可能）・置換困難14・PostgreSQL専用1。「式として必要」の型（関数式、INSERT…SELECTの定数、`'now'`）と「置換困難」の型（json_each、JSON再構成、changes()、MATERIALIZED CTE）を許容範囲の候補とする。`persistence/postgres` は499件で抽出しない（ADR-005）。`db.transaction()` はローカルD1（workerd）で必ず失敗したので禁止APIに入れる。前提付きの複数文更新は receipt で条件付けた db.batch とし、前提不成立は changes=0 で返る
 
 ## E29-01 | R1 | P0 | feature | database,backend | medium | par
 D E10-02, E09-05
