@@ -1,0 +1,21 @@
+{
+  "name": "e10-04-spike-domain-declaration",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "E10-04 spike: domain declaration conventions (directory / union+naming / type markers / registry / Koyuki) measured on one booking domain for ADR-007 (not an npm workspace)",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "scripts": {
+    "typecheck": "node node_modules/ts6/bin/tsc -p tsconfig.json",
+    "test": "node --test test/*.test.ts",
+    "measure": "node src/measure.ts --write"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "koyuki": "1.1.0",
+    "react": "19.3.1",
+    "ts6": "npm:typescript@6.0.3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "e10-04-koyuki-coexistence-probe",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Lockfile-only probe: koyuki@1.1.0 next to the starter's react/react-dom (packages/starter/dependency-allowlist.json) and the current effect latest. Resolved with npm install --package-lock-only; never installed or run.",
+  "dependencies": {
+    "effect": "4.2.1",
+    "koyuki": "1.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

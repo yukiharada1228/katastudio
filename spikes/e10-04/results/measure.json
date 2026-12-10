@@ -1,0 +1,1467 @@
+{
+  "generatedBy": "node src/measure.ts --write",
+  "node": "v26.13.1",
+  "truth": {
+    "elements": {
+      "Booking": "entity",
+      "Customer": "entity",
+      "PendingBooking": "state",
+      "ConfirmedBooking": "state",
+      "CancelledBooking": "state",
+      "BookingId": "value",
+      "Money": "value",
+      "NotificationChannel": "value",
+      "BookingError": "error",
+      "SlotUnavailable": "error",
+      "createBooking": "operation",
+      "confirmBooking": "operation",
+      "cancelBooking": "operation",
+      "rescheduleBooking": "operation"
+    },
+    "nonElements": [
+      "BookingRow",
+      "CreateBookingInput",
+      "parseBookingId",
+      "formatYen",
+      "MAX_PARTY_SIZE",
+      "isWeekend"
+    ],
+    "transitions": [
+      "createBooking|∅|PendingBooking",
+      "confirmBooking|PendingBooking|ConfirmedBooking",
+      "cancelBooking|PendingBooking|CancelledBooking",
+      "cancelBooking|ConfirmedBooking|CancelledBooking"
+    ]
+  },
+  "summary": [
+    {
+      "approach": "a-dir",
+      "typeErrors": 0,
+      "correct": 13,
+      "wrongKind": 0,
+      "falsePositive": 5,
+      "missedDiagnosed": 1,
+      "missedSilent": 0,
+      "nonElementDiagnosed": 1,
+      "transitions": "4/4",
+      "transitionsExtra": 0
+    },
+    {
+      "approach": "b-union",
+      "typeErrors": 0,
+      "correct": 12,
+      "wrongKind": 2,
+      "falsePositive": 3,
+      "missedDiagnosed": 0,
+      "missedSilent": 0,
+      "nonElementDiagnosed": 3,
+      "transitions": "4/4",
+      "transitionsExtra": 0
+    },
+    {
+      "approach": "c-marker",
+      "typeErrors": 0,
+      "correct": 13,
+      "wrongKind": 0,
+      "falsePositive": 0,
+      "missedDiagnosed": 1,
+      "missedSilent": 0,
+      "nonElementDiagnosed": 6,
+      "transitions": "4/4",
+      "transitionsExtra": 0
+    },
+    {
+      "approach": "c-marker-by-name",
+      "typeErrors": 0,
+      "correct": 12,
+      "wrongKind": 0,
+      "falsePositive": 1,
+      "missedDiagnosed": 2,
+      "missedSilent": 0,
+      "nonElementDiagnosed": 5,
+      "transitions": "4/4",
+      "transitionsExtra": 0
+    },
+    {
+      "approach": "d-registry",
+      "typeErrors": 0,
+      "correct": 13,
+      "wrongKind": 0,
+      "falsePositive": 0,
+      "missedDiagnosed": 1,
+      "missedSilent": 0,
+      "nonElementDiagnosed": 6,
+      "transitions": "4/4",
+      "transitionsExtra": 0
+    },
+    {
+      "approach": "e-koyuki",
+      "typeErrors": 0,
+      "correct": 4,
+      "wrongKind": 0,
+      "falsePositive": 0,
+      "missedDiagnosed": 10,
+      "missedSilent": 0,
+      "nonElementDiagnosed": 6,
+      "transitions": "0/4",
+      "transitionsExtra": 0
+    }
+  ],
+  "scores": [
+    {
+      "approach": "a-dir",
+      "fixture": "a-dir",
+      "typeErrors": 0,
+      "correct": [
+        "Booking",
+        "PendingBooking",
+        "ConfirmedBooking",
+        "CancelledBooking",
+        "BookingId",
+        "Money",
+        "NotificationChannel",
+        "BookingError",
+        "SlotUnavailable",
+        "createBooking",
+        "confirmBooking",
+        "cancelBooking",
+        "rescheduleBooking"
+      ],
+      "wrongKind": [],
+      "falsePositive": [
+        "BookingRow:entity",
+        "parseBookingId:value",
+        "formatYen:value",
+        "MAX_PARTY_SIZE:value",
+        "isWeekend:operation"
+      ],
+      "missedDiagnosed": [
+        "Customer"
+      ],
+      "missedSilent": [],
+      "nonElementDiagnosed": [
+        "CreateBookingInput"
+      ],
+      "transitionsCorrect": 4,
+      "transitionsMissing": [],
+      "transitionsExtra": [],
+      "koyukiSteps": {},
+      "ioPairs": 3,
+      "extraction": {
+        "approach": "a-dir",
+        "elements": [
+          {
+            "name": "Booking",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/entities/booking.ts",
+            "line": 3
+          },
+          {
+            "name": "BookingRow",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/entities/booking.ts",
+            "line": 6
+          },
+          {
+            "name": "BookingError",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/errors/booking-error.ts",
+            "line": 1
+          },
+          {
+            "name": "SlotUnavailable",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/errors/booking-error.ts",
+            "line": 8
+          },
+          {
+            "name": "createBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations/booking-operations.ts",
+            "line": 14
+          },
+          {
+            "name": "confirmBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations/booking-operations.ts",
+            "line": 20
+          },
+          {
+            "name": "cancelBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations/booking-operations.ts",
+            "line": 24
+          },
+          {
+            "name": "rescheduleBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations/booking-operations.ts",
+            "line": 29
+          },
+          {
+            "name": "isWeekend",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations/booking-operations.ts",
+            "line": 34
+          },
+          {
+            "name": "ConfirmedBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/states/booking-states.ts",
+            "line": 11
+          },
+          {
+            "name": "CancelledBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/states/booking-states.ts",
+            "line": 19
+          },
+          {
+            "name": "PendingBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/states/booking-states.ts",
+            "line": 4
+          },
+          {
+            "name": "BookingId",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values/booking-id.ts",
+            "line": 4
+          },
+          {
+            "name": "parseBookingId",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values/booking-id.ts",
+            "line": 7
+          },
+          {
+            "name": "Money",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values/money.ts",
+            "line": 1
+          },
+          {
+            "name": "formatYen",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values/money.ts",
+            "line": 4
+          },
+          {
+            "name": "MAX_PARTY_SIZE",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values/money.ts",
+            "line": 9
+          },
+          {
+            "name": "NotificationChannel",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values/notification-channel.ts",
+            "line": 2
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "domain/unclassified/outside-convention-dir",
+            "name": "Customer",
+            "file": "packages/modules/booking/domain/customer.ts",
+            "line": 2
+          },
+          {
+            "code": "domain/transition/undeclared-signature",
+            "name": "rescheduleBooking",
+            "file": "packages/modules/booking/domain/operations/booking-operations.ts",
+            "line": 29
+          },
+          {
+            "code": "domain/transition/undeclared-signature",
+            "name": "isWeekend",
+            "file": "packages/modules/booking/domain/operations/booking-operations.ts",
+            "line": 34
+          },
+          {
+            "code": "domain/unclassified/not-callable-in-operations",
+            "name": "CreateBookingInput",
+            "file": "packages/modules/booking/domain/operations/booking-operations.ts",
+            "line": 8
+          }
+        ],
+        "transitions": [
+          {
+            "operation": "cancelBooking",
+            "from": "ConfirmedBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "cancelBooking",
+            "from": "PendingBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "confirmBooking",
+            "from": "PendingBooking",
+            "to": "ConfirmedBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "createBooking",
+            "from": "∅",
+            "to": "PendingBooking",
+            "derivation": "declared-signature"
+          }
+        ],
+        "io": [
+          {
+            "operation": "cancelBooking",
+            "input": [
+              "PendingBooking",
+              "ConfirmedBooking"
+            ],
+            "output": "CancelledBooking"
+          },
+          {
+            "operation": "confirmBooking",
+            "input": [
+              "PendingBooking"
+            ],
+            "output": "ConfirmedBooking"
+          },
+          {
+            "operation": "createBooking",
+            "input": [
+              "CreateBookingInput"
+            ],
+            "output": "PendingBooking"
+          }
+        ],
+        "typeErrors": 0
+      }
+    },
+    {
+      "approach": "b-union",
+      "fixture": "b-union",
+      "typeErrors": 0,
+      "correct": [
+        "Booking",
+        "Customer",
+        "PendingBooking",
+        "ConfirmedBooking",
+        "CancelledBooking",
+        "BookingId",
+        "Money",
+        "BookingError",
+        "createBooking",
+        "confirmBooking",
+        "cancelBooking",
+        "rescheduleBooking"
+      ],
+      "wrongKind": [
+        "NotificationChannel:state≠value",
+        "SlotUnavailable:value≠error"
+      ],
+      "falsePositive": [
+        "BookingRow:entity",
+        "CreateBookingInput:entity",
+        "parseBookingId:operation"
+      ],
+      "missedDiagnosed": [],
+      "missedSilent": [],
+      "nonElementDiagnosed": [
+        "formatYen",
+        "MAX_PARTY_SIZE",
+        "isWeekend"
+      ],
+      "transitionsCorrect": 4,
+      "transitionsMissing": [],
+      "transitionsExtra": [],
+      "koyukiSteps": {},
+      "ioPairs": 4,
+      "extraction": {
+        "approach": "b-union",
+        "elements": [
+          {
+            "name": "BookingError",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/booking-error.ts",
+            "line": 1
+          },
+          {
+            "name": "SlotUnavailable",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/booking-error.ts",
+            "line": 8
+          },
+          {
+            "name": "BookingId",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/booking-id.ts",
+            "line": 4
+          },
+          {
+            "name": "parseBookingId",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-id.ts",
+            "line": 7
+          },
+          {
+            "name": "createBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 14
+          },
+          {
+            "name": "confirmBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 20
+          },
+          {
+            "name": "cancelBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 24
+          },
+          {
+            "name": "rescheduleBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 29
+          },
+          {
+            "name": "CreateBookingInput",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 8
+          },
+          {
+            "name": "ConfirmedBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 11
+          },
+          {
+            "name": "CancelledBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 19
+          },
+          {
+            "name": "PendingBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 4
+          },
+          {
+            "name": "Booking",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 3
+          },
+          {
+            "name": "BookingRow",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 6
+          },
+          {
+            "name": "Customer",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/customer.ts",
+            "line": 2
+          },
+          {
+            "name": "Money",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 1
+          },
+          {
+            "name": "NotificationChannel",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/notification-channel.ts",
+            "line": 2
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "domain/transition/undeclared-signature",
+            "name": "rescheduleBooking",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 29
+          },
+          {
+            "code": "domain/unclassified/no-rule-matched",
+            "name": "isWeekend",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 34
+          },
+          {
+            "code": "domain/unclassified/no-rule-matched",
+            "name": "formatYen",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 4
+          },
+          {
+            "code": "domain/unclassified/no-rule-matched",
+            "name": "MAX_PARTY_SIZE",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 9
+          }
+        ],
+        "transitions": [
+          {
+            "operation": "cancelBooking",
+            "from": "ConfirmedBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "cancelBooking",
+            "from": "PendingBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "confirmBooking",
+            "from": "PendingBooking",
+            "to": "ConfirmedBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "createBooking",
+            "from": "∅",
+            "to": "PendingBooking",
+            "derivation": "declared-signature"
+          }
+        ],
+        "io": [
+          {
+            "operation": "cancelBooking",
+            "input": [
+              "PendingBooking",
+              "ConfirmedBooking"
+            ],
+            "output": "CancelledBooking"
+          },
+          {
+            "operation": "confirmBooking",
+            "input": [
+              "PendingBooking"
+            ],
+            "output": "ConfirmedBooking"
+          },
+          {
+            "operation": "createBooking",
+            "input": [
+              "CreateBookingInput"
+            ],
+            "output": "PendingBooking"
+          },
+          {
+            "operation": "parseBookingId",
+            "input": [],
+            "output": "BookingId"
+          }
+        ],
+        "typeErrors": 0
+      }
+    },
+    {
+      "approach": "c-marker",
+      "fixture": "c-marker",
+      "typeErrors": 0,
+      "correct": [
+        "Booking",
+        "Customer",
+        "PendingBooking",
+        "ConfirmedBooking",
+        "CancelledBooking",
+        "BookingId",
+        "Money",
+        "NotificationChannel",
+        "BookingError",
+        "SlotUnavailable",
+        "createBooking",
+        "confirmBooking",
+        "cancelBooking"
+      ],
+      "wrongKind": [],
+      "falsePositive": [],
+      "missedDiagnosed": [
+        "rescheduleBooking"
+      ],
+      "missedSilent": [],
+      "nonElementDiagnosed": [
+        "BookingRow",
+        "CreateBookingInput",
+        "parseBookingId",
+        "formatYen",
+        "MAX_PARTY_SIZE",
+        "isWeekend"
+      ],
+      "transitionsCorrect": 4,
+      "transitionsMissing": [],
+      "transitionsExtra": [],
+      "koyukiSteps": {},
+      "ioPairs": 3,
+      "extraction": {
+        "approach": "c-marker",
+        "elements": [
+          {
+            "name": "Booking",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 11
+          },
+          {
+            "name": "PendingBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 4
+          },
+          {
+            "name": "ConfirmedBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 5
+          },
+          {
+            "name": "CancelledBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 9
+          },
+          {
+            "name": "Customer",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/customer.ts",
+            "line": 4
+          },
+          {
+            "name": "createBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 14
+          },
+          {
+            "name": "confirmBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 21
+          },
+          {
+            "name": "cancelBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 24
+          },
+          {
+            "name": "BookingError",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 11
+          },
+          {
+            "name": "SlotUnavailable",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 18
+          },
+          {
+            "name": "BookingId",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 4
+          },
+          {
+            "name": "Money",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 5
+          },
+          {
+            "name": "NotificationChannel",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 6
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "rescheduleBooking",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 28
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "isWeekend",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 31
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "CreateBookingInput",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 7
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "BookingRow",
+            "file": "packages/modules/booking/domain/read-model.ts",
+            "line": 5
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "parseBookingId",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 21
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "formatYen",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 26
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "MAX_PARTY_SIZE",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 31
+          }
+        ],
+        "transitions": [
+          {
+            "operation": "cancelBooking",
+            "from": "ConfirmedBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "cancelBooking",
+            "from": "PendingBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "confirmBooking",
+            "from": "PendingBooking",
+            "to": "ConfirmedBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "createBooking",
+            "from": "∅",
+            "to": "PendingBooking",
+            "derivation": "declared-signature"
+          }
+        ],
+        "io": [
+          {
+            "operation": "cancelBooking",
+            "input": [
+              "PendingBooking",
+              "ConfirmedBooking"
+            ],
+            "output": "CancelledBooking"
+          },
+          {
+            "operation": "confirmBooking",
+            "input": [
+              "PendingBooking"
+            ],
+            "output": "ConfirmedBooking"
+          },
+          {
+            "operation": "createBooking",
+            "input": [
+              "CreateBookingInput"
+            ],
+            "output": "PendingBooking"
+          }
+        ],
+        "typeErrors": 0
+      }
+    },
+    {
+      "approach": "c-marker-by-name",
+      "fixture": "c-marker",
+      "typeErrors": 0,
+      "correct": [
+        "Booking",
+        "PendingBooking",
+        "ConfirmedBooking",
+        "CancelledBooking",
+        "BookingId",
+        "Money",
+        "NotificationChannel",
+        "BookingError",
+        "SlotUnavailable",
+        "createBooking",
+        "confirmBooking",
+        "cancelBooking"
+      ],
+      "wrongKind": [],
+      "falsePositive": [
+        "BookingRow:entity"
+      ],
+      "missedDiagnosed": [
+        "Customer",
+        "rescheduleBooking"
+      ],
+      "missedSilent": [],
+      "nonElementDiagnosed": [
+        "CreateBookingInput",
+        "parseBookingId",
+        "formatYen",
+        "MAX_PARTY_SIZE",
+        "isWeekend"
+      ],
+      "transitionsCorrect": 4,
+      "transitionsMissing": [],
+      "transitionsExtra": [],
+      "koyukiSteps": {},
+      "ioPairs": 3,
+      "extraction": {
+        "approach": "c-marker-by-name",
+        "elements": [
+          {
+            "name": "Booking",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 11
+          },
+          {
+            "name": "PendingBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 4
+          },
+          {
+            "name": "ConfirmedBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 5
+          },
+          {
+            "name": "CancelledBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 9
+          },
+          {
+            "name": "createBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 14
+          },
+          {
+            "name": "confirmBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 21
+          },
+          {
+            "name": "cancelBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 24
+          },
+          {
+            "name": "BookingRow",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/read-model.ts",
+            "line": 5
+          },
+          {
+            "name": "BookingError",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 11
+          },
+          {
+            "name": "SlotUnavailable",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 18
+          },
+          {
+            "name": "BookingId",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 4
+          },
+          {
+            "name": "Money",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 5
+          },
+          {
+            "name": "NotificationChannel",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 6
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "Customer",
+            "file": "packages/modules/booking/domain/customer.ts",
+            "line": 4
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "rescheduleBooking",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 28
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "isWeekend",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 31
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "CreateBookingInput",
+            "file": "packages/modules/booking/domain/operations.ts",
+            "line": 7
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "parseBookingId",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 21
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "formatYen",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 26
+          },
+          {
+            "code": "domain/unclassified/no-marker",
+            "name": "MAX_PARTY_SIZE",
+            "file": "packages/modules/booking/domain/values.ts",
+            "line": 31
+          }
+        ],
+        "transitions": [
+          {
+            "operation": "cancelBooking",
+            "from": "ConfirmedBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "cancelBooking",
+            "from": "PendingBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "confirmBooking",
+            "from": "PendingBooking",
+            "to": "ConfirmedBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "createBooking",
+            "from": "∅",
+            "to": "PendingBooking",
+            "derivation": "declared-signature"
+          }
+        ],
+        "io": [
+          {
+            "operation": "cancelBooking",
+            "input": [
+              "PendingBooking",
+              "ConfirmedBooking"
+            ],
+            "output": "CancelledBooking"
+          },
+          {
+            "operation": "confirmBooking",
+            "input": [
+              "PendingBooking"
+            ],
+            "output": "ConfirmedBooking"
+          },
+          {
+            "operation": "createBooking",
+            "input": [
+              "CreateBookingInput"
+            ],
+            "output": "PendingBooking"
+          }
+        ],
+        "typeErrors": 0
+      }
+    },
+    {
+      "approach": "d-registry",
+      "fixture": "d-registry",
+      "typeErrors": 0,
+      "correct": [
+        "Booking",
+        "PendingBooking",
+        "ConfirmedBooking",
+        "CancelledBooking",
+        "BookingId",
+        "Money",
+        "NotificationChannel",
+        "BookingError",
+        "SlotUnavailable",
+        "createBooking",
+        "confirmBooking",
+        "cancelBooking",
+        "rescheduleBooking"
+      ],
+      "wrongKind": [],
+      "falsePositive": [],
+      "missedDiagnosed": [
+        "Customer"
+      ],
+      "missedSilent": [],
+      "nonElementDiagnosed": [
+        "BookingRow",
+        "CreateBookingInput",
+        "parseBookingId",
+        "formatYen",
+        "MAX_PARTY_SIZE",
+        "isWeekend"
+      ],
+      "transitionsCorrect": 4,
+      "transitionsMissing": [],
+      "transitionsExtra": [],
+      "koyukiSteps": {},
+      "ioPairs": 3,
+      "extraction": {
+        "approach": "d-registry",
+        "elements": [
+          {
+            "name": "BookingError",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/booking-error.ts",
+            "line": 1
+          },
+          {
+            "name": "SlotUnavailable",
+            "kind": "error",
+            "file": "packages/modules/booking/domain/booking-error.ts",
+            "line": 8
+          },
+          {
+            "name": "BookingId",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/booking-id.ts",
+            "line": 4
+          },
+          {
+            "name": "createBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 14
+          },
+          {
+            "name": "confirmBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 20
+          },
+          {
+            "name": "cancelBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 24
+          },
+          {
+            "name": "rescheduleBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 29
+          },
+          {
+            "name": "ConfirmedBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 11
+          },
+          {
+            "name": "CancelledBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 19
+          },
+          {
+            "name": "PendingBooking",
+            "kind": "state",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 4
+          },
+          {
+            "name": "Booking",
+            "kind": "entity",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 3
+          },
+          {
+            "name": "Money",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 1
+          },
+          {
+            "name": "NotificationChannel",
+            "kind": "value",
+            "file": "packages/modules/booking/domain/notification-channel.ts",
+            "line": 2
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "domain/unclassified/unregistered",
+            "name": "parseBookingId",
+            "file": "packages/modules/booking/domain/booking-id.ts",
+            "line": 7
+          },
+          {
+            "code": "domain/transition/undeclared-signature",
+            "name": "rescheduleBooking",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 29
+          },
+          {
+            "code": "domain/unclassified/unregistered",
+            "name": "isWeekend",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 34
+          },
+          {
+            "code": "domain/unclassified/unregistered",
+            "name": "CreateBookingInput",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 8
+          },
+          {
+            "code": "domain/unclassified/unregistered",
+            "name": "BookingRow",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 6
+          },
+          {
+            "code": "domain/unclassified/unregistered",
+            "name": "Customer",
+            "file": "packages/modules/booking/domain/customer.ts",
+            "line": 2
+          },
+          {
+            "code": "domain/unclassified/unregistered",
+            "name": "formatYen",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 4
+          },
+          {
+            "code": "domain/unclassified/unregistered",
+            "name": "MAX_PARTY_SIZE",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 9
+          }
+        ],
+        "transitions": [
+          {
+            "operation": "cancelBooking",
+            "from": "ConfirmedBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "cancelBooking",
+            "from": "PendingBooking",
+            "to": "CancelledBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "confirmBooking",
+            "from": "PendingBooking",
+            "to": "ConfirmedBooking",
+            "derivation": "declared-signature"
+          },
+          {
+            "operation": "createBooking",
+            "from": "∅",
+            "to": "PendingBooking",
+            "derivation": "declared-signature"
+          }
+        ],
+        "io": [
+          {
+            "operation": "cancelBooking",
+            "input": [
+              "PendingBooking",
+              "ConfirmedBooking"
+            ],
+            "output": "CancelledBooking"
+          },
+          {
+            "operation": "confirmBooking",
+            "input": [
+              "PendingBooking"
+            ],
+            "output": "ConfirmedBooking"
+          },
+          {
+            "operation": "createBooking",
+            "input": [
+              "CreateBookingInput"
+            ],
+            "output": "PendingBooking"
+          }
+        ],
+        "typeErrors": 0
+      }
+    },
+    {
+      "approach": "e-koyuki",
+      "fixture": "e-koyuki",
+      "typeErrors": 0,
+      "correct": [
+        "createBooking",
+        "confirmBooking",
+        "cancelBooking",
+        "rescheduleBooking"
+      ],
+      "wrongKind": [],
+      "falsePositive": [],
+      "missedDiagnosed": [
+        "Booking",
+        "Customer",
+        "PendingBooking",
+        "ConfirmedBooking",
+        "CancelledBooking",
+        "BookingId",
+        "Money",
+        "NotificationChannel",
+        "BookingError",
+        "SlotUnavailable"
+      ],
+      "missedSilent": [],
+      "nonElementDiagnosed": [
+        "BookingRow",
+        "CreateBookingInput",
+        "parseBookingId",
+        "formatYen",
+        "MAX_PARTY_SIZE",
+        "isWeekend"
+      ],
+      "transitionsCorrect": 0,
+      "transitionsMissing": [
+        "createBooking|∅|PendingBooking",
+        "confirmBooking|PendingBooking|ConfirmedBooking",
+        "cancelBooking|PendingBooking|CancelledBooking",
+        "cancelBooking|ConfirmedBooking|CancelledBooking"
+      ],
+      "transitionsExtra": [],
+      "koyukiSteps": {
+        "createBooking": [
+          "validate-amount",
+          "check-slot",
+          "open-booking"
+        ],
+        "confirmBooking": [
+          "confirm-booking"
+        ],
+        "cancelBooking": [
+          "cancel-booking"
+        ],
+        "rescheduleBooking": [
+          "<unknown>"
+        ]
+      },
+      "ioPairs": 3,
+      "extraction": {
+        "approach": "e-koyuki",
+        "elements": [
+          {
+            "name": "createBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 23,
+            "steps": [
+              "validate-amount",
+              "check-slot",
+              "open-booking"
+            ]
+          },
+          {
+            "name": "confirmBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 25,
+            "steps": [
+              "confirm-booking"
+            ]
+          },
+          {
+            "name": "cancelBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 30,
+            "steps": [
+              "cancel-booking"
+            ]
+          },
+          {
+            "name": "rescheduleBooking",
+            "kind": "operation",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 38,
+            "steps": [
+              "<unknown>"
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "BookingError",
+            "file": "packages/modules/booking/domain/booking-error.ts",
+            "line": 1
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "SlotUnavailable",
+            "file": "packages/modules/booking/domain/booking-error.ts",
+            "line": 8
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "BookingId",
+            "file": "packages/modules/booking/domain/booking-id.ts",
+            "line": 4
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "parseBookingId",
+            "file": "packages/modules/booking/domain/booking-id.ts",
+            "line": 7
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "CreateBookingInput",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 10
+          },
+          {
+            "code": "domain/transition/undeclared-signature",
+            "name": "rescheduleBooking",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 38
+          },
+          {
+            "code": "koyuki/step-name-not-literal",
+            "name": "rescheduleBooking",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 38
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "isWeekend",
+            "file": "packages/modules/booking/domain/booking-operations.ts",
+            "line": 41
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "ConfirmedBooking",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 11
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "CancelledBooking",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 19
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "PendingBooking",
+            "file": "packages/modules/booking/domain/booking-states.ts",
+            "line": 4
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "Booking",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 3
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "BookingRow",
+            "file": "packages/modules/booking/domain/booking.ts",
+            "line": 6
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "Customer",
+            "file": "packages/modules/booking/domain/customer.ts",
+            "line": 2
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "Money",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 1
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "formatYen",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 4
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "MAX_PARTY_SIZE",
+            "file": "packages/modules/booking/domain/money.ts",
+            "line": 9
+          },
+          {
+            "code": "domain/unclassified/not-a-koyuki-declaration",
+            "name": "NotificationChannel",
+            "file": "packages/modules/booking/domain/notification-channel.ts",
+            "line": 2
+          }
+        ],
+        "transitions": [],
+        "io": [
+          {
+            "operation": "cancelBooking",
+            "input": [
+              "PendingBooking",
+              "ConfirmedBooking"
+            ],
+            "output": "CancelledBooking"
+          },
+          {
+            "operation": "confirmBooking",
+            "input": [
+              "PendingBooking"
+            ],
+            "output": "ConfirmedBooking"
+          },
+          {
+            "operation": "createBooking",
+            "input": [
+              "CreateBookingInput"
+            ],
+            "output": "PendingBooking"
+          }
+        ],
+        "typeErrors": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+
+> test
+> node --test test/*.test.ts
+
+✔ every fixture type-checks with TS 6 (0 errors)
+✔ output is deterministic and matches the committed results/measure.json
+✔ no approach loses an element silently
+✔ type markers resolved by declaration identity: 0 over-detections, 0 wrong kinds, all 4 transitions
+✔ matching markers by name instead accepts the forged local marker and misses the renamed import
+✔ directory-only and shape+naming conventions over-detect general exports
+✔ an operation with an inferred return type yields no transition in any approach
+✔ Koyuki alone declares operations and literal step names only
+✔ koyuki/core loads effect at runtime and is not in the starter allowlist
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms (varies)
