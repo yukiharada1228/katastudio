@@ -234,5 +234,13 @@
   "status": "done",
   "outcome": "conditional",
   "pr": "#345"
+ },
+ "E38-04": {
+  "status": "done",
+  "pr": "#348"
+ },
+ "E29-01": {
+  "status": "done",
+  "pr": "#349"
  }
 }

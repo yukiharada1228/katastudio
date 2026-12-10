@@ -133,7 +133,7 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E11-01 (#111) | R1 | P0 | feature | medium | para | done | Python計算サービステンプレート（uv・FastAPI・Pydantic・OpenAPI出力） | E10-02 |
-| E11-02 (#126) | R1 | P0 | feature | medium | para | blocked | TS側Inference Port・HTTP Adapter・生成クライアントと計算結果のDrizzle保存E2E | E11-01, E29-01 |
+| E11-02 (#126) | R1 | P0 | feature | medium | para | ready | TS側Inference Port・HTTP Adapter・生成クライアントと計算結果のDrizzle保存E2E | E11-01, E29-01 |
 | E11-03 (#138) | R1 | P0 | feature | medium | para | blocked | Python計算の同期上限・取消・非同期job契約fixture | E11-02 |
 
 ## E12 (#12) Agent Skills（上流全件・Studio固有・CLAUDE.md）
@@ -325,8 +325,8 @@
 | Sub-issue | MS | 優先 | 種別 | リスク | 実行 | 状態 | タイトル | 依存 |
 |---|---|---|---|---|---|---|---|---|
 | E29-07 (#88) | R0 | P0 | adr | high | para+human | done | Drizzle必須・sqlタグの許容範囲・静的検査の限界の決定（ADR-019） | E26-03, E09-03 |
-| E29-01 (#113) | R1 | P0 | feature | medium | para | ready | Drizzle標準Repositoryと永続化境界 | E09-05, E10-02 |
-| E29-02 (#127) | R1 | P0 | feature | high | para | blocked | 禁止SQL・直接driver・ORM境界違反の静的検査器 | E16-01, E29-01 |
+| E29-01 (#113) | R1 | P0 | feature | medium | para | done | Drizzle標準Repositoryと永続化境界 | E09-05, E10-02 |
+| E29-02 (#127) | R1 | P0 | feature | high | para | ready | 禁止SQL・直接driver・ORM境界違反の静的検査器 | E16-01, E29-01 |
 | E29-03 (#125) | R1 | P0 | feature | medium | para | done | PythonのDB非依存検査（禁止import・接続情報・binding） | E11-01 |
 | E29-04 (#139) | R1 | P0 | feature | medium | para | blocked | SQL例外の明示管理とmigration境界 | E26-06, E29-02 |
 | E29-05 (#150) | R1 | P0 | feature | medium | para | blocked | db:policy統一コマンドと生成プロジェクト・export先CIへの組込み | E29-03, E29-04 |
@@ -453,8 +453,8 @@
 | E38-02 (#104) | R1 | P0 | refactor | medium | excl | done | React Router・TanStack Query・tRPC統合の抽出（UI非依存ロジック） | E38-01, E10-03, E09-02 |
 | E38-03 (#105) | R1 | P0 | refactor | medium | excl | done | VideoQ品質基盤の継承（TypeScript二本立て・ESLint・Vitest・Testing Library・Storybook） | E38-01, E09-02 |
 | E38-06 (#116) | R1 | P0 | feature | medium | para | ready | Playwright E2Eとunitテスト用MSWの新設 | E38-03 |
-| E38-04 (#115) | R1 | P0 | feature | low | para | ready | 未承認依存の検出CI（依存許可リストと例外管理） | E38-02 |
-| E38-07 (#131) | R3 | P0 | documentation | medium | para | blocked | 固定依存の更新・脆弱性対応手順と互換fixture | E03-04, E38-04 |
+| E38-04 (#115) | R1 | P0 | feature | low | para | done | 未承認依存の検出CI（依存許可リストと例外管理） | E38-02 |
+| E38-07 (#131) | R3 | P0 | documentation | medium | para | ready | 固定依存の更新・脆弱性対応手順と互換fixture | E03-04, E38-04 |
 | E38-05 (#234) | R2 | P0 | test | medium | para | blocked | フロントエンド独立再現試験（新規プロジェクトとexport先） | E38-06, E39-05 |
 
 ## E39 (#39) Astryxデザインシステム統合・旧UI除外
