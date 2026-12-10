@@ -110,6 +110,56 @@ function walk(checker: ts.TypeChecker, sf: ts.SourceFile, layer: Layer): Finding
     if (t.isUnion()) return t.types.every(isPrimitive);
     return !!(t.flags & (ts.TypeFlags.StringLike | ts.TypeFlags.NumberLike | ts.TypeFlags.BigIntLike | ts.TypeFlags.BooleanLike | ts.TypeFlags.Null));
   };
+  /**
+   * True when a value of this type is a Drizzle database or D1 binding, or carries one in a public property (to
+   * `depth` levels: `{ db }`, `env.DB`, `deps.repo.db`) or as an array or tuple element. Private and `#` members are
+   * not followed: a class that keeps the database private (a repository) is the intended wrapper.
+   */
+  const carriesDb = (t: ts.Type, depth = 2, seen = new Set<ts.Type>()): boolean => {
+    if (isD1(t) || isDb(t)) return true;
+    if (depth <= 0 || seen.has(t) || isAnyOrUnknown(t) || isPrimitive(t)) return false;
+    seen.add(t);
+    if (t.isUnionOrIntersection()) return t.types.some((m) => carriesDb(m, depth, seen));
+    if (!(t.flags & ts.TypeFlags.Object)) return false;
+    if (checker.isArrayType(t) || checker.isTupleType(t)) return checker.getTypeArguments(t as ts.TypeReference).some((m) => carriesDb(m, depth - 1, seen));
+    if (t.getCallSignatures().length > 0 || t.getConstructSignatures().length > 0) return false;
+    for (const prop of t.getProperties()) {
+      if (prop.getName().startsWith('#') || prop.getName().startsWith('__@')) continue;
+      const decls = prop.declarations ?? [];
+      if (decls.some((d) => ts.getCombinedModifierFlags(d) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected))) continue;
+      const pt = checker.getTypeOfSymbol(prop);
+      if (carriesDb(pt, depth - 1, seen)) return true;
+    }
+    return false;
+  };
+  /**
+   * A database or binding (or a value that carries one) flowing into a declared type that is not itself a database
+   * or binding type loses its type: `const a: any = db`, `u = db` with `u: unknown`, `(): any => db`,
+   * `box.v = db`, `[db] as any[]`, `{ db } as any`, `env as any`. What it can reach afterwards cannot be followed
+   * (ADR-019 D-6), so it is unresolved. `to` undefined means no declared type (inference keeps the type).
+   */
+  const checkFlow = (node: ts.Node, from: ts.Type, to: ts.Type | undefined): void => {
+    if (!to) return;
+    if (!carriesDb(from)) return;
+    if (!isAnyOrUnknown(to) && carriesDb(to)) return;
+    report(node, 'unresolved', 'type-erasure', 'a database or binding value that flows into a type other than its own (any, unknown, an annotation, a cast) cannot be followed');
+  };
+  /** the declared type that the value in a flow position goes into (undefined when nothing declares one) */
+  const flowTarget = (e: ts.Expression): ts.Type | undefined => {
+    const p = e.parent;
+    if (!p) return undefined;
+    if (ts.isVariableDeclaration(p) && p.initializer === e) return p.type ? checker.getTypeFromTypeNode(p.type) : undefined;
+    if ((ts.isPropertyDeclaration(p) || ts.isParameter(p)) && p.initializer === e) return p.type ? checker.getTypeFromTypeNode(p.type) : undefined;
+    if (ts.isBinaryExpression(p) && p.right === e && p.operatorToken.kind === ts.SyntaxKind.EqualsToken) return checker.getTypeAtLocation(p.left);
+    if (ts.isReturnStatement(p) || (ts.isArrowFunction(p) && p.body === e)) return checker.getContextualType(e);
+    if (ts.isPropertyAssignment(p) && p.initializer === e) return checker.getContextualType(e);
+    if (ts.isArrayLiteralExpression(p)) return checker.getContextualType(e);
+    return undefined;
+  };
+  const isFlowParent = (p: ts.Node): boolean =>
+    ts.isVariableDeclaration(p) || ts.isPropertyDeclaration(p) || ts.isParameter(p) || ts.isBinaryExpression(p) || ts.isReturnStatement(p)
+    || ts.isArrowFunction(p) || ts.isPropertyAssignment(p) || ts.isArrayLiteralExpression(p);
+
   const interpolationKind = (e: ts.Expression): InterpolationKind => {
     const t = checker.getTypeAtLocation(e);
     if (isAnyOrUnknown(t)) return 'unresolved';
@@ -286,11 +336,25 @@ function walk(checker: ts.TypeChecker, sf: ts.SourceFile, layer: Layer): Finding
         }
       }
     } else if (ts.isAsExpression(node) || ts.isTypeAssertionExpression(node)) {
-      const from = checker.getTypeAtLocation(node.expression);
-      const to = checker.getTypeAtLocation(node);
-      if ((isD1(from) || isDb(from)) && (isAnyOrUnknown(to) || !(isD1(to) || isDb(to)))) report(node, 'unresolved', 'type-erasure', 'a database or binding value cast away from its type cannot be followed');
+      if (!ts.isConstTypeReference(node.type)) checkFlow(node, checker.getTypeAtLocation(node.expression), checker.getTypeFromTypeNode(node.type));
+    } else if (ts.isSpreadElement(node) || ts.isSpreadAssignment(node)) {
+      // `{ ...db }`, `[...dbs]`, `f(...[db])`: the copy is no longer a database type but still reaches its members
+      if (carriesDb(checker.getTypeAtLocation(node.expression))) report(node, 'unresolved', 'type-erasure', 'spreading a database or binding value copies its members out of its type; it cannot be followed');
+    } else if (ts.isShorthandPropertyAssignment(node)) {
+      // `{ db }` in an object literal whose declared type does not keep the database (`{ db } as any`, `const o: Record<string, unknown> = { db }`)
+      const lit = node.parent;
+      const ctx = checker.getContextualType(lit);
+      if (ctx) {
+        const prop = isAnyOrUnknown(ctx) ? undefined : ctx.getProperty(node.name.text);
+        const to = isAnyOrUnknown(ctx) ? ctx : prop ? checker.getTypeOfSymbol(prop) : checker.getUnknownType();
+        checkFlow(node, checker.getTypeAtLocation(node.name), to);
+      }
     } else if (ts.isCallExpression(node) || ts.isNewExpression(node)) {
       checkCallArguments(node);
+    }
+    if (node.parent && isFlowParent(node.parent) && ts.isExpression(node)) {
+      const to = flowTarget(node);
+      if (to) checkFlow(node, checker.getTypeAtLocation(node), to);
     }
     if (ts.isIdentifier(node)) {
       if (LOADER_NAMES.has(node.text)) checkLoaderName(node);

@@ -53,7 +53,7 @@ export default [
 | `db-policy/sql-db-clock` | `'now'`・`'localtime'`・`'utc'`（schemaのDEFAULTを除く。D-4） | 可 |
 | `db-policy/sql-replaceable` | 式Eにも定数Kにも当たらない断片（D-3） | 不可 |
 | `db-policy/sql-interpolation` | 列・SQL・placeholder・primitive 以外の補間（D-3） | 可 |
-| `db-policy/unresolved` | 解決できないもの: any／unknownへのcast、DBを非DB型の引数へ渡すこと、計算キー、rest分割代入、非リテラルのローダー、ローダーを値として扱うこと、eval・new Function、any／unknown型の補間、**型情報の無いファイル**（D-6） | 不可 |
+| `db-policy/unresolved` | 解決できないもの: DB・D1 binding（またはそれを公開プロパティ2段・配列に持つ値）が自分の型でない宣言型へ流れること（any／unknown・他の型へのcast、変数の型注釈、代入先、戻り値の型、プロパティ、オブジェクト・配列リテラル、spread `{ ...db }`）、DBを非DB型の引数へ渡すこと、計算キー、rest分割代入、非リテラルのローダー、ローダーを値として扱うこと、eval・new Function、any／unknown型の補間、**型情報の無いファイル**（D-6） | 不可 |
 
 所見は ESLint のメッセージ（ruleId・行・列・終了位置）で、本文は `<説明> [api: <API>]`。APIは例外レジストリの `apis` と照合する値（`D1.prepare`、`db.transaction`、`node:sqlite`、`keyword:SELECT` 等）。メッセージは文字列リテラルの中身・パスを含めない（試験でcanaryと絶対パスが出ないことを確認。SQLのキーワード・関数名・識別子名は出す）。
 
@@ -65,10 +65,12 @@ Domain・Application・Presentation から ORM・DB driver・永続化コード�
 import { checkOrmBoundary } from '@katastudio/eslint-plugin-kata/orm-boundary';
 const r = checkOrmBoundary(projectRoot, { today: '2026-12-10', tsconfig: 'tsconfig.architecture.json' });
 if (!r.ok) r.issues;   // rules.json が不正: 何も検査していない＝不合格
-else r.findings;       // reason: orm-package | persistence-file | unresolved
+else r.findings;       // reason: orm-package | binding-package | persistence-file | binding-file | unresolved
 ```
 
 - `orm-package`: 外部パッケージへの違反辺のうち、drizzle-orm・drizzle-kit・DB driver への辺
+- `binding-package`: DB binding の型のパッケージ（`@cloudflare/workers-types`。D1Database等）への違反辺。bindingsファイル自身からの辺は除く（その層が型パッケージを使ってよいかは E16-01 の externals の問題）
+- `binding-file`: アプリの binding を宣言するファイル（既定 `apps/api/src/bindings.ts`・`apps/api/src/worker-configuration.d.ts`。`bindingFiles` で変更）への違反辺
 - `persistence-file`: 永続化の層（既定 `adapter`・`db-schema`・`composition`。`persistenceLayers` で変更）のファイルへの違反辺
 - `unresolved`: E16-01の `unknown` の診断の全て（解決できないimportはORMへの依存を隠しうるので合格にしない）
 
@@ -84,9 +86,11 @@ ESLintのエントリ（`.`）はAnalyzerを読み込まない。
 
 ## 限界（静的には検出しない。ADR-019 D-7）
 
-`tests/fixtures/db-policy/app/packages/modules/users/adapters/limits.ts` の `// limit:` の6行は検出されないことを試験で固定している。
+`tests/fixtures/db-policy/app/packages/modules/users/adapters/limits.ts` の `// limit:` の9行は検出されないことを試験で固定している。
 
 - 最初からDrizzle／D1の型を持たない値（外部の any・JSON由来）に対する `transaction` 等の呼出
+- 型の消去の追跡の範囲外: DB・D1 bindingを返す関数を丸ごと any にする（`(() => db) as any`）、private・protected・`#` のメンバー（Repositoryがprivateで持つDB）、公開プロパティ3段以上の入れ子（`{ a: { b: { db } } } as any`）。公開プロパティ2段（`{ db }`、`env.DB`、`c.env.DB` の `c`）と配列・タプルの要素までは `unresolved` になる
+- import 辺の無い binding の型（wrangler が生成する大域の `Env` 等）: ORM層境界には現れない。その型の値の利用は型付きルール（`d1-binding-access` 等）が見る
 - `Function` の別名（`const F = globalThis.Function`）による動的コード
 - 計算された global アクセス（`globalThis['ev' + 'al']`）
 - 計算された名前のモジュールローダー（`process['getBuiltin' + 'Module'](…)`）、型の無い値に入ったローダーを別名で呼ぶこと

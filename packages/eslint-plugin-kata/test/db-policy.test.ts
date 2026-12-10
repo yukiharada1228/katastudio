@@ -64,7 +64,7 @@ describe('fixture app (registry, noInlineConfig)', () => {
   test('AT02 the documented limits are really not detected (limits.ts) and are listed in the README', () => {
     const src = readFileSync(join(APP, ADAPTERS, 'limits.ts'), 'utf8').split('\n');
     const limitLines = src.flatMap((l, i) => (l.includes('// limit:') ? [i + 1] : []));
-    assert.equal(limitLines.length, 6);
+    assert.equal(limitLines.length, 9);
     assert.deepEqual(run.messages.filter((m) => m.file === `${ADAPTERS}/limits.ts`), []);
     const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
     for (const phrase of ['tests/fixtures/db-policy/app/packages/modules/users/adapters/limits.ts', 'Function', 'getBuiltinModule', 'eslint-disable']) {

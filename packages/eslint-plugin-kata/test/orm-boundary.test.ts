@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { test } from 'vitest';
-import { checkOrmBoundary, isOrmPackage } from '../src/orm-boundary.ts';
+import { checkOrmBoundary, isBindingPackage, isOrmPackage } from '../src/orm-boundary.ts';
 import { FIXTURES, TODAY } from './helpers.ts';
 
 const ROOT = join(FIXTURES, 'boundary');
@@ -53,6 +53,15 @@ test('an unresolvable import never passes (an unknown diagnostic is a finding)',
   assert.ok(r.ok);
   const u = r.findings.filter((f) => f.reason === 'unresolved');
   assert.deepEqual(u.map((f) => `${f.sourcePath} ${f.status}`), ['packages/modules/users/domain/neg-dynamic.ts unknown']);
+});
+
+test('the DB binding: its type package and the bindings file are persistence dependencies (scope: ORM and DB binding)', () => {
+  const r = checkOrmBoundary(ROOT, { today: TODAY });
+  assert.ok(r.ok);
+  const got = r.findings.filter((f) => f.reason === 'binding-package' || f.reason === 'binding-file').map((f) => `${f.sourcePath} ${f.reason}`).sort();
+  assert.deepEqual(got, ['packages/modules/users/application/neg-bindings.ts binding-file', 'packages/modules/users/domain/neg-binding-type.ts binding-package']);
+  for (const p of ['@cloudflare/workers-types', '@cloudflare/workers-types/experimental']) assert.ok(isBindingPackage(p), p);
+  assert.ok(!isBindingPackage('@cloudflare/workers-typesx'));
 });
 
 test('invalid rules: nothing is checked and the result is not ok', () => {

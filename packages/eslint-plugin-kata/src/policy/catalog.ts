@@ -41,7 +41,7 @@ export const RULE_DOCS: Readonly<Record<RuleName, string>> = {
   'sql-db-clock': "No 'now', 'localtime' or 'utc' outside Drizzle schema defaults: bind the time from the Clock port (ADR-019 D-4).",
   'sql-replaceable': 'An sql fragment that is neither form E nor form K has a Drizzle builder or operator (ADR-019 D-3). Never excepted.',
   'sql-interpolation': 'An sql interpolation must be a column, SQL, placeholder or primitive value (ADR-019 D-3).',
-  unresolved: 'What cannot be resolved statically is reported and never passes: any/unknown casts, a database passed to a non-database parameter, computed keys, rest destructuring, non-literal loaders, eval/new Function, a file without type information (ADR-019 D-6). Never excepted.',
+  unresolved: 'What cannot be resolved statically is reported and never passes: a database or binding flowing into a type other than its own (a cast, an annotation, an assignment, a return type, a property, a literal, a spread), a database passed to a non-database parameter, computed keys, rest destructuring, non-literal loaders, eval/new Function, a file without type information (ADR-019 D-6). Never excepted.',
 };
 
 /** Rules that no exception can waive (ADR-019 D-5). */
