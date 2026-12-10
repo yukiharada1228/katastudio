@@ -58,4 +58,4 @@
 | [ADR-050](ADR-050.md) | ローカル実行を本線とする提供形態 | accepted | E44-07, E01-04, E40-06 | AG-02, SEC-01 |
 | [ADR-051](ADR-051.md) | 配布識別子の衝突対応 | proposed | E01-05 | LEG-01 |
 | [ADR-052](ADR-052.md) | Analyzerの型エンジン | accepted | E13-03 | AN-01 |
-| [ADR-053](ADR-053.md) | KataStudio由来パッケージの配布方式 | proposed | E32-13 | MOD-01, ST-05 |
+| [ADR-053](ADR-053.md) | KataStudio由来パッケージの配布方式 | accepted | E32-13 | MOD-01, ST-05 |
