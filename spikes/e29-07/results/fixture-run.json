@@ -1,0 +1,1267 @@
+{
+  "ok": false,
+  "findings": [
+    {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "drizzle-orm/d1",
+      "message": "drizzle-orm/d1 is a driver/internal entry; only the composition root may import drizzle-orm/d1",
+      "sourcePath": "src/domain/neg-layer.ts",
+      "sourceRange": {
+        "start": {
+          "line": 3,
+          "column": 1
+        },
+        "end": {
+          "line": 3,
+          "column": 42
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "violation",
+      "api": "better-sqlite3",
+      "message": "direct database driver better-sqlite3 is forbidden outside a registered exception",
+      "sourcePath": "src/domain/neg-layer.ts",
+      "sourceRange": {
+        "start": {
+          "line": 4,
+          "column": 1
+        },
+        "end": {
+          "line": 4,
+          "column": 39
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-layer",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql-tag",
+      "message": "sql fragments are only allowed in persistence adapters and Drizzle schema files",
+      "sourcePath": "src/domain/neg-layer.ts",
+      "sourceRange": {
+        "start": {
+          "line": 6,
+          "column": 21
+        },
+        "end": {
+          "line": 6,
+          "column": 43
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/driver-import",
+      "severity": "error",
+      "status": "excepted",
+      "api": "node:sqlite",
+      "message": "direct database driver node:sqlite is forbidden outside a registered exception",
+      "sourcePath": "src/infrastructure/backup/sqlite-backup.ts",
+      "sourceRange": {
+        "start": {
+          "line": 2,
+          "column": 1
+        },
+        "end": {
+          "line": 2,
+          "column": 44
+        }
+      },
+      "exceptionId": "EX-0001"
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:SELECT",
+      "message": "SELECT makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 9,
+          "column": 3
+        },
+        "end": {
+          "line": 9,
+          "column": 14
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:users",
+      "message": "bare identifier users: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 10,
+          "column": 3
+        },
+        "end": {
+          "line": 10,
+          "column": 24
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:DELETE",
+      "message": "DELETE makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 10,
+          "column": 3
+        },
+        "end": {
+          "line": 10,
+          "column": 24
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:FROM",
+      "message": "FROM makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 10,
+          "column": 3
+        },
+        "end": {
+          "line": 10,
+          "column": 24
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:users",
+      "message": "bare identifier users: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 11,
+          "column": 3
+        },
+        "end": {
+          "line": 11,
+          "column": 34
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:PRAGMA",
+      "message": "PRAGMA makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 11,
+          "column": 3
+        },
+        "end": {
+          "line": 11,
+          "column": 34
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-unsupported-function",
+      "severity": "error",
+      "status": "violation",
+      "api": "function:table_info",
+      "message": "table_info() is not in the ADR-019 function allowlist",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 11,
+          "column": 3
+        },
+        "end": {
+          "line": 11,
+          "column": 34
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-escape",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql",
+      "message": "the sql tag may only be used directly as a template tag (no aliasing to variables, calls or passing as a value)",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 12,
+          "column": 15
+        },
+        "end": {
+          "line": 12,
+          "column": 16
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-escape",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql",
+      "message": "the sql tag may only be used directly as a template tag (no aliasing to variables, calls or passing as a value)",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 14,
+          "column": 62
+        },
+        "end": {
+          "line": 14,
+          "column": 63
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.transaction",
+      "message": "db.transaction is not an allowed Drizzle database member (fails on D1; use db.batch with a receipt guard)",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 16,
+          "column": 9
+        },
+        "end": {
+          "line": 16,
+          "column": 26
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "type-erasure",
+      "message": "a database/binding value cast away from its type cannot be followed",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 17,
+          "column": 10
+        },
+        "end": {
+          "line": 17,
+          "column": 19
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "db[computed]",
+      "message": "computed member access on a Drizzle database cannot be resolved",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 18,
+          "column": 13
+        },
+        "end": {
+          "line": 18,
+          "column": 32
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.run",
+      "message": "db.run is not an allowed Drizzle database member",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 20,
+          "column": 11
+        },
+        "end": {
+          "line": 20,
+          "column": 14
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "drizzle-orm[computed]",
+      "message": "computed access on a drizzle-orm namespace cannot be resolved",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 23,
+          "column": 14
+        },
+        "end": {
+          "line": 23,
+          "column": 29
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-escape",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1-argument",
+      "message": "the D1 binding may only be passed to drizzle() in the composition root",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 26,
+          "column": 10
+        },
+        "end": {
+          "line": 26,
+          "column": 17
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "db-argument",
+      "message": "a Drizzle database passed to a non-database parameter cannot be followed",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 27,
+          "column": 10
+        },
+        "end": {
+          "line": 27,
+          "column": 12
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "db-argument",
+      "message": "a Drizzle database passed to a non-database parameter cannot be followed",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 28,
+          "column": 15
+        },
+        "end": {
+          "line": 28,
+          "column": 17
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "db-argument",
+      "message": "a Drizzle database passed to a non-database parameter cannot be followed",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 29,
+          "column": 11
+        },
+        "end": {
+          "line": 29,
+          "column": 13
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "dynamic-import",
+      "message": "dynamic import with a non-literal specifier cannot be resolved",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 30,
+          "column": 9
+        },
+        "end": {
+          "line": 30,
+          "column": 20
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "dynamic-code",
+      "message": "eval/Function cannot be analysed",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 31,
+          "column": 3
+        },
+        "end": {
+          "line": 31,
+          "column": 12
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-escape",
+      "severity": "error",
+      "status": "violation",
+      "api": "new SQL",
+      "message": "constructing SQL objects directly is forbidden",
+      "sourcePath": "src/persistence/neg-evasion.ts",
+      "sourceRange": {
+        "start": {
+          "line": 32,
+          "column": 10
+        },
+        "end": {
+          "line": 32,
+          "column": 23
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-access",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1.run",
+      "message": "direct D1 binding access (prepare/batch/exec/...) bypasses Drizzle",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 8,
+          "column": 9
+        },
+        "end": {
+          "line": 8,
+          "column": 48
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-access",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1.prepare",
+      "message": "direct D1 binding access (prepare/batch/exec/...) bypasses Drizzle",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 8,
+          "column": 9
+        },
+        "end": {
+          "line": 8,
+          "column": 23
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-access",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1.exec",
+      "message": "direct D1 binding access (prepare/batch/exec/...) bypasses Drizzle",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 9,
+          "column": 9
+        },
+        "end": {
+          "line": 9,
+          "column": 20
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/d1-binding-access",
+      "severity": "error",
+      "status": "violation",
+      "api": "D1.batch",
+      "message": "direct D1 binding access (prepare/batch/exec/...) bypasses Drizzle",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 10,
+          "column": 9
+        },
+        "end": {
+          "line": 10,
+          "column": 21
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.transaction",
+      "message": "db.transaction is not an allowed Drizzle database member (fails on D1; use db.batch with a receipt guard)",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 11,
+          "column": 9
+        },
+        "end": {
+          "line": 11,
+          "column": 23
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.run",
+      "message": "db.run is not an allowed Drizzle database member (raw execution / driver escape)",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 12,
+          "column": 9
+        },
+        "end": {
+          "line": 12,
+          "column": 15
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-interpolation",
+      "severity": "error",
+      "status": "violation",
+      "api": "interp:0",
+      "message": "interpolation #0 must be a column, SQL, placeholder or primitive value",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 12,
+          "column": 16
+        },
+        "end": {
+          "line": 12,
+          "column": 41
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:DELETE",
+      "message": "DELETE makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 12,
+          "column": 16
+        },
+        "end": {
+          "line": 12,
+          "column": 41
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:FROM",
+      "message": "FROM makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 12,
+          "column": 16
+        },
+        "end": {
+          "line": 12,
+          "column": 41
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.all",
+      "message": "db.all is not an allowed Drizzle database member (raw execution / driver escape)",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 13,
+          "column": 9
+        },
+        "end": {
+          "line": 13,
+          "column": 15
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.get",
+      "message": "db.get is not an allowed Drizzle database member (raw execution / driver escape)",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 14,
+          "column": 9
+        },
+        "end": {
+          "line": 14,
+          "column": 15
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:SELECT",
+      "message": "SELECT makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 14,
+          "column": 16
+        },
+        "end": {
+          "line": 14,
+          "column": 29
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.values",
+      "message": "db.values is not an allowed Drizzle database member (raw execution / driver escape)",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 15,
+          "column": 9
+        },
+        "end": {
+          "line": 15,
+          "column": 18
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:SELECT",
+      "message": "SELECT makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 15,
+          "column": 19
+        },
+        "end": {
+          "line": 15,
+          "column": 32
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/db-forbidden-member",
+      "severity": "error",
+      "status": "violation",
+      "api": "db.$client",
+      "message": "db.$client is not an allowed Drizzle database member (raw execution / driver escape)",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 16,
+          "column": 18
+        },
+        "end": {
+          "line": 16,
+          "column": 28
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-helper",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql.raw",
+      "message": "sql.raw builds SQL from strings/identifiers/chunks and is forbidden",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 18,
+          "column": 15
+        },
+        "end": {
+          "line": 18,
+          "column": 22
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-helper",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql.identifier",
+      "message": "sql.identifier builds SQL from strings/identifiers/chunks and is forbidden",
+      "sourcePath": "src/persistence/neg-forbidden-api.ts",
+      "sourceRange": {
+        "start": {
+          "line": 19,
+          "column": 17
+        },
+        "end": {
+          "line": 19,
+          "column": 31
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-replaceable",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql-tag",
+      "message": "this sql fragment only uses operators Drizzle provides (eq, and, or, not, isNull, gt, ...); use the builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 8,
+          "column": 5
+        },
+        "end": {
+          "line": 8,
+          "column": 29
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-replaceable",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql-tag",
+      "message": "this sql fragment only uses operators Drizzle provides (eq, and, or, not, isNull, gt, ...); use the builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 9,
+          "column": 5
+        },
+        "end": {
+          "line": 9,
+          "column": 37
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-replaceable",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql-tag",
+      "message": "this sql fragment only uses operators Drizzle provides (eq, and, or, not, isNull, gt, ...); use the builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 10,
+          "column": 5
+        },
+        "end": {
+          "line": 10,
+          "column": 35
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-replaceable",
+      "severity": "error",
+      "status": "violation",
+      "api": "sql-tag",
+      "message": "this sql fragment wraps an existing SQL/column value; use the builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 11,
+          "column": 5
+        },
+        "end": {
+          "line": 11,
+          "column": 33
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-interpolation",
+      "severity": "error",
+      "status": "violation",
+      "api": "interp:1",
+      "message": "interpolation #1 must be a column, SQL, placeholder or primitive value",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 12,
+          "column": 5
+        },
+        "end": {
+          "line": 12,
+          "column": 33
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-replaceable",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:IN",
+      "message": "IN has a Drizzle operator (inArray, like, between, exists, ...)",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 12,
+          "column": 5
+        },
+        "end": {
+          "line": 12,
+          "column": 33
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-unsupported-function",
+      "severity": "error",
+      "status": "violation",
+      "api": "function:count",
+      "message": "count() is not in the ADR-019 function allowlist",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 13,
+          "column": 5
+        },
+        "end": {
+          "line": 13,
+          "column": 26
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-unsupported-function",
+      "severity": "error",
+      "status": "violation",
+      "api": "function:changes",
+      "message": "changes() is not in the ADR-019 function allowlist",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 14,
+          "column": 5
+        },
+        "end": {
+          "line": 14,
+          "column": 23
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-unsupported-function",
+      "severity": "error",
+      "status": "violation",
+      "api": "function:json_each",
+      "message": "json_each() is not in the ADR-019 function allowlist",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 15,
+          "column": 5
+        },
+        "end": {
+          "line": 15,
+          "column": 37
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:value",
+      "message": "bare identifier value: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 16,
+          "column": 5
+        },
+        "end": {
+          "line": 16,
+          "column": 15
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-db-clock",
+      "severity": "error",
+      "status": "violation",
+      "api": "literal:now",
+      "message": "'now' reads the DB clock; bind the time from the Clock port instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 17,
+          "column": 5
+        },
+        "end": {
+          "line": 17,
+          "column": 59
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-db-clock",
+      "severity": "error",
+      "status": "violation",
+      "api": "literal:now",
+      "message": "'now' reads the DB clock; bind the time from the Clock port instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 18,
+          "column": 5
+        },
+        "end": {
+          "line": 18,
+          "column": 47
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:x",
+      "message": "bare identifier x: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 19,
+          "column": 5
+        },
+        "end": {
+          "line": 19,
+          "column": 41
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:AS",
+      "message": "AS is only allowed inside CAST(... AS type); alias with .as()",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 19,
+          "column": 5
+        },
+        "end": {
+          "line": 19,
+          "column": 41
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:MATERIALIZED",
+      "message": "MATERIALIZED makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 19,
+          "column": 5
+        },
+        "end": {
+          "line": 19,
+          "column": 41
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:users",
+      "message": "bare identifier users: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 20,
+          "column": 5
+        },
+        "end": {
+          "line": 20,
+          "column": 56
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:;",
+      "message": "token \";\" is not allowed in an sql fragment",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 20,
+          "column": 5
+        },
+        "end": {
+          "line": 20,
+          "column": 56
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:DROP",
+      "message": "DROP makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 20,
+          "column": 5
+        },
+        "end": {
+          "line": 20,
+          "column": 56
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-statement",
+      "severity": "error",
+      "status": "violation",
+      "api": "keyword:TABLE",
+      "message": "TABLE makes the fragment a statement/clause; use the query builder",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 20,
+          "column": 5
+        },
+        "end": {
+          "line": 20,
+          "column": 56
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:comment",
+      "message": "bare identifier comment: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 21,
+          "column": 5
+        },
+        "end": {
+          "line": 21,
+          "column": 49
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:--",
+      "message": "token \"--\" is not allowed in an sql fragment",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 21,
+          "column": 5
+        },
+        "end": {
+          "line": 21,
+          "column": 49
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:users",
+      "message": "bare identifier users: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 22,
+          "column": 5
+        },
+        "end": {
+          "line": 22,
+          "column": 39
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-bare-identifier",
+      "severity": "error",
+      "status": "violation",
+      "api": "identifier:banned",
+      "message": "bare identifier banned: interpolate the Drizzle column instead",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 22,
+          "column": 5
+        },
+        "end": {
+          "line": 22,
+          "column": 39
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:\"",
+      "message": "token \"\\\"\" is not allowed in an sql fragment",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 22,
+          "column": 5
+        },
+        "end": {
+          "line": 22,
+          "column": 39
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-forbidden-token",
+      "severity": "error",
+      "status": "violation",
+      "api": "token:.",
+      "message": "token \".\" is not allowed in an sql fragment",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 22,
+          "column": 5
+        },
+        "end": {
+          "line": 22,
+          "column": 39
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-interpolation",
+      "severity": "error",
+      "status": "violation",
+      "api": "interp:0",
+      "message": "interpolation #0 must be a column, SQL, placeholder or primitive value",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 23,
+          "column": 5
+        },
+        "end": {
+          "line": 23,
+          "column": 61
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/sql-interpolation",
+      "severity": "error",
+      "status": "violation",
+      "api": "interp:0",
+      "message": "interpolation #0 must be a column, SQL, placeholder or primitive value",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 24,
+          "column": 5
+        },
+        "end": {
+          "line": 24,
+          "column": 31
+        }
+      }
+    },
+    {
+      "ruleId": "db-policy/unresolved",
+      "severity": "error",
+      "status": "unresolved",
+      "api": "interp:0",
+      "message": "interpolation #0 has an unresolved type (any/unknown)",
+      "sourcePath": "src/persistence/neg-sql-forms.ts",
+      "sourceRange": {
+        "start": {
+          "line": 25,
+          "column": 5
+        },
+        "end": {
+          "line": 25,
+          "column": 41
+        }
+      }
+    }
+  ],
+  "registryProblems": []
+}

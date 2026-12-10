@@ -1,0 +1,32 @@
+
+> test
+> node --test test/*.test.ts
+
+✔ fixture findings equal the expect markers exactly (no false positives / negatives) (379.885084ms)
+✔ positive files produce no findings (262.268209ms)
+✔ documented limits are really not detected (limits.ts) (237.947041ms)
+✔ unresolved findings carry status "unresolved" (never pass) (235.15775ms)
+✔ output shape: ruleId, severity, sourcePath, sourceRange, status (231.816ms)
+✔ a complete entry is valid and waives exactly its file/rule/api (0.797958ms)
+✔ expired entries fail and waive nothing (0.159ms)
+✔ invalid entries: CRUD purpose, globs, wildcard apis, non-exceptable rules/apis, missing tests, long validity, email (0.283167ms)
+✔ unused entries are reported (0.061292ms)
+✔ non-exceptable findings stay violations even when an entry matches textually (0.617208ms)
+✔ splitTemplate handles nested templates (0.555458ms)
+✔ committed replay result is reproducible (3.013666ms)
+✔ all 14 DB-clock expressions found by E09-03 are rejected as sql-db-clock (0.932667ms)
+✔ expression form E: allowlisted function, CASE, CAST, arithmetic, || (0.675958ms)
+✔ constant form K: one literal, NULL or bound primitive (0.081166ms)
+✔ replaceable: builder operators and pointless wraps (0.313625ms)
+✔ statements, unsupported functions, bare identifiers, tokens (0.147333ms)
+✔ quoted text is data, not syntax (1.112041ms)
+✔ DB clock: 'now' rejected except in schema files (0.09525ms)
+✔ interpolation kinds: other and unresolved are rejected (0.06ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1531.890875

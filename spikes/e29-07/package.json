@@ -1,0 +1,19 @@
+{
+  "name": "e29-07-spike-db-policy-checker",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "E29-07 spike: prototype type-aware checker proving the ADR-019 db policy (forbidden APIs, allowed sql tag forms, exception registry) is machine-checkable (not an npm workspace)",
+  "engines": {
+    "node": ">=26.0.0 <27"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "check": "node src/cli.ts"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261123.1",
+    "drizzle-orm": "1.0.0-rc.6",
+    "typescript": "npm:@typescript/typescript6@6.0.2"
+  }
+}
