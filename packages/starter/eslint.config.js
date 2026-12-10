@@ -33,6 +33,7 @@ const NO_IMPORT_TYPE_OR_DYNAMIC_IMPORT = [
   { selector: "TSImportType", message: "Use `import type` at the top; inner layers do not reference other files through import('…')." },
   { selector: "ImportExpression", message: "No dynamic import in inner layers (C6)." },
   { selector: "TSExternalModuleReference", message: "No `import x = require(…)` in inner layers (C6)." },
+  { selector: "CallExpression[callee.name='require']", message: "No require() in inner layers (C6)." },
 ];
 // `/// <reference types|lib|path>` brings in Workers, DOM or Node types although tsconfig.inner.json sets `types: []`.
 /** @type {import("eslint").Linter.RuleEntry} */
@@ -76,14 +77,37 @@ const DRIVER_PATTERNS = [
 /** @param {string} message */
 const drizzleEntries = (message) => ({ regex: "^drizzle-orm/(?!sqlite-core$)", message });
 const NO_DRIZZLE = {
-  group: ["drizzle-orm", "drizzle-orm/*", "drizzle-kit", "drizzle-kit/*"],
+  regex: "^drizzle-(?:orm|kit)(?:/|$)",
   message: "Only persistence adapters (packages/modules/<ctx>/adapters, not the router), packages/platform/db and the composition root use Drizzle (ADR-041, E29-01).",
 };
+const COMPOSITION_DRIZZLE = {
+  regex: "^drizzle-orm(?!/d1$)(?:/|$)",
+  message: "The composition root imports drizzle() from drizzle-orm/d1 only: no builders, operators or sql (E29-01).",
+};
+// no-restricted-imports sees static imports and `export … from` only. The same patterns are applied to dynamic
+// `import("…")`, `require("…")` and `import x = require("…")` with a string-literal specifier through
+// no-restricted-syntax. A computed specifier (a variable, a template with expressions) is not resolved: E29-02.
+/**
+ * @param {{ regex: string, message: string }[]} patterns
+ * @returns {{ selector: string, message: string }[]}
+ */
+const noDynamicImports = (patterns) =>
+  patterns.flatMap(({ regex, message }) => {
+    // esquery ends a regex at "/": write it as \x2F.
+    const re = `/${regex.replaceAll("/", "\\x2F")}/`;
+    return [
+      { selector: `ImportExpression > Literal.source[value=${re}]`, message },
+      { selector: `ImportExpression > TemplateLiteral.source[expressions.length=0] > TemplateElement[value.cooked=${re}]`, message },
+      { selector: `CallExpression[callee.name='require'] > Literal.arguments[value=${re}]`, message },
+      { selector: `TSExternalModuleReference > Literal.expression[value=${re}]`, message },
+    ];
+  });
 // Calls that run a query (Drizzle builders and the D1 binding's own methods). The composition root makes none.
 const QUERY_METHODS = ["select", "selectDistinct", "insert", "update", "delete", "with", "\\$with", "\\$count", "query", "batch", "run", "all", "get", "values", "prepare", "exec", "dump", "transaction", "withSession"];
 /** @type {import("eslint").Linter.RuleEntry} */
 const COMPOSITION_RUNS_NO_QUERY = [
   "error",
+  ...noDynamicImports([COMPOSITION_DRIZZLE, ...DRIVER_PATTERNS]),
   {
     selector: `CallExpression[callee.type='MemberExpression'][callee.property.name=/^(?:${QUERY_METHODS.join("|")})$/]`,
     message: "The composition root injects bindings only: it runs no query and no business logic (ADR-041, E29-01). Put the query in a repository.",
@@ -106,6 +130,12 @@ const FORBIDDEN_DB_MEMBERS = [
   })),
   { property: "getSQL", message: ".getSQL() is forbidden (ADR-019 D-2 (c)): pass subqueries to Drizzle operators." },
 ];
+
+const PERSISTENCE_PATTERNS = [
+  drizzleEntries("Persistence code imports drizzle-orm and drizzle-orm/sqlite-core only; drizzle() over the binding is the composition root's (ADR-019 D-2 (e))."),
+  ...DRIVER_PATTERNS,
+];
+const SCHEMA_PATTERNS = [{ ...NO_DRIZZLE, message: "db-schema.ts only re-exports each module's tables from its index.ts (ADR-041)." }, ...DRIVER_PATTERNS];
 
 export default defineConfig(
   {
@@ -142,41 +172,40 @@ export default defineConfig(
   {
     files: APP_CODE,
     ignores: [...APP_TESTS, ...PERSISTENCE, ...COMPOSITION, ...DB_SCHEMA],
-    rules: { "no-restricted-imports": ["error", { patterns: [NO_DRIZZLE, ...DRIVER_PATTERNS] }] },
+    rules: {
+      "no-restricted-imports": ["error", { patterns: [NO_DRIZZLE, ...DRIVER_PATTERNS] }],
+      "no-restricted-syntax": ["error", ...noDynamicImports([NO_DRIZZLE, ...DRIVER_PATTERNS])],
+    },
   },
   {
     files: ROUTERS,
     ignores: APP_TESTS,
-    rules: { "no-restricted-imports": ["error", { patterns: [NO_DRIZZLE, ...DRIVER_PATTERNS] }] },
+    rules: {
+      "no-restricted-imports": ["error", { patterns: [NO_DRIZZLE, ...DRIVER_PATTERNS] }],
+      "no-restricted-syntax": ["error", ...noDynamicImports([NO_DRIZZLE, ...DRIVER_PATTERNS])],
+    },
   },
   {
     files: PERSISTENCE,
     ignores: [...APP_TESTS, ...ROUTERS],
     rules: {
-      "no-restricted-imports": [
-        "error",
-        { patterns: [drizzleEntries("Persistence code imports drizzle-orm and drizzle-orm/sqlite-core only; drizzle() over the binding is the composition root's (ADR-019 D-2 (e))."), ...DRIVER_PATTERNS] },
-      ],
+      "no-restricted-imports": ["error", { patterns: PERSISTENCE_PATTERNS }],
+      "no-restricted-syntax": ["error", ...noDynamicImports(PERSISTENCE_PATTERNS)],
     },
   },
   {
     files: COMPOSITION,
     rules: {
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            { regex: "^drizzle-orm(?!/d1$)(?:/|$)", message: "The composition root imports drizzle() from drizzle-orm/d1 only: no builders, operators or sql (E29-01)." },
-            ...DRIVER_PATTERNS,
-          ],
-        },
-      ],
+      "no-restricted-imports": ["error", { patterns: [COMPOSITION_DRIZZLE, ...DRIVER_PATTERNS] }],
       "no-restricted-syntax": COMPOSITION_RUNS_NO_QUERY,
     },
   },
   {
     files: DB_SCHEMA,
-    rules: { "no-restricted-imports": ["error", { patterns: [{ ...NO_DRIZZLE, message: "db-schema.ts only re-exports each module's tables from its index.ts (ADR-041)." }, ...DRIVER_PATTERNS] }] },
+    rules: {
+      "no-restricted-imports": ["error", { patterns: SCHEMA_PATTERNS }],
+      "no-restricted-syntax": ["error", ...noDynamicImports(SCHEMA_PATTERNS)],
+    },
   },
   innerLayer("packages/shared/**/*.ts", ["modules", "platform", "apps"]),
   innerLayer("packages/modules/*/domain/**/*.ts", ["application", "adapters", "contracts", "platform", "apps"]),

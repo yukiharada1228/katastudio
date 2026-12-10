@@ -2,6 +2,7 @@
 // into a copy of the template, which is then linted with the template's own ESLint:
 // - Drizzle only in persistence adapters (adapters/, not the router), platform/db and the composition root;
 // - drizzle-orm/d1 and DB drivers nowhere but drizzle-orm/d1 in the composition root;
+// - the same for dynamic import("…"), require("…") and import x = require("…") with a literal specifier;
 // - the composition root injects bindings only: no builder call, no D1 binding call, no drizzle-orm operator;
 // - db.transaction, $client, sql.raw / sql.identifier / sql.join …, .getSQL() nowhere in app code.
 // These rules are syntactic and interim; the type-aware forbidden-API checker is E29-02 (ADR-019 D-2 … D-7).
@@ -71,6 +72,42 @@ const cases: Case[] = [
     rule: "no-restricted-imports",
   },
   {
+    name: "a persistence adapter imports drizzle-orm/d1 dynamically",
+    file: `${MODULE}/adapters/dynamic-connection.ts`,
+    source: `export const connect = async () => (await import("drizzle-orm/d1")).drizzle;\n`,
+    rule: "no-restricted-syntax",
+  },
+  {
+    name: "the api imports a DB driver dynamically",
+    file: "apps/api/src/dynamic-driver.ts",
+    source: `export const open = () => import("better-sqlite3");\n`,
+    rule: "no-restricted-syntax",
+  },
+  {
+    name: "the api imports a DB driver through a template literal",
+    file: "apps/api/src/template-driver.ts",
+    source: "export const open = () => import(`node:sqlite`);\n",
+    rule: "no-restricted-syntax",
+  },
+  {
+    name: "a web screen requires drizzle-orm",
+    file: "apps/web/src/requires-drizzle.ts",
+    source: `declare const require: (id: string) => unknown;\nexport const leak = require("drizzle-orm");\n`,
+    rule: "no-restricted-syntax",
+  },
+  {
+    name: "platform/db uses import = require for a DB driver",
+    file: "packages/platform/db/legacy-driver.ts",
+    source: `import Database = require("better-sqlite3");\nexport const open = Database;\n`,
+    rule: "no-restricted-syntax",
+  },
+  {
+    name: "the tRPC router of a module imports drizzle-orm dynamically",
+    file: `${MODULE}/adapters/router.ts`,
+    append: `export const leakSql = async () => (await import("drizzle-orm")).sql;\n`,
+    rule: "no-restricted-syntax",
+  },
+  {
     name: "a persistence adapter uses db.transaction",
     file: `${MODULE}/adapters/uses-transaction.ts`,
     source: `import type { Db } from "../../../platform/db/db";\nexport const run = (db: Db) => db.transaction(async () => undefined);\n`,
@@ -113,6 +150,12 @@ const cases: Case[] = [
     rule: "no-restricted-syntax",
   },
   {
+    name: "the composition root imports a Drizzle operator dynamically",
+    file: COMPOSITION,
+    append: `export const leakEq = async () => (await import("drizzle-orm")).eq;\n`,
+    rule: "no-restricted-syntax",
+  },
+  {
     name: "the composition root imports a Drizzle operator",
     file: COMPOSITION,
     append: `import { eq as leakedEq } from "drizzle-orm";\nexport const leak = leakedEq;\n`,
@@ -136,6 +179,18 @@ const controls: Case[] = [
       `};`,
       ``,
     ].join("\n"),
+    rule: null,
+  },
+  {
+    name: "control: a persistence adapter imports drizzle-orm/sqlite-core dynamically",
+    file: `${MODULE}/adapters/allowed-dynamic.ts`,
+    source: `export const column = async () => (await import("drizzle-orm/sqlite-core")).text("x");\n`,
+    rule: null,
+  },
+  {
+    name: "control: the api imports its own module dynamically",
+    file: "apps/api/src/allowed-dynamic.ts",
+    source: `export const load = () => import("./composition");\n`,
     rule: null,
   },
   { name: "control: the composition root as it is", file: COMPOSITION, rule: null },
