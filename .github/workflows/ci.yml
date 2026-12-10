@@ -146,6 +146,8 @@ jobs:
         run: node scripts/pack-distribution.mjs verify-app dist-pack --runs 3 --report dist-pack/reports/verify-app.json
       - name: starter outside the monorepo, kata list --json from the local bin (E32-13-AT01, AT02)
         run: node scripts/pack-distribution.mjs verify-starter dist-pack --report dist-pack/reports/verify-starter.json
+      - name: same-named registry package is caught by check-lock, not by overrides (ADR-053 (3))
+        run: node scripts/pack-distribution.mjs verify-scope dist-pack --report dist-pack/reports/verify-scope.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

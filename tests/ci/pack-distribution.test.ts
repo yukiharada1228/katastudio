@@ -176,8 +176,82 @@ describe('check (E32-13-AT03, Test Plan: failure, security)', () => {
   });
 });
 
+describe('check-lock (ADR-053 (3): KataStudio packages only from vendor/)', () => {
+  const V = 'file:vendor/katastudio';
+  const I = 'sha512-AAAA';
+  function app(pkg: object, packages: Record<string, object>) {
+    const root = tmpRepo({ 'package.json': pkg, 'package-lock.json': { name: 'app', lockfileVersion: 3, requires: true, packages: { '': pkg, ...packages } } });
+    roots.push(root);
+    return root;
+  }
+  function checkLock(dir: string, extra: string[] = []): { status: number | null; result: CheckResult } {
+    const r = cli(['check-lock', dir, ...extra]);
+    return { status: r.status, result: JSON.parse(r.stdout || '{}') as CheckResult };
+  }
+  const wired = { name: 'app', devDependencies: { '@katastudio/cli': `${V}/katastudio-cli-0.0.0.tgz`, '@katastudio/module-engine': `${V}/katastudio-module-engine-0.0.0.tgz` } };
+  const vendored = {
+    'node_modules/@katastudio/cli': { version: '0.0.0', resolved: `${V}/katastudio-cli-0.0.0.tgz`, integrity: I, dev: true },
+    'node_modules/@katastudio/module-engine': { version: '0.0.0', resolved: `${V}/katastudio-module-engine-0.0.0.tgz`, integrity: I, dev: true },
+  };
+
+  it('accepts an app whose every KataStudio package is a direct file:vendor dependency locked to its tarball', () => {
+    const c = checkLock(app(wired, vendored));
+    expect(c.status).toBe(0);
+    expect(c.result.errors).toEqual([]);
+  });
+
+  it('rejects a KataStudio package locked to a registry even when overrides name it (the measured failure of overrides)', () => {
+    const pkg = { name: 'app', devDependencies: { '@katastudio/cli': `${V}/katastudio-cli-0.0.0.tgz` }, overrides: { '@katastudio/cli': '$@katastudio/cli', '@katastudio/module-engine': '$@katastudio/module-engine' } };
+    const c = checkLock(app(pkg, { ...vendored, 'node_modules/@katastudio/module-engine': { version: '0.0.0', resolved: 'http://127.0.0.1:1/evil.tgz', integrity: I } }));
+    expect(c.status).toBe(1);
+    expect(c.result.errors).toEqual([expect.stringMatching(/node_modules\/@katastudio\/module-engine: locked to http:\/\/127\.0\.0\.1:1\/evil\.tgz, not file:vendor/)]);
+  });
+
+  it('rejects a vendored KataStudio package that is not a direct dependency, a nested registry copy, an alias, a link and a registry spec', () => {
+    const pkg = { name: 'app', dependencies: { me: 'npm:@katastudio/module-engine@0.0.0', '@katastudio/graph-contract': '0.0.0' }, devDependencies: { '@katastudio/cli': `${V}/katastudio-cli-0.0.0.tgz` } };
+    const c = checkLock(app(pkg, {
+      'node_modules/@katastudio/cli': vendored['node_modules/@katastudio/cli'],
+      'node_modules/@katastudio/module-engine': vendored['node_modules/@katastudio/module-engine'],
+      'node_modules/@katastudio/cli/node_modules/@katastudio/analyzer-core': { version: '0.0.0', resolved: 'https://registry.npmjs.org/@katastudio/analyzer-core/-/analyzer-core-0.0.0.tgz', integrity: I },
+      'node_modules/me': { name: '@katastudio/module-engine', version: '0.0.0', resolved: 'https://registry.npmjs.org/@katastudio/module-engine/-/module-engine-0.0.0.tgz', integrity: I },
+      'node_modules/@katastudio/graph-contract': { resolved: '../graph-contract', link: true },
+    }));
+    expect(c.status).toBe(1);
+    const text = c.result.errors.join('\n');
+    expect(text).toContain('package.json dependencies.me: "npm:@katastudio/module-engine@0.0.0" is not a file:vendor/katastudio/*.tgz dependency');
+    expect(text).toContain('package.json dependencies.@katastudio/graph-contract: "0.0.0" is not a file:vendor');
+    expect(text).toContain('node_modules/@katastudio/module-engine: @katastudio/module-engine is not a direct dependency');
+    expect(text).toContain('node_modules/@katastudio/cli/node_modules/@katastudio/analyzer-core: locked to https://registry.npmjs.org/');
+    expect(text).toContain('node_modules/me: locked to https://registry.npmjs.org/');
+    expect(text).toContain('node_modules/@katastudio/graph-contract: a link to ../graph-contract');
+  });
+
+  it('with --dist, compares the locked integrity with the distribution manifest and also checks unscoped manifest names', () => {
+    const root = repo();
+    const { out } = pack(root);
+    const m = manifestOf(out);
+    const tool = m.packages.find((p) => p.name === '@x/tool')!;
+    const pkg = { name: 'app', devDependencies: { '@x/tool': `${V}/${tool.file}` } };
+    const ok = app(pkg, { 'node_modules/@x/tool': { version: '0.0.0', resolved: `${V}/${tool.file}`, integrity: tool.integrity }, 'node_modules/@x/lib': { version: '0.0.0', resolved: 'https://registry.npmjs.org/@x/lib/-/lib-0.0.0.tgz', integrity: I } });
+    const c = checkLock(ok, ['--dist', out]);
+    expect(c.status).toBe(1);
+    expect(c.result.errors).toEqual([expect.stringContaining('node_modules/@x/lib: locked to https://registry.npmjs.org/')]);
+    const bad = app(pkg, { 'node_modules/@x/tool': { version: '0.0.0', resolved: `${V}/${tool.file}`, integrity: I } });
+    expect(checkLock(bad, ['--dist', out]).result.errors).toEqual([expect.stringContaining('integrity differs from distribution-manifest.json')]);
+  });
+
+  it('fails explicitly without a lockfile, and without an app directory', () => {
+    const root = tmpRepo({ 'package.json': wired });
+    roots.push(root);
+    const r = cli(['check-lock', root]);
+    expect(r.status).toBe(1);
+    expect(r.stderr).toContain('the app has no lockfile');
+    expect(cli(['check-lock']).status).toBe(1);
+  });
+});
+
 describe('verify commands', () => {
-  it.each(['verify-app', 'verify-starter'])('%s fails explicitly when the distribution is missing', (cmd) => {
+  it.each(['verify-app', 'verify-starter', 'verify-scope'])('%s fails explicitly when the distribution is missing', (cmd) => {
     const root = repo();
     const r = cli([cmd, join(root, 'nothing-here')]);
     expect(r.status).toBe(1);

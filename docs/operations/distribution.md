@@ -15,6 +15,8 @@ node scripts/pack-distribution.mjs pack --out dist-pack          # tarball、dis
 node scripts/pack-distribution.mjs check dist-pack               # sha256、MIT全文と著作権表示、PolyForm・Astryx・秘密の不在
 node scripts/pack-distribution.mjs verify-app dist-pack --runs 3 # E32-13-AT04 と欠落・改変・オフライン
 node scripts/pack-distribution.mjs verify-starter dist-pack      # E32-13-AT01・AT02
+node scripts/pack-distribution.mjs verify-scope dist-pack        # 同名のregistryパッケージ（overridesでは防げないこと、check-lockが検出すること）
+node scripts/pack-distribution.mjs check-lock <app> --dist dist-pack  # 生成アプリのlockfileの検査（下の「生成アプリでの書き方」）
 ```
 
 `dist-pack/` はコミットしない（`.gitignore`）。CIの `distribution` ジョブが同じ手順を毎回実行し、JSONの報告・`distribution-manifest.json`・`SHA256SUMS` を成果物 `distribution-reports` として保存する（tarball自体は保存しない）。
@@ -42,7 +44,9 @@ node scripts/pack-distribution.mjs verify-starter dist-pack      # E32-13-AT01�
 }
 ```
 
-- KataStudio由来のパッケージ同士の依存（例: cli → module-engine `0.0.0`）も、直接依存の `file:` に解決させる。直接依存に書かないと、npmは `@katastudio/module-engine@0.0.0` をregistryへ問い合わせる（実測。今は404で失敗するが、scopeが第三者に取得されればその版が入り得る）。`overrides` の `$<name>` は、直接依存が欠けたときにも失敗側に倒すための重ね掛け。
+- 生成アプリが入れる全てのKataStudio由来パッケージを、KataStudio由来のパッケージ同士の依存先（例: cli → module-engine `0.0.0`）も含めて直接依存の `file:` に書く。直接依存に書かないと、npmは `@katastudio/module-engine@0.0.0` をregistryへ問い合わせる（実測。今の公開registryでは404で失敗するが、`@katastudio` scopeは未取得で、第三者が登録すればその版が入る）。
+- **`overrides` の `$<name>` は防御にならない。** 入れ子の参照を直接依存の版に揃えるだけで、直接依存が欠けているとnpmはoverridesがあってもregistryから解決し、同名の第三者パッケージを入れる（`verify-scope` の実測、下の §2）。
+- 防御はlockfileの検査 `node scripts/pack-distribution.mjs check-lock <app> [--dist <dir>]`。package-lock.jsonの全ての `@katastudio/*`（任意の深さ、npm alias、`--dist` では配布manifestの全ての名前）が `file:vendor/katastudio/*.tgz` とintegrity（`--dist` ではmanifestのsha512）に解決され、アプリの直接依存であること、package.jsonがそれらを他の書き方で依存に書いていないことを確かめ、違えば終了コード1。テンプレートと `kata init` へ組み込むIssue（E32-06、E30-01等）で、この検査を生成アプリのCI・検査に入れる（それまでは強制されない。§3）。
 - `kata` はnpm scripts（`node_modules/.bin` がPATHの先頭に入る）か `npx --no kata` で呼ぶ。素の `npx kata` とグローバル導入は使わない（下の実測）。
 - テンプレート（`packages/starter`）への書き込みと `kata init` がvendorを置く手順は、それぞれのIssue（E32-06、E30-01等）で行う。starterの依存許可リスト（`dependency-allowlist.json`、ADR-031）への追加もそのときに行う。
 
@@ -89,6 +93,17 @@ node scripts/pack-distribution.mjs verify-starter dist-pack      # E32-13-AT01�
 | キャッシュ済みで、上の欠落・改変のまま `npm ci --offline`（観察） | 成功。npmのキャッシュはlockfileのintegrityで引かれ、vendorのファイルを読まない。入るのはlockfileが記録したバイト列 |
 | `distribution-manifest.json` が無い・載っているtarballが無い | `check`・`verify-*` が明示的に失敗（`tests/ci/pack-distribution.test.ts`） |
 
+### 同名のregistryパッケージ（`verify-scope`、PR #357のレビュー指摘の再計測）
+
+ローカルのregistryが第三者の `@katastudio/module-engine@0.0.0`（THIRD-PARTYの印つき）を返し、他の名前（zod等）はregistry.npmjs.orgへ中継する。`npm install --ignore-scripts` で比べた。
+
+| アプリ | `npm install` | KataStudioの名前へのregistry要求 | lockfileの `node_modules/@katastudio/module-engine` | 入ったもの | check-lock |
+|---|---|---|---|---|---|
+| CLIだけ直接依存、overridesに `@katastudio/cli`・`@katastudio/module-engine` の両方 | exit 0 | `GET /@katastudio/module-engine` | `resolved: <registry>/same-name.tgz` | 第三者のパッケージ | 失敗（`locked to …/same-name.tgz, not file:vendor/katastudio/*.tgz`） |
+| 両方を直接依存（上の書き方） | exit 0 | 0件 | `file:vendor/katastudio/katastudio-module-engine-0.0.0.tgz` | 配布物 | 合格 |
+
+`verify-app`・`verify-starter` のlockfileもcheck-lockに合格した（両コマンドが毎回検査する）。
+
 ### E32-13-AT01・AT02（starter）
 
 `packages/starter` のgit管理のファイルをモノレポ外へコピーし、上の書き方でCLIを入れ、`scripts.kata = "kata"` を足した。
@@ -107,6 +122,7 @@ node scripts/pack-distribution.mjs verify-starter dist-pack      # E32-13-AT01�
 ## 3. 残余リスク・未達事項
 
 - 名前（ADR-051）が未決。scope・bin名が変わればtarballの名前と生成アプリの書き方が変わる。
+- `@katastudio` scopeは未取得（ADR-051のFIND）。生成アプリが直接依存を1つでも書き漏らすと、npmはregistryの同名パッケージを入れる（overridesでは防げない）。防御は `check-lock` だが、生成アプリのテンプレート・`kata init` へ組み込むまで（E32-06、E30-01等）は強制されない。scopeを公開前に確保するかは所有者の判断（ADR-051、E44-02）。
 - Analyzer 3つがそれぞれTypeScript 6を同梱するため、3つとも入れると約23MB×3の展開サイズになる。共通の1パッケージへまとめるかは名前の決定と合わせて再検討する。
 - ESLintの検査プラグイン（`packages/eslint-plugin-kata`）は未作成。作成時に `pack` の対象へ自動で入る（LICENSING.mdの行から読む）。
 - 欠落・改変の検出は、npmのキャッシュに同じintegrityのものが無いときだけ働く。キャッシュにあればlockfileが記録したバイト列が入るため、改変されたものは入らない。

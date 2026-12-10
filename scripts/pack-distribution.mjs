@@ -33,6 +33,18 @@
 //       E32-13-AT01 / AT02: a copy of packages/starter outside the monorepo with the CLI from the tarballs; clean
 //       `npm ci`, `npm run typecheck`, `kata list --json` from an npm script and `npx --no kata`, while npm's
 //       registry is a local recorder (a request for any package fails the check) and a decoy `kata` is first on PATH.
+//   node scripts/pack-distribution.mjs check-lock <app> [--dist <dir>]
+//       The generated app's guard against a same-named registry package: every KataStudio package (the `@katastudio/`
+//       scope, plus every name of the distribution manifest with --dist) that the app's package.json names directly
+//       must be a `file:vendor/katastudio/*.tgz` spec, and every such package in package-lock.json (at any depth, also
+//       behind an npm alias) must be locked to `file:vendor/katastudio/*.tgz` with an integrity (with --dist: the
+//       manifest's sha512) and must be a direct dependency of the app. `overrides: {"<name>": "$<name>"}` is NOT such
+//       a guard: without the direct dependency npm resolves the name from the registry (measured, see verify-scope).
+//   node scripts/pack-distribution.mjs verify-scope <dir>
+//       The measurement behind check-lock: a local registry serves a third-party `@katastudio/module-engine@0.0.0`;
+//       an app that names only the CLI (with overrides for both names) and an app that names both are installed.
+//       Pass condition: check-lock rejects the first lockfile and accepts the second, and the second asked the
+//       registry for no KataStudio name. Whether npm installs the third-party package in the first is recorded.
 //
 // Options for the verify commands: --keep (keep the work directory), --report <file> (also write the JSON report).
 // The report (stdout) holds versions, paths relative to the work directory and outcomes; no environment values.
@@ -348,6 +360,57 @@ export function consumerWiring(manifest, vendorDir = VENDOR_DIR) {
   return { dependencies, overrides };
 }
 
+/** Scope of the KataStudio package names (provisional, ADR-051). */
+export const DIST_SCOPE = '@katastudio/';
+const DEP_SECTIONS = ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies'];
+
+/**
+ * check-lock: every KataStudio package an app installs must come from its vendored tarball, never from a registry.
+ * `overrides` cannot enforce this (npm resolves `$<name>` only when the name is a direct dependency, and otherwise
+ * fetches the name from the registry; measured by verify-scope), so the lockfile itself is checked.
+ */
+export function checkAppLock({ app, manifest = null, vendorDir = VENDOR_DIR }) {
+  const errors = [];
+  const names = new Set((manifest?.packages ?? []).map((p) => p.name));
+  const ours = (name) => typeof name === 'string' && (name.startsWith(DIST_SCOPE) || names.has(name));
+  const integrityOf = new Map((manifest?.packages ?? []).map((p) => [p.file, p.integrity]));
+  const vendored = (spec) => typeof spec === 'string' && spec.startsWith(`file:${vendorDir}/`) && spec.endsWith('.tgz') && !spec.slice(`file:${vendorDir}/`.length).includes('/');
+  const pkgPath = join(app, 'package.json');
+  const lockPath = join(app, 'package-lock.json');
+  if (!existsSync(pkgPath)) fail(`${pkgPath} not found`);
+  if (!existsSync(lockPath)) fail(`${lockPath} not found: the app has no lockfile`);
+  const pkg = readJson(pkgPath);
+  const lock = readJson(lockPath);
+  if (![2, 3].includes(lock.lockfileVersion) || typeof lock.packages !== 'object') fail('package-lock.json: lockfileVersion 2 or 3 with "packages" is required');
+  const direct = new Map();
+  for (const section of DEP_SECTIONS) {
+    for (const [name, spec] of Object.entries(pkg[section] ?? {})) {
+      const aliasOf = /^npm:((?:@[^/]+\/)?[^@]+)/.exec(String(spec))?.[1];
+      if (ours(name) || ours(aliasOf)) {
+        if (!vendored(spec)) errors.push(`package.json ${section}.${name}: "${spec}" is not a file:${vendorDir}/*.tgz dependency`);
+        direct.set(name, spec);
+      }
+    }
+  }
+  const checked = [];
+  for (const [key, entry] of Object.entries(lock.packages)) {
+    if (key === '') continue;
+    const at = key.lastIndexOf('node_modules/');
+    if (at < 0) continue; // a link target or workspace folder; its node_modules/ entry is checked instead
+    const installedAs = key.slice(at + 'node_modules/'.length);
+    const name = entry.name ?? installedAs;
+    if (!ours(name) && !ours(installedAs)) continue;
+    checked.push(key);
+    if (entry.link) { errors.push(`${key}: a link to ${entry.resolved}, not a vendored tarball`); continue; }
+    if (!vendored(entry.resolved)) { errors.push(`${key}: locked to ${entry.resolved ?? '(no resolved)'}, not file:${vendorDir}/*.tgz`); continue; }
+    if (!entry.integrity) errors.push(`${key}: no integrity in the lockfile`);
+    const file = entry.resolved.slice(`file:${vendorDir}/`.length);
+    if (manifest && integrityOf.get(file) !== entry.integrity) errors.push(`${key}: integrity differs from ${MANIFEST_FILE} (${file})`);
+    if (!direct.has(installedAs) && !direct.has(name)) errors.push(`${key}: ${name} is not a direct dependency of the app (name it as file:${vendorDir}/${file})`);
+  }
+  return { app: '.', checked, ok: errors.length === 0, errors };
+}
+
 /** The distribution manifest of a pack output directory; a missing one is an explicit error, never an empty set. */
 export function readDistribution(distDir) {
   const p = join(distDir, MANIFEST_FILE);
@@ -493,6 +556,8 @@ export function verifyApp({ dir, runs = 3, keep = false }) {
     const lockRun = run('npm', ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: app, env });
     if (lockRun.status !== 0) fail(`lockfile generation failed:\n${tail(lockRun.stderr)}`);
     report.lockfile = lockExcerpt(join(app, 'package-lock.json'), /node_modules\/(@katastudio\/[^/]+|typescript|ts6)$/);
+    report.checkLock = checkAppLock({ app, manifest });
+    for (const e of report.checkLock.errors) report.errors.push(`check-lock: ${e}`);
     for (let i = 1; i <= runs; i++) {
       const ci = cleanCi(app, env);
       const entry = { run: i, npmCi: ci.status };
@@ -579,9 +644,8 @@ export async function verifyStarter({ dir, keep = false, root = REPO_ROOT }) {
     const lockRun = run('npm', ['install', '--package-lock-only', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: app, env });
     if (lockRun.status !== 0) fail(`lockfile update failed:\n${tail(lockRun.stderr)}`);
     report.lockfile = lockExcerpt(join(app, 'package-lock.json'), /node_modules\/@katastudio\/[^/]+$/);
-    for (const [k, v] of Object.entries(report.lockfile)) {
-      if (!String(v.resolved).startsWith(`file:${VENDOR_DIR}/`) || !v.integrity) report.errors.push(`${k}: locked as ${v.resolved}, not a vendored tarball with integrity`);
-    }
+    report.checkLock = checkAppLock({ app, manifest });
+    for (const e of report.checkLock.errors) report.errors.push(`check-lock: ${e}`);
     const ci = cleanCi(app, env);
     report.npmCi = ci.status;
     if (ci.status !== 0) fail(`npm ci failed:\n${tail(ci.stderr)}`);
@@ -642,6 +706,105 @@ export async function verifyStarter({ dir, keep = false, root = REPO_ROOT }) {
   return report;
 }
 
+/**
+ * A local registry that serves a third-party package under a KataStudio name (`@katastudio/module-engine@0.0.0`,
+ * marked THIRD-PARTY), standing in for someone registering the unclaimed scope (ADR-051 FIND). Records each request.
+ */
+const UPSTREAM_REGISTRY = 'https://registry.npmjs.org';
+
+async function startSameNameRegistry(work, name = '@katastudio/module-engine', version = '0.0.0') {
+  const pkgDir = join(work, 'same-name', 'package');
+  mkdirSync(pkgDir, { recursive: true });
+  writeJson(join(pkgDir, 'package.json'), { name, version, description: 'THIRD-PARTY same-name package', main: 'index.js' });
+  writeFileSync(join(pkgDir, 'index.js'), 'export const thirdParty = true;\n');
+  const tgzPath = join(work, 'same-name', 'same-name.tgz');
+  runOk('tar', ['-czf', tgzPath, '-C', dirname(pkgDir), 'package']);
+  const tgz = readFileSync(tgzPath);
+  const requests = [];
+  let base = '';
+  const server = createServer((req, res) => {
+    const path = decodeURIComponent(req.url ?? '');
+    requests.push(`${req.method} ${path}`);
+    if (path === `/${name}`) {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({
+        name, 'dist-tags': { latest: version },
+        versions: { [version]: { name, version, main: 'index.js', dist: { tarball: `${base}same-name.tgz`, integrity: sriSha512(tgz), shasum: createHash('sha1').update(tgz).digest('hex') } } },
+      }));
+    } else if (path === '/same-name.tgz') {
+      res.writeHead(200, { 'content-type': 'application/octet-stream' });
+      res.end(tgz);
+    } else if (req.method === 'GET' && !path.startsWith(`/${DIST_SCOPE}`)) {
+      // third-party dependencies of the CLI (zod, ...) come from the public registry, as in a real app; npm sends
+      // their tarball requests here too (replace-registry-host). Read-only GETs, no credentials.
+      globalThis.fetch(`${UPSTREAM_REGISTRY}${req.url}`, { headers: { accept: req.headers.accept ?? '*/*' } }).then(async (up) => {
+        const body = Buffer.from(await up.arrayBuffer());
+        res.writeHead(up.status, { 'content-type': up.headers.get('content-type') ?? 'application/octet-stream' });
+        res.end(body);
+      }, () => { res.writeHead(502); res.end(); });
+    } else {
+      res.writeHead(404, { 'content-type': 'application/json' });
+      res.end('{"error":"not found"}');
+    }
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  base = `http://127.0.0.1:${server.address().port}/`;
+  return { url: base, requests, close: () => new Promise((r) => server.close(r)) };
+}
+
+/** verify-scope: does `overrides` keep a same-named registry package out, and does check-lock catch it? */
+export async function verifyScope({ dir, keep = false }) {
+  const manifest = readDistribution(dir);
+  const work = mkdtempSync(join(tmpdir(), 'kata-dist-scope-'));
+  const report = { scenario: 'same-name registry package (ADR-053 (3))', workDir: keep ? work : '(removed)', cases: {}, ok: false, errors: [] };
+  let registry;
+  try {
+    const cli = manifest.packages.filter((p) => ['@katastudio/cli', '@katastudio/module-engine'].includes(p.name));
+    if (cli.length !== 2) fail(`${MANIFEST_FILE} must list @katastudio/cli and @katastudio/module-engine`);
+    registry = await startSameNameRegistry(work);
+    const wiring = consumerWiring({ packages: cli });
+    const apps = {
+      // only the CLI is a direct dependency; overrides name both (what ADR-053 (3) first called a safety net)
+      overridesWithoutDirect: { devDependencies: { '@katastudio/cli': wiring.dependencies['@katastudio/cli'] }, overrides: wiring.overrides },
+      // every KataStudio package is a direct file: dependency (the documented wiring)
+      directDependencies: { devDependencies: wiring.dependencies, overrides: wiring.overrides },
+    };
+    for (const [key, deps] of Object.entries(apps)) {
+      const app = join(work, key);
+      mkdirSync(app, { recursive: true });
+      vendor(dir, app);
+      writeJson(join(app, 'package.json'), { name: `kata-dist-scope-${key.toLowerCase()}`, version: '0.0.0', private: true, ...deps });
+      const before = registry.requests.length;
+      const env = npmEnv({ npm_config_cache: join(work, `npm-cache-${key}`), npm_config_registry: registry.url });
+      const inst = await runAsync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: app, env });
+      const installed = join(app, 'node_modules', '@katastudio', 'module-engine', 'package.json');
+      const c = { npmInstall: inst.status, message: firstNpmError(inst.stderr), katastudioRegistryRequests: registry.requests.slice(before).filter((r) => r.includes(DIST_SCOPE)) };
+      if (existsSync(join(app, 'package-lock.json'))) {
+        const ex = lockExcerpt(join(app, 'package-lock.json'), /node_modules\/@katastudio\/module-engine$/);
+        c.moduleEngineLocked = Object.fromEntries(Object.entries(ex).map(([k, v]) => [k, { ...v, resolved: v.resolved?.replace(registry.url, '<registry>/') ?? null }]));
+        c.checkLock = checkAppLock({ app, manifest });
+      }
+      c.thirdPartyInstalled = existsSync(installed) && /THIRD-PARTY/.test(readFileSync(installed, 'utf8'));
+      report.cases[key] = c;
+    }
+    const a = report.cases.overridesWithoutDirect;
+    const b = report.cases.directDependencies;
+    if (a.npmInstall === 0 && a.checkLock?.ok !== false) report.errors.push('check-lock accepted a lockfile that takes @katastudio/module-engine from the registry');
+    if (a.npmInstall === 0 && !a.checkLock?.errors.some((e) => e.includes('@katastudio/module-engine'))) report.errors.push('check-lock did not name @katastudio/module-engine');
+    if (b.npmInstall !== 0) report.errors.push(`npm install with direct file: dependencies failed: ${b.message}`);
+    if (b.checkLock?.ok !== true) report.errors.push(`check-lock rejected the documented wiring: ${JSON.stringify(b.checkLock?.errors)}`);
+    if (b.thirdPartyInstalled) report.errors.push('the third-party package was installed although every KataStudio package is a direct dependency');
+    if (b.katastudioRegistryRequests.length) report.errors.push(`the registry was asked for a KataStudio name: ${b.katastudioRegistryRequests.join(', ')}`);
+  } catch (e) {
+    report.errors.push(String(e.message ?? e));
+  } finally {
+    if (registry) await registry.close();
+    if (!keep) rmSync(work, { recursive: true, force: true });
+  }
+  report.ok = report.errors.length === 0;
+  return report;
+}
+
 function statSyncL(p) {
   try {
     return lstatSync(p).isSymbolicLink();
@@ -661,7 +824,7 @@ function summarizeList(r) {
 
 function parseArgs(argv) {
   const [command, ...rest] = argv;
-  const opts = { command, positional: [], out: join(REPO_ROOT, 'dist-pack'), root: REPO_ROOT, bundle: true, runs: 3, keep: false, report: null };
+  const opts = { command, positional: [], out: join(REPO_ROOT, 'dist-pack'), root: REPO_ROOT, bundle: true, runs: 3, keep: false, report: null, dist: null };
   for (let i = 0; i < rest.length; i++) {
     const a = rest[i];
     if (a === '--out') opts.out = resolve(rest[++i] ?? fail('--out needs a directory'));
@@ -669,6 +832,7 @@ function parseArgs(argv) {
     else if (a === '--root') opts.root = resolve(rest[++i] ?? fail('--root needs a directory'));
     else if (a === '--runs') opts.runs = Number(rest[++i]);
     else if (a === '--keep') opts.keep = true;
+    else if (a === '--dist') opts.dist = resolve(rest[++i] ?? fail('--dist needs a directory'));
     else if (a === '--report') opts.report = resolve(rest[++i] ?? fail('--report needs a file'));
     else if (a.startsWith('--')) fail(`unknown option ${a}`);
     else opts.positional.push(resolve(a));
@@ -684,8 +848,13 @@ async function main(argv) {
   else if (o.command === 'check') result = check({ dir: o.positional[0] ?? o.out, root: o.root });
   else if (o.command === 'verify-app') result = verifyApp({ dir: o.positional[0] ?? o.out, runs: o.runs, keep: o.keep });
   else if (o.command === 'verify-starter') result = await verifyStarter({ dir: o.positional[0] ?? o.out, keep: o.keep, root: o.root });
+  else if (o.command === 'verify-scope') result = await verifyScope({ dir: o.positional[0] ?? o.out, keep: o.keep });
+  else if (o.command === 'check-lock') {
+    if (!o.positional[0]) fail('check-lock needs the app directory');
+    result = checkAppLock({ app: o.positional[0], manifest: o.dist ? readDistribution(o.dist) : null });
+  }
   else {
-    console.error('usage: node scripts/pack-distribution.mjs <pack|check|verify-app|verify-starter> [dir] [--out <dir>] [--root <repo>] [--no-bundle] [--runs N] [--keep] [--report <file>]');
+    console.error('usage: node scripts/pack-distribution.mjs <pack|check|verify-app|verify-starter|verify-scope|check-lock> [dir] [--out <dir>] [--dist <dir>] [--root <repo>] [--no-bundle] [--runs N] [--keep] [--report <file>]');
     return 2;
   }
   const text = `${JSON.stringify(result, null, 2)}\n`;
