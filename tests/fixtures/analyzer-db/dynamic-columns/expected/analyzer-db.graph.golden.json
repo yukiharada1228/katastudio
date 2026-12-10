@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:dd8d12aa5dc79a562e07ece79436e9bf57ce2443e517ab57b1dd7a7602599ae3",
+  "verifiedRevision": null,
+  "status": "partial",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 1
+  },
+  "files": [
+    {
+      "lineCount": 26,
+      "path": "src/db/schema.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#events.id",
+      "kind": "db-column",
+      "label": "events.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "events.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 12,
+            "startColumn": 3,
+            "startLine": 12
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#labels.id",
+      "kind": "db-column",
+      "label": "labels.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "labels.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 20,
+            "startColumn": 3,
+            "startLine": 20
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "events"
+      },
+      "id": "db-table:src/db/schema.ts#events",
+      "kind": "db-table",
+      "label": "events",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "events",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 14,
+            "startColumn": 14,
+            "startLine": 11
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "generated"
+      },
+      "id": "db-table:src/db/schema.ts#generated",
+      "kind": "db-table",
+      "label": "generated",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "generated",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 102,
+            "endLine": 16,
+            "startColumn": 14,
+            "startLine": 16
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "labels"
+      },
+      "id": "db-table:src/db/schema.ts#labels",
+      "kind": "db-table",
+      "label": "labels",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "labels",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 23,
+            "startColumn": 14,
+            "startLine": 19
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/db/schema.ts",
+      "kind": "file",
+      "label": "src/db/schema.ts",
+      "path": "src/db/schema.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 12,
+            "startColumn": 3,
+            "startLine": 12
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#events",
+      "id": "contains|db-table:src/db/schema.ts#events|db-column:src/db/schema.ts#events.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#events.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 20,
+            "startColumn": 3,
+            "startLine": 20
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#labels",
+      "id": "contains|db-table:src/db/schema.ts#labels|db-column:src/db/schema.ts#labels.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#labels.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 14,
+            "startColumn": 14,
+            "startLine": 11
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#events",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#events"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 102,
+            "endLine": 16,
+            "startColumn": 14,
+            "startLine": 16
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#generated",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#generated"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 23,
+            "startColumn": 14,
+            "startLine": 19
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#labels",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#labels"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "db.unsupported-columns",
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 29,
+            "endLine": 13,
+            "startColumn": 6,
+            "startLine": 13
+          }
+        }
+      ],
+      "message": "the columns of events are built dynamically (a function called with arguments); only the statically declared columns are reported",
+      "relatedIds": [
+        "db-table:src/db/schema.ts#events"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "db.unsupported-columns",
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 101,
+            "endLine": 16,
+            "startColumn": 51,
+            "startLine": 16
+          }
+        }
+      ],
+      "message": "the columns of generated are built dynamically (a call); only the statically declared columns are reported",
+      "relatedIds": [
+        "db-table:src/db/schema.ts#generated"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "db.unsupported-column",
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 26,
+            "endLine": 21,
+            "startColumn": 10,
+            "startLine": 21
+          }
+        }
+      ],
+      "message": "the name of column label of labels is not a string literal; the column is not reported",
+      "relatedIds": [
+        "db-table:src/db/schema.ts#labels"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "db.unsupported-columns",
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 38,
+            "endLine": 22,
+            "startColumn": 3,
+            "startLine": 22
+          }
+        }
+      ],
+      "message": "the columns of labels are built dynamically (a computed key); only the statically declared columns are reported",
+      "relatedIds": [
+        "db-table:src/db/schema.ts#labels"
+      ],
+      "severity": "warning"
+    },
+    {
+      "code": "db.unsupported-table",
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 49,
+            "endLine": 26,
+            "startColumn": 40,
+            "startLine": 26
+          }
+        }
+      ],
+      "message": "the name of table dynamicName is not a string literal; the table is not reported",
+      "relatedIds": [],
+      "severity": "warning"
+    }
+  ]
+}

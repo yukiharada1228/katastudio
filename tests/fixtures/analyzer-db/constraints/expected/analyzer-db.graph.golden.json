@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:d5b2414144a2becd3ae2c5d755bb5a80ec8ce5810c54cc1900e9e306fa65b902",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 1
+  },
+  "files": [
+    {
+      "lineCount": 43,
+      "path": "src/db/schema.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "columnName": "active",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#accounts.active",
+      "kind": "db-column",
+      "label": "accounts.active",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "accounts.active",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 73,
+            "endLine": 9,
+            "startColumn": 3,
+            "startLine": 9
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "email",
+        "dataType": "text(320)",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": true
+      },
+      "id": "db-column:src/db/schema.ts#accounts.email",
+      "kind": "db-column",
+      "label": "accounts.email",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "accounts.email",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 82,
+            "endLine": 7,
+            "startColumn": 3,
+            "startLine": 7
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#accounts.id",
+      "kind": "db-column",
+      "label": "accounts.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "accounts.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 56,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "nickname",
+        "dataType": "text",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#accounts.nickname",
+      "kind": "db-column",
+      "label": "accounts.nickname",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "accounts.nickname",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 19,
+            "endLine": 10,
+            "startColumn": 3,
+            "startLine": 10
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "role",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#accounts.role",
+      "kind": "db-column",
+      "label": "accounts.role",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "accounts.role",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 80,
+            "endLine": 8,
+            "startColumn": 3,
+            "startLine": 8
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "account_id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#memberships.accountId",
+      "kind": "db-column",
+      "label": "memberships.account_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "memberships.accountId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 85,
+            "endLine": 18,
+            "startColumn": 5,
+            "startLine": 16
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "note",
+        "dataType": "text",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#memberships.note",
+      "kind": "db-column",
+      "label": "memberships.note",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "memberships.note",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 41,
+            "endLine": 21,
+            "startColumn": 5,
+            "startLine": 21
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "org_id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#memberships.orgId",
+      "kind": "db-column",
+      "label": "memberships.org_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "memberships.orgId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 19,
+            "startColumn": 5,
+            "startLine": 19
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "seat",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#memberships.seat",
+      "kind": "db-column",
+      "label": "memberships.seat",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "memberships.seat",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 38,
+            "endLine": 20,
+            "startColumn": 5,
+            "startLine": 20
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "account_id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#tokens.accountId",
+      "kind": "db-column",
+      "label": "tokens.account_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "tokens.accountId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 47,
+            "endLine": 36,
+            "startColumn": 5,
+            "startLine": 36
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "value",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": true
+      },
+      "id": "db-column:src/db/schema.ts#tokens.value",
+      "kind": "db-column",
+      "label": "tokens.value",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "tokens.value",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 35,
+            "startColumn": 5,
+            "startLine": 35
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "accounts"
+      },
+      "id": "db-table:src/db/schema.ts#accounts",
+      "kind": "db-table",
+      "label": "accounts",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "accounts",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 11,
+            "startColumn": 14,
+            "startLine": 5
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "memberships"
+      },
+      "id": "db-table:src/db/schema.ts#memberships",
+      "kind": "db-table",
+      "label": "memberships",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "memberships",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 30,
+            "startColumn": 14,
+            "startLine": 13
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "tokens"
+      },
+      "id": "db-table:src/db/schema.ts#tokens",
+      "kind": "db-table",
+      "label": "tokens",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "tokens",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 41,
+            "startColumn": 7,
+            "startLine": 32
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/db/schema.ts",
+      "kind": "file",
+      "label": "src/db/schema.ts",
+      "path": "src/db/schema.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 73,
+            "endLine": 9,
+            "startColumn": 3,
+            "startLine": 9
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#accounts",
+      "id": "contains|db-table:src/db/schema.ts#accounts|db-column:src/db/schema.ts#accounts.active",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#accounts.active"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 82,
+            "endLine": 7,
+            "startColumn": 3,
+            "startLine": 7
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#accounts",
+      "id": "contains|db-table:src/db/schema.ts#accounts|db-column:src/db/schema.ts#accounts.email",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#accounts.email"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 56,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#accounts",
+      "id": "contains|db-table:src/db/schema.ts#accounts|db-column:src/db/schema.ts#accounts.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#accounts.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 19,
+            "endLine": 10,
+            "startColumn": 3,
+            "startLine": 10
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#accounts",
+      "id": "contains|db-table:src/db/schema.ts#accounts|db-column:src/db/schema.ts#accounts.nickname",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#accounts.nickname"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 80,
+            "endLine": 8,
+            "startColumn": 3,
+            "startLine": 8
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#accounts",
+      "id": "contains|db-table:src/db/schema.ts#accounts|db-column:src/db/schema.ts#accounts.role",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#accounts.role"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 85,
+            "endLine": 18,
+            "startColumn": 5,
+            "startLine": 16
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#memberships",
+      "id": "contains|db-table:src/db/schema.ts#memberships|db-column:src/db/schema.ts#memberships.accountId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#memberships.accountId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 41,
+            "endLine": 21,
+            "startColumn": 5,
+            "startLine": 21
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#memberships",
+      "id": "contains|db-table:src/db/schema.ts#memberships|db-column:src/db/schema.ts#memberships.note",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#memberships.note"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 19,
+            "startColumn": 5,
+            "startLine": 19
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#memberships",
+      "id": "contains|db-table:src/db/schema.ts#memberships|db-column:src/db/schema.ts#memberships.orgId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#memberships.orgId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 38,
+            "endLine": 20,
+            "startColumn": 5,
+            "startLine": 20
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#memberships",
+      "id": "contains|db-table:src/db/schema.ts#memberships|db-column:src/db/schema.ts#memberships.seat",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#memberships.seat"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 47,
+            "endLine": 36,
+            "startColumn": 5,
+            "startLine": 36
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#tokens",
+      "id": "contains|db-table:src/db/schema.ts#tokens|db-column:src/db/schema.ts#tokens.accountId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#tokens.accountId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 35,
+            "endLine": 35,
+            "startColumn": 5,
+            "startLine": 35
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#tokens",
+      "id": "contains|db-table:src/db/schema.ts#tokens|db-column:src/db/schema.ts#tokens.value",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#tokens.value"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 11,
+            "startColumn": 14,
+            "startLine": 5
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#accounts",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#accounts"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 30,
+            "startColumn": 14,
+            "startLine": 13
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#memberships",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#memberships"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 2,
+            "endLine": 41,
+            "startColumn": 7,
+            "startLine": 32
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#tokens",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#tokens"
+    },
+    {
+      "attributes": {
+        "constraintName": null,
+        "onDelete": "cascade"
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 85,
+            "endLine": 18,
+            "startColumn": 16,
+            "startLine": 16
+          },
+          "symbol": "accounts.id"
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#memberships.accountId",
+      "id": "foreign-key|db-column:src/db/schema.ts#memberships.accountId|db-column:src/db/schema.ts#accounts.id",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#accounts.id"
+    }
+  ],
+  "diagnostics": []
+}

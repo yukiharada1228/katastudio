@@ -1,0 +1,17 @@
+{
+  "diagnostics": [],
+  "failed": false,
+  "files": [
+    {
+      "error": null,
+      "lineCount": 2,
+      "path": "src/db/schema.ts",
+      "reason": null,
+      "status": "analyzed"
+    }
+  ],
+  "relations": [],
+  "revision": "sha256:89b938220f744aed7ba5c6326e82ccf819a6167ad8e5d0de79db7ec642f497be",
+  "revisionPartial": false,
+  "tables": []
+}

@@ -1,0 +1,128 @@
+{
+  "diagnostics": [],
+  "failed": false,
+  "files": [
+    {
+      "error": null,
+      "lineCount": 7,
+      "path": "src/db/schema.ts",
+      "reason": null,
+      "status": "analyzed"
+    }
+  ],
+  "relations": [],
+  "revision": "sha256:5247a74d02149b4a8e76205a18609e9ef87edeba43b89413acf90e445e39ff54",
+  "revisionPartial": false,
+  "tables": [
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 4,
+              "startColumn": 3,
+              "startLine": 4
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "title",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "title",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 5,
+              "startColumn": 3,
+              "startLine": 5
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "due_at",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "dueAt",
+          "mode": null,
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 27,
+              "endLine": 6,
+              "startColumn": 3,
+              "startLine": 6
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 4,
+              "startColumn": 7,
+              "startLine": 4
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 3,
+          "endLine": 7,
+          "startColumn": 14,
+          "startLine": 3
+        }
+      },
+      "tableName": "todos",
+      "uniques": [],
+      "variable": "todos"
+    }
+  ]
+}

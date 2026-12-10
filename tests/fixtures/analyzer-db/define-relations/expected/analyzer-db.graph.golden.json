@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:98c5d7f8c9af88e0375f215e192a892e7035a2dfd7fafb544ad51258ed74aaf6",
+  "verifiedRevision": null,
+  "status": "partial",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 2,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 2
+  },
+  "files": [
+    {
+      "lineCount": 13,
+      "path": "src/db/relations.ts",
+      "status": "analyzed"
+    },
+    {
+      "lineCount": 14,
+      "path": "src/db/schema.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#notes.id",
+      "kind": "db-column",
+      "label": "notes.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "notes.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 9,
+            "startColumn": 3,
+            "startLine": 9
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "owner_id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#notes.ownerId",
+      "kind": "db-column",
+      "label": "notes.owner_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "notes.ownerId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 12,
+            "startColumn": 3,
+            "startLine": 10
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "reviewer_id",
+        "dataType": "integer",
+        "notNull": false,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#notes.reviewerId",
+      "kind": "db-column",
+      "label": "notes.reviewer_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "notes.reviewerId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 37,
+            "endLine": 13,
+            "startColumn": 3,
+            "startLine": 13
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#users.id",
+      "kind": "db-column",
+      "label": "users.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "users.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 4,
+            "startColumn": 3,
+            "startLine": 4
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "name",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#users.name",
+      "kind": "db-column",
+      "label": "users.name",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "users.name",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 31,
+            "endLine": 5,
+            "startColumn": 3,
+            "startLine": 5
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "notes"
+      },
+      "id": "db-table:src/db/schema.ts#notes",
+      "kind": "db-table",
+      "label": "notes",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "notes",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 14,
+            "startColumn": 14,
+            "startLine": 8
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "users"
+      },
+      "id": "db-table:src/db/schema.ts#users",
+      "kind": "db-table",
+      "label": "users",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "users",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 6,
+            "startColumn": 14,
+            "startLine": 3
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/db/schema.ts",
+      "kind": "file",
+      "label": "src/db/schema.ts",
+      "path": "src/db/schema.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 9,
+            "startColumn": 3,
+            "startLine": 9
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#notes",
+      "id": "contains|db-table:src/db/schema.ts#notes|db-column:src/db/schema.ts#notes.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#notes.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 12,
+            "startColumn": 3,
+            "startLine": 10
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#notes",
+      "id": "contains|db-table:src/db/schema.ts#notes|db-column:src/db/schema.ts#notes.ownerId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#notes.ownerId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 37,
+            "endLine": 13,
+            "startColumn": 3,
+            "startLine": 13
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#notes",
+      "id": "contains|db-table:src/db/schema.ts#notes|db-column:src/db/schema.ts#notes.reviewerId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#notes.reviewerId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 4,
+            "startColumn": 3,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#users",
+      "id": "contains|db-table:src/db/schema.ts#users|db-column:src/db/schema.ts#users.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#users.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 31,
+            "endLine": 5,
+            "startColumn": 3,
+            "startLine": 5
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#users",
+      "id": "contains|db-table:src/db/schema.ts#users|db-column:src/db/schema.ts#users.name",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#users.name"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 14,
+            "startColumn": 14,
+            "startLine": 8
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#notes",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#notes"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 6,
+            "startColumn": 14,
+            "startLine": 3
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#users",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#users"
+    },
+    {
+      "attributes": {
+        "constraintName": null,
+        "onDelete": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 12,
+            "startColumn": 12,
+            "startLine": 10
+          },
+          "symbol": "users.id"
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#notes.ownerId",
+      "id": "foreign-key|db-column:src/db/schema.ts#notes.ownerId|db-column:src/db/schema.ts#users.id",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#users.id"
+    },
+    {
+      "attributes": {
+        "relationKind": "one",
+        "relationName": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/relations.ts",
+          "range": {
+            "endColumn": 66,
+            "endLine": 10,
+            "startColumn": 5,
+            "startLine": 10
+          },
+          "symbol": "notes.owner"
+        },
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/relations.ts",
+          "range": {
+            "endColumn": 91,
+            "endLine": 11,
+            "startColumn": 5,
+            "startLine": 11
+          },
+          "symbol": "notes.reviewer"
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#notes",
+      "id": "relation|db-table:src/db/schema.ts#notes|db-table:src/db/schema.ts#users",
+      "kind": "relation",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#users"
+    },
+    {
+      "attributes": {
+        "relationKind": "many",
+        "relationName": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/relations.ts",
+          "range": {
+            "endColumn": 26,
+            "endLine": 7,
+            "startColumn": 5,
+            "startLine": 7
+          },
+          "symbol": "users.notes"
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#users",
+      "id": "relation|db-table:src/db/schema.ts#users|db-table:src/db/schema.ts#notes",
+      "kind": "relation",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#notes"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "db.contract-gap",
+      "evidence": [],
+      "message": "several relations of different kinds or names join the same two tables; graph schemaVersion 1 has one relation edge per pair, which shows the first one (the schema report lists all)",
+      "relatedIds": [
+        "relation|db-table:src/db/schema.ts#notes|db-table:src/db/schema.ts#users"
+      ],
+      "severity": "warning"
+    }
+  ]
+}

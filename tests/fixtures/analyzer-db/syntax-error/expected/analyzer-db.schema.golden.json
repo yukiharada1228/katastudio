@@ -1,0 +1,49 @@
+{
+  "diagnostics": [
+    {
+      "code": "parse-error",
+      "column": null,
+      "message": "src/db/schema.ts: TS1135: Argument expression expected.",
+      "severity": "error",
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 2,
+          "endLine": 5,
+          "startColumn": 1,
+          "startLine": 5
+        }
+      },
+      "table": null
+    }
+  ],
+  "failed": true,
+  "files": [
+    {
+      "error": null,
+      "lineCount": 3,
+      "path": "src/db/ok.ts",
+      "reason": null,
+      "status": "analyzed"
+    },
+    {
+      "error": {
+        "message": "TS1135: Argument expression expected.",
+        "range": {
+          "endColumn": 2,
+          "endLine": 5,
+          "startColumn": 1,
+          "startLine": 5
+        }
+      },
+      "lineCount": 5,
+      "path": "src/db/schema.ts",
+      "reason": "parse-error",
+      "status": "failed"
+    }
+  ],
+  "relations": [],
+  "revision": "sha256:fc73f132874d199e89c4a3cc7105c5103e4911d9e67659e307ff2a6e45bfe687",
+  "revisionPartial": false,
+  "tables": []
+}

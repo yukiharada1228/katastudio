@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "analyzerVersion": "@katastudio/analyzer-db@0.0.0",
+  "revision": "sha256:c4529e1df18af6254b57da86ad0d3791caa579ffe1387ee9e95a1c201d1cb1c7",
+  "verifiedRevision": null,
+  "status": "complete",
+  "stale": false,
+  "coverage": {
+    "filesAnalyzed": 1,
+    "filesFailed": 0,
+    "filesSkipped": 0,
+    "filesTotal": 1
+  },
+  "files": [
+    {
+      "lineCount": 35,
+      "path": "src/db/schema.ts",
+      "status": "analyzed"
+    }
+  ],
+  "nodes": [
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#authors.id",
+      "kind": "db-column",
+      "label": "authors.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "authors.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 5,
+            "startColumn": 3,
+            "startLine": 5
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "name",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#authors.name",
+      "kind": "db-column",
+      "label": "authors.name",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "authors.name",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 31,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#comments.id",
+      "kind": "db-column",
+      "label": "comments.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "comments.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 18,
+            "startColumn": 3,
+            "startLine": 18
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "post_id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#comments.postId",
+      "kind": "db-column",
+      "label": "comments.post_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "comments.postId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 21,
+            "startColumn": 3,
+            "startLine": 19
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "author_id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#posts.authorId",
+      "kind": "db-column",
+      "label": "posts.author_id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "posts.authorId",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 43,
+            "endLine": 12,
+            "startColumn": 3,
+            "startLine": 12
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "id",
+        "dataType": "integer",
+        "notNull": true,
+        "primaryKey": true,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#posts.id",
+      "kind": "db-column",
+      "label": "posts.id",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "posts.id",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 11,
+            "startColumn": 3,
+            "startLine": 11
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "columnName": "title",
+        "dataType": "text",
+        "notNull": true,
+        "primaryKey": false,
+        "unique": false
+      },
+      "id": "db-column:src/db/schema.ts#posts.title",
+      "kind": "db-column",
+      "label": "posts.title",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "posts.title",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 13,
+            "startColumn": 3,
+            "startLine": 13
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "authors"
+      },
+      "id": "db-table:src/db/schema.ts#authors",
+      "kind": "db-table",
+      "label": "authors",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "authors",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 7,
+            "startColumn": 14,
+            "startLine": 4
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "comments"
+      },
+      "id": "db-table:src/db/schema.ts#comments",
+      "kind": "db-table",
+      "label": "comments",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "comments",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 22,
+            "startColumn": 14,
+            "startLine": 17
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "dialect": "sqlite",
+        "tableName": "posts"
+      },
+      "id": "db-table:src/db/schema.ts#posts",
+      "kind": "db-table",
+      "label": "posts",
+      "path": "src/db/schema.ts",
+      "qualifiedName": "posts",
+      "sources": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 14,
+            "startColumn": 14,
+            "startLine": 10
+          }
+        }
+      ]
+    },
+    {
+      "attributes": {
+        "language": "typescript"
+      },
+      "id": "file:src/db/schema.ts",
+      "kind": "file",
+      "label": "src/db/schema.ts",
+      "path": "src/db/schema.ts",
+      "sources": []
+    }
+  ],
+  "edges": [
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 5,
+            "startColumn": 3,
+            "startLine": 5
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#authors",
+      "id": "contains|db-table:src/db/schema.ts#authors|db-column:src/db/schema.ts#authors.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#authors.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 31,
+            "endLine": 6,
+            "startColumn": 3,
+            "startLine": 6
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#authors",
+      "id": "contains|db-table:src/db/schema.ts#authors|db-column:src/db/schema.ts#authors.name",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#authors.name"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 18,
+            "startColumn": 3,
+            "startLine": 18
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#comments",
+      "id": "contains|db-table:src/db/schema.ts#comments|db-column:src/db/schema.ts#comments.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#comments.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 21,
+            "startColumn": 3,
+            "startLine": 19
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#comments",
+      "id": "contains|db-table:src/db/schema.ts#comments|db-column:src/db/schema.ts#comments.postId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#comments.postId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 43,
+            "endLine": 12,
+            "startColumn": 3,
+            "startLine": 12
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#posts",
+      "id": "contains|db-table:src/db/schema.ts#posts|db-column:src/db/schema.ts#posts.authorId",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#posts.authorId"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 11,
+            "startColumn": 3,
+            "startLine": 11
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#posts",
+      "id": "contains|db-table:src/db/schema.ts#posts|db-column:src/db/schema.ts#posts.id",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#posts.id"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 33,
+            "endLine": 13,
+            "startColumn": 3,
+            "startLine": 13
+          }
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#posts",
+      "id": "contains|db-table:src/db/schema.ts#posts|db-column:src/db/schema.ts#posts.title",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#posts.title"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 7,
+            "startColumn": 14,
+            "startLine": 4
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#authors",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#authors"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 22,
+            "startColumn": 14,
+            "startLine": 17
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#comments",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#comments"
+    },
+    {
+      "attributes": {},
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 3,
+            "endLine": 14,
+            "startColumn": 14,
+            "startLine": 10
+          }
+        }
+      ],
+      "from": "file:src/db/schema.ts",
+      "id": "contains|file:src/db/schema.ts|db-table:src/db/schema.ts#posts",
+      "kind": "contains",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#posts"
+    },
+    {
+      "attributes": {
+        "constraintName": null,
+        "onDelete": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 32,
+            "endLine": 21,
+            "startColumn": 11,
+            "startLine": 19
+          },
+          "symbol": "posts.id"
+        }
+      ],
+      "from": "db-column:src/db/schema.ts#comments.postId",
+      "id": "foreign-key|db-column:src/db/schema.ts#comments.postId|db-column:src/db/schema.ts#posts.id",
+      "kind": "foreign-key",
+      "resolutionStatus": "resolved",
+      "to": "db-column:src/db/schema.ts#posts.id"
+    },
+    {
+      "attributes": {
+        "relationKind": "many",
+        "relationName": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 21,
+            "endLine": 25,
+            "startColumn": 3,
+            "startLine": 25
+          },
+          "symbol": "authors.posts"
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#authors",
+      "id": "relation|db-table:src/db/schema.ts#authors|db-table:src/db/schema.ts#posts",
+      "kind": "relation",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#posts"
+    },
+    {
+      "attributes": {
+        "relationKind": "one",
+        "relationName": "commentPost"
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 105,
+            "endLine": 34,
+            "startColumn": 3,
+            "startLine": 34
+          },
+          "symbol": "comments.post"
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#comments",
+      "id": "relation|db-table:src/db/schema.ts#comments|db-table:src/db/schema.ts#posts",
+      "kind": "relation",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#posts"
+    },
+    {
+      "attributes": {
+        "relationKind": "one",
+        "relationName": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 79,
+            "endLine": 29,
+            "startColumn": 3,
+            "startLine": 29
+          },
+          "symbol": "posts.author"
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#posts",
+      "id": "relation|db-table:src/db/schema.ts#posts|db-table:src/db/schema.ts#authors",
+      "kind": "relation",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#authors"
+    },
+    {
+      "attributes": {
+        "relationKind": "many",
+        "relationName": null
+      },
+      "evidence": [
+        {
+          "kind": "schema-declaration",
+          "path": "src/db/schema.ts",
+          "range": {
+            "endColumn": 27,
+            "endLine": 30,
+            "startColumn": 3,
+            "startLine": 30
+          },
+          "symbol": "posts.comments"
+        }
+      ],
+      "from": "db-table:src/db/schema.ts#posts",
+      "id": "relation|db-table:src/db/schema.ts#posts|db-table:src/db/schema.ts#comments",
+      "kind": "relation",
+      "resolutionStatus": "resolved",
+      "to": "db-table:src/db/schema.ts#comments"
+    }
+  ],
+  "diagnostics": []
+}

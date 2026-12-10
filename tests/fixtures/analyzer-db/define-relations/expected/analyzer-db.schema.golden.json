@@ -1,0 +1,345 @@
+{
+  "diagnostics": [],
+  "failed": false,
+  "files": [
+    {
+      "error": null,
+      "lineCount": 13,
+      "path": "src/db/relations.ts",
+      "reason": null,
+      "status": "analyzed"
+    },
+    {
+      "error": null,
+      "lineCount": 14,
+      "path": "src/db/schema.ts",
+      "reason": null,
+      "status": "analyzed"
+    }
+  ],
+  "relations": [
+    {
+      "api": "defineRelations",
+      "fields": [
+        "ownerId"
+      ],
+      "key": "owner",
+      "owner": {
+        "path": "src/db/schema.ts",
+        "tableName": "notes",
+        "variable": "notes"
+      },
+      "physicalForeignKey": true,
+      "references": [
+        "id"
+      ],
+      "relationKind": "one",
+      "relationName": null,
+      "source": {
+        "path": "src/db/relations.ts",
+        "range": {
+          "endColumn": 66,
+          "endLine": 10,
+          "startColumn": 5,
+          "startLine": 10
+        }
+      },
+      "target": {
+        "path": "src/db/schema.ts",
+        "tableName": "users",
+        "variable": "users"
+      }
+    },
+    {
+      "api": "defineRelations",
+      "fields": [
+        "reviewerId"
+      ],
+      "key": "reviewer",
+      "owner": {
+        "path": "src/db/schema.ts",
+        "tableName": "notes",
+        "variable": "notes"
+      },
+      "physicalForeignKey": false,
+      "references": [
+        "id"
+      ],
+      "relationKind": "one",
+      "relationName": "reviewer",
+      "source": {
+        "path": "src/db/relations.ts",
+        "range": {
+          "endColumn": 91,
+          "endLine": 11,
+          "startColumn": 5,
+          "startLine": 11
+        }
+      },
+      "target": {
+        "path": "src/db/schema.ts",
+        "tableName": "users",
+        "variable": "users"
+      }
+    },
+    {
+      "api": "defineRelations",
+      "fields": null,
+      "key": "notes",
+      "owner": {
+        "path": "src/db/schema.ts",
+        "tableName": "users",
+        "variable": "users"
+      },
+      "physicalForeignKey": null,
+      "references": null,
+      "relationKind": "many",
+      "relationName": null,
+      "source": {
+        "path": "src/db/relations.ts",
+        "range": {
+          "endColumn": 26,
+          "endLine": 7,
+          "startColumn": 5,
+          "startLine": 7
+        }
+      },
+      "target": {
+        "path": "src/db/schema.ts",
+        "tableName": "notes",
+        "variable": "notes"
+      }
+    }
+  ],
+  "revision": "sha256:98c5d7f8c9af88e0375f215e192a892e7035a2dfd7fafb544ad51258ed74aaf6",
+  "revisionPartial": false,
+  "tables": [
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 9,
+              "startColumn": 3,
+              "startLine": 9
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "owner_id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "ownerId",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 32,
+              "endLine": 12,
+              "startColumn": 3,
+              "startLine": 10
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "reviewer_id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "reviewerId",
+          "mode": null,
+          "notNull": false,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 37,
+              "endLine": 13,
+              "startColumn": 3,
+              "startLine": 13
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [
+        {
+          "columns": [
+            "ownerId"
+          ],
+          "name": null,
+          "onDelete": null,
+          "onUpdate": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 32,
+              "endLine": 12,
+              "startColumn": 12,
+              "startLine": 10
+            }
+          },
+          "target": {
+            "columns": [
+              "id"
+            ],
+            "status": "resolved",
+            "table": {
+              "path": "src/db/schema.ts",
+              "tableName": "users",
+              "variable": "users"
+            }
+          }
+        }
+      ],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 9,
+              "startColumn": 7,
+              "startLine": 9
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 3,
+          "endLine": 14,
+          "startColumn": 14,
+          "startLine": 8
+        }
+      },
+      "tableName": "notes",
+      "uniques": [],
+      "variable": "notes"
+    },
+    {
+      "checks": [],
+      "columns": [
+        {
+          "autoIncrement": false,
+          "builder": "integer",
+          "columnName": "id",
+          "dataType": "integer",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "id",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": true,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 4,
+              "startColumn": 3,
+              "startLine": 4
+            }
+          },
+          "unknownModifiers": []
+        },
+        {
+          "autoIncrement": false,
+          "builder": "text",
+          "columnName": "name",
+          "dataType": "text",
+          "enumValues": null,
+          "generated": false,
+          "hasDefault": false,
+          "key": "name",
+          "mode": null,
+          "notNull": true,
+          "primaryKey": false,
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 31,
+              "endLine": 5,
+              "startColumn": 3,
+              "startLine": 5
+            }
+          },
+          "unknownModifiers": []
+        }
+      ],
+      "columnsComplete": true,
+      "constraintsComplete": true,
+      "dialect": "sqlite",
+      "exported": true,
+      "foreignKeys": [],
+      "indexes": [],
+      "primaryKeys": [
+        {
+          "columns": [
+            "id"
+          ],
+          "name": null,
+          "origin": "column",
+          "source": {
+            "path": "src/db/schema.ts",
+            "range": {
+              "endColumn": 33,
+              "endLine": 4,
+              "startColumn": 7,
+              "startLine": 4
+            }
+          }
+        }
+      ],
+      "source": {
+        "path": "src/db/schema.ts",
+        "range": {
+          "endColumn": 3,
+          "endLine": 6,
+          "startColumn": 14,
+          "startLine": 3
+        }
+      },
+      "tableName": "users",
+      "uniques": [],
+      "variable": "users"
+    }
+  ]
+}
