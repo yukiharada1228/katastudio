@@ -270,5 +270,22 @@
  "E39-02": {
   "status": "done",
   "pr": "#358"
+ },
+ "E32-07": {
+  "status": "done",
+  "pr": "#361"
+ },
+ "E20-01": {
+  "status": "done",
+  "pr": "#363"
+ },
+ "E18-01": {
+  "status": "done",
+  "outcome": "conditional",
+  "pr": "#362"
+ },
+ "E11-02": {
+  "status": "done",
+  "pr": "#364"
  }
 }

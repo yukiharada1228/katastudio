@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "typecheck": "node node_modules/@typescript/native/bin/tsc -p tsconfig.json && node scripts/ci/run-workspaces.ts typecheck",
-    "lint": "eslint . --max-warnings 0 && node scripts/ci/run-workspaces.ts lint",
+    "lint": "node --max-old-space-size=8192 node_modules/eslint/bin/eslint.js . --max-warnings 0 && node scripts/ci/run-workspaces.ts lint",
     "test": "vitest run && node scripts/ci/run-workspaces.ts test",
     "build": "node scripts/ci/run-workspaces.ts build",
     "check:naming": "node scripts/ci/check-naming.ts",
